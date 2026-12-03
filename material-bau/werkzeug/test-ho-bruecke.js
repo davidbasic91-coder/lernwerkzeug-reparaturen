@@ -386,6 +386,53 @@ pruefe('Z8 Tippen in ein Feld der Datei wird nicht aufgehalten', !w8c.ereignis('
 w8c.timers.filter(function (t) { return t.ms === 3000; }).forEach(function (t) { t.f(); });   // 3 s ohne Start (z. B. das Werkzeug lehnt ab)
 pruefe('Z8 nach 3 s ohne Start wird nichts mehr aufgehalten', !w8c.ereignis('keydown', t8c, { key: 'a', metaKey: false }).verhindert);
 
+/* A5-1 (Leitung, im Browser gemessen): Tasten über CDP ohne «key» (keydown key '', dann keypress mit charCode) oder nur keypress (char)
+   gingen vor dem Start verloren. Jetzt puffert auch keypress. */
+function z9(text) { var w = welt(), t = w.T(text || 'Wasser im Alltag'), p = stempel(w, w.E('p', {}, [t]), 1); w.body.appendChild(p); w.ereignis('dblclick', t, { clientX: 5, clientY: 5 }); return { w: w, t: t }; }
+function z9start(z, q) { z.w.D.befehle.length = 0; var r = z.w.an({ art: 'bearbeite', q: q || 1, texte: [z.t.data] }); return { befehle: JSON.parse(JSON.stringify(z.w.D.befehle)), gesendet: JSON.parse(JSON.stringify(r)) }; }
+var z9a = z9();
+'Quark'.split('').forEach(function (ch) { z9a.w.ereignis('keydown', z9a.t, { key: '' }); z9a.w.ereignis('keypress', z9a.t, { key: '', charCode: ch.charCodeAt(0) }); });
+gleich('Z9 (A5-1) keydown ohne key + keypress: nach dem Start eingetippt', z9start(z9a).befehle, 'Quark'.split('').map(function (c) { return ['insertText', c]; }));
+var z9b = z9(), kp9 = z9b.w.ereignis('keypress', z9b.t, { key: 'Q', charCode: 81 });
+z9b.w.ereignis('keypress', z9b.t, { key: 'u', charCode: 117 });
+pruefe('Z9 (A5-1) nur keypress (char): aufgehalten', kp9.verhindert);
+gleich('Z9 (A5-1) nur keypress: nach dem Start eingetippt', z9start(z9b).befehle, [['insertText', 'Q'], ['insertText', 'u']]);
+var z9c = z9(), kd9 = z9c.w.ereignis('keydown', z9c.t, { key: 'a' });
+if (!kd9.verhindert) z9c.w.ereignis('keypress', z9c.t, { key: 'a', charCode: 97 });   // wie der Browser: nach verhindertem keydown kein keypress
+gleich('Z9 keypress nach schon gepuffertem keydown: nicht doppelt', z9start(z9c).befehle, [['insertText', 'a']]);
+var z9d = z9(), kp9c = z9d.w.ereignis('keypress', z9d.t, { key: 'Enter', charCode: 13 }), kp9d = z9d.w.ereignis('keypress', z9d.t, { key: 'c', charCode: 99, ctrlKey: true });
+pruefe('Z9 keypress Enter / Ctrl+Zeichen: nicht gepuffert', !kp9c.verhindert && !kp9d.verhindert && z9start(z9d).befehle.length === 0);
+
+/* A5-2: Option-Zeichen (Mac) und AltGr (Windows: Ctrl+Alt) werden gepuffert; tote Taste beendet den Puffer, geht durch und zählt als verworfen */
+var z10 = z9(), o10 = z10.w.ereignis('keydown', z10.t, { key: '@', altKey: true }), g10 = z10.w.ereignis('keydown', z10.t, { key: '{', altKey: true, ctrlKey: true }), c10 = z10.w.ereignis('keydown', z10.t, { key: 'v', ctrlKey: true }), m10 = z10.w.ereignis('keydown', z10.t, { key: 'v', metaKey: true });
+pruefe('Z10 (A5-2) Option-Zeichen und AltGr-Zeichen aufgehalten, ⌘/Ctrl-Kürzel nicht', o10.verhindert && g10.verhindert && !c10.verhindert && !m10.verhindert);
+gleich('Z10 (A5-2) Option-/AltGr-Zeichen nach dem Start eingetippt', z9start(z10).befehle, [['insertText', '@'], ['insertText', '{']]);
+var z10b = z9(); z10b.w.ereignis('keydown', z10b.t, { key: 'a' });
+var d10 = z10b.w.ereignis('keydown', z10b.t, { key: 'Dead', altKey: true }), n10 = z10b.w.ereignis('keydown', z10b.t, { key: 'e' });
+pruefe('Z10 (A5-2) tote Taste wird durchgelassen, danach wird nichts mehr aufgehalten', !d10.verhindert && !n10.verhindert);
+var s10 = z9start(z10b);
+gleich('Z10 (A5-2) vor der toten Taste gepuffertes wird eingetippt', s10.befehle, [['insertText', 'a']]);
+gleich('Z10 (A5-2) tote Taste und Folgezeichen zählen als verworfen (Hinweis)', s10.gesendet.filter(function (m) { return m.art === 'tastenweg'; }), [{ art: 'tastenweg', q: 1, anzahl: 2 }]);
+
+/* A5-3: aufgehaltene Tasten nie still verwerfen: anderes Element startet, 3 s ohne Start, neuer Doppelklick -> «tastenweg»; bei «abgelehnt» meldet 35d schon */
+var z11 = z9(), t11b = z11.w.T('Zweites'), p11b = stempel(z11.w, z11.w.E('p', {}, [t11b]), 2); z11.w.body.appendChild(p11b);
+z11.w.ereignis('keydown', z11.t, { key: 'x' }); z11.w.ereignis('keydown', z11.t, { key: 'y' });
+var r11 = z11.w.an({ art: 'bearbeite', q: 2, texte: ['Zweites'] });
+gleich('Z11 (A5-3) anderes Element startet: tastenweg mit Anzahl, nichts eingetippt', [JSON.parse(JSON.stringify(r11)).filter(function (m) { return m.art === 'tastenweg'; }), z11.w.D.befehle.length], [[{ art: 'tastenweg', q: 1, anzahl: 2 }], 0]);
+var z11b = z9(); z11b.w.ereignis('keydown', z11b.t, { key: 'x' });
+var r11b = JSON.parse(JSON.stringify(z11b.w.an({ art: 'bearbeite', q: 1, texte: ['anders'] })));
+gleich('Z11 (A5-3) abgelehnt: nur «abgelehnt» (Hinweis von 35d), kein zweiter', r11b.map(function (m) { return m.art; }), ['abgelehnt']);
+var z11c = z9(); z11c.w.ereignis('keydown', z11c.t, { key: 'x' }); z11c.w.port.gesendet.length = 0;
+z11c.w.timers.filter(function (t) { return t.ms === 3000; }).forEach(function (t) { t.f(); });
+gleich('Z11 (A5-3) 3 s ohne Start: tastenweg', JSON.parse(JSON.stringify(z11c.w.port.gesendet)), [{ art: 'tastenweg', q: 1, anzahl: 1 }]);
+var z11d = z9(); z11d.w.port.gesendet.length = 0; z11d.w.timers.filter(function (t) { return t.ms === 3000; }).forEach(function (t) { t.f(); });
+gleich('Z11 3 s ohne Start und ohne Tasten: keine Meldung', z11d.w.port.gesendet.length, 0);
+var z11e = z9(); z11e.w.ereignis('keydown', z11e.t, { key: 'x' }); z11e.w.port.gesendet.length = 0; z11e.w.ereignis('dblclick', z11e.t, { clientX: 5, clientY: 5 });
+gleich('Z11 (A5-3) neuer Doppelklick vor dem Start: tastenweg, dann wunsch', JSON.parse(JSON.stringify(z11e.w.port.gesendet)).map(function (m) { return m.art; }), ['tastenweg', 'wunsch']);
+var z11f = z9(); z11f.w.ereignis('keydown', z11f.t, { key: 'x' }); z11f.w.port.gesendet.length = 0; z11f.w.ereignis('keydown', z11f.t, { key: 'Escape' });
+gleich('Z11 Escape vor dem Start: bewusst abgebrochen, keine Meldung', z11f.w.port.gesendet.length, 0);
+gleich('Z11 pruefe tastenweg', [JSON.parse(JSON.stringify(B.pruefe({ art: 'tastenweg', q: 1, anzahl: 3 }, 5))), B.pruefe({ art: 'tastenweg', q: 1, anzahl: -1 }, 5), B.pruefe({ art: 'tastenweg', q: 9, anzahl: 1 }, 5)], [{ art: 'tastenweg', anzahl: 3, q: 1 }, null, null]);
+
 /* K1: Text vom Skript verändert; K2/M3: Kopien */
 var w2 = welt(), pk1 = stempel(w2, w2.E('p', {}, [w2.T('Neu vom Skript')]), 1), pk2 = stempel(w2, w2.E('p', {}, [w2.T('Kopie')]), 2), pk3 = stempel(w2, w2.E('p', {}, [w2.T('Kopie')]), 2), leer = stempel(w2, w2.E('p', {}, []), 3), sty = stempel(w2, w2.E('style', {}, [w2.T('a{}')]), 4);
 [pk1, pk2, pk3, leer, sty].forEach(function (x) { w2.body.appendChild(x); });
@@ -424,6 +471,16 @@ pruefe('F16 Löschen mit max-age=0 wirkt', cookieOk);
 var req = null, fehlerAufruf = 0;
 try { req = w4.c.indexedDB.open('db', 1); req.onerror = function (ev) { fehlerAufruf++; ev.preventDefault(); }; w4.timers.slice().forEach(function (t) { t.f(); }); idbOk = true; } catch (e3) { console.log(String(e3)); }
 pruefe('F17 (Nr. 20) indexedDB.open wirft nicht, liefert Anfrage, die asynchron per onerror scheitert', idbOk && !!req && fehlerAufruf === 1 && !!req.error);
+
+/* A5-3: Werkzeugseite zeigt für «tastenweg» genau einen Hinweis selbst und gibt die Botschaft nicht weiter */
+var hinweise = []; ctx.LW.ui = { toast: function (t, art) { hinweise.push([t, art]); } };
+jetzt += 5000;
+var v11 = verbinde2();
+v11.port.onmessage({ data: { art: 'tastenweg', q: 1, anzahl: 2 } });
+gleich('Z11 (A5-3) Werkzeug: ein Hinweis «Eingabe nicht übernommen», nicht an auf()', [hinweise, v11.got.length], [[['Eingabe nicht übernommen.', 'hinweis']], 0]);
+hinweise.length = 0; v11.port.onmessage({ data: { art: 'abgelehnt', q: 1, grund: 'skript' } });
+gleich('Z11 (A5-3) Werkzeug: abgelehnt geht an 35d (dessen Hinweis), kein eigener', [hinweise.length, v11.got.length], [0, 1]);
+v11.k.trenne();
 
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 process.exit(fehler ? 1 : 0);

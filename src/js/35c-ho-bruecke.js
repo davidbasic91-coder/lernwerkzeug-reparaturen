@@ -19,6 +19,7 @@
      (Doppelklick: möchte bearbeiten) · bearbeitet {q} · abgelehnt {q, grund: kopie|skript|fehlt|leer|rohtext} · text {q, i, vorher, nachher}
      · texte {q, liste:[{i, vorher, nachher}]} (ein Schritt über mehrere Knoten, i aufsteigend, alle bezogen auf den Stand vor dem Schritt)
      · ruhe {q} (1 s ohne Tippen) · fertig {q, grund} · aufbau {q} (Aufbau im Element geändert) · taste {taste: z|y|s|p, shift}
+     · tastenweg {q, anzahl} (nach Doppelklick aufgehaltene Tasten nicht übernommen; das Werkzeug zeigt «Eingabe nicht übernommen.»)
      · drucke · weg (pagehide: neu laden/wegnavigieren) · link {href} · rolle {y} · messung {seiten, schriftFehlt} · gewendet {ok, nr} · treffer {q, nrn}
    Werkzeug -> Rahmen: markiere {q|0, rollen} · bearbeite {q, texte[]} · beende · messe · wende {was: attr|style|texte, nr, …} · regeln {q, liste}
 
@@ -160,8 +161,11 @@
 
     var gewaehlt = null, bearb = null, punkt = null;
     /* Zusatz 8: zwischen Doppelklick und Start des Bearbeitens (Weg übers Werkzeug) das markierte Wort merken und Tasten puffern */
-    var warte = null;   // { q, wort: Range|null, tasten: [], zeit }
+    var warte = null;   // { q, wort: Range|null, tasten: [], zeit, zu: nach toter Taste nichts mehr puffern, weg: Zahl verlorener Tasten }
     function warteEnde() { var w = warte; warte = null; if (w) clearTimeout(w.zeit); return w; }
+    /* A5-3: aufgehaltene oder durchgelassene, aber nie angekommene Tasten nie still verwerfen. Bei «abgelehnt» meldet das Werkzeug schon (35d), dort nicht. */
+    function tastenWeg(w, alle) { var n = w ? (alle ? w.tasten.length : 0) + w.weg : 0; if (n) sende({ art: 'tastenweg', q: w.q, anzahl: n }); }
+    function zeichenTaste(e) { return !e.metaKey && !(e.ctrlKey && !e.altKey); }   // A5-2: Option (Mac) und AltGr (Windows: Ctrl+Alt) sind Zeichen, ⌘/Ctrl-Kürzel nicht
     function info(n, von) {
       var q = qVon(n), r = n.getBoundingClientRect(), kette = [];
       for (var p = n; p && p.nodeType === 1; p = p.parentNode) { var x = qVon(p); if (x) kette.unshift(x); }
@@ -220,7 +224,7 @@
       bearb.ruhe = setTimeout(function () { if (bearb) { var q = bearb.q; flush(); sende({ art: 'ruhe', q: q }); } }, 1000);
     }
     function bearbeite(m) {
-      var w = warteEnde(); if (w && w.q !== m.q) w = null;
+      var w = warteEnde(); if (w && w.q !== m.q) { tastenWeg(w, true); w = null; }
       var liste = alle(m.q);
       if (liste.length !== 1) { sende({ art: 'abgelehnt', q: m.q, grund: liste.length ? 'kopie' : 'fehlt' }); return; }
       var n = liste[0];
@@ -258,6 +262,7 @@
         else if (k === 'Delete') D.execCommand('forwardDelete', false, null);
         else D.execCommand('insertText', false, k);
       });
+      tastenWeg(w, false);   // tote Taste und was danach vor dem Start kam
     }
 
     /* ---------- Ereignisse der Seite (nur echte Eingaben, keine vom Skript der Datei ausgelösten) ---------- */
@@ -280,8 +285,8 @@
       gewaehlt = n; punkt = { x: e.clientX, y: e.clientY };
       var wort = null;
       try { var sl = W.getSelection(); if (sl.rangeCount && !sl.isCollapsed) { var r0 = sl.getRangeAt(0); if (n.contains(r0.startContainer) && n.contains(r0.endContainer)) wort = r0.cloneRange(); } } catch (x) { /* ohne Wort */ }
-      warteEnde();
-      warte = { q: qVon(n), wort: wort, tasten: [], zeit: setTimeout(function () { warte = null; }, 3000) };   // lehnt das Werkzeug ab, kommt kein Start: nach 3 s nichts mehr aufhalten
+      tastenWeg(warteEnde(), true);
+      warte = { q: qVon(n), wort: wort, tasten: [], zu: false, weg: 0, zeit: setTimeout(function () { var w = warte; warte = null; tastenWeg(w, true); }, 3000) };   // lehnt das Werkzeug ab, kommt kein Start: nach 3 s nichts mehr aufhalten
       sende({ art: 'wunsch', q: qVon(n) });
     }, true);
     /* Eingabefelder und bearbeitbare Bereiche der Datei selbst (nicht unser Bearbeiten-Modus): nur ⌘Z/Y bleiben dem Browser, sonst ginge das native Rückgängig verloren; ⌘S/⌘P gehen weiter ans Werkzeug */
@@ -301,14 +306,29 @@
       }
       if (!bearb && warte) {   // Zusatz 8: Doppelklick, Bearbeiten startet gleich: Zeichen, Rücktaste, Entf aufheben (nicht in Feldern der Datei, nicht während IME)
         var k8 = String(e.key || '');
-        if (e.key === 'Escape') { warteEnde(); return; }
-        if (!mod && !e.altKey && !e.isComposing && !inFeld(e.target) && (k8.length === 1 || k8 === 'Backspace' || k8 === 'Delete') && warte.tasten.length < 200) {
-          e.preventDefault(); e.stopPropagation(); warte.tasten.push(k8); return;
+        if (e.key === 'Escape') { warteEnde(); return; }   // bewusst abgebrochen: keine Meldung
+        if (!e.isComposing && !inFeld(e.target)) {
+          /* A5-2: tote Taste (Akzent) lässt sich nicht nachspielen: Puffer zu, Taste geht durch, zählt als verworfen (Hinweis) */
+          if (k8 === 'Dead') { warte.zu = true; warte.weg++; return; }
+          if ((k8.length === 1 && zeichenTaste(e)) || ((k8 === 'Backspace' || k8 === 'Delete') && !mod)) {
+            if (warte.zu || warte.tasten.length >= 200) { warte.weg++; return; }
+            e.preventDefault(); e.stopPropagation(); warte.tasten.push(k8); return;
+          }
         }
       }
       if (!bearb) return;
       if (e.key === 'Escape' || (e.key === 'Enter' && !e.shiftKey)) { e.preventDefault(); e.stopPropagation(); beende(e.key === 'Escape' ? 'esc' : 'enter'); }
       else if (e.key === 'Enter') e.preventDefault();   // Zeilenumbruch gibt es im Text des Originals nicht
+    }, true);
+    /* A5-1 (im Browser gemessen): kommt eine Taste ohne «key» (z. B. CDP keyDown nur mit text) oder nur als keypress, fängt keydown nichts ab.
+       keypress kommt nur für Zeichen und nicht nach einem verhinderten keydown, darum hier ohne Doppelung puffern. */
+    D.addEventListener('keypress', function (e) {
+      if (!e.isTrusted || bearb || !warte || warte.zu || e.isComposing || !zeichenTaste(e) || inFeld(e.target)) return;
+      var z = String(e.key || ''), c = e.charCode | 0;
+      if (z.length !== 1) z = c >= 32 && c !== 127 ? String.fromCharCode(c) : '';
+      if (!z) return;
+      if (warte.tasten.length >= 200) { warte.weg++; return; }
+      e.preventDefault(); e.stopPropagation(); warte.tasten.push(z);
     }, true);
     D.addEventListener('paste', function (e) {   // Einfügen nur als Text, Zeilenumbrüche werden Leerzeichen
       if (!bearb) return;
@@ -491,6 +511,7 @@
         if (wahr(m.von)) o.von = true;
         return o;
       }
+      case 'tastenweg': return ganz(m.anzahl, 1, 1e4) ? mitQ({ art: 'tastenweg', anzahl: m.anzahl }) : null;   // A5-3
       case 'wunsch': case 'bearbeitet': case 'ruhe': case 'aufbau': return mitQ({ art: m.art });
       case 'abgelehnt': return GRUENDE[m.grund] ? mitQ({ art: 'abgelehnt', grund: m.grund }) : null;
       case 'fertig': return mitQ({ art: 'fertig', grund: kurz(m.grund, 20) });
@@ -582,6 +603,11 @@
         if (!m) { if (++zStreng > GRENZE_STRENG) weg('zu-viele'); else weg('ungueltig'); return; }
         if (m.art === 'puls') { offen = false; fehlt = 0; return; }
         if (m.art === 'weg') { verloren('neu-geladen'); return; }   // A3-5: pagehide im Rahmen (neu laden, wegnavigieren)
+        if (m.art === 'tastenweg') {   // A5-3: genau ein Hinweis, hier gezeigt (bei «abgelehnt» zeigt 35d seinen, dann kommt kein tastenweg)
+          if (++zStreng > GRENZE_STRENG) { weg('zu-viele'); return; }
+          var U = window.LW && window.LW.ui; if (U && U.toast) U.toast('Eingabe nicht übernommen.', 'hinweis');
+          return;
+        }
         if (STRENG[m.art] ? ++zStreng > GRENZE_STRENG : ++zHoch > GRENZE_HOCH) { weg('zu-viele'); return; }
         o.auf(m);
       };
