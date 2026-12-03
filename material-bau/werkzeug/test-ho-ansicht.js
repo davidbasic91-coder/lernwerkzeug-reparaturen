@@ -315,6 +315,66 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     e14.O.wegnehmen();
   }
 
+  /* D15 (B3 Aufgabe 4, Leitung 14:25): eine Definition von «Überlauf»: sichtbare Kinder im Fluss über die Grenze (Seiten mit .faden2: deren Oberkante,
+     sonst Seitenende); absolut/fixed gesetzte Teile (k.lage aus 35c) und .faden2 selbst zählen nicht. Messung direkt an 35d (lage prüft 35c, Opus A). */
+  {
+    var t15 = '<!DOCTYPE html><html><head></head><body><section class="page" id="p1"><p>a</p><div class="deko">d</div></section>' +
+      '<section class="page" id="p2"><p>b</p><div class="faden2">f</div></section><section class="page" id="p3"><p>c</p><div class="deko2">x</div></section></body></html>';
+    var e15 = await oeffne(t15), A15 = e15.O.analyse();
+    function q15(id) { var q = 0; A15.el.forEach(function (n, i) { if ((n.attrs || []).some(function (x) { return x.name === 'id' && x.value === id; })) q = i + 1; }); return q; }
+    function kind(q, tag, kl, top, unten, lage) { var k = { q: q, tag: tag, klassen: kl, h: unten - top, top: top, unten: unten, sichtbar: true, felder: 0 }; if (lage) k.lage = lage; return k; }
+    var p1 = q15('p1'), p2 = q15('p2'), p3 = q15('p3');
+    var mess15 = { art: 'messung', schriftFehlt: [], seiten: [
+      { q: p1, id: 'p1', klassen: 'page', auto: false, faden2: false, faden2Top: null, top: 0, unten: 1123, kinder: [kind(p1 + 1, 'p', '', 40, 900), kind(p1 + 2, 'div', 'deko', 1000, 1300, 'absolute')] },
+      { q: p2, id: 'p2', klassen: 'page', auto: false, faden2: true, faden2Top: 2123, top: 1123, unten: 2246, kinder: [kind(p2 + 1, 'p', '', 1163, 2173), kind(p2 + 2, 'div', 'faden2', 2123, 2223, 'absolute')] },
+      { q: p3, id: 'p3', klassen: 'page', auto: false, faden2: false, faden2Top: null, top: 2246, unten: 3369, kinder: [kind(p3 + 1, 'p', '', 2286, 3446), kind(p3 + 2, 'div', 'deko2', 2300, 3600, 'fixed')] }] };
+    var pu = e15.O.ueberlauf(true); await warte(2);
+    e15.verb[e15.verb.length - 1].auf(mess15);
+    var ue15 = await pu;
+    gleich('D15 Überlauf: p1 (nur absolute Deko darüber) nicht, p2 (Block über .faden2) 50 px, p3 (Block über Seitenende, fixed Deko zählt nicht) 77 px',
+      ue15.map(function (x) { return [x.name, x.px]; }), [['«p2»', 50], ['«p3»', 77]]);
+    var f15 = e15.O.fuer35g(mess15);
+    gleich('D15 fuer35g: gleiche Regel für Seiten ohne .faden2 (p1 kein, p3 77 px)', [f15.messung.seiten[0].ueberlauf, Math.round(f15.messung.seiten[2].ueberlauf)], [undefined, 77]);
+    /* ohne lage (heutige 35c) zählt ein Block wie bisher – nur .faden2 ist sicher ausgenommen */
+    var mess15b = JSON.parse(JSON.stringify(mess15)); mess15b.seiten.forEach(function (s) { s.kinder.forEach(function (k) { delete k.lage; }); });
+    var pu2 = e15.O.ueberlauf(true); await warte(2); e15.verb[e15.verb.length - 1].auf(mess15b);
+    gleich('D15 ohne lage: Deko zählt, .faden2 nicht', (await pu2).map(function (x) { return [x.name, x.px]; }), [['«p1»', 177], ['«p2»', 50], ['«p3»', 231]]);
+    e15.O.wegnehmen();
+  }
+
+  /* D16 (B3 Aufgabe 4, LS 1.05 «k1x»): nach Text (automatischer Umbruch) meldet «passt nicht auf eine Seite» nur für die bearbeitete bzw. vom Umbruch
+     berührte Seite; «Umbruch prüfen» (von Hand) meldet alle */
+  {
+    var t16 = '<!DOCTYPE html><html><head></head><body><section class="page" id="a"><p class="x">Text A</p><div class="faden2">f</div></section>' +
+      '<section class="page" id="b"><p class="y">Text B</p><div class="faden2">f</div></section></body></html>';
+    var e16m = await oeffne(t16, { bauart: 'A' }), A16 = e16m.O.analyse();
+    function q16(tag, kl) { return qVon(e16m.O, tag, kl); }
+    var qa = q16('p', 'x'), qb = q16('p', 'y'), sa = q16('section'), sb = sa + 3;
+    function mess16() {
+      var a = e16m.O.analyse(), qa_ = qVon(e16m.O, 'p', 'x'), qb_ = qVon(e16m.O, 'p', 'y'), sa_ = qVon(e16m.O, 'section'), sb_ = qb_ - 1;
+      return { art: 'messung', schriftFehlt: [], seiten: [
+        { q: sa_, id: 'a', klassen: 'page', auto: false, faden2: true, faden2Top: 1000, top: 0, unten: 1123, kinder: [{ q: qa_, tag: 'p', klassen: 'x', h: 100, top: 40, unten: 140, sichtbar: true, felder: 0 }, { q: qa_ + 1, tag: 'div', klassen: 'faden2', h: 30, top: 1000, unten: 1030, sichtbar: true, felder: 0 }] },
+        { q: sb_, id: 'b', klassen: 'page', auto: false, faden2: true, faden2Top: 2123, top: 1123, unten: 2246, kinder: [{ q: qb_, tag: 'p', klassen: 'y', h: 2000, top: 1163, unten: 3163, sichtbar: true, felder: 0 }, { q: qb_ + 1, tag: 'div', klassen: 'faden2', h: 30, top: 2123, unten: 2153, sichtbar: true, felder: 0 }] }] };
+    }
+    await bearbeiteText(e16m, qa, 'Text A neu');
+    var nT16 = e16m.toasts.length;
+    e16m.rahmen({ art: 'fertig', q: qa, grund: 'esc' }); await warte(5);
+    e16m.verb[e16m.verb.length - 1].auf(mess16()); await warte(5);
+    var auto16 = e16m.toasts.slice(nT16).map(function (t) { return t[0]; });
+    pruefe('D16 automatisch: keine Meldung «passt nicht» für die unveränderte Seite b', !auto16.some(function (t) { return /«b»/.test(t); }));
+    var nT16b = e16m.toasts.length;
+    var pm = e16m.O.umbrechen(false); await warte(5);
+    e16m.verb[e16m.verb.length - 1].auf(mess16()); await pm;
+    pruefe('D16 von Hand: Meldung «passt nicht» für b', e16m.toasts.slice(nT16b).some(function (t) { return /«b»/.test(t[0]) && /passt nicht/.test(t[0]); }));
+    /* bearbeitet man b selbst, kommt die Meldung auch automatisch */
+    await bearbeiteText(e16m, qVon(e16m.O, 'p', 'y'), 'Text B neu');
+    var nT16c = e16m.toasts.length;
+    e16m.rahmen({ art: 'fertig', q: qVon(e16m.O, 'p', 'y'), grund: 'esc' }); await warte(5);
+    e16m.verb[e16m.verb.length - 1].auf(mess16()); await warte(5);
+    pruefe('D16 automatisch, b bearbeitet: Meldung für b', e16m.toasts.slice(nT16c).some(function (t) { return /«b»/.test(t[0]) && /passt nicht/.test(t[0]); }));
+    e16m.O.wegnehmen();
+  }
+
   /* D12 (Leitung 14:50): Knopf «PDF mit Feldern» in der Kopfleiste (das Band liegt unter der Hülle) */
   {
     function knopfPdf(e) { return e.O.offen() && e.O.huelle().querySelector('[data-ho="pdf"]'); }
