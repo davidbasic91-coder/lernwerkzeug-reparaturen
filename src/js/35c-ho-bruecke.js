@@ -143,6 +143,60 @@
     }
     function werte(n) { return texte(n, []).map(function (t) { return t.data; }); }
 
+    /* ---------- Herkunft der Textknoten (Probe m9, Ansatz 1) ----------
+       Bis zum ersten Eingriff eines Skripts ist das DOM der geparste Quelltext. Bis dahin bekommt jeder Textknoten seine Ordnungszahl g
+       in der Textknoten-Liste des ganzen Dokuments (gleiche Regel wie LW.hoQuelle.alleTexte), Offset 0 und seinen Wert (soll).
+       Danach (zu) entstehen keine neuen Einträge mehr; nur splitText vererbt g und Offset an das abgespaltene Stück. */
+    var herkunft = new WeakMap(), stuecke = Object.create(null), urwert = Object.create(null), zu = false, erfassung = null, mo0 = null;
+    function erfasse() {   // vor dem ersten Eingriff: ganz neu aufbauen (der Parser kann einen Knoten noch verlängern)
+      if (zu) return;
+      var l = texte(D, []); herkunft = new WeakMap(); stuecke = Object.create(null); urwert = Object.create(null);
+      for (var g = 0; g < l.length; g++) { herkunft.set(l[g], { g: g, off: 0, soll: l[g].data }); stuecke[g] = [l[g]]; urwert[g] = l[g].data; }
+      return l;
+    }
+    function vorEingriff(api) {
+      if (zu) return;
+      var l = erfasse(); zu = true;
+      if (mo0) { mo0.disconnect(); mo0 = null; }
+      var sk = D.currentScript;
+      erfassung = { api: api, skript: sk ? (sk.id || sk.getAttribute('src') || '(ohne id)') : null, anzahl: l.length, werte: l.map(function (t) { return t.data; }), zeit: jetztZeit() };
+    }
+    try {
+      mo0 = new MutationObserver(function () { erfasse(); });
+      mo0.observe(D, { childList: true, subtree: true, characterData: true });
+      var schreibt = { Node: ['appendChild', 'insertBefore', 'replaceChild', 'removeChild', 'normalize', 'textContent', 'nodeValue'],
+        Element: ['innerHTML', 'outerHTML', 'insertAdjacentHTML', 'insertAdjacentText', 'insertAdjacentElement', 'append', 'prepend', 'before', 'after', 'replaceWith', 'remove', 'replaceChildren', 'setHTMLUnsafe'],
+        CharacterData: ['data', 'appendData', 'insertData', 'deleteData', 'replaceData', 'before', 'after', 'replaceWith', 'remove'],
+        HTMLElement: ['innerText', 'outerText'], Document: ['write', 'writeln', 'open', 'append', 'prepend', 'replaceChildren', 'execCommand'],
+        Range: ['insertNode', 'deleteContents', 'extractContents', 'surroundContents'] };
+      Object.keys(schreibt).forEach(function (k) {
+        var P = W[k] && W[k].prototype; if (!P) return;
+        schreibt[k].forEach(function (nm) {
+          var d = Object.getOwnPropertyDescriptor(P, nm); if (!d || !d.configurable) return;
+          if (typeof d.value === 'function') { var f = d.value; d.value = function () { vorEingriff(k + '.' + nm); return f.apply(this, arguments); }; }
+          else if (d.set) { var s0 = d.set; d.set = function (v) { vorEingriff(k + '.' + nm); return s0.call(this, v); }; }
+          else return;
+          Object.defineProperty(P, nm, d);
+        });
+      });
+      var teilen = Text.prototype.splitText;
+      Text.prototype.splitText = function () {
+        vorEingriff('Text.splitText');
+        var e = herkunft.get(this), alt = this.data, r = teilen.apply(this, arguments);
+        if (e && e.soll === alt && r && r.nodeType === 3 && this.data + r.data === alt) {   // das neue Stück erbt Quellknoten und Offset
+          e.soll = this.data;
+          herkunft.set(r, { g: e.g, off: e.off + this.data.length, soll: r.data }); stuecke[e.g].push(r);
+        }
+        return r;
+      };
+      D.addEventListener('DOMContentLoaded', function () { vorEingriff('DOMContentLoaded'); }, true);
+    } catch (eH) { zu = true; }   // ohne Beobachter keine Herkunft: alles bleibt beim alten Weg
+    /* Messhilfe der Probe (nur lesen, Kopien): Erfassung beim Einfrieren und Herkunft eines Knotens */
+    try {
+      Object.defineProperty(W, '__lwHoErfassung', { configurable: false, enumerable: false, get: function () { return erfassung ? JSON.stringify(erfassung) : null; } });
+      Object.defineProperty(W, '__lwHoHerkunft', { configurable: false, enumerable: false, value: function (t) { var e = herkunft.get(t); return e ? { g: e.g, off: e.off, soll: e.soll, ur: urwert[e.g] } : null; } });
+    } catch (eM) { /* egal */ }
+
     /* Markierung: ein Rahmen über dem gewählten Element (gehört nicht zur Datei, liegt am Ende von <html>) */
     var marke = null;
     function zeigeMarke(n) {
@@ -192,6 +246,7 @@
       var jetzt = werte(bearb.n).join(''), ae = diff(bearb.basis, jetzt);
       if (ae === null) { aufbau(); return; }
       if (!ae.length) return;
+      if (bearb.karte) { flushHerkunft(ae); return; }
       /* eine Botschaft je Bearbeitungsschritt (A3-2): ein Knoten -> text, mehrere -> texte { liste } in Dokumentreihenfolge;
          alle i beziehen sich auf den Stand VOR diesem Schritt (die Gegenseite wendet absteigend an, ein geleerter Knoten fällt weg) */
       if (ae.length === 1) sende({ art: 'text', q: bearb.q, i: ae[0].i, vorher: ae[0].vorher, nachher: ae[0].nachher });
@@ -200,6 +255,69 @@
         var x = ae[k];
         if (x.nachher === '') bearb.basis.splice(x.i, 1); else bearb.basis[x.i] = x.nachher;
       }
+    }
+    /* Probe m9: Bearbeiten über die Herkunft. Ein Textknoten gilt als geprüft, wenn er erfasst ist, sein Text seit der Erfassung gleich blieb,
+       der erfasste Quellknoten g in der Quelle denselben Wert hat (urwert) und das Stück an seinem Offset genau dort steht.
+       Bearbeitet wird das grösste Element zwischen dem angeklickten Textknoten und dem gestempelten Element, dessen Textknoten alle geprüft sind. */
+    function quellwerte(l) { var o = Object.create(null); (Array.isArray(l) ? l : []).forEach(function (x) { if (x && typeof x.g === 'number' && typeof x.wert === 'string') o[x.g] = x.wert; }); return o; }
+    function geprueft(t, qu) { var e = herkunft.get(t); return !!e && t.data === e.soll && typeof qu[e.g] === 'string' && urwert[e.g] === qu[e.g] && qu[e.g].substr(e.off, e.soll.length) === e.soll; }
+    function herkunftsWeg(n, w, quellen) {
+      var qu = quellwerte(quellen), t = null, r;
+      if (w && w.wort && w.wort.startContainer && w.wort.startContainer.nodeType === 3) t = w.wort.startContainer;
+      else if (punkt && D.caretRangeFromPoint && (r = D.caretRangeFromPoint(punkt.x, punkt.y)) && r.startContainer.nodeType === 3) t = r.startContainer;
+      if (!t || !n.contains(t) || !geprueft(t, qu)) return null;
+      function ganz(el) { return texte(el, []).every(function (x) { return geprueft(x, qu); }); }
+      var a = t.parentNode;
+      if (!a || a.nodeType !== 1 || OHNE[name(a)] || !ganz(a)) return null;
+      while (a !== n && a.parentNode && a.parentNode.nodeType === 1 && ganz(a.parentNode)) a = a.parentNode;
+      return { n: a, qu: qu };
+    }
+    function gsVon(n) { var o = {}, l = []; texte(n, []).forEach(function (t) { var e = herkunft.get(t); if (e && !o[e.g]) { o[e.g] = 1; l.push(e.g); } }); return l.sort(function (a, b) { return a - b; }).slice(0, 20000); }
+    function flushHerkunft(ae) {
+      var K = bearb.karte, je = Object.create(null), gs = [], liste = [], k, j, x, e, g;
+      for (k = 0; k < ae.length; k++) {
+        x = ae[k]; e = herkunft.get(K.knoten[x.i]);
+        if (!e || e.soll !== x.vorher) { aufbau(); return; }
+        if (!je[e.g]) { je[e.g] = []; gs.push(e.g); }
+        je[e.g].push({ e: e, x: x, off: e.off });
+      }
+      gs.sort(function (a, b) { return a - b; });
+      for (k = 0; k < gs.length; k++) {   // je Quellknoten: Stücke von hinten nach vorn einsetzen (die Offsets davor bleiben gültig)
+        g = gs[k]; var v = K.qu[g], l = je[g].slice().sort(function (a, b) { return b.off - a.off; });
+        for (j = 0; j < l.length; j++) {
+          if (v.substr(l[j].off, l[j].x.vorher.length) !== l[j].x.vorher) { aufbau(); return; }
+          v = v.slice(0, l[j].off) + l[j].x.nachher + v.slice(l[j].off + l[j].x.vorher.length);
+        }
+        liste.push({ g: g, vorher: K.qu[g], nachher: v });
+      }
+      sende({ art: 'quelltexte', q: bearb.q, liste: liste });
+      /* nachführen: Offsets der übrigen Stücke, Werte, Basis; ein leerer Quellknoten fällt beim Neu-Analysieren weg -> Nummern dahinter -1 */
+      var leer = [];
+      for (k = 0; k < gs.length; k++) {
+        g = gs[k];
+        (stuecke[g] || []).forEach(function (t) {
+          var p = herkunft.get(t); if (!p) return; var verschub = 0;
+          je[g].forEach(function (c) { if (c.off < p.off) verschub += c.x.nachher.length - c.x.vorher.length; });
+          p.off += verschub;
+        });
+        je[g].forEach(function (c) { c.e.soll = c.x.nachher; });
+        K.qu[g] = urwert[g] = liste[k].nachher;
+        if (liste[k].nachher === '') leer.push(g);
+      }
+      for (k = ae.length - 1; k >= 0; k--) {
+        x = ae[k];
+        if (x.nachher === '') { bearb.basis.splice(x.i, 1); K.knoten.splice(x.i, 1); } else bearb.basis[x.i] = x.nachher;
+      }
+      leer.sort(function (a, b) { return b - a; }).forEach(function (g0) { umnummern(g0, K.qu); });
+    }
+    function umnummern(g0, qu) {   // Quellknoten g0 gibt es nicht mehr: seine Stücke vergessen, alle g > g0 um eins zurück
+      (stuecke[g0] || []).forEach(function (t) { herkunft.delete(t); });
+      var max = 0; Object.keys(stuecke).forEach(function (k) { if (+k > max) max = +k; });
+      for (var g = g0; g < max; g++) {
+        stuecke[g] = stuecke[g + 1]; urwert[g] = urwert[g + 1]; qu[g] = qu[g + 1];
+        (stuecke[g] || []).forEach(function (t) { var p = herkunft.get(t); if (p) p.g = g; });
+      }
+      delete stuecke[max]; delete urwert[max]; delete qu[max];
     }
     function aufraeumen() {
       if (!bearb) return null;
@@ -231,10 +349,15 @@
       if (OHNE[name(n)]) { sende({ art: 'abgelehnt', q: m.q, grund: 'rohtext' }); return; }
       var ist = werte(n), soll = m.texte || [];
       if (!ist.length) { sende({ art: 'abgelehnt', q: m.q, grund: 'leer' }); return; }
-      if (ist.length !== soll.length || ist.some(function (v, i) { return v !== soll[i]; })) { sende({ art: 'abgelehnt', q: m.q, grund: 'skript' }); return; }
+      var karte = null;
+      if (ist.length !== soll.length || ist.some(function (v, i) { return v !== soll[i]; })) {   // Reihenfolge anders: Probe m9, Weg über die Herkunft
+        karte = herkunftsWeg(n, w, m.quellen);
+        if (!karte) { sende({ art: 'abgelehnt', q: m.q, grund: 'skript' }); return; }
+        n = karte.n; ist = werte(n);
+      }
       if (bearb) beende('neu');
       gewaehlt = n; zeigeMarke(n);
-      bearb = { n: n, q: m.q, basis: ist, zeit: 0, ruhe: 0, vorherCe: n.getAttribute('contenteditable') };
+      bearb = { n: n, q: m.q, basis: ist, zeit: 0, ruhe: 0, vorherCe: n.getAttribute('contenteditable'), karte: karte ? { knoten: texte(n, []), qu: karte.qu } : null };
       n.setAttribute('contenteditable', 'plaintext-only');
       if (n.contentEditable !== 'plaintext-only') n.setAttribute('contenteditable', 'true');   // Browser ohne plaintext-only: Einfügen (paste) und Aufbau-Wächter bleiben die Sperre
       bearb.mo = new MutationObserver(function (ms) {
@@ -287,7 +410,7 @@
       try { var sl = W.getSelection(); if (sl.rangeCount && !sl.isCollapsed) { var r0 = sl.getRangeAt(0); if (n.contains(r0.startContainer) && n.contains(r0.endContainer)) wort = r0.cloneRange(); } } catch (x) { /* ohne Wort */ }
       tastenWeg(warteEnde(), true);
       warte = { q: qVon(n), wort: wort, tasten: [], zu: false, weg: 0, zeit: setTimeout(function () { var w = warte; warte = null; tastenWeg(w, true); }, 3000) };   // lehnt das Werkzeug ab, kommt kein Start: nach 3 s nichts mehr aufhalten
-      sende({ art: 'wunsch', q: qVon(n) });
+      sende({ art: 'wunsch', q: qVon(n), gs: gsVon(n) });
     }, true);
     /* Eingabefelder und bearbeitbare Bereiche der Datei selbst (nicht unser Bearbeiten-Modus): nur ⌘Z/Y bleiben dem Browser, sonst ginge das native Rückgängig verloren; ⌘S/⌘P gehen weiter ans Werkzeug */
     function inFeld(t) {
@@ -514,7 +637,23 @@
         return o;
       }
       case 'tastenweg': return ganz(m.anzahl, 1, 1e4) ? mitQ({ art: 'tastenweg', anzahl: m.anzahl }) : null;   // A5-3
-      case 'wunsch': case 'bearbeitet': case 'ruhe': case 'aufbau': return mitQ({ art: m.art });
+      case 'wunsch': {   // Probe m9: gs = erfasste Quellknoten im Element (für die Werte der Quelle)
+        var w0 = mitQ({ art: 'wunsch' });
+        if (w0 && Array.isArray(m.gs) && m.gs.length <= MAX_KNOTEN) { var gsl = m.gs.filter(function (x) { return ganz(x, 0, 1e6); }); if (gsl.length === m.gs.length) w0.gs = gsl; }
+        return w0;
+      }
+      case 'bearbeitet': case 'ruhe': case 'aufbau': return mitQ({ art: m.art });
+      case 'quelltexte': {   // Probe m9: Änderung je Quellknoten g (Ordnungszahl im ganzen Dokument), g streng aufsteigend
+        if (!Array.isArray(m.liste) || !m.liste.length || m.liste.length > MAX_KNOTEN) return null;
+        var ql = [], qs = 0, qv = -1;
+        for (var jq = 0; jq < m.liste.length; jq++) {
+          var eq = m.liste[jq] || {};
+          if (!ganz(eq.g, qv + 1, 1e6) || typeof eq.vorher !== 'string' || typeof eq.nachher !== 'string' || eq.vorher.length > MAX_TEXT || eq.nachher.length > MAX_TEXT) return null;
+          qs += eq.vorher.length + eq.nachher.length; if (qs > MAX_SUMME) return null;
+          qv = eq.g; ql.push({ g: eq.g, vorher: eq.vorher, nachher: eq.nachher });
+        }
+        return mitQ({ art: 'quelltexte', liste: ql });
+      }
       case 'abgelehnt': return eigen(GRUENDE, m.grund) ? mitQ({ art: 'abgelehnt', grund: m.grund }) : null;
       case 'fertig': return mitQ({ art: 'fertig', grund: kurz(m.grund, 20) });
       case 'text':

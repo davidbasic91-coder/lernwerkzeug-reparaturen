@@ -77,6 +77,17 @@
     return textliste(knoten(a, q), []).map(function (t, i) { var L = ort(t); return { i: i, wert: t.value, s: L ? L.startOffset : null, e: L ? L.endOffset : null }; });
   };
 
+  /* Probe m9: alle Textknoten des Dokuments in Dokumentreihenfolge (gleiche Regel wie die Brücke für das ganze Dokument).
+     g = Ordnungszahl; q/i = Elternelement und Index in dessen Liste (für ersetzeText); q 0 = Elternelement ohne Stelle in der Quelle. */
+  Q.alleTexte = function (a) {
+    var listen = new Map();
+    return textliste(a.doc, []).map(function (t, g) {
+      var p = t.parentNode, q = p && p.lwQ && ort(p) && a.el[p.lwQ - 1] === p ? p.lwQ : 0, i = -1, L = ort(t);   // Formatierungsklon (M2): nicht das Element q
+      if (q) { if (!listen.has(p)) listen.set(p, textliste(p, [])); i = listen.get(p).indexOf(t); }
+      return { g: g, q: q, i: i, wert: t.value, s: L ? L.startOffset : null, e: L ? L.endOffset : null };
+    });
+  };
+
   var cacheText = {}, cacheAttr = {};
   function dekodiereText(atom) {
     if (cacheText.hasOwnProperty(atom)) return cacheText[atom];

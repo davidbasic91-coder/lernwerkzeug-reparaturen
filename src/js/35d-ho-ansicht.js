@@ -439,6 +439,29 @@
     teile.push(a.src.slice(pos));
     return teile.join('');
   }
+  /* Probe m9: wie texteAnwenden, aber jede Änderung nennt ihren Quellknoten über die Ordnungszahl g im ganzen Dokument (LW.hoQuelle.alleTexte) */
+  function quelltexteAnwenden(a, liste) {
+    if (!Array.isArray(liste)) return { fehler: 'ort' };
+    var alle = Q().alleTexte(a), stuecke = [], L = a.src.length;
+    for (var k = 0; k < liste.length; k++) {
+      var x = liste[k], t = x && typeof x.g === 'number' ? alle[x.g] : null;
+      if (!t || !t.q || t.i < 0 || t.s == null) return { fehler: 'skript' };
+      var r = Q().ersetzeText(a, t.q, t.i, x.vorher, x.nachher);
+      if (typeof r !== 'string') return r;
+      if (r === a.src) continue;
+      var ende = r.length - (L - t.e);
+      if (ende < t.s || r.slice(0, t.s) !== a.src.slice(0, t.s) || r.slice(ende) !== a.src.slice(t.e)) return { fehler: 'ort' };
+      stuecke.push({ s: t.s, e: t.e, neu: r.slice(t.s, ende) });
+    }
+    stuecke.sort(function (u, v) { return u.s - v.s; });
+    var teile = [], pos = 0;
+    for (k = 0; k < stuecke.length; k++) {
+      if (stuecke[k].s < pos) return { fehler: 'ort' };
+      teile.push(a.src.slice(pos, stuecke[k].s), stuecke[k].neu); pos = stuecke[k].e;
+    }
+    teile.push(a.src.slice(pos));
+    return teile.join('');
+  }
   function empfange(m) {
     if (!S) return;
     switch (m.art) {
@@ -457,7 +480,7 @@
         if (m.q && !m.von && S.bearbeitet) S.bearbeitet = false;
         LW.melde('ho-wahl', S.wahl);
         break;
-      case 'wunsch': O.bearbeite(m.q); break;
+      case 'wunsch': O.bearbeite(m.q, m.gs); break;
       case 'bearbeitet': S.bearbeitet = true; S.anhang = null; S.bearbQ = m.q; break;
       case 'abgelehnt': S.bearbeitet = false; ui.toast(GRUND_TEXT[m.grund] || 'Das lässt sich hier nicht ändern.', 'hinweis'); break;
       case 'text': {
@@ -480,6 +503,17 @@
           break;
         }
         if (rt !== S.src) O.aendere('Text ändern', rt, { ansicht: { was: 'text', q: m.q }, anhaengen: true });
+        break;
+      }
+      case 'quelltexte': {   // Probe m9: Änderung je Quellknoten g (Herkunft aus der Brücke), ein Schritt
+        if (!S.bearbeitet || m.q !== S.bearbQ) break;
+        var rg = quelltexteAnwenden(S.a, m.liste);
+        if (typeof rg !== 'string') {
+          ui.toast(rg && rg.fehler === 'skript' ? 'Dieser Text kommt vom Skript der Datei. Die Änderung wird nicht gespeichert.' : O.fehlerText(rg), 'hinweis');
+          S.kanal.sende({ art: 'beende' }); ladeAnsicht(m.q);
+          break;
+        }
+        if (rg !== S.src) O.aendere('Text ändern', rg, { ansicht: { was: 'text', q: m.q }, anhaengen: true });
         break;
       }
       case 'aufbau': S.bearbeitet = false; ui.toast(FEHLER_TEXT.aufbau, 'hinweis'); ladeAnsicht(m.q); break;
@@ -520,11 +554,16 @@
     if (q) meldeWahlNeu(q); else meldeWahlNeu(0);
     O.sende({ art: 'markiere', q: q, rollen: !!rollen });
   };
-  O.bearbeite = function (q) {
+  O.bearbeite = function (q, gs) {
     if (!S || !(q >= 1 && q <= S.a.el.length)) return;
     var n = S.a.el[q - 1];
     if (/^(script|style|template|xmp|noscript|iframe|noembed|noframes|plaintext|textarea|title)$/.test(n.tagName)) { ui.toast(GRUND_TEXT.rohtext, 'hinweis'); return; }
-    O.sende({ art: 'bearbeite', q: q, texte: Q().textknoten(S.a, q).map(function (t) { return t.wert; }) });
+    var m = { art: 'bearbeite', q: q, texte: Q().textknoten(S.a, q).map(function (t) { return t.wert; }) };
+    if (Array.isArray(gs) && gs.length) {   // Probe m9: Werte der Quellknoten, die die Brücke im Element erfasst hat
+      var alle = Q().alleTexte(S.a);
+      m.quellen = gs.filter(function (g) { return alle[g] && alle[g].q && alle[g].s != null; }).map(function (g) { return { g: g, wert: alle[g].wert }; });   // nur Knoten, die sich in der Quelle ändern lassen
+    }
+    O.sende(m);
   };
 
   /* ---------- Umbruch (D5, Bauart A) ---------- */
