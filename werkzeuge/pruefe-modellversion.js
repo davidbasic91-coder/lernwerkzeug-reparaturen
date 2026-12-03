@@ -3,7 +3,7 @@
 const { chromium } = require('playwright'); const fs = require('fs');
 const G = '/home/user/lernwerkzeug/werkzeuge/gold/', URL = 'http://127.0.0.1:8791/neu/index.html';
 (async () => {
-  const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }); const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const fehler = []; page.on('pageerror', e => fehler.push(e.message));
   const laden = async (m3) => { await page.goto(URL); await page.waitForFunction(() => window.LW && LW.story && LW.migrationPruefen); await page.addScriptTag({ path: G + 'hilfen-browser.js' }); await page.waitForTimeout(800); if (m3) await page.evaluate(() => { LW.MODELL_V = 3; }); };
   const neuesKettenDoc = () => page.evaluate(async () => {

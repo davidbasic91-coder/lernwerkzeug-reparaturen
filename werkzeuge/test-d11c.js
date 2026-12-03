@@ -3,7 +3,7 @@
    Prüft: #lw-app animiert kein filter; Endzustand der Bewegungen; Konsole leer. Gleiter und Band (width/height) werden nur gemeldet. */
 var pw = require('playwright'), nr = process.argv[2] || 'nachher';
 (async function () {
-  var br = await pw.chromium.launch(), ctx = await br.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), fehler = [], rot = 0;
+  var br = await pw.chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }), ctx = await br.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), fehler = [], rot = 0;
   p.on('pageerror', function (e) { fehler.push(String(e)); }); p.on('console', function (m) { if (m.type() === 'error') fehler.push(m.text()); });
   var url = process.env.LW_URL || 'http://127.0.0.1:8878/neu/index.html'; url += (url.indexOf('?') < 0 ? '?' : '&') + 'glas=voll';
   await p.goto(url); await p.waitForFunction('window.LW && LW.projektPruefen');

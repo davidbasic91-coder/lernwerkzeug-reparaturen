@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
 const PORT = process.argv[2] || '8902';
 const IDS = (process.argv[3] || 'blatt-vektor,blatt-bauhaus,blatt-retro,blatt-80er,blatt-90er,blatt-3d,blatt-liquid,blatt-mandala,blatt-neodeco,blatt-sunburst').split(',');
 (async () => {
-  const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1440, height: 1100 } })).newPage(); const f = [];
+  const b = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }); const p = await (await b.newContext({ viewport: { width: 1440, height: 1100 } })).newPage(); const f = [];
   p.on('pageerror', e => f.push(String(e))); p.on('console', m => { if (m.type() === 'error') f.push(m.text()); });
   await p.goto('http://127.0.0.1:' + PORT + '/neu/index.html');
   await p.waitForFunction(() => window.LW && LW.projektPruefen && LW.blattDesign && LW.wordImport, null, { timeout: 90000 });

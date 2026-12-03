@@ -14,7 +14,7 @@ let ok = 0, fehl = 0;
 function pruefe(name, bed, info) { if (bed) ok++; else fehl++; console.log((bed ? '  ok   ' : '  FEHL ') + name + (info !== undefined && !bed ? '  ' + JSON.stringify(info) : '')); }
 
 (async () => {
-  const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage(); const f = [];
+  const b = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }); const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage(); const f = [];
   p.on('pageerror', e => f.push(String(e))); p.on('console', m => { if (m.type() === 'error') f.push(m.text()); }); p.on('dialog', d => d.accept());
   await p.goto('http://127.0.0.1:' + PORT + '/neu/index.html');
   await p.waitForFunction(() => window.LW && LW.blattDesign && LW.glas && LW.glas.bereiche && LW.glas.bereiche.rechts, null, { timeout: 90000 });

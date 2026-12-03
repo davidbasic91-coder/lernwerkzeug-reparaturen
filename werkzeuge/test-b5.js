@@ -29,7 +29,7 @@ const KUERZEL = /(^|\s)(K6|O2|O|Z|W|S|P|Q|F|G|N|T|E|R|K|L|A|FALL) (Teil|Seite|Au
   });
   pruefe('(c) keine Band-Beschriftung mit «&» in 14c und 14e', bandTexte.length === 0, bandTexte.join(' | '));
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] });
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const fehler = [];
   page.on('pageerror', (e) => fehler.push('pageerror ' + e.message));

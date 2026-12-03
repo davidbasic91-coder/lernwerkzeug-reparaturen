@@ -303,7 +303,7 @@ async function teil3(page) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] });
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
   const fehler = [];
   page.on('console', m => { if (m.type() === 'error') fehler.push(m.text()); });

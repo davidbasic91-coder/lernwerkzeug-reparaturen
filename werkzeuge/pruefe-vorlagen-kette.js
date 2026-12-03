@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 const port = process.argv[2] || 8791;
 (async () => {
-  const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }); const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const fehler = []; page.on('pageerror', e => fehler.push(e.message));
   await page.goto('http://127.0.0.1:' + port + '/neu/index.html'); await page.waitForFunction(() => window.LW && LW.vorlagenpakete && LW.story); await page.waitForTimeout(1200);
   const r = await page.evaluate(async () => {

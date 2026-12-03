@@ -26,7 +26,7 @@ async function lauf(br, dpr, bild) {
   await ctx.close();
 }
 (async function () {
-  var br = await pw.chromium.launch();
+  var br = await pw.chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] });
   await lauf(br, 2, process.argv[2] || null);
   await lauf(br, 1, null);
   await br.close();

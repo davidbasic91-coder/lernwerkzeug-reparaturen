@@ -33,7 +33,7 @@ var med = function (a) { var s = a.slice().sort(function (x, y) { return x - y; 
 var TR = '*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important}svg *{stroke:transparent!important;fill:transparent!important}::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important}';
 
 (async function () {
-  var b = await pw.chromium.launch();
+  var b = await pw.chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] });
   var ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   var p = await ctx.newPage(); var fehler = [];
   p.on('pageerror', function (e) { fehler.push(e.message); });

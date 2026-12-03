@@ -25,7 +25,7 @@ const LP_STUDIO = { meta: { titel: 'Probe Block-Masse LP' }, zonen: [{ id: 'z_te
     { id: 'b_p', art: 'paragraph', props: { text: { absaetze: [{ laeufe: [{ text: 'Ein Text für den Baustein.' }] }] } } }] }] };
 
 async function starte() {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] });
   const page = await browser.newPage({ viewport: { width: 1500, height: 1000 } });
   page.on('pageerror', e => fehler.push('pageerror ' + e.message));
   page.on('console', m => { if (m.type() === 'error') fehler.push('console ' + m.text().slice(0, 200)); });

@@ -216,7 +216,7 @@
     var fs = require('fs'), path = require('path'), { chromium } = require('playwright');
     var url = (process.argv.filter(function (a) { return a.indexOf('--url=') === 0; })[0] || '--url=http://127.0.0.1:8795/neu/index.html').slice(6);
     var dir = path.join(__dirname, 'dokumente'), namen = fs.readdirSync(dir).filter(function (n) { return /\.lernwerk\.json$/.test(n); }).sort(), fehler = 0;
-    var browser = await chromium.launch(), p = await browser.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 }), meldungen = [];
+    var browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }), p = await browser.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 }), meldungen = [];
     p.on('pageerror', function (e) { meldungen.push(String(e)); });
     await p.goto(url); await p.waitForFunction(function () { return window.LW && LW.ablage && LW.projektPruefen; }, null, { timeout: 30000 }); await p.waitForTimeout(1500);
     await p.addScriptTag({ path: path.join(__dirname, 'kennzahlen.js') }); await p.addScriptTag({ path: path.join(__dirname, 'invarianten.js') }); await p.addScriptTag({ path: path.join(__dirname, 'hilfen-browser.js') });

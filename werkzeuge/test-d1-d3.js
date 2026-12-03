@@ -2,7 +2,7 @@
    Aufruf: LW_URL=http://127.0.0.1:PORT/neu/index.html node werkzeuge/test-d1-d3.js [d1|d2|d3|alle] */
 var pw = require('playwright'), teil = process.argv[2] || 'alle';
 (async function () {
-  var br = await pw.chromium.launch(), p = await br.newPage({ viewport: { width: 1440, height: 900 } }), fehler = [], ok = 0, nok = 0;
+  var br = await pw.chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }), p = await br.newPage({ viewport: { width: 1440, height: 900 } }), fehler = [], ok = 0, nok = 0;
   p.on('pageerror', function (e) { fehler.push(String(e)); }); p.on('console', function (m) { if (m.type() === 'error') fehler.push(m.text()); });
   function pruefe(name, wahr, info) { if (wahr) { ok++; console.log('OK   ' + name); } else { nok++; console.log('FAIL ' + name + (info ? '  ' + info : '')); } }
   await p.goto(process.env.LW_URL || 'http://127.0.0.1:8874/neu/index.html');

@@ -18,7 +18,7 @@ const inhalt = page => page.evaluate(() => { const d = LW.zustand.doc, t = []; d
 const schmuck = page => page.evaluate(() => { const d = LW.zustand.doc; return ((d.master && d.master.elemente) || []).filter(r => r.schmuck).map(r => r.schmuck); });
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] });
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
   const fehler = []; page.on('console', m => { if (m.type() === 'error') fehler.push(m.text()); }); page.on('pageerror', e => fehler.push('PAGEERR ' + e.message));
   page.on('dialog', d => d.accept());

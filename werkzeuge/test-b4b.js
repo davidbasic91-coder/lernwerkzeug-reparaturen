@@ -15,7 +15,7 @@ function info() {   // im Browser: wo steht der Fokus?
     dis: e.getAttribute('aria-disabled'), desc: e.getAttribute('aria-description'), popup: e.getAttribute('aria-haspopup'), ti: e.getAttribute('tabindex') };
 }
 (async function () {
-  var br = await pw.chromium.launch(), p = await br.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  var br = await pw.chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }), p = await br.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   var konsole = [];
   p.on('pageerror', function (e) { konsole.push(String(e)); });
   p.on('console', function (m) { if (m.type() === 'error') konsole.push(m.text()); });
