@@ -1,8 +1,8 @@
 /* == 35l-ho-suchen.js: Suchen und Ersetzen im HTML-Original (BAUPLAN Task 4.4, D13) ==
    Besitzer: Craft (Zweig craft-ho-ansicht). Abschnitt «Suchen und ersetzen» oben im Element-Panel (Knopf «Suchen» im Kopf, ⌘F).
    Suchen über LW.hoQuelle.suche (Bereich: nur sichtbarer Text / auch Attribute / auch CSS / ganzer Quelltext; Gross/Klein; ganzes Wort).
-   Ersetzen: im Text je Textknoten über LW.hoQuelle.ersetzeText (Entitäten und U+00A0 ausserhalb bleiben, Hinweis Opus A), in Attributen über
-   setzeAttribut, in CSS und Code über ersetzeBereich. Treffer im Skript (Inhalt von <script>) werden angezeigt, aber nie ersetzt (K1).
+   Ersetzen: im Text je Textknoten über LW.hoQuelle.ersetzeText (Entitäten und U+00A0 ausserhalb bleiben, Hinweis Opus A), in Attributen nur die Treffer-Bytes über
+   ersetzeBereich (Entitäten ausserhalb bleiben; danach wird der neu geparste Wert geprüft), in CSS und Code über ersetzeBereich. Treffer im Skript (Inhalt von <script>) werden angezeigt, aber nie ersetzt (K1).
    «Alle ersetzen» = ein Rückgängig-Schritt: alle Unterschiede werden auf derselben Analyse gebildet und von hinten nach vorn eingesetzt.
    Reine Hilfen (Tests): LW.hoSuchen.{ finde(a, muster, o) -> Treffer[] (mit skript, ort, ausschnitt), ersetze(a, treffer[], durch, muster, o) -> string | { fehler } }. */
 (function () {
@@ -35,10 +35,22 @@
     while (n) { if ((n.tagName === 'section' || n.tagName === 'div') && /(^|\s)page(\s|$)/.test(attr(n, 'class') || '')) return attr(n, 'id') || 'Seite'; n = n.parentNode; }
     return '';
   }
+  var ATTR_VOR = /^[^\t\n\f\r ][^\t\n\f\r =]*[\t\n\f\r ]*=[\t\n\f\r ]*/;   // Name und «=» vor dem Wert (gleiche Regel wie 35b)
+  /* Neuer Text für die Mitte eines Attributwerts: «&» immer; je nach Anführungszeichen das eigene; ohne Anführungszeichen alles, was den Wert beendet */
+  function escAttrTeil(t, quote) {
+    t = String(t).replace(/&/g, '&amp;');
+    if (quote === '"') return t.replace(/"/g, '&quot;');
+    if (quote === "'") return t.replace(/'/g, '&#39;');
+    return t.replace(/[\t\n\f\r "'=<>`]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; });
+  }
   F.finde = function (a, muster, o) {
     o = o || {};
     if (!String(muster)) return [];
-    return Q().suche(a, muster, { gross: !!o.gross, ganzesWort: !!o.ganzesWort, bereich: o.bereich || 'text' }).map(function (h) {
+    var bereich = o.bereich || 'text';
+    return Q().suche(a, muster, { gross: !!o.gross, ganzesWort: !!o.ganzesWort, bereich: bereich }).filter(function (h) {
+      /* «sichtbarer Text»: der Titel der Datei (<title>) steht nicht auf der Seite; nur im ganzen Quelltext zählt er als Text */
+      return !(bereich !== 'alles' && h.art === 'text' && h.q && a.el[h.q - 1].tagName === 'title');
+    }).map(function (h) {
       var vor = a.src.slice(Math.max(0, h.s - 30), h.s), nach = a.src.slice(h.e, h.e + 30);
       return { s: h.s, e: h.e, q: h.q, art: h.art, skript: h.q ? imSkript(a, h.q) : false, seite: h.q ? seiteVon(a, h.q) : '',
         vor: vor.replace(/^[^<>]*>/, '').replace(/\s+/g, ' '), wort: a.src.slice(h.s, h.e), nach: nach.replace(/<[^<>]*$/, '').replace(/\s+/g, ' ') };
@@ -50,7 +62,7 @@
     o = o || {}; durch = String(durch == null ? '' : durch);
     var re = regel(muster, o), patches = [], fehler = null;
     function dazu(neu) { if (typeof neu !== 'string') { fehler = fehler || neu; return; } patches.push(Q().patch(a.src, neu)); }
-    var proKnoten = {}, proAttr = {};
+    var proKnoten = {}, proAttr = {}, erwartet = [];
     liste.forEach(function (h) {
       if (h.skript) return;
       if (h.art === 'text') {
@@ -63,6 +75,9 @@
         Object.keys(la).forEach(function (x) { if (la[x].startOffset <= h.s && h.e <= la[x].endOffset) nm = x; });
         if (!nm) { fehler = fehler || { fehler: 'ort' }; return; }
         var ka = h.q + ':' + nm; (proAttr[ka] = proAttr[ka] || { q: h.q, name: nm, hits: [] }).hits.push(h);
+        var roh = a.src.slice(la[nm].startOffset, la[nm].endOffset), pm = ATTR_VOR.exec(roh);
+        if (!pm) { fehler = fehler || { fehler: 'ort' }; return; }
+        dazu(Q().ersetzeBereich(a, h.s, h.e, escAttrTeil(durch, roh.charAt(pm[0].length))));   // nur die Treffer-Bytes
       } else dazu(Q().ersetzeBereich(a, h.s, h.e, durch));   // css, code: wörtlich
     });
     /* Text je Knoten: im dekodierten Wert dieselben Treffer (in Reihenfolge) ersetzen; nur die gewählten */
@@ -72,7 +87,7 @@
       for (var j = tr.length - 1; j >= 0; j--) if (gewaehlt.indexOf(sAlle[j]) >= 0) aus = aus.slice(0, tr[j][0]) + durch + aus.slice(tr[j][1]);
       return aus;
     }
-    var alleText = F.finde(a, muster, { gross: o.gross, ganzesWort: o.ganzesWort, bereich: 'text' });
+    var alleText = F.finde(a, muster, { gross: o.gross, ganzesWort: o.ganzesWort, bereich: 'alles' }).filter(function (h) { return h.art === 'text'; });   // alle Text-Treffer, auch im <title>
     Object.keys(proKnoten).forEach(function (k) {
       var x = proKnoten[k], imKnoten = alleText.filter(function (h) { return h.q === x.q && x.knoten.s <= h.s && h.s < x.knoten.e; });
       var nachher = ersetzeWert(x.knoten.wert, imKnoten, x.hits.map(function (h) { return h.s; }), imKnoten.map(function (h) { return h.s; }));
@@ -85,21 +100,34 @@
       var imAttr = alleAttr.filter(function (h) { return h.q === x.q && ao.startOffset <= h.s && h.e <= ao.endOffset; });
       var nachher = ersetzeWert(wert, imAttr, x.hits.map(function (h) { return h.s; }), imAttr.map(function (h) { return h.s; }));
       if (nachher === null) { fehler = fehler || { fehler: 'ort' }; return; }
-      dazu(Q().setzeAttribut(a, x.q, x.name, nachher));
+      erwartet.push({ q: x.q, name: x.name, wert: nachher });
     });
     if (fehler) return fehler;
     patches.sort(function (x, y) { return y.start - x.start; });
     for (var i = 1; i < patches.length; i++) if (patches[i].start + patches[i].alt.length > patches[i - 1].start) return { fehler: 'bereich' };
     var src = a.src;
     patches.forEach(function (p) { var r = Q().wendePatch(src, p, false); if (typeof r === 'string') src = r; else fehler = r; });
-    return fehler || src;
+    if (fehler) return fehler;
+    /* Gegenprobe: neu geparst muss jeder geänderte Attributwert dem erwarteten Wert entsprechen (sonst lieber nichts schreiben) */
+    if (erwartet.length) {
+      var b; try { b = Q().analysiere(src); } catch (x) { return { fehler: 'aufbau' }; }
+      if (b.el.length !== a.el.length) return { fehler: 'aufbau' };
+      for (var j = 0; j < erwartet.length; j++) if (attr(b.el[erwartet[j].q - 1], erwartet[j].name) !== erwartet[j].wert) return { fehler: 'aufbau' };
+    }
+    return src;
   };
 
   /* ---------- Abschnitt im Panel ---------- */
   var Z = { offen: false, muster: '', durch: '', gross: false, ganzesWort: false, bereich: 'text', liste: null, aktiv: -1, fokus: false };
   var BEREICHE = [['text', 'nur sichtbarer Text'], ['attribute', 'auch Attribute'], ['css', 'auch CSS'], ['alles', 'ganzer Quelltext']];
   var ART = { text: 'Text', attribut: 'Attribut', css: 'CSS', code: 'Code' };
-  function suche() { var a = O().analyse(); Z.liste = Z.muster ? F.finde(a, Z.muster, Z) : []; Z.a = a; if (Z.aktiv >= Z.liste.length) Z.aktiv = -1; }
+  function schluessel(a) { return [a && a.src, Z.muster, !!Z.gross, !!Z.ganzesWort, Z.bereich || 'text'].join('\u0000'); }
+  function suche() {   // aktiver Treffer gilt nur, solange Quelle, Muster und Optionen gleich sind
+    var a = O().analyse(), k = schluessel(a);
+    Z.liste = Z.muster ? F.finde(a, Z.muster, Z) : []; Z.a = a;
+    if (k !== Z.schluessel || Z.aktiv >= Z.liste.length) Z.aktiv = -1;
+    Z.schluessel = k;
+  }
   function zeichne() { if (LW.hoPanel && LW.hoPanel.abschnitt) LW.hoPanel.abschnitt('suchen', abschnitt, true); }
   function geheZu(i) {
     var h = Z.liste[i]; if (!h) return;
@@ -109,15 +137,20 @@
   }
   function ersetzen(alle) {
     var a = O().analyse();
-    if (Z.a !== a) suche();
+    suche();   // immer neu: mit dem Muster und den Optionen, die jetzt im Formular stehen, auf der aktuellen Quelle
     var ziel = alle ? Z.liste : (Z.aktiv >= 0 ? [Z.liste[Z.aktiv]] : Z.liste.slice(0, 1));
     var nutzbar = ziel.filter(function (h) { return h && !h.skript; });
     if (!nutzbar.length) { ui.toast(ziel.length ? 'Diese Treffer stehen im Skript der Datei und werden nicht ersetzt.' : 'Keine Treffer.', 'hinweis'); return; }
     var r = F.ersetze(a, nutzbar, Z.durch, Z.muster, Z);
     var n = nutzbar.length, ueber = ziel.length - n;
+    var nach = typeof r === 'string' ? nutzbar[nutzbar.length - 1].e + (r.length - a.src.length) : 0;   // Ende der letzten ersetzten Stelle in der neuen Quelle
     if (O().aendere(alle ? 'Alle ersetzen (' + n + ')' : 'Ersetzen', r, { umbruch: true })) {
       ui.toast(n + ' ersetzt' + (ueber ? ', ' + ueber + ' im Skript nicht ersetzt' : '') + '.', 'ok');
-      suche(); zeichne();
+      suche();
+      Z.aktiv = -1;   // der nächste Treffer nach der ersetzten Stelle (die Liste hat sich verschoben)
+      for (var k = 0; k < Z.liste.length; k++) if (Z.liste[k].s >= nach) { Z.aktiv = k; break; }
+      zeichne();
+      if (Z.aktiv >= 0) geheZu(Z.aktiv);
     }
   }
   function abschnitt() {
@@ -154,6 +187,7 @@
     if (Z.fokus) { Z.fokus = false; } else setTimeout(function () { if (document.activeElement === document.body || !document.activeElement) fs.focus(); }, 0);
     return el('section', { class: 'lw-ho-abschnitt', 'aria-label': 'Suchen und ersetzen' }, [el('h3', { text: 'Suchen und ersetzen' })].concat(teile));
   }
+  F.panel = { z: Z, suche: suche, ersetzen: ersetzen };   // Hilfe für Tests (Zustand und Aktionen ohne Oberfläche)
   F.oeffne = function () { if (!O().offen()) return; Z.offen = true; zeichne(); setTimeout(function () { var h = O().huelle(), f = h && h.querySelector('.lw-ho-spalte input[type=search]'); if (f) f.focus(); }, 60); };
 
   LW.an('ho-offen', function (x) {
