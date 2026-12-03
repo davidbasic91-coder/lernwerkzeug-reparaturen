@@ -19,12 +19,13 @@ function bauen(dateien, opt) {
   var log = [], befehle = [];
   var fsA = {
     readFile: function (p) { log.push('read ' + p); if (!(p in map)) return Promise.reject(new Error('ENOENT: ' + p)); var k = opt.kaputtLesen && opt.kaputtLesen(p, log); return Promise.resolve(k ? Buffer.from(k) : Buffer.from(map[p])); },
-    writeFile: function (p, b) { log.push('write ' + p); if (opt.schreibFehler && opt.schreibFehler(p)) return Promise.reject(new Error('EIO')); map[p] = Buffer.from(b); return Promise.resolve(); },
+    writeFile: function (p, b) { log.push('write ' + p); if (opt.schreibFehler && opt.schreibFehler(p)) return Promise.reject(new Error(typeof opt.schreibFehler(p) === 'string' ? opt.schreibFehler(p) : 'EIO')); map[p] = Buffer.from(b); return Promise.resolve(); },
     mkdir: function (p) { log.push('mkdir ' + p); return Promise.resolve(); },
     rename: function (a, b) { log.push('rename ' + a + ' -> ' + b); if (!(a in map)) return Promise.reject(new Error('ENOENT')); map[b] = map[a]; delete map[a]; return Promise.resolve(); },
     rm: function (p) { log.push('rm ' + p); delete map[p]; return Promise.resolve(); },
     exists: function (p) { return Promise.resolve(p in map); }
   };
+  if (opt.mode !== undefined) fsA.stat = function (p) { if (!(p in map)) return Promise.reject(new Error('ENOENT: ' + p)); var m = typeof opt.mode === 'function' ? opt.mode(p) : opt.mode; return Promise.resolve(m === null ? { size: map[p].length } : { size: map[p].length, mode: m }); };
   var D = { fs: fsA, childProcess: { exec: function (cmd) { befehle.push(cmd); return Promise.resolve(opt.osa || { stdout: '', stderr: '', code: 0, signal: null, truncated: false }); } } };
   var LW = { app: { da: function () { return opt.keineApp ? false : true; }, roh: function () { return opt.keineApp ? null : D; }, ordner: { basis: '~/Bau/Lernwerkzeug-Artefakt', ausgabe: '', sicherung: SICH } } };
   var ctx = { console: console, Promise: Promise, JSON: JSON, Array: Array, Object: Object, String: String, Error: Error, Date: Date, Math: Math, Set: Set, Uint8Array: Uint8Array, ArrayBuffer: ArrayBuffer, parseInt: parseInt,
@@ -154,6 +155,40 @@ var PF = '/Users/x/Dok/seite.html';
   await abgelehnt(wk4.H.schreibe(d4, 'neu')); wk4.frei = true;
   await wk4.H.schreibe(d4, 'neu');
   gleich('Sicherung nach Fehlschlag nachgeholt', Object.keys(wk4.map).filter(function (k) { return k.indexOf(SICH + '/') === 0; }).length, 1);
+
+  /* ---- Befund 1: schreibgeschützte Datei (kein Schreibbit) wird abgelehnt ---- */
+  var wsg = bauen({ [PF]: ORIG }, { mode: 0o100444 });
+  var dsg = { dateiPfad: PF, dateiSha: sha(ORIG), dateiBom: false };
+  var esg = await abgelehnt(wsg.H.schreibe(dsg, 'neu'));
+  pruefe('schreibgeschützt: Code schreibgeschuetzt', esg instanceof Error && esg.code === 'schreibgeschuetzt');
+  gleich('schreibgeschützt: Text', esg && esg.message, 'Die Datei ist schreibgeschützt. Gespeichert wurde nichts. Hebe den Schutz im Finder auf (Informationen → Freigabe & Zugriffsrechte) oder speichere eine Kopie.');
+  pruefe('schreibgeschützt: Original unverändert, keine Sicherung, kein Temp, kein Schreibaufruf', bytesGleich(wsg.map[PF], ORIG) && Object.keys(wsg.map).length === 1 && wsg.log.every(function (l) { return !/^(write|rename|rm|mkdir)/.test(l); }) && dsg.dateiSha === sha(ORIG));
+  var wsg2 = bauen({ [PF]: ORIG }, { mode: 0o100644 });
+  await wsg2.H.schreibe({ dateiPfad: PF, dateiSha: sha(ORIG), dateiBom: false }, 'neu');
+  pruefe('mode 644: wird geschrieben', bytesGleich(wsg2.map[PF], Buffer.from('neu')));
+  var wsg3 = bauen({ [PF]: ORIG }, { mode: null });
+  await wsg3.H.schreibe({ dateiPfad: PF, dateiSha: sha(ORIG), dateiBom: false }, 'neu');
+  pruefe('stat ohne mode: weiter wie bisher', bytesGleich(wsg3.map[PF], Buffer.from('neu')));
+
+  /* ---- Befund 2: Ordner nicht beschreibbar ---- */
+  var wog = bauen({ [PF]: ORIG }, { schreibFehler: function (p) { return /\.lw-tmp$/.test(p) ? 'EACCES: permission denied, open ' + p : false; } });
+  var dog = { dateiPfad: PF, dateiSha: sha(ORIG), dateiBom: false };
+  var eog = await abgelehnt(wog.H.schreibe(dog, 'neu'));
+  pruefe('Ordner gesperrt: Code ordner-gesperrt', eog instanceof Error && eog.code === 'ordner-gesperrt');
+  gleich('Ordner gesperrt: Text', eog && eog.message, 'In diesem Ordner darf das Werkzeug nicht schreiben (Dok). Gespeichert wurde nichts.');
+  pruefe('Ordner gesperrt: detail behält rohe Meldung', eog && /^EACCES/.test(eog.detail || ''));
+  pruefe('Ordner gesperrt: Original unberührt, kein Temp, dateiSha gleich', bytesGleich(wog.map[PF], ORIG) && !('/Users/x/Dok/.seite.html.lw-tmp' in wog.map) && dog.dateiSha === sha(ORIG));
+
+  /* ---- Befund 3: Sicherung gilt erst nach gelungenem Speichern ---- */
+  pruefe('Ordner gesperrt: eben angelegte Sicherung wieder gelöscht', Object.keys(wog.map).filter(function (k) { return k.indexOf(SICH + '/') === 0; }).length === 0);
+  var wsi = bauen({ [PF]: ORIG }, { schreibFehler: function (p) { return /\.lw-tmp$/.test(p) && !wsi.frei; } });
+  var dsi = { dateiPfad: PF, dateiSha: sha(ORIG), dateiBom: false };
+  await abgelehnt(wsi.H.schreibe(dsi, 'neu')); wsi.frei = true;
+  await wsi.H.schreibe(dsi, 'neu');
+  gleich('nach Fehlschlag und Erfolg genau eine Sicherung, mit Originalbytes', Object.keys(wsi.map).filter(function (k) { return k.indexOf(SICH + '/') === 0; }).map(function (k) { return bytesGleich(wsi.map[k], ORIG); }), [true]);
+  var wsk = bauen({ [PF]: ORIG }, { kaputtLesen: function (p) { return /\.lw-tmp$/.test(p) ? Buffer.from('kaputt') : undefined; } });
+  await abgelehnt(wsk.H.schreibe({ dateiPfad: PF, dateiSha: sha(ORIG), dateiBom: false }, 'neu'));
+  pruefe('Temp kaputt: Sicherung gelöscht, nur Original bleibt', Object.keys(wsk.map).length === 1);
 
   /* ---- osascript ---- */
   var wo = bauen({}, { osa: { stdout: '/Users/x/Dok/a b.html\n', stderr: '', code: 0, signal: null, truncated: false } });

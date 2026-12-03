@@ -245,6 +245,7 @@
         var d = LW.zustand.doc, m = [e('Als PDF speichern', 'export.pdf')];
         if (!d || d.art === 'dokument') m.push(e('Als Broschüre speichern', 'export.broschuere'));
         if (LW.befehle['export.pdf-doppelseiten'] && d && d.bogen) m.push(e('Als Doppelseiten speichern (PDF)', 'export.pdf-doppelseiten'));
+        if (LW.befehle['ho.pdf-felder'] && d && d.art === 'htmloriginal') m.push(e('PDF mit Feldern speichern', 'ho.pdf-felder'));   // HTML-Original (35m)
         if (LW.befehle['export.pdf-formular']) m.push(e('Ausfüllbares PDF für Lernende speichern', 'export.pdf-formular'));
         if (LW.befehle['pdfwerkstatt.zeigen']) m.push(e('PDF-Werkstatt …', 'pdfwerkstatt.zeigen'));   // aus «Ansicht» hierher (Entscheid David)
         m.push('trenner');

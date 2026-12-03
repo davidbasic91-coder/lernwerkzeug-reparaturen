@@ -724,6 +724,7 @@
 
   /* ---------- Tastenkürzel ---------- */
   function beiTaste(e) {
+    if (e.defaultPrevented) return;   // schon erledigt (z. B. HTML-Original 35d in der Einfangphase): nicht ein zweites Mal rückgängig/speichern
     var mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
     if (mod && k === 'k') { e.preventDefault(); LW.fuehreAus('befehlsfeld'); return; }
     if (ui.dialogOffen()) return;

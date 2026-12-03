@@ -34,7 +34,8 @@
     if (info.bom) utf = utf.slice(1);
     info.zeichensatz = 'utf-8';
     if (utf.indexOf('\ufffd') < 0) return utf;
-    try { var w = new TextDecoder('windows-1252').decode(bytes); info.zeichensatz = 'windows-1252'; return w; } catch (e) { return utf; }
+    /* Prüfliste Nr. 18: der BOM darf nicht als «ï»¿» in den Text (sonst doppelt beim Speichern) */
+    try { var w = new TextDecoder('windows-1252').decode(info.bom ? bytes.subarray(3) : bytes); info.zeichensatz = 'windows-1252'; return w; } catch (e) { return utf; }
   };
   function pruefeKopf(bytes) {
     if (!bytes || !bytes.length) throw fehler('Die Datei ist leer.');
@@ -749,9 +750,14 @@
           start();
           if (w === 'htmloriginal' && LW.hoOriginal.amOrtMoeglich && LW.hoOriginal.amOrtMoeglich()) {   // Mac-App (D4): Datei am Ort, nochmals im System-Dialog wählen
             ui.toast('Wähle «' + f.name + '» jetzt noch einmal, damit «Speichern» die Datei am Ort ersetzen kann.', 'hinweis');
+            var alsKopie = function () { return LW.hoOriginal.ausText(text, f.name, { bom: info.bom, zeichensatz: info.zeichensatz }).then(function () { if (fort) fort.fertig('HTML-Original als Kopie im Werkzeug geöffnet: ' + f.name, 'ok'); return null; }); };
             return LW.hoOriginal.oeffneAmOrt().then(function (r) {
               if (r) { if (fort) fort.fertig('HTML-Original geöffnet: ' + f.name, 'ok'); return null; }
-              return LW.hoOriginal.ausText(text, f.name, { bom: info.bom, zeichensatz: info.zeichensatz }).then(function () { if (fort) fort.fertig('HTML-Original als Kopie im Werkzeug geöffnet: ' + f.name, 'ok'); return null; });
+              return alsKopie();
+            }, function (e) {
+              if (!e || e.code !== 'kein-utf8') throw e;   // Prüfliste Nr. 19: nicht UTF-8 → am Ort nicht (nichts verfälschen), aber als Kopie wie im Browser
+              ui.toast('Die Datei ist nicht UTF-8. Sie wird als Kopie im Werkzeug geöffnet; die Datei am Ort bleibt unverändert.', 'hinweis');
+              return alsKopie();
             });
           }
           if (w === 'htmloriginal') return LW.hoOriginal.ausText(text, f.name, { bom: info.bom, zeichensatz: info.zeichensatz }).then(function () { if (fort) fort.fertig('HTML-Original geöffnet: ' + f.name, 'ok'); else ui.toast('HTML-Original geöffnet.', 'ok'); return null; });
