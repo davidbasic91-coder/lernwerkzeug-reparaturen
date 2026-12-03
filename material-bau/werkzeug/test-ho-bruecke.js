@@ -257,6 +257,10 @@ r6 = taste(w1, dv, 'z');
 pruefe('F3 ⌘Z auf normalem Element: abgefangen und ans Werkzeug', r6.e.verhindert && r6.gesendet.length === 1 && r6.gesendet[0].art === 'taste' && r6.gesendet[0].taste === 'z');
 r6 = taste(w1, dv, 'p', { isTrusted: false });
 pruefe('F4 (K3) vom Skript der Datei ausgelöste (untrusted) Taste: ohne Wirkung', !r6.e.verhindert && !r6.gesendet.length);
+/* Browser-Befund: Werkzeug wählt ein Element ohne Gegenstück in der Ansicht (<style>, <script>, <head>) -> Antwort q 0 MIT von, damit 35d die Wahl aus der Quelle behält */
+var rv = JSON.parse(JSON.stringify(w1.an({ art: 'markiere', q: 77 })));
+gleich('F0 markiere ohne Gegenstück: wahl q 0 mit von', rv.filter(function (m) { return m.art === 'wahl'; }).map(function (m) { return [m.q, m.von === true]; }), [[0, true]]);
+gleich('F0 Prüfung lässt von bei q 0 durch', pr({ art: 'wahl', q: 0, kette: [], von: true }), { art: 'wahl', q: 0, kette: [], von: true });
 /* Bearbeiten */
 var rb = w1.an({ art: 'bearbeite', q: 1, texte: ['Hallo '] });
 gleich('F5 bearbeite: Antwort bearbeitet', rb.map(function (m) { return m.art; }), ['bearbeitet']);

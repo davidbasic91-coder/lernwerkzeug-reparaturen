@@ -167,7 +167,7 @@
     }
     function waehle(n, von) {
       gewaehlt = n; zeigeMarke(n);
-      sende(n ? info(n, von) : { art: 'wahl', q: 0, kette: [] });
+      sende(n ? info(n, von) : von ? { art: 'wahl', q: 0, kette: [], von: true } : { art: 'wahl', q: 0, kette: [] });   // von ohne Gegenstück (style, script, head): 35d behält die Wahl aus der Quelle
     }
     function rolleZu(ziel) {
       try { ziel = decodeURIComponent(ziel); } catch (e) { /* roh */ }

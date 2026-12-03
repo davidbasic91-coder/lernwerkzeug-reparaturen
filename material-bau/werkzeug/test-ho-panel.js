@@ -100,6 +100,7 @@ function umgebung(mitCss, echtesCss) {
   var runter = H.schiebe(a, h2, 'runter');
   pruefe('A5 Verschieben nach unten: h2 hinter den nächsten Absatz', typeof runter === 'string' && runter.indexOf('<h2>Woher') > runter.indexOf('Regen fällt') && runter.length === src.length);
   pruefe('A5 erstes Kind nach oben: Fehler', !!(H.schiebe(a, f2, 'hoch').fehler));
+  gleich('A5b (Browser-Befund) Stelle nach dem Verschieben: Start des h2 in der neuen Quelle', [H.schiebeStelle && H.schiebeStelle(a, h2, 'hoch'), H.schiebeStelle && H.schiebeStelle(a, h2, 'runter')], [hoch.indexOf('<h2>Woher'), runter.indexOf('<h2>Woher')]);
   gleich('A6 Zeile', [H.zeile('a\nb\nc', 0), H.zeile('a\nb\nc', 2), H.zeile('a\nb\nc', 4)], [1, 2, 3]);
   gleich('A7 Ziel für neue Regel: Klasse, sonst id, sonst Tag', [H.stilZiel(a, p1), H.stilZiel(a, qVon('section', 2)), H.stilZiel(a, qVon('ul'))], ['.ww-p', '.page', 'ul']);
   gleich('A8 Wert mit !important', H.regelWert({ wert: 'red', wichtig: true }), 'red !important');
@@ -207,6 +208,20 @@ function umgebung(mitCss, echtesCss) {
   gleich('C15 Gewählt bleibt das Elternelement', O4.wahl() && O4.wahl().q, elternQ4);
   O4.rueckgaengig(); await warte(60);
   gleich('C15 Rückgängig stellt die Quelle her', O4.quelle(), vorLoesch);
+  /* Browser-Befund: nach «Nach oben»/«Nach unten» bleibt das verschobene Element gewählt (zweimal verschieben geht) */
+  for (var vi = 0, vs = [['Nach oben', 'hoch'], ['Nach unten', 'runter']]; vi < vs.length; vi++) {
+    w4.rahmen({ art: 'wahl', q: qh, tag: 'h2', kette: [qh], text: 'x', anzahl: 1, rechteck: {} }); await warte(60);
+    sp4 = w4.ctx.document.body.querySelector('.lw-ho-spalte');
+    var vorV = O4.quelle(), nV = w4.gesendet.length;
+    klick(sp4, vs[vi][0]); await warte(60);
+    w4.rahmen({ art: 'bereit', seiten: 0, hoehe: 0 }); await warte(30);
+    var aV = O4.analyse(), qV = 0; aV.el.forEach(function (n, i) { if (!qV && n.tagName === 'h2') qV = i + 1; });
+    var mkV = w4.gesendet.slice(nV).filter(function (m) { return m.art === 'markiere'; }).pop();
+    pruefe('C18 ' + vs[vi][0] + ': Quelle geändert', O4.quelle() !== vorV);
+    gleich('C18 ' + vs[vi][0] + ': die Ansicht markiert danach das verschobene h2', mkV && mkV.q, qV);
+    O4.rueckgaengig(); await warte(60);
+    gleich('C18 ' + vs[vi][0] + ': Rückgängig stellt die Quelle her', O4.quelle(), vorV);
+  }
   /* Nr. 16: zwei Aktionen hintereinander ohne Neuzeichnen: zweite arbeitet auf der neuen Quelle */
   w4.rahmen({ art: 'wahl', q: qh, tag: 'h2', kette: [qh], text: 'x', anzahl: 1, rechteck: {} }); await warte(60);
   sp4 = w4.ctx.document.body.querySelector('.lw-ho-spalte');

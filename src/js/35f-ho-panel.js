@@ -57,6 +57,13 @@
     if (!z) return { fehler: 'ort' };
     return Q().verschiebe(a, q, z, richtung === 'hoch' ? 'vor' : 'nach');
   };
+  /* Start des verschobenen Elements in der neuen Quelle (wie Q.verschiebe: 'hoch' landet am Start des Nachbarn, 'runter' endet am Ende des Nachbarn) */
+  P.schiebeStelle = function (a, q, richtung) {
+    var z = P.nachbar(a, q, richtung === 'hoch' ? 'vor' : 'nach');
+    if (!z) return null;
+    var zs = knoten(a, z).sourceCodeLocation.startOffset;
+    return richtung === 'hoch' ? zs : zs + Q().ausschnitt(a, z).length - Q().ausschnitt(a, q).length;
+  };
   P.zeile = function (src, pos) { var n = 1; for (var i = src.indexOf('\n'); i >= 0 && i < pos; i = src.indexOf('\n', i + 1)) n++; return n; };
   P.stilZiel = function (a, q) {   // Selektor für «Neue Regel»: erste Klasse, sonst id, sonst Tag
     var n = knoten(a, q); if (!n) return '';
@@ -176,8 +183,8 @@
     teile.push(liste);
     var kn = [knopf('Text bearbeiten', function () { O().bearbeite(q); }, 'stift'),
       knopf('Duplizieren', function () { var a = frisch(q, tag); if (!a) return; var s = Q().ausschnitt(a, q).length; aendere('Duplizieren', P.dupliziere(a, q), { waehle: knoten(a, q).sourceCodeLocation.startOffset + s, umbruch: true }); }, 'kopie'),
-      knopf('Nach oben', function () { var a = frisch(q, tag); if (a) aendere('Verschieben', P.schiebe(a, q, 'hoch'), { umbruch: true }); }, 'hoch'),
-      knopf('Nach unten', function () { var a = frisch(q, tag); if (a) aendere('Verschieben', P.schiebe(a, q, 'runter'), { umbruch: true }); }, 'runter'),
+      knopf('Nach oben', function () { var a = frisch(q, tag); if (a) aendere('Verschieben', P.schiebe(a, q, 'hoch'), { waehle: P.schiebeStelle(a, q, 'hoch'), umbruch: true }); }, 'hoch'),
+      knopf('Nach unten', function () { var a = frisch(q, tag); if (a) aendere('Verschieben', P.schiebe(a, q, 'runter'), { waehle: P.schiebeStelle(a, q, 'runter'), umbruch: true }); }, 'runter'),
       knopf('Löschen', function () {
         var a = frisch(q, tag); if (!a) return;
         var e = elternQ(a, q), opt = { umbruch: true };
