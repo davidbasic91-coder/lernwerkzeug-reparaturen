@@ -135,6 +135,8 @@
     if (String(vorher) !== t.value) return { fehler: 'skript' };           // Text kam vom Skript, nicht aus der Datei (K1)
     if (!ort(t)) return { fehler: 'skript' };
     vorher = String(vorher); nachher = String(nachher);
+    /* Text direkt unter head/html: nur Leerraum. Sichtbarer Text dort wandert neu geparst in den body (und head-Kinder danach mit) */
+    if (t.parentNode && (t.parentNode.tagName === 'head' || t.parentNode.tagName === 'html') && !/^[\t\n\f\r ]*$/.test(nachher)) return { fehler: 'aufbau' };
     if (vorher === nachher) return a.src;
     var v = 0, h = 0, m = Math.min(vorher.length, nachher.length);
     while (v < m && vorher.charCodeAt(v) === nachher.charCodeAt(v)) v++;
