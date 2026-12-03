@@ -76,7 +76,12 @@ pruefe('D8 Bytes ausserhalb unverändert', (function () { var p = Q.patch(src, t
   a2.el.forEach(function (n, i) { if (n.tagName === t) q2 = i + 1; });
   pruefe('E0 Element «' + t + '» gefunden', q2 > 0);
   ['anfang', 'ende'].forEach(function (wo) { gleich('E1 ' + t + ': ' + wo + ' darin gesperrt', (K.setze(a2, q2, h, wo) || {}).fehler, 'rohtext'); });
-  ['vor', 'nach'].forEach(function (wo) { pruefe('E1 ' + t + ': ' + wo + ' geht', typeof K.setze(a2, q2, h, wo).src === 'string'); });
+  ['vor', 'nach'].forEach(function (wo) {
+    if (t === 'option') {   // A3-4b: neben <option> nur Optionen/Gruppen
+      gleich('E1 option: ' + wo + ' mit Absatz abgelehnt (auswahl)', (K.setze(a2, q2, h, wo) || {}).fehler, 'auswahl');
+      pruefe('E1 option: ' + wo + ' mit <option> geht', typeof K.setze(a2, q2, '<option>b</option>', wo).src === 'string');
+    } else pruefe('E1 ' + t + ': ' + wo + ' geht', typeof K.setze(a2, q2, h, wo).src === 'string');
+  });
 });
 (function () {
   var a2 = Q.analysiere('<body><svg><title>t</title></svg><div>x</div></body>'), q2 = 0;
@@ -122,5 +127,16 @@ pruefe('F3 Einfügefeld ist ein Textfeld (textarea), kein contenteditable', (fun
   gleich('G1 nurAussen div', K.nurAussen(von('<body><div>x</div></body>', 'div')), '');
   gleich('G1 nurAussen svg-title', K.nurAussen(von('<body><svg><title>t</title></svg></body>', 'title')), '');
 })();
+/* A3-4b: vor/nach <option>/<optgroup> nur, was dort gültig ist (in <select>: option, optgroup; in <optgroup>: option) */
+var srcO = '<html><body><select name="s"><option>A</option><optgroup label="G"><option>B</option></optgroup></select></body></html>', aO = Q.analysiere(srcO);
+function qO(tag, nr) { var k = 0; for (var i = 0; i < aO.el.length; i++) if (aO.el[i].tagName === tag && k++ === (nr || 0)) return i + 1; return 0; }
+var optA = qO('option'), grp = qO('optgroup'), optB = qO('option', 1);
+pruefe('O1 Absatz nach <option> in <select>: abgelehnt', !!K.setze(aO, optA, K.html('p', {}), 'nach').fehler);
+pruefe('O1 Tabelle vor <optgroup>: abgelehnt', !!K.setze(aO, grp, K.html('table', { zeilen: 1, spalten: 1 }), 'vor').fehler);
+pruefe('O1 Trennlinie nach <option> in <optgroup>: abgelehnt', !!K.setze(aO, optB, K.html('hr', {}), 'nach').fehler);
+pruefe('O2 <option> nach <option>: erlaubt', typeof K.setze(aO, optA, '<option>Neu</option>', 'nach').src === 'string');
+pruefe('O2 <optgroup> vor <optgroup> in <select>: erlaubt', typeof K.setze(aO, grp, '<optgroup label="H"><option>C</option></optgroup>', 'vor').src === 'string');
+pruefe('O3 <optgroup> nach <option> IN <optgroup>: abgelehnt (keine verschachtelten Gruppen)', !!K.setze(aO, optB, '<optgroup label="H"></optgroup>', 'nach').fehler);
+pruefe('O3 Text neben <option>: abgelehnt', !!K.setze(aO, optA, 'Hallo', 'nach').fehler);
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 process.exit(fehler ? 1 : 0);
