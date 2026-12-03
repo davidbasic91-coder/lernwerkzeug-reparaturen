@@ -970,12 +970,18 @@
 
   /* ---------- Druckregel, Ebenen, Fassung, Animation, Übergang, Tabstopps, Umfluss (Reviewer-Liste und Davids vier Punkte) ---------- */
   /* Stilblock im head verschiebt die Nummern der Elemente danach um 1: Wahl mitnehmen */
+  function wahlNachStil(a, art, neu) {   // opt für schreibe: Wahl auf dasselbe Element, auch wenn ein neuer Stilblock die Nummern verschiebt
+    var w = O().wahl(); if (!w || !w.q || typeof neu !== 'string') return undefined;
+    var plus = !R.hatStil(a, art) && neu.indexOf('data-lw-stil="' + art + '"') >= 0 ? 1 : 0; if (!plus) return undefined;
+    try { return { waehle: Q().analysiere(neu).el[w.q + plus - 1].sourceCodeLocation.startOffset }; } catch (e) { return undefined; }
+  }
+  B.wahlNachStil = wahlNachStil;
   function mitObjektenStil(titel, art, fn) { return objekte().then(function (z) { if (z.fehler) return schreibe(titel, z); var neu = fn(z.a, z.qs), w = O().wahl(); var plus = !R.istFehler(neu) && !R.hatStil(z.a, art) && typeof neu === 'string' && neu.indexOf('data-lw-stil="' + art + '"') >= 0 ? 1 : 0; var st; if (plus && w && w.q) { try { st = Q().analysiere(neu).el[w.q + plus - 1].sourceCodeLocation.startOffset; } catch (e) { st = null; } } return schreibe(titel, neu, st != null ? { waehle: st } : undefined); }); }
   def('objekt.nicht-drucken', wahlGrund, function () { return mitObjektenStil('Nicht drucken', 'druck', function (a, qs) { var alle = qs.every(function (q) { return R.attr(a, q, R.MARKER.nichtDrucken) != null; }); return R.attrsMitStil(a, qs, R.MARKER.nichtDrucken, alle ? null : '', 'druck'); }); },
     { gedrueckt: function () { var a = O().analyse(), w = O().wahl(); return !!(w && w.q && R.attr(a, w.q, R.MARKER.nichtDrucken) != null); } });
   function hatEbenen() { return R.ebenenNamen(O().analyse()).length ? true : 'Die Datei hat noch keine Ebenen (data-lw-ebene). «Neue Ebene» legt eine an.'; }
   function ebeneWaehlen(titel, fn) { var a = O().analyse(); menuBei(document.activeElement, R.ebenenNamen(a).map(function (n) { return { text: n + ' (' + R.inEbene(a, n).length + ')', aktion: function () { fn(n); } }; }), titel); return true; }
-  function ebeneAlle(titel, name, fn) { var a = O().analyse(); return schreibe(titel, fn(a, R.inEbene(a, name)), { ansicht: 'struktur' }); }
+  function ebeneAlle(titel, name, fn) { var a = O().analyse(), neu = fn(a, R.inEbene(a, name)), o = wahlNachStil(a, 'druck', neu) || {}; o.ansicht = 'struktur'; return schreibe(titel, neu, o); }
   def('ebene.neu', wahlGrund, function () { return ui.eingabe('Neue Ebene', 'Name der Ebene (gilt für das gewählte Element)', 'Ebene ' + (R.ebenenNamen(O().analyse()).length + 1), 'Anlegen').then(function (v) { if (!v || !v.trim()) return false; return mitObjekten('Neue Ebene', function (a, qs) { return R.attrs(a, qs, R.MARKER.ebene, v.trim()); }); }); });
   def('ebene.auswahl-hierher', function () { var h = hatEbenen(); return h === true ? wahlGrund() : h; }, function () { return ebeneWaehlen('Auswahl auf Ebene', function (n) { mitObjekten('Auf Ebene ' + n, function (a, qs) { return R.attrs(a, qs, R.MARKER.ebene, n); }); }); });
   def('ebene.umbenennen', hatEbenen, function () { return ebeneWaehlen('Ebene umbenennen', function (n) { ui.eingabe('Ebene umbenennen', 'Neuer Name', n, 'Umbenennen').then(function (v) { if (v && v.trim() && v.trim() !== n) ebeneAlle('Ebene umbenennen', n, function (a, qs) { return R.attrs(a, qs, R.MARKER.ebene, v.trim()); }); }); }); });
@@ -1045,7 +1051,7 @@
   function sprungListe(titel, nurIntern) { return function () { var a = O().analyse(), l = []; a.el.forEach(function (n, i) { var h = n.tagName === 'a' && R.attr(a, i + 1, 'href'); if (h && (!nurIntern || h.charAt(0) === '#')) l.push({ text: h.slice(0, 60), aktion: function () { O().waehle(i + 1); } }); }); if (!l.length) { toast('Keine ' + titel + ' in der Datei.'); return false; } menuBei(document.activeElement, l, titel); return true; }; }
   def('verweise.zeigen', function () { return true; }, sprungListe('Verweise', false));
   def('spruenge.zeigen', function () { return true; }, sprungListe('Sprünge', true));
-  def('seite.wasserzeichen', seiteGrund, function () { return ui.eingabe('Wasserzeichen', 'Text (leer = entfernen)', 'ENTWURF', 'Setzen').then(function (v) { if (v === null || v === undefined) return false; var a = O().analyse(), p = R.seiteVon(a, O().wahl().q); v = String(v).trim(); return schreibe('Wasserzeichen', v ? R.attrsMitStil(a, [p], 'data-lw-wasserzeichen', v, 'wasserzeichen') : R.attrs(a, [p], 'data-lw-wasserzeichen', null)); }); });
+  def('seite.wasserzeichen', seiteGrund, function () { return ui.eingabe('Wasserzeichen', 'Text (leer = entfernen)', 'ENTWURF', 'Setzen').then(function (v) { if (v === null || v === undefined) return false; var a = O().analyse(), p = R.seiteVon(a, O().wahl().q); v = String(v).trim(); var neu = v ? R.attrsMitStil(a, [p], 'data-lw-wasserzeichen', v, 'wasserzeichen') : R.attrs(a, [p], 'data-lw-wasserzeichen', null); return schreibe('Wasserzeichen', neu, wahlNachStil(a, 'wasserzeichen', neu)); }); });
   [['oben', 'top'], ['zentrum', 'middle'], ['unten', 'bottom']].forEach(function (x) { def('ausrichten.' + x[0], wahlGrund, function () { return mitObjekten('Vertikal ausrichten', function (a, qs) { return R.stilUm(a, qs, 'vertical-align', x[1]); }); }); });
 
   /* ---------- Gründe für alles, was (noch) nicht gebaut ist ---------- */
