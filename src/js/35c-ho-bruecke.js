@@ -159,6 +159,9 @@
     }
 
     var gewaehlt = null, bearb = null, punkt = null;
+    /* Zusatz 8: zwischen Doppelklick und Start des Bearbeitens (Weg übers Werkzeug) das markierte Wort merken und Tasten puffern */
+    var warte = null;   // { q, wort: Range|null, tasten: [], zeit }
+    function warteEnde() { var w = warte; warte = null; if (w) clearTimeout(w.zeit); return w; }
     function info(n, von) {
       var q = qVon(n), r = n.getBoundingClientRect(), kette = [];
       for (var p = n; p && p.nodeType === 1; p = p.parentNode) { var x = qVon(p); if (x) kette.unshift(x); }
@@ -217,6 +220,7 @@
       bearb.ruhe = setTimeout(function () { if (bearb) { var q = bearb.q; flush(); sende({ art: 'ruhe', q: q }); } }, 1000);
     }
     function bearbeite(m) {
+      var w = warteEnde(); if (w && w.q !== m.q) w = null;
       var liste = alle(m.q);
       if (liste.length !== 1) { sende({ art: 'abgelehnt', q: m.q, grund: liste.length ? 'kopie' : 'fehlt' }); return; }
       var n = liste[0];
@@ -240,12 +244,20 @@
       bearb.weg.observe(D.documentElement, { childList: true, subtree: true });
       try {
         n.focus();
-        var sel = W.getSelection(), r = punkt && D.caretRangeFromPoint ? D.caretRangeFromPoint(punkt.x, punkt.y) : null;
+        var sel = W.getSelection(), wort = w && w.wort && n.contains(w.wort.startContainer) && n.contains(w.wort.endContainer) ? w.wort : null;
+        var r = wort || (punkt && D.caretRangeFromPoint ? D.caretRangeFromPoint(punkt.x, punkt.y) : null);
         if (!r || !n.contains(r.startContainer)) { r = D.createRange(); r.selectNodeContents(n); r.collapse(false); }
         sel.removeAllRanges(); sel.addRange(r);
+        /* Doppelklick ohne Wortauswahl des Browsers (z. B. user-select: none in der Datei): das Wort an der Stelle selbst markieren */
+        if (w && !wort && sel.modify) { sel.modify('move', 'backward', 'word'); sel.modify('extend', 'forward', 'word'); if (!sel.rangeCount || !n.contains(sel.getRangeAt(0).endContainer)) { sel.removeAllRanges(); sel.addRange(r); } }
       } catch (e) { /* Cursor bleibt, wo der Browser ihn setzt */ }
       punkt = null;
       sende({ art: 'bearbeitet', q: m.q });
+      if (w) w.tasten.forEach(function (k) {   // aufgehaltene Tasten jetzt eintippen (ersetzt das markierte Wort)
+        if (k === 'Backspace') D.execCommand('delete', false, null);
+        else if (k === 'Delete') D.execCommand('forwardDelete', false, null);
+        else D.execCommand('insertText', false, k);
+      });
     }
 
     /* ---------- Ereignisse der Seite (nur echte Eingaben, keine vom Skript der Datei ausgelösten) ---------- */
@@ -266,6 +278,10 @@
       var n = gestempelt(e.target);
       if (!n) return;
       gewaehlt = n; punkt = { x: e.clientX, y: e.clientY };
+      var wort = null;
+      try { var sl = W.getSelection(); if (sl.rangeCount && !sl.isCollapsed) { var r0 = sl.getRangeAt(0); if (n.contains(r0.startContainer) && n.contains(r0.endContainer)) wort = r0.cloneRange(); } } catch (x) { /* ohne Wort */ }
+      warteEnde();
+      warte = { q: qVon(n), wort: wort, tasten: [], zeit: setTimeout(function () { warte = null; }, 3000) };   // lehnt das Werkzeug ab, kommt kein Start: nach 3 s nichts mehr aufhalten
       sende({ art: 'wunsch', q: qVon(n) });
     }, true);
     /* Eingabefelder und bearbeitbare Bereiche der Datei selbst (nicht unser Bearbeiten-Modus): nur ⌘Z/Y bleiben dem Browser, sonst ginge das native Rückgängig verloren; ⌘S/⌘P gehen weiter ans Werkzeug */
@@ -282,6 +298,13 @@
         if (bearb && (k === 'z' || k === 'y')) beende('taste'); else if (bearb) flush();
         sende({ art: 'taste', taste: k, shift: !!e.shiftKey });
         return;
+      }
+      if (!bearb && warte) {   // Zusatz 8: Doppelklick, Bearbeiten startet gleich: Zeichen, Rücktaste, Entf aufheben (nicht in Feldern der Datei, nicht während IME)
+        var k8 = String(e.key || '');
+        if (e.key === 'Escape') { warteEnde(); return; }
+        if (!mod && !e.altKey && !e.isComposing && !inFeld(e.target) && (k8.length === 1 || k8 === 'Backspace' || k8 === 'Delete') && warte.tasten.length < 200) {
+          e.preventDefault(); e.stopPropagation(); warte.tasten.push(k8); return;
+        }
       }
       if (!bearb) return;
       if (e.key === 'Escape' || (e.key === 'Enter' && !e.shiftKey)) { e.preventDefault(); e.stopPropagation(); beende(e.key === 'Escape' ? 'esc' : 'enter'); }

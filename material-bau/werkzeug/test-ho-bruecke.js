@@ -225,6 +225,7 @@ function welt(opt) {
     e.getBoundingClientRect = function () { return { left: 0, top: 0, width: 10, height: 10, right: 10, bottom: 10 }; };
     e.querySelectorAll = function () { return []; };
     e.matches = function () { return false; };
+    e.focus = function () {};
     return e;
   }
   var head = E('head'), body = E('body'), html = E('html', {}, [head, body]);
@@ -247,8 +248,12 @@ function welt(opt) {
   c.parent = { postMessage: function (m, t, p) { w.hinaus.push(m); } };
   c.addEventListener = function (t, f) { (w.fh[t] = w.fh[t] || []).push(f); };
   c.history = { pushState: function () {}, replaceState: function () {} };
-  c.pageXOffset = 0; c.pageYOffset = 0; c.scrollTo = function () {}; c.getSelection = function () { return { removeAllRanges: function () {}, addRange: function () {} }; };
-  var w = { c: c, D: D, E: E, T: T, body: body, head: head, html: html, port: null, hinaus: [], fh: {}, timers: timers, ATTR: ATTR };
+  c.pageXOffset = 0; c.pageYOffset = 0; c.scrollTo = function () {}; var auswahl = { bereiche: [], gesetzt: [], removeAllRanges: function () { auswahl.bereiche = []; }, addRange: function (r) { auswahl.bereiche = [r]; auswahl.gesetzt.push(r); },
+    getRangeAt: function (i) { return auswahl.bereiche[i]; }, modify: function () {} };
+  Object.defineProperty(auswahl, 'rangeCount', { get: function () { return auswahl.bereiche.length; } });
+  Object.defineProperty(auswahl, 'isCollapsed', { get: function () { var r = auswahl.bereiche[0]; return !r || (r.startContainer === r.endContainer && r.startOffset === r.endOffset); } });
+  c.getSelection = function () { return auswahl; };
+  var w = { auswahl: auswahl, c: c, D: D, E: E, T: T, body: body, head: head, html: html, port: null, hinaus: [], fh: {}, timers: timers, ATTR: ATTR };
   vm.createContext(c);
   vm.runInContext(B.skript({ nonce: 'n0nce123abc', attr: ATTR, rolle: 0, farbe: '' }), c);
   w.an = function (m) { w.port.gesendet.length = 0; w.port.onmessage({ data: m }); return w.port.gesendet.slice(); };
@@ -336,6 +341,32 @@ w6.an({ art: 'bearbeite', q: 1, texte: ['Alt'] });
 p6.firstChild.data = 'Neu'; w6.port.gesendet.length = 0;
 (w6.fh.pagehide || []).forEach(function (f) { f({}); });
 gleich('G4 pagehide: offene Änderung, dann weg', JSON.parse(JSON.stringify(w6.port.gesendet)).map(function (m) { return m.art; }), ['text', 'weg']);
+
+/* Zusatz 8: Doppelklick = Bearbeiten mit markiertem Wort; Tasten bis zum Start gehen nicht verloren */
+function bereich(t, s, e) { var r = { startContainer: t, endContainer: t, startOffset: s, endOffset: e }; r.cloneRange = function () { var k = bereich(t, s, e); k.kopie = true; return k; }; return r; }
+var w8 = welt(), t8 = w8.T('Hallo Welt'), p8 = stempel(w8, w8.E('p', {}, [t8]), 1); w8.body.appendChild(p8);
+w8.auswahl.bereiche = [bereich(t8, 6, 10)];                                   // der Browser hat «Welt» markiert
+w8.port.gesendet.length = 0;
+w8.ereignis('dblclick', t8, { clientX: 5, clientY: 5 });
+gleich('Z8 Doppelklick: Wunsch ans Werkzeug', JSON.parse(JSON.stringify(w8.port.gesendet)).map(function (m) { return m.art + ':' + m.q; }), ['wunsch:1']);
+var k8a = w8.ereignis('keydown', t8, { key: 'M', metaKey: false }), k8b = w8.ereignis('keydown', t8, { key: 'e', metaKey: false });
+pruefe('Z8 Tasten vor dem Start werden aufgehalten (nicht verloren)', k8a.verhindert && k8b.verhindert);
+w8.D.befehle.length = 0; w8.auswahl.gesetzt.length = 0;
+w8.an({ art: 'bearbeite', q: 1, texte: ['Hallo Welt'] });
+var g8a = w8.auswahl.gesetzt[w8.auswahl.gesetzt.length - 1] || {};
+gleich('Z8 beim Start ist das Wort markiert (die Auswahl des Doppelklicks)', [g8a.startOffset, g8a.endOffset, g8a.startContainer === t8], [6, 10, true]);
+gleich('Z8 die gepufferten Tasten werden danach eingetippt (ersetzen das Wort)', JSON.parse(JSON.stringify(w8.D.befehle)), [['insertText', 'M'], ['insertText', 'e']]);
+var w8b = welt(), t8b = w8b.T('Eins zwei'), p8b = stempel(w8b, w8b.E('p', {}, [t8b]), 1); w8b.body.appendChild(p8b);
+w8b.ereignis('dblclick', t8b, { clientX: 5, clientY: 5 });
+w8b.ereignis('keydown', t8b, { key: 'Backspace', metaKey: false }); w8b.ereignis('keydown', t8b, { key: 'Delete', metaKey: false });
+var k8c = w8b.ereignis('keydown', t8b, { key: 'ArrowLeft', metaKey: false });
+w8b.D.befehle.length = 0; w8b.an({ art: 'bearbeite', q: 1, texte: ['Eins zwei'] });
+gleich('Z8 Rücktaste/Entf werden nachgeholt, Pfeiltasten nicht aufgehalten', [JSON.parse(JSON.stringify(w8b.D.befehle)), k8c.verhindert], [[['delete', null], ['forwardDelete', null]], false]);
+var w8c = welt(), t8c = w8c.T('x'), p8c = stempel(w8c, w8c.E('p', {}, [t8c]), 1), ta8 = w8c.E('textarea', {}, [w8c.T('')]); w8c.body.appendChild(p8c); w8c.body.appendChild(ta8);
+w8c.ereignis('dblclick', t8c, { clientX: 5, clientY: 5 });
+pruefe('Z8 Tippen in ein Feld der Datei wird nicht aufgehalten', !w8c.ereignis('keydown', ta8, { key: 'a', metaKey: false }).verhindert);
+w8c.timers.filter(function (t) { return t.ms === 3000; }).forEach(function (t) { t.f(); });   // 3 s ohne Start (z. B. das Werkzeug lehnt ab)
+pruefe('Z8 nach 3 s ohne Start wird nichts mehr aufgehalten', !w8c.ereignis('keydown', t8c, { key: 'a', metaKey: false }).verhindert);
 
 /* K1: Text vom Skript verändert; K2/M3: Kopien */
 var w2 = welt(), pk1 = stempel(w2, w2.E('p', {}, [w2.T('Neu vom Skript')]), 1), pk2 = stempel(w2, w2.E('p', {}, [w2.T('Kopie')]), 2), pk3 = stempel(w2, w2.E('p', {}, [w2.T('Kopie')]), 2), leer = stempel(w2, w2.E('p', {}, []), 3), sty = stempel(w2, w2.E('style', {}, [w2.T('a{}')]), 4);
