@@ -262,6 +262,7 @@
     var qAlt = S.wahl ? S.wahl.q : 0;
     var altA = S.a;
     neueQuelle(src);
+    merkeAbdruck();   // Rückgängig/Wiederholen stellt einen früheren Stand her; der gilt als Ausgangspunkt für den nächsten Umbruch
     abgleich();
     ui.toast((rueck ? 'Rückgängig: ' : 'Wiederholt: ') + e.titel, 'ok');
     var ans = e.ansicht;
@@ -524,15 +525,6 @@
      das zählt auch Deko und überstehende Nachfahren mit (LS 1.05: cover 137 px ohne echten Überlauf, gemessen von der Leitung).
      Rückgabe: px über der Grenze, 0 = passt. */
   var FADEN2 = /(^|\s)faden2(\s|$)/;
-  /* Id der Seite (section/div.page), in der Element q steht; sonst '' */
-  function seiteVon(a, q) {
-    var n = q >= 1 && a && a.el[q - 1];
-    for (; n && n.tagName; n = n.parentNode) {
-      var kl = (n.attrs || []).filter(function (x) { return x.name === 'class'; })[0], id = (n.attrs || []).filter(function (x) { return x.name === 'id'; })[0];
-      if (/^(section|div)$/.test(n.tagName) && kl && /(^|\s)page(\s|$)/.test(kl.value)) return id ? id.value : '';
-    }
-    return '';
-  }
   function ueberSeite(s) {
     var grenze = s.faden2 && typeof s.faden2Top === 'number' ? s.faden2Top : s.unten, unten = grenze;
     (s.kinder || []).forEach(function (k) {
@@ -561,10 +553,55 @@
       return ueber;
     });
   };
+  /* Abdruck der Seiten (Entscheid David, 03.12.): Quelltext je Seite (section/div.page, Schlüssel Id, sonst «#Nummer») und der Rest der Datei.
+     Verglichen mit dem Abdruck nach dem letzten Umbruch (bzw. beim Öffnen, nach Rückgängig/Wiederholen) ergibt das die Seiten, die in diesem Schritt
+     geändert wurden. Ist der Rest anders (z. B. <style> im Kopf), gelten alle Seiten als geändert (Annahme, der Leitung gemeldet). */
+  function istSeite(n) {
+    if (!/^(section|div)$/.test(n.tagName) || !n.sourceCodeLocation) return false;
+    var kl = (n.attrs || []).filter(function (x) { return x.name === 'class'; })[0];
+    return !!kl && /(^|\s)page(\s|$)/.test(kl.value);
+  }
+  function abdruck(a) {
+    var seiten = {}, schluessel = {}, rest = '', pos = 0, nr = 0;
+    a.el.forEach(function (n) {
+      if (!istSeite(n)) return;
+      var l = n.sourceCodeLocation; if (l.startOffset < pos) return;   // verschachtelte Seite: zählt zur äusseren
+      var id = attr(n, 'id'), k = id ? id : '#' + nr; nr++;
+      seiten[k] = a.src.slice(l.startOffset, l.endOffset); schluessel[n.lwQ] = k;
+      rest += a.src.slice(pos, l.startOffset) + '\u0000'; pos = l.endOffset;
+    });
+    return { seiten: seiten, schluessel: schluessel, rest: rest + a.src.slice(pos) };
+  }
+  function merkeAbdruck() { if (S) S.umbruchAbdruck = abdruck(S.a); }
+  /* Schlüssel der geänderten Seiten seit dem Abdruck; alle: true, wenn sich ausserhalb der Seiten etwas geändert hat */
+  function geaenderteSeiten() {
+    var alt = S.umbruchAbdruck, neu = abdruck(S.a), g = {};
+    if (!alt || alt.rest !== neu.rest) return { alle: true, seiten: g, neu: neu };
+    Object.keys(neu.seiten).forEach(function (k) { if (alt.seiten[k] !== neu.seiten[k]) g[k] = 1; });
+    return { alle: false, seiten: g, neu: neu };
+  }
   /* auto: nach Text (Fertigstellen, 1 s Ruhe) – hängt an den Text-Schritt an (Text + Umbruch = ein Rückgängig-Schritt) */
-  /* SCHALTER (Entscheid David ausstehend, Leitung 03.12.): true = der automatische Umbruch nach Text meldet «passt nicht auf eine Seite» nur für Seiten,
-     die die Bearbeitung oder der Umbruch berührt; false = alle Seiten wie früher. «Umbruch prüfen» von Hand meldet immer alle. */
+  /* SCHALTER (Entscheid David, 03.12.: Standard true): true = der automatische Umbruch fasst nur Seiten an, die in diesem Schritt geändert wurden
+     (oder in die der Umbruch Inhalt schiebt); eine unveränderte Seite, die schon im Original überläuft, bleibt wie sie ist und bekommt einmal einen
+     Hinweis; «passt nicht auf eine Seite» nur für berührte Seiten. false = alle Seiten wie früher. «Umbruch prüfen» von Hand fasst immer alle an. */
   O.umbruchNurBeruehrte = true;
+  /* Unveränderte Seiten einfrieren: Eine Seite mit .faden2, die schon überläuft, bekommt so viel Platz, wie ihr Inhalt braucht (wie 35g rechnet:
+     Fluss + Schluss, ohne Kopf und feste Teile wie .faden2). So schiebt 35g nichts von ihr weg und zieht nichts auf sie. Schiebt der Umbruch Inhalt von einer geänderten
+     Seite auf sie, ist sie danach berührt und wird in der nächsten Runde regulär umbrochen. Hinweis je Seite einmal je Sitzung. */
+  function friere(messung, beruehrt, schluessel) {
+    messung.seiten.forEach(function (s) {
+      var k = s.id || schluessel[s.q];
+      if (!s.faden2 || !k || beruehrt[k]) return;
+      var r = U().rollen(s.kinder), h = 0;
+      s.kinder.forEach(function (b, i) { if (r[i] === 'fluss' || r[i] === 'schluss') h += +b.h || 0; });
+      var ueber = h - s.platz;
+      if (ueber > 1) {
+        S.hinweisOriginal = S.hinweisOriginal || {};
+        if (!S.hinweisOriginal[k]) { S.hinweisOriginal[k] = 1; ui.toast('Seite «' + (s.id || k) + '» läuft schon im Original über (' + Math.round(ueber) + ' px); sie bleibt unverändert.', 'hinweis'); }
+        s.platz = h;
+      }
+    });
+  }
   O.umbrechen = function (auto) {
     if (!S || umbrichtGerade) return Promise.resolve(false);
     if (S.bauart === 'A-L' || S.bauart === 'C') return O.ueberlauf(!!auto).then(function () { return false; });
@@ -574,7 +611,8 @@
     var meinS = S, runde = 0, geaendert = false, gemeldet = {};
     /* LS 1.05 «k1x»: automatisch (nach Text) meldet «passt nicht auf eine Seite» nur für Seiten, die diese Bearbeitung oder der Umbruch berührt;
        eine unveränderte Seite, die schon vorher zu voll war, meldet «Umbruch prüfen» (von Hand). */
-    var beruehrt = {}; if (auto) { var sb = seiteVon(S.a, S.bearbQ); if (sb) beruehrt[sb] = 1; }
+    var nur = !!auto && O.umbruchNurBeruehrte, ga = nur ? geaenderteSeiten() : null, beruehrt = {}, alle = !nur || ga.alle;
+    if (ga) Object.keys(ga.seiten).forEach(function (k) { beruehrt[k] = 1; });
     function ende(x) { umbrichtGerade = false; if (S === meinS) { if (geaendert || !auto) S.anhang = null; if (geaendert) ui.toast('Umbruch angepasst.', 'ok'); else if (!auto) ui.toast('Kein Umbruch nötig.', 'ok'); } return x; }
     function lauf() {
       if (S !== meinS) return ende(false);
@@ -585,16 +623,17 @@
         var f = fuer35g(m);
         if (f.unplausibel) { if (!auto) ui.toast('Auf einer Seite liegt die Fusszeile (.faden2) nicht unter dem Inhalt. Der Umbruch wurde nicht angewendet.', 'hinweis'); return ende(false); }
         if (f.ohneQ) { if (!auto) ui.toast('Eine Seite enthält Teile, die das Skript der Datei erzeugt hat. Der Umbruch wurde nicht angewendet.', 'hinweis'); return ende(false); }
+        if (!alle) friere(f.messung, beruehrt, abdruck(S.a).schluessel);
         var schritte = U().plane(f.messung), wirk = schritte.filter(function (x) { return x.art !== 'meldung'; });
         wirk.forEach(function (x) { ['id', 'nach', 'von', 'seite'].forEach(function (f) { if (typeof x[f] === 'string') beruehrt[x[f]] = 1; }); });
         schritte.forEach(function (x) {
           if (x.art !== 'meldung' || gemeldet[x.text]) return;
           if (auto && x.typ === 'ueberlauf') return;
-          if (auto && O.umbruchNurBeruehrte && x.typ === 'zuGross' && x.seite && !beruehrt[x.seite]) return;
+          if (!alle && x.typ === 'zuGross' && x.seite && !beruehrt[x.seite]) return;
           gemeldet[x.text] = 1; ui.toast(x.text, 'hinweis');
         });
-        if (!wirk.length) return ende(geaendert);
-        if (++runde > 5) { ui.toast('Der Umbruch kam nach 5 Runden nicht zur Ruhe. Bitte die Seiten prüfen.', 'hinweis'); return ende(geaendert); }
+        if (!wirk.length) { merkeAbdruck(); return ende(geaendert); }   // erst ein ruhiger Stand gilt als neuer Abdruck; Abbrüche lassen die Änderungen offen
+        if (++runde > 5) { ui.toast('Der Umbruch kam nach 5 Runden nicht zur Ruhe. Bitte die Seiten prüfen.', 'hinweis'); merkeAbdruck(); return ende(geaendert); }
         var neu = U().wende(S.a, schritte);
         if (typeof neu !== 'string') { ui.toast(O.fehlerText(neu), 'hinweis'); return ende(geaendert); }
         O.aendere('Umbruch', neu, { anhaengen: !!auto || runde > 1 });
@@ -738,6 +777,7 @@
     S = { doc: doc, src: src, a: a, praefix: 'q' + zufall(7), frame: frame, kanal: null, huelle: huelle, kopf: kopf, spalte: spalte, hinweise: hinweise,
       verlauf: [], vor: [], geaendert: false, wahl: null, rolle: 0, bauart: doc.bauart || O.bauart(a), anhang: null, bearbeitet: false, bearbQ: 0,
       warten: [], wendeNr: 0, wendeOffen: {}, fehlend: [], seitenImDom: 0, gespText: src, gespVerteilt: !!doc.verteilt, neuLadungen: [] };
+    merkeAbdruck();   // Ausgangspunkt: welche Seiten der automatische Umbruch anfassen darf (Entscheid David)
     var t = [];
     if (O.netz(a)) t.push('Diese Datei lädt Inhalte aus dem Netz (Schriften, Bilder, Skripte). In der Ansicht ist das erlaubt.');
     if (LW.ablage.art === 'browser' && src.length > 4e6) t.push('Diese Datei ist sehr gross. Der Speicher des Browsers reicht dafür wahrscheinlich nicht; lade sie nach dem Bearbeiten herunter.');
