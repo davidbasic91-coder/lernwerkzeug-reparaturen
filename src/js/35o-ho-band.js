@@ -520,7 +520,7 @@
   /* ---------- Stilblöcke der Band-Funktionen: <style data-lw-stil="…"> einmal je Art, im head (sonst vor dem ersten Element im body) ---------- */
   R.STIL = {
     druck: '@media print{[data-lw-nicht-drucken]{display:none!important}}',
-    animation: '@media screen and (prefers-reduced-motion:no-preference){[data-lw-animation="erscheinen"]{animation:lw-erscheinen .01s .4s both}[data-lw-animation="einblenden"]{animation:lw-einblenden .8s ease both}[data-lw-animation="einfliegen"]{animation:lw-einfliegen .8s ease-out both}[data-lw-animation="zoomen"]{animation:lw-zoomen .7s ease-out both}[data-lw-animation="pulsieren"]{animation:lw-pulsieren 1s ease-in-out 1}[data-lw-animation="vergroessern"]{animation:lw-vergroessern 1s ease-in-out 1}}' +
+    animation: '@media screen and (prefers-reduced-motion:no-preference){[data-lw-animation="erscheinen"]{animation:lw-erscheinen .01s .4s backwards}[data-lw-animation="einblenden"]{animation:lw-einblenden .8s ease backwards}[data-lw-animation="einfliegen"]{animation:lw-einfliegen .8s ease-out backwards}[data-lw-animation="zoomen"]{animation:lw-zoomen .7s ease-out backwards}[data-lw-animation="pulsieren"]{animation:lw-pulsieren 1s ease-in-out 1}[data-lw-animation="vergroessern"]{animation:lw-vergroessern 1s ease-in-out 1}}' +
       '@keyframes lw-erscheinen{from{opacity:0}}@keyframes lw-einblenden{from{opacity:0}}@keyframes lw-einfliegen{from{opacity:0;translate:0 2em}}@keyframes lw-zoomen{from{opacity:0;scale:.6}}@keyframes lw-pulsieren{50%{opacity:.55}}@keyframes lw-vergroessern{50%{scale:1.12}}'
   };
   R.ANIMATIONEN = ['erscheinen', 'einblenden', 'einfliegen', 'zoomen', 'pulsieren', 'vergroessern'];
