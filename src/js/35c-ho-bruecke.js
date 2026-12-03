@@ -381,9 +381,9 @@
       punkt = null;
       sende({ art: 'bearbeitet', q: m.q });
       if (w) w.tasten.forEach(function (k) {   // aufgehaltene Tasten jetzt eintippen (ersetzt das markierte Wort)
-        if (k === 'Backspace') D.execCommand('delete', false, null);
-        else if (k === 'Delete') D.execCommand('forwardDelete', false, null);
-        else D.execCommand('insertText', false, k);
+        if (k === 'Backspace') eingabe('deleteContentBackward', '');
+        else if (k === 'Delete') eingabe('deleteContentForward', '');
+        else eingabe('insertText', k);
       });
       tastenWeg(w, false);   // tote Taste und was danach vor dem Start kam
     }
@@ -457,9 +457,78 @@
       if (!bearb) return;
       e.preventDefault();
       var t = (e.clipboardData && e.clipboardData.getData('text/plain')) || '';
-      D.execCommand('insertText', false, t.replace(/\r\n?|\n/g, ' '));
+      eingabe('insertText', t.replace(/\r\n?|\n/g, ' '));
     }, true);
     D.addEventListener('drop', function (e) { if (bearb) e.preventDefault(); }, true);
+    /* Unsichtbare Zeichen (n1-a): Hat das bearbeitete Element Text, der nicht zu sehen ist (z. B. Klammern, die das Skript der Datei in ein
+       verstecktes Element legt), löscht der Browser ihn beim Löschen nebenan mit (gemessen). Dann löschen wir selbst und nur sichtbare Zeichen. */
+    function unsichtbar(t) {
+      if (!t.data.length) return false;
+      var p = t.parentNode;
+      if (!p || p.nodeType !== 1) return true;
+      try {
+        if (p.checkVisibility) { if (!p.checkVisibility({ visibilityProperty: true })) return true; }
+        else if (!p.getClientRects().length || W.getComputedStyle(p).visibility !== 'visible') return true;
+        if (/\S/.test(t.data)) { var r = D.createRange(); r.selectNodeContents(t); if (!r.getClientRects().length) return true; }
+      } catch (e) { return false; }
+      return false;
+    }
+    var LOESCHEN = { deleteContentBackward: ['backward', 'character'], deleteContentForward: ['forward', 'character'], deleteWordBackward: ['backward', 'word'],
+      deleteWordForward: ['forward', 'word'], deleteSoftLineBackward: ['backward', 'lineboundary'], deleteSoftLineForward: ['forward', 'lineboundary'],
+      deleteHardLineBackward: ['backward', 'paragraphboundary'], deleteHardLineForward: ['forward', 'paragraphboundary'] };
+    var SELBST = { insertText: 1, insertReplacementText: 1, insertFromPaste: 1, deleteByCut: 1, deleteContent: 1 };
+    /* true: erledigt (der Browser soll nichts tun); false: der Browser macht es wie immer */
+    function sichtbarSchneiden(typ, text) {
+      if (!bearb || !(LOESCHEN[typ] || SELBST[typ])) return false;
+      var l = texte(bearb.n, []), k;
+      for (k = 0; k < l.length && !unsichtbar(l[k]); k++) { /* suchen */ }
+      if (k === l.length) return false;   // alles sichtbar: wie bisher
+      var sel = W.getSelection();
+      if (!sel || !sel.rangeCount) return false;
+      var r = sel.getRangeAt(0).cloneRange();
+      if (!bearb.n.contains(r.startContainer) || !bearb.n.contains(r.endContainer)) return false;
+      if (r.collapsed) {
+        if (!LOESCHEN[typ]) return false;   // Einfügen an einer Stelle: der Browser schreibt in den Knoten an der Stelle
+        if (!sel.modify) return false;
+        sel.modify('extend', LOESCHEN[typ][0], LOESCHEN[typ][1]);
+        var x = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+        sel.removeAllRanges(); sel.addRange(r);
+        if (!x || x.collapsed) return true;   // nichts zu löschen
+        r = x;
+      }
+      var teile = [], ziel = null, t, s, e;
+      for (k = 0; k < l.length; k++) {
+        t = l[k];
+        if (!r.intersectsNode(t)) continue;
+        s = t === r.startContainer ? r.startOffset : 0; e = t === r.endContainer ? r.endOffset : t.data.length;
+        if (e > s && !unsichtbar(t)) { teile.push({ t: t, s: s, n: e - s }); if (!ziel) ziel = { t: t, o: s }; }
+      }
+      if (!ziel && r.startContainer.nodeType === 3 && !unsichtbar(r.startContainer)) ziel = { t: r.startContainer, o: r.startOffset };
+      if (text && !ziel) return false;
+      for (k = teile.length - 1; k >= 0; k--) teile[k].t.deleteData(teile[k].s, teile[k].n);
+      if (text) ziel.t.insertData(ziel.o, text);
+      if (ziel) { var c = D.createRange(); c.setStart(ziel.t, ziel.o + (text ? text.length : 0)); c.collapse(true); sel.removeAllRanges(); sel.addRange(c); }
+      plane(); zeigeMarke(bearb.n);
+      return true;
+    }
+    var imBefehl = false;
+    function eingabe(typ, text) {   // aufgehaltene Tasten und Einfügen: selbst, wenn nötig, sonst wie bisher über execCommand
+      if (sichtbarSchneiden(typ, text)) return;
+      imBefehl = true;
+      try {
+        if (typ === 'deleteContentBackward') D.execCommand('delete', false, null);
+        else if (typ === 'deleteContentForward') D.execCommand('forwardDelete', false, null);
+        else D.execCommand('insertText', false, text);
+      } finally { imBefehl = false; }
+    }
+    D.addEventListener('beforeinput', function (e) {
+      if (!bearb || imBefehl || !e.cancelable || e.isComposing) return;
+      var t = e.target; if (t && t.nodeType !== 1) t = t.parentNode;
+      if (!t || !bearb.n.contains(t)) return;
+      var text = /^insert/.test(e.inputType) ? (typeof e.data === 'string' ? e.data : (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '')) : '';
+      if (/^insert/.test(e.inputType) && !text) return;
+      if (sichtbarSchneiden(e.inputType, String(text).replace(/\r\n?|\n/g, ' '))) e.preventDefault();
+    }, true);
     D.addEventListener('input', function () { if (bearb) { plane(); zeigeMarke(bearb.n); } }, true);
     var rollZeit = 0;
     W.addEventListener('scroll', function () {
