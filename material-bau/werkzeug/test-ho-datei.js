@@ -243,6 +243,14 @@ var PF = '/Users/x/Dok/seite.html';
       var r = K1('<!DOCTYPE html><html><head></head><body>\n' + f[0] + '</body></html>', 'windows-1252', false);
       pruefe('1252: Zeichen in ' + f[1] + ' → nicht kodiert, gemeldet', !r.bytes && r.fehler === 'zeichen' && r.stellen[0].ort === f[1] && r.stellen[0].zeile === 2 && /Nicht gespeichert/.test(r.text) && /Zeile 2/.test(r.text));
     });
+    /* Zusatz 12: CDATA in svg/math kennt keine Entitäten → melden, nichts schreiben; Text daneben im svg weiter &#N; */
+    var cd = K1('<!DOCTYPE html><body>\n<svg><![CDATA[a☃b]]><text>t☃</text></svg></body>', 'windows-1252', false);
+    pruefe('Zusatz 12: Zeichen in CDATA (svg) → nicht kodiert, Ort cdata, Zeile 2', !cd.bytes && cd.fehler === 'zeichen' && cd.stellen.length === 1 && cd.stellen[0].ort === 'cdata' && cd.stellen[0].zeile === 2 && /CDATA/.test(cd.text));
+    gleich('Zusatz 12: svg-Text ausserhalb CDATA → &#9731;', k1252('<svg><text>t☃</text><![CDATA[x]]>☃</svg>'), '<svg><text>t&#9731;</text><![CDATA[x]]>&#9731;</svg>');
+    var cdm = K1('<math><![CDATA[☃]]></math>', 'windows-1252', false);
+    pruefe('Zusatz 12: CDATA in math → gemeldet', !cdm.bytes && cdm.stellen[0].ort === 'cdata');
+    var cdi = K1('<math><mi><![CDATA[☃]]></mi></math>', 'windows-1252', false);   // in <mi> gilt HTML: «<![CDATA[» ist dort ein Kommentar
+    pruefe('Zusatz 12: «CDATA» in math/mi (= Kommentar) → gemeldet', !cdi.bytes && cdi.stellen[0].ort === 'kommentar');
     var gem = K1('<p>→</p><script>"→"</script>', 'windows-1252', false);
     pruefe('1252: gemischt (Text ok, Skript nicht) → ganz abgelehnt, nur die Skript-Stelle gemeldet', !gem.bytes && gem.stellen.length === 1 && gem.stellen[0].ort === 'skript');
 
@@ -267,7 +275,22 @@ var PF = '/Users/x/Dok/seite.html';
     var w16c = bauen({ [PF]: S16 }, { mitQuelle: true }), r16c = await w16c.H.lese(PF), anz = w16c.log.length;
     var e16 = await abgelehnt(w16c.H.schreibe({ dateiPfad: PF, dateiSha: r16c.sha, dateiBom: false, zeichensatz: 'windows-1252' }, r16c.text.replace('</body>', '<script>var x="→";</script></body>')));
     pruefe('schwer-16: Pfeil im Skript → Fehler «zeichen», Meldung mit Zeile', e16 instanceof Error && e16.code === 'zeichen' && /Zeile \d+/.test(e16.message) && /Skript/.test(e16.message));
-    pruefe('schwer-16: Pfeil im Skript → nichts gelesen/geschrieben', w16c.log.length === anz && bytesGleich(w16c.map[PF], S16));
+    pruefe('schwer-16: Pfeil im Skript → nichts geschrieben (nur gelesen)', w16c.log.slice(anz).every(function (l) { return l.indexOf('read ') === 0; }) && bytesGleich(w16c.map[PF], S16));
+    /* Zusatz 13: älteres Dokument ohne Feld zeichensatz, Datei windows-1252 → am Ort wieder windows-1252 (aus der Platte bestimmt) */
+    var w13 = bauen({ [PF]: S16 }, { mitQuelle: true }), r13 = await w13.H.lese(PF), d13 = { dateiPfad: PF, dateiSha: r13.sha, dateiBom: false };
+    await w13.H.schreibe(d13, r13.text);
+    pruefe('Zusatz 13: ohne Feld zeichensatz: unverändert = Original-Bytes (windows-1252)', bytesGleich(w13.map[PF], S16));
+    gleich('Zusatz 13: Feld zeichensatz danach gesetzt', d13.zeichensatz, 'windows-1252');
+    var w13u = bauen({ [PF]: ORIG }), r13u = await w13u.H.lese(PF), d13u = { dateiPfad: PF, dateiSha: r13u.sha, dateiBom: false };
+    await w13u.H.schreibe(d13u, r13u.text);
+    pruefe('Zusatz 13: ohne Feld, Datei UTF-8: bleibt UTF-8', bytesGleich(w13u.map[PF], ORIG) && d13u.zeichensatz === 'utf-8');
+    var e13 = await abgelehnt(bauen({ [PF]: S16 }, { mitQuelle: true }).H.schreibe({ dateiPfad: PF, dateiSha: 'falsch', dateiBom: false }, 'x'));
+    pruefe('Zusatz 13: Konflikt-Prüfung bleibt vor allem anderen', e13 instanceof Error && e13.code === 'konflikt');
+    /* Zusatz 8: doppelter BOM EF BB BF EF BB BF bleibt doppelt */
+    var DB = Buffer.concat([Buffer.from([0xEF, 0xBB, 0xBF, 0xEF, 0xBB, 0xBF]), Buffer.from('<p>ä</p>')]);
+    var wdb = bauen({ [PF]: DB }), rdb = await wdb.H.lese(PF);
+    await wdb.H.schreibe({ dateiPfad: PF, dateiSha: rdb.sha, dateiBom: rdb.bom, zeichensatz: rdb.zeichensatz }, rdb.text);
+    pruefe('Zusatz 8: doppelter BOM unverändert gespeichert = Original-Bytes', bytesGleich(wdb.map[PF], DB));
     /* BOM + windows-1252 (wie 48: BOM abgezogen, Rest 1252) */
     var B1252 = Buffer.concat([Buffer.from([0xEF, 0xBB, 0xBF]), Buffer.from('<p>'), Buffer.from([0xE4, 0x80]), Buffer.from('</p>')]);
     var wb2 = bauen({ [PF]: B1252 }, { mitQuelle: true }), rb2 = await wb2.H.lese(PF);

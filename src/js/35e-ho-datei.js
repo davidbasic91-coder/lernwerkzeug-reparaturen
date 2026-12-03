@@ -69,7 +69,7 @@
     0x90, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x2DC, 0x2122, 0x161, 0x203A, 0x153, 0x9D, 0x17E, 0x178];
   var ZU1252 = {}; CP1252.forEach(function (c, i) { ZU1252[c] = 0x80 + i; });
   function byte1252(c) { if (c < 0x80 || (c >= 0xA0 && c <= 0xFF)) return c; var b = ZU1252[c]; return b === undefined ? -1 : b; }
-  var ORT_TEXT = { skript: 'einem Skript', stil: 'einem Stil (<style>)', kommentar: 'einem Kommentar', rohtext: 'einem Rohtext-Element', aufbau: 'einem Tag (nicht im Text)' };
+  var ORT_TEXT = { skript: 'einem Skript', stil: 'einem Stil (<style>)', kommentar: 'einem Kommentar', cdata: 'einem CDATA-Abschnitt (SVG/MathML)', rohtext: 'einem Rohtext-Element', aufbau: 'einem Tag (nicht im Text)' };
   /* Ort jeder Stelle bestimmen: 'text' und 'attr' erlauben &#N;, alles andere nicht */
   function orte(text, stellen) {
     var Q = LW.hoQuelle, a = null, bereiche = [];
@@ -81,7 +81,7 @@
       if (n.nodeName === '#comment' && l) bereiche.push([l.startOffset, l.endOffset, 'kommentar']);
       else if (n.nodeName === '#text' && l) {
         var el = n.parentNode, t = el && el.tagName, ns = el && el.namespaceURI, html = !ns || /xhtml/.test(ns);
-        bereiche.push([l.startOffset, l.endOffset, t === 'script' ? 'skript' : t === 'style' ? 'stil' : html && ROH[t] ? 'rohtext' : 'text']);
+        bereiche.push([l.startOffset, l.endOffset, t === 'script' ? 'skript' : t === 'style' ? 'stil' : html && ROH[t] ? 'rohtext' : 'text', !html]);
       }
       if (n.tagName && l && l.startTag && l.startTag.attrs) {
         Object.keys(l.startTag.attrs).forEach(function (k) {
@@ -93,12 +93,16 @@
     })(a.doc);
     stellen.forEach(function (x) {
       x.ort = 'aufbau';
-      for (var i = 0; i < bereiche.length; i++) if (x.pos >= bereiche[i][0] && x.pos < bereiche[i][1]) { x.ort = bereiche[i][2]; if (x.ort === 'text' || x.ort === 'attr') break; }
+      for (var i = 0; i < bereiche.length; i++) if (x.pos >= bereiche[i][0] && x.pos < bereiche[i][1]) {
+        x.ort = bereiche[i][2];
+        /* CDATA in svg/math (Zusatz 12): der Textknoten umfasst «<![CDATA[ … ]]>»; darin gibt es keine Entitäten */
+        if (x.ort === 'text' && bereiche[i][3]) { var vor = text.slice(bereiche[i][0], x.pos), c0 = vor.lastIndexOf('<![CDATA['); if (c0 >= 0 && vor.indexOf(']]>', c0) < 0) x.ort = 'cdata'; }
+        if (x.ort === 'text' || x.ort === 'attr') break;
+      }
     });
   }
   function kodiere(text, zeichensatz, bom) {
-    var s = String(text == null ? '' : text);
-    if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1);
+    var s = String(text == null ? '' : text);   // text kommt ohne den BOM der Datei; ein zweiter BOM (Zusatz 8: EF BB BF EF BB BF) gehört zum Text und bleibt
     var kopf = bom ? [0xEF, 0xBB, 0xBF] : [];
     if (zeichensatz !== 'windows-1252') {
       var u = new TextEncoder().encode(s), r = new Uint8Array(kopf.length + u.length); r.set(kopf, 0); r.set(u, kopf.length);
@@ -150,6 +154,7 @@
     });
   }
 
+  function zeichensatzVon(b) { try { new TextDecoder('utf-8', { ignoreBOM: true, fatal: true }).decode(b); return 'utf-8'; } catch (e) { return 'windows-1252'; } }
   /* ---------- lesen: {text, sha, bom, zeichensatz}; kein gültiges UTF-8 → windows-1252 (wie 48-import-html) ---------- */
   function lese(pfad) {
     var d;
@@ -202,9 +207,6 @@
     try { d = mussApp(); } catch (e) { return Promise.reject(e); }
     if (!pfad) return Promise.reject(fehler('kein-pfad', 'Zu diesem Dokument gehört keine Datei.'));
     var t = teile(pfad), temp = t.ordner + '/.' + t.name + '.lw-tmp', neu, neuSha, angelegt = null;
-    var k = kodiere(text, doc.zeichensatz, !!doc.dateiBom);
-    if (!k.bytes) { var fz = fehler('zeichen', k.text); fz.stellen = k.stellen; return Promise.reject(fz); }
-    neu = k.bytes;
     var platte, shaPlatte;
     return pruefeSchreibschutz(d, pfad).then(function () { return d.fs.readFile(pfad); }).then(function (r) {
       platte = bytesVon(r);
@@ -212,6 +214,11 @@
     }).then(function (sp) {
       shaPlatte = sp;
       if (!doc.dateiSha || sp !== doc.dateiSha) throw fehler('konflikt', 'Die Datei wurde ausserhalb des Werkzeugs verändert. Gespeichert wurde nichts.');
+      /* Zusatz 13: ältere Dokumente ohne Feld zeichensatz – aus der (unveränderten, sha geprüft) Datei auf der Platte bestimmen, wie lese() */
+      if (!doc.zeichensatz) doc.zeichensatz = zeichensatzVon(platte);
+      var k = kodiere(text, doc.zeichensatz, !!doc.dateiBom);
+      if (!k.bytes) { var fz = fehler('zeichen', k.text); fz.stellen = k.stellen; throw fz; }
+      neu = k.bytes;
       return sichern(d, pfad, platte, sp);
     }).then(function (z) { angelegt = z; return sha256(neu); }).then(function (ns) {
       neuSha = ns;
