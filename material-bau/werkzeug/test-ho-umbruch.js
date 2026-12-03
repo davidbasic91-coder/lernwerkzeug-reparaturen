@@ -367,6 +367,17 @@ wiederholung('Kürzen nach Kaskade', r12k.neu);
 /* 15 Nullprobe an allen Musterquellen nach dem Umbruch und wende([]) */
 [S1, S2, S3, S4, S5, S9, S12].forEach(function (s, i) { gleich('wende ohne Schritte ' + i, U.wende(Q.analysiere(s), []), s); });
 
+/* 17 Befund B1b (Chromium, Probe 8d): Block in eine Seite ohne Fluss kommt vor .faden2, nicht dahinter */
+var S17 = datei([
+  seite('k1', 60, [TH, band(10), p(30, 'A1'), p(30, 'G'), F2]),
+  seite('k1b', 200, [TH, band(10), F2])
+]);
+var a17 = Q.analysiere(S17), qG17 = 0;
+a17.el.forEach(function (n, i) { if (attr(n, 'data-m') === 'G') qG17 = i + 1; });
+var r17 = U.wende(a17, [{ art: 'verschiebe', kinder: [qG17], von: 'k1', nach: 'k1b', wo: 'anfang' }]);
+gleich('leere Seite: Block vor .faden2', bild(r17).k1b, ['thumbs', 'band', 'G', 'faden2']);
+pruefe('leere Seite: Einrückung wie die Nachbarn', /\n  <p class="ww-p" data-h="30" data-m="G">G<\/p>\n  <div class="faden2/.test(r17));
+
 /* 16 Laufzeit (B1a): wende arbeitet in einem Zug (höchstens eine Analyse für die Nummern) und ist byte-gleich mit dem Stand vorher
    (ho-proben/umbruch-35g-vorher.js) – an allen Musterquellen oben und an Zufallsdossiers (feste Saat). */
 (function () {
