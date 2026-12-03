@@ -146,17 +146,24 @@
     /* ---------- Herkunft der Textknoten (Probe m9, Ansatz 1) ----------
        Bis zum ersten Eingriff eines Skripts ist das DOM der geparste Quelltext. Bis dahin bekommt jeder Textknoten seine Ordnungszahl g
        in der Textknoten-Liste des ganzen Dokuments (gleiche Regel wie LW.hoQuelle.alleTexte), Offset 0 und seinen Wert (soll).
-       Danach (zu) entstehen keine neuen Einträge mehr; nur splitText vererbt g und Offset an das abgespaltene Stück. */
-    var herkunft = new WeakMap(), stuecke = Object.create(null), urwert = Object.create(null), zu = false, erfassung = null, mo0 = null;
+       Danach (zu) entstehen keine neuen Einträge mehr; nur splitText vererbt g und Offset an das abgespaltene Stück.
+       u = Ordnungszahl beim Erfassen (bleibt, auch wenn g nachrückt); urEl: je Element beim Einfrieren der Bereich [a, b) seiner u (n1-b). */
+    var herkunft = new WeakMap(), stuecke = Object.create(null), urwert = Object.create(null), zu = false, erfassung = null, mo0 = null, urEl = new WeakMap(), geleert = Object.create(null);
     function erfasse() {   // vor dem ersten Eingriff: ganz neu aufbauen (der Parser kann einen Knoten noch verlängern)
       if (zu) return;
       var l = texte(D, []); herkunft = new WeakMap(); stuecke = Object.create(null); urwert = Object.create(null);
-      for (var g = 0; g < l.length; g++) { herkunft.set(l[g], { g: g, off: 0, soll: l[g].data }); stuecke[g] = [l[g]]; urwert[g] = l[g].data; }
+      for (var g = 0; g < l.length; g++) { herkunft.set(l[g], { g: g, u: g, off: 0, soll: l[g].data }); stuecke[g] = [l[g]]; urwert[g] = l[g].data; }
       return l;
     }
     function vorEingriff(api) {
       if (zu) return;
       var l = erfasse(); zu = true;
+      (function lauf(n, z) {   // gleiche Reihenfolge wie texte(D): Bereich der u je Element
+        for (var k = n.firstChild; k; k = k.nextSibling) {
+          if (k.nodeType === 3) z.n++;
+          else if (k.nodeType === 1 && !OHNE[name(k)]) { var a0 = z.n; lauf(k, z); urEl.set(k, { a: a0, b: z.n }); }
+        }
+      })(D, { n: 0 });
       if (mo0) { mo0.disconnect(); mo0 = null; }
       var sk = D.currentScript;
       erfassung = { api: api, skript: sk ? (sk.id || sk.getAttribute('src') || '(ohne id)') : null, anzahl: l.length, werte: l.map(function (t) { return t.data; }), zeit: jetztZeit() };
@@ -185,7 +192,7 @@
         var e = herkunft.get(this), alt = this.data, r = teilen.apply(this, arguments);
         if (e && e.soll === alt && r && r.nodeType === 3 && this.data + r.data === alt) {   // das neue Stück erbt Quellknoten und Offset
           e.soll = this.data;
-          herkunft.set(r, { g: e.g, off: e.off + this.data.length, soll: r.data }); stuecke[e.g].push(r);
+          herkunft.set(r, { g: e.g, u: e.u, off: e.off + this.data.length, soll: r.data }); stuecke[e.g].push(r);
         }
         return r;
       };
@@ -269,8 +276,22 @@
       function ganz(el) { return texte(el, []).every(function (x) { return geprueft(x, qu); }); }
       var a = t.parentNode;
       if (!a || a.nodeType !== 1 || OHNE[name(a)] || !ganz(a)) return null;
-      while (a !== n && a.parentNode && a.parentNode.nodeType === 1 && ganz(a.parentNode)) a = a.parentNode;
+      /* n1-b: Ein Element, das das Skript gebaut oder umgefüllt hat (z. B. eine Hülle um Text aus mehreren Quell-Elementen), wird nie als Ganzes
+         bearbeitbar: dann nur das Element direkt um den Knoten, und nur, wenn es allein Stücke dieses einen Quellknotens enthält. Hinauf geht es
+         nur über Elemente, die genau ihre Quellknoten von vor dem Skriptlauf enthalten. */
+      if (!wieVorher(a)) {
+        var u0 = herkunft.get(t).u;
+        return texte(a, []).every(function (x) { return herkunft.get(x).u === u0; }) ? { n: a, qu: qu } : null;
+      }
+      while (a !== n && a.parentNode && a.parentNode.nodeType === 1 && wieVorher(a.parentNode) && ganz(a.parentNode)) a = a.parentNode;
       return { n: a, qu: qu };
+    }
+    function wieVorher(el) {   // Element stand vor dem Skriptlauf und enthält genau seine damaligen Quellknoten (Stücke zählen zum Knoten)
+      var r = urEl.get(el), da = Object.create(null), l = texte(el, []), k, e;
+      if (!r) return false;
+      for (k = 0; k < l.length; k++) { e = herkunft.get(l[k]); if (!e || e.u < r.a || e.u >= r.b) return false; da[e.u] = 1; }
+      for (k = r.a; k < r.b; k++) if (!da[k] && !geleert[k]) return false;
+      return true;
     }
     function gsVon(n) { var o = {}, l = []; texte(n, []).forEach(function (t) { var e = herkunft.get(t); if (e && !o[e.g]) { o[e.g] = 1; l.push(e.g); } }); return l.sort(function (a, b) { return a - b; }).slice(0, 20000); }
     function flushHerkunft(ae) {
@@ -311,7 +332,7 @@
       leer.sort(function (a, b) { return b - a; }).forEach(function (g0) { umnummern(g0, K.qu); });
     }
     function umnummern(g0, qu) {   // Quellknoten g0 gibt es nicht mehr: seine Stücke vergessen, alle g > g0 um eins zurück
-      (stuecke[g0] || []).forEach(function (t) { herkunft.delete(t); });
+      (stuecke[g0] || []).forEach(function (t) { var p = herkunft.get(t); if (p) geleert[p.u] = 1; herkunft.delete(t); });
       var max = 0; Object.keys(stuecke).forEach(function (k) { if (+k > max) max = +k; });
       for (var g = g0; g < max; g++) {
         stuecke[g] = stuecke[g + 1]; urwert[g] = urwert[g + 1]; qu[g] = qu[g + 1];

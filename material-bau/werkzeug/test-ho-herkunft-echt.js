@@ -4,6 +4,7 @@
    spielt dieser Test über den Port der Brücke (Botschaften wie 35d: wunsch -> bearbeite mit texte und quellen). Doppelklick und Tasten sind
    echte Eingaben (Input.dispatchMouseEvent / dispatchKeyEvent). Geprüft wird, was die Brücke meldet, und die Quelle nach Anwenden der Meldungen.
    Teil A (n1-a): Löschen neben unsichtbaren Zeichen löscht nur sichtbare Zeichen; die Datei bleibt ausserhalb bytegleich.
+   Teil B (n1-b): Im Chip wird nur der erfasste Text bearbeitbar, nicht die Hülle des Skripts.
    Teil C: Gegenproben (Text vom Skript bleibt gesperrt; Element ohne Skript-Änderung geht wie bisher über «text»).
    Aufruf: node material-bau/werkzeug/test-ho-herkunft-echt.js   Umgebung: LW_CHROME (Pfad), LW_CDP_PORT (Standard 0 = frei), LW_PROFIL (Standard: Temp-Ordner)
    Kein Browser: «ROT: nicht gemessen», Exit 1 (nie grün ohne Messung). */
@@ -29,6 +30,7 @@ var SRC = '<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>Muster</tit
   '    var t=n.splitText(n.data.length-1),s2=document.createElement("span");s2.className="kl";b.insertBefore(s2,t);s2.appendChild(t);});\n' +
   '  var dl=document.querySelector("dl.meta"),dt=dl.querySelector("dt"),dd=dl.querySelector("dd"),c=document.createElement("span"),l=document.createElement("span"),w=document.createElement("span");\n' +
   '  c.className="chip";while(dt.firstChild)l.appendChild(dt.firstChild);while(dd.firstChild)w.appendChild(dd.firstChild);c.appendChild(l);c.appendChild(w);dl.parentNode.insertBefore(c,dl);\n' +
+  '  var ls=document.createElement("span");ls.className="chip";ls.textContent="LS 1.05";c.parentNode.insertBefore(ls,c);\n' +
   '  document.getElementById("hin").textContent="Sie sehen die Fachrichtung Kind.";\n' +
   '})();\n</script>\n</body></html>\n';
 
@@ -160,6 +162,13 @@ async function lauf() {
   await tippe('Helfer'); l = quelltexte(await beende());
   gleich('A6 Wort per Doppelklick markiert und überschrieben (Absatz mit Beleg)', l, [{ g: gVon(' Als Fachperson begleiten wir.'), vorher: ' Als Fachperson begleiten wir.', nachher: ' Als Helfer begleiten wir.' }]);
   gleich('A6 Quelle', anwenden(l), SRC.replace('Als Fachperson', 'Als Helfer'));
+
+  /* ---------- Teil B ---------- */
+  await laden(); s = await starteBearbeiten('betreuten');
+  gleich('B1 Chip: bearbeitbar ist nur der erfasste Text, nicht die Hülle', s.ce && [s.ce.text, s.von.map(function (m) { return m.art; })], ['c2: Die betreuten Personen begleiten', ['bearbeitet']]);
+  await tippe('begleiteten'); l = quelltexte(await beende());
+  gleich('B2 Chip: Änderung nur im <dd>', l, [{ g: gChip, vorher: 'c2: Die betreuten Personen begleiten', nachher: 'c2: Die begleiteten Personen begleiten' }]);
+  gleich('B2 Quelle', anwenden(l), SRC.replace('Die betreuten', 'Die begleiteten'));
 
   /* ---------- Teil C ---------- */
   await laden(); s = await starteBearbeiten('Fachrichtung');
