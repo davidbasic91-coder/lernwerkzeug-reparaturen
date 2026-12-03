@@ -290,6 +290,21 @@ function rejects(p) { return p.then(function () { return null; }, function (e) {
   var rt = await lies(bt), tw = rt.seiten[0].widgets.map(function (w) { var t = w.d.get(N('TU')); return [w.name, t ? rt.doc.context.lookup(t).decodeText() : null]; });
   gleich('tu je Feld als /TU', tw.sort(), [['a', 'Frage 1: Antwort äöü'], ['b', 'Fertig, wenn'], ['c', null]]);
 
+  /* radio mit data-feld (feld.name): Name bleibt als Präfix im Kästchen-Namen (AUFTRAG-OPUS-A-2 A1c); ohne data-feld wie bisher Gruppe + Option */
+  var br = await F.setze(await pdfBauen([[A4B, A4H]]), { seiten: [seitePx(1, 'r')], felder: [
+    { seite: 1, typ: 'radio', name: 'frage3', gruppe: 'q3', option: 'ja', x: 100, y: 100, b: 16, h: 16 },
+    { seite: 1, typ: 'radio', name: 'frage3', gruppe: 'q3', option: 'nein Ä', x: 160, y: 100, b: 16, h: 16 },
+    { seite: 1, typ: 'radio', name: 'frage3', gruppe: 'q3', option: 'ja', x: 220, y: 100, b: 16, h: 16 },   // gleiche Option: eindeutig
+    { seite: 1, typ: 'text', name: 'frage4-ja', x: 100, y: 300, b: 200, h: 40 },                            // fester Name belegt …
+    { seite: 1, typ: 'radio', name: 'frage4', gruppe: 'q4', option: 'ja', x: 100, y: 400, b: 16, h: 16 },    // … darum _2
+    { seite: 1, typ: 'radio', gruppe: 'q5', option: 'ja', x: 100, y: 500, b: 16, h: 16 }] });              // ohne data-feld: wie bisher
+  var rr = await lies(br), rctx = rr.doc.context;
+  gleich('radio mit data-feld: Präfix bleibt', namen(rr.seiten[0]), ['frage3-ja', 'frage3-nein_A', 'frage3-ja_2', 'frage4-ja', 'frage4-ja_2', 'q5_ja']);
+  rr.seiten[0].widgets.filter(function (x) { return x.ft === '/Btn'; }).forEach(function (x) {
+    var mk = rctx.lookup(x.d.get(N('MK')), L.PDFDict);
+    gleich('radio mit Namen ' + x.name + ': Kästchen-Regeln (/Btn ohne Radio-Flag, /MK /CA (8), /DA /ZaDb)', [x.ft, (x.ff || 0) & (1 << 15), wert(mk.get(N('CA'))), x.da], ['/Btn', 0, '8', '/ZaDb 0 Tf 0 g']);
+  });
+
   console.log((fehler ? 'ROT: ' : 'GRÜN: ') + fehler + ' Fehler, ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);
 })().catch(function (e) { console.log('ABBRUCH: ' + (e && e.stack || e)); process.exit(1); });

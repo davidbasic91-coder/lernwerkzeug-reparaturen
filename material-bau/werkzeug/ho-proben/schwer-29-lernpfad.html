@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><title>Lernpfad</title><style>.page{display:none}.page.aktiv{display:block}.faden2{border-left:3px solid #888}</style>
+</head>
+<body>
+<section class="page" id="p1"><h2>Seite 1</h2><p>Einleitung zur Seite.</p><div class="faden2"><p>Faden: erster Gedanke</p><p>Faden: zweiter <b>Gedanke</b></p></div></section>
+<section class="page" id="p2"><h2>Seite 2</h2><div class="faden2"><ul><li>Punkt A<li>Punkt B</ul></div><script>document.querySelectorAll(".faden2").forEach(function(e){e.insertAdjacentHTML("beforeend","<p>Dynamisch</p>")});</script></section>
+</body>
+</html>

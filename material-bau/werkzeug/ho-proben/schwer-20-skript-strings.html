@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><title>Probe</title>
+</head>
+<body>
+<p>Vor dem Skript</p>
+<script>
+var a="<!-- nicht Kommentar";
+var b="<\/script>";
+var c="<script>x<\/script>";
+</script>
+<script>
+<!--
+var d=1;
+//-->
+</script>
+<script type="text/template"><p>Vorlage im Skript</p></script>
+<script type="application/json">{"text":"<b>x</b> &amp; y"}</script>
+<p>Nach dem Skript.</p>
+</body>
+</html>
