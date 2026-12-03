@@ -72,9 +72,10 @@ var echt = portAttrappe();
 schicke({ lw: 'ho', art: 'port', nonce: 'n0nce123abc' }, rahmenFenster, [echt]);
 pruefe('B4 richtiger Port wird genommen', k.verbunden() && typeof echt.onmessage === 'function');
 var zweiter = portAttrappe();
-schicke({ lw: 'ho', art: 'port', nonce: 'n0nce123abc' }, rahmenFenster, [zweiter]);
-pruefe('B5 zweiter Port wird nicht genommen', zweiter.onmessage === null);
-gleich('B5 nach dem Port hört das Werkzeug nicht mehr auf window', hoerer.length, 0);
+schicke({ lw: 'ho', art: 'port', nonce: 'n0nce123abc' }, { name: 'anderes' }, [zweiter]);
+pruefe('B5 zweiter Port (anderes Fenster) wird nicht genommen, Verbindung bleibt', zweiter.onmessage === null && k.verbunden());
+schicke({ lw: 'ho', art: 'wahl', q: 1 }, rahmenFenster, []);
+gleich('B5 nach dem Port: Botschaften über window werden nicht weitergegeben', erhalten.length, 0);
 echt.onmessage({ data: { art: 'wahl', q: 3, tag: 'p', kette: [1, 2, 3], text: 'Hallo', anzahl: 1, rechteck: { x: 1, y: 2, b: 3, h: 4 } } });
 gleich('B6 gültige Botschaft kommt an', erhalten.length === 1 && erhalten[0].q, 3);
 echt.onmessage({ data: { art: 'wahl', q: 11, tag: 'p', kette: [], anzahl: 1 } });
@@ -176,6 +177,22 @@ pruefe('E8 (Nr. 12) lange Pause der Zeitgeber (Hintergrund-Tab) ist kein Verbind
 v12c.port.onmessage({ data: { art: 'puls' } }); jetzt += 1000; tick8.f(); jetzt += 1000; tick8.f();
 pruefe('E8 danach mit Antwort weiter verbunden', v12c.k.verbunden() && !v12c.verl.length);
 v12c.k.trenne();
+/* A3-5: Neuladen sofort erkennen (gemessen in Chromium: load kommt VOR der Port-Botschaft, beim Neuladen schickt das neue Dokument sofort wieder einen Port) */
+var v13 = verbinde2();
+v13.fr._l.slice().forEach(function (f) { f({}); });   // load des neu geladenen Dokuments (das erste load kam vor dem Port)
+var neuPort = portAttrappe();
+schicke({ lw: 'ho', art: 'port', nonce: 'n0nce123abc' }, v13.fr.contentWindow, [neuPort]);
+gleich('E9 (A3-5) Neuladen: zweiter Port aus demselben Rahmen = neu-geladen, sofort', v13.verl, ['neu-geladen']);
+pruefe('E9 neuer Port wird nicht genommen, sondern geschlossen; nicht mehr verbunden', neuPort.onmessage === null && neuPort.geschlossen && !v13.k.verbunden());
+var v14 = verbinde2();
+v14.port.onmessage({ data: { art: 'text', q: 1, i: 0, vorher: 'a', nachher: 'b' } });
+v14.port.onmessage({ data: { art: 'weg' } });
+gleich('E10 (A3-5) weg über den Port (pagehide im Rahmen): erst die Änderung, dann neu-geladen', [v14.got.map(function (m) { return m.art; }), v14.verl], [['text'], ['neu-geladen']]);
+var v15 = verbinde2();
+schicke({ lw: 'ho', art: 'port', nonce: 'falsch' }, v15.fr.contentWindow, [portAttrappe()]);
+schicke({ lw: 'ho', art: 'port', nonce: 'n0nce123abc' }, { name: 'fremd' }, [portAttrappe()]);
+pruefe('E11 Port mit falscher Nonce oder aus fremdem Fenster nach dem Verbinden: kein Verlust', v15.k.verbunden() && !v15.verl.length);
+v15.k.trenne();
 
 /* ---------- F: Rahmen-Skript in einer DOM-Attrappe (Nr. 6, 8, 20, K1, K2/M3, plaintext-only, Einfügen) ----------
    Die Attrappe kann nur Logik prüfen; echtes Fokus-/Auswahl-/Tipp-Verhalten und die Sandbox-Ausnahmen prüft der Browser. */
@@ -312,6 +329,13 @@ pruefe('G3 pruefe texte: leere liste -> abgelehnt', !pr({ art: 'texte', q: 1, li
 pruefe('G3 pruefe texte: Wert kein String -> abgelehnt', !pr({ art: 'texte', q: 1, liste: [{ i: 0, vorher: 'a', nachher: 5 }] }));
 pruefe('G3 pruefe texte: Summe der Texte zu gross -> abgelehnt', !pr({ art: 'texte', q: 1, liste: [{ i: 0, vorher: new Array(150001).join('a'), nachher: '' }, { i: 1, vorher: new Array(150001).join('a'), nachher: '' }].concat([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(function (i) { return { i: i, vorher: new Array(150001).join('a'), nachher: '' }; })) }));
 pruefe('G3 pruefe texte: ohne q -> abgelehnt', !pr({ art: 'texte', liste: [{ i: 0, vorher: 'a', nachher: 'b' }] }));
+
+/* A3-5: pagehide im Rahmen: offene Änderung zuerst senden, dann weg */
+var w6 = welt(), p6 = stempel(w6, w6.E('p', {}, [w6.T('Alt')]), 1); w6.body.appendChild(p6);
+w6.an({ art: 'bearbeite', q: 1, texte: ['Alt'] });
+p6.firstChild.data = 'Neu'; w6.port.gesendet.length = 0;
+(w6.fh.pagehide || []).forEach(function (f) { f({}); });
+gleich('G4 pagehide: offene Änderung, dann weg', JSON.parse(JSON.stringify(w6.port.gesendet)).map(function (m) { return m.art; }), ['text', 'weg']);
 
 /* K1: Text vom Skript verändert; K2/M3: Kopien */
 var w2 = welt(), pk1 = stempel(w2, w2.E('p', {}, [w2.T('Neu vom Skript')]), 1), pk2 = stempel(w2, w2.E('p', {}, [w2.T('Kopie')]), 2), pk3 = stempel(w2, w2.E('p', {}, [w2.T('Kopie')]), 2), leer = stempel(w2, w2.E('p', {}, []), 3), sty = stempel(w2, w2.E('style', {}, [w2.T('a{}')]), 4);

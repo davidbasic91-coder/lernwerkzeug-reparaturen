@@ -7,7 +7,8 @@
    LW.hoBruecke.stelle(html) -> Zahl             wo das Skript hinkommt (Kommentare, BOM, Doctype, «>» in Attributwerten beachtet)
    LW.hoBruecke.skript(cfg) -> string            das Skript selbst (ohne <script>-Tags)
    LW.hoBruecke.verbinde(frame, { nonce, anzahl (Zahl oder Funktion), auf(m), verworfen?(grund) }) -> { sende(m), verbunden(), trenne() }
-       Nimmt nur den ERSTEN MessageChannel-Port mit passender Nonce aus frame.contentWindow; danach hört es nicht mehr auf window (K3).
+       Nimmt nur den ERSTEN MessageChannel-Port mit passender Nonce aus frame.contentWindow; danach gibt es nichts mehr über window weiter (K3);
+       ein weiterer Port mit Nonce aus demselben Rahmen = neu geladen (A3-5), ebenso «weg» über den Port (pagehide im Rahmen).
        Jede Botschaft über den Port geht durch pruefe(); Grenzen je Sekunde siehe bei verbinde (streng 50 für Datei-auslösbare Arten, hoch 5000 sonst).
        Optionen auch: verloren(grund 'neu-geladen'|'keine-antwort') (Nr. 12), puls (ms).
    LW.hoBruecke.pruefe(m, anzahl) -> Kopie | null   prüft Art, q (ganzzahlig, 1…anzahl), tag (/^[a-z][a-z0-9-]*$/), Längen; gibt nur
@@ -18,7 +19,7 @@
      (Doppelklick: möchte bearbeiten) · bearbeitet {q} · abgelehnt {q, grund: kopie|skript|fehlt|leer|rohtext} · text {q, i, vorher, nachher}
      · texte {q, liste:[{i, vorher, nachher}]} (ein Schritt über mehrere Knoten, i aufsteigend, alle bezogen auf den Stand vor dem Schritt)
      · ruhe {q} (1 s ohne Tippen) · fertig {q, grund} · aufbau {q} (Aufbau im Element geändert) · taste {taste: z|y|s|p, shift}
-     · drucke · link {href} · rolle {y} · messung {seiten, schriftFehlt} · gewendet {ok, nr} · treffer {q, nrn}
+     · drucke · weg (pagehide: neu laden/wegnavigieren) · link {href} · rolle {y} · messung {seiten, schriftFehlt} · gewendet {ok, nr} · treffer {q, nrn}
    Werkzeug -> Rahmen: markiere {q|0, rollen} · bearbeite {q, texte[]} · beende · messe · wende {was: attr|style|texte, nr, …} · regeln {q, liste}
 
    Im Rahmen gilt dieselbe Textknoten-Regel wie in LW.hoQuelle: alle Textknoten im Teilbaum, ohne Inhalt von script, style, template.
@@ -300,6 +301,7 @@
       rollZeit = setTimeout(function () { rollZeit = 0; sende({ art: 'rolle', y: Math.round(W.pageYOffset) }); }, 300);
     }, true);
     W.addEventListener('resize', function () { zeigeMarke(bearb ? bearb.n : gewaehlt); });
+    W.addEventListener('pagehide', function () { if (bearb) flush(); sende({ art: 'weg' }); });   // A3-5: Dokument geht (neu laden, wegnavigieren): offene Änderung zuerst, dann weg
     W.addEventListener('load', function () {
       function fertig() {
         if (K.rolle) W.scrollTo(0, K.rolle);
@@ -481,6 +483,7 @@
       case 'taste': return TASTEN[m.taste] ? { art: 'taste', taste: m.taste, shift: wahr(m.shift) } : null;
       case 'drucke': return { art: 'drucke' };
       case 'puls': return { art: 'puls' };
+      case 'weg': return { art: 'weg' };
       case 'link': return typeof m.href === 'string' ? { art: 'link', href: m.href.slice(0, 300) } : null;
       case 'rolle': return zahl(m.y) ? { art: 'rolle', y: Math.max(0, m.y) } : null;
       case 'gewendet': return { art: 'gewendet', ok: wahr(m.ok), nr: ganz(m.nr, 0, 1e9) ? m.nr : 0 };
@@ -531,12 +534,18 @@
     }
     function aufLoad() { if (port && !aus && !tot && ++loads >= 2) verloren('neu-geladen'); }
     function aufWindow(e) {
-      if (port || aus || tot) return;
+      if (aus || tot) return;
       var d = e && e.data;
       if (!d || typeof d !== 'object' || d.lw !== 'ho') return;
+      if (port) {   /* A3-5: schon verbunden. Ein neuer Port mit Nonce aus demselben Rahmen heisst: das Dokument wurde neu geladen (gemessen: load kommt vor dem Port, darum greift der load-Zähler dort nicht). Nie übernommen. */
+        if (d.art === 'port' && e.source === (frame && frame.contentWindow) && d.nonce === o.nonce) {
+          if (e.ports && e.ports[0]) try { e.ports[0].close(); } catch (x) { /* egal */ }
+          verloren('neu-geladen');
+        }
+        return;
+      }
       if (d.art !== 'port' || e.source !== (frame && frame.contentWindow) || d.nonce !== o.nonce || !e.ports || !e.ports[0]) { weg('ohne-port'); return; }
       port = e.ports[0];
-      window.removeEventListener('message', aufWindow);
       port.onmessage = function (ev) {
         if (aus || tot) return;
         var t = Date.now();
@@ -544,6 +553,7 @@
         var m = B.pruefe(ev && ev.data, anzahl());
         if (!m) { if (++zStreng > GRENZE_STRENG) weg('zu-viele'); else weg('ungueltig'); return; }
         if (m.art === 'puls') { offen = false; fehlt = 0; return; }
+        if (m.art === 'weg') { verloren('neu-geladen'); return; }   // A3-5: pagehide im Rahmen (neu laden, wegnavigieren)
         if (STRENG[m.art] ? ++zStreng > GRENZE_STRENG : ++zHoch > GRENZE_HOCH) { weg('zu-viele'); return; }
         o.auf(m);
       };
