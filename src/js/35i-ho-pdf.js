@@ -69,7 +69,18 @@
         erg.seiten.push({ i: k + 1, id: el.id ? String(el.id) : 's' + (k + 1), b: r2(bw), h: r2(bh) });
       });
       if (!seitenEl.length) return erg;
-      var els = document.querySelectorAll('[data-feld], textarea, input[type=checkbox], input[type=radio], div.ampelpick');
+      var els = document.querySelectorAll('[data-feld], textarea, input, select, [contenteditable], div.ampelpick');   // nacht-pdf: dazu Textzeilen (input), Auswahllisten (select), contenteditable
+      var KEIN_FELD = /^(hidden|button|submit|reset|image|file|range|color|password)$/;   // input-Arten, die kein Textfeld sind
+      function istFeld(f) {
+        var tag0 = String(f.tagName || '').toLowerCase(), typ0 = String(f.type || '').toLowerCase();
+        if (f.getAttribute('data-feld') !== null || f.classList.contains('ampelpick') || tag0 === 'textarea') return true;
+        if (tag0 === 'input') return !KEIN_FELD.test(typ0);
+        if (tag0 === 'select') return true;
+        var ce = f.getAttribute('contenteditable');
+        if (ce === null || /^false$/i.test(ce)) return false;
+        var up = f.parentElement && f.parentElement.closest('[contenteditable]');   // verschachtelt: nur das äusserste zählt
+        return !(up && !/^false$/i.test(up.getAttribute('contenteditable')));
+      }
       function seiteVon(f) { var k = -1, p = f; while (p && k < 0) { k = seitenEl.indexOf(p); p = p.parentElement; } return k; }
       function lage(f, k) {
         var fr = f.getBoundingClientRect();
@@ -78,6 +89,7 @@
         return { seite: k + 1, x: r2((fr.left - g.r.left) / g.sx), y: r2((fr.top - g.r.top) / g.sy), b: r2(fr.width / g.sx), h: r2(fr.height / g.sy) };
       }
       Array.prototype.forEach.call(els, function (f) {
+        if (!istFeld(f)) return;
         var k = seiteVon(f);
         if (k < 0) return;
         var tag = String(f.tagName || '').toLowerCase(), typ = String(f.type || '').toLowerCase(), feld, art;
@@ -293,6 +305,7 @@
       if (messung && messung.felder && messung.felder.length) {
         melde('Felder einsetzen …');
         try {
+          if (!(window.PDFLib && window.PDFLib.PDFDocument)) await LW.ladeSkript('lib/pdf-lib.min.js');   // 35h braucht pdf-lib; bisher kam es nur nach einem normalen PDF-Export (40-export-pdf.js)
           var mitFeldern = await LW.hoFelder.setze(pdf, messung);
           erg.pdf = mitFeldern; erg.mitFelder = true;
           messung.felder.forEach(function (f) { if (f.typ === 'text') erg.anzahl.text++; else erg.anzahl.kaestchen++; });

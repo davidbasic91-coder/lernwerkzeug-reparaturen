@@ -120,7 +120,7 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   pruefe('Messskript: Syntax gültig', !syn);
   pruefe('Messskript: enthält kein </script', ms.toLowerCase().indexOf('</script') < 0);
   pruefe('Messskript: schreibt BSLAGE', ms.indexOf('BSLAGE') > 0);
-  pruefe('Messskript: Selektoren der Aufgabe', ms.indexOf('section.page, div.page') > 0 && ms.indexOf('[data-feld], textarea, input[type=checkbox], input[type=radio], div.ampelpick') > 0);
+  pruefe('Messskript: Selektoren der Aufgabe', ms.indexOf('section.page, div.page') > 0 && ms.indexOf('[data-feld], textarea, input, select, [contenteditable], div.ampelpick') > 0);
   // Dokumentmodell: Seite 1 mit Zoom 0,5 (Rechteck halb so gross wie Layout), Seite 2 ohne
   function el(o) { o.parentElement = o.parentElement || null; o.closest = function (s) { for (var p = this; p; p = p.parentElement) if (p.__sel && s.split(',').some(function (x) { return p.__sel.indexOf(x.trim()) >= 0; })) return p; return null; };
     o.getAttribute = function (n) { return o.attrs && o.attrs[n] !== undefined ? o.attrs[n] : null; }; o.classList = { contains: function (c) { return (o.klassen || []).indexOf(c) >= 0; } };
