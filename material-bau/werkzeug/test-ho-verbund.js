@@ -344,14 +344,15 @@ var H35G = { oben: ['seiten', 'ids', 'verteilt'], seite: ['q', 'id', 'klassen', 
 // a) Tabelle gegen die Quellen prüfen, soweit sie lesbar sind
 var kopf35g = fs.readFileSync(path.join(P, 'src', 'js', '35g-ho-umbruch.js'), 'utf8').split('\n').slice(0, 12).join('\n');
 H35G.seite.concat(H35G.kind, H35G.oben).forEach(function (f) { pruefe('35g-Kopf nennt «' + f + '»', kopf35g.indexOf(f) >= 0); });
-var quelle35c = null;
-try { quelle35c = cp.execFileSync('git', ['-C', P, 'show', SHA35C + ':src/js/35c-ho-bruecke.js'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 20e6 }); } catch (e) { quelle35c = null; }
+var quelle35c = null;   // aktuelle Datei (nicht mehr git show SHA35C: ohne den alten Commit fielen die Prüfungen still weg)
+try { quelle35c = fs.readFileSync(path.join(P, 'src', 'js', '35c-ho-bruecke.js'), 'utf8'); } catch (e) { quelle35c = null; }
+pruefe('35c-Quelle src/js/35c-ho-bruecke.js lesbar', !!quelle35c);
 if (quelle35c) {
   var i0 = quelle35c.indexOf('function messe()'), i1 = quelle35c.indexOf("sende({ art: 'messung'", i0), mes = quelle35c.slice(i0, i1);
   H35C.seite.filter(function (f) { return f !== 'kinder'; }).concat(H35C.kind).forEach(function (f) { pruefe('35c messe() liefert «' + f + '»', new RegExp('\\b' + f + '\\s*:').test(mes)); });
   var i2 = quelle35c.indexOf("case 'messung'"), pr = quelle35c.slice(i2, i2 + 2200);
   H35C.seite.concat(H35C.kind).forEach(function (f) { pruefe('35c Prüfung (Zeile ~419-434) behält «' + f + '»', new RegExp('\\b' + f + '\\s*:').test(pr)); });
-} else console.log('  (35c-Quelle aus git nicht lesbar: Tabelle nicht gegen die Quelle geprüft)');
+} else console.log('  (35c-Quelle nicht lesbar: Tabelle nicht gegen die Quelle geprüft, als Fehler gezählt)');
 // b) Unterschiede als Befund (aus den Listen)
 function unterschied(a, b) { return a.filter(function (x) { return b.indexOf(x) < 0; }); }
 var fehltInGeliefert = unterschied(H35G.seite.concat(H35G.kind), H35D.seite.concat(H35D.kind));
