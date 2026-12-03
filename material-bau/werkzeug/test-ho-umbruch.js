@@ -367,5 +367,67 @@ wiederholung('Kürzen nach Kaskade', r12k.neu);
 /* 15 Nullprobe an allen Musterquellen nach dem Umbruch und wende([]) */
 [S1, S2, S3, S4, S5, S9, S12].forEach(function (s, i) { gleich('wende ohne Schritte ' + i, U.wende(Q.analysiere(s), []), s); });
 
+/* 16 Laufzeit (B1a): wende arbeitet in einem Zug (höchstens eine Analyse für die Nummern) und ist byte-gleich mit dem Stand vorher
+   (ho-proben/umbruch-35g-vorher.js) – an allen Musterquellen oben und an Zufallsdossiers (feste Saat). */
+(function () {
+  var kv = { console: console, Math: Math, JSON: JSON, Object: Object, Array: Array, TextEncoder: TextEncoder, document: {}, navigator: {} };
+  kv.window = kv; vm.createContext(kv);
+  vm.runInContext(fs.readFileSync(path.join(P, 'lib-neu/parse5.js'), 'utf8'), kv);
+  if (echteQuelle) vm.runInContext(fs.readFileSync(path.join(P, 'src/js/35b-ho-quelle.js'), 'utf8'), kv);
+  else vm.runInContext('(' + attrappe.toString() + ')();', kv);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, 'ho-proben/umbruch-35g-vorher.js'), 'utf8'), kv, { filename: 'umbruch-35g-vorher.js' });
+  var V = kv.LW.hoUmbruch, QV = kv.LW.hoQuelle;
+  function kopie(x) { return JSON.parse(JSON.stringify(x)); }
+  function vergleiche(name, src) {
+    var s = U.plane(miss(src)), neu = U.wende(Q.analysiere(src), kopie(s)), alt = V.wende(QV.analysiere(src), kopie(s));
+    return neu === alt ? true : (console.log('  verschieden: ' + name), false);
+  }
+  /* Analysen zählen */
+  var echt = Q.analysiere, zaehler = 0, mindest = 0;   // gezählt werden Analysen der ganzen Datei (nicht der kleinen Vorlage einer neuen Seite)
+  Q.analysiere = function (x) { if (String(x).length >= mindest) zaehler++; return echt.apply(this, arguments); };
+  var s12 = U.plane(miss(S12)), a12 = echt(S12); zaehler = 0; mindest = S12.length / 2; U.wende(a12, s12);
+  pruefe('wende: höchstens eine Analyse der Datei (Kaskade, gemessen ' + zaehler + ')', s12.some(function (x) { return x.art === 'neueSeite'; }) && zaehler <= 1);
+  var sK = U.plane(miss(S12k)), aK = echt(S12k); zaehler = 0; mindest = S12k.length / 2; U.wende(aK, sK);
+  pruefe('wende: höchstens eine Analyse (Kürzen, gemessen ' + zaehler + ')', sK.some(function (x) { return x.art === 'entferneSeite'; }) && zaehler <= 1);
+  Q.analysiere = echt;
+  var muster = { S1: S1, S2: S2, S3: S3, S4: S4, S5: S5, S9: S9, S11: S11, S12: S12, S12k: S12k }, gut = 0, n = 0, k;
+  for (k in muster) { n++; if (vergleiche(k, muster[k])) gut++; }
+  gleich('alt = neu an den Musterquellen', gut, n);
+  /* Zufallsdossiers: Ketten, Werkzeug-Seiten, Tabellen mit ww-cap, Überschriften, .end, Seiten ohne faden2, Seitenverweise */
+  var saat = 7; function z() { saat = (saat * 16807) % 2147483647; return saat / 2147483647; }
+  function block(i) {
+    var h = Math.round(z() * 300) + 5, w = z();
+    if (w < 0.15) return '<h2 data-h="' + h % 60 + '">Titel ' + i + '</h2>';
+    if (w < 0.3) return '<table class="ww-t" data-h="' + h + '"><tr><td>S. ' + (1 + (i % 9)) + '</td></tr></table>' + (z() < 0.6 ? '\n  <p class="ww-cap" data-h="20">Tab. ' + i + '</p>' : '');
+    if (w < 0.38) return '<ul data-h="' + h + '"><li>a</li><li>b</li></ul>';
+    return '<p class="ww-p" data-h="' + h + '">Text ' + i + ' siehe S.&nbsp;' + (1 + (i % 12)) + '</p>';
+  }
+  function zufall() {
+    var seiten = [], nk = 2 + Math.floor(z() * 5), i = 0;
+    for (var k = 0; k < nk; k++) {
+      var grund = ['w', 'k', 't', 'v'][k % 4] + (k + 1), lang = 1 + Math.floor(z() * 4);
+      for (var j = 0; j < lang; j++) {
+        var id = grund + (j ? 'bcdefg'.charAt(j - 1) : ''), auto = j > 0 && z() < 0.3;
+        var kinder = ['<div class="thumbs" data-h="0"><a class="pl" href="#x">' + (seiten.length + 1) + '</a></div>',
+          '<div class="band wi" data-h="12"><span class="ref">LS · Teil</span> <span class="fz">Seite ' + (j + 1) + ' von ' + lang + '</span></div>'];
+        var nb = auto ? Math.floor(z() * 2) : 1 + Math.floor(z() * 6);
+        for (var b2 = 0; b2 < nb; b2++) kinder.push(block(i++));
+        if (z() < 0.25) kinder.push('<div class="end" data-h="15">Ende</div>');
+        if (z() < 0.92) kinder.push('<div class="faden2 slim" data-h="0"><i>F</i></div>');
+        seiten.push(seite(id, 500 + Math.round(z() * 500), kinder, auto ? ' data-lw-auto="1"' : ''));
+      }
+    }
+    return datei(seiten);
+  }
+  var zg = 0, zs = 0, zn = 150;
+  for (var i = 0; i < zn; i++) {
+    var src = zufall();
+    if (U.plane(miss(src)).some(function (x) { return x.art !== 'meldung'; })) zs++;
+    if (vergleiche('Zufall ' + i, src)) zg++;
+  }
+  gleich('alt = neu an ' + zn + ' Zufallsdossiers (' + zs + ' mit Umbruch)', zg, zn);
+  pruefe('Zufallsdossiers decken Umbruch ab', zs > zn / 2);
+})();
+
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 process.exit(fehler ? 1 : 0);
