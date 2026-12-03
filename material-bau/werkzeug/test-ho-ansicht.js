@@ -157,6 +157,10 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
   w.rahmen({ art: 'text', q: qP, i: 0, vorher: 'falsch', nachher: 'Y' });
   pruefe('C6 vorher ≠ Quelle -> «vom Skript», nichts geändert', Qw.textknoten(Ow.analyse(), qP)[0].wert === t1 + '!' && w.toasts.some(function (t) { return /Skript der Datei/.test(t[0]); }));
   pruefe('C7 ungespeichert gemeldet', Ow.ungespeichert());
+  /* fertig -> Umbruch (Bauart A). C8–C12 prüfen den Ablauf (Umbruch hängt am Text-Schritt, Rückgängig/Wiederholen) mit einer Messung, in der
+     die unveränderte Seite «t1s» überläuft. Seit dem Entscheid David (03.12.) fasst der automatische Umbruch solche Seiten nicht an (D16/D17);
+     für diesen Ablauf-Test darum der Schalter aus (alle Seiten). */
+  Ow.umbruchNurBeruehrte = false;
   /* fertig -> Umbruch (Bauart A): Messung beantworten, keine Schritte nötig */
   w.rahmen({ art: 'bearbeite' === 'x' ? '' : 'wunsch', q: qP }); w.rahmen({ art: 'bearbeitet', q: qP });
   w.rahmen({ art: 'text', q: qP, i: 0, vorher: t1 + '!', nachher: t1 + '!?' });
@@ -195,6 +199,7 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
   pruefe('C11 nichts mehr rückgängig zu machen: Meldung', w.toasts.some(function (t) { return /Nichts mehr/.test(t[0]); }));
   Ow.wiederholen(); Ow.wiederholen(); await warte(5);
   pruefe('C12 Wiederholen stellt Text und Umbruch wieder her', /id="t1sb"/.test(Ow.quelle()) && Qw.textknoten(Ow.analyse(), qP)[0].wert === t1 + '!?');
+  Ow.umbruchNurBeruehrte = true;
   /* Attribut über wende */
   var vorAttr = w.gesendet.length;
   Ow.aendere('Klasse', Qw.setzeAttribut(Ow.analyse(), qP, 'class', 'ww-p neu'), { ansicht: { was: 'attr', q: qP, name: 'class', wert: 'ww-p neu' } });
@@ -361,7 +366,8 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     e16m.rahmen({ art: 'fertig', q: qa, grund: 'esc' }); await warte(5);
     e16m.verb[e16m.verb.length - 1].auf(mess16()); await warte(5);
     var auto16 = e16m.toasts.slice(nT16).map(function (t) { return t[0]; });
-    pruefe('D16 automatisch: keine Meldung «passt nicht» für die unveränderte Seite b', !auto16.some(function (t) { return /«b»/.test(t); }));
+    pruefe('D16 automatisch: keine Meldung «passt nicht» für die unveränderte Seite b', !auto16.some(function (t) { return /«b»/.test(t) && /passt nicht/.test(t); }));
+    pruefe('D16 automatisch: dafür Hinweis «schon im Original» für b (Entscheid David)', auto16.some(function (t) { return /«b»/.test(t) && /schon im Original/.test(t); }));
     var nT16b = e16m.toasts.length;
     var pm = e16m.O.umbrechen(false); await warte(5);
     e16m.verb[e16m.verb.length - 1].auf(mess16()); await pm;
@@ -381,6 +387,69 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     e16m.verb[e16m.verb.length - 1].auf(mess16()); await warte(5);
     pruefe('D16 automatisch, b bearbeitet: Meldung für b', e16m.toasts.slice(nT16c).some(function (t) { return /«b»/.test(t[0]) && /passt nicht/.test(t[0]); }));
     e16m.O.wegnehmen();
+  }
+
+  /* D17 (Entscheid David, 03.12.): Der automatische Umbruch fasst nur Seiten an, die in diesem Schritt geändert wurden. Eine Seite, die schon im
+     Original überläuft (LS 1.05 k1d), bleibt unverändert und bekommt nur einen Hinweis (einmal). Wird sie selbst geändert, wird sie umbrochen.
+     Annahmen (der Leitung gemeldet): «Umbruch prüfen» von Hand fasst alle Seiten an; eine Änderung ausserhalb jeder Seite (z. B. <style>) gilt für alle. */
+  {
+    var t17 = '<!DOCTYPE html><html><head></head><body><section class="page" id="a"><p class="x">Text A</p><div class="faden2">f</div></section>' +
+      '<section class="page" id="b"><p class="y1">Text B1</p><p class="y2">Text B2</p><div class="faden2">f</div></section></body></html>';
+    var H17 = { x: 100, y1: 600, y2: 600 };
+    function mess17(e) {   // Seiten untereinander, Blöcke ab top + 40, .faden2 bei top + 1000
+      var a = e.O.analyse(), seiten = [];
+      a.el.forEach(function (n, i) {
+        if (n.tagName !== 'section') return;
+        var top = seiten.length * 1123, y = top + 40, id = (n.attrs.filter(function (x) { return x.name === 'id'; })[0] || {}).value;
+        var kinder = n.childNodes.filter(function (c) { return c.lwQ; }).map(function (c) {
+          var kl = (c.attrs.filter(function (x) { return x.name === 'class'; })[0] || {}).value || '';
+          if (kl === 'faden2') return { q: c.lwQ, tag: c.tagName, klassen: kl, h: 30, top: top + 1000, unten: top + 1030, sichtbar: true, felder: 0 };
+          var h = H17[kl] || 50, k = { q: c.lwQ, tag: c.tagName, klassen: kl, h: h, top: y, unten: y + h, sichtbar: true, felder: 0 }; y += h; return k;
+        });
+        seiten.push({ q: i + 1, id: id, klassen: 'page', auto: n.attrs.some(function (x) { return x.name === 'data-lw-auto'; }), faden2: true, faden2Top: top + 1000, top: top, unten: top + 1123, kinder: kinder });
+      });
+      return { art: 'messung', schriftFehlt: [], seiten: seiten };
+    }
+    async function umbruchRunden(e, start) {   // beantwortet Messungen und «bereit», bis der Umbruch fertig ist
+      for (var r = 0; r < 8; r++) {
+        await warte(5);
+        var letzte = e.gesendet[e.gesendet.length - 1];
+        if (e.gesendet.length > start && letzte && letzte.art === 'messe') { start = e.gesendet.length; e.verb[e.verb.length - 1].auf(mess17(e)); continue; }
+        if (e.gesendet.length > start) { start = e.gesendet.length; e.rahmen({ art: 'bereit', seiten: 3, hoehe: 3000 }); continue; }
+      }
+      await warte(5);
+    }
+    var e17 = await oeffne(t17, { bauart: 'A' }), src17 = e17.O.analyse().src;
+    await bearbeiteText(e17, qVon(e17.O, 'p', 'x'), 'Text A neu');
+    var nT17 = e17.toasts.length, nG17 = e17.gesendet.length;
+    e17.rahmen({ art: 'fertig', q: qVon(e17.O, 'p', 'x'), grund: 'esc' }); await umbruchRunden(e17, nG17);
+    var t17a = e17.toasts.slice(nT17).map(function (t) { return t[0]; }), s17a = e17.O.analyse().src;
+    pruefe('D17 a geändert: Seite b (im Original 240 px über) bleibt unverändert', s17a.indexOf('id="bb"') < 0 && s17a.indexOf('data-lw-auto') < 0 && s17a.replace('Text A neu', 'Text A') === src17);
+    pruefe('D17 a geändert: Hinweis «läuft schon im Original über» für b', t17a.some(function (t) { return /«b»/.test(t) && /schon im Original/.test(t) && /240 px/.test(t) && /unverändert/.test(t); }));
+    pruefe('D17 a geändert: keine Meldung «passt nicht» für b', !t17a.some(function (t) { return /passt nicht/.test(t); }));
+    /* nochmals a ändern: der Hinweis kommt nicht jedes Mal */
+    await bearbeiteText(e17, qVon(e17.O, 'p', 'x'), 'Text A neu 2');
+    nT17 = e17.toasts.length; nG17 = e17.gesendet.length;
+    e17.rahmen({ art: 'fertig', q: qVon(e17.O, 'p', 'x'), grund: 'esc' }); await umbruchRunden(e17, nG17);
+    pruefe('D17 Hinweis je Seite nur einmal', !e17.toasts.slice(nT17).some(function (t) { return /schon im Original/.test(t[0]); }));
+    /* b selbst ändern: b wird umbrochen (B2 auf eine neue Seite bb) */
+    await bearbeiteText(e17, qVon(e17.O, 'p', 'y1'), 'Text B1 neu');
+    nT17 = e17.toasts.length; nG17 = e17.gesendet.length;
+    e17.rahmen({ art: 'fertig', q: qVon(e17.O, 'p', 'y1'), grund: 'esc' }); await umbruchRunden(e17, nG17);
+    var s17c = e17.O.analyse().src;
+    pruefe('D17 b geändert: b wird umbrochen (neue Seite bb mit B2)', /id="bb"[^]*Text B2/.test(s17c) && /id="b"[^]*Text B1 neu[^]*id="bb"/.test(s17c));
+    e17.O.wegnehmen();
+    /* Änderung ausserhalb jeder Seite (<style>): gilt für alle Seiten */
+    var e17s = await oeffne(t17, { bauart: 'A' });
+    e17s.O.aendere('Stil', e17s.O.analyse().src.replace('<head></head>', '<head><style>p{margin:0}</style></head>'), { ansicht: 'struktur' }); await warte(5);
+    var nG17s = e17s.gesendet.length; e17s.O.umbrechen(true); await umbruchRunden(e17s, nG17s);
+    pruefe('D17 <style> geändert: alle Seiten gelten als geändert, b wird umbrochen', /id="bb"/.test(e17s.O.analyse().src));
+    e17s.O.wegnehmen();
+    /* «Umbruch prüfen» von Hand: alle Seiten */
+    var e17h = await oeffne(t17, { bauart: 'A' }), nG17h = e17h.gesendet.length;
+    e17h.O.umbrechen(false); await umbruchRunden(e17h, nG17h);
+    pruefe('D17 von Hand: b wird umbrochen', /id="bb"/.test(e17h.O.analyse().src));
+    e17h.O.wegnehmen();
   }
 
   /* D12 (Leitung 14:50): Knopf «PDF mit Feldern» in der Kopfleiste (das Band liegt unter der Hülle) */
