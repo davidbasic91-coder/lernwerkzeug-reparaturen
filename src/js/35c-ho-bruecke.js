@@ -8,7 +8,8 @@
    LW.hoBruecke.skript(cfg) -> string            das Skript selbst (ohne <script>-Tags)
    LW.hoBruecke.verbinde(frame, { nonce, anzahl (Zahl oder Funktion), auf(m), verworfen?(grund) }) -> { sende(m), verbunden(), trenne() }
        Nimmt nur den ERSTEN MessageChannel-Port mit passender Nonce aus frame.contentWindow; danach hört es nicht mehr auf window (K3).
-       Jede Botschaft über den Port geht durch pruefe(); höchstens 50 je Sekunde.
+       Jede Botschaft über den Port geht durch pruefe(); Grenzen je Sekunde siehe bei verbinde (streng 50 für Datei-auslösbare Arten, hoch 5000 sonst).
+       Optionen auch: verloren(grund 'neu-geladen'|'keine-antwort') (Nr. 12), puls (ms).
    LW.hoBruecke.pruefe(m, anzahl) -> Kopie | null   prüft Art, q (ganzzahlig, 1…anzahl), tag (/^[a-z][a-z0-9-]*$/), Längen; gibt nur
        geprüfte Kopien weiter (nie Rahmen-Objekte).
    LW.hoBruecke.diff(basis[], jetzt) -> [{ i, vorher, nachher }] | null   Unterschied je Textknoten (K1) aus der aneinandergehängten Fassung.
@@ -87,6 +88,39 @@
       try { Object.defineProperty(W, n, { configurable: true, enumerable: true, value: speicher() }); } catch (e) { /* bleibt, wie es ist */ }
     });
     try { W.history.pushState = function () {}; W.history.replaceState = function () {}; } catch (e1) { /* egal */ }
+    /* Cookies und IndexedDB werfen im Rahmen ohne eigenen Ursprung (SecurityError beim blossen Zugriff). Ersatz: Cookies nur im Arbeitsspeicher
+       (Lesen gibt zurück, was gesetzt wurde, so laufen «Hinweis schon gesehen»-Logiken weiter); IndexedDB: open/deleteDatabase liefern eine
+       Anfrage, die asynchron mit onerror scheitert – das ist der Weg, den Dateien ohnehin für «nicht verfügbar» abfangen (Ausnahme beim Zugriff nicht). */
+    try {
+      var kekse = Object.create(null);
+      Object.defineProperty(D, 'cookie', { configurable: true, enumerable: true,
+        get: function () { return Object.keys(kekse).map(function (k) { return k === '' ? kekse[k] : k + '=' + kekse[k]; }).join('; '); },
+        set: function (v) {
+          var t = String(v).split(';'), kv = t[0], i = kv.indexOf('='), nm = i < 0 ? '' : kv.slice(0, i).trim(), wert = (i < 0 ? kv : kv.slice(i + 1)).trim(), weg = false;
+          for (var j = 1; j < t.length; j++) {
+            var a = t[j].trim(), g = a.indexOf('='), an = (g < 0 ? a : a.slice(0, g)).trim().toLowerCase(), aw = g < 0 ? '' : a.slice(g + 1).trim();
+            if (an === 'max-age' && parseInt(aw, 10) <= 0) weg = true;
+            if (an === 'expires' && Date.parse(aw) < jetztZeit()) weg = true;
+          }
+          if (weg) delete kekse[nm]; else kekse[nm] = wert;
+        } });
+    } catch (e3) { /* bleibt, wie es ist */ }
+    function idbAnfrage() {
+      var r = { result: undefined, error: null, readyState: 'pending', source: null, transaction: null, onerror: null, onsuccess: null, onblocked: null, onupgradeneeded: null, _l: [],
+        addEventListener: function (t, f) { r._l.push([t, f]); }, removeEventListener: function (t, f) { r._l = r._l.filter(function (x) { return x[0] !== t || x[1] !== f; }); }, dispatchEvent: function () { return true; } };
+      setTimeout(function () {
+        r.readyState = 'done';
+        r.error = typeof W.DOMException === 'function' ? new W.DOMException('In dieser Ansicht gibt es keine Datenbank.', 'InvalidStateError') : { name: 'InvalidStateError', message: 'In dieser Ansicht gibt es keine Datenbank.' };
+        var ev = { type: 'error', target: r, currentTarget: r, defaultPrevented: false, preventDefault: function () { ev.defaultPrevented = true; }, stopPropagation: function () {} };
+        try { if (typeof r.onerror === 'function') r.onerror(ev); } catch (e) { /* Fehler der Datei */ }
+        r._l.forEach(function (x) { if (x[0] === 'error') try { x[1](ev); } catch (e) { /* Fehler der Datei */ } });
+      }, 0);
+      return r;
+    }
+    try {
+      Object.defineProperty(W, 'indexedDB', { configurable: true, enumerable: true, value: { open: idbAnfrage, deleteDatabase: idbAnfrage,
+        cmp: function (a, b) { return a < b ? -1 : a > b ? 1 : 0; }, databases: function () { return Promise.reject(new Error('Keine Datenbank in dieser Ansicht.')); } } });
+    } catch (e4) { /* bleibt, wie es ist */ }
 
     /* Kanal (K3): ein Port je Ladevorgang, die Nonce geht nur einmal hinaus */
     var kanal = new MessageChannel(), port = kanal.port1, post = binde.call(MessagePort.prototype.postMessage, port);
@@ -188,6 +222,7 @@
       gewaehlt = n; zeigeMarke(n);
       bearb = { n: n, q: m.q, basis: ist, zeit: 0, ruhe: 0, vorherCe: n.getAttribute('contenteditable') };
       n.setAttribute('contenteditable', 'plaintext-only');
+      if (n.contentEditable !== 'plaintext-only') n.setAttribute('contenteditable', 'true');   // Browser ohne plaintext-only: Einfügen (paste) und Aufbau-Wächter bleiben die Sperre
       bearb.mo = new MutationObserver(function (ms) {
         for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) {
           var a = ms[i].addedNodes[j];
@@ -227,10 +262,16 @@
       gewaehlt = n; punkt = { x: e.clientX, y: e.clientY };
       sende({ art: 'wunsch', q: qVon(n) });
     }, true);
+    /* Eingabefelder und bearbeitbare Bereiche der Datei selbst (nicht unser Bearbeiten-Modus): ⌘Z/Y/S/P bleiben dem Browser, sonst ginge das native Rückgängig verloren */
+    function inFeld(t) {
+      if (t && t.nodeType !== 1) t = t.parentNode;
+      if (!t || t.nodeType !== 1 || (bearb && bearb.n.contains(t))) return false;
+      try { return !!((t.closest && t.closest('input,textarea,select')) || t.isContentEditable); } catch (e) { return false; }
+    }
     D.addEventListener('keydown', function (e) {
       if (!e.isTrusted) return;
       var mod = e.metaKey || e.ctrlKey, k = String(e.key || '').toLowerCase();
-      if (mod && !e.altKey && (k === 'z' || k === 'y' || k === 's' || k === 'p')) {
+      if (mod && !e.altKey && (k === 'z' || k === 'y' || k === 's' || k === 'p') && !inFeld(e.target)) {
         e.preventDefault(); e.stopPropagation();
         if (bearb && (k === 'z' || k === 'y')) beende('taste'); else if (bearb) flush();
         sende({ art: 'taste', taste: k, shift: !!e.shiftKey });
@@ -292,7 +333,17 @@
         if (m.was === 'attr' && NAME.test(m.name) && m.name.toLowerCase().indexOf('data-lw-q') !== 0) {
           for (i = 0; i < l.length; i++) { if (m.wert === null) l[i].removeAttribute(m.name); else l[i].setAttribute(m.name, String(m.wert)); }
           ok = l.length > 0;
-        } else if (m.was === 'style' && l.length === 1 && name(l[0]) === 'style') { l[0].textContent = String(m.text); ok = true; }
+        } else if (m.was === 'style') {
+          /* stempel kennzeichnet <style> nicht (M4); darum: n-tes <style> in Quellreihenfolge (stil), nur wenn ihre Zahl im DOM der Quelle entspricht (stile)
+             und – wenn mitgegeben – der Text im DOM dem bisherigen Text der Quelle (alt) gleicht. Sonst ok:false, das Werkzeug lädt neu. */
+          var st = null;
+          if (l.length === 1 && name(l[0]) === 'style') st = l[0];
+          else if (!l.length && typeof m.stil === 'number' && m.stil === Math.floor(m.stil) && m.stil >= 0) {
+            var alle0 = qsa('style');
+            if (m.stile === alle0.length && m.stil < alle0.length) st = alle0[m.stil];
+          }
+          if (st && (typeof m.alt !== 'string' || st.textContent === m.alt)) { st.textContent = String(m.text); ok = true; }
+        }
         else if (m.was === 'texte' && l.length === 1) {
           var tk = texte(l[0], []), soll = m.texte || [];
           if (tk.length === soll.length) { for (i = 0; i < tk.length; i++) if (tk[i].data !== soll[i]) tk[i].data = String(soll[i]); ok = true; }
@@ -339,6 +390,7 @@
       else if (m.art === 'messe') messe();
       else if (m.art === 'wende') wende(m);
       else if (m.art === 'regeln') regeln(m);
+      else if (m.art === 'puls') sende({ art: 'puls' });   // Herzschlag: das Werkzeug merkt so, ob dieses Dokument noch lebt (Nr. 12)
     };
   }
 
@@ -412,6 +464,7 @@
         return mitQ({ art: 'text', i: m.i, vorher: m.vorher, nachher: m.nachher });
       case 'taste': return TASTEN[m.taste] ? { art: 'taste', taste: m.taste, shift: wahr(m.shift) } : null;
       case 'drucke': return { art: 'drucke' };
+      case 'puls': return { art: 'puls' };
       case 'link': return typeof m.href === 'string' ? { art: 'link', href: m.href.slice(0, 300) } : null;
       case 'rolle': return zahl(m.y) ? { art: 'rolle', y: Math.max(0, m.y) } : null;
       case 'gewendet': return { art: 'gewendet', ok: wahr(m.ok), nr: ganz(m.nr, 0, 1e9) ? m.nr : 0 };
@@ -437,35 +490,64 @@
     return null;
   };
 
-  /* ---------- Verbinden (K3): erster Port mit passender Nonce, danach nur noch der Port ---------- */
+  /* ---------- Verbinden (K3): erster Port mit passender Nonce, danach nur noch der Port ----------
+     Grenzen je Sekunde (nichts wird still verworfen: jedes Verwerfen geht als verworfen('zu-viele'|'ungueltig') ans Werkzeug):
+       – streng (50): Arten, die das Skript der Datei selbst auslösen kann (drucke, rolle) sowie ungültige Botschaften;
+       – hoch (5000): alle übrigen, echte Botschaften der Brücke (z. B. ein Text je Knoten beim Löschen über viele Knoten).
+     Verbindung tot (Nr. 12): zweites load des Rahmens nach dem Port (neu geladen/wegnavigiert) oder keine Antwort auf den Herzschlag
+     (o.puls ms, Standard 2000; tot nach 3 Takten ohne Antwort) -> verloren('neu-geladen'|'keine-antwort'); verbunden() ist dann false. */
+  var STRENG = { drucke: 1, rolle: 1 }, GRENZE_STRENG = 50, GRENZE_HOCH = 5000;
   B.verbinde = function (frame, o) {
-    var port = null, aus = false, fenster = 0, zaehler = 0;
+    var port = null, aus = false, tot = false, fenster = 0, zStreng = 0, zHoch = 0, loads = 0, uhr = null, offen = false, fehlt = 0;
     function anzahl() { return typeof o.anzahl === 'function' ? o.anzahl() : o.anzahl; }
     function weg(g) { if (o.verworfen) try { o.verworfen(g); } catch (e) { /* egal */ } }
+    function aufraeumen() {
+      window.removeEventListener('message', aufWindow);
+      if (uhr !== null && typeof clearInterval === 'function') clearInterval(uhr);
+      uhr = null;
+      try { if (frame && frame.removeEventListener) frame.removeEventListener('load', aufLoad); } catch (e) { /* egal */ }
+    }
+    function verloren(g) {
+      if (aus || tot) return;
+      tot = true; aufraeumen();
+      if (port) { try { port.onmessage = null; port.close(); } catch (e) { /* egal */ } }
+      if (o.verloren) try { o.verloren(g); } catch (e) { /* egal */ }
+    }
+    function aufLoad() { if (port && !aus && !tot && ++loads >= 2) verloren('neu-geladen'); }
     function aufWindow(e) {
-      if (port || aus) return;
+      if (port || aus || tot) return;
       var d = e && e.data;
       if (!d || typeof d !== 'object' || d.lw !== 'ho') return;
       if (d.art !== 'port' || e.source !== (frame && frame.contentWindow) || d.nonce !== o.nonce || !e.ports || !e.ports[0]) { weg('ohne-port'); return; }
       port = e.ports[0];
       window.removeEventListener('message', aufWindow);
       port.onmessage = function (ev) {
-        if (aus) return;
+        if (aus || tot) return;
         var t = Date.now();
-        if (t - fenster >= 1000) { fenster = t; zaehler = 0; }
-        if (++zaehler > 50) { weg('zu-viele'); return; }
+        if (t - fenster >= 1000) { fenster = t; zStreng = 0; zHoch = 0; }
         var m = B.pruefe(ev && ev.data, anzahl());
-        if (!m) { weg('ungueltig'); return; }
+        if (!m) { if (++zStreng > GRENZE_STRENG) weg('zu-viele'); else weg('ungueltig'); return; }
+        if (m.art === 'puls') { offen = false; fehlt = 0; return; }
+        if (STRENG[m.art] ? ++zStreng > GRENZE_STRENG : ++zHoch > GRENZE_HOCH) { weg('zu-viele'); return; }
         o.auf(m);
       };
       if (port.start) port.start();
+      var takt = o.puls > 0 ? o.puls : 2000;
+      if (typeof setInterval === 'function') uhr = setInterval(function () {
+        if (aus || tot) return;
+        /* gezählt werden Takte, deren Puls unbeantwortet blieb – nicht die Uhrzeit: gedrosselte Zeitgeber (Hintergrund-Tab) sind kein Verlust */
+        if (offen && ++fehlt >= 3) { verloren('keine-antwort'); return; }
+        offen = true;
+        try { port.postMessage({ art: 'puls' }); } catch (e) { /* Rahmen weg */ }
+      }, takt);
       if (o.verbunden) o.verbunden();
     }
     window.addEventListener('message', aufWindow);
+    try { if (frame && frame.addEventListener) frame.addEventListener('load', aufLoad); } catch (e) { /* egal */ }
     return {
-      sende: function (m) { if (port && !aus) try { port.postMessage(m); } catch (e) { /* Rahmen weg */ } },
-      verbunden: function () { return !!port && !aus; },
-      trenne: function () { aus = true; window.removeEventListener('message', aufWindow); if (port) { try { port.onmessage = null; port.close(); } catch (e) { /* egal */ } } }
+      sende: function (m) { if (port && !aus && !tot) try { port.postMessage(m); } catch (e) { /* Rahmen weg */ } },
+      verbunden: function () { return !!port && !aus && !tot; },
+      trenne: function () { aus = true; aufraeumen(); if (port) { try { port.onmessage = null; port.close(); } catch (e) { /* egal */ } } }
     };
   };
 })();
