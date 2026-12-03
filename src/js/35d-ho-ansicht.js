@@ -151,7 +151,7 @@
   function zeigeStand(t) {
     if (!S) return;
     var s = S.kopf.querySelector('.lw-ho-stand');
-    if (s) s.textContent = t || (S.geaendert ? 'Ungespeicherte Änderungen' : 'Gespeichert');
+    if (s) s.textContent = t || (S.geaendert ? 'Ungespeicherte Änderungen' : S.gespeichertJe ? 'Gespeichert' : 'Unverändert');   // Fund b: beim blossen Öffnen kein «Gespeichert»
     var kr = S.kopf.querySelector('[data-ho="zurueck"]'), kv = S.kopf.querySelector('[data-ho="vor"]');
     if (kr) kr.disabled = !S.verlauf.length;
     if (kv) kv.disabled = !S.vor.length;
@@ -716,7 +716,7 @@
       laeuft = null;
       /* «Gespeichert» nur, wenn sich während des Speicherns nichts geändert hat */
       var unveraendert = S === meinS && meinS.stand === r.stand && !!doc.verteilt === r.verteilt;
-      if (S === meinS && ok !== false) { S.gespText = r.quelle; S.gespVerteilt = r.verteilt; abgleich(); }   // gespeichert ist genau der Stand von oben, auch wenn danach weiter geändert wurde
+      if (S === meinS && ok !== false) { S.gespText = r.quelle; S.gespVerteilt = r.verteilt; S.gespeichertJe = true; abgleich(); }   // gespeichert ist genau der Stand von oben, auch wenn danach weiter geändert wurde
       else if (S === meinS) zeigeStand();
       if (ok !== false) ui.toast(!unveraendert && S === meinS ? 'Gespeichert, aber seither wurde weiter geändert.' : doc.dateiPfad && LW.app && LW.app.da && LW.app.da() ? 'Gespeichert, auch in der Originaldatei.' : 'Gespeichert.', !unveraendert && S === meinS ? 'hinweis' : 'ok');
       return ok !== false;
@@ -812,7 +812,7 @@
     var frame = el('iframe', { class: 'lw-ho-rahmen', title: '«' + doc.titel + '» – Live-Ansicht', sandbox: 'allow-scripts' });
     var kopf = el('div', { class: 'lw-ho-kopf' }, [
       el('div', { class: 'lw-ho-titel' }, [el('strong', { text: doc.titel }), el('span', { class: 'lw-text-leise lw-ho-bauart', text: '' })]),
-      el('span', { class: 'lw-ho-stand lw-text-leise', role: 'status', text: 'Gespeichert' }),
+      el('span', { class: 'lw-ho-stand lw-text-leise', role: 'status', text: 'Unverändert' }),
       ui.symbolknopf('rueckgaengig', 'Rückgängig (⌘Z)', function () { O.rueckgaengig(); }),
       ui.symbolknopf('wiederholen', 'Wiederholen (⌘⇧Z)', function () { O.wiederholen(); }),
       ui.knopf('Umbruch prüfen', 'ghost', function () { O.umbrechen(false); }, 'seite-runter'),

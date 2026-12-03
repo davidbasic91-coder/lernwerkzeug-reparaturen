@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Gross: Lösungsdatei (Überlauf ohne .faden2)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/18px Arial,Helvetica,sans-serif;color:#222}
+.page{position:relative;width:794px;height:1123px;padding:40px 48px 0;overflow:visible;background:#fff}
+h1{height:36px;margin:0 0 10px;font-size:24px;line-height:36px}
+p.ww-p{margin:0 0 8px}
+.deko{position:absolute;left:20px;bottom:-140px;width:120px;height:200px;background:#dfeef7}
+.fuss{position:fixed;bottom:0;left:0;height:20px;font-size:10px}
+.h500{height:500px}
+.h700{height:700px}
+</style>
+</head>
+<body>
+<section class="page" id="l1">
+  <h1>Lösungen 1</h1>
+  <p class="ww-p h500" data-b="L1">Diese Seite passt.</p>
+</section>
+<section class="page" id="l2">
+  <h1>Lösungen 2</h1>
+  <p class="ww-p h500" data-b="L2">Die Deko ragt absichtlich über den Rand; das ist kein Überlauf.</p>
+  <div class="deko"></div>
+</section>
+<section class="page" id="l3">
+  <h1>Lösungen 3</h1>
+  <p class="ww-p h700" data-b="L3a">Erster grosser Block.</p>
+  <p class="ww-p h500" data-b="L3b">Zweiter grosser Block: ragt über das Seitenende.</p>
+</section>
+<div class="fuss">Fusszeile (fixed)</div>
+</body>
+</html>

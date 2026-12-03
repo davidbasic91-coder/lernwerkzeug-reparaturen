@@ -713,10 +713,13 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
   /* F5 (Leitung): «Ungespeichert» = aktueller Text !== zuletzt gespeicherter/geöffneter Text */
   {
     var e5f = await oeffne(text), q5f = qVon(e5f.O, 'p', 'ww-p'), stand5 = function () { return e5f.O.huelle().querySelector('.lw-ho-stand').textContent; };
+    /* Fund b (Leitung, Probe A+B): beim blossen Öffnen kein «Gespeichert», sondern «Unverändert»; «Gespeichert» erst nach einem Speichern */
+    pruefe('F5/Fund b direkt nach dem Öffnen: Stand «Unverändert», ist «' + stand5() + '»', stand5() === 'Unverändert');
+    pruefe('F5/Fund b beim Öffnen keine Meldung «Gespeichert»', !e5f.toasts.some(function (t) { return /Gespeichert/.test(t[0]); }));
     e5f.O.aendere('Klasse', e5f.Q.setzeAttribut(e5f.O.analyse(), q5f, 'class', 'ww-p a'), { ansicht: 'struktur' });
     pruefe('F5 nach Änderung: ungespeichert', e5f.O.ungespeichert() && /Ungespeichert/.test(stand5()));
     e5f.O.rueckgaengig(); await warte(10);
-    pruefe('F5 Rückgängig bis zum geöffneten Stand: gespeichert, Stand «' + stand5() + '»', !e5f.O.ungespeichert() && stand5() === 'Gespeichert');
+    pruefe('F5 Rückgängig bis zum geöffneten Stand (noch nie gespeichert): Stand «Unverändert», ist «' + stand5() + '»', !e5f.O.ungespeichert() && stand5() === 'Unverändert');
     e5f.O.wiederholen(); await warte(10);
     pruefe('F5 Wiederholen: wieder ungespeichert', e5f.O.ungespeichert());
     await e5f.O.speichern();
