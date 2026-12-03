@@ -262,7 +262,7 @@
       gewaehlt = n; punkt = { x: e.clientX, y: e.clientY };
       sende({ art: 'wunsch', q: qVon(n) });
     }, true);
-    /* Eingabefelder und bearbeitbare Bereiche der Datei selbst (nicht unser Bearbeiten-Modus): ⌘Z/Y/S/P bleiben dem Browser, sonst ginge das native Rückgängig verloren */
+    /* Eingabefelder und bearbeitbare Bereiche der Datei selbst (nicht unser Bearbeiten-Modus): nur ⌘Z/Y bleiben dem Browser, sonst ginge das native Rückgängig verloren; ⌘S/⌘P gehen weiter ans Werkzeug */
     function inFeld(t) {
       if (t && t.nodeType !== 1) t = t.parentNode;
       if (!t || t.nodeType !== 1 || (bearb && bearb.n.contains(t))) return false;
@@ -271,7 +271,7 @@
     D.addEventListener('keydown', function (e) {
       if (!e.isTrusted) return;
       var mod = e.metaKey || e.ctrlKey, k = String(e.key || '').toLowerCase();
-      if (mod && !e.altKey && (k === 'z' || k === 'y' || k === 's' || k === 'p') && !inFeld(e.target)) {
+      if (mod && !e.altKey && (k === 's' || k === 'p' || ((k === 'z' || k === 'y') && !inFeld(e.target)))) {
         e.preventDefault(); e.stopPropagation();
         if (bearb && (k === 'z' || k === 'y')) beende('taste'); else if (bearb) flush();
         sende({ art: 'taste', taste: k, shift: !!e.shiftKey });
@@ -495,8 +495,8 @@
        – streng (50): Arten, die das Skript der Datei selbst auslösen kann (drucke, rolle) sowie ungültige Botschaften;
        – hoch (5000): alle übrigen, echte Botschaften der Brücke (z. B. ein Text je Knoten beim Löschen über viele Knoten).
      Verbindung tot (Nr. 12): zweites load des Rahmens nach dem Port (neu geladen/wegnavigiert) oder keine Antwort auf den Herzschlag
-     (o.puls ms, Standard 2000; tot nach 3 Takten ohne Antwort) -> verloren('neu-geladen'|'keine-antwort'); verbunden() ist dann false. */
-  var STRENG = { drucke: 1, rolle: 1 }, GRENZE_STRENG = 50, GRENZE_HOCH = 5000;
+     (o.puls ms, Standard 2000; tot nach AUSFALL = 10 Takten ohne Antwort, also ~20 s: ein Skript der Datei, das den Rahmen kurz blockiert (grosse Rechnung, Layout), ist kein Verlust – bei 3 Takten (~6 s) wäre ein lebendes Dokument getötet und sein Port geschlossen worden) -> verloren('neu-geladen'|'keine-antwort'); verbunden() ist dann false. */
+  var STRENG = { drucke: 1, rolle: 1 }, GRENZE_STRENG = 50, GRENZE_HOCH = 5000, AUSFALL = 10;
   B.verbinde = function (frame, o) {
     var port = null, aus = false, tot = false, fenster = 0, zStreng = 0, zHoch = 0, loads = 0, uhr = null, offen = false, fehlt = 0;
     function anzahl() { return typeof o.anzahl === 'function' ? o.anzahl() : o.anzahl; }
@@ -536,7 +536,7 @@
       if (typeof setInterval === 'function') uhr = setInterval(function () {
         if (aus || tot) return;
         /* gezählt werden Takte, deren Puls unbeantwortet blieb – nicht die Uhrzeit: gedrosselte Zeitgeber (Hintergrund-Tab) sind kein Verlust */
-        if (offen && ++fehlt >= 3) { verloren('keine-antwort'); return; }
+        if (offen && ++fehlt >= AUSFALL) { verloren('keine-antwort'); return; }
         offen = true;
         try { port.postMessage({ art: 'puls' }); } catch (e) { /* Rahmen weg */ }
       }, takt);

@@ -53,6 +53,7 @@ function welt(opt) {
       return Promise.resolve(opt.ergebnis || {});
     }
   };
+  if (opt.hoOffen) LW.hoOriginal = { offen: function () { return opt.hoOffen; } };
   vm.createContext(ctx);
   vm.runInContext(QUELLE, ctx, { filename: '35m-ho-ausgabe.js' });
   w.LW = LW; w.A = LW.hoAusgabe; w.b = LW.befehle['ho.pdf-felder'];
@@ -83,6 +84,18 @@ function dialogText(w) { var d = w.dialoge[0]; return d ? textVon(d.titel) + ' '
   w = welt({ app: false, doc: { art: 'dokument' } });
   pruefe('aktiv: Browser + andere Art -> nicht true', w.b.aktiv() !== true);
   pruefe('kein Druck-Ausweichweg im Browser versprochen', !/Druck/.test(String(w.b.aktiv())));
+
+  /* ---- F4: offene HTML-Original-Hülle (LW.zustand.doc ist dann null) zählt als Dokument ---- */
+  var hoDoc = { art: 'htmloriginal', titel: 'LS 9', dateitext: '<html></html>', bauart: 'A' };
+  w = welt({ doc: null, hoOffen: hoDoc, app: false });
+  gleich('F4 Hülle offen, Browser: App-Satz statt «Öffne zuerst ein Dokument»', w.b.aktiv(), 'PDF mit Feldern gibt es in der installierten App.');
+  w = welt({ doc: null, hoOffen: hoDoc });
+  gleich('F4 Hülle offen, App: aktiv', w.b.aktiv(), true);
+  pruefe('F4 Befehl führt mit dem offenen Dokument aus', w.b.ausfuehren() === true);
+  await w.A.warteAuf();
+  gleich('F4 speichere bekam das Dokument der Hülle', w.aufrufe[0] && w.aufrufe[0].titel, 'LS 9');
+  w = welt({ doc: null, hoOffen: null });
+  pruefe('F4 Hülle nicht offen, kein Dokument: weiter «Öffne zuerst …»', /Dokument/.test(String(w.b.aktiv())));
 
   /* ---- Erfolg mit Feldern ---- */
   w = welt({ ergebnis: erfolg() });

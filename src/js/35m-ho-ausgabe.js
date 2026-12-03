@@ -17,8 +17,13 @@
   function inApp() { return !!(LW.app && typeof LW.app.da === 'function' && LW.app.da()); }
   function zahl(n, einzahl, mehrzahl) { return n + ' ' + (n === 1 ? einzahl : mehrzahl); }
 
+  /* Bei offener HTML-Original-Hülle (35d) ist LW.zustand.doc null: das offene Original zählt als Dokument */
+  function aktuell() {
+    var h = LW.hoOriginal && typeof LW.hoOriginal.offen === 'function' ? LW.hoOriginal.offen() : null;
+    return h || (LW.zustand && LW.zustand.doc) || null;
+  }
   A.aktiv = function () {
-    var d = LW.zustand && LW.zustand.doc;
+    var d = aktuell();
     if (!d) return 'Öffne zuerst ein Dokument.';
     if (d.art !== 'htmloriginal') return 'PDF mit Feldern gibt es für Dokumente der Art «HTML-Original».';
     if (!inApp()) return TEXT_KEINE_APP;
@@ -94,7 +99,7 @@
     titel: 'PDF mit Feldern',
     aktiv: A.aktiv,
     ausfuehren: function () {
-      var doc = LW.zustand && LW.zustand.doc;
+      var doc = aktuell();
       if (A.aktiv() !== true || !doc) return false;
       A.starte(doc);
       return true;

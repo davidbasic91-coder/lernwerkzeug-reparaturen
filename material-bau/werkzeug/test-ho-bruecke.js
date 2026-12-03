@@ -163,7 +163,9 @@ var v12b = verbinde2({ puls: 1000 }), tick = intervals[intervals.length - 1] || 
 pruefe('E6 (Nr. 12) Herzschlag läuft', tick && tick.aktiv && tick.ms === 1000);
 for (i = 0; i < 6; i++) { jetzt += 1000; tick.f(); v12b.port.onmessage({ data: { art: 'puls' } }); }
 pruefe('E6 mit Antworten bleibt es verbunden, Puls geht an den Rahmen', v12b.k.verbunden() && v12b.port.gesendet.filter(function (m) { return m.art === 'puls'; }).length === 6 && !v12b.got.length);
-for (i = 0; i < 5; i++) { jetzt += 1000; if (tick.aktiv) tick.f(); }
+for (i = 0; i < 9; i++) { jetzt += 1000; if (tick.aktiv) tick.f(); }
+pruefe('E7a (F1) 9 Takte ohne Antwort (18 s Blockade) töten ein lebendes Dokument noch nicht', v12b.k.verbunden() && !v12b.verl.length);
+for (i = 0; i < 4; i++) { jetzt += 1000; if (tick.aktiv) tick.f(); }
 gleich('E7 (Nr. 12) ohne Antwort: verloren gemeldet', v12b.verl, ['keine-antwort']);
 pruefe('E7 Herzschlag gestoppt, nicht mehr verbunden', !tick.aktiv && !v12b.k.verbunden());
 v12b.k.trenne();
@@ -252,7 +254,11 @@ pruefe('F1 (Nr. 6) ⌘Z in textarea der Datei: nicht abgefangen (natives Rückg�
 r6 = taste(w1, w1.E('input'), 'y');
 pruefe('F1 ⌘Y in input (ausserhalb des Baums): nicht abgefangen', !r6.e.verhindert && !r6.gesendet.length);
 r6 = taste(w1, ce, 's');
-pruefe('F2 (Nr. 6) ⌘S in contenteditable der Datei: nicht abgefangen', !r6.e.verhindert && !r6.gesendet.length);
+pruefe('F2 (F3-Befund) ⌘S in contenteditable der Datei: weiter abgefangen und als taste gesendet', r6.e.verhindert && r6.gesendet.length === 1 && r6.gesendet[0].taste === 's');
+r6 = taste(w1, ta, 'p');
+pruefe('F2b (F3-Befund) ⌘P in textarea der Datei: weiter abgefangen und als taste gesendet', r6.e.verhindert && r6.gesendet.length === 1 && r6.gesendet[0].taste === 'p');
+r6 = taste(w1, ce, 'z');
+pruefe('F2c ⌘Z in contenteditable: weiter beim Browser', !r6.e.verhindert && !r6.gesendet.length);
 r6 = taste(w1, dv, 'z');
 pruefe('F3 ⌘Z auf normalem Element: abgefangen und ans Werkzeug', r6.e.verhindert && r6.gesendet.length === 1 && r6.gesendet[0].art === 'taste' && r6.gesendet[0].taste === 'z');
 r6 = taste(w1, dv, 'p', { isTrusted: false });

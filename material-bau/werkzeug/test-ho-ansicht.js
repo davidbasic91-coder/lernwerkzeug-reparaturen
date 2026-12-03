@@ -38,7 +38,7 @@ function E(tag, attrs, kinder) {
 
 function umgebung(opt) {
   opt = opt || {};
-  var hoerer = {}, toasts = [], gespeichert = [], geladen = [], gesendet = [], kanalAuf = null, dateien = [], fragen = [];
+  var hoerer = {}, toasts = [], gespeichert = [], geladen = [], gesendet = [], kanalAuf = null, dateien = [], fragen = [], verb = [];
   var ctx = { console: console, TextEncoder: TextEncoder, Promise: Promise, setTimeout: setTimeout, clearTimeout: clearTimeout, Blob: function (t) { this.teile = t; },
     btoa: function (s) { return Buffer.from(s, 'binary').toString('base64'); }, getComputedStyle: function () { return { getPropertyValue: function () { return '230,211,181'; } }; } };
   ctx.window = ctx;
@@ -60,9 +60,9 @@ function umgebung(opt) {
   };
   lade(ctx, 'src/js/35b-ho-quelle.js'); lade(ctx, 'src/js/35c-ho-bruecke.js'); lade(ctx, 'src/js/35g-ho-umbruch.js'); lade(ctx, 'src/js/35d-ho-ansicht.js');
   var B = LW.hoBruecke;
-  B.verbinde = function (frame, o) { kanalAuf = function (m) { var x = B.pruefe(m, typeof o.anzahl === 'function' ? o.anzahl() : o.anzahl); if (x) o.auf(x); return !!x; }; return { sende: function (m) { gesendet.push(m); }, verbunden: function () { return true; }, trenne: function () {} }; };
+  B.verbinde = function (frame, o) { verb.push(o); kanalAuf = function (m) { var x = B.pruefe(m, typeof o.anzahl === 'function' ? o.anzahl() : o.anzahl); if (x) o.auf(x); return !!x; }; return { sende: function (m) { gesendet.push(m); }, verbunden: function () { return true; }, trenne: function () {} }; };
   return { ctx: ctx, LW: LW, O: LW.hoOriginal, Q: LW.hoQuelle, toasts: toasts, gespeichert: gespeichert, gesendet: gesendet, dateien: dateien, fragen: fragen,
-    rahmen: function (m) { return kanalAuf(m); }, hoerer: hoerer };
+    rahmen: function (m) { return kanalAuf(m); }, hoerer: hoerer, verb: verb };
 }
 function warte(ms) { return new Promise(function (ok) { setTimeout(ok, ms || 0); }); }
 function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, neu.length); while (v < m && alt[v] === neu[v]) v++; while (h < m - v && alt[alt.length - 1 - h] === neu[neu.length - 1 - h]) h++; return { v: v, h: h }; }
@@ -387,6 +387,63 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
   (e11.hoerer['dom:keydown'] || []).forEach(function (f) { ['z', 's'].forEach(function (k) { f({ metaKey: true, key: k, shiftKey: false, altKey: false, target: { closest: function () { return null; } }, preventDefault: function () { pd[k] = true; } }); }); });
   pruefe('D11 ⌘Z und ⌘S rufen preventDefault', pd.z === true && pd.s === true);
   e11.O.wegnehmen();
+
+
+  /* F1 (Leitung): Verbindung verloren -> Ansicht neu laden; höchstens 3 automatische Neuladungen je 60 s */
+  {
+    var ef = await oeffne(text);
+    pruefe('F1 35d übergibt «verloren» an die Brücke', typeof ef.verb[ef.verb.length - 1].verloren === 'function');
+    var n0 = ef.verb.length;
+    ef.verb[ef.verb.length - 1].verloren && ef.verb[ef.verb.length - 1].verloren('neu-geladen'); await warte(10);
+    pruefe('F1 neu-geladen: Ansicht wird neu verbunden (' + (ef.verb.length - n0) + ' neue Verbindung)', ef.verb.length === n0 + 1);
+    pruefe('F1 neu-geladen: kein Toast', !ef.toasts.length);
+    ef.verb[ef.verb.length - 1].verloren && ef.verb[ef.verb.length - 1].verloren('keine-antwort'); await warte(10);
+    pruefe('F1 keine-antwort: Toast «antwortet nicht» und neu verbunden', ef.verb.length === n0 + 2 && ef.toasts.some(function (t) { return /antwortet nicht/.test(t[0]); }));
+    ef.verb[ef.verb.length - 1].verloren && ef.verb[ef.verb.length - 1].verloren('neu-geladen'); await warte(10);
+    pruefe('F1 dritte Neuladung innerhalb 60 s geht noch', ef.verb.length === n0 + 3);
+    ef.toasts.length = 0;
+    ef.verb[ef.verb.length - 1].verloren && ef.verb[ef.verb.length - 1].verloren('neu-geladen'); await warte(10);
+    pruefe('F1 vierte innerhalb 60 s: keine Endlosschleife, nicht neu verbunden', ef.verb.length === n0 + 3);
+    pruefe('F1 vierte: nur Toast', ef.toasts.length === 1);
+    /* alte Verbindung (nach Neuladung) meldet spät: ignorieren */
+    var altV = ef.verb[n0 - 1]; altV.verloren && altV.verloren('neu-geladen'); await warte(10);
+    pruefe('F1 Meldung einer alten Verbindung wird ignoriert', ef.verb.length === n0 + 3);
+    ef.O.wegnehmen();
+  }
+
+  /* F2 (Leitung): wende style trägt stil, stile, alt */
+  {
+    var tsx = '<!doctype html><html><head><style>a{x:1}</style><style>p{color:red}</style></head><body><p>x</p></body></html>';
+    var es = await oeffne(tsx), sq2 = 0; es.O.analyse().el.forEach(function (n, i) { if (n.tagName === 'style') sq2 = i + 1; });
+    es.gesendet.length = 0;
+    var rt = es.Q.rohtext(es.O.analyse(), sq2), neuS = es.Q.ersetzeBereich(es.O.analyse(), rt.s, rt.e, 'p{color:blue}');
+    es.O.aendere('Stil', neuS, { ansicht: { was: 'style', q: sq2 } }); await warte(5);
+    var ws = es.gesendet.filter(function (m) { return m.art === 'wende'; })[0];
+    pruefe('F2 wende style: text, stil 1, stile 2, alt = alter Text, ist ' + JSON.stringify(ws), ws && ws.text === 'p{color:blue}' && ws.stil === 1 && ws.stile === 2 && ws.alt === 'p{color:red}');
+    es.gesendet.length = 0; es.rahmen({ art: 'gewendet', ok: true, nr: ws.nr });
+    es.O.rueckgaengig(); await warte(10);
+    var ws2 = es.gesendet.filter(function (m) { return m.art === 'wende'; })[0];
+    pruefe('F2 Rückgängig eines Stils: alt = Text vor dem Rückgängig, ist ' + JSON.stringify(ws2), ws2 && ws2.text === 'p{color:red}' && ws2.alt === 'p{color:blue}' && ws2.stil === 1 && ws2.stile === 2);
+    es.O.wegnehmen();
+  }
+
+  /* F5 (Leitung): «Ungespeichert» = aktueller Text !== zuletzt gespeicherter/geöffneter Text */
+  {
+    var e5f = await oeffne(text), q5f = qVon(e5f.O, 'p', 'ww-p'), stand5 = function () { return e5f.O.huelle().querySelector('.lw-ho-stand').textContent; };
+    e5f.O.aendere('Klasse', e5f.Q.setzeAttribut(e5f.O.analyse(), q5f, 'class', 'ww-p a'), { ansicht: 'struktur' });
+    pruefe('F5 nach Änderung: ungespeichert', e5f.O.ungespeichert() && /Ungespeichert/.test(stand5()));
+    e5f.O.rueckgaengig(); await warte(10);
+    pruefe('F5 Rückgängig bis zum geöffneten Stand: gespeichert, Stand «' + stand5() + '»', !e5f.O.ungespeichert() && stand5() === 'Gespeichert');
+    e5f.O.wiederholen(); await warte(10);
+    pruefe('F5 Wiederholen: wieder ungespeichert', e5f.O.ungespeichert());
+    await e5f.O.speichern();
+    pruefe('F5 gespeichert', !e5f.O.ungespeichert());
+    e5f.O.rueckgaengig(); await warte(10);
+    pruefe('F5 Rückgängig nach Speichern: ungespeichert', e5f.O.ungespeichert());
+    e5f.O.wiederholen(); await warte(10);
+    pruefe('F5 Wiederholen bis zum gespeicherten Stand: gespeichert, Stand «' + stand5() + '»', !e5f.O.ungespeichert() && stand5() === 'Gespeichert');
+    e5f.O.wegnehmen();
+  }
 
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);

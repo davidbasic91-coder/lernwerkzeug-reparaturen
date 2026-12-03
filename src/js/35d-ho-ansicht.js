@@ -142,7 +142,7 @@
     ja = !!ja;
     if (!!S.doc.verteilt === ja) return true;
     if (ja) S.doc.verteilt = true; else delete S.doc.verteilt;
-    S.stand = (S.stand || 0) + 1; setzeGeaendert(true);
+    S.stand = (S.stand || 0) + 1; abgleich();
     return true;
   };
   LW.an('ho-verteilt', function (x) { if (S && (!x || !x.id || x.id === S.doc.id)) O.setzeVerteilt(true); });
@@ -157,6 +157,8 @@
     if (kv) kv.disabled = !S.vor.length;
     pdfStand();   // LW.zustand.doc ist beim Aufbau der Kopfleiste evtl. noch nicht dieses Dokument
   }
+  /* «Ungespeichert» = aktueller Stand weicht vom zuletzt gespeicherten (oder geöffneten) ab: Text und «verteilt» (F5) */
+  function abgleich() { if (S) setzeGeaendert(S.src !== S.gespText || !!S.doc.verteilt !== S.gespVerteilt); }
   function setzeGeaendert(an) {
     if (!S) return;
     var war = S.geaendert; S.geaendert = an; zeigeStand();
@@ -206,22 +208,27 @@
     }
     S.vor = [];
     var altWahl = S.wahl && S.wahl.q ? S.a.el[S.wahl.q - 1] : null, altStart = altWahl ? altWahl.sourceCodeLocation.startOffset : -1;
+    var altA = S.a;   // Analyse vor der Änderung: der alte Stil-Text für «wende»
     neueQuelle(neu, opt);
-    setzeGeaendert(true);
+    abgleich();
     if (opt.umbruch && /^(A|A-L|C)$/.test(S.bauart)) S.umbruchNachBereit = true;   // D5: nach Aufbau-Änderungen umbrechen (A) bzw. Überlauf melden (A-L, C; M11), sobald die Ansicht neu geladen ist (gleicher Schritt)
     /* Wahl nachführen: neue Stelle (Einfügen) oder das bisher gewählte Element */
     var qNeu = 0;
     if (opt.waehle != null) qNeu = O.qAnStelle(S.a, opt.waehle);
     else if (altStart >= 0) qNeu = O.qAnStelle(S.a, altStart < p.start ? altStart : altStart + p.neu.length - p.alt.length);
-    nachfuehren(ansicht, qNeu);
+    nachfuehren(ansicht, qNeu, altA);
     return true;
   };
-  function nachfuehren(ansicht, qNeu) {
+  function nachfuehren(ansicht, qNeu, altA) {
     if (ansicht && ansicht.was === 'text' && S.kanal && S.kanal.verbunden()) return;   // steht schon im Rahmen (auch bei Bauart B), Aufbau und Kennungen bleiben
     if (ansicht && ansicht !== 'struktur' && S.bauart !== 'B' && S.kanal && S.kanal.verbunden()) {
       var nr = ++S.wendeNr, m = { art: 'wende', nr: nr, was: ansicht.was, q: ansicht.q };
       if (ansicht.was === 'attr') { m.name = ansicht.name; m.wert = ansicht.wert === undefined ? null : ansicht.wert; }
-      else if (ansicht.was === 'style') m.text = Q().rohtext(S.a, ansicht.q).text;
+      else if (ansicht.was === 'style') {   // 35c findet das <style> über seine Nummer in der Quelle (stil von stile) und prüft den alten Text (alt)
+        var stile = S.a.el.filter(function (x) { return x.tagName === 'style'; }), nq = S.a.el[ansicht.q - 1], ra = altA ? Q().rohtext(altA, ansicht.q) : null;
+        m.text = Q().rohtext(S.a, ansicht.q).text; m.stil = stile.indexOf(nq); m.stile = stile.length;
+        if (ra && typeof ra.text === 'string') m.alt = ra.text;
+      }
       else if (ansicht.was === 'texte') m.texte = Q().textknoten(S.a, ansicht.q).map(function (t) { return t.wert; });
       S.wendeOffen[nr] = qNeu;
       S.kanal.sende(m);
@@ -253,8 +260,9 @@
     }
     nach.push(e); S.anhang = null;
     var qAlt = S.wahl ? S.wahl.q : 0;
+    var altA = S.a;
     neueQuelle(src);
-    setzeGeaendert(true);
+    abgleich();
     ui.toast((rueck ? 'Rückgängig: ' : 'Wiederholt: ') + e.titel, 'ok');
     var ans = e.ansicht;
     if (ans && ans.was === 'text') ans = { was: 'texte', q: ans.q };
@@ -262,7 +270,7 @@
       var nAttr = S.a.el[ans.q - 1];
       ans = nAttr ? { was: 'attr', q: ans.q, name: ans.name, wert: attr(nAttr, ans.name) } : 'struktur';
     }
-    nachfuehren(ans, qAlt && qAlt <= S.a.el.length ? qAlt : 0);
+    nachfuehren(ans, qAlt && qAlt <= S.a.el.length ? qAlt : 0, altA);
   }
   O.rueckgaengig = function () { beendeBearbeiten().then(function () { wendeVerlauf(true); }); };
   O.wiederholen = function () { beendeBearbeiten().then(function () { wendeVerlauf(false); }); };
@@ -342,11 +350,24 @@
       if (S.kanal) S.kanal.trenne();
       S.bearbeitet = false;
       var nonce = Br().nonce(), html = Br().einsetzen(Q().stempel(aAnsicht, S.praefix), { nonce: nonce, praefix: S.praefix, rolle: S.rolle, farbe: farbe() });
-      S.kanal = Br().verbinde(S.frame, { nonce: nonce, anzahl: function () { return S ? S.a.el.length : 0; }, auf: empfange,
+      var kanal = S.kanal = Br().verbinde(S.frame, { nonce: nonce, anzahl: function () { return S ? S.a.el.length : 0; }, auf: empfange,
+        verloren: function (g) { verlorenBehandeln(meinS, kanal, g); },
         verworfen: function (g) { if (g === 'zu-viele' && S && !S.flutGemeldet) { S.flutGemeldet = true; ui.toast('Die Datei sendet sehr viele Botschaften; ein Teil wird nicht beachtet.', 'hinweis'); } } });
       S.frame.srcdoc = html;
       LW.melde('ho-fehlend', S.fehlend);
     }, function (e) { fehl('Die Ansicht liess sich nicht aufbauen', e); });
+  }
+
+  /* Verbindung zur Ansicht verloren (35c: Datei neu geladen/wegnavigiert oder Herzschlag unbeantwortet): Ansicht aus der Quelle neu laden.
+     Höchstens 3 automatische Neuladungen je 60 s (sonst Endlosschleife bei einer Datei, die sich selbst neu lädt); danach nur ein Toast. */
+  function verlorenBehandeln(meinS, kanal, grund) {
+    if (S !== meinS || S.kanal !== kanal) return;   // späte Meldung einer alten Verbindung
+    var jetzt = Date.now();
+    S.neuLadungen = S.neuLadungen.filter(function (t) { return jetzt - t < 60000; });
+    if (S.neuLadungen.length >= 3) { ui.toast('Die Verbindung zur Ansicht ist mehrfach abgebrochen. Schliesse die Datei und öffne sie neu.', 'fehler'); return; }
+    S.neuLadungen.push(jetzt);
+    if (grund === 'keine-antwort') ui.toast('Die Datei antwortet nicht (Skript blockiert?). Die Ansicht wird neu geladen.', 'hinweis');
+    ladeAnsicht(S.wahl && S.wahl.q ? S.wahl.q : 0);
   }
 
   /* ---------- Botschaften aus dem Rahmen ---------- */
@@ -528,13 +549,14 @@
       doc.dateitext = quelle; doc.geaendert = LW.jetzt();
       zeigeStand('Speichert …');
       var kopie = O.persistent(doc);
-      return LW.ablage.speichern(kopie).then(function () { doc.v = kopie.v; return amOrt(meinS, quelle); }).then(function (ok) { return { ok: ok, stand: stand, verteilt: verteilt }; });
+      return LW.ablage.speichern(kopie).then(function () { doc.v = kopie.v; return amOrt(meinS, quelle); }).then(function (ok) { return { ok: ok, stand: stand, verteilt: verteilt, quelle: quelle }; });
     }).then(function (r) {
       var ok = r.ok;
       laeuft = null;
       /* «Gespeichert» nur, wenn sich während des Speicherns nichts geändert hat */
       var unveraendert = S === meinS && meinS.stand === r.stand && !!doc.verteilt === r.verteilt;
-      if (S === meinS) { if (ok !== false && unveraendert) setzeGeaendert(false); else zeigeStand(); }
+      if (S === meinS && ok !== false) { S.gespText = r.quelle; S.gespVerteilt = r.verteilt; abgleich(); }   // gespeichert ist genau der Stand von oben, auch wenn danach weiter geändert wurde
+      else if (S === meinS) zeigeStand();
       if (ok !== false) ui.toast(!unveraendert && S === meinS ? 'Gespeichert, aber seither wurde weiter geändert.' : doc.dateiPfad && LW.app && LW.app.da && LW.app.da() ? 'Gespeichert, auch in der Originaldatei.' : 'Gespeichert.', !unveraendert && S === meinS ? 'hinweis' : 'ok');
       return ok !== false;
     }, function (e) { laeuft = null; if (S === meinS) zeigeStand(); fehl('Die Datei liess sich nicht speichern', e); return false; }));
@@ -641,7 +663,7 @@
     var huelle = el('div', { class: 'lw-ho', role: 'region', 'aria-label': 'HTML-Original bearbeiten' }, [kopf, hinweise, koerper]);
     S = { doc: doc, src: src, a: a, praefix: 'q' + zufall(7), frame: frame, kanal: null, huelle: huelle, kopf: kopf, spalte: spalte, hinweise: hinweise,
       verlauf: [], vor: [], geaendert: false, wahl: null, rolle: 0, bauart: doc.bauart || O.bauart(a), anhang: null, bearbeitet: false, bearbQ: 0,
-      warten: [], wendeNr: 0, wendeOffen: {}, fehlend: [], seitenImDom: 0 };
+      warten: [], wendeNr: 0, wendeOffen: {}, fehlend: [], seitenImDom: 0, gespText: src, gespVerteilt: !!doc.verteilt, neuLadungen: [] };
     var t = [];
     if (O.netz(a)) t.push('Diese Datei lädt Inhalte aus dem Netz (Schriften, Bilder, Skripte). In der Ansicht ist das erlaubt.');
     if (doc.zeichensatz && doc.zeichensatz !== 'utf-8') t.push('Die Datei war nicht UTF-8 (' + doc.zeichensatz + '). Gespeichert wird als UTF-8: Sie ist danach nicht mehr byte-gleich.');
