@@ -60,6 +60,78 @@
   function hatBom(b) { return b.length >= 3 && b[0] === 0xEF && b[1] === 0xBB && b[2] === 0xBF; }
   function teile(pfad) { var i = pfad.lastIndexOf('/'); return { ordner: i >= 0 ? pfad.slice(0, i) : '.', name: pfad.slice(i + 1) }; }
 
+  /* ---------- Zeichensatz (Entscheid David 03.12.2026): windows-1252 wird wieder als windows-1252 geschrieben, <meta charset> bleibt ----------
+     Gelesen wird wie im Browser (TextDecoder 'windows-1252' = WHATWG-Tabelle: 0x80–0x9F nach CP1252, 0x81/8D/8F/90/9D bleiben U+0081 …).
+     Zurück: genau die Umkehrung, also unverändert = Original-Bytes. Zeichen, die es dort nicht gibt: in Text und Attributwerten als &#N;
+     (dort dekodiert der Parser Entitäten); in <script>, <style>, Kommentaren und anderem Rohtext gibt es keine Entitäten → nicht speichern, melden.
+     kodiere(text, zeichensatz, bom) -> { bytes } | { fehler: 'zeichen', stellen: [{ pos, zeile, zeichen, ort }], text } */
+  var CP1252 = [0x20AC, 0x81, 0x201A, 0x192, 0x201E, 0x2026, 0x2020, 0x2021, 0x2C6, 0x2030, 0x160, 0x2039, 0x152, 0x8D, 0x17D, 0x8F,
+    0x90, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x2DC, 0x2122, 0x161, 0x203A, 0x153, 0x9D, 0x17E, 0x178];
+  var ZU1252 = {}; CP1252.forEach(function (c, i) { ZU1252[c] = 0x80 + i; });
+  function byte1252(c) { if (c < 0x80 || (c >= 0xA0 && c <= 0xFF)) return c; var b = ZU1252[c]; return b === undefined ? -1 : b; }
+  var ORT_TEXT = { skript: 'einem Skript', stil: 'einem Stil (<style>)', kommentar: 'einem Kommentar', rohtext: 'einem Rohtext-Element', aufbau: 'einem Tag (nicht im Text)' };
+  /* Ort jeder Stelle bestimmen: 'text' und 'attr' erlauben &#N;, alles andere nicht */
+  function orte(text, stellen) {
+    var Q = LW.hoQuelle, a = null, bereiche = [];
+    try { a = Q && Q.analysiere ? Q.analysiere(text) : null; } catch (e) { a = null; }
+    if (!a) { stellen.forEach(function (x) { x.ort = 'aufbau'; }); return; }
+    var ROH = { xmp: 1, iframe: 1, noembed: 1, noframes: 1, noscript: 1, plaintext: 1 };
+    (function lauf(n) {
+      var l = n.sourceCodeLocation;
+      if (n.nodeName === '#comment' && l) bereiche.push([l.startOffset, l.endOffset, 'kommentar']);
+      else if (n.nodeName === '#text' && l) {
+        var el = n.parentNode, t = el && el.tagName, ns = el && el.namespaceURI, html = !ns || /xhtml/.test(ns);
+        bereiche.push([l.startOffset, l.endOffset, t === 'script' ? 'skript' : t === 'style' ? 'stil' : html && ROH[t] ? 'rohtext' : 'text']);
+      }
+      if (n.tagName && l && l.startTag && l.startTag.attrs) {
+        Object.keys(l.startTag.attrs).forEach(function (k) {
+          var o = l.startTag.attrs[k], gl = text.slice(o.startOffset, o.endOffset).indexOf('=');
+          if (gl >= 0) bereiche.push([o.startOffset + gl + 1, o.endOffset, 'attr']);
+        });
+      }
+      ((n.content && n.content.childNodes) || []).concat(n.childNodes || []).forEach(lauf);
+    })(a.doc);
+    stellen.forEach(function (x) {
+      x.ort = 'aufbau';
+      for (var i = 0; i < bereiche.length; i++) if (x.pos >= bereiche[i][0] && x.pos < bereiche[i][1]) { x.ort = bereiche[i][2]; if (x.ort === 'text' || x.ort === 'attr') break; }
+    });
+  }
+  function kodiere(text, zeichensatz, bom) {
+    var s = String(text == null ? '' : text);
+    if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1);
+    var kopf = bom ? [0xEF, 0xBB, 0xBF] : [];
+    if (zeichensatz !== 'windows-1252') {
+      var u = new TextEncoder().encode(s), r = new Uint8Array(kopf.length + u.length); r.set(kopf, 0); r.set(u, kopf.length);
+      return { bytes: r };
+    }
+    var stellen = [], i, c;
+    for (i = 0; i < s.length; i++) {
+      c = s.codePointAt(i);
+      if (byte1252(c) < 0) stellen.push({ pos: i, cp: c });
+      if (c > 0xFFFF) i++;
+    }
+    if (stellen.length) {
+      orte(s, stellen);
+      var schlecht = stellen.filter(function (x) { return x.ort !== 'text' && x.ort !== 'attr'; });
+      if (schlecht.length) {
+        schlecht.forEach(function (x) { x.zeile = s.slice(0, x.pos).split('\n').length; x.zeichen = String.fromCodePoint(x.cp); });
+        var e = schlecht[0];
+        return { fehler: 'zeichen', stellen: schlecht,
+          text: 'Nicht gespeichert: Das Zeichen «' + e.zeichen + '» (Zeile ' + e.zeile + ') steht in ' + (ORT_TEXT[e.ort] || 'der Datei') +
+            '. Die Datei ist windows-1252, dort gibt es dieses Zeichen nicht, und an dieser Stelle hilft auch kein &#' + e.cp + ';.' +
+            (schlecht.length > 1 ? ' (' + schlecht.length + ' solche Stellen.)' : '') + ' Ersetze das Zeichen dort, dann speichern.' };
+      }
+    }
+    var out = kopf.slice(), k = 0;
+    for (i = 0; i < s.length; i++) {
+      c = s.codePointAt(i);
+      if (k < stellen.length && stellen[k].pos === i) { var ent = '&#' + c + ';'; for (var j = 0; j < ent.length; j++) out.push(ent.charCodeAt(j)); k++; }
+      else out.push(byte1252(c));
+      if (c > 0xFFFF) i++;
+    }
+    return { bytes: new Uint8Array(out) };
+  }
+
   /* ---------- Datei wählen (osascript); Abbruch -> null ---------- */
   function waehle() {
     var d;
@@ -78,22 +150,26 @@
     });
   }
 
-  /* ---------- lesen: {text, sha, bom}; ungültiges UTF-8 wird abgelehnt ---------- */
+  /* ---------- lesen: {text, sha, bom, zeichensatz}; kein gültiges UTF-8 → windows-1252 (wie 48-import-html) ---------- */
   function lese(pfad) {
     var d;
     try { d = mussApp(); } catch (e) { return Promise.reject(e); }
     return d.fs.readFile(pfad).then(function (roh) {
-      var b = bytesVon(roh), text;
-      try { text = new TextDecoder('utf-8', { ignoreBOM: true, fatal: true }).decode(b); }
-      catch (e) { throw fehler('kein-utf8', 'Die Datei ist nicht UTF-8 (wahrscheinlich eine ältere Zeichenkodierung). Sie wird nicht geöffnet, damit nichts verfälscht wird.'); }
-      var bom = hatBom(b);
-      if (bom && text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
-      return sha256(b).then(function (s) { return { text: text, sha: s, bom: bom }; });
+      var b = bytesVon(roh), text, bom = hatBom(b), zs = 'utf-8';
+      try { text = new TextDecoder('utf-8', { ignoreBOM: true, fatal: true }).decode(b); if (bom && text.charCodeAt(0) === 0xFEFF) text = text.slice(1); }
+      catch (e) {
+        zs = 'windows-1252'; text = new TextDecoder('windows-1252').decode(bom ? b.subarray(3) : b);
+        /* Rückweg muss die Bytes genau treffen, sonst nicht öffnen (sollte nie eintreten; Schutz gegen eine andere Decoder-Tabelle) */
+        var zurueck = kodiere(text, zs, bom);
+        if (!zurueck.bytes || !gleichBytes(zurueck.bytes, b)) throw fehler('kein-utf8', 'Die Datei ist nicht UTF-8 und lässt sich nicht verlustfrei als windows-1252 lesen. Sie wird nicht geöffnet, damit nichts verfälscht wird.');
+      }
+      return sha256(b).then(function (s) { return { text: text, sha: s, bom: bom, zeichensatz: zs }; });
     });
   }
 
   /* ---------- schreiben ----------
-     doc: { dateiPfad, dateiSha, dateiBom } aus lese(); text: neuer Dateiinhalt (ohne BOM). Rückgabe {pfad, sha}; doc.dateiSha wird nachgeführt. */
+     doc: { dateiPfad, dateiSha, dateiBom, zeichensatz } aus lese(); text: neuer Dateiinhalt (ohne BOM). Rückgabe {pfad, sha}; doc.dateiSha wird nachgeführt.
+     windows-1252: Bytes über kodiere(); geht das nicht (Zeichen in Skript/Stil/Kommentar), wird nichts geschrieben (Fehler 'zeichen'). */
   function stempel() { return new Date().toISOString().replace(/[:.]/g, '-'); }
   /* Rückgabe: Pfad der in diesem Aufruf neu angelegten Sicherung, sonst null. Gemerkt (gesichert) wird erst nach gelungenem Speichern. */
   function sicherungWeg(d, ziel) {
@@ -126,10 +202,9 @@
     try { d = mussApp(); } catch (e) { return Promise.reject(e); }
     if (!pfad) return Promise.reject(fehler('kein-pfad', 'Zu diesem Dokument gehört keine Datei.'));
     var t = teile(pfad), temp = t.ordner + '/.' + t.name + '.lw-tmp', neu, neuSha, angelegt = null;
-    var s = String(text == null ? '' : text);
-    if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1);
-    var nutz = new TextEncoder().encode(s);
-    if (doc.dateiBom) { neu = new Uint8Array(nutz.length + 3); neu.set([0xEF, 0xBB, 0xBF], 0); neu.set(nutz, 3); } else neu = new Uint8Array(nutz);
+    var k = kodiere(text, doc.zeichensatz, !!doc.dateiBom);
+    if (!k.bytes) { var fz = fehler('zeichen', k.text); fz.stellen = k.stellen; return Promise.reject(fz); }
+    neu = k.bytes;
     var platte, shaPlatte;
     return pruefeSchreibschutz(d, pfad).then(function () { return d.fs.readFile(pfad); }).then(function (r) {
       platte = bytesVon(r);
@@ -156,6 +231,6 @@
       function (e) { return sicherungWeg(d, angelegt).then(function () { throw e; }); });
   }
 
-  LW.hoDatei = { waehle: waehle, lese: lese, schreibe: schreibe, sha256: sha256, q: q,
+  LW.hoDatei = { waehle: waehle, lese: lese, schreibe: schreibe, sha256: sha256, q: q, kodiere: kodiere,
     zuruecksetzen: function () { gesichert = {}; } };
 })();

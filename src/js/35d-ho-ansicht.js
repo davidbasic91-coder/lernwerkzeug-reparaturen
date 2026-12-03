@@ -118,7 +118,7 @@
     return LW.hoDatei.waehle().then(function (pfad) {
       if (!pfad) return null;
       return LW.hoDatei.lese(pfad).then(function (r) {
-        return O.ausText(r.text, pfad.replace(/^.*\//, ''), { dateiPfad: pfad, dateiSha: r.sha, dateiBom: r.bom, bom: r.bom, zeichensatz: 'utf-8' });
+        return O.ausText(r.text, pfad.replace(/^.*\//, ''), { dateiPfad: pfad, dateiSha: r.sha, dateiBom: r.bom, bom: r.bom, zeichensatz: r.zeichensatz || 'utf-8' });
       });
     });
   };
@@ -578,7 +578,13 @@
   O.herunterladen = function () {
     if (!S) return;
     var t = (S.doc.bom ? '﻿' : '') + S.src, name = S.doc.dateiname || (S.doc.titel + '.html');
-    if (S.doc.zeichensatz && S.doc.zeichensatz !== 'utf-8') ui.toast('Die Datei war nicht UTF-8. Heruntergeladen wird sie als UTF-8.', 'hinweis');
+    /* windows-1252 (Entscheid David 03.12.2026): wieder als windows-1252, <meta charset> bleibt; Zeichen ausserhalb als &#N;, in Skript/Stil/Kommentar: nicht, Meldung */
+    if (S.doc.zeichensatz === 'windows-1252') {
+      var k = LW.hoDatei && LW.hoDatei.kodiere ? LW.hoDatei.kodiere(S.src, 'windows-1252', !!S.doc.bom) : null;
+      if (!k) { ui.toast('Die Datei ist windows-1252, das Werkzeug kann sie hier nicht so schreiben. Heruntergeladen wurde nichts.', 'fehler'); return Promise.resolve(false); }
+      if (!k.bytes) { ui.toast(k.text, 'hinweis'); return Promise.resolve(false); }
+      return LW.herunterladen(name, new Blob([k.bytes], { type: 'text/html' }));
+    }
     return LW.herunterladen(name, new Blob([t], { type: 'text/html' }));
   };
   function abbauen() {
@@ -666,7 +672,6 @@
       warten: [], wendeNr: 0, wendeOffen: {}, fehlend: [], seitenImDom: 0, gespText: src, gespVerteilt: !!doc.verteilt, neuLadungen: [] };
     var t = [];
     if (O.netz(a)) t.push('Diese Datei lädt Inhalte aus dem Netz (Schriften, Bilder, Skripte). In der Ansicht ist das erlaubt.');
-    if (doc.zeichensatz && doc.zeichensatz !== 'utf-8') t.push('Die Datei war nicht UTF-8 (' + doc.zeichensatz + '). Gespeichert wird als UTF-8: Sie ist danach nicht mehr byte-gleich.');
     if (LW.ablage.art === 'browser' && src.length > 4e6) t.push('Diese Datei ist sehr gross. Der Speicher des Browsers reicht dafür wahrscheinlich nicht; lade sie nach dem Bearbeiten herunter.');
     if (S.bauart === 'B') t.push('Das Skript dieser Datei baut die Seiten selbst. Ändern lässt sich nur Text, der genau einmal vorkommt; Kopien und Text vom Skript nicht.');
     t.forEach(function (x) { hinweise.appendChild(el('p', { class: 'lw-ho-hinweis lw-text-leise', text: x })); });

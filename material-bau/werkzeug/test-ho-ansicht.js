@@ -52,13 +52,13 @@ function umgebung(opt) {
     jetzt: function () { return '2026-12-03T10:00:00Z'; }, neueId: function (p) { return p + 'x1'; },
     ladeSkript: function () { return Promise.resolve(); },
     oeffne: function (id) { geladen.push(id); return Promise.resolve(); },
-    zeigeAnsicht: function () {}, herunterladen: function (n, b) { dateien.push({ name: n, text: b.teile.join('') }); return Promise.resolve(); },
+    zeigeAnsicht: function () {}, herunterladen: function (n, b) { dateien.push({ name: n, text: b.teile.map(function (x) { return typeof x === 'string' ? x : ''; }).join(''), roh: b.teile }); return Promise.resolve(); },
     ablage: { art: 'konto', speichern: function (d) { gespeichert.push(JSON.parse(JSON.stringify(d))); d.v = 2; return Promise.resolve(); } },
     ui: { el: E, knopf: function (t) { return E('button', { text: t }); }, symbolknopf: function (s, t) { return E('button', { 'aria-label': t }); },
       toast: function (t, a) { toasts.push([t, a]); }, fehler: function (w, e) { toasts.push([w + ': ' + (e && e.message), 'fehler']); },
       frage: function (t) { fragen.push(t); return Promise.resolve(true); }, dialogOffen: function () { return false; } }
   };
-  lade(ctx, 'src/js/35b-ho-quelle.js'); lade(ctx, 'src/js/35c-ho-bruecke.js'); lade(ctx, 'src/js/35g-ho-umbruch.js'); lade(ctx, 'src/js/35d-ho-ansicht.js');
+  lade(ctx, 'src/js/35b-ho-quelle.js'); lade(ctx, 'src/js/35c-ho-bruecke.js'); lade(ctx, 'src/js/35g-ho-umbruch.js'); lade(ctx, 'src/js/35d-ho-ansicht.js'); lade(ctx, 'src/js/35e-ho-datei.js');
   var B = LW.hoBruecke;
   B.verbinde = function (frame, o) { verb.push(o); kanalAuf = function (m) { var x = B.pruefe(m, typeof o.anzahl === 'function' ? o.anzahl() : o.anzahl); if (x) o.auf(x); return !!x; }; return { sende: function (m) { gesendet.push(m); }, verbunden: function () { return true; }, trenne: function () {} }; };
   return { ctx: ctx, LW: LW, O: LW.hoOriginal, Q: LW.hoQuelle, toasts: toasts, gespeichert: gespeichert, gesendet: gesendet, dateien: dateien, fragen: fragen,
@@ -244,6 +244,36 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     e.rahmen({ art: 'wunsch', q: q }); e.rahmen({ art: 'bearbeitet', q: q });
     e.rahmen({ art: 'text', q: q, i: 0, vorher: tk0[0], nachher: neuText });
     return tk0[0];
+  }
+
+  /* D13 (B3 Aufgabe 1, Entscheid David): windows-1252 wird als windows-1252 heruntergeladen, meta bleibt; Zeichen ausserhalb als &#N;, im Skript: nicht, Meldung */
+  {
+    var W16 = fs.readFileSync(path.join(__dirname, 'ho-proben', 'schwer-16-windows-1252.html')), t16 = new TextDecoder('windows-1252').decode(W16);
+    var e16 = await oeffne(t16, { zeichensatz: 'windows-1252', dateiname: 'schwer-16.html' });
+    var texte16 = (function alle(x) { return (x.textContent || '') + ' ' + (x.children || []).map(alle).join(' '); })(e16.ctx.document.body);
+    pruefe('D13 Hülle offen und kein Hinweis «nicht mehr byte-gleich» beim Öffnen', !!findeRahmen(e16.ctx.document.body) && !/byte-gleich|UTF-8/.test(texte16));
+    await e16.O.herunterladen();
+    var dl16 = e16.dateien[0], b16 = dl16 && dl16.roh && dl16.roh[0];
+    pruefe('D13 Download unverändert = Original-Bytes (windows-1252)', !!b16 && typeof b16 !== 'string' && Buffer.from(b16).equals(W16));
+    pruefe('D13 kein Toast «als UTF-8»', !e16.toasts.some(function (t) { return /UTF-8/.test(t[0]); }));
+    var qp16 = qVon(e16.O, 'p');
+    await bearbeiteText(e16, qp16, e16.Q.textknoten(e16.O.analyse(), qp16)[0].wert + ' → fertig');
+    await e16.O.herunterladen();
+    var b16b = e16.dateien[1] && e16.dateien[1].roh[0], s16b = b16b && typeof b16b !== 'string' ? Buffer.from(b16b).toString('latin1') : '';
+    pruefe('D13 geändert: Pfeil als &#8594; in 1252, meta unverändert', /&#8594; fertig/.test(s16b) && /<meta charset="windows-1252">/.test(s16b) && s16b.indexOf('Gr\xfcsse') > 0);
+    var ba = bytesAusserhalb(W16.toString('latin1'), s16b);
+    pruefe('D13 geändert: nur die Stelle anders', ba.v > 0 && ba.h > 0 && s16b.length - ba.v - ba.h === ' &#8594; fertig'.length && W16.length - ba.v - ba.h === 0);
+    /* Zeichen im Skript: kein Download, klare Meldung */
+    var e16s = await oeffne(t16.replace('</body>', '<script>var x = "→";</script></body>'), { zeichensatz: 'windows-1252' });
+    var vorT = e16s.toasts.length;
+    await e16s.O.herunterladen();
+    pruefe('D13 Pfeil im Skript: kein Download', e16s.dateien.length === 0);
+    pruefe('D13 Pfeil im Skript: Meldung mit Zeile', e16s.toasts.slice(vorT).some(function (t) { return /Nicht gespeichert/.test(t[0]) && /Zeile \d+/.test(t[0]); }));
+    /* UTF-8 unverändert wie bisher */
+    var eU = await oeffne('<!DOCTYPE html><p>→</p>', { bom: true });
+    await eU.O.herunterladen();
+    pruefe('D13 UTF-8: Download als Text mit BOM wie bisher', eU.dateien[0] && eU.dateien[0].text === '\ufeff<!DOCTYPE html><p>→</p>');
+    e16.O.wegnehmen(); e16s.O.wegnehmen(); eU.O.wegnehmen();
   }
 
   /* D12 (Leitung 14:50): Knopf «PDF mit Feldern» in der Kopfleiste (das Band liegt unter der Hülle) */
