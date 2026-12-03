@@ -959,7 +959,7 @@
   });
   alias('bild.alt', 'bild.alttext'); alias('panel:objekt-alt', 'bild.alttext');
   def('bild.einfuegen', function () { return K() && K().bildWaehlen ? zielGrund() : 'Einfügen (35k) fehlt.'; }, function () { K().bildWaehlen('nach'); return true; });
-  alias('bild.werkzeug', 'bild.einfuegen'); alias('bild.ersetzen', 'bild.einfuegen');
+  alias('bild.werkzeug', 'bild.einfuegen');
   def('lp.baustein.einfuegen', function () { return K() && K().htmlDialog ? zielGrund() : 'Einfügen (35k) fehlt.'; }, function () { K().htmlDialog('nach'); return true; });
   [['plus', 1], ['minus', -1]].forEach(function (x) { def('text.groesse-' + x[0], zielGrund, function () { var g = B.sel && B.sel.groesse ? +B.sel.groesse : 11; return BEF['text.groesse'].tun(Math.max(6, Math.round(g + x[1]))); }); });
   def('sprache.trennen', zielGrund, function () { return BEF['sprache.silbentrennung'].tun(); });
