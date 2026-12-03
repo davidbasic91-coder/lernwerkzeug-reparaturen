@@ -21,7 +21,9 @@ function sha(s) { return crypto.createHash('sha256').update(s, 'utf8').digest('h
   var B = ctx.LW.hoBruecke;
   function p(m, n) { var r = B.pruefe(m, n || 50); return r ? JSON.parse(JSON.stringify(r)) : r; }
   var gut = { art: 'auswahl', q: 3, i0: 0, o0: 2, i1: 1, o1: 1, anzahl: 4, texte: ['ab c', 'd'], ausrichtung: 'center', schrift: 'Century Gothic', groesse: 11, formate: 'b,i' };
-  gleich('A1 auswahl gültig', p(gut), { art: 'auswahl', q: 3, i0: 0, o0: 2, i1: 1, o1: 1, anzahl: 4, texte: ['ab c', 'd'], ausrichtung: 'center', antwort: false, schrift: 'Century Gothic', groesse: 11, formate: 'b,i' });
+  gleich('A1 auswahl gültig', p(gut), { art: 'auswahl', q: 3, i0: 0, o0: 2, i1: 1, o1: 1, anzahl: 4, texte: ['ab c', 'd'], ausrichtung: 'center', antwort: false, schrift: 'Century Gothic', groesse: 11, formate: 'b,i', stelle: false });
+  pruefe('A1 Schreibmarke (stelle)', p({ art: 'auswahl', q: 3, i0: 1, o0: 2, i1: 1, o1: 2, anzahl: 2, texte: ['abc'], stelle: true }).stelle === true);
+  pruefe('A1 stelle nur bei gleicher Stelle', p({ art: 'auswahl', q: 3, i0: 1, o0: 1, i1: 1, o1: 2, anzahl: 2, texte: ['abc'], stelle: true }).stelle === false);
   gleich('A1 auswahl leer (q 0)', p({ art: 'auswahl', q: 0 }), { art: 'auswahl', q: 0, antwort: false });
   gleich('A1 auswahl Kopie', p({ art: 'auswahl', q: 3, grund: 'kopie', antwort: true }), { art: 'auswahl', q: 3, grund: 'kopie', antwort: true });
   pruefe('A2 texte passt nicht zu i0..i1', p(Object.assign({}, gut, { texte: ['x'] })) === null);
@@ -91,7 +93,7 @@ gleich('B9 umschliesse ohne Treffer bei Bereichsfehler', Q.umschliesse(a, qA, 0,
 
 module.exports = { pruefe: pruefe, gleich: gleich, sha: sha, rueck: rueck, Q: Q, ctx: ctx, P: P };
 if (require.main === module) {
-  if (fs.existsSync(path.join(__dirname, 'test-ho-band-c.js'))) require('./test-ho-band-c.js')(module.exports);
-  console.log(fehler || module.exports.fehler ? 'ROT: ' + (fehler + (module.exports.fehler || 0)) + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + (ok + (module.exports.ok || 0)) + ' bestanden');
+  if (fs.existsSync(path.join(__dirname, 'ho-band-teil-c.js'))) require('./ho-band-teil-c.js')(module.exports);
+  console.log(fehler || module.exports.fehler ? 'ROT: ' + (fehler + (module.exports.fehler || 0)) + ' Fehler, ' + (ok + (module.exports.ok || 0)) + ' bestanden' : 'GRÜN: ' + (ok + (module.exports.ok || 0)) + ' bestanden');
   process.exit(fehler || module.exports.fehler ? 1 : 0);
 }

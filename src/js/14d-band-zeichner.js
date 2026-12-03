@@ -85,6 +85,7 @@
     }
   }
   function ausloesen(t, anker, nurMenu) {
+    if (LW.hoBand && LW.hoBand.klick && LW.hoBand.klick(t, anker, nurMenu)) { plane(); return; }   // nacht-band: Original-Modus
     if (t.material && LW.material && LW.material.zeige && !(t.f && grundVon(t))) {
       LW.material.zeige(t.material); return;
     }
@@ -422,11 +423,13 @@
     function anwenden(v, zusammen) {
       if (v == null || isNaN(v)) { aktualisiereZahl(); return; }
       v = Math.max(min, Math.min(max, Math.round(v * 100) / 100));
-      if (t.schreibe) t.schreibe(v, !!zusammen);
+      var hoS = LW.hoBand && LW.hoBand.an && LW.hoBand.an() ? LW.hoBand.zahl(t) : null;   // nacht-band
+      if (hoS) { if (!hoS.grund) hoS.schreibe(v); } else if (t.schreibe) t.schreibe(v, !!zusammen);
       aktualisiereZahl();
     }
     function stufe(richtung, schnell) {
-      var akt = t.lese ? t.lese() : (parse(inp.value) || 0);
+      var hoL = LW.hoBand && LW.hoBand.an && LW.hoBand.an() ? LW.hoBand.zahl(t) : null;   // nacht-band
+      var akt = hoL ? hoL.lese() : t.lese ? t.lese() : (parse(inp.value) || 0);
       anwenden(akt + richtung * schritt * (schnell ? 10 : 1), true);
     }
     inp.addEventListener('keydown', function (e) {
@@ -452,7 +455,9 @@
 
     function aktualisiereZahl() {
       var d = LW.zustand.doc, geht = !!(d && LW.zustand.modus === 'bearbeiten' && !(LW.gesperrt && LW.gesperrt()) && LW.zielVorlage && LW.zielVorlage());
-      if (document.activeElement !== inp && t.lese) inp.value = format(t.lese());
+      var hoZ = LW.hoBand && LW.hoBand.an && LW.hoBand.an() ? LW.hoBand.zahl(t) : null;   // nacht-band: Einzug/Abstand/Grösse am Original
+      if (hoZ) { geht = !hoZ.grund; if (hoZ.grund) setzeAttr(zeile, 'aria-description', hoZ.grund); else entferneAttr(zeile, 'aria-description'); if (document.activeElement !== inp) inp.value = format(hoZ.lese()); }
+      else if (document.activeElement !== inp && t.lese) inp.value = format(t.lese());
       if (t.tipp) setzeAttr(zeile, 'data-tipp', typeof t.tipp === 'function' ? t.tipp() : t.tipp);
       [inp, hoch, runter].forEach(function (k) {
         if (geht) entferneAttr(k, 'aria-disabled'); else setzeAttr(k, 'aria-disabled', 'true');
@@ -481,11 +486,13 @@
     function aktualisiereHaken() {
       var def = LW.befehle[bid];
       var grund = grundVon(t);
+      var hoH = LW.hoBand && LW.hoBand.an && LW.hoBand.an() ? LW.hoBand.grund(t) : undefined;   // nacht-band
+      if (hoH !== undefined) grund = hoH;
       if (grund) setzeAttr(b, 'aria-disabled', 'true'); else entferneAttr(b, 'aria-disabled');
       setzeAttr(b, 'data-tipp', tippVon(t, grund));
       if (grund) setzeAttr(b, 'aria-description', grund); else entferneAttr(b, 'aria-description');
       var gFn = t.gedrueckt || (def && def.gedrueckt);
-      var an = gFn ? !!gFn() : false;
+      var an = hoH !== undefined ? !!LW.hoBand.gedrueckt(t) : gFn ? !!gFn() : false;   // nacht-band
       setzeAttr(b, 'aria-checked', an ? 'true' : 'false');
     }
     aktualisierer.push(aktualisiereHaken);
@@ -808,6 +815,8 @@
         if (m && (m.getAttribute('data-stand') === 'echt') !== echt) m.replaceWith(H.marke(t.f));
       }
       var grund = (!id || !LW.befehle[id]) ? null : grundVon(t);
+      var hoG = LW.hoBand && LW.hoBand.an && LW.hoBand.an() ? LW.hoBand.grund(t) : undefined;   // nacht-band: jede Kennung hat im Original-Modus eine Antwort
+      if (hoG !== undefined) grund = hoG;
       if (grund) {
         setzeAttr(haupt, 'aria-disabled', 'true');
         setzeAttr(haupt, 'aria-description', grund);
@@ -820,7 +829,10 @@
       var tipp = tippVon(t, grund);
       if (tipp) setzeAttr(haupt, 'data-tipp', tipp); else entferneAttr(haupt, 'data-tipp');
       var def = id && LW.befehle[id], ged = t.gedrueckt || (def && def.gedrueckt);
-      if (ged) setzeAttr(haupt, 'aria-pressed', ged() ? 'true' : 'false');
+      var hoD = hoG !== undefined ? LW.hoBand.gedrueckt(t) : null;   // nacht-band
+      if (hoD !== null) setzeAttr(haupt, 'aria-pressed', hoD ? 'true' : 'false');
+      else if (hoG !== undefined) { if (ged) setzeAttr(haupt, 'aria-pressed', 'false'); }
+      else if (ged) setzeAttr(haupt, 'aria-pressed', ged() ? 'true' : 'false');
       if (t.farbe === 'fuellung' && LW.fuellungMenue) { LW.fuellungMenue.aktualisiereBalken(); } /* Farbeimer */
       else if (t.farbe && H.zielWert) {
         var f = H.zielWert('farbe'), strich = haupt.querySelector('.lw-band-farbe i');

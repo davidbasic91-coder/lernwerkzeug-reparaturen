@@ -1,0 +1,110 @@
+/* ho-band-teil-c.js: Teil C von test-ho-band.js (35o, LW.hoBand.rein). Je Funktion: Byte-Unterschied (Q.patch) = nur das Erwartete,
+   Rückgängig (wie 35d) = Original (sha256). Wird von test-ho-band.js geladen; allein: node test-ho-band.js */
+'use strict';
+var fs = require('fs'), vm = require('vm'), path = require('path');
+module.exports = function (T) {
+  var fehler0 = 0, ok0 = 0;
+  function pruefe(n, b) { if (b) ok0++; else { fehler0++; console.log('FEHLER: ' + n); } }
+  function gleich(n, a, b) { var x = JSON.stringify(a), y = JSON.stringify(b); pruefe(n + (x === y ? '' : '\n ist:  ' + x + '\n soll: ' + y), x === y); }
+  var Q = T.Q, ctx = T.ctx, sha = T.sha, rueck = T.rueck;
+  vm.runInContext(fs.readFileSync(path.join(T.P, 'src', 'js', '35o-ho-band.js'), 'utf8'), ctx, { filename: '35o-ho-band.js' });
+  var R = ctx.LW.hoBand.rein;
+  function qVon(a, tag, nr) { var k = 0; for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === tag && k++ === (nr || 0)) return i + 1; return 0; }
+  function diff(n, alt, neu, erw) {
+    if (neu && neu.fehler) { pruefe(n + ': kein Fehler (' + neu.fehler + ')', false); return; }
+    var p = Q.patch(alt, neu);
+    if (erw) gleich(n + ': Unterschied', { alt: p.alt, neu: p.neu }, erw);
+    pruefe(n + ': Rückgängig = Original (sha256)', sha(rueck(alt, neu)) === sha(alt));
+    try { Q.analysiere(neu); pruefe(n + ': Ergebnis lesbar', true); } catch (e) { pruefe(n + ': Ergebnis lesbar', false); }
+  }
+  function enthaelt(n, s, teil) { pruefe(n + (s && s.indexOf && s.indexOf(teil) >= 0 ? '' : '\n ist: ' + (s && s.fehler ? 'Fehler ' + s.fehler : String(s).slice(0, 400)) + '\n fehlt: ' + teil), !!s && typeof s === 'string' && s.indexOf(teil) >= 0); }
+  function m(q, i0, o0, i1, o1, a) { var tk = Q.textknoten(a, q); return { q: q, i0: i0, o0: o0, i1: i1, o1: o1, anzahl: tk.length, texte: tk.slice(i0, i1 + 1).map(function (t) { return t.wert; }) }; }
+
+  var H = '<!DOCTYPE html><html><head><title>t</title><style>.k{color:red}</style></head><body>\n<p id="a">Ein <b>fettes</b> Wort</p>\n<p>A &amp; B&nbsp;C</p>\n<h2 id="t">Titel</h2>\n<p>Zwei</p>\n<p>Drei</p>\n<div id="s"></div><script>document.getElementById("s").textContent="Skripttext";</script>\n'
+    + '<table><tr><th>K1</th><th>K2</th></tr><tr><td>a</td><td>b</td></tr></table>\n<ul><li>x</li><li>y</li></ul>\n<section class="page" id="p1"><p>S</p></section>\n</body></html>';
+  var a = Q.analysiere(H), qA = qVon(a, 'p', 0), qE = qVon(a, 'p', 1), qH = qVon(a, 'h2'), qZ = qVon(a, 'p', 2), qD = qVon(a, 'p', 3);
+
+  /* C1 Auswahl prüfen (K1) */
+  pruefe('C1 gültige Auswahl', R.pruefeAuswahl(a, m(qA, 0, 0, 0, 3, a)) === null);
+  gleich('C1 Text vom Skript abgelehnt', R.pruefeAuswahl(a, { q: qVon(a, 'div'), i0: 0, o0: 0, i1: 0, o1: 4, anzahl: 1, texte: ['Skripttext'] }), { fehler: 'skript' });
+  gleich('C1 anderer Text abgelehnt', R.pruefeAuswahl(a, { q: qA, i0: 0, o0: 0, i1: 0, o1: 3, anzahl: 3, texte: ['Eins '] }), { fehler: 'skript' });
+  gleich('C1 Kopie abgelehnt', R.pruefeAuswahl(a, { q: qA, grund: 'kopie' }), { fehler: 'kopie' });
+  /* C2 Wort an der Schreibmarke */
+  var w = R.wort(a, { q: qA, i0: 2, o0: 3, i1: 2, o1: 3, stelle: true, anzahl: 3, texte: [' Wort'] });
+  gleich('C2 Wort an der Stelle', [w.o0, w.o1], [1, 5]);
+  /* C3 Fett, Kursiv, Unterstrichen ... (Mehrheit, über <b>-Grenzen, Entitäten) */
+  gleich('C3 Mehrheit: b (1×) statt strong', R.tagFuer(a, 'fett', 'mehrheit'), 'b');
+  gleich('C3 fest strong', R.tagFuer(a, 'fett', 'strong'), 'strong');
+  var s = R.formatiere(a, m(qA, 0, 0, 0, 3, a), 'fett', 'mehrheit'); diff('C3 «Ein» fett', H, s, { alt: 'Ein', neu: '<b>Ein</b>' });
+  s = R.formatiere(a, m(qA, 1, 0, 1, 6, a), 'fett'); diff('C3 Fett weg (ganzes <b>)', H, s, { alt: '<b>fettes</b>', neu: 'fettes' });
+  s = R.formatiere(a, m(qA, 0, 0, 2, 5, a), 'kursiv'); diff('C3 kursiv über <b>-Grenze', H, s); enthaelt('C3 kursiv über <b>-Grenze: Inhalt', s, '<i>Ein </i><b><i>fettes</i></b><i> Wort</i>');
+  s = R.formatiere(a, m(qE, 0, 2, 0, 7, a), 'unterstrichen'); diff('C3 unterstrichen über &amp;/&nbsp;', H, s, { alt: '&amp; B&nbsp;C', neu: '<u>&amp; B&nbsp;C</u>' });
+  ['durchgestrichen', 'tief', 'hoch', 'marker'].forEach(function (art) { var t = R.INLINE[art][0]; diff('C3 ' + art, H, R.formatiere(a, m(qZ, 0, 0, 0, 4, a), art), { alt: 'Zwei', neu: '<' + t + '>Zwei</' + t + '>' }); });
+  var hs = R.formatiere(a, m(qZ, 0, 0, 0, 4, a), 'hoch'), ah = Q.analysiere(hs), ts = R.formatiere(ah, m(qZ, 0, 0, 0, 4, ah), 'tief');
+  enthaelt('C3 tief ersetzt hoch', ts, '<p><sub>Zwei</sub></p>'); pruefe('C3 tief ersetzt hoch: kein sup', ts.indexOf('<sup>') < 0);
+  pruefe('C3 hat fett', R.hat(a, m(qA, 1, 1, 1, 3, a), 'fett') && !R.hat(a, m(qA, 0, 0, 0, 3, a), 'fett'));
+  /* C4 Format löschen */
+  var fx = '<!DOCTYPE html><html><head></head><body><p>a<b>b<i>c</i></b><span style="color:red">d</span><span class="k">e</span></p></body></html>', fa = Q.analysiere(fx);
+  s = R.formatWeg(fa, m(qVon(fa, 'p'), 0, 0, 4, 1, fa)); diff('C4 Format löschen', fx, s); enthaelt('C4 Format löschen: Inhalt', s, '<p>abcd<span class="k">e</span></p>');
+  /* C5 Stil am Text */
+  s = R.stilText(a, m(qZ, 0, 0, 0, 4, a), 'color', '#c00'); diff('C5 Farbe neu', H, s, { alt: 'Zwei', neu: '<span style="color:#c00">Zwei</span>' });
+  var as = Q.analysiere(s), s2 = R.stilText(as, m(qZ, 0, 0, 0, 4, as), 'font-size', '12pt'); diff('C5 zweiter Stil am selben span', s, s2, { alt: '', neu: ';font-size:12pt' });
+  var s3 = R.stilText(Q.analysiere(s2), m(qZ, 0, 0, 0, 4, Q.analysiere(s2)), 'color', null); enthaelt('C5 Stil weg', s3, '<span style="font-size:12pt">Zwei</span>');
+  /* C6 Gross/klein, Sonderzeichen */
+  diff('C6 GROSS', H, R.grossKlein(a, m(qZ, 0, 0, 0, 4, a), 'gross'), { alt: 'wei', neu: 'WEI' });
+  s = R.grossKlein(a, m(qA, 0, 0, 2, 5, a), 'klein'); diff('C6 klein über <b>', H, s); enthaelt('C6 klein: Inhalt', s, 'ein <b>fettes</b> wort');
+  diff('C6 Sonderzeichen', H, R.setzeZeichen(a, { q: qZ, i0: 0, o0: 2, i1: 0, o1: 2 }, '§'), { alt: '', neu: '§' });
+  diff('C6 Sonderzeichen &', H, R.setzeZeichen(a, { q: qZ, i0: 0, o0: 2, i1: 0, o1: 2 }, '&'), { alt: '', neu: '&amp;' });
+  /* C7 Link */
+  diff('C7 Link', H, R.link(a, m(qZ, 0, 0, 0, 4, a), '#t'), { alt: 'Zwei', neu: '<a href="#t">Zwei</a>' });
+  gleich('C7 javascript: abgelehnt', R.link(a, m(qZ, 0, 0, 0, 4, a), ' javascript:alert(1)'), { fehler: 'link' });
+  gleich('C7 data: abgelehnt', R.link(a, m(qZ, 0, 0, 0, 4, a), 'DATA:text/html,x'), { fehler: 'link' });
+  var la = Q.analysiere(R.link(a, m(qZ, 0, 0, 0, 4, a), '#t')); diff('C7 Link weg', la.src, R.linkWeg(la, m(qZ, 0, 0, 0, 4, la)), { alt: '<a href="#t">Zwei</a>', neu: 'Zwei' });
+  gleich('C7 Ziele', R.ziele(a).map(function (z) { return z.id; }).slice(0, 2), ['t', 'a']);
+  /* C8 Absatz */
+  diff('C8 Ausrichten mitte', H, R.stilUm(a, [qZ], 'text-align', 'center'), { alt: '', neu: ' style="text-align:center"' });
+  diff('C8 mehrere Absätze', H, R.stile(a, [qZ, qD], { 'line-height': '1.5' }));
+  enthaelt('C8 mehrere: beide', R.stile(a, [qZ, qD], { 'line-height': '1.5' }), '<p style="line-height:1.5">Zwei</p>\n<p style="line-height:1.5">Drei</p>');
+  diff('C8 Einzug', H, R.einzug(a, [qZ], 1), { alt: '', neu: ' style="margin-left:1cm"' });
+  var ea = Q.analysiere(R.einzug(a, [qZ], 1)); diff('C8 Einzug zurück = Attribut weg', ea.src, R.einzug(ea, [qZ], -1), { alt: ' style="margin-left:1cm"', neu: '' });
+  diff('C8 Überschrift', H, R.umbenennen(a, [qZ], 'h3'), { alt: 'p>Zwei</p', neu: 'h3>Zwei</h3' });
+  diff('C8 Klasse', H, R.klasseUm(a, [qZ], 'k'), { alt: '', neu: ' class="k"' });
+  diff('C8 bloecke', H, R.stile(a, R.bloecke(a, m(qA, 1, 0, 1, 2, a)), { 'margin-top': '6pt' }), { alt: '', neu: ' style="margin-top:6pt"' });
+  /* C9 Listen */
+  s = R.liste(a, [qZ, qD], 'ul'); diff('C9 Liste aus zwei Absätzen', H, s); enthaelt('C9 Liste: Inhalt', s, '<ul><li>Zwei</li>\n<li>Drei</li></ul>');
+  var la2 = Q.analysiere(s); s2 = R.liste(la2, [qVon(la2, 'li', 0)], 'ul'); gleich('C9 Liste aufheben = Original', s2, H);
+  s2 = R.liste(la2, [qVon(la2, 'li', 0)], 'ol'); enthaelt('C9 Liste umbenennen', s2, '<ol><li>Zwei</li>\n<li>Drei</li></ol>');
+  gleich('C9 nicht folgend abgelehnt', R.liste(a, [qA, qZ], 'ul'), { fehler: 'folge' });
+  /* C10 Objekte */
+  diff('C10 Löschen', H, R.loeschen(a, [qZ]), { alt: '<p>Zwei</p>', neu: '' });
+  s = R.loeschen(a, [qZ, qD, qVon(a, 'b')]); diff('C10 Löschen mehrere', H, s); enthaelt('C10 mehrere: Inhalt', s, 'Ein  Wort</p>');
+  diff('C10 Duplizieren', H, R.duplizieren(a, qZ), { alt: '', neu: '<p>Zwei</p>' });
+  s = R.schieben(a, qD, 'hoch'); diff('C10 hoch', H, s); enthaelt('C10 hoch: Inhalt', s, '<p>Drei</p><p>Zwei</p>');
+  diff('C10 vorn', H, R.ebene(a, [qZ], 'vorn'), { alt: '', neu: ' style="z-index:1;position:relative"' });
+  diff('C10 drehen 90', H, R.drehen(a, [qZ], 90), { alt: '', neu: ' style="rotate:90deg"' });
+  var da = Q.analysiere(R.drehen(a, [qZ], 90)); diff('C10 drehen auf 0 = weg', da.src, R.drehen(da, [qZ], 270), { alt: ' style="rotate:90deg"', neu: '' });
+  diff('C10 spiegeln', H, R.drehen(a, [qZ], 'h'), { alt: '', neu: ' style="scale:-1 1"' });
+  diff('C10 ausrichten', H, R.ausrichten(a, [qZ], 'mitte'), { alt: '', neu: ' style="margin-left:auto;margin-right:auto"' });
+  diff('C10 frei verschieben', H, R.verschiebeFrei(a, qZ, 12, -5), { alt: '', neu: ' style="left:12px;top:-5px;position:relative"' });
+  var va = Q.analysiere(R.verschiebeFrei(a, qZ, 12, -5)); diff('C10 frei verschieben 2×', va.src, R.verschiebeFrei(va, qZ, 3, 5), { alt: '2px;top:-5', neu: '5px;top:0' });
+  s = R.gruppieren(a, [qZ, qD]); diff('C10 Gruppieren', H, s); enthaelt('C10 Gruppe', s, '<div data-lw-gruppe="1"><p>Zwei</p>\n<p>Drei</p></div>');
+  var ga = Q.analysiere(s); gleich('C10 Gruppe aufheben = Original', R.gruppeAuf(ga, R.gruppeVon(ga, qVon(ga, 'p', 2))), H);
+  /* C11 Tabelle */
+  var tq = qVon(a, 'td', 0), t = R.tabelle(a, tq);
+  gleich('C11 Tabelle erkannt', [t.spalte, t.zeilen.length, t.verbunden, t.gleich], [0, 2, false, true]);
+  diff('C11 Zeile unten', H, R.zeileEin(a, t, 'unten'), { alt: '', neu: '\n<tr><td>&nbsp;</td><td>&nbsp;</td></tr>' });
+  s = R.spalteEin(a, t, 'rechts'); diff('C11 Spalte rechts', H, s); enthaelt('C11 Spalte: Inhalt', s, '<tr><th>K1</th><th>&nbsp;</th><th>K2</th></tr><tr><td>a</td><td>&nbsp;</td><td>b</td></tr>');
+  diff('C11 Zeile weg', H, R.zeileWeg(a, t), { alt: 'tr><td>a</td><td>b</td></tr><', neu: '' });
+  s = R.spalteWeg(a, t); diff('C11 Spalte weg', H, s); enthaelt('C11 Spalte weg: Inhalt', s, '<tr><th>K2</th></tr><tr><td>b</td></tr>');
+  s = R.kopfzeile(a, t); diff('C11 Kopfzeile aus', H, s); enthaelt('C11 Kopfzeile: td', s, '<tr><td>K1</td><td>K2</td></tr>');
+  diff('C11 Beschriftung', H, R.beschriftung(a, t, 'T<1>'), { alt: '', neu: 'caption>T&lt;1></caption><' });
+  var vx = '<!DOCTYPE html><html><head></head><body><table><tr><td colspan="2">a</td></tr><tr><td>b</td><td>c</td></tr></table></body></html>', vb = Q.analysiere(vx);
+  gleich('C11 verbundene Zellen: Spalte abgelehnt', R.spalteEin(vb, R.tabelle(vb, qVon(vb, 'td', 1)), 'rechts'), { fehler: 'verbunden' });
+  /* C12 Seiten, Einfügen, Kennzeichen */
+  gleich('C12 Seiten', R.seiten(a).length, 1);
+  diff('C12 neue Seite', H, R.neueSeite(a, R.seiten(a)[0]), { alt: '', neu: 'section class="page">\n</section>\n<' });
+  enthaelt('C12 Inhaltsverzeichnis', R.inhaltsverzeichnis(a), '<a href="#t">Titel</a>');
+  diff('C12 Kennzeichen Kommentar', H, R.attrs(a, [qZ], R.MARKER.kommentar, 'Prüfen'), { alt: '', neu: ' data-lw-kommentar="Prüfen"' });
+  diff('C12 Kommentar als HTML-Kommentar', H, R.kommentarHtml(a, qZ, 'a -- b'), { alt: '', neu: '!-- LW-Kommentar: a ‑‑ b --><' });
+  T.fehler = (T.fehler || 0) + fehler0; T.ok = (T.ok || 0) + ok0;
+};

@@ -21,7 +21,7 @@
      · ruhe {q} (1 s ohne Tippen) · fertig {q, grund} · aufbau {q} (Aufbau im Element geändert) · taste {taste: z|y|s|p, shift}
      · tastenweg {q, anzahl} (nach Doppelklick aufgehaltene Tasten nicht übernommen; das Werkzeug zeigt «Eingabe nicht übernommen.»)
      · drucke · weg (pagehide: neu laden/wegnavigieren) · link {href} · rolle {y} · messung {seiten, schriftFehlt} (Kinder mit lage = position) · gewendet {ok, nr} · treffer {q, nrn}
-     · auswahl {q, i0, o0, i1, o1, anzahl, texte, ausrichtung, schrift, groesse, formate, grund?, antwort?} (nacht-band; taste auch b|i|u|k; wahl mit dazu = Shift-Klick)
+     · auswahl {q, i0, o0, i1, o1, anzahl, texte, ausrichtung, schrift, groesse, formate, stelle (Schreibmarke), grund?, antwort?} (nacht-band; taste auch b|i|u|k; wahl mit dazu = Shift-Klick)
      · gezogen {q, dx, dy} (nacht-band: freies Verschieben, nur im ziehmodus)
    Werkzeug -> Rahmen: markiere {q|0, rollen} · bearbeite {q, texte[]} · beende · messe · wende {was: attr|style|texte, nr, …} · regeln {q, liste} · frageauswahl · ziehmodus {an} (nacht-band)
 
@@ -599,8 +599,16 @@
     var auswahlZeit = 0, auswahlLetzt = '';
     function auswahlInfo() {
       var sl = W.getSelection();
-      if (!sl || !sl.rangeCount || sl.isCollapsed) return { art: 'auswahl', q: 0 };
+      if (!sl || !sl.rangeCount) return { art: 'auswahl', q: 0 };
       var r = sl.getRangeAt(0), n = gestempelt(r.commonAncestorContainer);
+      if (sl.isCollapsed) {   // nacht-band: Schreibmarke in einem Textknoten = Stelle (i0 = i1, o0 = o1, stelle)
+        var sc = r.startContainer;
+        if (!n || sc.nodeType !== 3 || !D.documentElement.contains(n)) return { art: 'auswahl', q: 0 };
+        var qs = qVon(n); if (alle(qs).length !== 1) return { art: 'auswahl', q: 0 };
+        var tks = texte(n, []), ks = tks.indexOf(sc);
+        if (ks < 0) return { art: 'auswahl', q: 0 };
+        return { art: 'auswahl', q: qs, i0: ks, o0: r.startOffset, i1: ks, o1: r.startOffset, anzahl: tks.length, texte: [sc.data], stelle: true };
+      }
       if (!n || !D.documentElement.contains(n)) return { art: 'auswahl', q: 0 };
       var q = qVon(n);
       if (alle(q).length !== 1) return { art: 'auswahl', q: q, grund: 'kopie' };
@@ -855,7 +863,7 @@
         return { art: 'auswahl', q: q, i0: m.i0, o0: m.o0, i1: m.i1, o1: m.o1, anzahl: m.anzahl, texte: at,
           ausrichtung: /^[a-z-]{0,20}$/.test(String(m.ausrichtung || '')) ? String(m.ausrichtung || '') : '', antwort: wahr(m.antwort),
           schrift: /^[^<>"';{}]{0,60}$/.test(String(m.schrift || '')) ? String(m.schrift || '') : '', groesse: zahl(m.groesse) && m.groesse >= 0 && m.groesse <= 1000 ? m.groesse : 0,
-          formate: /^[a-z,]{0,80}$/.test(String(m.formate || '')) ? String(m.formate || '') : '' };
+          formate: /^[a-z,]{0,80}$/.test(String(m.formate || '')) ? String(m.formate || '') : '', stelle: m.stelle === true && m.i0 === m.i1 && m.o0 === m.o1 };
       }
       case 'drucke': return { art: 'drucke' };
       case 'puls': return { art: 'puls' };
