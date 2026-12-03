@@ -1,0 +1,389 @@
+{
+ "schwer-01-dom-skript.html": {
+  "falle": "Inline-Skript baut DOM (createElement/appendChild/innerHTML); Quelltext-Platzhalter wird zur Laufzeit ersetzt",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 24,
+  "elemente": 9,
+  "ms_analysiere": 3,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-02-document-write.html": {
+  "falle": "document.write im Skript; String enthält Tags und &amp;",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 19,
+  "elemente": 8,
+  "ms_analysiere": 1,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-03-template.html": {
+  "falle": "<template> mit Inhalt, verschachtelt, Text direkt im Template",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 26,
+  "elemente": 14,
+  "ms_analysiere": 1,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-04-svg.html": {
+  "falle": "SVG mit text/tspan/title/foreignObject (HTML darin), selbstschliessende rect/circle",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 37,
+  "elemente": 15,
+  "ms_analysiere": 2,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-05-mathml.html": {
+  "falle": "MathML (mi/mo/mfrac/mn/mtext) im Absatz, &lt; im mtext",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 42,
+  "elemente": 13,
+  "ms_analysiere": 1,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-06-iframe-srcdoc.html": {
+  "falle": "iframe mit srcdoc (escaptes HTML) und Fallback-Text (Rohtext)",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "rohtext": 6,
+   "ort": 2
+  },
+  "textknoten": 16,
+  "elemente": 8,
+  "ms_analysiere": 0,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"} ; Falscher vorher-Wert ergab nicht fehler:skript: 6",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-07-formulare.html": {
+  "falle": "Formular: input value mit Entität, select/option selected, textarea mit führenden und inneren Umbrüchen",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 6
+  },
+  "textknoten": 36,
+  "elemente": 13,
+  "ms_analysiere": 1,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-08-tabellen.html": {
+  "falle": "Verschachtelte Tabellen, Text direkt in table (Parser hängt vor die Tabelle um), fehlendes tbody, caption/thead",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 4
+  },
+  "textknoten": 44,
+  "elemente": 22,
+  "ms_analysiere": 1,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-09-kommentare.html": {
+  "falle": "Kommentare: mit -- drin, bedingte Kommentare (IE), downlevel-revealed, leer <!---->, <!-->",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 30,
+  "elemente": 8,
+  "ms_analysiere": 0,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-10-entitaeten.html": {
+  "falle": "Entitäten: benannt mit/ohne Semikolon, numerisch dez/hex, ungültig (&#0; &#x110000; &notit;), in Attributwerten",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 32,
+  "elemente": 10,
+  "ms_analysiere": 2,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-11-pre-textarea.html": {
+  "falle": "pre/textarea/listing mit führendem Umbruch (1, 2, 4), eingerückt",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 8
+  },
+  "textknoten": 31,
+  "elemente": 11,
+  "ms_analysiere": 0,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-12-crlf.html": {
+  "falle": "Ganze Datei mit CRLF (21 \\r\\n), auch in pre/textarea/Kommentar/Skript",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 26,
+  "elemente": 9,
+  "ms_analysiere": 1,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":43,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-13-bom.html": {
+  "falle": "UTF-8-BOM (EF BB BF) am Anfang; als String bleibt U+FEFF vorne, parse5 baut dann kein html/head/body-Gerüst aus den Start-Tags",
+  "kodierung": "utf8",
+  "ablehnen": {},
+  "textknoten": 3,
+  "elemente": 4,
+  "ms_analysiere": 1,
+  "umkehr_byte_gleich": true
+ },
+ "schwer-14-fehlende-end.html": {
+  "falle": "Fehlende </p>, </li>, </dd>, verschachtelte ul ohne Ende",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 4
+  },
+  "textknoten": 68,
+  "elemente": 20,
+  "ms_analysiere": 1,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-15-attribute.html": {
+  "falle": "Attribute ohne Anführungszeichen, mit einfachen, doppelte Attribute, Gross-/Kleinschreibung, Leerraum um =",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 33,
+  "elemente": 11,
+  "ms_analysiere": 0,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-16-windows-1252.html": {
+  "falle": "windows-1252-Bytes (0xFC ü, 0x80 €, 0x93/0x94, 0xA0), kein gültiges UTF-8",
+  "kodierung": "windows-1252",
+  "lesen": "fs.readFileSync(p,'latin1') (jedes Byte = ein Zeichen); Umkehr byte-genau auf diesem String",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 19,
+  "elemente": 7,
+  "ms_analysiere": 0,
+  "befund": "UNERWARTET angenommen: 6 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 3 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-17a-lange-zeile-spans.html": {
+  "falle": "ca. 1 MB in einer Zeile, 45000 <span> in einem Absatz",
+  "kodierung": "utf8",
+  "ablehnen": {},
+  "textknoten": 361,
+  "elemente": 45006,
+  "ms_analysiere": 208,
+  "stichprobe": 500,
+  "umkehr_byte_gleich": true
+ },
+ "schwer-17b-lange-zeile-absatz.html": {
+  "falle": "ca. 1 MB in einer Zeile, ein einziger Textknoten von 1 MB mit &amp;",
+  "kodierung": "utf8",
+  "ablehnen": {},
+  "textknoten": 11,
+  "elemente": 7,
+  "ms_analysiere": 184,
+  "umkehr_byte_gleich": true
+ },
+ "schwer-18-noscript.html": {
+  "falle": "noscript im head und im body (Rohtext bei aktivem Skript), mit link/style/p darin",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "rohtext": 9,
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 16,
+  "elemente": 9,
+  "ms_analysiere": 4,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"} ; Falscher vorher-Wert ergab nicht fehler:skript: 9",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-19-style-kommentar.html": {
+  "falle": "style mit '</style kommt hier als Text vor' im CSS-Kommentar: gilt als echtes Ende-Tag, der Rest wird Text; zweites style mit </p> im String",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "ort": 3
+  },
+  "textknoten": 11,
+  "elemente": 7,
+  "ms_analysiere": 0,
+  "befund": "UNERWARTET angenommen: 6 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 3 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-20-skript-strings.html": {
+  "falle": "script mit '<!--', '<\\/script>', '<script>' in Strings; text/template und application/json im script",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 23,
+  "elemente": 10,
+  "ms_analysiere": 1,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-21-xmp.html": {
+  "falle": "xmp, noembed, noframes (Rohtext)",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "rohtext": 9,
+   "ort": 2
+  },
+  "textknoten": 18,
+  "elemente": 9,
+  "ms_analysiere": 0,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"} ; Falscher vorher-Wert ergab nicht fehler:skript: 9",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-22-plaintext.html": {
+  "falle": "<plaintext> am Dateiende: alles danach (inkl. </body></html>) ist Text",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "rohtext": 3
+  },
+  "textknoten": 10,
+  "elemente": 7,
+  "ms_analysiere": 0,
+  "befund": "Falscher vorher-Wert ergab nicht fehler:skript: 3",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-23-formatierungsklone.html": {
+  "falle": "Formatierungsklone: <b><p>x</b>y</p>, falsch verschachtelte i/b, a in a, b in Tabellenzelle",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 56,
+  "elemente": 19,
+  "ms_analysiere": 0,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-24-text-nach-body.html": {
+  "falle": "Text und Absatz nach </body> und nach </html>",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 13,
+  "elemente": 7,
+  "ms_analysiere": 0,
+  "umkehr_byte_gleich": true
+ },
+ "schwer-25-ohne-head-body.html": {
+  "falle": "Weder <html>, <head> noch <body>: nur Doctype, title und Absätze",
+  "kodierung": "utf8",
+  "ablehnen": {},
+  "textknoten": 3,
+  "elemente": 3,
+  "ms_analysiere": 0,
+  "umkehr_byte_gleich": true
+ },
+ "schwer-26-emoji.html": {
+  "falle": "Emoji (Surrogate, ZWJ-Folge, Flagge), Kombinationszeichen, RTL-Steuerzeichen, Nullbreit",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 27,
+  "elemente": 9,
+  "ms_analysiere": 0,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-27-nbsp-steuer.html": {
+  "falle": "U+00A0 roh, Steuerzeichen U+0001/U+001F/U+007F/U+0085/U+2028/U+2029, Formfeed",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 27,
+  "elemente": 9,
+  "ms_analysiere": 0,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-28-select-text.html": {
+  "falle": "select mit Text zwischen option, in optgroup, nur Text",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 39,
+  "elemente": 12,
+  "ms_analysiere": 0,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-29-lernpfad.html": {
+  "falle": "Lernpfad-artig: section.page mit .faden2, script das .faden2 per insertAdjacentHTML ergänzt, li ohne Ende",
+  "kodierung": "utf8",
+  "ablehnen": {
+   "aufbau": 1,
+   "ort": 2
+  },
+  "textknoten": 51,
+  "elemente": 20,
+  "ms_analysiere": 0,
+  "befund": "UNERWARTET angenommen: 4 Änderung(en) an Leerraum-Textknoten im <head> (nach <head> bzw. zwischen head-Kindern; je bei html und head gezählt, also 2 Stellen): ersetzeText liefert String, aber neu geparst wandert der Text (X) in den body und/oder folgende head-Kinder (z. B. <title>) wandern mit in den body. Beispiel: Elementgerüst ändert sich bei q1 (html) i0 Text \"\\n\" Patch {\"start\":40,\"alt\":\"\",\"neu\":\"X\"}",
+  "umkehr_byte_gleich": true
+ },
+ "schwer-30-5000-elemente.html": {
+  "falle": "ca. 5000 Elemente (1667 x div/p/b), 100 KB",
+  "kodierung": "utf8",
+  "ablehnen": {},
+  "textknoten": 367,
+  "elemente": 5006,
+  "ms_analysiere": 40,
+  "stichprobe": 50,
+  "umkehr_byte_gleich": true
+ }
+}

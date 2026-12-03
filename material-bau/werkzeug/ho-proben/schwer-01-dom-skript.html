@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><title>Probe</title>
+</head>
+<body>
+<h1>Titel aus Datei</h1>
+<div id="ziel">Platzhalter im Quelltext</div>
+<script>
+var d=document.createElement("p");d.textContent="Vom Skript gebaut";document.body.appendChild(d);
+document.getElementById("ziel").innerHTML="<b>ersetzt</b>";
+</script>
+<p>Absatz nach dem Skript.</p>
+</body>
+</html>
