@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Gross: Absatz länger als eine Seite</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/18px Arial,Helvetica,sans-serif;color:#222}
+.page{position:relative;width:794px;height:1123px;padding:40px 48px 0;overflow:visible;background:#fff}
+.thumbs{position:absolute;top:10px;right:16px;height:20px;font-size:11px}
+.thumbs a{margin-left:6px;color:#06c;text-decoration:none}
+.band{height:34px;margin:0 0 12px;padding:8px 10px;background:#dfeef7;font-size:12px;line-height:18px;overflow:hidden}
+.band .fz{float:right}
+h1{height:36px;margin:0 0 10px;font-size:24px;line-height:36px;overflow:hidden}
+h2{height:24px;margin:0 0 6px;font-size:17px;line-height:24px;overflow:hidden}
+p.ww-p{margin:0 0 8px;overflow:hidden}
+p.ww-p::before{content:"» "}
+table.tw{width:100%;border-collapse:collapse;margin:0}
+table.tw td{border:1px solid #999;padding:2px 6px;vertical-align:top}
+p.ww-cap{height:20px;margin:0 0 8px;font-size:12px;line-height:20px;font-style:italic;overflow:hidden}
+.feld{margin:0 0 8px;border:1px dashed #888;overflow:hidden}
+.feld textarea{display:block;width:100%;height:100%;border:0;resize:none}
+.goto,.end{height:28px;margin:0 0 8px;line-height:28px;overflow:hidden}
+.end{text-align:center;font-weight:bold}
+.faden2{position:absolute;left:48px;right:48px;bottom:24px;height:30px;border-top:2px solid #9bc;font-size:11px;line-height:26px;overflow:hidden}
+.h92{height:92px}
+.h192{height:192px}
+.h292{height:292px}
+.h992{height:992px}
+</style>
+</head>
+<body>
+<section class="page" id="w1" data-lz="1">
+  <div class="thumbs"><a class="pl" href="#w2">2</a></div>
+  <div class="band wi"><span class="ref">LS 9.99 · Wissen</span> <span class="fz">Seite 1 von 2</span></div>
+  <h1>Absatz wird zu lang</h1>
+  <p class="ww-p" data-b="A">Ein Absatz, der erst durch das Bearbeiten zu lang wird.</p>
+  <p class="ww-p" data-b="B">Ein kurzer Absatz nach dem langen.</p>
+  <div class="faden2 slim"><span>Fortschritt</span></div>
+</section>
+<section class="page" id="w2" data-lz="2">
+  <div class="thumbs"><a class="pl" href="#w1">1</a></div>
+  <div class="band wi"><span class="ref">LS 9.99 · Wissen</span> <span class="fz">Seite 2 von 2</span></div>
+  <h1>Zweite Seite</h1>
+  <p class="ww-p" data-b="C">Auf der zweiten Seite steht nur wenig Text.</p>
+  <div class="faden2 slim"><span>Fortschritt</span></div>
+</section>
+</body>
+</html>

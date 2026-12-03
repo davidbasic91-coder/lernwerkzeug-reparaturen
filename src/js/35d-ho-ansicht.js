@@ -279,7 +279,16 @@
   function beendeBearbeiten() {
     if (!S || !S.bearbeitet || !S.kanal || !S.kanal.verbunden()) return Promise.resolve();
     S.kanal.sende({ art: 'beende' });
-    return erwarte('fertig', 800);
+    var meinS = S;
+    /* Zusatz 9: keine Antwort in 800 ms → nicht still weiter. Hinweis; die Bearbeitung gilt als beendet, damit das nächste Speichern nicht wieder wartet.
+       Gespeichert/rückgängig gemacht wird der Stand der Quelle (jede Eingabe kommt sofort als «text»/«texte» an; fehlen kann nur die allerletzte). */
+    return erwarte('fertig', 800).then(function (m) {
+      if (!m && S === meinS && S.bearbeitet) {
+        S.bearbeitet = false;
+        ui.toast('Die Ansicht hat beim Beenden der Bearbeitung nicht geantwortet. Die letzte Eingabe ist vielleicht nicht übernommen; bitte prüfen.', 'hinweis');
+      }
+      return m;
+    });
   }
 
   /* ---------- Warten auf Botschaften ---------- */
@@ -317,30 +326,54 @@
   };
   /* Mac-App: relative Dateien neben dem Original als data:-Adressen in die Ansichtskopie (M19); dateitext bleibt unverändert.
      Nur Attributwerte ändern sich, der Aufbau bleibt: die Kennungen (q) der Ansicht passen zur Quelle. */
+  var NACHBAR_MAX = 25 * 1024 * 1024, NACHBAR_SUMME = 100 * 1024 * 1024;
   function ansichtsQuelle() {
     var rel = O.relativeDateien(S.a);
     S.fehlend = [];
     if (!rel.length) return Promise.resolve(S.a);
     var app = LW.app && LW.app.da && LW.app.da() && LW.app.roh ? LW.app.roh() : null;
     if (!app || !app.fs || !S.doc.dateiPfad) { S.fehlend = rel; return Promise.resolve(S.a); }
-    var ordner = S.doc.dateiPfad.replace(/\/[^\/]*$/, ''), stellen = [];
-    return Promise.all(rel.map(function (r) {
+    var ordner = S.doc.dateiPfad.replace(/\/[^\/]*$/, ''), stellen = [], fs = app.fs, summe = 0;
+    /* Zusatz 6: nur bekannte Endungen (Liste von mime) und höchstens NACHBAR_MAX je Datei / NACHBAR_SUMME zusammen. Grösse wenn möglich vorher
+       per stat (dann wird eine zu grosse Datei gar nicht gelesen); ohne stat wird nach dem Lesen geprüft. Ausgelassenes gilt als fehlend. */
+    var kandidaten = rel.map(function (r) {
       var pfad = O.ordnerPfad(ordner, r.wert);
-      if (!pfad) { S.fehlend.push(r); return null; }   // ausserhalb des Ordners oder ungültig: gilt als fehlend, wird nie gelesen
-      var gelesen;
-      try { gelesen = Promise.resolve(app.fs.readFile(pfad)); } catch (e) { gelesen = Promise.reject(e); }
-      return gelesen.then(function (roh) {
-        var b = roh instanceof Uint8Array ? roh : new Uint8Array(roh.buffer || roh);
-        var ao = S.a.el[r.q - 1].sourceCodeLocation.startTag.attrs[r.name];
-        if (ao) stellen.push({ s: ao.startOffset, e: ao.endOffset, neu: r.name + '="data:' + mime(r.wert) + ';base64,' + base64(b) + '"' });
-      }, function () { S.fehlend.push(r); });
+      if (!pfad) return { r: r, grund: 'ort' };   // ausserhalb des Ordners oder ungültig: gilt als fehlend, wird nie gelesen
+      if (mime(r.wert) === 'application/octet-stream') return { r: r, grund: 'endung' };
+      return { r: r, pfad: pfad };
+    });
+    return Promise.all(kandidaten.map(function (k) {
+      if (!k.pfad || !fs.stat) return null;
+      return Promise.resolve().then(function () { return fs.stat(k.pfad); }).then(function (st) { if (st && typeof st.size === 'number') k.groesse = st.size; }, function () {});
     })).then(function () {
+      kandidaten.forEach(function (k) {
+        if (!k.pfad) return;
+        if (k.groesse > NACHBAR_MAX) { k.grund = 'gross'; return; }
+        if (k.groesse != null && summe + k.groesse > NACHBAR_SUMME) { k.grund = 'summe'; return; }
+        if (k.groesse != null) summe += k.groesse;
+      });
+      kandidaten.forEach(function (k) { if (k.grund) S.fehlend.push(k.r); });
+      return Promise.all(kandidaten.filter(function (k) { return !k.grund; }).map(function (k) { return lies(k.r, k.pfad, k.groesse != null); }));
+    }).then(function () {
       if (!stellen.length) return S.a;
       stellen.sort(function (x, y) { return y.s - x.s; });
       var t = S.src;
       stellen.forEach(function (x) { t = t.slice(0, x.s) + x.neu + t.slice(x.e); });
       return Q().analysiere(t);
     });
+    function lies(r, pfad, gezaehlt) {
+      var gelesen;
+      try { gelesen = Promise.resolve(fs.readFile(pfad)); } catch (e) { gelesen = Promise.reject(e); }
+      return gelesen.then(function (roh) {
+        var b = roh instanceof Uint8Array ? roh : new Uint8Array(roh.buffer || roh);
+        if (!gezaehlt) {   // ohne stat: Grösse erst nach dem Lesen bekannt
+          if (b.length > NACHBAR_MAX || summe + b.length > NACHBAR_SUMME) { S.fehlend.push(r); return; }
+          summe += b.length;
+        }
+        var ao = S.a.el[r.q - 1].sourceCodeLocation.startTag.attrs[r.name];
+        if (ao) stellen.push({ s: ao.startOffset, e: ao.endOffset, neu: r.name + '="data:' + mime(r.wert) + ';base64,' + base64(b) + '"' });
+      }, function () { S.fehlend.push(r); });
+    }
   }
   function ladeAnsicht(qNachher) {
     if (!S) return Promise.resolve();
@@ -381,10 +414,13 @@
   /* Gebündelte Textänderungen auf EINER Analyse: jede Änderung einzeln über ersetzeText (gleiche Prüfungen wie «text»), ihr Bereich liegt im eigenen
      Textknoten [s, e); die Bereiche werden von hinten nach vorn eingesetzt. Ein Fehler verwirft die ganze Botschaft (nichts halb übernehmen). */
   function texteAnwenden(a, q, liste) {
+    if (!Array.isArray(liste)) return { fehler: 'ort' };
     var tk = Q().textknoten(a, q), stuecke = [], gesehen = {}, L = a.src.length;
     for (var k = 0; k < liste.length; k++) {
-      var x = liste[k], t = tk[x.i];
-      if (!t || gesehen[x.i] || t.s == null) return { fehler: 'skript' };
+      var x = liste[k];
+      if (!x || typeof x.i !== 'number' || Math.floor(x.i) !== x.i || gesehen[x.i]) return { fehler: 'ort' };   // kaputter oder doppelter Eintrag: nicht eindeutig
+      var t = tk[x.i];
+      if (!t || t.s == null) return { fehler: 'skript' };
       gesehen[x.i] = 1;
       var r = Q().ersetzeText(a, q, x.i, x.vorher, x.nachher);
       if (typeof r !== 'string') return r;
@@ -395,7 +431,10 @@
     }
     stuecke.sort(function (u, v) { return u.s - v.s; });
     var teile = [], pos = 0;
-    stuecke.forEach(function (st) { teile.push(a.src.slice(pos, st.s), st.neu); pos = st.e; });
+    for (k = 0; k < stuecke.length; k++) {
+      if (stuecke[k].s < pos) return { fehler: 'ort' };   // Stücke überlappen: nicht eindeutig
+      teile.push(a.src.slice(pos, stuecke[k].s), stuecke[k].neu); pos = stuecke[k].e;
+    }
     teile.push(a.src.slice(pos));
     return teile.join('');
   }
@@ -433,7 +472,7 @@
       }
       case 'texte': {   // Prüfliste Nr. 7: eine Botschaft je Bearbeitung (35c bündelt) → eine Quelländerung, ein Rückgängig-Schritt
         if (!S.bearbeitet || m.q !== S.bearbQ) break;
-        var rt = texteAnwenden(S.a, m.q, m.liste || []);
+        var rt = texteAnwenden(S.a, m.q, m.liste);
         if (typeof rt !== 'string') {
           ui.toast(rt && rt.fehler === 'skript' ? 'Dieser Text kommt vom Skript der Datei. Die Änderung wird nicht gespeichert.' : O.fehlerText(rt), 'hinweis');
           S.kanal.sende({ art: 'beende' }); ladeAnsicht(m.q);
@@ -602,13 +641,25 @@
       }
     });
   }
+  /* Nr. 10: Ist auf der Seite ein einzelner Fluss-Block allein höher als der Platz, nennt die Meldung ihn (Anfang des Texts) und er wird gewählt */
+  function zuGrossBlock(messung, seite) {
+    var s = messung.seiten.filter(function (x) { return x.id === seite; })[0];
+    if (!s) return null;
+    var r = U().rollen(s.kinder), b = null;
+    s.kinder.forEach(function (k, i) { if (r[i] === 'fluss' && k.h > s.platz + 0.5 && (!b || k.h > b.h)) b = k; });
+    if (!b) return null;
+    var text = Q().textknoten(S.a, b.q).map(function (t) { return t.wert; }).join('').replace(/\s+/g, ' ').trim();
+    if (text.length > 40) text = text.slice(0, 40).replace(/\s+\S*$/, '') + ' …';
+    var name = b.tag === 'p' ? 'Ein Absatz' : b.tag === 'table' ? 'Eine Tabelle' : 'Ein Block';
+    return { q: b.q, text: name + ' auf Seite «' + seite + '»' + (text ? ' («' + text + '»)' : '') + ' ist allein länger als eine Seite und passt nicht; bitte kürzen oder teilen.' };
+  }
   O.umbrechen = function (auto) {
     if (!S || umbrichtGerade) return Promise.resolve(false);
     if (S.bauart === 'A-L' || S.bauart === 'C') return O.ueberlauf(!!auto).then(function () { return false; });
     if (S.bauart !== 'A') { if (!auto) ui.toast('Diese Datei hat keine Seiten; einen Umbruch gibt es hier nicht.', 'hinweis'); return Promise.resolve(false); }
     if (!U()) { ui.toast('Der Umbruch fehlt in dieser Fassung.', 'fehler'); return Promise.resolve(false); }
     umbrichtGerade = true;
-    var meinS = S, runde = 0, geaendert = false, gemeldet = {};
+    var meinS = S, runde = 0, geaendert = false, gemeldet = {}, gewaehlt = false;
     /* LS 1.05 «k1x»: automatisch (nach Text) meldet «passt nicht auf eine Seite» nur für Seiten, die diese Bearbeitung oder der Umbruch berührt;
        eine unveränderte Seite, die schon vorher zu voll war, meldet «Umbruch prüfen» (von Hand). */
     var nur = !!auto && O.umbruchNurBeruehrte, ga = nur ? geaenderteSeiten() : null, beruehrt = {}, alle = !nur || ga.alle;
@@ -630,7 +681,10 @@
           if (x.art !== 'meldung' || gemeldet[x.text]) return;
           if (auto && x.typ === 'ueberlauf') return;
           if (!alle && x.typ === 'zuGross' && x.seite && !beruehrt[x.seite]) return;
-          gemeldet[x.text] = 1; ui.toast(x.text, 'hinweis');
+          gemeldet[x.text] = 1;
+          var zg = x.typ === 'zuGross' ? zuGrossBlock(f.messung, x.seite) : null;
+          if (zg) { ui.toast(zg.text, 'hinweis'); if (!gewaehlt) { gewaehlt = true; O.waehle(zg.q, true); } }
+          else ui.toast(x.text, 'hinweis');
         });
         if (!wirk.length) { merkeAbdruck(); return ende(geaendert); }   // erst ein ruhiger Stand gilt als neuer Abdruck; Abbrüche lassen die Änderungen offen
         if (++runde > 5) { ui.toast('Der Umbruch kam nach 5 Runden nicht zur Ruhe. Bitte die Seiten prüfen.', 'hinweis'); merkeAbdruck(); return ende(geaendert); }

@@ -296,12 +296,13 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     auf14({ art: 'texte', q: q14, liste: liste14 }); await warte(5);
     var dauer14 = Date.now() - tA;
     gleich('D14 alle ' + liste14.length + ' Änderungen in der Quelle, sonst nichts', e14.O.quelle() === soll14, true);
-    e14.O.rueckgaengig(); await warte(1000);   // Rückgängig wartet bis 800 ms auf «fertig» der laufenden Bearbeitung
+    e14.O.rueckgaengig(); await warte(5); e14.rahmen({ art: 'fertig', q: q14, grund: 'beende' }); await warte(20);   // wie der echte Rahmen: «beende» → «fertig»
     gleich('D14 ein Rückgängig = Original (ein Schritt)', e14.O.quelle() === t14, true);
-    e14.O.wiederholen(); await warte(1000);
+    e14.O.wiederholen(); await warte(20);   // keine Bearbeitung mehr offen: wartet nicht
     gleich('D14 Wiederholen = alle Änderungen', e14.O.quelle() === soll14, true);
     console.log('   D14: ' + liste14.length + ' Textknoten in ' + dauer14 + ' ms');
-    /* nach «texte» noch ein einzelnes «text»: hängt am selben Schritt (gleiche Bearbeitung) */
+    /* neue Bearbeitung, einzelnes «text» bleibt gültig */
+    e14.rahmen({ art: 'wunsch', q: q14 }); e14.rahmen({ art: 'bearbeitet', q: q14 });
     var tk14b = e14.Q.textknoten(e14.O.analyse(), q14);
     e14.rahmen({ art: 'text', q: q14, i: tk14b.length - 1, vorher: tk14b[tk14b.length - 1].wert, nachher: 'Schluss' });
     await warte(5);
@@ -312,6 +313,20 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     auf14({ art: 'texte', q: q14, liste: schlecht }); await warte(5);
     pruefe('D14 ein falscher Eintrag: ganze Botschaft verworfen, Quelle unverändert', e14.O.quelle() === vor14);
     pruefe('D14 ein falscher Eintrag: Meldung', e14.toasts.slice(nT).some(function (t) { return /Skript der Datei/.test(t[0]); }));
+    /* Reihenfolge der Liste egal (rückwärts = gleiches Ergebnis); doppelter Eintrag: verworfen, Meldung «nicht eindeutig» (nicht «Skript»); keine Liste: verworfen */
+    var vor14r = e14.O.quelle(), tk14r = e14.Q.textknoten(e14.O.analyse(), q14);
+    var rueck = tk14r.map(function (t) { return { i: t.i, vorher: t.wert, nachher: t.wert + '·' }; }).reverse();
+    auf14({ art: 'texte', q: q14, liste: rueck }); await warte(5);
+    var tk14r2 = e14.Q.textknoten(e14.O.analyse(), q14);
+    pruefe('D14 Liste rückwärts: alle Knoten genau einmal geändert', tk14r2.length === tk14r.length && tk14r2.every(function (t, j) { return t.wert === tk14r[j].wert + '·'; }));
+    var vor14d = e14.O.quelle(), tk14d = e14.Q.textknoten(e14.O.analyse(), q14), nTd = e14.toasts.length;
+    auf14({ art: 'texte', q: q14, liste: [{ i: 2, vorher: tk14d[2].wert, nachher: 'A' }, { i: 2, vorher: tk14d[2].wert, nachher: 'B' }] }); await warte(5);
+    pruefe('D14 doppelter Eintrag: Quelle unverändert', e14.O.quelle() === vor14d);
+    pruefe('D14 doppelter Eintrag: Meldung nicht «vom Skript»', e14.toasts.length > nTd && !e14.toasts.slice(nTd).some(function (t) { return /Skript der Datei/.test(t[0]); }));
+    e14.rahmen({ art: 'wunsch', q: q14 }); e14.rahmen({ art: 'bearbeitet', q: q14 });
+    auf14({ art: 'texte', q: q14, liste: { 0: { i: 0, vorher: tk14d[0].wert, nachher: 'X' }, length: 1 } }); await warte(5);
+    pruefe('D14 liste kein Array: Quelle unverändert', e14.O.quelle() === vor14d);
+    e14.rahmen({ art: 'wunsch', q: q14 }); e14.rahmen({ art: 'bearbeitet', q: q14 });
     /* ohne laufende Bearbeitung: nicht übernehmen */
     e14.rahmen({ art: 'fertig', q: q14 }); await warte(5);
     var vor14b = e14.O.quelle();
@@ -372,6 +387,11 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     var pm = e16m.O.umbrechen(false); await warte(5);
     e16m.verb[e16m.verb.length - 1].auf(mess16()); await pm;
     pruefe('D16 von Hand: Meldung «passt nicht» für b', e16m.toasts.slice(nT16b).some(function (t) { return /«b»/.test(t[0]) && /passt nicht/.test(t[0]); }));
+    /* Nr. 10 (Leitung): die Meldung nennt den Absatz, der allein länger ist als eine Seite (Anfang des Texts), und wählt ihn */
+    var m10 = e16m.toasts.slice(nT16b).filter(function (t) { return /«b»/.test(t[0]); }).map(function (t) { return t[0]; });
+    pruefe('D16/Nr. 10 Meldung nennt den Absatz: «Ein Absatz auf Seite «b» … ist länger als eine Seite; bitte kürzen oder teilen», ist ' + JSON.stringify(m10),
+      m10.some(function (t) { return /Ein Absatz auf Seite «b»/.test(t) && /«Text B»/.test(t) && /länger als eine Seite/.test(t) && /kürzen oder teilen/.test(t); }));
+    pruefe('D16/Nr. 10 der Absatz ist gewählt', e16m.O.wahl && e16m.O.wahl() && e16m.O.wahl().q === qVon(e16m.O, 'p', 'y'));
     /* Schalter aus (eine Zeile): automatisch wieder alle Seiten */
     e16m.O.umbruchNurBeruehrte = false;
     await bearbeiteText(e16m, qVon(e16m.O, 'p', 'x'), 'Text A neu 2');
@@ -450,6 +470,46 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     e17h.O.umbrechen(false); await umbruchRunden(e17h, nG17h);
     pruefe('D17 von Hand: b wird umbrochen', /id="bb"/.test(e17h.O.analyse().src));
     e17h.O.wegnehmen();
+
+  /* D18 (Leitung, Standardweg mit Schalter «ein»): Text auf der BERÜHRTEN Seite so ändern, dass sie überläuft → automatischer Umbruch →
+     Rückgängig → Wiederholen; die Quelle ist jedes Mal byte-gleich zum erwarteten Stand */
+  {
+    var t18 = '<!DOCTYPE html><html><head></head><body><section class="page" id="b"><p class="y1">Text B1</p><p class="y2">Text B2</p><div class="faden2">f</div></section></body></html>';
+    var e18 = await oeffne(t18, { bauart: 'A' });
+    pruefe('D18 Schalter steht auf «ein»', e18.O.umbruchNurBeruehrte === true);
+    H17.y1 = 400; H17.y2 = 400;   // passt zuerst (800 ≤ 960)
+    await bearbeiteText(e18, qVon(e18.O, 'p', 'y1'), 'Text B1 sehr lang');
+    var nach18Text = t18.replace('Text B1', 'Text B1 sehr lang');
+    H17.y1 = 700;                // durch die Änderung läuft b über (1100 > 960)
+    var nG18 = e18.gesendet.length;
+    e18.rahmen({ art: 'fertig', q: qVon(e18.O, 'p', 'y1'), grund: 'esc' }); await umbruchRunden(e18, nG18);
+    var s18 = e18.O.analyse().src;
+    var erwartet18 = '<!DOCTYPE html><html><head></head><body><section class="page" id="b"><p class="y1">Text B1 sehr lang</p><div class="faden2">f</div></section>\n' +
+      '<section class="page" id="bb" data-lw-auto="1"><p class="y2">Text B2</p>\n  <div class="faden2">f</div></section></body></html>';
+    gleich('D18 Umbruch: b behält B1, neue Seite bb (data-lw-auto) mit B2 – Quelle wie erwartet', s18, erwartet18);
+    e18.O.rueckgaengig(); await warte(1000);
+    pruefe('D18 Rückgängig (Text + Umbruch ein Schritt): byte-gleich zum Original', e18.O.analyse().src === t18);
+    e18.O.wiederholen(); await warte(1000);
+    pruefe('D18 Wiederholen: byte-gleich zum Stand nach dem Umbruch', e18.O.analyse().src === s18);
+    H17.y1 = 600; H17.y2 = 600;
+    e18.O.wegnehmen();
+  }
+  }
+
+  /* D19 (Zusatz 9, Gegenlesung 7.2): Antwortet die Ansicht beim Beenden der Bearbeitung nicht (800 ms), geht es nicht still weiter:
+     Hinweis, dass die letzte Eingabe vielleicht fehlt; die Bearbeitung gilt als beendet (nächstes Speichern wartet nicht erneut) */
+  {
+    var e19 = await oeffne('<!DOCTYPE html><html><head></head><body><p class="x">Eins</p></body></html>');
+    var q19 = qVon(e19.O, 'p', 'x');
+    await bearbeiteText(e19, q19, 'Eins zwei');   // Bearbeitung läuft, kein «fertig» vom Rahmen
+    var nT19 = e19.toasts.length, t19 = Date.now();
+    var ok19 = await e19.O.speichern();
+    var neu19 = e19.toasts.slice(nT19).map(function (t) { return t[0]; });
+    pruefe('D19 Speichern trotz stummer Ansicht (gespeichert wird der Stand der Quelle)', ok19 === true && /Eins zwei/.test(e19.gespeichert[e19.gespeichert.length - 1].dateitext || JSON.stringify(e19.gespeichert[e19.gespeichert.length - 1])));
+    pruefe('D19 Hinweis: Ansicht hat nicht geantwortet, letzte Eingabe vielleicht nicht übernommen', neu19.some(function (t) { return /nicht geantwortet/.test(t) && /letzte Eingabe/.test(t); }));
+    var t19b = Date.now(); await e19.O.speichern();
+    pruefe('D19 zweites Speichern wartet nicht erneut 800 ms', Date.now() - t19b < 400);
+    e19.O.wegnehmen();
   }
 
   /* D12 (Leitung 14:50): Knopf «PDF mit Feldern» in der Kopfleiste (das Band liegt unter der Hülle) */
@@ -531,6 +591,23 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
   pruefe('D4 Ansicht wird trotz kaputter Adresse aufgebaut (decodeURIComponent wirft nicht)', rf4 && rf4.srcdoc.length > 100 && !e4.toasts.some(function (t) { return /Ansicht liess sich nicht aufbauen/.test(t[0]); }));
   pruefe('D4 böse Pfade gelten als fehlend (' + (fehlendGemeldet && fehlendGemeldet.length) + ')', fehlendGemeldet && fehlendGemeldet.length === imgs.length - 3);
   e4.O.wegnehmen();
+  /* D4b (Zusatz 6, Gegenlesung 7.2): nur bekannte Endungen (Bild, Stil, Skript, Schrift, Ton, Film) und nur bis 25 MB je Datei / 100 MB zusammen */
+  {
+    var lese4b = [], MB = 1024 * 1024, groesse4b = { 'a.png': 10, 'gross.png': 30 * MB, 'ohne-stat.jpg': 30 * MB, 'b1.woff2': 24 * MB, 'b2.woff2': 24 * MB, 'b3.woff2': 24 * MB, 'b4.woff2': 24 * MB, 'b5.woff2': 24 * MB };
+    var e4b = umgebung(), fehlend4b = null;
+    e4b.LW.app = { da: function () { return true; }, roh: function () { return { fs: {
+      stat: function (p) { var n = p.replace(/^.*\//, ''); if (n === 'ohne-stat.jpg') return Promise.reject(new Error('stat geht nicht')); return Promise.resolve({ size: groesse4b[n] || 5, mode: 0o644 }); },
+      readFile: function (p) { var n = p.replace(/^.*\//, ''); lese4b.push(n); return Promise.resolve(new Uint8Array(n === 'ohne-stat.jpg' ? 30 * MB : 3)); } } }; } };
+    e4b.LW.an('ho-fehlend', function (f) { fehlend4b = f; });
+    var srcs4b = ['a.png', 'notiz.txt', 'geheim', 'daten.json', 'gross.png', 'ohne-stat.jpg', 'b1.woff2', 'b2.woff2', 'b3.woff2', 'b4.woff2', 'b5.woff2'];
+    var html4b = '<!doctype html><html><head><title>t</title></head><body>' + srcs4b.map(function (s) { return '<img src="' + s + '">'; }).join('') + '</body></html>';
+    await e4b.O.zeige({ v: 2, id: 'd4b', art: 'htmloriginal', titel: 'D4b', dateitext: html4b, seiten: [], dateiPfad: '/Users/d/ordner/datei.html' }); await warte(30);
+    gleich('D4b gelesen: nur bekannte Endungen, nicht über 25 MB (stat vorher), höchstens 100 MB zusammen', lese4b.slice().sort(), ['a.png', 'b1.woff2', 'b2.woff2', 'b3.woff2', 'b4.woff2', 'ohne-stat.jpg']);
+    var rf4b = findeRahmen(e4b.ctx.document.body);
+    pruefe('D4b ohne stat gelesene Datei über 25 MB kommt nicht in die Ansicht', rf4b && rf4b.srcdoc.indexOf('src="ohne-stat.jpg"') > 0 && rf4b.srcdoc.indexOf('src="a.png"') < 0);
+    gleich('D4b ausgelassene gelten als fehlend', (fehlend4b || []).map(function (r) { return r.wert; }).sort(), ['b5.woff2', 'daten.json', 'geheim', 'gross.png', 'notiz.txt', 'ohne-stat.jpg']);
+    e4b.O.wegnehmen();
+  }
 
   /* D5 (Nr. 9): q-lose, unsichtbare Kinder (style, script, template) blockieren den Umbruch nicht */
   var e5 = await oeffne(text), a5 = e5.O.analyse(), sq = 0; a5.el.forEach(function (n, i) { if (!sq && n.tagName === 'section') sq = i + 1; });
