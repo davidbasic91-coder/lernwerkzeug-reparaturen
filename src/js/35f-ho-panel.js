@@ -74,12 +74,19 @@
     return n.tagName;
   };
   P.regelWert = function (e) { return e.wert + (e.wichtig ? ' !important' : ''); };
-  /* Nr. 16: jede Aktion holt die Analyse beim Klick frisch (die Quelle kann sich seit dem Zeichnen geändert haben).
-     Das Element muss noch an derselben Nummer stehen und dasselbe Tag haben, sonst wird nichts geschrieben. */
-  function frisch(q, tag) {
+  /* Nr. 16 / A3-3: jede Aktion holt die Analyse beim Klick frisch (die Quelle kann sich seit dem Zeichnen geändert haben).
+     Das Element muss noch an derselben Nummer stehen, dasselbe Tag und denselben Quelltext haben (merk.code, beim Zeichnen gemerkt
+     und nach eigenen Änderungen nachgeführt), sonst wird nichts geschrieben: Meldung und Panel neu. */
+  function frisch(q, tag, merk) {
     var a = O().analyse(), n = a && knoten(a, q);
-    if (!n || n.tagName !== tag) { ui.toast('Die Auswahl hat sich verändert. Wähle das Element neu.', 'hinweis'); return null; }
+    if (!n || n.tagName !== tag || (merk && Q().ausschnitt(a, q) !== merk.code)) {
+      ui.toast('Die Auswahl hat sich verändert. Wähle das Element neu.', 'hinweis'); zeichneBald(true); return null;
+    }
     return a;
+  }
+  function nachfuehren(merk, q, tag) {   // nach einer eigenen Änderung am Element: den neuen Quelltext merken
+    var a = O().analyse(), n = a && knoten(a, q);
+    merk.code = n && n.tagName === tag ? Q().ausschnitt(a, q) : null;
   }
   var NAME_OK = /^[A-Za-z_:][-A-Za-z0-9_:.]*$/;
 
@@ -156,10 +163,10 @@
     var teile = [pfad];
     var info = n.tagName + (w && w.anzahl > 1 ? ' · Kopie: ' + w.anzahl + '× in der Ansicht (vom Skript)' : '') + (w && w.anzahl === 0 ? ' · nicht in der Ansicht' : '');
     teile.push(el('p', { class: 'lw-ho-leer', text: info }));
-    var tag = n.tagName;
+    var tag = n.tagName, merk = { code: Q().ausschnitt(a, q) };
     function setze(name, wert, titel) {
-      var a = frisch(q, tag); if (!a) return;
-      aendere(titel || 'Attribut ' + name, Q().setzeAttribut(a, q, name, wert), { ansicht: { was: 'attr', q: q, name: name, wert: wert } });
+      var a = frisch(q, tag, merk); if (!a) return;
+      if (aendere(titel || 'Attribut ' + name, Q().setzeAttribut(a, q, name, wert), { ansicht: { was: 'attr', q: q, name: name, wert: wert } })) nachfuehren(merk, q, tag);
     }
     teile.push(feld('id', attr(n, 'id'), function (v) { setze('id', v.trim() === '' ? null : v.trim(), 'id ändern'); }));
     teile.push(feld('Klassen', attr(n, 'class'), function (v) { setze('class', v.trim() === '' ? null : v.replace(/\s+/g, ' ').trim(), 'Klassen ändern'); }));
@@ -182,29 +189,29 @@
     liste.appendChild(el('li', null, [neuName, neuWert, ui.knopf('Hinzufügen', 'ghost', neuesAttribut, 'plus')]));
     teile.push(liste);
     var kn = [knopf('Text bearbeiten', function () { O().bearbeite(q); }, 'stift'),
-      knopf('Duplizieren', function () { var a = frisch(q, tag); if (!a) return; var s = Q().ausschnitt(a, q).length; aendere('Duplizieren', P.dupliziere(a, q), { waehle: knoten(a, q).sourceCodeLocation.startOffset + s, umbruch: true }); }, 'kopie'),
-      knopf('Nach oben', function () { var a = frisch(q, tag); if (a) aendere('Verschieben', P.schiebe(a, q, 'hoch'), { waehle: P.schiebeStelle(a, q, 'hoch'), umbruch: true }); }, 'hoch'),
-      knopf('Nach unten', function () { var a = frisch(q, tag); if (a) aendere('Verschieben', P.schiebe(a, q, 'runter'), { waehle: P.schiebeStelle(a, q, 'runter'), umbruch: true }); }, 'runter'),
+      knopf('Duplizieren', function () { var a = frisch(q, tag, merk); if (!a) return; var s = Q().ausschnitt(a, q).length; aendere('Duplizieren', P.dupliziere(a, q), { waehle: knoten(a, q).sourceCodeLocation.startOffset + s, umbruch: true }); }, 'kopie'),
+      knopf('Nach oben', function () { var a = frisch(q, tag, merk); if (a) aendere('Verschieben', P.schiebe(a, q, 'hoch'), { waehle: P.schiebeStelle(a, q, 'hoch'), umbruch: true }); }, 'hoch'),
+      knopf('Nach unten', function () { var a = frisch(q, tag, merk); if (a) aendere('Verschieben', P.schiebe(a, q, 'runter'), { waehle: P.schiebeStelle(a, q, 'runter'), umbruch: true }); }, 'runter'),
       knopf('Löschen', function () {
-        var a = frisch(q, tag); if (!a) return;
+        var a = frisch(q, tag, merk); if (!a) return;
         var e = elternQ(a, q), opt = { umbruch: true };
         if (e) opt.waehle = knoten(a, e).sourceCodeLocation.startOffset;   // Nr. 15: 35d führt die Wahl selbst auf das Elternelement (liegt vor dem Gelöschten, Stelle bleibt gleich)
         aendere('Löschen', Q().entferne(a, q), opt);
       }, 'papierkorb')];
-    if (n.tagName === 'img') kn.push(knopf('Bild ersetzen', function () { if (frisch(q, tag)) bildErsetzen(q, tag); }, 'bild'));
+    if (n.tagName === 'img') kn.push(knopf('Bild ersetzen', function () { if (frisch(q, tag, merk)) bildErsetzen(q, tag, merk); }, 'bild'));
     kn.push(knopf('Herkunft suchen', function () { herkunft(w && w.text ? w.text : ''); }, 'kompass'));
     teile.push(el('div', { class: 'lw-ho-knoepfe' }, kn));
     teile.push(el('div', { class: 'lw-ho-herkunft' }));
     return abschnitt('Element', teile, { 'aria-label': 'Gewähltes Element' });
   }
 
-  function bildErsetzen(q, tag) {
+  function bildErsetzen(q, tag, merk) {
     var e = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/gif,image/webp,image/svg+xml' });
     e.addEventListener('change', function () {
       var f = e.files && e.files[0]; if (!f) return;
       if (f.size > 8 * 1024 * 1024) { ui.toast('Das Bild ist zu gross (über 8 MB).', 'hinweis'); return; }
       var r = new FileReader();
-      r.onload = function () { var a2 = frisch(q, tag); if (!a2) return; aendere('Bild ersetzen', Q().setzeAttribut(a2, q, 'src', String(r.result)), { ansicht: { was: 'attr', q: q, name: 'src', wert: String(r.result) } }); };
+      r.onload = function () { var a2 = frisch(q, tag, merk); if (!a2) return; if (aendere('Bild ersetzen', Q().setzeAttribut(a2, q, 'src', String(r.result)), { ansicht: { was: 'attr', q: q, name: 'src', wert: String(r.result) } })) nachfuehren(merk, q, tag); };
       r.readAsDataURL(f);
     });
     e.click();
@@ -236,7 +243,7 @@
       knopf('Code übernehmen', function () {
         if (gross) { ui.toast('Das Element ist zu gross für das Code-Feld.', 'hinweis'); return; }
         if (f.value === code) { ui.toast('Der Code ist unverändert.', 'hinweis'); return; }
-        var a = frisch(q, tag); if (!a) return;
+        var a = frisch(q, tag, { code: code }); if (!a) return;   // A3-3: nur, wenn das Element noch genau den angezeigten Code hat
         var s = knoten(a, q).sourceCodeLocation.startOffset;
         aendere('Code ändern', Q().ersetzeAussen(a, q, f.value), { waehle: f.value.trim() ? s + (f.value.length - f.value.replace(/^\s+/, '').length) : null, umbruch: true });
       }),
@@ -262,11 +269,12 @@
     (w || []).forEach(function (nr) {
       var R = alle[nr - 1]; if (!R) return;
       var stylesVorher = a.el.filter(function (x) { return x.tagName === 'style'; }).indexOf(knoten(a, R.styleQ)) + 1;   // Nr. 17: Reihenfolge aller <style>-Elemente, auch ohne Regeln
+      var regelText = a.src.slice(R.s, R.e), regelMedia = R.media || '';   // A3-3: Regel beim Zeichnen gemerkt
       var kopf = el('div', { class: 'lw-ho-regel-kopf' }, [el('code', { text: R.selektor }), el('span', { text: '<style> ' + stylesVorher + ' · Zeile ' + P.zeile(a.src, R.s) + (R.media ? ' · ' + R.media : '') })]);
       function setze(name, wert, titel) {
-        var a = O().analyse(), alt = regeln(a);   // Nr. 16: frisch; nur schreiben, wenn die Regel noch dieselbe ist
-        if (!alt[nr - 1] || alt[nr - 1].selektor !== R.selektor || alt[nr - 1].styleQ !== R.styleQ) { ui.toast('Die Regeln haben sich verändert. Wähle das Element neu.', 'hinweis'); return; }
-        aendere(titel, C().setze(a, nr, name, wert), { ansicht: { was: 'style', q: R.styleQ } });
+        var a = O().analyse(), alt = regeln(a), r = alt[nr - 1];   // Nr. 16 / A3-3: frisch; nur schreiben, wenn die Regel noch dieselbe ist (Selektor, style, @media, Quelltext)
+        if (!r || r.selektor !== R.selektor || r.styleQ !== R.styleQ || (r.media || '') !== regelMedia || a.src.slice(r.s, r.e) !== regelText) { ui.toast('Die Regeln haben sich verändert. Wähle das Element neu.', 'hinweis'); zeichneBald(true); return; }
+        if (aendere(titel, C().setze(a, nr, name, wert), { ansicht: { was: 'style', q: R.styleQ } })) { var b = O().analyse(), rn = regeln(b)[nr - 1]; regelText = rn ? b.src.slice(rn.s, rn.e) : null; }
       }
       var props = el('ul', { class: 'lw-ho-liste', 'aria-label': 'Eigenschaften von ' + R.selektor }, R.eigenschaften.map(function (e) {
         var f = el('input', { type: 'text', 'aria-label': e.name, spellcheck: 'false' }); f.value = P.regelWert(e);
