@@ -106,5 +106,37 @@ module.exports = function (T) {
   enthaelt('C12 Inhaltsverzeichnis', R.inhaltsverzeichnis(a), '<a href="#t">Titel</a>');
   diff('C12 Kennzeichen Kommentar', H, R.attrs(a, [qZ], R.MARKER.kommentar, 'Prüfen'), { alt: '', neu: ' data-lw-kommentar="Prüfen"' });
   diff('C12 Kommentar als HTML-Kommentar', H, R.kommentarHtml(a, qZ, 'a -- b'), { alt: '', neu: '!-- LW-Kommentar: a ‑‑ b --><' });
+  /* C13 Druckregel, Ebenen, Animation (Stilblock einmal), Tabstopp mit Füllpunkten (nacht-band, Reviewer-Liste und Davids Punkte) */
+  s = R.attrsMitStil(a, [qZ], R.MARKER.nichtDrucken, '', 'druck'); diff('C13 Nicht drucken + Druckregel', H, s);
+  enthaelt('C13 Druckregel im head', s, '<style data-lw-stil="druck">@media print{[data-lw-nicht-drucken]{display:none!important}}</style></head>');
+  enthaelt('C13 Marker', s, '<p data-lw-nicht-drucken="">Zwei</p>');
+  var sa = Q.analysiere(s), qD2 = qVon(sa, 'p', 3), s2 = R.attrsMitStil(sa, [qD2], R.MARKER.nichtDrucken, '', 'druck');
+  gleich('C13 Stilblock verschiebt die Nummern um 1', qD2, qD + 1);
+  gleich('C13 Druckregel nur einmal', s2.split('data-lw-stil="druck"').length - 1, 1); diff('C13 zweites Element: nur Marker', s, s2, { alt: '', neu: ' data-lw-nicht-drucken=""' });
+  gleich('C13 Marker weg lässt die Regel', R.attrsMitStil(Q.analysiere(s2), [qD2], R.MARKER.nichtDrucken, null, 'druck'), s);
+  s = R.attrsMitStil(a, [qZ], 'data-lw-animation', 'einblenden', 'animation'); diff('C13 Animation einblenden', H, s);
+  enthaelt('C13 Animation Marker', s, '<p data-lw-animation="einblenden">Zwei</p>'); enthaelt('C13 Animation Keyframes', s, '@keyframes lw-einblenden{from{opacity:0}}');
+  pruefe('C13 Animation: Bewegung aus bei prefers-reduced-motion', s.indexOf('prefers-reduced-motion:no-preference') > 0);
+  var ohneHead = '<!DOCTYPE html><p>x</p>'; gleich('C13 ohne head/body: Fehler statt Raten', R.stilBlock(Q.analysiere(ohneHead), 'druck'), { fehler: 'aufbau' });
+  s = R.attrs(a, [qZ, qD], R.MARKER.ebene, 'Bilder'); var ea = Q.analysiere(s);
+  gleich('C13 Ebenen-Namen', JSON.parse(JSON.stringify(R.ebenenNamen(ea))), ['Bilder']); gleich('C13 in Ebene', R.inEbene(ea, 'Bilder').length, 2);
+  diff('C13 Ebene umbenennen', s, R.attrs(ea, R.inEbene(ea, 'Bilder'), R.MARKER.ebene, 'Fotos'));
+  gleich('C13 Ebene auflösen = Original', R.attrs(ea, R.inEbene(ea, 'Bilder'), R.MARKER.ebene, null), H);
+  var tz = Q.textknoten(a, qZ); s = R.tabstopp(a, { q: qZ, i0: 0, o0: 2, i1: 0, o1: 2, anzahl: tz.length, texte: ['Zwei'], stelle: true });
+  diff('C13 Tabstopp', H, s); enthaelt('C13 Tabstopp Form', s, '<p style="display:flex;align-items:flex-end"><span>Zw</span><span data-lw-tab="punkte"');
+  enthaelt('C13 Tabstopp Rest', s, '></span><span>ei</span></p>');
+  var ta = Q.analysiere(s); gleich('C13 Tabstopp gefunden', R.mitTab(ta).length, 1);
+  gleich('C13 Tabstopp zweimal abgelehnt', R.tabstopp(ta, { q: qZ, i0: 0, o0: 1, i1: 0, o1: 1, anzahl: 3, texte: ['Zw'], stelle: true }), { fehler: 'schon' });
+  gleich('C13 Tabstopp löschen = Original', R.tabWeg(ta, R.mitTab(ta)), H);
+  gleich('C13 Tabstopp in <b> abgelehnt', R.tabstopp(a, { q: qA, i0: 1, o0: 2, i1: 1, o1: 2, anzahl: 3, texte: ['fettes'], stelle: true }), { fehler: 'art' });
+  /* C14 Formularfelder an der Schreibmarke, Wasserzeichen */
+  var mz = { q: qZ, i0: 0, o0: 2, i1: 0, o1: 2, anzahl: 1, texte: ['Zwei'], stelle: true };
+  gleich('C14 Feldname frei', R.feldName(a, 'feld'), 'feld1');
+  diff('C14 Textfeld an der Schreibmarke', H, R.htmlAnStelle(a, mz, R.FELD.text('feld1')), { alt: '', neu: R.FELD.text('feld1') });
+  enthaelt('C14 Textfeld Lage', R.htmlAnStelle(a, mz, R.FELD.text('feld1')), '<p>Zw<span data-feld="feld1"');
+  diff('C14 Ankreuzfeld', H, R.htmlAnStelle(a, mz, R.FELD.ankreuz('kreuz1')), { alt: '', neu: '<input type="checkbox" data-feld="kreuz1">' });
+  var fa = Q.analysiere(R.htmlAnStelle(a, mz, R.FELD.text('feld1'))); gleich('C14 nächster Feldname', R.feldName(fa, 'feld'), 'feld2');
+  var pq = R.seiten(a)[0]; s = R.attrsMitStil(a, [pq], 'data-lw-wasserzeichen', 'ENTWURF', 'wasserzeichen'); diff('C14 Wasserzeichen', H, s);
+  enthaelt('C14 Wasserzeichen Marker', s, '<section class="page" id="p1" data-lw-wasserzeichen="ENTWURF">'); enthaelt('C14 Wasserzeichen Stil', s, 'content:attr(data-lw-wasserzeichen)');
   T.fehler = (T.fehler || 0) + fehler0; T.ok = (T.ok || 0) + ok0;
 };

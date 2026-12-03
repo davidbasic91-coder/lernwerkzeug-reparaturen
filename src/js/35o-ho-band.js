@@ -510,12 +510,83 @@
   };
 
   /* ---------- Kennzeichen (data-lw-…) ---------- */
-  R.MARKER = { kommentar: 'data-lw-kommentar', gruppe: 'data-lw-gruppe', ebene: 'data-lw-ebene', gesperrt: 'data-lw-gesperrt', nichtDrucken: 'data-lw-nicht-drucken',
+  var MK = R.MARKER = { kommentar: 'data-lw-kommentar', gruppe: 'data-lw-gruppe', ebene: 'data-lw-ebene', gesperrt: 'data-lw-gesperrt', nichtDrucken: 'data-lw-nicht-drucken',
     stichwort: 'data-lw-stichwort', fassung: 'data-lw-fassung', notiz: 'data-lw-notiz', band: 'data-lw-band', verzeichnis: 'data-lw-verzeichnis' };
   R.mitMarker = function (a, name) { var l = []; a.el.forEach(function (n, i) { if (attr(n, name) != null) l.push(i + 1); }); return l; };
   R.kommentarHtml = function (a, q, text) {   // Vorschlag B: HTML-Kommentar vor dem Element
     return Q().fuegeEin(a, q, '<!-- LW-Kommentar: ' + String(text).replace(/--/g, '‑‑').replace(/>/g, '›') + ' -->', 'vor');
   };
+
+  /* ---------- Stilblöcke der Band-Funktionen: <style data-lw-stil="…"> einmal je Art, im head (sonst vor dem ersten Element im body) ---------- */
+  R.STIL = {
+    druck: '@media print{[data-lw-nicht-drucken]{display:none!important}}',
+    animation: '@media screen and (prefers-reduced-motion:no-preference){[data-lw-animation="erscheinen"]{animation:lw-erscheinen .01s .4s both}[data-lw-animation="einblenden"]{animation:lw-einblenden .8s ease both}[data-lw-animation="einfliegen"]{animation:lw-einfliegen .8s ease-out both}[data-lw-animation="zoomen"]{animation:lw-zoomen .7s ease-out both}[data-lw-animation="pulsieren"]{animation:lw-pulsieren 1s ease-in-out 1}[data-lw-animation="vergroessern"]{animation:lw-vergroessern 1s ease-in-out 1}}' +
+      '@keyframes lw-erscheinen{from{opacity:0}}@keyframes lw-einblenden{from{opacity:0}}@keyframes lw-einfliegen{from{opacity:0;translate:0 2em}}@keyframes lw-zoomen{from{opacity:0;scale:.6}}@keyframes lw-pulsieren{50%{opacity:.55}}@keyframes lw-vergroessern{50%{scale:1.12}}'
+  };
+  R.ANIMATIONEN = ['erscheinen', 'einblenden', 'einfliegen', 'zoomen', 'pulsieren', 'vergroessern'];
+  R.hatStil = function (a, art) { return a.el.some(function (n) { return n.tagName === 'style' && attr(n, 'data-lw-stil') === art; }); };
+  R.stilBlock = function (a, art) {   // gibt die Quelle mit dem Block zurück (unverändert, wenn es ihn schon gibt)
+    if (R.hatStil(a, art)) return a.src;
+    var html = '<style data-lw-stil="' + art + '">' + R.STIL[art] + '</style>';
+    for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
+    for (var j = 0; j < a.el.length; j++) if (a.el[j].tagName === 'body') return Q().fuegeEin(a, j + 1, html, 'anfang');
+    return fehl('aufbau');
+  };
+  /* Marker setzen und den nötigen Stilblock in einem Schritt (z. B. «Nicht drucken» + Druckregel) */
+  R.attrsMitStil = function (a, qs, name, wert, art) {
+    var src = R.attrs(a, qs, name, wert);
+    if (istFehler(src) || wert === null) return src;
+    var b = Q().analysiere(src); return R.stilBlock(b, art);
+  };
+  R.ebenenNamen = function (a) { var g = {}, l = []; a.el.forEach(function (n) { var v = attr(n, MK.ebene); if (v != null && !g[v]) { g[v] = 1; l.push(v); } }); return l; };
+  R.inEbene = function (a, name) { var l = []; a.el.forEach(function (n, i) { if (attr(n, MK.ebene) === name) l.push(i + 1); }); return l; };
+
+  /* ---------- Tabstopp mit Füllpunkten (Annäherung: Flex-Absatz, Füllpunkte bis zum rechten Rand) ---------- */
+  var TAB_SPAN = '<span data-lw-tab="punkte" style="flex:1 1 auto;min-width:1em;border-bottom:1px dotted;margin:0 .3em .3em"></span>';
+  var TAB_BLOCK = { p: 1, li: 1, h1: 1, h2: 1, h3: 1, h4: 1, h5: 1, h6: 1, td: 1, th: 1, div: 1, dt: 1, dd: 1 };
+  function hatTab(n) { return kinder(n).some(function (k) { return k.tagName === 'span' && attr(k, 'data-lw-tab') != null; }); }
+  R.tabstopp = function (a, m) {
+    var n = knoten(a, m.q); if (!n || !TAB_BLOCK[n.tagName]) return fehl('art');
+    if (hatTab(n)) return fehl('schon');
+    var t = textliste(n, [])[m.i0]; if (!t || t.parentNode !== n) return fehl('art');   // Schreibmarke direkt im Absatztext, nicht in <b> o. ä.
+    var L = ort(n); if (!L || !L.startTag || !L.endTag) return fehl('art');
+    var s = Q().quellStelle(a, m.q, m.i0, m.o0); if (istFehler(s)) return s;
+    var a0 = L.startTag.endOffset, e0 = L.endTag.startOffset, src = a.src;
+    var neu = src.slice(0, a0) + '<span>' + src.slice(a0, s) + '</span>' + TAB_SPAN + '<span>' + src.slice(s, e0) + '</span>' + src.slice(e0);
+    var st = Q().stilSetze(Q().stilSetze(attr(n, 'style') || '', 'display', 'flex'), 'align-items', 'flex-end');
+    return Q().setzeAttribut(mitSrc(a, neu), m.q, 'style', st);
+  };
+  R.tabWeg = function (a, qs) {   // nimmt genau die Form von R.tabstopp zurück
+    var src = a.src;
+    absteigend(a, qs).forEach(function (q) {
+      var n = knoten(a, q), L = ort(n); if (!L || !L.endTag || !hatTab(n)) return;
+      var a0 = L.startTag.endOffset, e0 = L.endTag.startOffset, innen = src.slice(a0, e0);
+      var r = /^<span>([\s\S]*)<\/span><span data-lw-tab="punkte"[^>]*><\/span><span>([\s\S]*)<\/span>$/.exec(innen); if (!r) return;
+      src = src.slice(0, a0) + r[1] + r[2] + src.slice(e0);
+      var st = Q().stilSetze(Q().stilSetze(attr(n, 'style') || '', 'display', null), 'align-items', null);
+      src = Q().setzeAttribut(mitSrc(a, src), q, 'style', st || null);
+    });
+    return src;
+  };
+  R.htmlAnStelle = function (a, m, html) {   // rohes HTML an der Schreibmarke (Anfang der Markierung) einsetzen
+    var t = textliste(knoten(a, m.q) || {}, [])[m.i0]; if (!t) return fehl('keine');
+    if (t.parentNode && /^(script|style|textarea|title)$/.test(t.parentNode.tagName)) return fehl('art');
+    var s = Q().quellStelle(a, m.q, m.i0, m.o0); if (istFehler(s)) return s;
+    return a.src.slice(0, s) + html + a.src.slice(s);
+  };
+  R.feldName = function (a, basis) { var g = {}; a.el.forEach(function (n) { var v = attr(n, 'data-feld'); if (v) g[v] = 1; }); for (var i = 1; ; i++) if (!g[basis + i]) return basis + i; };
+  R.FELD = {
+    text: function (n) { return '<span data-feld="' + n + '" style="display:inline-block;min-width:6cm;min-height:1.2em;border-bottom:1px solid #999;vertical-align:bottom"></span>'; },
+    luecke: function (n) { return '<span data-feld="' + n + '" style="display:inline-block;min-width:3cm;min-height:1.2em;border-bottom:1px solid #999;vertical-align:bottom"></span>'; },
+    linie: function (n) { return '<span data-feld="' + n + '" style="display:inline-block;width:100%;min-height:1.4em;border-bottom:1px solid #999"></span>'; },
+    zahl: function (n) { return '<span data-feld="' + n + '" style="display:inline-block;min-width:2.5cm;min-height:1.2em;border-bottom:1px solid #999;vertical-align:bottom"></span>'; },
+    datum: function (n) { return '<span data-feld="' + n + '" style="display:inline-block;min-width:3cm;min-height:1.2em;border-bottom:1px solid #999;vertical-align:bottom"></span>'; },
+    ankreuz: function (n) { return '<input type="checkbox" data-feld="' + n + '">'; },
+    radio: function (n, g) { return '<input type="radio" name="' + g + '" value="' + n + '">'; },
+    mehrzeilig: function (n) { return '<textarea data-feld="' + n + '" rows="4" style="width:100%"></textarea>'; }
+  };
+  R.STIL.wasserzeichen = '[data-lw-wasserzeichen]{position:relative}[data-lw-wasserzeichen]::after{content:attr(data-lw-wasserzeichen);position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:-35deg;font-size:72pt;font-weight:700;color:rgba(0,0,0,.08);white-space:nowrap;pointer-events:none}';
+  R.mitTab = function (a) { var l = []; a.el.forEach(function (n, i) { if (TAB_BLOCK[n.tagName] && hatTab(n)) l.push(i + 1); }); return l; };
 })();
 
 /* =====================================================================================
@@ -859,6 +930,124 @@
     toast('Musteransicht (Vorschlag): die erste Seite ist gewählt. Ihre Stilregeln rechts unter «Stil» gelten für alle Seiten mit derselben Klasse.', 'hinweis'); return true;
   });
 
+  /* ---------- Weitere Kennungen (Aliasse auf Gebautes und kleine Ergänzungen) ---------- */
+  function alias(id, ziel, arg) { BEF[id] = { aktiv: function () { return BEF[ziel].aktiv(); }, tun: function (a) { return BEF[ziel].tun(arg !== undefined ? arg : a); }, gedrueckt: BEF[ziel].gedrueckt }; }
+  alias('text.marker-weg', 'text.marker', 'keine');
+  alias('absatz.rahmen-oben', 'absatz.rahmen-unten', 'oben'); alias('absatz.rahmen-beide', 'absatz.rahmen-unten', 'beide'); alias('absatz.rahmen-kein', 'absatz.rahmen-unten', 'kein');
+  def('text.ausrichtung', zielGrund, function (arg) { var x = { links: 'left', mitte: 'center', rechts: 'right', block: 'justify', left: 'left', center: 'center', right: 'right', justify: 'justify' }[arg] || 'left'; return mitBloecken('Ausrichten', function (a, qs) { return R.stilUm(a, qs, 'text-align', x); }); });
+  ['links', 'mitte', 'rechts'].forEach(function (k) { alias('ausrichten.' + k, 'ausrichten.zeigen', k); });
+  alias('ausrichten.spiegeln-h', 'ausrichten.drehen90', 'h'); alias('ausrichten.spiegeln-v', 'ausrichten.drehen90', 'v'); alias('ausrichten.drehung-null', 'ausrichten.drehen90', 'null'); alias('bild.drehen', 'ausrichten.drehen90', 90);
+  alias('objekt.kopieren', 'bearbeiten.kopieren'); alias('objekt.ausschneiden', 'bearbeiten.ausschneiden'); alias('objekt.einfuegen', 'bearbeiten.einfuegen'); alias('objekt.einfuegen-original', 'bearbeiten.einfuegen');
+  alias('kasten.kopieren', 'bearbeiten.kopieren'); alias('kasten.ausschneiden', 'bearbeiten.ausschneiden'); alias('kasten.einfuegen-kopie', 'objekt.duplizieren'); alias('kasten.einfuegen', 'textrahmen.neu');
+  alias('lp.baustein.hoch', 'objekt.hoch'); alias('lp.baustein.runter', 'objekt.runter'); alias('lp.baustein.duplizieren', 'objekt.duplizieren'); alias('lp.baustein.loeschen', 'objekt.loeschen');
+  alias('tabelle.zeile-loeschen', 'tabelle.zeile-weg'); alias('tabelle.spalte-loeschen', 'tabelle.spalte-weg');
+  alias('symbol.einfuegen', 'sonderzeichen.zeigen'); alias('symbole.zeigen', 'sonderzeichen.zeigen');
+  alias('maus:verschieben', 'objekt.frei'); alias('band:feld:schrift', 'text.schrift'); alias('band:feld:groesse', 'text.groesse'); alias('band:menu:grossklein-5', 'text.grossklein');
+  alias('band:katalog:formatvorlagen', 'vorlage.setzen'); alias('panel:ausrichtung-segment', 'text.ausrichtung');
+  ['einzug-links', 'einzug-rechts', 'abstand-davor', 'abstand-danach'].forEach(function (z) { BEF['band:zahl:' + z] = { aktiv: zielGrund, tun: function (v) { var x = B.zahl({ zahl: z }); return x.grund ? false : (x.schreibe(+v || 0), true); } }; });
+  function seitenOp(id, ziel, titel) { def(id, function () { var a = O().analyse(), w = O().wahl(); return w && w.q && R.seiteVon(a, w.q) ? true : 'Zuerst etwas auf der Seite anklicken.'; }, function () { var a = O().analyse(), p = R.seiteVon(a, O().wahl().q); return schreibe(titel, ziel(a, p), { umbruch: true }); }); }
+  seitenOp('seite.loeschen', function (a, p) { return R.loeschen(a, [p]); }, 'Seite löschen');
+  seitenOp('seite.hoch', function (a, p) { return R.schieben(a, p, 'hoch'); }, 'Seite nach oben');
+  seitenOp('seite.runter', function (a, p) { return R.schieben(a, p, 'runter'); }, 'Seite nach unten');
+  def('seite.ueberlauf', function () { return O().ueberlauf ? true : 'Umbruch fehlt.'; }, function () { O().ueberlauf(); return true; });
+  def('dokument.speichern', function () { return true; }, function () { return O().speichern(); });
+  def('tabelle.loeschen', tabGrund, function () { return tabelle().then(function (z) { return z.fehler ? schreibe('Tabelle löschen', z) : schreibe('Tabelle löschen', R.loeschen(z.a, [z.t.tabelle]), { umbruch: true }); }); });
+  function bildQ() { var a = O().analyse(), w = O().wahl(); return w && w.q && a.el[w.q - 1].tagName === 'img' ? w.q : 0; }
+  def('bild.alttext', function () { return bildQ() ? true : 'Zuerst ein Bild anklicken.'; }, function () {
+    var a = O().analyse(), q = bildQ();
+    return ui.eingabe('Alternativtext', 'Beschreibung des Bildes', R.attr(a, q, 'alt') || '', 'Übernehmen').then(function (v) { return v == null ? false : schreibe('Alternativtext', R.attrs(O().analyse(), [q], 'alt', v)); });
+  });
+  alias('bild.alt', 'bild.alttext'); alias('panel:objekt-alt', 'bild.alttext');
+  def('bild.einfuegen', function () { return K() && K().bildWaehlen ? zielGrund() : 'Einfügen (35k) fehlt.'; }, function () { K().bildWaehlen('nach'); return true; });
+  alias('bild.werkzeug', 'bild.einfuegen'); alias('bild.ersetzen', 'bild.einfuegen');
+  def('lp.baustein.einfuegen', function () { return K() && K().htmlDialog ? zielGrund() : 'Einfügen (35k) fehlt.'; }, function () { K().htmlDialog('nach'); return true; });
+  [['plus', 1], ['minus', -1]].forEach(function (x) { def('text.groesse-' + x[0], zielGrund, function () { var g = B.sel && B.sel.groesse ? +B.sel.groesse : 11; return BEF['text.groesse'].tun(Math.max(6, Math.round(g + x[1]))); }); });
+  def('sprache.trennen', zielGrund, function () { return BEF['sprache.silbentrennung'].tun(); });
+  def('sprache.pruefsprache', zielGrund, function () { return ui.eingabe('Sprache', 'Sprachcode (z. B. de-CH, fr, en)', 'de-CH', 'Setzen').then(function (v) { if (!v) return false; if (!/^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$/.test(v.trim())) { toast('Bitte einen Sprachcode wie de-CH angeben.'); return false; } return mitBloecken('Sprache', function (a, qs) { return R.attrs(a, qs, 'lang', v.trim()); }); }); });
+  def('vorlage.abweichungen-loeschen', zielGrund, function () { return mitBloecken('Direkte Formatierung am Absatz löschen', function (a, qs) { return R.attrs(a, qs, 'style', null); }); });
+  def('medium.einfuegen', zielGrund, function () { return ui.eingabe('Audio oder Video', 'Adresse der Datei (relativ zur HTML oder https://)', '', 'Einfügen').then(function (v) { if (!v) return false; v = v.trim(); if (!R.urlGut(v)) return schreibe('Medium', { fehler: 'link' }); var vid = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(v); return einsetzen('Medium', '<' + (vid ? 'video' : 'audio') + ' controls src="' + R.escA(v) + '"></' + (vid ? 'video' : 'audio') + '>', 'nach'); }); });
+  def('objekt.alles-waehlen', function () { return hatWahl() ? true : TEXTE.wahl; }, function () { var a = O().analyse(); B.mehr = R.geschwister(a, O().wahl().q); toast(B.mehr.length + ' Elemente auf dieser Ebene gewählt (für Gruppieren, Löschen, Ausrichten …).'); auf(); return true; });
+
+  /* ---------- Druckregel, Ebenen, Fassung, Animation, Übergang, Tabstopps, Umfluss (Reviewer-Liste und Davids vier Punkte) ---------- */
+  /* Stilblock im head verschiebt die Nummern der Elemente danach um 1: Wahl mitnehmen */
+  function mitObjektenStil(titel, art, fn) { return objekte().then(function (z) { if (z.fehler) return schreibe(titel, z); var neu = fn(z.a, z.qs), w = O().wahl(); var plus = !R.istFehler(neu) && !R.hatStil(z.a, art) && typeof neu === 'string' && neu.indexOf('data-lw-stil="' + art + '"') >= 0 ? 1 : 0; var st; if (plus && w && w.q) { try { st = Q().analysiere(neu).el[w.q + plus - 1].sourceCodeLocation.startOffset; } catch (e) { st = null; } } return schreibe(titel, neu, st != null ? { waehle: st } : undefined); }); }
+  def('objekt.nicht-drucken', wahlGrund, function () { return mitObjektenStil('Nicht drucken', 'druck', function (a, qs) { var alle = qs.every(function (q) { return R.attr(a, q, R.MARKER.nichtDrucken) != null; }); return R.attrsMitStil(a, qs, R.MARKER.nichtDrucken, alle ? null : '', 'druck'); }); },
+    { gedrueckt: function () { var a = O().analyse(), w = O().wahl(); return !!(w && w.q && R.attr(a, w.q, R.MARKER.nichtDrucken) != null); } });
+  function hatEbenen() { return R.ebenenNamen(O().analyse()).length ? true : 'Die Datei hat noch keine Ebenen (data-lw-ebene). «Neue Ebene» legt eine an.'; }
+  function ebeneWaehlen(titel, fn) { var a = O().analyse(); menuBei(document.activeElement, R.ebenenNamen(a).map(function (n) { return { text: n + ' (' + R.inEbene(a, n).length + ')', aktion: function () { fn(n); } }; }), titel); return true; }
+  function ebeneAlle(titel, name, fn) { var a = O().analyse(); return schreibe(titel, fn(a, R.inEbene(a, name)), { ansicht: 'struktur' }); }
+  def('ebene.neu', wahlGrund, function () { return ui.eingabe('Neue Ebene', 'Name der Ebene (gilt für das gewählte Element)', 'Ebene ' + (R.ebenenNamen(O().analyse()).length + 1), 'Anlegen').then(function (v) { if (!v || !v.trim()) return false; return mitObjekten('Neue Ebene', function (a, qs) { return R.attrs(a, qs, R.MARKER.ebene, v.trim()); }); }); });
+  def('ebene.auswahl-hierher', function () { var h = hatEbenen(); return h === true ? wahlGrund() : h; }, function () { return ebeneWaehlen('Auswahl auf Ebene', function (n) { mitObjekten('Auf Ebene ' + n, function (a, qs) { return R.attrs(a, qs, R.MARKER.ebene, n); }); }); });
+  def('ebene.umbenennen', hatEbenen, function () { return ebeneWaehlen('Ebene umbenennen', function (n) { ui.eingabe('Ebene umbenennen', 'Neuer Name', n, 'Umbenennen').then(function (v) { if (v && v.trim() && v.trim() !== n) ebeneAlle('Ebene umbenennen', n, function (a, qs) { return R.attrs(a, qs, R.MARKER.ebene, v.trim()); }); }); }); });
+  def('ebene.loeschen', hatEbenen, function () { return ebeneWaehlen('Ebene auflösen (Inhalt bleibt)', function (n) { ebeneAlle('Ebene auflösen', n, function (a, qs) { return R.attrs(a, qs, R.MARKER.ebene, null); }); }); });
+  def('ebene.hoch', hatEbenen, function () { return ebeneWaehlen('Ebene nach vorn', function (n) { ebeneAlle('Ebene nach vorn', n, function (a, qs) { return R.ebene(a, qs, 'vor'); }); }); });
+  def('ebene.runter', hatEbenen, function () { return ebeneWaehlen('Ebene nach hinten', function (n) { ebeneAlle('Ebene nach hinten', n, function (a, qs) { return R.ebene(a, qs, 'zurueck'); }); }); });
+  def('ebene.sperren', hatEbenen, function () { return ebeneWaehlen('Ebene sperren/entsperren', function (n) { ebeneAlle('Ebene sperren', n, function (a, qs) { var alle = qs.every(function (q) { return R.attr(a, q, R.MARKER.gesperrt) != null; }); return R.attrs(a, qs, R.MARKER.gesperrt, alle ? null : ''); }); }); });
+  def('ebene.druck', hatEbenen, function () { return ebeneWaehlen('Ebene drucken ein/aus', function (n) { ebeneAlle('Ebene nicht drucken', n, function (a, qs) { var alle = qs.every(function (q) { return R.attr(a, q, R.MARKER.nichtDrucken) != null; }); return R.attrsMitStil(a, qs, R.MARKER.nichtDrucken, alle ? null : '', 'druck'); }); }); });
+  def('objekt.entsperren', wahlGrund, function () { return mitObjekten('Entsperren', function (a, qs) { return R.attrs(a, qs, R.MARKER.gesperrt, null); }); });
+  def('objekt.alle-entsperren', function () { return R.mitMarker(O().analyse(), R.MARKER.gesperrt).length ? true : 'Nichts gesperrt (data-lw-gesperrt).'; }, function () { var a = O().analyse(); return schreibe('Alle entsperren', R.attrs(a, R.mitMarker(a, R.MARKER.gesperrt), R.MARKER.gesperrt, null)); });
+  [['lehr', 'lehrperson', 'Nur Lehrperson'], ['lern', 'lernende', 'Nur Lernende'], ['alle', null, 'Für alle']].forEach(function (x) {
+    def('objekt.fassung-' + x[0], wahlGrund, function () { return mitObjekten('Fassung: ' + x[2], function (a, qs) { return R.attrs(a, qs, R.MARKER.fassung, x[1]); }); },
+      { gedrueckt: function () { var a = O().analyse(), w = O().wahl(); return !!(w && w.q && R.attr(a, w.q, R.MARKER.fassung) === x[1]); } });
+  });
+  def('fassung.seite', function () { var a = O().analyse(), w = O().wahl(); return w && w.q && R.seiteVon(a, w.q) ? true : 'Zuerst etwas auf der Seite anklicken.'; }, function () {
+    menuBei(document.activeElement, [['lehrperson', 'Seite nur Lehrperson'], ['lernende', 'Seite nur Lernende'], [null, 'Seite für alle']].map(function (x) { return { text: x[1], aktion: function () { var a = O().analyse(); schreibe('Fassung der Seite', R.attrs(a, [R.seiteVon(a, O().wahl().q)], R.MARKER.fassung, x[0])); } }; }), 'Fassung der Seite'); return true; });
+  R.ANIMATIONEN.forEach(function (n) {
+    def('animation.effekt.' + n, wahlGrund, function () { return mitObjektenStil('Animation: ' + n, 'animation', function (a, qs) { return R.attrsMitStil(a, qs, 'data-lw-animation', n, 'animation'); }); },
+      { gedrueckt: function () { var a = O().analyse(), w = O().wahl(); return !!(w && w.q && R.attr(a, w.q, 'data-lw-animation') === n); } });
+  });
+  def('animation.entfernen', function () { var a = O().analyse(), w = O().wahl(); return w && w.q && R.attr(a, w.q, 'data-lw-animation') != null ? true : 'Das gewählte Element hat keine Animation.'; }, function () { return mitObjekten('Animation entfernen', function (a, qs) { return R.attrs(a, qs, 'data-lw-animation', null); }); });
+  def('animation.start-wahl', function () { var a = O().analyse(), w = O().wahl(); return w && w.q && R.attr(a, w.q, 'data-lw-animation') != null ? true : 'Zuerst eine Animation setzen.'; }, function () {
+    menuBei(document.activeElement, [[null, 'Beim Laden'], ['0.5s', '0,5 s danach'], ['1s', '1 s danach'], ['2s', '2 s danach']].map(function (x) { return { text: x[1], aktion: function () { mitObjekten('Animation: Start', function (a, qs) { return R.stilUm(a, qs, 'animation-delay', x[0]); }); } }; }), 'Start'); return true; });
+  var UEBERGAENGE = { keiner: null, ueberblenden: 'ueberblenden', schieben: 'schieben', wischen: 'wischen', aufdecken: 'aufdecken', teilen: 'teilen', zoomen: 'zoomen', schwarzblende: 'schwarzblende' };
+  function seiteGrund() { var a = O().analyse(), w = O().wahl(); return w && w.q && R.seiteVon(a, w.q) ? true : 'Zuerst etwas auf der Seite anklicken.'; }
+  function seiteMarker(titel, name, wert) { var a = O().analyse(); return schreibe(titel, R.attrs(a, [R.seiteVon(a, O().wahl().q)], name, wert)); }
+  Object.keys(UEBERGAENGE).forEach(function (k) { def('uebergang.art.' + k, seiteGrund, function () { return seiteMarker('Übergang', 'data-lw-uebergang', UEBERGAENGE[k]); }); });
+  def('uebergang.richtung', seiteGrund, function () { menuBei(document.activeElement, ['links', 'rechts', 'oben', 'unten'].map(function (r) { return { text: r, aktion: function () { seiteMarker('Übergang: Richtung', 'data-lw-uebergang-richtung', r); } }; }), 'Richtung'); return true; });
+  def('uebergang.dauer', seiteGrund, function () { return ui.eingabe('Übergang', 'Dauer in Sekunden', '0.5', 'Setzen').then(function (v) { if (!v) return false; if (!/^\d+(\.\d+)?$/.test(v.trim())) { toast('Bitte eine Zahl wie 0.5 angeben.'); return false; } return seiteMarker('Übergang: Dauer', 'data-lw-uebergang-dauer', v.trim() + 's'); }); });
+  def('uebergang.auto-an', seiteGrund, function () { return ui.eingabe('Übergang', 'Automatisch weiter nach Sekunden (leer = aus)', '', 'Setzen').then(function (v) { if (v === null || v === undefined) return false; v = String(v).trim(); if (v && !/^\d+(\.\d+)?$/.test(v)) { toast('Bitte eine Zahl angeben.'); return false; } return seiteMarker('Übergang: automatisch', 'data-lw-uebergang-auto', v ? v + 's' : null); }); });
+  def('uebergang.alle', seiteGrund, function () { var a = O().analyse(), p = R.seiteVon(a, O().wahl().q), w = R.attr(a, p, 'data-lw-uebergang'); return schreibe('Übergang für alle Seiten', R.attrs(a, R.seiten(a), 'data-lw-uebergang', w)); });
+  def('tabs.setzen', zielGrund, function () { return stelle().then(function (z) { return z.fehler ? schreibe('Tabstopp', z) : schreibe('Tabstopp mit Füllpunkten', R.tabstopp(z.a, z.m), { ansicht: 'struktur' }); }); });
+  def('tabs.loeschen', zielGrund, function () { return bloecke(['p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'td', 'th', 'div', 'dt', 'dd']).then(function (z) { if (z.fehler) return schreibe('Tabstopp löschen', z); var qs = z.qs.filter(function (q) { return R.mitTab(z.a).indexOf(q) >= 0; }); return qs.length ? schreibe('Tabstopp löschen', R.tabWeg(z.a, qs)) : (toast('Hier ist kein Tabstopp.'), false); }); });
+  def('tabs.alle-loeschen', function () { return R.mitTab(O().analyse()).length ? true : 'Keine Tabstopps (data-lw-tab) in der Datei.'; }, function () { var a = O().analyse(); return schreibe('Alle Tabstopps löschen', R.tabWeg(a, R.mitTab(a))); });
+  def('tabs.dialog', function () { return true; }, function () { menuBei(document.activeElement, [{ text: 'Tabstopp mit Füllpunkten an der Schreibmarke', aktion: function () { B.fuehre('tabs.setzen'); } }, { text: 'Tabstopp im Absatz löschen', aktion: function () { B.fuehre('tabs.loeschen'); } }, { text: 'Alle Tabstopps löschen', aktion: function () { B.fuehre('tabs.alle-loeschen'); } }], 'Tabstopps'); return true; });
+  def('umfluss.keiner', wahlGrund, function () { return mitObjekten('Kein Umfluss', function (a, qs) { return R.stile(a, qs, { 'float': null, clear: null }); }); });
+  def('umfluss.rechteck', wahlGrund, function (arg) { var r = arg === 'rechts' ? 'right' : 'left'; return mitObjekten('Umfluss Rechteck', function (a, qs) { return R.stile(a, qs, { 'float': r, margin: r === 'left' ? '0 1em .5em 0' : '0 0 .5em 1em' }); }); },
+    { menu: function () { return [['links', 'Links, Text fliesst rechts'], ['rechts', 'Rechts, Text fliesst links']].map(function (x) { return { text: x[1], aktion: function () { B.fuehre('umfluss.rechteck', x[0]); } }; }); } });
+  def('umfluss.oben-unten', wahlGrund, function () { return mitObjekten('Umfluss oben und unten', function (a, qs) { return R.stile(a, qs, { 'float': null, clear: 'both' }); }); });
+  def('umfluss.abstand', wahlGrund, function () { return ui.eingabe('Umfluss', 'Abstand zum Text in pt', '8', 'Setzen').then(function (v) { if (!v || !/^\d+(\.\d+)?$/.test(v.trim())) return false; return mitObjekten('Umfluss: Abstand', function (a, qs) { return R.stile(a, qs, { margin: v.trim() + 'pt' }); }); }); });
+  def('umfluss.zeigen', wahlGrund, function () { menuBei(document.activeElement, [['umfluss.keiner', 'Kein Umfluss'], ['umfluss.rechteck', 'Rechteck (links)'], ['umfluss.oben-unten', 'Oben und unten'], ['umfluss.abstand', 'Abstand …']].map(function (x) { return { text: x[1], aktion: function () { B.fuehre(x[0]); } }; }), 'Umfluss'); return true; });
+
+  /* ---------- Formularfelder (wie 35i sie fürs PDF misst: [data-feld], textarea, checkbox, radio) ---------- */
+  function feldAnStelle(titel, art, basis) {
+    return stelle().then(function (z) {
+      if (z.fehler) return schreibe(titel, z);
+      var n = R.feldName(z.a, basis), html = art === 'radio' ? R.FELD.radio(n, R.feldName(z.a, 'gruppe')) : R.FELD[art](n);
+      return schreibe(titel, R.htmlAnStelle(z.a, z.m, mitMarke(html)), { ansicht: 'struktur' });
+    });
+  }
+  [['text', 'text', 'feld', 'Textfeld'], ['luecke', 'luecke', 'luecke', 'Lücke'], ['linie', 'linie', 'linie', 'Schreiblinie'], ['zahl', 'zahl', 'zahl', 'Zahlfeld'], ['datum', 'datum', 'datum', 'Datumsfeld'],
+   ['ankreuz', 'ankreuz', 'kreuz', 'Ankreuzfeld'], ['check', 'ankreuz', 'kreuz', 'Kontrollkästchen'], ['kasten', 'ankreuz', 'kreuz', 'Kästchen'], ['radio', 'radio', 'option', 'Optionsfeld']].forEach(function (x) {
+    def('felder.einfuegen.' + x[0], zielGrund, function () { return feldAnStelle(x[3], x[1], x[2]); });
+  });
+  def('felder.einfuegen.mehrzeilig', zielGrund, function () { return einsetzen('Mehrzeiliges Feld', R.FELD.mehrzeilig(R.feldName(O().analyse(), 'text')), 'nach'); });
+  def('felder.einfuegen', zielGrund, function () { menuBei(document.activeElement, [['text', 'Textfeld'], ['mehrzeilig', 'Mehrzeilig'], ['luecke', 'Lücke'], ['linie', 'Schreiblinie'], ['zahl', 'Zahl'], ['datum', 'Datum'], ['ankreuz', 'Ankreuzfeld'], ['radio', 'Optionsfeld']].map(function (x) { return { text: x[1], aktion: function () { B.fuehre('felder.einfuegen.' + x[0]); } }; }), 'Formularfeld'); return true; });
+  /* ---------- Listen als Menü (Panels im Werkzeug): Notizen, Fassung, Schutz, Animation, Übergang, Verweise ---------- */
+  function listeMenu(titel, name, leer) {
+    return function () { var a = O().analyse(), l = R.mitMarker(a, name); if (!l.length) { toast(leer); return false; }
+      menuBei(document.activeElement, l.map(function (q) { var v = R.attr(a, q, name); return { text: (v || '(ohne Wert)') + ' · <' + a.el[q - 1].tagName + '>', aktion: function () { O().waehle(q); } }; }), titel); return true; };
+  }
+  def('notizen.zeigen', function () { return true; }, listeMenu('Notizen', R.MARKER.notiz, 'Keine Notizen (data-lw-notiz). «Notiz» im Reiter Element setzt eine.'));
+  def('fassung.zeigen', function () { return true; }, listeMenu('Fassung', R.MARKER.fassung, 'Nichts einer Fassung zugeordnet (data-lw-fassung).'));
+  def('schutz.zeigen', function () { return true; }, listeMenu('Gesperrt', R.MARKER.gesperrt, 'Nichts gesperrt (data-lw-gesperrt).'));
+  def('animation.zeigen', function () { return true; }, listeMenu('Animationen', 'data-lw-animation', 'Keine Animationen (data-lw-animation).'));
+  def('uebergang.zeigen', function () { return true; }, listeMenu('Übergänge', 'data-lw-uebergang', 'Keine Übergänge (data-lw-uebergang).'));
+  function sprungListe(titel, nurIntern) { return function () { var a = O().analyse(), l = []; a.el.forEach(function (n, i) { var h = n.tagName === 'a' && R.attr(a, i + 1, 'href'); if (h && (!nurIntern || h.charAt(0) === '#')) l.push({ text: h.slice(0, 60), aktion: function () { O().waehle(i + 1); } }); }); if (!l.length) { toast('Keine ' + titel + ' in der Datei.'); return false; } menuBei(document.activeElement, l, titel); return true; }; }
+  def('verweise.zeigen', function () { return true; }, sprungListe('Verweise', false));
+  def('spruenge.zeigen', function () { return true; }, sprungListe('Sprünge', true));
+  def('seite.wasserzeichen', seiteGrund, function () { return ui.eingabe('Wasserzeichen', 'Text (leer = entfernen)', 'ENTWURF', 'Setzen').then(function (v) { if (v === null || v === undefined) return false; var a = O().analyse(), p = R.seiteVon(a, O().wahl().q); v = String(v).trim(); return schreibe('Wasserzeichen', v ? R.attrsMitStil(a, [p], 'data-lw-wasserzeichen', v, 'wasserzeichen') : R.attrs(a, [p], 'data-lw-wasserzeichen', null)); }); });
+  [['oben', 'top'], ['zentrum', 'middle'], ['unten', 'bottom']].forEach(function (x) { def('ausrichten.' + x[0], wahlGrund, function () { return mitObjekten('Vertikal ausrichten', function (a, qs) { return R.stilUm(a, qs, 'vertical-align', x[1]); }); }); });
+
   /* ---------- Gründe für alles, was (noch) nicht gebaut ist ---------- */
   var NUR_WERKZEUG = 'Gilt nur für Dokumente im Werkzeug. Im Original-Modus gibt es dafür kein Gegenstück in der HTML.';
   var NUR_ANSICHT = 'Nur Ansicht im Werkzeug-Modell; die Vorschau des Originals zeigt die Datei, wie der Browser sie druckt.';
@@ -886,6 +1075,10 @@
     'vergleich.zeigen': 'Vergleichen: noch nicht gebaut.', 'schutz.zeigen': 'Schutz: «Sperren» im Reiter Element setzt data-lw-gesperrt; ein Dialog ist noch nicht gebaut.', 'fassung.zeigen': 'Fassung: «Fassung» im Reiter Element setzt data-lw-fassung; die Umschaltung ist noch nicht gebaut.',
     'notizen.zeigen': 'Notizen: «Notiz» im Reiter Element setzt data-lw-notiz; die Ansicht ist noch nicht gebaut.', 'zeichnen.zeigen': 'Zeichnen: noch nicht gebaut.', 'aufnahme.zeigen': 'Aufnahme: nur Ansicht; noch nicht gebaut.',
     'pdfwerkstatt.zeigen': 'PDF-Werkstatt: für das Original «PDF» oben im Kopf (35i/35m).', 'export.docx': 'Word-Export aus dem Original: noch nicht gebaut.', 'import.docx': NUR_WERKZEUG, 'randreiter.zeigen': 'Randreiter: noch nicht gebaut.', 'randreiter.umschalten': 'Randreiter: noch nicht gebaut.',
+    'projekt.speichern-v2': NUR_WERKZEUG, 'projekt.speichern-geschuetzt': NUR_WERKZEUG, 'ablage.sicherung-datei': 'Sicherung der Werkzeug-Ablage; das Original speichert «Speichern» als HTML-Datei.', 'ablage.migration-pruefen': NUR_WERKZEUG,
+    'bibliothek.papierkorb': NUR_WERKZEUG, 'bibliothek.filter-zuruecksetzen': NUR_WERKZEUG, 'dokument.papierkorb': NUR_WERKZEUG, 'dokument.klassenkopie': NUR_WERKZEUG, 'dokument.lernsituation': NUR_WERKZEUG, 'meine-bilder.verwalten': NUR_WERKZEUG,
+    'import.pptx': NUR_WERKZEUG, 'felder.einfuegen.auswahl': 'Auswahlliste gibt es im PDF nicht (Entscheid D7: nur Text, Kästchen, Optionsfeld). Optionsfelder nehmen.', 'felder.einfuegen.liste': 'Auswahlliste gibt es im PDF nicht (Entscheid D7). Optionsfelder nehmen.',
+    'animation.effekt.ausblenden': 'Ausgangs-Effekte lassen den Inhalt in der HTML danach unsichtbar; sinnvoll erst in einer Bildschirmpräsentation (Schau), die im Original-Modus noch nicht gebaut ist.', 'animation.effekt.hinausfliegen': 'Ausgangs-Effekte lassen den Inhalt in der HTML danach unsichtbar; noch nicht gebaut (braucht die Schau).',
     'objekt.einfuegen': 'Objekt einfügen: «Einfügen» → HTML (35k).', 'objekt.einfuegen-original': 'Objekt einfügen: «Einfügen» → HTML (35k).'
   };
   var DURCH = /^(ho\.|befehlsfeld|einstellungen|hilfe\.(zeigen|tasten|ueber)|app\.|band\.|anzeige\.|export\.pdf|export\.broschuere)/;
