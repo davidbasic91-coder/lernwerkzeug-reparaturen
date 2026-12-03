@@ -489,6 +489,7 @@
 
   /* ---------- Prüfen jeder Botschaft (K3) ---------- */
   var LAGEN = { static: 1, relative: 1, absolute: 1, fixed: 1, sticky: 1 };
+  function eigen(t, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(t, k); }   // A6/A7: nur eigene Schlüssel (kein constructor, toString, __proto__)
   var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1 };
   var MAX_TEXT = 200000, MAX_KNOTEN = 20000, MAX_SUMME = 2000000;
   function ganz(x, lo, hi) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi; }
@@ -514,7 +515,7 @@
       }
       case 'tastenweg': return ganz(m.anzahl, 1, 1e4) ? mitQ({ art: 'tastenweg', anzahl: m.anzahl }) : null;   // A5-3
       case 'wunsch': case 'bearbeitet': case 'ruhe': case 'aufbau': return mitQ({ art: m.art });
-      case 'abgelehnt': return GRUENDE[m.grund] ? mitQ({ art: 'abgelehnt', grund: m.grund }) : null;
+      case 'abgelehnt': return eigen(GRUENDE, m.grund) ? mitQ({ art: 'abgelehnt', grund: m.grund }) : null;
       case 'fertig': return mitQ({ art: 'fertig', grund: kurz(m.grund, 20) });
       case 'text':
         if (!ganz(m.i, 0, 1e6) || typeof m.vorher !== 'string' || typeof m.nachher !== 'string' || m.vorher.length > MAX_TEXT || m.nachher.length > MAX_TEXT) return null;
@@ -530,7 +531,7 @@
         }
         return mitQ({ art: 'texte', liste: liste });
       }
-      case 'taste': return TASTEN[m.taste] ? { art: 'taste', taste: m.taste, shift: wahr(m.shift) } : null;
+      case 'taste': return eigen(TASTEN, m.taste) ? { art: 'taste', taste: m.taste, shift: wahr(m.shift) } : null;
       case 'drucke': return { art: 'drucke' };
       case 'puls': return { art: 'puls' };
       case 'weg': return { art: 'weg' };
@@ -550,7 +551,7 @@
               if (!ganz(k.q, 0, n) || !TAG.test(String(k.tag || ''))) { gut = false; return null; }
               var o = { q: k.q, tag: String(k.tag), klassen: kurz(k.klassen, 500), h: zahl(k.h) ? k.h : 0, top: zahl(k.top) ? k.top : 0, unten: zahl(k.unten) ? k.unten : 0,
                 sichtbar: k.sichtbar !== false, felder: ganz(k.felder, 0, 1e6) ? k.felder : 0 };
-              if (typeof k.lage === 'string' && Object.prototype.hasOwnProperty.call(LAGEN, k.lage)) o.lage = k.lage;   // A6: nur bekannte Werte, sonst weglassen
+              if (eigen(LAGEN, k.lage)) o.lage = k.lage;   // A6: nur bekannte Werte, sonst weglassen
               return o;
             }) };
         });
@@ -611,7 +612,7 @@
           var U = window.LW && window.LW.ui; if (U && U.toast) U.toast('Eingabe nicht übernommen.', 'hinweis');
           return;
         }
-        if (STRENG[m.art] ? ++zStreng > GRENZE_STRENG : ++zHoch > GRENZE_HOCH) { weg('zu-viele'); return; }
+        if (eigen(STRENG, m.art) ? ++zStreng > GRENZE_STRENG : ++zHoch > GRENZE_HOCH) { weg('zu-viele'); return; }
         o.auf(m);
       };
       if (port.start) port.start();
