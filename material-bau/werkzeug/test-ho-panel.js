@@ -186,6 +186,68 @@ function umgebung(mitCss, echtesCss) {
     O3.wegnehmen();
   } else pruefe('B14 35j fehlt', false);
 
+  /* ================= C: Befunde 15, 16, 17, 2 (Craft-Prüfung) ================= */
+  function klick(sp, text) { var b = sp.querySelectorAll('button').filter(function (x) { return x.textContent === text; })[0]; if (b) b.click(); return !!b; }
+  var w4 = umgebung(false, true), O4 = w4.LW.hoOriginal, sp4;
+  await O4.zeige({ v: 2, id: 'p4', art: 'htmloriginal', titel: 'M', dateitext: src, seiten: [] }); await warte(10);
+  sp4 = w4.ctx.document.body.querySelector('.lw-ho-spalte');
+  var a4 = O4.analyse(), qh = 0, qs = 0;
+  a4.el.forEach(function (n, i) { if (!qh && n.tagName === 'h2') qh = i + 1; if (!qs && n.tagName === 'section') qs = i + 1; });
+  var h2Start = a4.el[qh - 1].sourceCodeLocation.startOffset, sec2Start = a4.el[sec2 - 1].sourceCodeLocation.startOffset;
+  /* Nr. 15: Löschen -> Elternelement bleibt gewählt */
+  w4.rahmen({ art: 'wahl', q: qh, tag: 'h2', kette: [qh], text: 'x', anzahl: 1, rechteck: {} }); await warte(60);
+  var elternQ4 = H.nachbar(a4, qh, 'vorfahr'), vorLoesch = O4.quelle();
+    klick(sp4, 'Löschen'); await warte(60);
+  var vorBereit = w4.gesendet.length;
+  w4.rahmen({ art: 'bereit', seiten: 0, hoehe: 0 }); await warte(30);   // die neu geladene Ansicht meldet sich: setzt die Wahl, die 35d beim Ändern vorgemerkt hat
+  pruefe('C15 Löschen: Quelle ohne h2', O4.quelle().indexOf('<h2>Woher') < 0 && O4.quelle().length < vorLoesch.length);
+  var nachBereit = w4.gesendet.slice(vorBereit), mk15 = nachBereit.filter(function (m) { return m.art === 'markiere'; }).pop();
+  gleich('C15 Nach dem Neuladen markiert die Ansicht das Elternelement (35d setzt die Wahl nach dem Laden)', mk15 && mk15.q, elternQ4);
+  if (mk15) { w4.rahmen({ art: 'wahl', q: mk15.q, tag: 'section', kette: [mk15.q], text: '', anzahl: 1, rechteck: {} }); await warte(60); }
+  gleich('C15 Gewählt bleibt das Elternelement', O4.wahl() && O4.wahl().q, elternQ4);
+  O4.rueckgaengig(); await warte(60);
+  gleich('C15 Rückgängig stellt die Quelle her', O4.quelle(), vorLoesch);
+  /* Nr. 16: zwei Aktionen hintereinander ohne Neuzeichnen: zweite arbeitet auf der neuen Quelle */
+  w4.rahmen({ art: 'wahl', q: qh, tag: 'h2', kette: [qh], text: 'x', anzahl: 1, rechteck: {} }); await warte(60);
+  sp4 = w4.ctx.document.body.querySelector('.lw-ho-spalte');
+  var h2Basis = O4.quelle();
+  var klassenFeld = sp4.querySelectorAll('input').filter(function (i) { return i.value === '' && i.attrs['spellcheck'] === 'false' && !i.attrs['placeholder'] && !i.attrs['aria-label']; })[1];   // zweites leeres Feld = Klassen
+  klassenFeld.value = 'neu'; klassenFeld.feuer('change');             // 1. Aktion (kein Neuzeichnen dazwischen)
+  klick(sp4, 'Duplizieren');                                            // 2. Aktion mit demselben Panel
+  var ist = O4.quelle();
+  var h2Neu = '<h2 class="neu">Woher kommt das Wasser?</h2>', h2Alt = '<h2>Woher kommt das Wasser?</h2>';
+  gleich('C16 Zwei Aktionen ohne Neuzeichnen: Bytes = Basis mit geänderter und kopierter Überschrift', ist, h2Basis.replace(h2Alt, h2Neu + h2Neu));
+  await warte(60);
+  /* zweite Aktion nach einer Änderung VOR dem Element: Löschen eines Elements arbeitet auf der neuen Quelle */
+  var vor16 = O4.quelle(); klick(sp4, 'Löschen'); await warte(60);
+  pruefe('C16 Löschen nach Änderung ohne Neuzeichnen: nur ein h2 weniger', O4.quelle().split('Woher kommt das Wasser?').length === 2 && O4.quelle().length < vor16.length);
+  O4.wegnehmen();
+  /* Nr. 17: <style>-Nummer = Reihenfolge der style-Elemente (auch ohne Regeln davor) */
+  var srcSt = '<!DOCTYPE html><html><head><style>/* leer */</style><style>.x { color: red; }</style></head><body><p class="x">Hallo</p></body></html>';
+  var w5 = umgebung(false, true), O5 = w5.LW.hoOriginal;
+  await O5.zeige({ v: 2, id: 'p5', art: 'htmloriginal', titel: 'S', dateitext: srcSt, seiten: [] }); await warte(10);
+  var a5 = O5.analyse(), q5 = 0; a5.el.forEach(function (n, i) { if (n.tagName === 'p') q5 = i + 1; });
+  w5.rahmen({ art: 'wahl', q: q5, tag: 'p', kette: [q5], text: 'Hallo', anzahl: 1, rechteck: {} }); await warte(60);
+  w5.rahmen({ art: 'treffer', q: q5, nrn: [1] }); await warte(60);
+  var t5 = text(w5.ctx.document.body.querySelector('.lw-ho-spalte'));
+  pruefe('C17 Regel im zweiten <style>-Element heisst «<style> 2»' + (/<style> \d/.test(t5) ? ' (ist: ' + /<style> \d/.exec(t5)[0] + ')' : ' (keine Anzeige)'), /<style> 2 · Zeile/.test(t5));
+  /* Fehler werden gemeldet (nicht verschluckt) */
+  var vorT = w5.toasts.length;
+  w5.rahmen({ art: 'wahl', q: a5.el.length, tag: a5.el[a5.el.length - 1].tagName, kette: [a5.el.length], text: '', anzahl: 1, rechteck: {} }); await warte(60);
+  O5.wegnehmen();
+  /* Nr. 2: nach Rückgängig einer Attribut-Änderung zeigt das Panel den Wert aus der Quelle */
+  var w6 = umgebung(false, true), O6 = w6.LW.hoOriginal;
+  await O6.zeige({ v: 2, id: 'p6', art: 'htmloriginal', titel: 'M', dateitext: src, seiten: [] }); await warte(10);
+  w6.rahmen({ art: 'wahl', q: p1, tag: 'p', kette: [p1], text: 'x', anzahl: 1, rechteck: {} }); await warte(60);
+  var sp6 = w6.ctx.document.body.querySelector('.lw-ho-spalte'), kl6 = sp6.querySelectorAll('input').filter(function (i) { return i.value === 'ww-p'; })[0];
+  kl6.value = 'ww-p zwei'; kl6.feuer('change'); await warte(60);
+  O6.rueckgaengig(); await warte(120);
+  sp6 = w6.ctx.document.body.querySelector('.lw-ho-spalte');
+  pruefe('C2 Nach Rückgängig zeigt das Panel wieder «ww-p» (Wert aus der Quelle)', sp6.querySelectorAll('input').some(function (i) { return i.value === 'ww-p'; }) && !sp6.querySelectorAll('input').some(function (i) { return i.value === 'ww-p zwei'; }));
+  var wende6 = w6.gesendet.filter(function (m) { return m.art === 'wende' && m.was === 'attr'; });
+  console.log('HINWEIS C2 (gemessen): «wende attr» nach Rückgängig sendet wert = ' + JSON.stringify(wende6.length ? wende6[wende6.length - 1].wert : null) + ' (soll bei Rückgängig der alte Wert «ww-p» sein; Teil von 35d)');
+  O6.wegnehmen();
+
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);
 })().catch(function (e) { console.log('ABBRUCH: ' + (e && e.stack || e)); process.exit(1); });

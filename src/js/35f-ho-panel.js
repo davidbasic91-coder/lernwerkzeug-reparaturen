@@ -67,6 +67,13 @@
     return n.tagName;
   };
   P.regelWert = function (e) { return e.wert + (e.wichtig ? ' !important' : ''); };
+  /* Nr. 16: jede Aktion holt die Analyse beim Klick frisch (die Quelle kann sich seit dem Zeichnen geändert haben).
+     Das Element muss noch an derselben Nummer stehen und dasselbe Tag haben, sonst wird nichts geschrieben. */
+  function frisch(q, tag) {
+    var a = O().analyse(), n = a && knoten(a, q);
+    if (!n || n.tagName !== tag) { ui.toast('Die Auswahl hat sich verändert. Wähle das Element neu.', 'hinweis'); return null; }
+    return a;
+  }
   var NAME_OK = /^[A-Za-z_:][-A-Za-z0-9_:.]*$/;
 
   /* ---------- weitere Abschnitte (35k Einfügen, 35l Suchen) ---------- */
@@ -142,7 +149,9 @@
     var teile = [pfad];
     var info = n.tagName + (w && w.anzahl > 1 ? ' · Kopie: ' + w.anzahl + '× in der Ansicht (vom Skript)' : '') + (w && w.anzahl === 0 ? ' · nicht in der Ansicht' : '');
     teile.push(el('p', { class: 'lw-ho-leer', text: info }));
+    var tag = n.tagName;
     function setze(name, wert, titel) {
+      var a = frisch(q, tag); if (!a) return;
       aendere(titel || 'Attribut ' + name, Q().setzeAttribut(a, q, name, wert), { ansicht: { was: 'attr', q: q, name: name, wert: wert } });
     }
     teile.push(feld('id', attr(n, 'id'), function (v) { setze('id', v.trim() === '' ? null : v.trim(), 'id ändern'); }));
@@ -166,24 +175,29 @@
     liste.appendChild(el('li', null, [neuName, neuWert, ui.knopf('Hinzufügen', 'ghost', neuesAttribut, 'plus')]));
     teile.push(liste);
     var kn = [knopf('Text bearbeiten', function () { O().bearbeite(q); }, 'stift'),
-      knopf('Duplizieren', function () { var s = Q().ausschnitt(a, q).length; aendere('Duplizieren', P.dupliziere(a, q), { waehle: n.sourceCodeLocation.startOffset + s, umbruch: true }); }, 'kopie'),
-      knopf('Nach oben', function () { aendere('Verschieben', P.schiebe(a, q, 'hoch'), { umbruch: true }); }, 'hoch'),
-      knopf('Nach unten', function () { aendere('Verschieben', P.schiebe(a, q, 'runter'), { umbruch: true }); }, 'runter'),
-      knopf('Löschen', function () { var e = elternQ(a, q); aendere('Löschen', Q().entferne(a, q), { umbruch: true }); if (e) O().waehle(Math.min(e, O().analyse().el.length), false); }, 'papierkorb')];
-    if (n.tagName === 'img') kn.push(knopf('Bild ersetzen', function () { bildErsetzen(a, q); }, 'bild'));
+      knopf('Duplizieren', function () { var a = frisch(q, tag); if (!a) return; var s = Q().ausschnitt(a, q).length; aendere('Duplizieren', P.dupliziere(a, q), { waehle: knoten(a, q).sourceCodeLocation.startOffset + s, umbruch: true }); }, 'kopie'),
+      knopf('Nach oben', function () { var a = frisch(q, tag); if (a) aendere('Verschieben', P.schiebe(a, q, 'hoch'), { umbruch: true }); }, 'hoch'),
+      knopf('Nach unten', function () { var a = frisch(q, tag); if (a) aendere('Verschieben', P.schiebe(a, q, 'runter'), { umbruch: true }); }, 'runter'),
+      knopf('Löschen', function () {
+        var a = frisch(q, tag); if (!a) return;
+        var e = elternQ(a, q), opt = { umbruch: true };
+        if (e) opt.waehle = knoten(a, e).sourceCodeLocation.startOffset;   // Nr. 15: 35d führt die Wahl selbst auf das Elternelement (liegt vor dem Gelöschten, Stelle bleibt gleich)
+        aendere('Löschen', Q().entferne(a, q), opt);
+      }, 'papierkorb')];
+    if (n.tagName === 'img') kn.push(knopf('Bild ersetzen', function () { if (frisch(q, tag)) bildErsetzen(q, tag); }, 'bild'));
     kn.push(knopf('Herkunft suchen', function () { herkunft(w && w.text ? w.text : ''); }, 'kompass'));
     teile.push(el('div', { class: 'lw-ho-knoepfe' }, kn));
     teile.push(el('div', { class: 'lw-ho-herkunft' }));
     return abschnitt('Element', teile, { 'aria-label': 'Gewähltes Element' });
   }
 
-  function bildErsetzen(a, q) {
+  function bildErsetzen(q, tag) {
     var e = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/gif,image/webp,image/svg+xml' });
     e.addEventListener('change', function () {
       var f = e.files && e.files[0]; if (!f) return;
       if (f.size > 8 * 1024 * 1024) { ui.toast('Das Bild ist zu gross (über 8 MB).', 'hinweis'); return; }
       var r = new FileReader();
-      r.onload = function () { var a2 = O().analyse(); if (a2 !== a && !knoten(a2, q)) return; aendere('Bild ersetzen', Q().setzeAttribut(a2, q, 'src', String(r.result)), { ansicht: { was: 'attr', q: q, name: 'src', wert: String(r.result) } }); };
+      r.onload = function () { var a2 = frisch(q, tag); if (!a2) return; aendere('Bild ersetzen', Q().setzeAttribut(a2, q, 'src', String(r.result)), { ansicht: { was: 'attr', q: q, name: 'src', wert: String(r.result) } }); };
       r.readAsDataURL(f);
     });
     e.click();
@@ -205,7 +219,7 @@
   }
 
   function teilCode(a, q) {
-    var code = Q().ausschnitt(a, q);
+    var tag = knoten(a, q).tagName, code = Q().ausschnitt(a, q);
     var gross = code.length > 200000;
     var f = el('textarea', { class: 'lw-ho-code', rows: '10', spellcheck: 'false', 'aria-label': 'Code des gewählten Elements' });
     f.value = gross ? code.slice(0, 200000) : code;
@@ -215,6 +229,7 @@
       knopf('Code übernehmen', function () {
         if (gross) { ui.toast('Das Element ist zu gross für das Code-Feld.', 'hinweis'); return; }
         if (f.value === code) { ui.toast('Der Code ist unverändert.', 'hinweis'); return; }
+        var a = frisch(q, tag); if (!a) return;
         var s = knoten(a, q).sourceCodeLocation.startOffset;
         aendere('Code ändern', Q().ersetzeAussen(a, q, f.value), { waehle: f.value.trim() ? s + (f.value.length - f.value.replace(/^\s+/, '').length) : null, umbruch: true });
       }),
@@ -239,9 +254,13 @@
     else if (!w.length) teile.push(el('p', { class: 'lw-ho-leer', text: O().wahl() && O().wahl().anzahl === 0 ? 'Das Element ist nicht in der Ansicht; welche Regeln es treffen, lässt sich nicht prüfen.' : 'Keine Regel in <style> trifft dieses Element.' }));
     (w || []).forEach(function (nr) {
       var R = alle[nr - 1]; if (!R) return;
-      var stylesVorher = alle.filter(function (x) { return x.styleQ < R.styleQ; }).map(function (x) { return x.styleQ; }).filter(function (x, i, l) { return l.indexOf(x) === i; }).length + 1;
+      var stylesVorher = a.el.filter(function (x) { return x.tagName === 'style'; }).indexOf(knoten(a, R.styleQ)) + 1;   // Nr. 17: Reihenfolge aller <style>-Elemente, auch ohne Regeln
       var kopf = el('div', { class: 'lw-ho-regel-kopf' }, [el('code', { text: R.selektor }), el('span', { text: '<style> ' + stylesVorher + ' · Zeile ' + P.zeile(a.src, R.s) + (R.media ? ' · ' + R.media : '') })]);
-      function setze(name, wert, titel) { aendere(titel, C().setze(a, nr, name, wert), { ansicht: { was: 'style', q: R.styleQ } }); }
+      function setze(name, wert, titel) {
+        var a = O().analyse(), alt = regeln(a);   // Nr. 16: frisch; nur schreiben, wenn die Regel noch dieselbe ist
+        if (!alt[nr - 1] || alt[nr - 1].selektor !== R.selektor || alt[nr - 1].styleQ !== R.styleQ) { ui.toast('Die Regeln haben sich verändert. Wähle das Element neu.', 'hinweis'); return; }
+        aendere(titel, C().setze(a, nr, name, wert), { ansicht: { was: 'style', q: R.styleQ } });
+      }
       var props = el('ul', { class: 'lw-ho-liste', 'aria-label': 'Eigenschaften von ' + R.selektor }, R.eigenschaften.map(function (e) {
         var f = el('input', { type: 'text', 'aria-label': e.name, spellcheck: 'false' }); f.value = P.regelWert(e);
         function weiter() { if (f.value.trim() !== P.regelWert(e).trim()) setze(e.name, f.value.trim(), 'Stil-Regel ändern'); }
@@ -259,7 +278,7 @@
     });
     var ziel = P.stilZiel(a, q);
     teile.push(el('div', { class: 'lw-ho-knoepfe' }, [knopf('Neue Regel für ' + ziel, function () {
-      var s = typeof C().neueRegel === 'function' ? C().neueRegel(a, ziel) : { fehler: 'art' };
+      var s = typeof C().neueRegel === 'function' ? C().neueRegel(O().analyse(), ziel) : { fehler: 'art' };
       if (aendere('Neue Stil-Regel', s, { ansicht: 'struktur' })) ansage('Neue Regel ' + ziel + ' am Ende des letzten <style>.');
     })]));
     return abschnitt('Stil-Regeln', teile, { 'aria-label': 'Stil-Regeln, die das Element treffen' });
