@@ -276,6 +276,45 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     e16.O.wegnehmen(); e16s.O.wegnehmen(); eU.O.wegnehmen();
   }
 
+  /* D14 (B3 Aufgabe 2, Prüfliste Nr. 7): gebündelte Botschaft { art:'texte', q, liste:[{ i, vorher, nachher }] } → eine Quelländerung, ein Rückgängig-Schritt.
+     Attrappe: die Botschaft geht direkt an den Empfänger von 35d (die Prüfung in 35c baut Opus A). */
+  {
+    var N = 60, teile = []; for (var ti = 0; ti < N; ti++) teile.push('<b>Wort ' + ti + '</b> &amp; ');
+    var t14 = '<!DOCTYPE html>\n<html><head><title>T</title></head><body>\n<p class="viele">' + teile.join('') + 'Ende</p>\n<p>Zweiter Absatz</p>\n</body></html>\n';
+    var e14 = await oeffne(t14), q14 = qVon(e14.O, 'p', 'viele'), auf14 = function (m) { e14.verb[e14.verb.length - 1].auf(m); };
+    var tk14 = e14.Q.textknoten(e14.O.analyse(), q14);
+    pruefe('D14 Probe hat mehr als 50 Textknoten', tk14.length > 50 * 2);
+    e14.rahmen({ art: 'wunsch', q: q14 }); e14.rahmen({ art: 'bearbeitet', q: q14 });
+    var liste14 = tk14.map(function (t) { return { i: t.i, vorher: t.wert, nachher: t.wert.replace('Wort', 'Satz').replace(' & ', ' + ') }; });
+    var soll14 = t14.replace(/Wort (\d+)/g, 'Satz $1').replace(/<\/b> &amp; /g, '</b> + ');
+    var tA = Date.now();
+    auf14({ art: 'texte', q: q14, liste: liste14 }); await warte(5);
+    var dauer14 = Date.now() - tA;
+    gleich('D14 alle ' + liste14.length + ' Änderungen in der Quelle, sonst nichts', e14.O.quelle() === soll14, true);
+    e14.O.rueckgaengig(); await warte(1000);   // Rückgängig wartet bis 800 ms auf «fertig» der laufenden Bearbeitung
+    gleich('D14 ein Rückgängig = Original (ein Schritt)', e14.O.quelle() === t14, true);
+    e14.O.wiederholen(); await warte(1000);
+    gleich('D14 Wiederholen = alle Änderungen', e14.O.quelle() === soll14, true);
+    console.log('   D14: ' + liste14.length + ' Textknoten in ' + dauer14 + ' ms');
+    /* nach «texte» noch ein einzelnes «text»: hängt am selben Schritt (gleiche Bearbeitung) */
+    var tk14b = e14.Q.textknoten(e14.O.analyse(), q14);
+    e14.rahmen({ art: 'text', q: q14, i: tk14b.length - 1, vorher: tk14b[tk14b.length - 1].wert, nachher: 'Schluss' });
+    await warte(5);
+    pruefe('D14 einzelnes «text» bleibt gültig', /Schluss<\/p>/.test(e14.O.quelle()));
+    /* ein Eintrag passt nicht (Text vom Skript): nichts ändern, Meldung, Ansicht neu */
+    var vor14 = e14.O.quelle(), tk14c = e14.Q.textknoten(e14.O.analyse(), q14), nT = e14.toasts.length;
+    var schlecht = tk14c.map(function (t) { return { i: t.i, vorher: t.wert, nachher: t.wert + 'x' }; }); schlecht[30].vorher = 'gibt es nicht';
+    auf14({ art: 'texte', q: q14, liste: schlecht }); await warte(5);
+    pruefe('D14 ein falscher Eintrag: ganze Botschaft verworfen, Quelle unverändert', e14.O.quelle() === vor14);
+    pruefe('D14 ein falscher Eintrag: Meldung', e14.toasts.slice(nT).some(function (t) { return /Skript der Datei/.test(t[0]); }));
+    /* ohne laufende Bearbeitung: nicht übernehmen */
+    e14.rahmen({ art: 'fertig', q: q14 }); await warte(5);
+    var vor14b = e14.O.quelle();
+    auf14({ art: 'texte', q: q14, liste: [{ i: 0, vorher: e14.Q.textknoten(e14.O.analyse(), q14)[0].wert, nachher: 'fremd' }] }); await warte(5);
+    pruefe('D14 ohne Bearbeitung nicht übernommen', e14.O.quelle() === vor14b);
+    e14.O.wegnehmen();
+  }
+
   /* D12 (Leitung 14:50): Knopf «PDF mit Feldern» in der Kopfleiste (das Band liegt unter der Hülle) */
   {
     function knopfPdf(e) { return e.O.offen() && e.O.huelle().querySelector('[data-ho="pdf"]'); }

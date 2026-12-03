@@ -377,6 +377,27 @@
     fehlt: 'Dieses Element gibt es in der Ansicht nicht mehr.', leer: 'Dieses Element hat keinen Text. Füge Text über das Code-Feld oder «Einfügen» hinzu.',
     rohtext: 'In diesem Element (Skript, Stil) lässt sich Text nicht direkt ändern. Nimm das Code-Feld.'
   };
+  /* Gebündelte Textänderungen auf EINER Analyse: jede Änderung einzeln über ersetzeText (gleiche Prüfungen wie «text»), ihr Bereich liegt im eigenen
+     Textknoten [s, e); die Bereiche werden von hinten nach vorn eingesetzt. Ein Fehler verwirft die ganze Botschaft (nichts halb übernehmen). */
+  function texteAnwenden(a, q, liste) {
+    var tk = Q().textknoten(a, q), stuecke = [], gesehen = {}, L = a.src.length;
+    for (var k = 0; k < liste.length; k++) {
+      var x = liste[k], t = tk[x.i];
+      if (!t || gesehen[x.i] || t.s == null) return { fehler: 'skript' };
+      gesehen[x.i] = 1;
+      var r = Q().ersetzeText(a, q, x.i, x.vorher, x.nachher);
+      if (typeof r !== 'string') return r;
+      if (r === a.src) continue;
+      var ende = r.length - (L - t.e);   // ersetzeText ändert nur im Knoten: davor und danach gleich
+      if (ende < t.s || r.slice(0, t.s) !== a.src.slice(0, t.s) || r.slice(ende) !== a.src.slice(t.e)) return { fehler: 'ort' };
+      stuecke.push({ s: t.s, e: t.e, neu: r.slice(t.s, ende) });
+    }
+    stuecke.sort(function (u, v) { return u.s - v.s; });
+    var teile = [], pos = 0;
+    stuecke.forEach(function (st) { teile.push(a.src.slice(pos, st.s), st.neu); pos = st.e; });
+    teile.push(a.src.slice(pos));
+    return teile.join('');
+  }
   function empfange(m) {
     if (!S) return;
     switch (m.art) {
@@ -407,6 +428,17 @@
           break;
         }
         O.aendere('Text ändern', r, { ansicht: { was: 'text', q: m.q }, anhaengen: true });
+        break;
+      }
+      case 'texte': {   // Prüfliste Nr. 7: eine Botschaft je Bearbeitung (35c bündelt) → eine Quelländerung, ein Rückgängig-Schritt
+        if (!S.bearbeitet || m.q !== S.bearbQ) break;
+        var rt = texteAnwenden(S.a, m.q, m.liste || []);
+        if (typeof rt !== 'string') {
+          ui.toast(rt && rt.fehler === 'skript' ? 'Dieser Text kommt vom Skript der Datei. Die Änderung wird nicht gespeichert.' : O.fehlerText(rt), 'hinweis');
+          S.kanal.sende({ art: 'beende' }); ladeAnsicht(m.q);
+          break;
+        }
+        if (rt !== S.src) O.aendere('Text ändern', rt, { ansicht: { was: 'text', q: m.q }, anhaengen: true });
         break;
       }
       case 'aufbau': S.bearbeitet = false; ui.toast(FEHLER_TEXT.aufbau, 'hinweis'); ladeAnsicht(m.q); break;
