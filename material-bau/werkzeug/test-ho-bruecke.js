@@ -86,10 +86,10 @@ gleich('B7 q ausserhalb, q nicht ganzzahlig, falscher tag, unbekannte Art, keine
 k.sende({ art: 'markiere', q: 2 });
 gleich('B8 senden geht über den Port', echt.gesendet, [{ art: 'markiere', q: 2 }]);
 for (var i = 0; i < 60; i++) echt.onmessage({ data: { art: 'rolle', y: i } });
-gleich('B9 höchstens 50 Botschaften je Sekunde (alle gezählt, auch ungültige)', erhalten.length, 1 + (50 - 6));
+gleich('B9 höchstens 50 je Sekunde für Datei-auslösbare Arten (rolle) und ungültige; wahl zählt nicht dazu', erhalten.length, 1 + (50 - 5));
 jetzt += 1001;
 echt.onmessage({ data: { art: 'rolle', y: 1 } });
-gleich('B9 nach einer Sekunde wieder offen', erhalten.length, 1 + (50 - 6) + 1);
+gleich('B9 nach einer Sekunde wieder offen', erhalten.length, 1 + (50 - 5) + 1);
 k.trenne();
 pruefe('B10 trennen schliesst den Port', echt.geschlossen);
 
@@ -122,6 +122,203 @@ gleich('D9 leere Basis: kein Ziel', d([], 'x'), null);
 gleich('D10 Emoji als Ganzes', d(['a😀b'], 'a😀😀b'), [{ i: 0, vorher: 'a😀b', nachher: 'a😀😀b' }]);
 gleich('D11 Einfügen an der Grenze geht an den Knoten davor', d(['ab', 'cd'], 'abXcd'), [{ i: 0, vorher: 'ab', nachher: 'abX' }]);
 gleich('D12 Einfügen an der Grenze, erster Knoten leer', d(['', 'cd'], 'Xcd'), [{ i: 0, vorher: '', nachher: 'X' }]);
+
+
+/* ---------- E: Werkzeug-Seite: Flut-Grenze, Navigation, Herzschlag (Nr. 7 Teil A, Nr. 12) ---------- */
+var intervals = [];
+ctx.setInterval = function (f, ms) { intervals.push({ f: f, ms: ms, aktiv: true }); return intervals.length; };
+ctx.clearInterval = function (id) { if (intervals[id - 1]) intervals[id - 1].aktiv = false; };
+function verbinde2(o) {
+  var fr = { contentWindow: { name: 'r2' }, _l: [], addEventListener: function (t, f) { if (t === 'load') fr._l.push(f); }, removeEventListener: function (t, f) { fr._l = fr._l.filter(function (x) { return x !== f; }); } };
+  var got = [], weg = [], verl = [];
+  var kk = B.verbinde(fr, { nonce: 'n0nce123abc', anzahl: 10, auf: function (m) { got.push(m); }, verworfen: function (g) { weg.push(g); }, verloren: function (g) { verl.push(g); }, puls: o && o.puls });
+  var po = portAttrappe();
+  schicke({ lw: 'ho', art: 'port', nonce: 'n0nce123abc' }, fr.contentWindow, [po]);
+  return { k: kk, fr: fr, port: po, got: got, weg: weg, verl: verl };
+}
+jetzt += 5000;
+var v7 = verbinde2();
+for (i = 0; i < 120; i++) v7.port.onmessage({ data: { art: 'text', q: 1, i: i, vorher: 'a', nachher: 'b' } });
+gleich('E1 (Nr. 7) 120 echte Text-Botschaften in einer Sekunde kommen alle an', v7.got.length, 120);
+gleich('E1 nichts verworfen', v7.weg, []);
+for (i = 0; i < 60; i++) v7.port.onmessage({ data: { art: 'drucke' } });
+gleich('E2 (Nr. 7) Datei-auslösbare Art (drucke) bleibt bei 50/s begrenzt', v7.got.filter(function (m) { return m.art === 'drucke'; }).length, 50);
+pruefe('E2 und das Verwerfen wird gemeldet (nicht still)', v7.weg.indexOf('zu-viele') >= 0);
+v7.k.trenne();
+jetzt += 1001;
+var v7b = verbinde2();
+for (i = 0; i < 5100; i++) v7b.port.onmessage({ data: { art: 'text', q: 1, i: 0, vorher: 'a', nachher: 'b' } });
+pruefe('E3 (Nr. 7) auch echte Botschaften haben eine hohe Grenze, Verwerfen wird gemeldet', v7b.got.length < 5100 && v7b.weg.indexOf('zu-viele') >= 0);
+v7b.k.trenne();
+
+jetzt += 1001;
+var v12 = verbinde2();
+v12.fr._l.slice().forEach(function (f) { f({}); });
+pruefe('E4 (Nr. 12) erstes load nach dem Port (der Aufbau selbst): noch verbunden', v12.k.verbunden() && !v12.verl.length);
+v12.fr._l.slice().forEach(function (f) { f({}); });
+gleich('E5 (Nr. 12) zweites load = Rahmen wurde neu geladen/wegnavigiert: verloren gemeldet', v12.verl, ['neu-geladen']);
+pruefe('E5 verbunden() ist danach false', !v12.k.verbunden());
+v12.k.trenne();
+var v12b = verbinde2({ puls: 1000 }), tick = intervals[intervals.length - 1] || { f: function () {}, aktiv: false, ms: 0 };
+pruefe('E6 (Nr. 12) Herzschlag läuft', tick && tick.aktiv && tick.ms === 1000);
+for (i = 0; i < 6; i++) { jetzt += 1000; tick.f(); v12b.port.onmessage({ data: { art: 'puls' } }); }
+pruefe('E6 mit Antworten bleibt es verbunden, Puls geht an den Rahmen', v12b.k.verbunden() && v12b.port.gesendet.filter(function (m) { return m.art === 'puls'; }).length === 6 && !v12b.got.length);
+for (i = 0; i < 5; i++) { jetzt += 1000; if (tick.aktiv) tick.f(); }
+gleich('E7 (Nr. 12) ohne Antwort: verloren gemeldet', v12b.verl, ['keine-antwort']);
+pruefe('E7 Herzschlag gestoppt, nicht mehr verbunden', !tick.aktiv && !v12b.k.verbunden());
+v12b.k.trenne();
+var v12c = verbinde2({ puls: 1000 }), tick8 = intervals[intervals.length - 1];
+jetzt += 1000; tick8.f(); v12c.port.onmessage({ data: { art: 'puls' } });
+jetzt += 600000; tick8.f();   // Hintergrund-Tab: Zeitgeber 10 min gedrosselt, Rahmen lebt
+pruefe('E8 (Nr. 12) lange Pause der Zeitgeber (Hintergrund-Tab) ist kein Verbindungsverlust', v12c.k.verbunden() && !v12c.verl.length);
+v12c.port.onmessage({ data: { art: 'puls' } }); jetzt += 1000; tick8.f(); jetzt += 1000; tick8.f();
+pruefe('E8 danach mit Antwort weiter verbunden', v12c.k.verbunden() && !v12c.verl.length);
+v12c.k.trenne();
+
+/* ---------- F: Rahmen-Skript in einer DOM-Attrappe (Nr. 6, 8, 20, K1, K2/M3, plaintext-only, Einfügen) ----------
+   Die Attrappe kann nur Logik prüfen; echtes Fokus-/Auswahl-/Tipp-Verhalten und die Sandbox-Ausnahmen prüft der Browser. */
+function welt(opt) {
+  opt = opt || {};
+  var c = { console: console, Math: Math, JSON: JSON }, W = c, timers = [], ATTR = 'data-lw-q-t1';
+  function T(d) { return { nodeType: 3, data: d, parentNode: null, nextSibling: null, firstChild: null }; }
+  function E(tag, attrs, kids) {
+    var e = { nodeType: 1, localName: tag, _a: {}, parentNode: null, firstChild: null, nextSibling: null, _k: [], style: { cssText: '' } };
+    Object.keys(attrs || {}).forEach(function (n) { e._a[n] = String(attrs[n]); });
+    e.getAttribute = function (n) { return n in e._a ? e._a[n] : null; };
+    e.setAttribute = function (n, v) { e._a[n] = String(v); };
+    e.removeAttribute = function (n) { delete e._a[n]; };
+    function neuVerlinken() { var p = null; e._k.forEach(function (k) { k.parentNode = e; k.nextSibling = null; if (p) p.nextSibling = k; p = k; }); e.firstChild = e._k[0] || null; }
+    e.appendChild = function (k) { e._k.push(k); neuVerlinken(); return k; };
+    e.removeChild = function (k) { e._k = e._k.filter(function (x) { return x !== k; }); k.parentNode = null; neuVerlinken(); };
+    (kids || []).forEach(function (k) { e._k.push(k); }); neuVerlinken();
+    Object.defineProperty(e, 'textContent', { get: function () { return e._k.map(function (k) { return k.nodeType === 3 ? k.data : k.textContent; }).join(''); }, set: function (v) { e._k = [T(String(v))]; neuVerlinken(); } });
+    Object.defineProperty(e, 'contentEditable', { get: function () { var v = e._a.contenteditable; return v === 'true' || v === 'false' || (v === 'plaintext-only' && !opt.ohnePlaintext) ? v : 'inherit'; } });
+    Object.defineProperty(e, 'isContentEditable', { get: function () { for (var n = e; n && n.nodeType === 1; n = n.parentNode) { var v = n.contentEditable; if (v !== 'inherit') return v !== 'false'; } return false; } });
+    e.contains = function (n) { for (; n; n = n.parentNode) if (n === e) return true; return false; };
+    e.closest = function (sel) {
+      var teile = sel.split(',');
+      for (var n = e; n && n.nodeType === 1; n = n.parentNode) for (var j = 0; j < teile.length; j++) {
+        var m = /^([a-z]+)(?:\[([a-z-]+)\])?$/.exec(teile[j].trim());
+        if (m && m[1] === n.localName && (!m[2] || n.getAttribute(m[2]) !== null)) return n;
+      }
+      return null;
+    };
+    e.getBoundingClientRect = function () { return { left: 0, top: 0, width: 10, height: 10, right: 10, bottom: 10 }; };
+    e.querySelectorAll = function () { return []; };
+    e.matches = function () { return false; };
+    return e;
+  }
+  var head = E('head'), body = E('body'), html = E('html', {}, [head, body]);
+  function alleEl(n, aus) { aus.push(n); n._k.forEach(function (k) { if (k.nodeType === 1) alleEl(k, aus); }); return aus; }
+  var D = { documentElement: html, currentScript: null, _h: {}, befehle: [], addEventListener: function (t, f) { (D._h[t] = D._h[t] || []).push(f); },
+    createElement: function (t) { return E(t); }, execCommand: function (a, b, v) { D.befehle.push([a, v]); return true; }, getElementById: function () { return null; }, getElementsByName: function () { return []; } };
+  ['cookie'].forEach(function (n) { Object.defineProperty(D, n, { configurable: true, get: function () { throw new Error('SecurityError'); }, set: function () { throw new Error('SecurityError'); } }); });
+  Object.defineProperty(c, 'indexedDB', { configurable: true, get: function () { throw new Error('SecurityError'); } });
+  c.window = c; c.document = D;
+  c.Document = function () {}; c.Document.prototype.querySelectorAll = function (sel) {
+    var l = alleEl(html, []), m;
+    if (sel === 'style') return l.filter(function (x) { return x.localName === 'style'; });
+    if ((m = /^\[([^=\]]+)="(.*)"\]$/.exec(sel))) return l.filter(function (x) { return x.getAttribute(m[1]) === m[2]; });
+    return [];
+  };
+  c.MessagePort = function () {}; c.MessagePort.prototype.postMessage = function (m) { this.gesendet.push(m); };
+  c.MessageChannel = function () { this.port1 = new c.MessagePort(); this.port1.gesendet = []; this.port2 = {}; w.port = this.port1; };
+  c.MutationObserver = function () { this.observe = function () {}; this.disconnect = function () {}; };
+  c.setTimeout = function (f, ms) { timers.push({ f: f, ms: ms }); return timers.length; }; c.clearTimeout = function () {};
+  c.parent = { postMessage: function (m, t, p) { w.hinaus.push(m); } };
+  c.addEventListener = function (t, f) { (w.fh[t] = w.fh[t] || []).push(f); };
+  c.history = { pushState: function () {}, replaceState: function () {} };
+  c.pageXOffset = 0; c.pageYOffset = 0; c.scrollTo = function () {}; c.getSelection = function () { return { removeAllRanges: function () {}, addRange: function () {} }; };
+  var w = { c: c, D: D, E: E, T: T, body: body, head: head, html: html, port: null, hinaus: [], fh: {}, timers: timers, ATTR: ATTR };
+  vm.createContext(c);
+  vm.runInContext(B.skript({ nonce: 'n0nce123abc', attr: ATTR, rolle: 0, farbe: '' }), c);
+  w.an = function (m) { w.port.gesendet.length = 0; w.port.onmessage({ data: m }); return w.port.gesendet.slice(); };
+  w.ereignis = function (typ, ziel, p) {
+    var e = { isTrusted: true, target: ziel, type: typ, key: '', metaKey: false, ctrlKey: false, altKey: false, shiftKey: false, verhindert: false,
+      preventDefault: function () { e.verhindert = true; }, stopPropagation: function () {} };
+    Object.keys(p || {}).forEach(function (n) { e[n] = p[n]; });
+    (D._h[typ] || []).forEach(function (f) { f(e); });
+    return e;
+  };
+  return w;
+}
+function taste(w, ziel, key, extra) { w.port.gesendet.length = 0; var e = w.ereignis('keydown', ziel, Object.assign({ key: key, metaKey: true }, extra || {})); return { e: e, gesendet: w.port.gesendet.slice() }; }
+function stempel(w, el, q) { el.setAttribute(w.ATTR, q); return el; }
+
+var w1 = welt(), pTxt = stempel(w1, w1.E('p', {}, [w1.T('Hallo ')]), 1), ta = w1.E('textarea', {}, [w1.T('Notiz')]), ce = w1.E('div', { contenteditable: 'true' }, [w1.T('x')]), dv = w1.E('div', {}, [w1.T('y')]);
+[pTxt, ta, ce, dv].forEach(function (x) { w1.body.appendChild(x); });
+var r6 = taste(w1, ta, 'z');
+pruefe('F1 (Nr. 6) ⌘Z in textarea der Datei: nicht abgefangen (natives Rückgängig)', !r6.e.verhindert && !r6.gesendet.length);
+r6 = taste(w1, w1.E('input'), 'y');
+pruefe('F1 ⌘Y in input (ausserhalb des Baums): nicht abgefangen', !r6.e.verhindert && !r6.gesendet.length);
+r6 = taste(w1, ce, 's');
+pruefe('F2 (Nr. 6) ⌘S in contenteditable der Datei: nicht abgefangen', !r6.e.verhindert && !r6.gesendet.length);
+r6 = taste(w1, dv, 'z');
+pruefe('F3 ⌘Z auf normalem Element: abgefangen und ans Werkzeug', r6.e.verhindert && r6.gesendet.length === 1 && r6.gesendet[0].art === 'taste' && r6.gesendet[0].taste === 'z');
+r6 = taste(w1, dv, 'p', { isTrusted: false });
+pruefe('F4 (K3) vom Skript der Datei ausgelöste (untrusted) Taste: ohne Wirkung', !r6.e.verhindert && !r6.gesendet.length);
+/* Browser-Befund: Werkzeug wählt ein Element ohne Gegenstück in der Ansicht (<style>, <script>, <head>) -> Antwort q 0 MIT von, damit 35d die Wahl aus der Quelle behält */
+var rv = JSON.parse(JSON.stringify(w1.an({ art: 'markiere', q: 77 })));
+gleich('F0 markiere ohne Gegenstück: wahl q 0 mit von', rv.filter(function (m) { return m.art === 'wahl'; }).map(function (m) { return [m.q, m.von === true]; }), [[0, true]]);
+gleich('F0 Prüfung lässt von bei q 0 durch', pr({ art: 'wahl', q: 0, kette: [], von: true }), { art: 'wahl', q: 0, kette: [], von: true });
+/* Bearbeiten */
+var rb = w1.an({ art: 'bearbeite', q: 1, texte: ['Hallo '] });
+gleich('F5 bearbeite: Antwort bearbeitet', rb.map(function (m) { return m.art; }), ['bearbeitet']);
+gleich('F5 nur contenteditable="plaintext-only"', pTxt.getAttribute('contenteditable'), 'plaintext-only');
+r6 = taste(w1, pTxt, 'z');
+pruefe('F6 ⌘Z im eigenen Bearbeiten-Modus bleibt abgefangen (beendet, Taste ans Werkzeug)', r6.e.verhindert && r6.gesendet.some(function (m) { return m.art === 'fertig'; }) && r6.gesendet.some(function (m) { return m.art === 'taste'; }));
+gleich('F6 danach Attribut zurückgesetzt', pTxt.getAttribute('contenteditable'), null);
+/* Einfügen nur als Text */
+w1.an({ art: 'bearbeite', q: 1, texte: ['Hallo '] });
+w1.D.befehle.length = 0;
+var pe = w1.ereignis('paste', pTxt, { clipboardData: { getData: function (t) { return t === 'text/plain' ? 'a\nb\r\nc' : '<b>x</b>'; } } });
+pruefe('F7 Einfügen im Bearbeiten-Modus nur als Text, Umbrüche werden Leerzeichen', pe.verhindert && w1.D.befehle.length === 1 && w1.D.befehle[0][0] === 'insertText' && w1.D.befehle[0][1] === 'a b c');
+w1.an({ art: 'beende' });
+pe = w1.ereignis('paste', pTxt, { clipboardData: { getData: function () { return 'x'; } } });
+pruefe('F7 ausserhalb des Bearbeitens wird nichts umgelenkt', !pe.verhindert);
+/* Browser ohne plaintext-only */
+var w1b = welt({ ohnePlaintext: true }), pb = stempel(w1b, w1b.E('p', {}, [w1b.T('A')]), 1); w1b.body.appendChild(pb);
+w1b.an({ art: 'bearbeite', q: 1, texte: ['A'] });
+gleich('F8 Browser ohne plaintext-only: Ersatz contenteditable="true" (Einfügen/Aufbau bleiben geprüft)', pb.getAttribute('contenteditable'), 'true');
+
+/* K1: Text vom Skript verändert; K2/M3: Kopien */
+var w2 = welt(), pk1 = stempel(w2, w2.E('p', {}, [w2.T('Neu vom Skript')]), 1), pk2 = stempel(w2, w2.E('p', {}, [w2.T('Kopie')]), 2), pk3 = stempel(w2, w2.E('p', {}, [w2.T('Kopie')]), 2), leer = stempel(w2, w2.E('p', {}, []), 3), sty = stempel(w2, w2.E('style', {}, [w2.T('a{}')]), 4);
+[pk1, pk2, pk3, leer, sty].forEach(function (x) { w2.body.appendChild(x); });
+function grund(w, m) { var r = w.an(m)[0]; return r && (r.grund || r.art); }
+gleich('F9 (K1) Text im DOM ≠ Quelle: abgelehnt «skript»', grund(w2, { art: 'bearbeite', q: 1, texte: ['Original'] }), 'skript');
+gleich('F9 (K1) Anzahl Textknoten anders: abgelehnt «skript»', grund(w2, { art: 'bearbeite', q: 1, texte: ['Neu vom Skript', 'mehr'] }), 'skript');
+gleich('F10 (K2/M3) Kennung zweimal im DOM: abgelehnt «kopie»', grund(w2, { art: 'bearbeite', q: 2, texte: ['Kopie'] }), 'kopie');
+gleich('F10 Kennung nicht im DOM: «fehlt»', grund(w2, { art: 'bearbeite', q: 9, texte: ['x'] }), 'fehlt');
+gleich('F10 Element ohne Text: «leer»', grund(w2, { art: 'bearbeite', q: 3, texte: [] }), 'leer');
+gleich('F10 style-Element: «rohtext»', grund(w2, { art: 'bearbeite', q: 4, texte: ['a{}'] }), 'rohtext');
+pruefe('F10 in keinem dieser Fälle wurde contenteditable gesetzt', pk1.getAttribute('contenteditable') === null && pk2.getAttribute('contenteditable') === null);
+
+/* Nr. 8: wende style ohne Kennung am style-Element */
+var w3 = welt(), s1 = w3.E('style', {}, [w3.T('p{color:red}')]), s2 = w3.E('style', {}, [w3.T('h1{margin:0}')]), p3 = stempel(w3, w3.E('p', {}, [w3.T('t')]), 1);
+w3.head.appendChild(s1); w3.head.appendChild(s2); w3.body.appendChild(p3);
+var g8 = w3.an({ art: 'wende', was: 'style', q: 7, stil: 1, stile: 2, alt: 'h1{margin:0}', text: 'h1{margin:1px}', nr: 5 })[0];
+pruefe('F11 (Nr. 8) wende style über Nummer: ok ohne Neuladen', g8 && g8.art === 'gewendet' && g8.ok === true && g8.nr === 5);
+gleich('F11 zweites <style> hat den neuen Text, erstes unverändert', [s2.textContent, s1.textContent], ['h1{margin:1px}', 'p{color:red}']);
+g8 = w3.an({ art: 'wende', was: 'style', q: 7, stil: 0, stile: 3, text: 'x', nr: 6 })[0];
+pruefe('F12 Anzahl <style> im DOM ≠ Quelle (Skript hat eins gebaut): nicht eindeutig → ok:false (Neuladen)', g8.ok === false && s1.textContent === 'p{color:red}');
+g8 = w3.an({ art: 'wende', was: 'style', q: 7, stil: 1, stile: 2, alt: 'anders', text: 'x', nr: 7 })[0];
+pruefe('F13 Inhalt im DOM ≠ alter Text der Quelle (Skript hat geändert): ok:false', g8.ok === false && s2.textContent === 'h1{margin:1px}');
+g8 = w3.an({ art: 'wende', was: 'style', q: 7, text: 'x', nr: 8 })[0];
+pruefe('F14 ohne Nummer (altes Format): ok:false → Neuladen wie bisher', g8.ok === false);
+g8 = w3.an({ art: 'wende', was: 'style', q: 7, stil: 5, stile: 2, text: 'x', nr: 9 })[0];
+pruefe('F14 Nummer ausserhalb: ok:false', g8.ok === false);
+g8 = w3.an({ art: 'wende', was: 'style', q: 1, stil: 0, stile: 2, text: 'x', nr: 10 })[0];
+pruefe('F15 Nummer bei einem q, das kein style ist, wird nicht auf <style> angewendet, wenn q gestempelt und kein style: ok:false', g8.ok === false && s1.textContent === 'p{color:red}');
+
+/* Nr. 20: Cookies / IndexedDB */
+var w4 = welt(), cookieOk = false, idbOk = false;
+try { w4.D.cookie = 'a=1; path=/'; w4.D.cookie = 'b=2'; cookieOk = w4.D.cookie === 'a=1; b=2'; } catch (e) { console.log(String(e)); }
+pruefe('F16 (Nr. 20) document.cookie wirft nicht, Lesen gibt zurück, was gesetzt wurde (nur im Speicher)', cookieOk);
+try { w4.D.cookie = 'a=; max-age=0'; cookieOk = w4.D.cookie === 'b=2'; } catch (e2) { cookieOk = false; }
+pruefe('F16 Löschen mit max-age=0 wirkt', cookieOk);
+var req = null, fehlerAufruf = 0;
+try { req = w4.c.indexedDB.open('db', 1); req.onerror = function (ev) { fehlerAufruf++; ev.preventDefault(); }; w4.timers.slice().forEach(function (t) { t.f(); }); idbOk = true; } catch (e3) { console.log(String(e3)); }
+pruefe('F17 (Nr. 20) indexedDB.open wirft nicht, liefert Anfrage, die asynchron per onerror scheitert', idbOk && !!req && fehlerAufruf === 1 && !!req.error);
 
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 process.exit(fehler ? 1 : 0);
