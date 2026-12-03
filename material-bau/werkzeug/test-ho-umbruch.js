@@ -389,13 +389,36 @@ pruefe('leere Seite: Einrückung wie die Nachbarn', /\n  <p class="ww-p" data-h=
   vm.runInContext(fs.readFileSync(path.join(__dirname, 'ho-proben/umbruch-35g-vorher.js'), 'utf8'), kv, { filename: 'umbruch-35g-vorher.js' });
   var V = kv.LW.hoUmbruch, QV = kv.LW.hoQuelle;
   function kopie(x) { return JSON.parse(JSON.stringify(x)); }
+  /* Fälle von Befund 17 (Block in eine Seite, auf der kein Fluss bleibt): dort weicht neu absichtlich ab → statt alt = neu wird geprüft,
+     dass auf keiner Seite ein Block hinter .faden2 steht */
+  var befund17 = 0;
+  function istFall17(m, s) {
+    var weg = {}; s.forEach(function (x) { if (x.art === 'verschiebe') x.kinder.forEach(function (q) { weg[q] = 1; }); });
+    return s.some(function (x) {
+      if (x.art !== 'verschiebe') return false;
+      var z = m.seiten.filter(function (y) { return y.id === x.nach; })[0]; if (!z) return false;
+      var r = U.rollen(z.kinder);
+      return !z.kinder.some(function (k, i) { return r[i] === 'fluss' && !weg[k.q]; });
+    });
+  }
+  function nichtsHinterFaden(src) {
+    var a = Q.analysiere(src);
+    return a.el.every(function (n) {
+      if (n.tagName !== 'section') return true;
+      var k = elKinder(n), f = -1;
+      k.forEach(function (x, i) { if (f < 0 && klassen(x).indexOf('faden2') >= 0) f = i; });
+      return f < 0 || k.slice(f + 1).every(function (x) { return klassen(x).indexOf('faden2') >= 0; });
+    });
+  }
   function vergleiche(name, src) {
-    var s = U.plane(miss(src)), neu = U.wende(Q.analysiere(src), kopie(s)), alt = V.wende(QV.analysiere(src), kopie(s));
+    var m = miss(src), s = U.plane(m), neu = U.wende(Q.analysiere(src), kopie(s));
+    if (istFall17(m, s)) { befund17++; return nichtsHinterFaden(neu) ? true : (console.log('  hinter .faden2: ' + name), false); }
+    var alt = V.wende(QV.analysiere(src), kopie(s));
     return neu === alt ? true : (console.log('  verschieden: ' + name), false);
   }
   /* Analysen zählen */
-  var echt = Q.analysiere, zaehler = 0, mindest = 0;   // gezählt werden Analysen der ganzen Datei (nicht der kleinen Vorlage einer neuen Seite)
-  Q.analysiere = function (x) { if (String(x).length >= mindest) zaehler++; return echt.apply(this, arguments); };
+  var echt = Q.analysiere, zaehler = 0, mindest = 0;   // gezählt werden Analysen der ganzen Datei (beginnt mit <!DOCTYPE), nicht der Vorlage einer neuen Seite
+  Q.analysiere = function (x) { if (/^<!DOCTYPE/i.test(String(x)) && String(x).length >= mindest) zaehler++; return echt.apply(this, arguments); };
   var s12 = U.plane(miss(S12)), a12 = echt(S12); zaehler = 0; mindest = S12.length / 2; U.wende(a12, s12);
   pruefe('wende: höchstens eine Analyse der Datei (Kaskade, gemessen ' + zaehler + ')', s12.some(function (x) { return x.art === 'neueSeite'; }) && zaehler <= 1);
   var sK = U.plane(miss(S12k)), aK = echt(S12k); zaehler = 0; mindest = S12k.length / 2; U.wende(aK, sK);
@@ -436,7 +459,7 @@ pruefe('leere Seite: Einrückung wie die Nachbarn', /\n  <p class="ww-p" data-h=
     if (U.plane(miss(src)).some(function (x) { return x.art !== 'meldung'; })) zs++;
     if (vergleiche('Zufall ' + i, src)) zg++;
   }
-  gleich('alt = neu an ' + zn + ' Zufallsdossiers (' + zs + ' mit Umbruch)', zg, zn);
+  gleich('alt = neu an ' + zn + ' Zufallsdossiers (' + zs + ' mit Umbruch, davon ' + befund17 + ' Fälle Befund 17 ohne Block hinter .faden2)', zg, zn);
   pruefe('Zufallsdossiers decken Umbruch ab', zs > zn / 2);
 })();
 

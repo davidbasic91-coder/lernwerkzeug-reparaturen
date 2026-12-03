@@ -1,5 +1,9 @@
-/* Test für src/js/35g-ho-umbruch.js im ECHTEN Browser (Auftrag B1b): Proben ho-proben/umbruch-*.html werden in headless Chromium gemessen.
-   Aufruf: node material-bau/werkzeug/test-ho-umbruch-echt.js     (ohne Chromium/playwright: «übersprungen: kein Chromium», Exitcode 0)
+/* Test für src/js/35g-ho-umbruch.js im ECHTEN Browser (Auftrag B1b): Proben ho-proben/umbruch-*.html werden in headless Chrome/Chromium gemessen.
+   Aufruf: node material-bau/werkzeug/test-ho-umbruch-echt.js
+   Kein playwright, keine npm-Pakete: nur Node-Bordmittel (child_process, fs, os, path, http, globales WebSocket; Node 22). Der Browser wird per Pfad gesucht
+   (LW_CHROME, dann macOS-Chrome, macOS-Chromium, /opt/pw-browsers/chromium-STERN/chrome-linux64/chrome, dann google-chrome, chromium, chromium-browser im PATH;
+   LW_CHROME_NUR=1: nur LW_CHROME zulassen), mit --headless=new und --remote-debugging-port=0 gestartet und über das Chrome DevTools Protocol (CDP, WebSocket) gesteuert.
+   Kein Browser oder Start gescheitert: «ROT: nicht gemessen – …», Exitcode 1 (nie grün ohne Messung).
 
    Messkette je Probe und Runde, so wie Craft (Zweig origin/craft-ho-stand1, 35c/35d) es tut:
      Quelle -> LW.hoQuelle.analysiere -> LW.hoQuelle.stempel(a, 'q' + 7 Zeichen) [35d ladeAnsicht Z. 305: Q().stempel(aAnsicht, S.praefix)]
@@ -115,14 +119,95 @@ function pruefeNummern(name, src) {
   });
 }
 
-/* --- Läufer --- */
+/* --- Browser: eigener kleiner CDP-Client (ohne Pakete) --- */
+var cp = require('child_process'), os = require('os'), http = require('http');
 var MESSE = fs.readFileSync(path.join(PROBEN, 'umbruch-messe.js'), 'utf8');
+var KEIN_CHROME = 'nicht gemessen – kein Chrome gefunden (LW_CHROME setzen)';
+function gibtDatei(p) { try { return fs.statSync(p).isFile(); } catch (e) { return false; } }
+function suchePfade() {
+  var l = [], pw = [];
+  if (process.env.LW_CHROME) l.push(process.env.LW_CHROME);
+  if (process.env.LW_CHROME_NUR === '1') return l;
+  l.push('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium');
+  try { fs.readdirSync('/opt/pw-browsers').filter(function (d) { return /^chromium-/.test(d); }).sort().reverse().forEach(function (d) { pw.push('/opt/pw-browsers/' + d + '/chrome-linux64/chrome'); }); } catch (e) { /* kein Verzeichnis */ }
+  l = l.concat(pw);
+  ['google-chrome', 'chromium', 'chromium-browser'].forEach(function (n) { (process.env.PATH || '').split(path.delimiter).filter(Boolean).forEach(function (d) { l.push(path.join(d, n)); }); });
+  return l;
+}
+function findeChrome() { var l = suchePfade(); for (var i = 0; i < l.length; i++) if (gibtDatei(l[i])) return l[i]; return null; }
+function schlafe(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function httpHol(port, methode, pfad) {
+  return new Promise(function (res, rej) {
+    var rq = http.request({ host: '127.0.0.1', port: port, path: pfad, method: methode }, function (a) { var t = ''; a.setEncoding('utf8'); a.on('data', function (c) { t += c; }); a.on('end', function () { res(t); }); });
+    rq.on('error', rej); rq.end();
+  });
+}
+/* Startet Chrome, verbindet, liefert {seite, schliesse}. Wirft Error mit Grund, wenn der Start scheitert. */
+async function starteBrowser(exe) {
+  var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lw-umbruch-chrome-')), kind = null, ws = null, fertig = false;
+  function raeume() {
+    if (fertig) return; fertig = true;
+    try { if (ws) ws.close(); } catch (e) { /* egal */ }
+    if (kind && kind.pid) { try { process.kill(-kind.pid, 'SIGKILL'); } catch (e) { try { kind.kill('SIGKILL'); } catch (e2) { /* weg */ } } }
+    try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* egal */ }
+  }
+  process.on('exit', raeume);
+  try {
+    var args = ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--disable-gpu'];
+    if (process.platform === 'linux' && process.getuid && process.getuid() === 0) args.push('--no-sandbox');
+    args.push('about:blank');
+    var ende = null, fehlerStart = null;
+    kind = cp.spawn(exe, args, { stdio: 'ignore', detached: true });
+    kind.on('exit', function (c, sg) { ende = 'Chrome beendet (Code ' + c + (sg ? ', Signal ' + sg : '') + ')'; });
+    kind.on('error', function (e) { fehlerStart = 'Start fehlgeschlagen: ' + e.message; });
+    var port = 0, t1 = Date.now();
+    while (!port) {
+      if (fehlerStart || ende) throw new Error(fehlerStart || ende + ' vor DevToolsActivePort');
+      if (Date.now() - t1 > 20000) throw new Error('DevToolsActivePort nach 20 s nicht da');
+      try { port = parseInt(fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0], 10) || 0; } catch (e) { /* noch nicht da */ }
+      if (!port) await schlafe(25);
+    }
+    var info; try { info = JSON.parse(await httpHol(port, 'PUT', '/json/new?about:blank')); } catch (e) { info = null; }
+    if (!info || !info.webSocketDebuggerUrl) {
+      var liste = JSON.parse(await httpHol(port, 'GET', '/json/list'));
+      info = liste.filter(function (x) { return x.type === 'page'; })[0];
+      if (!info) throw new Error('kein Seitenziel (page) gefunden');
+    }
+    ws = new WebSocket(info.webSocketDebuggerUrl);
+    await new Promise(function (res, rej) { ws.addEventListener('open', res); ws.addEventListener('error', function () { rej(new Error('WebSocket-Verbindung gescheitert')); }); });
+    var nr = 0, offen = {};
+    ws.addEventListener('message', function (ev) {
+      var m = JSON.parse(typeof ev.data === 'string' ? ev.data : String(ev.data));
+      if (m.id && offen[m.id]) { var o = offen[m.id]; delete offen[m.id]; if (m.error) o.rej(new Error(m.error.message + ' (' + o.methode + ')')); else o.res(m.result); }
+    });
+    ws.addEventListener('close', function () { Object.keys(offen).forEach(function (k) { offen[k].rej(new Error('Verbindung geschlossen')); delete offen[k]; }); });
+    var cdp = function (methode, params) { return new Promise(function (res, rej) { var id = ++nr; offen[id] = { res: res, rej: rej, methode: methode }; ws.send(JSON.stringify({ id: id, method: methode, params: params || {} })); }); };
+    async function auswerte(ausdruck) {   // Runtime.evaluate, Promise abwarten, Wert zurück
+      var r = await cdp('Runtime.evaluate', { expression: ausdruck, awaitPromise: true, returnByValue: true });
+      if (r.exceptionDetails) throw new Error('Fehler im Browser: ' + ((r.exceptionDetails.exception && r.exceptionDetails.exception.description) || r.exceptionDetails.text));
+      return r.result.value;
+    }
+    await cdp('Page.enable'); await cdp('Runtime.enable');
+    await cdp('Emulation.setDeviceMetricsOverride', { width: 794, height: 1123, deviceScaleFactor: 1, mobile: false });
+    var frameId = (await cdp('Page.getFrameTree')).frameTree.frame.id;
+    var seite = {
+      /* Inhalt per Page.setDocumentContent setzen, auf readyState «complete» und document.fonts.ready warten, Messung (35c messe) ausführen */
+      messe: async function (html, attrName) {
+        await cdp('Page.setDocumentContent', { frameId: frameId, html: html });
+        await auswerte('new Promise(function (r) { var t0 = Date.now(); (function w() { if (document.readyState === "complete" || Date.now() - t0 > 10000) r(1); else setTimeout(w, 10); })(); })');
+        await auswerte(MESSE + '\n;1');
+        await auswerte('document.fonts && document.fonts.ready ? document.fonts.ready.then(function () { return 1; }) : 1');
+        return await auswerte('(function (a) { window.__messung = null; window.__messeBauen(a)(); return window.__messung; })(' + JSON.stringify(attrName) + ')');
+      }
+    };
+    return { seite: seite, schliesse: raeume };
+  } catch (e) { raeume(); throw e; }
+}
+
+/* --- Läufer --- */
 async function lade(page, src, verteilt) {
   var a = Q.analysiere(src), pf = praefix(), html = Q.stempel(a, pf);
-  await page.setContent(html, { waitUntil: 'load' });
-  await page.addScriptTag({ content: MESSE });
-  await page.evaluate(function () { return document.fonts && document.fonts.ready ? document.fonts.ready.then(function () { return 1; }) : 1; });
-  var m = await page.evaluate(function (attrName) { window.__messung = null; window.__messeBauen(attrName)(); return window.__messung; }, 'data-lw-q-' + pf);
+  var m = await page.messe(html, 'data-lw-q-' + pf);
   S.a = a; S.doc.verteilt = !!verteilt;
   return { a: a, m: m, f: fuer35g(m), stempel: html };
 }
@@ -274,13 +359,13 @@ var PRO = [
 ];
 
 async function haupt() {
-  var pw;
-  try { pw = require('playwright'); } catch (e) { console.log('übersprungen: kein Chromium (playwright fehlt)'); return 0; }
+  var exe = findeChrome();
+  if (!exe) { console.log('ROT: ' + KEIN_CHROME); return 1; }
   var browser;
-  try { browser = await pw.chromium.launch(); } catch (e) { console.log('übersprungen: kein Chromium'); return 0; }
+  try { browser = await starteBrowser(exe); } catch (e) { console.log('ROT: nicht gemessen – Chrome (' + exe + ') nicht gestartet: ' + (e && e.message || e)); return 1; }
   var t0 = Date.now();
   try {
-    var page = await browser.newPage({ viewport: { width: 794, height: 1123 } });
+    var page = browser.seite;
     for (var i = 0; i < PRO.length; i++) {
       var pr = PRO[i], name = pr.n, src = fs.readFileSync(path.join(PROBEN, pr.d), 'utf8'), f0 = fehler, ok0 = ok, puffer = [], logAlt = console.log;
       if (pr.bekannt) console.log = function (s) { puffer.push(String(s)); };
@@ -315,8 +400,7 @@ async function haupt() {
         else console.log('  BEHOBEN: ' + name + ' – Marke «bekannt» in der Probenliste entfernen');
       }
     }
-    await page.close();
-  } finally { await browser.close(); }
+  } finally { browser.schliesse(); }
   var dt = (Date.now() - t0) / 1000;
   pruefe('Laufzeit unter 30 s (' + dt.toFixed(1) + ' s)', dt < 30);
   console.log((ok + fehler) + ' Prüfungen' + (fehler ? ', ' + fehler + ' FEHLER' : ', alle bestanden'));

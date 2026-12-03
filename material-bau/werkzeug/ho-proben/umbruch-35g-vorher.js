@@ -1,6 +1,5 @@
-/* Stand von src/js/35g-ho-umbruch.js VOR der Laufzeit-Optimierung (B1a, 03.12.2026, = html-original 77b9596).
-   Nur als Massstab für test-ho-umbruch.js (Abschnitt 16: alt und neu müssen byte-gleich sein). Nicht einbinden.
-   Einzige Änderung gegenüber 77b9596: Befund B1b (leere Seite, Einfügen nicht hinter .faden2), gleich wie im neuen Stand. */
+/* Stand von src/js/35g-ho-umbruch.js auf origin/html-original vor der Laufzeit-Optimierung (B1a, 03.12.2026, b7a6626), unverändert.
+   Nur als Massstab für test-ho-umbruch.js Abschnitt 16 (alt = neu byte-gleich ausser den Fällen von Befund 17). Nicht einbinden. */
 /* == 35g-ho-umbruch.js: Umbruch für Lernpfad-Seiten im HTML-Original (Etappe 5, BAUPLAN Task 5.1). Reine Logik, kein DOM.
    plane(messung) -> Schritt[]          aus Zahlen (Messung im Rahmen, macht die Leitung)
    wende(analyse, schritte) -> string   ändert die Quelle über LW.hoQuelle (ausschnitt, fuegeEin, entferne, setzeAttribut, ersetzeInnen, ersetzeBereich)
@@ -270,7 +269,7 @@
         if (z.anfang.length) auftraege.push({ pos: ort(bleibt[0]).startOffset, art: 'ein', start: ort(bleibt[0]).startOffset, wo: 'vor', html: html(z.anfang) + '\n  ' });
         if (z.ende.length) { var l = bleibt[bleibt.length - 1]; auftraege.push({ pos: ort(l).endOffset, art: 'ein', start: ort(l).startOffset, wo: 'nach', html: '\n  ' + html(z.ende) }); }
       } else {
-        var lead = 0; while (lead < kinder.length && (r[lead] === 'kopf' || (r[lead] === 'fest' && klassen(kinder[lead]).indexOf('faden2') < 0))) lead++;   // nicht über .faden2 hinweg (Befund B1b, 8d)
+        var lead = 0; while (lead < kinder.length && (r[lead] === 'fest' || r[lead] === 'kopf')) lead++;
         var anker = kinder.slice(lead).filter(function (n, i) { return r[lead + i] !== 'fluss'; })[0];
         var alle = html(z.anfang.concat(z.ende));
         if (anker) auftraege.push({ pos: ort(anker).startOffset, art: 'ein', start: ort(anker).startOffset, wo: 'vor', html: alle + '\n  ' });
