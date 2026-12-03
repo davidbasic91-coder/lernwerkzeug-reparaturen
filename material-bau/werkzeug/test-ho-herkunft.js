@@ -81,5 +81,8 @@ pruefe('C1 Rahmen-Skript ist gültiges JS', (function () { try { new vm.Script(s
 pruefe('C2 kein «</script» und kein «<!--»', !/<\/script|<!--/i.test(sk));
 pruefe('C3 Erfassen, splitText-Hülle und neue Botschaft im Rahmen-Skript', /splitText/.test(sk) && /MutationObserver/.test(sk) && /quelltexte/.test(sk) && /herkunftsWeg/.test(sk));
 
+pruefe('C4 keine Messhilfe im Rahmen-Skript (n1-c): kein «__lwHo»', !/__lwHo/.test(sk));
+pruefe('C5 keine Messhilfe in src/js (n1-c)', fs.readdirSync(path.join(P, 'src', 'js')).every(function (f) { return !/__lwHo/.test(fs.readFileSync(path.join(P, 'src', 'js', f), 'utf8')); }));
+
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 process.exit(fehler ? 1 : 0);

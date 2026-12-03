@@ -150,14 +150,14 @@
        in der Textknoten-Liste des ganzen Dokuments (gleiche Regel wie LW.hoQuelle.alleTexte), Offset 0 und seinen Wert (soll).
        Danach (zu) entstehen keine neuen Einträge mehr; nur splitText vererbt g und Offset an das abgespaltene Stück.
        u = Ordnungszahl beim Erfassen (bleibt, auch wenn g nachrückt); urEl: je Element beim Einfrieren der Bereich [a, b) seiner u (n1-b). */
-    var herkunft = new WeakMap(), stuecke = Object.create(null), urwert = Object.create(null), zu = false, erfassung = null, mo0 = null, urEl = new WeakMap(), geleert = Object.create(null);
+    var herkunft = new WeakMap(), stuecke = Object.create(null), urwert = Object.create(null), zu = false, mo0 = null, urEl = new WeakMap(), geleert = Object.create(null);
     function erfasse() {   // vor dem ersten Eingriff: ganz neu aufbauen (der Parser kann einen Knoten noch verlängern)
       if (zu) return;
       var l = texte(D, []); herkunft = new WeakMap(); stuecke = Object.create(null); urwert = Object.create(null);
       for (var g = 0; g < l.length; g++) { herkunft.set(l[g], { g: g, u: g, off: 0, soll: l[g].data }); stuecke[g] = [l[g]]; urwert[g] = l[g].data; }
       return l;
     }
-    function vorEingriff(api) {
+    function vorEingriff() {   // vor dem ersten Eingriff eines Skripts (oder bei DOMContentLoaded): erfassen und einfrieren
       if (zu) return;
       var l = erfasse(); zu = true;
       (function lauf(n, z) {   // gleiche Reihenfolge wie texte(D): Bereich der u je Element
@@ -167,8 +167,6 @@
         }
       })(D, { n: 0 });
       if (mo0) { mo0.disconnect(); mo0 = null; }
-      var sk = D.currentScript;
-      erfassung = { api: api, skript: sk ? (sk.id || sk.getAttribute('src') || '(ohne id)') : null, anzahl: l.length, werte: l.map(function (t) { return t.data; }), zeit: jetztZeit() };
     }
     try {
       mo0 = new MutationObserver(function () { erfasse(); });
@@ -182,15 +180,15 @@
         var P = W[k] && W[k].prototype; if (!P) return;
         schreibt[k].forEach(function (nm) {
           var d = Object.getOwnPropertyDescriptor(P, nm); if (!d || !d.configurable) return;
-          if (typeof d.value === 'function') { var f = d.value; d.value = function () { vorEingriff(k + '.' + nm); return f.apply(this, arguments); }; }
-          else if (d.set) { var s0 = d.set; d.set = function (v) { vorEingriff(k + '.' + nm); return s0.call(this, v); }; }
+          if (typeof d.value === 'function') { var f = d.value; d.value = function () { vorEingriff(); return f.apply(this, arguments); }; }
+          else if (d.set) { var s0 = d.set; d.set = function (v) { vorEingriff(); return s0.call(this, v); }; }
           else return;
           Object.defineProperty(P, nm, d);
         });
       });
       var teilen = Text.prototype.splitText;
       Text.prototype.splitText = function () {
-        vorEingriff('Text.splitText');
+        vorEingriff();
         var e = herkunft.get(this), alt = this.data, r = teilen.apply(this, arguments);
         if (e && e.soll === alt && r && r.nodeType === 3 && this.data + r.data === alt) {   // das neue Stück erbt Quellknoten und Offset
           e.soll = this.data;
@@ -198,13 +196,8 @@
         }
         return r;
       };
-      D.addEventListener('DOMContentLoaded', function () { vorEingriff('DOMContentLoaded'); }, true);
+      D.addEventListener('DOMContentLoaded', function () { vorEingriff(); }, true);
     } catch (eH) { zu = true; }   // ohne Beobachter keine Herkunft: alles bleibt beim alten Weg
-    /* Messhilfe der Probe (nur lesen, Kopien): Erfassung beim Einfrieren und Herkunft eines Knotens */
-    try {
-      Object.defineProperty(W, '__lwHoErfassung', { configurable: false, enumerable: false, get: function () { return erfassung ? JSON.stringify(erfassung) : null; } });
-      Object.defineProperty(W, '__lwHoHerkunft', { configurable: false, enumerable: false, value: function (t) { var e = herkunft.get(t); return e ? { g: e.g, off: e.off, soll: e.soll, ur: urwert[e.g] } : null; } });
-    } catch (eM) { /* egal */ }
 
     /* Markierung: ein Rahmen über dem gewählten Element (gehört nicht zur Datei, liegt am Ende von <html>) */
     var marke = null;
