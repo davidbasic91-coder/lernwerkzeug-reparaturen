@@ -42,11 +42,12 @@
   /* ---------- Messskript (läuft in der Arbeitsdatei, nicht im Werkzeug) ----------
      Wird als Text eingespritzt (messen.toString()), darf nichts von aussen benutzen. Messung relativ zum n-ten Seitenelement; zoom/Transform werden
      über das Verhältnis Rechteck zu Layoutgrösse (offsetWidth/offsetHeight) herausgerechnet. Ergebnis als JSON in <pre id="BSLAGE"> am Ende des Body. */
-  function messen() {
+  function messen(marke) {
+    var LAGE_ID = typeof marke === 'string' && marke ? marke : 'BSLAGE';   // je Lauf zufällig, damit die Datei kein eigenes Ergebnis unterschieben kann
     function r2(v) { return Math.round(v * 100) / 100; }
     function ausgabe(obj) {
       var pre = document.createElement('pre');
-      pre.id = 'BSLAGE';
+      pre.id = LAGE_ID;
       pre.textContent = JSON.stringify(obj).replace(/[<>&\u2028\u2029]/g, function (c) { return '\\u' + ('0000' + c.charCodeAt(0).toString(16)).slice(-4); });
       (document.body || document.documentElement).appendChild(pre);
     }
@@ -122,6 +123,10 @@
     if (document.readyState === 'complete') los(); else window.addEventListener('load', los);
   }
   P.messskript = '(' + messen.toString() + ')();';
+  /* Messskript mit Marke dieses Laufs (nur [A-Za-z0-9-]); ohne Marke gilt die feste Kennung BSLAGE */
+  function messskriptMit(marke) { return marke ? '(' + messen.toString() + ')(' + JSON.stringify(String(marke)) + ');' : P.messskript; }
+  function neueMarke() { return 'BSLAGE-' + kennung() + Math.random().toString(36).slice(2, 10); }
+  P.neueMarke = neueMarke;
 
   /* Messskript vor das echte Ende des body setzen (laut Parser, LW.hoQuelle/parse5), sonst ans Ende. Ein «</body>» in Kommentar,
      Skript oder Text zählt nicht. Ohne Parser oder bei Parserfehler: ans Ende (nie in einen Kommentar raten). */
@@ -139,8 +144,8 @@
       return pos < 0 ? -1 : pos + bom;
     } catch (e) { return -1; }
   }
-  function einspritzen(text) {
-    var tag = '<script>' + P.messskript + '<\/script>', pos = bodyEnde(text);
+  function einspritzen(text, marke) {
+    var tag = '<script>' + messskriptMit(marke) + '<\/script>', pos = bodyEnde(text);
     return pos < 0 ? text + '\n' + tag : text.slice(0, pos) + tag + text.slice(pos);
   }
   P.einspritzen = einspritzen;
@@ -154,8 +159,16 @@
       return c > 0 && c <= 0x10ffff ? String.fromCodePoint(c) : all;
     });
   }
-  function leseLage(dom) {
-    var m = /<pre id="BSLAGE">([\s\S]*?)<\/pre>/.exec(String(dom || ''));
+  /* marke gegeben: nur das <pre> mit genau dieser id zählt. Ohne Marke: nur, wenn genau ein <pre id="BSLAGE"> da ist (sonst null) */
+  function leseLage(dom, marke) {
+    dom = String(dom || '');
+    var m;
+    if (marke) m = new RegExp('<pre id="' + regexMasken(marke) + '">([\\s\\S]*?)<\\/pre>').exec(dom);
+    else {
+      var alle = dom.match(/<pre id="BSLAGE">/g);
+      if (!alle || alle.length !== 1) return null;
+      m = /<pre id="BSLAGE">([\s\S]*?)<\/pre>/.exec(dom);
+    }
     if (!m) return null;
     try { var o = JSON.parse(entitaeten(m[1])); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; } catch (e) { return null; }
   }
@@ -257,11 +270,12 @@
         meldungen.push('Dieses Dossier hat keine festen Seiten. Das PDF entsteht ohne Felder.');
       } else {
         melde('Messen …');
-        await d.fs.writeFile(arbeit, bytesMitBom(einspritzen(text)));
+        var marke = neueMarke();
+        await d.fs.writeFile(arbeit, bytesMitBom(einspritzen(text, marke)));
         var r1 = await chromeLauf(d, chrome, temp, { flags: FLAGS_MESSEN, url: url }, domPfad);
         var dom = '';
         try { dom = new TextDecoder('utf-8').decode(await d.fs.readFile(domPfad)); } catch (e) { dom = r1.stdout; }
-        messung = leseLage(dom);
+        messung = leseLage(dom, marke);
         if (!messung) { meldungen.push('Die Seiten liessen sich nicht messen. Das PDF entsteht ohne Felder.'); }
         else if (messung.fehler) { meldungen.push('Die Messung ist fehlgeschlagen (' + messung.fehler + '). Das PDF entsteht ohne Felder.'); messung = null; }
         else if (!messung.seiten || !messung.seiten.length) { meldungen.push('Dieses Dossier hat keine festen Seiten. Das PDF entsteht ohne Felder.'); messung = null; ohneSeiten = true; }

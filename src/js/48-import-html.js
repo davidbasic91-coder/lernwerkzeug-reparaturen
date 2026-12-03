@@ -29,11 +29,14 @@
   /* info (frei, M26): wird ergänzt um bom (Datei begann mit EF BB BF) und zeichensatz ('utf-8' | 'windows-1252'). Der Text kommt immer ohne BOM. */
   H.dekodiere = function (bytes, info) {
     info = info || {};
-    var utf = new TextDecoder('utf-8', { fatal: false, ignoreBOM: true }).decode(bytes);
-    info.bom = utf.charCodeAt(0) === 0xFEFF;
-    if (info.bom) utf = utf.slice(1);
+    info.bom = bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF;
+    var utf;
+    /* Gültigkeit entscheidet der strenge Dekoder, nicht ein Zeichen U+FFFD im Text (das darf in gültigem UTF-8 stehen) */
+    try { utf = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); } catch (e0) { utf = null; }
+    if (utf !== null) { info.zeichensatz = 'utf-8'; return info.bom ? utf.slice(1) : utf; }
     info.zeichensatz = 'utf-8';
-    if (utf.indexOf('\ufffd') < 0) return utf;
+    utf = new TextDecoder('utf-8', { fatal: false, ignoreBOM: true }).decode(bytes);
+    if (info.bom) utf = utf.slice(1);
     /* Prüfliste Nr. 18: der BOM darf nicht als «ï»¿» in den Text (sonst doppelt beim Speichern) */
     try { var w = new TextDecoder('windows-1252').decode(info.bom ? bytes.subarray(3) : bytes); info.zeichensatz = 'windows-1252'; return w; } catch (e) { return utf; }
   };

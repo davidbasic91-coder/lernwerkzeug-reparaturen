@@ -39,7 +39,7 @@ var PDF_QUELLE = fs.readFileSync(path.join(P, 'src', 'js', '35i-ho-pdf.js'), 'ut
 
 async function pdfBauen(n) { var d = await L.PDFDocument.create(); for (var i = 0; i < n; i++) d.addPage(paar(595.28, 841.89)); return await d.save(); }
 var PX_B = 595.28 / 0.75, PX_H = 841.89 / 0.75;
-function dom(lage) { return '<html><body><p>x</p><pre id="BSLAGE">' + lage + '</pre></body></html>'; }
+function dom(lage) { return '<html><body><p>x</p><pre id="@MARKE@">' + lage + '</pre></body></html>'; }
 function lageJson(o) { return JSON.stringify(o).replace(/[<>&]/g, function (c) { return '\\u' + ('0000' + c.charCodeAt(0).toString(16)).slice(-4); }); }
 var MESSUNG2 = { seiten: [{ i: 1, id: 'cover', b: PX_B, h: PX_H }, { i: 2, id: 't1', b: PX_B, h: PX_H }],
   felder: [{ seite: 2, typ: 'text', name: 't1-f01', x: 60, y: 200, b: 300, h: 80, tu: 'Aufgabe 1: Antwort' }, { seite: 2, typ: 'kaestchen', name: 't1-f02', x: 60, y: 400, b: 14, h: 14, tu: 'Fertig, wenn: ä' }, { seite: 1, typ: 'text', x: 60, y: 100, b: 200, h: 60 }] };
@@ -68,7 +68,8 @@ function bauen(opt) {
     if (t.indexOf('--dump-dom') >= 0) {
       var ziel = t[t.length - 1];
       var l = typeof opt.lage === 'function' ? opt.lage() : (opt.lage === undefined ? dom(lageJson(MESSUNG2)) : opt.lage);
-      map[ziel] = Buffer.from(l);
+      var mk = /BSLAGE-[A-Za-z0-9]+/.exec(gelesen || '');   // Marke dieses Laufs aus der eingespritzten Arbeitsdatei
+      map[ziel] = Buffer.from(String(l).split('@MARKE@').join(mk ? mk[0] : 'BSLAGE'));
       return { stdout: '', stderr: 'rauschen', code: 0 };
     }
     var pf = t.filter(function (x) { return x.indexOf('--print-to-pdf=') === 0; })[0];
@@ -184,6 +185,24 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
     gleich('leseLage: &nbsp; wird dekodiert', H.leseLage('<pre id="BSLAGE">{&quot;a&quot;:&quot;x&nbsp;y&quot;}</pre>'), { a: 'x\u00a0y' });
     gleich('leseLage: numerische und benannte Entitäten', H.leseLage('<pre id="BSLAGE">{&quot;a&quot;:&quot;&#39;&#x41;&apos;&amp;amp;&quot;}</pre>'), { a: "'A'&amp;" });
   })();
+  /* ---- Befund 4: Marke je Lauf, gefälschtes BSLAGE aus der Quelldatei zählt nicht ---- */
+  {
+    var fake = '<pre id="BSLAGE">{"seiten":[{"i":1,"id":"fake","b":1,"h":1}],"felder":[]}</pre>', echt = '<pre id="BSLAGE-abc123">{"seiten":[],"felder":[],"echt":1}</pre>';
+    gleich('leseLage mit Marke: Fälschung davor wird übergangen', H.leseLage('<body>' + fake + echt + '</body>', 'BSLAGE-abc123'), { seiten: [], felder: [], echt: 1 });
+    gleich('leseLage mit Marke: nur Fälschung -> null', H.leseLage('<body>' + fake + '</body>', 'BSLAGE-abc123'), null);
+    gleich('leseLage ohne Marke: zwei Treffer -> null', H.leseLage('<body>' + fake + fake + '</body>'), null);
+    gleich('leseLage ohne Marke: ein Treffer wie bisher', H.leseLage('<body>' + fake + '</body>').felder, []);
+    var ins = H.einspritzen('<html><body>A</body></html>', 'BSLAGE-abc123');
+    pruefe('einspritzen mit Marke: Marke steht im Skript', ins.indexOf('BSLAGE-abc123') > 0);
+    var sk = /<script>([\s\S]*)<\/script>/.exec(ins)[1], out2 = [];
+    var c2 = { document: { readyState: 'complete', fonts: null, body: { appendChild: function (n) { out2.push(n); } }, createElement: function () { return {}; }, querySelector: function () { return null; }, querySelectorAll: function () { return []; } },
+      window: { addEventListener: function () {} }, setTimeout: function (f) { f(); }, JSON: JSON, Array: Array, String: String, Math: Math };
+    vm.createContext(c2); vm.runInContext(sk, c2);
+    pruefe('Messskript mit Marke: pre trägt die Marke als id', out2.length === 1 && out2[0].id === 'BSLAGE-abc123');
+    var wfl = bauen({ chromeOrt: [CHROME], lage: '<html><body>' + fake + dom(lageJson(MESSUNG2)).replace('<html><body>', '') });   // Quelle fälscht BSLAGE, echte Messung steht dahinter
+    var rfl = await wfl.H.erzeuge(doc());
+    pruefe('erzeuge: gefälschtes BSLAGE der Quelle zählt nicht, echte Lage wird benutzt', rfl.mitFelder === true && rfl.seiten === 2);
+  }
   gleich('leseLage mit Entitäten', H.leseLage('<pre id="BSLAGE">{&quot;a&quot;:&quot;x &amp; y&quot;}</pre>'), { a: 'x & y' });
   gleich('leseLage ohne pre', H.leseLage('<html></html>'), null);
   gleich('leseLage kaputt', H.leseLage('<pre id="BSLAGE">{nein</pre>'), null);
