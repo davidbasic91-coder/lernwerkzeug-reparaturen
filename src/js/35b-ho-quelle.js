@@ -104,6 +104,7 @@
         j = i + m[0].length;
         if (imAttr) { var f = j < e && /[=A-Za-z0-9]/.test(src.charAt(j)) ? src.charAt(j) : ''; t = dekodiereAttr(src.slice(i, j), f); if (t === null) return null; }
         else t = dekodiereText(src.slice(i, j));
+        if (imAttr && t === src.slice(i, j) && j > i + 1) { j = i + 1; t = '&'; }   // A3-4: im Attribut kein Verweis (z. B. «&ampx»): wörtlicher Text, Zeichen für Zeichen
       } else if (c === 13) { j = src.charCodeAt(i + 1) === 10 && i + 1 < e ? i + 2 : i + 1; t = '\n'; }
       else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < e) { j = i + 2; t = src.slice(i, j); }
       else { j = i + 1; t = src.charAt(i); }
@@ -135,6 +136,8 @@
     if (String(vorher) !== t.value) return { fehler: 'skript' };           // Text kam vom Skript, nicht aus der Datei (K1)
     if (!ort(t)) return { fehler: 'skript' };
     vorher = String(vorher); nachher = String(nachher);
+    /* Text direkt unter head/html: nur Leerraum. Sichtbarer Text dort wandert neu geparst in den body (und head-Kinder danach mit) */
+    if (t.parentNode && (t.parentNode.tagName === 'head' || t.parentNode.tagName === 'html') && !/^[\t\n\f\r ]*$/.test(nachher)) return { fehler: 'aufbau' };
     if (vorher === nachher) return a.src;
     var v = 0, h = 0, m = Math.min(vorher.length, nachher.length);
     while (v < m && vorher.charCodeAt(v) === nachher.charCodeAt(v)) v++;

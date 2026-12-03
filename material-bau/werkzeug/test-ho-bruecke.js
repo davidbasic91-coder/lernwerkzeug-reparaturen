@@ -72,9 +72,10 @@ var echt = portAttrappe();
 schicke({ lw: 'ho', art: 'port', nonce: 'n0nce123abc' }, rahmenFenster, [echt]);
 pruefe('B4 richtiger Port wird genommen', k.verbunden() && typeof echt.onmessage === 'function');
 var zweiter = portAttrappe();
-schicke({ lw: 'ho', art: 'port', nonce: 'n0nce123abc' }, rahmenFenster, [zweiter]);
-pruefe('B5 zweiter Port wird nicht genommen', zweiter.onmessage === null);
-gleich('B5 nach dem Port hört das Werkzeug nicht mehr auf window', hoerer.length, 0);
+schicke({ lw: 'ho', art: 'port', nonce: 'n0nce123abc' }, { name: 'anderes' }, [zweiter]);
+pruefe('B5 zweiter Port (anderes Fenster) wird nicht genommen, Verbindung bleibt', zweiter.onmessage === null && k.verbunden());
+schicke({ lw: 'ho', art: 'wahl', q: 1 }, rahmenFenster, []);
+gleich('B5 nach dem Port: Botschaften über window werden nicht weitergegeben', erhalten.length, 0);
 echt.onmessage({ data: { art: 'wahl', q: 3, tag: 'p', kette: [1, 2, 3], text: 'Hallo', anzahl: 1, rechteck: { x: 1, y: 2, b: 3, h: 4 } } });
 gleich('B6 gültige Botschaft kommt an', erhalten.length === 1 && erhalten[0].q, 3);
 echt.onmessage({ data: { art: 'wahl', q: 11, tag: 'p', kette: [], anzahl: 1 } });
@@ -176,6 +177,22 @@ pruefe('E8 (Nr. 12) lange Pause der Zeitgeber (Hintergrund-Tab) ist kein Verbind
 v12c.port.onmessage({ data: { art: 'puls' } }); jetzt += 1000; tick8.f(); jetzt += 1000; tick8.f();
 pruefe('E8 danach mit Antwort weiter verbunden', v12c.k.verbunden() && !v12c.verl.length);
 v12c.k.trenne();
+/* A3-5: Neuladen sofort erkennen (gemessen in Chromium: load kommt VOR der Port-Botschaft, beim Neuladen schickt das neue Dokument sofort wieder einen Port) */
+var v13 = verbinde2();
+v13.fr._l.slice().forEach(function (f) { f({}); });   // load des neu geladenen Dokuments (das erste load kam vor dem Port)
+var neuPort = portAttrappe();
+schicke({ lw: 'ho', art: 'port', nonce: 'n0nce123abc' }, v13.fr.contentWindow, [neuPort]);
+gleich('E9 (A3-5) Neuladen: zweiter Port aus demselben Rahmen = neu-geladen, sofort', v13.verl, ['neu-geladen']);
+pruefe('E9 neuer Port wird nicht genommen, sondern geschlossen; nicht mehr verbunden', neuPort.onmessage === null && neuPort.geschlossen && !v13.k.verbunden());
+var v14 = verbinde2();
+v14.port.onmessage({ data: { art: 'text', q: 1, i: 0, vorher: 'a', nachher: 'b' } });
+v14.port.onmessage({ data: { art: 'weg' } });
+gleich('E10 (A3-5) weg über den Port (pagehide im Rahmen): erst die Änderung, dann neu-geladen', [v14.got.map(function (m) { return m.art; }), v14.verl], [['text'], ['neu-geladen']]);
+var v15 = verbinde2();
+schicke({ lw: 'ho', art: 'port', nonce: 'falsch' }, v15.fr.contentWindow, [portAttrappe()]);
+schicke({ lw: 'ho', art: 'port', nonce: 'n0nce123abc' }, { name: 'fremd' }, [portAttrappe()]);
+pruefe('E11 Port mit falscher Nonce oder aus fremdem Fenster nach dem Verbinden: kein Verlust', v15.k.verbunden() && !v15.verl.length);
+v15.k.trenne();
 
 /* ---------- F: Rahmen-Skript in einer DOM-Attrappe (Nr. 6, 8, 20, K1, K2/M3, plaintext-only, Einfügen) ----------
    Die Attrappe kann nur Logik prüfen; echtes Fokus-/Auswahl-/Tipp-Verhalten und die Sandbox-Ausnahmen prüft der Browser. */
@@ -208,6 +225,7 @@ function welt(opt) {
     e.getBoundingClientRect = function () { return { left: 0, top: 0, width: 10, height: 10, right: 10, bottom: 10 }; };
     e.querySelectorAll = function () { return []; };
     e.matches = function () { return false; };
+    e.focus = function () {};
     return e;
   }
   var head = E('head'), body = E('body'), html = E('html', {}, [head, body]);
@@ -230,8 +248,12 @@ function welt(opt) {
   c.parent = { postMessage: function (m, t, p) { w.hinaus.push(m); } };
   c.addEventListener = function (t, f) { (w.fh[t] = w.fh[t] || []).push(f); };
   c.history = { pushState: function () {}, replaceState: function () {} };
-  c.pageXOffset = 0; c.pageYOffset = 0; c.scrollTo = function () {}; c.getSelection = function () { return { removeAllRanges: function () {}, addRange: function () {} }; };
-  var w = { c: c, D: D, E: E, T: T, body: body, head: head, html: html, port: null, hinaus: [], fh: {}, timers: timers, ATTR: ATTR };
+  c.pageXOffset = 0; c.pageYOffset = 0; c.scrollTo = function () {}; var auswahl = { bereiche: [], gesetzt: [], removeAllRanges: function () { auswahl.bereiche = []; }, addRange: function (r) { auswahl.bereiche = [r]; auswahl.gesetzt.push(r); },
+    getRangeAt: function (i) { return auswahl.bereiche[i]; }, modify: function () {} };
+  Object.defineProperty(auswahl, 'rangeCount', { get: function () { return auswahl.bereiche.length; } });
+  Object.defineProperty(auswahl, 'isCollapsed', { get: function () { var r = auswahl.bereiche[0]; return !r || (r.startContainer === r.endContainer && r.startOffset === r.endOffset); } });
+  c.getSelection = function () { return auswahl; };
+  var w = { auswahl: auswahl, c: c, D: D, E: E, T: T, body: body, head: head, html: html, port: null, hinaus: [], fh: {}, timers: timers, ATTR: ATTR };
   vm.createContext(c);
   vm.runInContext(B.skript({ nonce: 'n0nce123abc', attr: ATTR, rolle: 0, farbe: '' }), c);
   w.an = function (m) { w.port.gesendet.length = 0; w.port.onmessage({ data: m }); return w.port.gesendet.slice(); };
@@ -286,6 +308,65 @@ pruefe('F7 ausserhalb des Bearbeitens wird nichts umgelenkt', !pe.verhindert);
 var w1b = welt({ ohnePlaintext: true }), pb = stempel(w1b, w1b.E('p', {}, [w1b.T('A')]), 1); w1b.body.appendChild(pb);
 w1b.an({ art: 'bearbeite', q: 1, texte: ['A'] });
 gleich('F8 Browser ohne plaintext-only: Ersatz contenteditable="true" (Einfügen/Aufbau bleiben geprüft)', pb.getAttribute('contenteditable'), 'true');
+
+/* A3-2 (Prüfliste Nr. 7, Teil 35c): eine Bearbeitung über viele Knoten = EINE Botschaft texte { q, liste:[{ i, vorher, nachher }] } in Dokumentreihenfolge */
+var w5 = welt(), sp5 = [], k5;
+for (k5 = 0; k5 < 60; k5++) sp5.push(w5.E('span', {}, [w5.T('w' + k5 + ' ')]));
+var p5 = stempel(w5, w5.E('p', {}, sp5), 1); w5.body.appendChild(p5);
+w5.an({ art: 'bearbeite', q: 1, texte: sp5.map(function (x) { return x.firstChild.data; }) });
+sp5[0].firstChild.data = 'w0'; for (k5 = 1; k5 < 60; k5++) sp5[k5].firstChild.data = '';   // Auswahl über alle 60 Knoten gelöscht
+var g5 = JSON.parse(JSON.stringify(w5.an({ art: 'beende' })));
+gleich('G1 60 Knoten geändert: genau eine texte-Botschaft, danach fertig', g5.map(function (m) { return m.art; }), ['texte', 'fertig']);
+var t5 = g5[0] || {};
+gleich('G1 liste: 60 Einträge, i aufsteigend 0…59', (t5.liste || []).map(function (x) { return x.i; }), sp5.map(function (x, i) { return i; }));
+gleich('G1 Werte: erster gekürzt, übrige geleert', [t5.q, t5.liste && t5.liste[0], t5.liste && t5.liste[59]], [1, { i: 0, vorher: 'w0 ', nachher: 'w0' }, { i: 59, vorher: 'w59 ', nachher: '' }]);
+var pt5 = JSON.parse(JSON.stringify(pr(t5) || {}));
+gleich('G1 pruefe lässt texte unverändert durch', [pt5.art, pt5.q, pt5.liste], [t5.art, t5.q, t5.liste]);
+var w5b = welt(), sp5b = [];
+for (k5 = 0; k5 < 5; k5++) sp5b.push(w5b.E('span', {}, [w5b.T('v' + k5)]));
+stempel(w5b, w5b.E('p', {}, sp5b), 1); w5b.body.appendChild(sp5b[0].parentNode);
+w5b.an({ art: 'bearbeite', q: 1, texte: ['v0', 'v1', 'v2', 'v3', 'v4'] });
+sp5b[2].firstChild.data = 'v2X';
+gleich('G2 nur ein Knoten geändert: die alte text-Botschaft', JSON.parse(JSON.stringify(w5b.an({ art: 'beende' }))), [{ art: 'text', q: 1, i: 2, vorher: 'v2', nachher: 'v2X' }, { art: 'fertig', q: 1, grund: 'werkzeug' }]);
+pruefe('G3 pruefe texte: i nicht aufsteigend -> abgelehnt', !pr({ art: 'texte', q: 1, liste: [{ i: 2, vorher: 'a', nachher: 'b' }, { i: 1, vorher: 'a', nachher: 'b' }] }));
+pruefe('G3 pruefe texte: i doppelt -> abgelehnt', !pr({ art: 'texte', q: 1, liste: [{ i: 1, vorher: 'a', nachher: 'b' }, { i: 1, vorher: 'c', nachher: 'd' }] }));
+pruefe('G3 pruefe texte: leere liste -> abgelehnt', !pr({ art: 'texte', q: 1, liste: [] }));
+pruefe('G3 pruefe texte: Wert kein String -> abgelehnt', !pr({ art: 'texte', q: 1, liste: [{ i: 0, vorher: 'a', nachher: 5 }] }));
+pruefe('G3 pruefe texte: Summe der Texte zu gross -> abgelehnt', !pr({ art: 'texte', q: 1, liste: [{ i: 0, vorher: new Array(150001).join('a'), nachher: '' }, { i: 1, vorher: new Array(150001).join('a'), nachher: '' }].concat([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(function (i) { return { i: i, vorher: new Array(150001).join('a'), nachher: '' }; })) }));
+pruefe('G3 pruefe texte: ohne q -> abgelehnt', !pr({ art: 'texte', liste: [{ i: 0, vorher: 'a', nachher: 'b' }] }));
+
+/* A3-5: pagehide im Rahmen: offene Änderung zuerst senden, dann weg */
+var w6 = welt(), p6 = stempel(w6, w6.E('p', {}, [w6.T('Alt')]), 1); w6.body.appendChild(p6);
+w6.an({ art: 'bearbeite', q: 1, texte: ['Alt'] });
+p6.firstChild.data = 'Neu'; w6.port.gesendet.length = 0;
+(w6.fh.pagehide || []).forEach(function (f) { f({}); });
+gleich('G4 pagehide: offene Änderung, dann weg', JSON.parse(JSON.stringify(w6.port.gesendet)).map(function (m) { return m.art; }), ['text', 'weg']);
+
+/* Zusatz 8: Doppelklick = Bearbeiten mit markiertem Wort; Tasten bis zum Start gehen nicht verloren */
+function bereich(t, s, e) { var r = { startContainer: t, endContainer: t, startOffset: s, endOffset: e }; r.cloneRange = function () { var k = bereich(t, s, e); k.kopie = true; return k; }; return r; }
+var w8 = welt(), t8 = w8.T('Hallo Welt'), p8 = stempel(w8, w8.E('p', {}, [t8]), 1); w8.body.appendChild(p8);
+w8.auswahl.bereiche = [bereich(t8, 6, 10)];                                   // der Browser hat «Welt» markiert
+w8.port.gesendet.length = 0;
+w8.ereignis('dblclick', t8, { clientX: 5, clientY: 5 });
+gleich('Z8 Doppelklick: Wunsch ans Werkzeug', JSON.parse(JSON.stringify(w8.port.gesendet)).map(function (m) { return m.art + ':' + m.q; }), ['wunsch:1']);
+var k8a = w8.ereignis('keydown', t8, { key: 'M', metaKey: false }), k8b = w8.ereignis('keydown', t8, { key: 'e', metaKey: false });
+pruefe('Z8 Tasten vor dem Start werden aufgehalten (nicht verloren)', k8a.verhindert && k8b.verhindert);
+w8.D.befehle.length = 0; w8.auswahl.gesetzt.length = 0;
+w8.an({ art: 'bearbeite', q: 1, texte: ['Hallo Welt'] });
+var g8a = w8.auswahl.gesetzt[w8.auswahl.gesetzt.length - 1] || {};
+gleich('Z8 beim Start ist das Wort markiert (die Auswahl des Doppelklicks)', [g8a.startOffset, g8a.endOffset, g8a.startContainer === t8], [6, 10, true]);
+gleich('Z8 die gepufferten Tasten werden danach eingetippt (ersetzen das Wort)', JSON.parse(JSON.stringify(w8.D.befehle)), [['insertText', 'M'], ['insertText', 'e']]);
+var w8b = welt(), t8b = w8b.T('Eins zwei'), p8b = stempel(w8b, w8b.E('p', {}, [t8b]), 1); w8b.body.appendChild(p8b);
+w8b.ereignis('dblclick', t8b, { clientX: 5, clientY: 5 });
+w8b.ereignis('keydown', t8b, { key: 'Backspace', metaKey: false }); w8b.ereignis('keydown', t8b, { key: 'Delete', metaKey: false });
+var k8c = w8b.ereignis('keydown', t8b, { key: 'ArrowLeft', metaKey: false });
+w8b.D.befehle.length = 0; w8b.an({ art: 'bearbeite', q: 1, texte: ['Eins zwei'] });
+gleich('Z8 Rücktaste/Entf werden nachgeholt, Pfeiltasten nicht aufgehalten', [JSON.parse(JSON.stringify(w8b.D.befehle)), k8c.verhindert], [[['delete', null], ['forwardDelete', null]], false]);
+var w8c = welt(), t8c = w8c.T('x'), p8c = stempel(w8c, w8c.E('p', {}, [t8c]), 1), ta8 = w8c.E('textarea', {}, [w8c.T('')]); w8c.body.appendChild(p8c); w8c.body.appendChild(ta8);
+w8c.ereignis('dblclick', t8c, { clientX: 5, clientY: 5 });
+pruefe('Z8 Tippen in ein Feld der Datei wird nicht aufgehalten', !w8c.ereignis('keydown', ta8, { key: 'a', metaKey: false }).verhindert);
+w8c.timers.filter(function (t) { return t.ms === 3000; }).forEach(function (t) { t.f(); });   // 3 s ohne Start (z. B. das Werkzeug lehnt ab)
+pruefe('Z8 nach 3 s ohne Start wird nichts mehr aufgehalten', !w8c.ereignis('keydown', t8c, { key: 'a', metaKey: false }).verhindert);
 
 /* K1: Text vom Skript verändert; K2/M3: Kopien */
 var w2 = welt(), pk1 = stempel(w2, w2.E('p', {}, [w2.T('Neu vom Skript')]), 1), pk2 = stempel(w2, w2.E('p', {}, [w2.T('Kopie')]), 2), pk3 = stempel(w2, w2.E('p', {}, [w2.T('Kopie')]), 2), leer = stempel(w2, w2.E('p', {}, []), 3), sty = stempel(w2, w2.E('style', {}, [w2.T('a{}')]), 4);

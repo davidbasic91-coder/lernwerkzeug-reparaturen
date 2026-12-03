@@ -213,6 +213,21 @@ gleich('B17 pre mit verschlucktem Umbruch: einer genügt', Q.ersetzeText(pr, 2, 
 var oh = Q.analysiere('<html><head></head>\n&lt;ä\n<p>x</p></html>'), ohq = qVon(oh, 'html'), ohk = Q.textknoten(oh, ohq).filter(function (k) { return k.wert === '<ä\n'; })[0];
 gleich('B17 unsichere Position (Text nach </head> ohne <body>) -> fehler ort', Q.ersetzeText(oh, ohq, ohk.i, '<ä\n', '<ö\n'), { fehler: 'ort' });
 
+/* Leitung 03.12.: Text mit Eltern head/html nur als Leerraum annehmen, sonst { fehler: 'aufbau' } (neu geparst wandert er in den body) */
+var hs = '<!DOCTYPE html>\n<html>\n<head>\n<title>T</title>\n</head>\n<body>\n<p>x</p>\n</body>\n</html>\n', ha = Q.analysiere(hs);
+var hq = ha.el.map(function (n) { return n.tagName; }).indexOf('head') + 1, htq = ha.el.map(function (n) { return n.tagName; }).indexOf('html') + 1;
+var hk = Q.textknoten(ha, hq).filter(function (t) { return t.wert === '\n'; })[0];
+gleich('B18 Leerraum im <head> mit Text -> fehler aufbau', Q.ersetzeText(ha, hq, hk.i, '\n', '\nX'), { fehler: 'aufbau' });
+var hNeu = Q.ersetzeText(ha, hq, hk.i, '\n', '\n  ');
+pruefe('B18 Leerraum im <head> bleibt Leerraum: erlaubt, title bleibt im head', typeof hNeu === 'string' && /<head>\n  <title>/.test(hNeu) && Q.analysiere(hNeu).el.filter(function (n) { return n.tagName === 'title'; })[0].parentNode.tagName === 'head');
+function textUnter(n, aus) { (n.childNodes || []).forEach(function (k) { if (k.nodeName === '#text') aus.push(k); else textUnter(k, aus); }); return aus; }
+var direkt = textUnter(ha.doc, []).filter(function (k) { return /^(head|html)$/.test(k.parentNode.tagName); }).map(function (k) { return k.sourceCodeLocation.startOffset; });
+var angenommen = Q.textknoten(ha, htq).filter(function (t) { return direkt.indexOf(t.s) >= 0 && typeof Q.ersetzeText(ha, htq, t.i, t.wert, t.wert + 'X') === 'string'; });
+gleich('B18 Prüfmenge: 3 Leerraum-Knoten direkt unter head (2) und html (1)', direkt.length, 3);
+gleich('B18 kein Textknoten direkt unter html/head nimmt sichtbaren Text an', angenommen.length, 0);
+var bodyP = ha.el.map(function (n) { return n.tagName; }).indexOf('p') + 1;
+pruefe('B18 normaler Text im body bleibt erlaubt', typeof Q.ersetzeText(ha, bodyP, 0, 'x', 'xX') === 'string');
+
 console.log('Teil A (Fassung 1): ' + teilA + ' Prüfungen, Teil B: ' + (ok + fehler - teilA) + ' Prüfungen');
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 process.exit(fehler ? 1 : 0);

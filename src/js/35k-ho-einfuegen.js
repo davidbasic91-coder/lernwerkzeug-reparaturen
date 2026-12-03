@@ -106,12 +106,20 @@
     return { ok: !fehler.length, fehler: fehler };
   };
 
+  var AUSWAHL = { select: { option: 1, optgroup: 1 }, optgroup: { option: 1 } };
+  function nurErlaubt(html, erlaubt) {   // oberste Ebene: nur erlaubte Elemente, Leerraum und Kommentare
+    var f; try { f = window.parse5.parseFragment(String(html)); } catch (e) { return false; }
+    return f.childNodes.every(function (k) { return k.nodeName === '#comment' || (k.nodeName === '#text' ? !/[^\t\n\f\r ]/.test(k.value) : !!erlaubt[k.tagName]); });
+  }
   /* Einfügen in die Quelle: { src, stelle } (stelle = Beginn des neuen Elements in src) oder { fehler } */
   K.setze = function (a, q, html, wo) {
     var n = a.el[q - 1];
     if (!n) return { fehler: 'ort' };
     /* Void und Rohtext (Inhalt ist Text, kein HTML: ein <p> darin landete im CSS/Skript): nur vor/nach */
     if ((wo === 'anfang' || wo === 'ende') && nurAussen(n)) return { fehler: nurAussen(n) };
+    /* A3-4b: neben <option>/<optgroup> (Eltern <select>/<optgroup>) nur, was dort gültig ist; sonst schiebt der Parser es weg oder verwirft es */
+    var eltern = (wo === 'vor' || wo === 'nach') && n.parentNode, erlaubt = eltern && eltern.namespaceURI === 'http://www.w3.org/1999/xhtml' && AUSWAHL[eltern.tagName];
+    if (erlaubt && !nurErlaubt(html, erlaubt)) return { fehler: 'auswahl' };
     var nl = a.zeilenende || '\n', vorne = wo === 'nach' ? nl : '', hinten = wo === 'vor' ? nl : '';
     var r = Q().fuegeEin(a, q, vorne + html + hinten, wo);
     if (typeof r !== 'string') return r;
@@ -128,7 +136,7 @@
     if (!q) { ui.toast('Wähle zuerst ein Element, neben oder in dem eingefügt werden soll.', 'hinweis'); return; }
     var html = art === 'html' ? extra.html : K.html(art, { klasse: klasse, zeilen: extra.zeilen, spalten: extra.spalten, src: extra.src, alt: extra.alt });
     var r = K.setze(a, q, html, wo);
-    if (r.fehler) { ui.toast(r.fehler === 'rohtext' ? 'In diesem Element (Skript, Stil, Textfeld, Auswahl) steht kein HTML. Wähle «vor» oder «nach dem Element».' : O().fehlerText(r), 'hinweis'); return; }
+    if (r.fehler) { ui.toast(r.fehler === 'rohtext' ? 'In diesem Element (Skript, Stil, Textfeld, Auswahl) steht kein HTML. Wähle «vor» oder «nach dem Element».' : r.fehler === 'auswahl' ? 'Neben einer Option einer Auswahlliste stehen nur weitere Optionen (oder Gruppen). Wähle die Auswahlliste selbst und füge davor oder danach ein.' : O().fehlerText(r), 'hinweis'); return; }
     var titel = 'Einfügen: ' + (ARTEN.filter(function (x) { return x.art === art; })[0] || {}).titel;
     O().aendere(titel, r.src, { waehle: r.stelle, umbruch: true });
   }

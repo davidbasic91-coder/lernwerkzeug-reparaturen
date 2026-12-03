@@ -140,5 +140,12 @@ pruefe('C6 alle (alles): ein Patch, rückwärts = Original byte-gleich', !!p7 &&
 var c7 = frisch(s7), z7 = c7.F.panel.z; z7.muster = 'Wasser'; z7.durch = 'Meer'; z7.bereich = 'attribute'; c7.F.panel.ersetzen(true);
 pruefe('C6 Panel: Alle ersetzen im Bereich Attribute', c7.st.src.indexOf('title="Z&uuml;rich Meer"') > 0 && c7.st.src.indexOf('Meer &amp; <b>Meer</b>&nbsp;Meer') > 0 && c7.st.src.indexOf('<title>T Wasser</title>') > 0);
 
+/* A3-4: «&amp» ohne Semikolon vor Buchstabe ist im Attribut wörtlicher Text (kein Verweis): jeder Buchstabe ist ein eigener Treffer */
+var srcE = '<html><body><p title="x&ampx">x&ampx</p></body></html>', aE = Q.analysiere(srcE);
+var lE = F.finde(aE, 'x', { bereich: 'attribute' });
+gleich('E1 Attribut x&ampx: Treffer sind die beiden x, nicht «&ampx»', lE.filter(function (h) { return h.art === 'attribut'; }).map(function (h) { return h.wort; }), ['x', 'x']);
+gleich('E2 alle ersetzen im Attribut: title="y&ampy"', F.ersetze(aE, lE.filter(function (h) { return h.art === 'attribut'; }), 'y', 'x', { bereich: 'attribute' }), srcE.replace('x&ampx"', 'y&ampy"'));
+var rE = F.ersetze(aE, lE, 'y', 'x', { bereich: 'attribute' });
+pruefe('E3 alle ersetzen (Text und Attribut): String, Attribut neu geparst = y&ampy', typeof rE === 'string' && Q.analysiere(rE).el.filter(function (n) { return n.tagName === 'p'; })[0].attrs[0].value === 'y&ampy');
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 process.exit(fehler ? 1 : 0);

@@ -300,6 +300,12 @@ function rejects(p) { return p.then(function () { return null; }, function (e) {
     { seite: 1, typ: 'radio', gruppe: 'q5', option: 'ja', x: 100, y: 500, b: 16, h: 16 }] });              // ohne data-feld: wie bisher
   var rr = await lies(br), rctx = rr.doc.context;
   gleich('radio mit data-feld: Präfix bleibt', namen(rr.seiten[0]), ['frage3-ja', 'frage3-nein_A', 'frage3-ja_2', 'frage4-ja', 'frage4-ja_2', 'q5_ja']);
+  /* A3-4c: Präfix auch über ascii(); ohne Option/Wert kein «name-name» */
+  var br2 = await F.setze(await pdfBauen([[A4B, A4H]]), { seiten: [seitePx(1, 'r')], felder: [
+    { seite: 1, typ: 'radio', name: 'Frage 6 ä', gruppe: 'q6', option: 'ja', x: 100, y: 100, b: 16, h: 16 },
+    { seite: 1, typ: 'radio', name: 'frage7', gruppe: 'q7', x: 100, y: 200, b: 16, h: 16 },
+    { seite: 1, typ: 'radio', name: 'frage7', gruppe: 'q7', x: 160, y: 200, b: 16, h: 16 }] });
+  gleich('radio: Präfix über ascii(), ohne Option nur der Name (eindeutig)', namen((await lies(br2)).seiten[0]), ['Frage_6_a-ja', 'frage7', 'frage7_2']);
   rr.seiten[0].widgets.filter(function (x) { return x.ft === '/Btn'; }).forEach(function (x) {
     var mk = rctx.lookup(x.d.get(N('MK')), L.PDFDict);
     gleich('radio mit Namen ' + x.name + ': Kästchen-Regeln (/Btn ohne Radio-Flag, /MK /CA (8), /DA /ZaDb)', [x.ft, (x.ff || 0) & (1 << 15), wert(mk.get(N('CA'))), x.da], ['/Btn', 0, '8', '/ZaDb 0 Tf 0 g']);

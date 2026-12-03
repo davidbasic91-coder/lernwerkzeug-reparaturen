@@ -93,8 +93,9 @@
     if (doppelt.length) throw fehlerMit('Feldname doppelt: ' + doppelt.filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ') + '. Die Felder werden nicht gesetzt.', 'namen');
     plan.forEach(function (p) {            // radio → Kästchen je Option (D7); Name aus Gruppe + Option wie auswahl.py
       if (!p.radio) return;                // mit data-feld (f.name): dieser Name bleibt als Präfix, «<name>-<Option>» (wie ampelpick in 35i)
-      var f = p.f, opt = f.option !== undefined ? f.option : (f.wert !== undefined ? f.wert : (f.name || ''));
-      p.name = f.name ? eindeutig(String(f.name) + '-' + ascii(opt), fest) : eindeutig(ascii((f.gruppe || '') + ' ' + opt), fest);
+      var f = p.f, hatOpt = f.option !== undefined || f.wert !== undefined, opt = f.option !== undefined ? f.option : (f.wert !== undefined ? f.wert : (f.name || ''));
+      /* A3-4c: Präfix auch über ascii(); ohne Option/Wert nur der Name (kein «name-name») */
+      p.name = f.name ? eindeutig(ascii(f.name) + (hatOpt ? '-' + ascii(opt) : ''), fest) : eindeutig(ascii((f.gruppe || '') + ' ' + opt), fest);
     });
     plan.forEach(function (p) {
       var s = seitenPdf[p.k], r = p.rect;

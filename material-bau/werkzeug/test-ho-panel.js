@@ -237,6 +237,46 @@ function umgebung(mitCss, echtesCss) {
   var vor16 = O4.quelle(); klick(sp4, 'Löschen'); await warte(60);
   pruefe('C16 Löschen nach Änderung ohne Neuzeichnen: nur ein h2 weniger', O4.quelle().split('Woher kommt das Wasser?').length === 2 && O4.quelle().length < vor16.length);
   O4.wegnehmen();
+  /* A3-3: frische Analyse prüft auch den Quelltext des Elements. Ein anderes h2 rückt an dieselbe Nummer (Einfügen davor),
+     das noch nicht neu gezeichnete Panel klickt «Löschen» bzw. «Code übernehmen»: nichts schreiben, Meldung, Panel neu */
+  var w9 = umgebung(false, true), O9 = w9.LW.hoOriginal;
+  await O9.zeige({ v: 2, id: 'p9', art: 'htmloriginal', titel: 'M', dateitext: src, seiten: [] }); await warte(10);
+  var a9 = O9.analyse(), q9 = 0; a9.el.forEach(function (n, i) { if (!q9 && n.tagName === 'h2') q9 = i + 1; });
+  w9.rahmen({ art: 'wahl', q: q9, tag: 'h2', kette: [q9], text: 'x', anzahl: 1, rechteck: {} }); await warte(60);
+  var sp9 = w9.ctx.document.body.querySelector('.lw-ho-spalte'), h9 = a9.el[q9 - 1].sourceCodeLocation.startOffset;
+  O9.aendere('Einfügen (Probe)', a9.src.slice(0, h9) + '<h2>Fremd</h2>' + a9.src.slice(h9));   // anderes h2 steht jetzt an Nummer q9
+  var vor9 = O9.quelle(), t9 = w9.toasts.length;
+  klick(sp9, 'Löschen');
+  gleich('C19 Löschen im alten Panel nach Einfügen davor: Quelle unverändert', O9.quelle() === vor9, true);
+  pruefe('C19 … mit Meldung', w9.toasts.length > t9);
+  var code9 = sp9.querySelectorAll('textarea').filter(function (x) { return x.attrs['aria-label'] === 'Code des gewählten Elements'; })[0];
+  code9.value = '<h2>Ersetzt</h2>'; t9 = w9.toasts.length;
+  klick(sp9, 'Code übernehmen');
+  gleich('C19 Code übernehmen im alten Panel: Quelle unverändert (das fremde h2 bleibt)', O9.quelle() === vor9, true);
+  pruefe('C19 … mit Meldung', w9.toasts.length > t9);
+  O9.wegnehmen();
+  /* Stil-Regel mit gleichem Selektor rückt davor (in @media): das alte Panel darf nicht die neue Regel ändern */
+  var srcM = '<!DOCTYPE html><html><head><style>.x { color: red; }</style></head><body><p class="x">Hallo</p></body></html>';
+  var w10 = umgebung(false, true), O10 = w10.LW.hoOriginal;
+  await O10.zeige({ v: 2, id: 'p10', art: 'htmloriginal', titel: 'S', dateitext: srcM, seiten: [] }); await warte(10);
+  var a10 = O10.analyse(), q10 = 0; a10.el.forEach(function (n, i) { if (n.tagName === 'p') q10 = i + 1; });
+  w10.rahmen({ art: 'wahl', q: q10, tag: 'p', kette: [q10], text: 'Hallo', anzahl: 1, rechteck: {} }); await warte(60);
+  w10.rahmen({ art: 'treffer', q: q10, nrn: [1] }); await warte(60);
+  var sp10 = w10.ctx.document.body.querySelector('.lw-ho-spalte');
+  O10.aendere('Regel davor (Probe)', srcM.replace('<style>', '<style>@media print { .x { color: blue; } } '));
+  var vor10 = O10.quelle(), farbe = sp10.querySelectorAll('input').filter(function (x) { return x.attrs['aria-label'] === 'color'; })[0];
+  pruefe('C20 Eingabefeld «color» der Regel vorhanden', !!farbe);
+  if (farbe) { farbe.value = 'green'; farbe.feuer('change'); }
+  gleich('C20 Stil-Regel im alten Panel nach neuer Regel mit gleichem Selektor davor: Quelle unverändert', O10.quelle() === vor10, true);
+  O10.wegnehmen();
+  var w11 = umgebung(false, true), O11 = w11.LW.hoOriginal;
+  await O11.zeige({ v: 2, id: 'p11', art: 'htmloriginal', titel: 'S', dateitext: srcM, seiten: [] }); await warte(10);
+  w11.rahmen({ art: 'wahl', q: q10, tag: 'p', kette: [q10], text: 'Hallo', anzahl: 1, rechteck: {} }); await warte(60);
+  w11.rahmen({ art: 'treffer', q: q10, nrn: [1] }); await warte(60);
+  var sp11 = w11.ctx.document.body.querySelector('.lw-ho-spalte'), f11 = sp11.querySelectorAll('input').filter(function (x) { return x.attrs['aria-label'] === 'color'; })[0];
+  f11.value = 'green'; f11.feuer('change'); f11.value = 'navy'; f11.feuer('change');   // zweimal im selben Panel, ohne Neuzeichnen
+  pruefe('C20 zwei eigene Änderungen an derselben Regel ohne Neuzeichnen: beide geschrieben', /\.x \{ color: navy; \}/.test(O11.quelle()));
+  O11.wegnehmen();
   /* Nr. 17: <style>-Nummer = Reihenfolge der style-Elemente (auch ohne Regeln davor) */
   var srcSt = '<!DOCTYPE html><html><head><style>/* leer */</style><style>.x { color: red; }</style></head><body><p class="x">Hallo</p></body></html>';
   var w5 = umgebung(false, true), O5 = w5.LW.hoOriginal;

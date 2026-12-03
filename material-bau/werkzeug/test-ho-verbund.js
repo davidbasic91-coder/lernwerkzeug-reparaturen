@@ -7,7 +7,7 @@
    Teil 4 Zufall: Saaten x N gemischte Änderungen (Text, CSS, Attribut, Umbruch) an allen ho-proben/*.html (ausser schwer-*) und einem aus
           ls208-geruest.json gebauten Dossier; nach jeder Änderung Bytes ausserhalb der geänderten Stellen = 0, am Ende rückwärts = Original.
    Teil 5 Schwere Dateien: ho-proben/schwer-erwartet.json (falls vorhanden): analysiere ohne Ausnahme, jeder Textknoten wert+'X' und zurück, Fehlerarten = «ablehnen».
-   Aufruf: node material-bau/werkzeug/test-ho-verbund.js [Saaten=1,2,3] [N=100] [--voll] [--teile=1,2,3,4,5]   (--voll: Teil 5 ohne Selbstdrosselung)   Exit 1 bei Fehler */
+   Aufruf: node material-bau/werkzeug/test-ho-verbund.js [Saaten=1,2,3] [N=100] [--voll] [--teile=1,2,3,4,5]   (--voll: Teil 5 ohne Selbstdrosselung, Teil 4 auch mit Dateien über 1 MB)   Exit 1 bei Fehler */
 'use strict';
 var fs = require('fs'), vm = require('vm'), path = require('path'), cp = require('child_process');
 var P = path.resolve(__dirname, '..', '..'), PROBEN = path.join(__dirname, 'ho-proben');
@@ -565,7 +565,9 @@ function zufallsDatei(name, orig, saat, nAend, stat) {
   return { fehler: fl, aenderungen: patches.length };
 }
 
-var dateien4 = fs.readdirSync(PROBEN).filter(function (n) { return /\.html$/.test(n) && !/^schwer-/.test(n); }).sort().map(function (n) { return [n, probe(n)]; });
+var grosse4 = [];   // Dateien über 1 MB (z. B. gross-155.html von Opus B, 5 MB): Zufall nur mit --voll, sonst ein Lauf dauert Minuten
+var dateien4 = fs.readdirSync(PROBEN).filter(function (n) { if (!/\.html$/.test(n) || /^schwer-/.test(n)) return false; if (!VOLL && fs.statSync(path.join(PROBEN, n)).size > 1e6) { grosse4.push(n); return false; } return true; }).sort().map(function (n) { return [n, probe(n)]; });
+if (grosse4.length) console.log('  ohne --voll ausgelassen (über 1 MB): ' + grosse4.join(', '));
 dateien4.push(['ls208-gebaut', LS208]);
 var gesamt4 = { aenderungen: 0, stat: {} }, zeile4 = {};
 dateien4.forEach(function (d) {
