@@ -13,7 +13,7 @@ let fehler = 0;
 function pruefe(ok, text) { console.log((ok ? 'OK   ' : 'FEHLT') + ' ' + text); if (!ok) fehler++; }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] });   // nacht-band: kein Schlüsselbund
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const konsole = [];
   page.on('pageerror', e => konsole.push('pageerror: ' + e.message));

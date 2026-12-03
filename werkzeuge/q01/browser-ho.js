@@ -51,7 +51,7 @@ async function starteBrowser(exe, url) {
   }
   process.on('exit', raeume);
   try {
-    var args = ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank'];
+    var args = ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--use-mock-keychain', '--password-store=basic', 'about:blank'];
     if (process.platform === 'linux' && process.getuid && process.getuid() === 0) args.splice(1, 0, '--no-sandbox');
     var ende = null, fehlerStart = null;
     kind = cp.spawn(exe, args, { stdio: 'ignore', detached: true });

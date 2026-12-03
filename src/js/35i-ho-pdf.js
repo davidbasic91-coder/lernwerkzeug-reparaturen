@@ -23,6 +23,7 @@
   /* Entscheid David 03.12.: Netz beim Druck erlaubt (wie die Ansicht, D11); darum kein --host-resolver-rules (das Studio sperrt das Netz). */
   var FLAGS = ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
     '--disable-component-update', '--disable-sync', '--disable-extensions',
+    '--use-mock-keychain', '--password-store=basic',   // nacht-band: kein Zugriff auf den Schlüsselbund (wie nacht-pdf)
     '--virtual-time-budget=' + VIRTUELLE_ZEIT_MS];
   var FLAGS_MESSEN = ['--dump-dom', '--window-size=1400,2000'];
   var FLAGS_DRUCK = ['--no-pdf-header-footer'];
