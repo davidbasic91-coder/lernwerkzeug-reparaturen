@@ -1,7 +1,7 @@
 /* == 35k-ho-einfuegen.js: Neue Elemente ins HTML-Original einfügen (BAUPLAN Task 4.3, D13) ==
    Besitzer: Craft (Zweig craft-ho-ansicht). Abschnitt «Einfügen» im Element-Panel (35f): Absatz, Überschrift h2–h4, Liste, Tabelle (Zeilen × Spalten),
    Bild (Datei -> data:), Trennlinie, HTML aus der Zwischenablage (geprüft mit parse5). Ort: nach / vor dem gewählten Element, am Anfang / am Ende darin
-   (Void-Elemente nur vor/nach). Klasse: Vorschlag vom nächsten Element gleicher Art (z. B. p.ww-p im Lernpfad), damit das Design der Datei greift.
+   (Void- und Rohtext-Elemente wie script, style, textarea, title, noscript, select nur vor/nach). Klasse: Vorschlag vom nächsten Element gleicher Art (z. B. p.ww-p im Lernpfad), damit das Design der Datei greift.
    Die Quelle ändert sich nur über LW.hoQuelle.fuegeEin; bei Bauart A folgt der Umbruch (D5) im selben Rückgängig-Schritt.
    Reine Hilfen (Tests): LW.hoEinfuegen.{ html(art, { klasse, zeilen, spalten, src, alt }), vorschlag(a, q, tag, wo), pruefeHtml(text) -> { ok, fehler[] },
    setze(a, q, html, wo) -> { src, stelle } | { fehler } }. */
@@ -19,6 +19,15 @@
   ];
   K.arten = ARTEN;
   var VOID = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1, meta: 1, source: 1, track: 1, wbr: 1, param: 1 };
+  var ROHTEXT = { textarea: 1, title: 1, noscript: 1, xmp: 1, iframe: 1, noembed: 1, noframes: 1, plaintext: 1, select: 1, option: 1, optgroup: 1 };
+  /* Elemente, in die man nichts hineinsetzt (nur vor/nach): Void und Rohtext. Gibt '' oder den Fehlernamen zurück. */
+  function nurAussen(n) {
+    if (!n) return '';
+    if (VOID[n.tagName]) return 'void';
+    if (n.tagName === 'script' || n.tagName === 'style' || (ROHTEXT[n.tagName] && n.namespaceURI === 'http://www.w3.org/1999/xhtml')) return 'rohtext';
+    return '';
+  }
+  K.nurAussen = nurAussen;
   function escA(t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
   function escT(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function kl(k) { k = String(k || '').replace(/\s+/g, ' ').trim(); return k ? ' class="' + escA(k) + '"' : ''; }
@@ -86,7 +95,9 @@
         if (/^(script|iframe|object|embed|frame|frameset|base|meta|link)$/.test(k.tagName)) fehler.push('«<' + k.tagName + '>» wird hier nicht eingefügt.');
         (k.attrs || []).forEach(function (x) {
           if (/^on/i.test(x.name)) fehler.push('Das Attribut «' + x.name + '» (Skript) wird hier nicht eingefügt.');
-          if (/^\s*javascript:/i.test(x.value)) fehler.push('Ein Link mit «javascript:» wird hier nicht eingefügt.');
+          var wert = String(x.value).replace(/[\u0000-\u001f\ufffd]/g, '').replace(/^\s+/, '');   // parse5 hat Entitäten schon aufgelöst; Tab/LF/CR/Steuerzeichen ignoriert der Browser im Schema
+          if (/^(javascript|vbscript):/i.test(wert)) fehler.push('Ein Link mit «' + wert.split(':')[0].toLowerCase() + ':» wird hier nicht eingefügt.');
+          else if (/^data:\s*text\/html/i.test(wert)) fehler.push('Ein Wert mit «data:text/html» wird hier nicht eingefügt.');
         });
         lauf(k);
       });
@@ -99,12 +110,17 @@
   K.setze = function (a, q, html, wo) {
     var n = a.el[q - 1];
     if (!n) return { fehler: 'ort' };
-    if (VOID[n.tagName] && (wo === 'anfang' || wo === 'ende')) return { fehler: 'void' };
+    /* Void und Rohtext (Inhalt ist Text, kein HTML: ein <p> darin landete im CSS/Skript): nur vor/nach */
+    if ((wo === 'anfang' || wo === 'ende') && nurAussen(n)) return { fehler: nurAussen(n) };
     var nl = a.zeilenende || '\n', vorne = wo === 'nach' ? nl : '', hinten = wo === 'vor' ? nl : '';
     var r = Q().fuegeEin(a, q, vorne + html + hinten, wo);
     if (typeof r !== 'string') return r;
-    var p = Q().patch(a.src, r);
-    return { src: r, stelle: p.start + p.neu.indexOf(html) };
+    /* Lage aus der Einfügestelle selbst (Probe mit einer Marke, die in der Quelle nicht vorkommt), nicht per Textvergleich: bei gleichem Nachbarelement ist der Unterschied zweideutig */
+    var marke = '\uE000', k = 0;
+    while (a.src.indexOf(marke) >= 0 && k++ < 50) marke += '\uE001';
+    var pr = Q().fuegeEin(a, q, marke, wo);
+    if (typeof pr !== 'string') return pr;
+    return { src: r, stelle: pr.indexOf(marke) + vorne.length };
   };
 
   function einfuegen(art, wo, klasse, extra) {
@@ -112,7 +128,7 @@
     if (!q) { ui.toast('Wähle zuerst ein Element, neben oder in dem eingefügt werden soll.', 'hinweis'); return; }
     var html = art === 'html' ? extra.html : K.html(art, { klasse: klasse, zeilen: extra.zeilen, spalten: extra.spalten, src: extra.src, alt: extra.alt });
     var r = K.setze(a, q, html, wo);
-    if (r.fehler) { ui.toast(O().fehlerText(r), 'hinweis'); return; }
+    if (r.fehler) { ui.toast(r.fehler === 'rohtext' ? 'In diesem Element (Skript, Stil, Textfeld, Auswahl) steht kein HTML. Wähle «vor» oder «nach dem Element».' : O().fehlerText(r), 'hinweis'); return; }
     var titel = 'Einfügen: ' + (ARTEN.filter(function (x) { return x.art === art; })[0] || {}).titel;
     O().aendere(titel, r.src, { waehle: r.stelle, umbruch: true });
   }
@@ -145,7 +161,7 @@
   var zustand = { wo: 'nach', art: 'p', zeilen: 3, spalten: 2 };
   function abschnitt(a, q) {
     if (!q) return null;
-    var n = a.el[q - 1], istVoid = !!VOID[n.tagName];
+    var n = a.el[q - 1], istVoid = !!nurAussen(n);
     if (istVoid && (zustand.wo === 'anfang' || zustand.wo === 'ende')) zustand.wo = 'nach';
     var woId = LW.neueId('hok'), klId = LW.neueId('hok');
     var wo = el('select', { id: woId }, [['nach', 'nach dem Element'], ['vor', 'vor dem Element'], ['anfang', 'am Anfang darin'], ['ende', 'am Ende darin']].map(function (x) {
