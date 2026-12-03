@@ -77,9 +77,11 @@
   /* Nr. 16 / A3-3: jede Aktion holt die Analyse beim Klick frisch (die Quelle kann sich seit dem Zeichnen geändert haben).
      Das Element muss noch an derselben Nummer stehen, dasselbe Tag und denselben Quelltext haben (merk.code, beim Zeichnen gemerkt
      und nach eigenen Änderungen nachgeführt), sonst wird nichts geschrieben: Meldung und Panel neu. */
-  function frisch(q, tag, merk) {
+  function frisch(q, tag, merk, behalte) {
     var a = O().analyse(), n = a && knoten(a, q);
     if (!n || n.tagName !== tag || (merk && Q().ausschnitt(a, q) !== merk.code)) {
+      /* A5-4 behalte: getippter, nicht übernommener Text (Code-Feld) – Panel nicht neu zeichnen, damit er nicht verloren geht */
+      if (behalte) { ui.toast('Die Auswahl hat sich verändert. Dein Text bleibt im Feld; wähle das Element neu.', 'hinweis'); return null; }
       ui.toast('Die Auswahl hat sich verändert. Wähle das Element neu.', 'hinweis'); zeichneBald(true); return null;
     }
     return a;
@@ -99,11 +101,14 @@
   function istFokusDrin() { var f = document.activeElement; return !!(spalte && f && spalte.contains(f) && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)); }
   /* zwingend: neue Wahl oder neuer Abschnitt; sonst wartet das Neuzeichnen, solange jemand in einem Feld des Panels schreibt */
   var zwingendOffen = false;
+  /* A5-4: im Code-Feld getippter, nicht übernommener Text geht bei keinem gewöhnlichen Neuzeichnen verloren (auch nicht beim Verlassen des Felds) */
+  var codeFeld = null;   // { f, code }
+  function codeOffen() { return !!(codeFeld && spalte && spalte.contains(codeFeld.f) && codeFeld.f.value !== codeFeld.code); }
   function zeichneBald(zwingend) {
     if (!spalte) return;
     if (zwingend) zwingendOffen = true;
     clearTimeout(zeit);
-    zeit = setTimeout(function () { if (!zwingendOffen && istFokusDrin()) { offenWartet = true; return; } zwingendOffen = false; zeichne(); }, 30);
+    zeit = setTimeout(function () { if (!zwingendOffen && (istFokusDrin() || codeOffen())) { offenWartet = true; return; } zwingendOffen = false; zeichne(); }, 30);
   }
   function aendere(titel, neu, opt) {
     var ok = O().aendere(titel, neu, opt);
@@ -238,16 +243,18 @@
     var f = el('textarea', { class: 'lw-ho-code', rows: '10', spellcheck: 'false', 'aria-label': 'Code des gewählten Elements' });
     f.value = gross ? code.slice(0, 200000) : code;
     if (gross) f.readOnly = true;
+    codeFeld = { f: f, code: f.value };
     f.addEventListener('blur', function () { if (offenWartet) { offenWartet = false; zeichneBald(); } });
     var kn = el('div', { class: 'lw-ho-knoepfe' }, [
       knopf('Code übernehmen', function () {
         if (gross) { ui.toast('Das Element ist zu gross für das Code-Feld.', 'hinweis'); return; }
         if (f.value === code) { ui.toast('Der Code ist unverändert.', 'hinweis'); return; }
-        var a = frisch(q, tag, { code: code }); if (!a) return;   // A3-3: nur, wenn das Element noch genau den angezeigten Code hat
+        var a = frisch(q, tag, { code: code }, true); if (!a) return;   // A3-3: nur, wenn das Element noch genau den angezeigten Code hat; A5-4: Text bleibt im Feld
         var s = knoten(a, q).sourceCodeLocation.startOffset;
-        aendere('Code ändern', Q().ersetzeAussen(a, q, f.value), { waehle: f.value.trim() ? s + (f.value.length - f.value.replace(/^\s+/, '').length) : null, umbruch: true });
+        codeFeld = null;   // übernommen: das Panel darf neu zeichnen
+        if (!aendere('Code ändern', Q().ersetzeAussen(a, q, f.value), { waehle: f.value.trim() ? s + (f.value.length - f.value.replace(/^\s+/, '').length) : null, umbruch: true })) codeFeld = { f: f, code: code };
       }),
-      knopf('Zurücksetzen', function () { f.value = code; })
+      knopf('Zurücksetzen', function () { f.value = code; if (offenWartet) { offenWartet = false; zeichneBald(); } })
     ]);
     return abschnitt('Code des Elements', [f, kn].concat(gross ? [el('p', { class: 'lw-ho-leer', text: 'Gekürzt angezeigt (sehr grosses Element); ändern geht hier nicht.' })] : []));
   }

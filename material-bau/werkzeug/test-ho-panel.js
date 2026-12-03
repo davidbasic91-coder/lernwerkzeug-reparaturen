@@ -255,6 +255,31 @@ function umgebung(mitCss, echtesCss) {
   gleich('C19 Code übernehmen im alten Panel: Quelle unverändert (das fremde h2 bleibt)', O9.quelle() === vor9, true);
   pruefe('C19 … mit Meldung', w9.toasts.length > t9);
   O9.wegnehmen();
+  /* A5-4: «Code übernehmen» im veralteten Panel: nichts schreiben, aber das Panel NICHT neu zeichnen – der getippte Code bleibt im Feld, Hinweis sagt es */
+  var w21 = umgebung(false, true), O21 = w21.LW.hoOriginal;
+  await O21.zeige({ v: 2, id: 'p21', art: 'htmloriginal', titel: 'M', dateitext: src, seiten: [] }); await warte(10);
+  var a21 = O21.analyse(), q21 = 0; a21.el.forEach(function (n, i) { if (!q21 && n.tagName === 'h2') q21 = i + 1; });
+  w21.rahmen({ art: 'wahl', q: q21, tag: 'h2', kette: [q21], text: 'x', anzahl: 1, rechteck: {} }); await warte(60);
+  var sp21 = w21.ctx.document.body.querySelector('.lw-ho-spalte'), h21 = a21.el[q21 - 1].sourceCodeLocation.startOffset;
+  var code21 = sp21.querySelectorAll('textarea').filter(function (x) { return x.attrs['aria-label'] === 'Code des gewählten Elements'; })[0];
+  code21.value = '<h2>Mein getippter Code</h2>';
+  O21.aendere('Einfügen (Probe)', a21.src.slice(0, h21) + '<h2>Fremd</h2>' + a21.src.slice(h21));
+  var vor21 = O21.quelle(), t21 = w21.toasts.length;
+  klick(sp21, 'Code übernehmen'); await warte(80);
+  var code21b = sp21.querySelectorAll('textarea').filter(function (x) { return x.attrs['aria-label'] === 'Code des gewählten Elements'; })[0];
+  gleich('C21 (A5-4) Code übernehmen im veralteten Panel: Quelle unverändert', O21.quelle() === vor21, true);
+  pruefe('C21 (A5-4) das Code-Feld ist dasselbe und behält den getippten Text', code21b === code21 && code21b.value === '<h2>Mein getippter Code</h2>');
+  pruefe('C21 (A5-4) Hinweis sagt, dass der Text im Feld bleibt', w21.toasts.length === t21 + 1 && /bleibt im Feld/.test(String(w21.toasts[w21.toasts.length - 1])));
+  klick(sp21, 'Zurücksetzen'); await warte(80);
+  var code21c = sp21.querySelectorAll('textarea').filter(function (x) { return x.attrs['aria-label'] === 'Code des gewählten Elements'; })[0];
+  pruefe('C21 (A5-4) nach «Zurücksetzen» zeichnet das Panel das Aufgeschobene nach (neues Feld)', !!code21c && code21c !== code21);
+  /* erfolgreiches Übernehmen: Quelle geändert, Panel darf neu zeichnen */
+  w21.rahmen({ art: 'wahl', q: q21, tag: 'h2', kette: [q21], text: 'x', anzahl: 1, rechteck: {} }); await warte(60);
+  var code21d = sp21.querySelectorAll('textarea').filter(function (x) { return x.attrs['aria-label'] === 'Code des gewählten Elements'; })[0];
+  code21d.value = '<h2>Neu gesetzt</h2>'; klick(sp21, 'Code übernehmen'); await warte(80);
+  var code21e = sp21.querySelectorAll('textarea').filter(function (x) { return x.attrs['aria-label'] === 'Code des gewählten Elements'; })[0];
+  pruefe('C21 erfolgreiches Übernehmen: geschrieben, Panel nicht blockiert', /<h2>Neu gesetzt<\/h2>/.test(O21.quelle()) && code21e !== code21d);
+  O21.wegnehmen();
   /* Stil-Regel mit gleichem Selektor rückt davor (in @media): das alte Panel darf nicht die neue Regel ändern */
   var srcM = '<!DOCTYPE html><html><head><style>.x { color: red; }</style></head><body><p class="x">Hallo</p></body></html>';
   var w10 = umgebung(false, true), O10 = w10.LW.hoOriginal;
