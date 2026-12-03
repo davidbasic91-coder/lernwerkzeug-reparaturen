@@ -123,21 +123,41 @@
   }
   P.messskript = '(' + messen.toString() + ')();';
 
-  /* Messskript vor das letzte </body> setzen (sonst ans Ende). */
+  /* Messskript vor das echte Ende des body setzen (laut Parser, LW.hoQuelle/parse5), sonst ans Ende. Ein «</body>» in Kommentar,
+     Skript oder Text zählt nicht. Ohne Parser oder bei Parserfehler: ans Ende (nie in einen Kommentar raten). */
+  function bodyEnde(text) {
+    try {
+      var Q = window.LW && window.LW.hoQuelle;
+      if (!Q || !Q.analysiere) return -1;
+      var bom = text.charAt(0) === '\uFEFF' ? 1 : 0, doc = Q.analysiere(text.slice(bom)).doc, pos = -1;   // BOM stört parse5 (Position und Aufbau)
+      (function lauf(n) {
+        (n.childNodes || []).forEach(function (k) {
+          if (k.tagName === 'body' && k.sourceCodeLocation && k.sourceCodeLocation.endTag) pos = k.sourceCodeLocation.endTag.startOffset;
+          else if (k.tagName === 'html') lauf(k);
+        });
+      })(doc);
+      return pos < 0 ? -1 : pos + bom;
+    } catch (e) { return -1; }
+  }
   function einspritzen(text) {
-    var tag = '<script>' + P.messskript + '<\/script>';
-    var fenster = Math.max(0, text.length - 4000), ende = text.slice(fenster), re = /<\/body\s*>/gi, m, letzte = -1;
-    while ((m = re.exec(ende))) letzte = m.index;
-    return letzte < 0 ? text + '\n' + tag : text.slice(0, fenster + letzte) + tag + text.slice(fenster + letzte);
+    var tag = '<script>' + P.messskript + '<\/script>', pos = bodyEnde(text);
+    return pos < 0 ? text + '\n' + tag : text.slice(0, pos) + tag + text.slice(pos);
   }
   P.einspritzen = einspritzen;
 
   /* BSLAGE aus dem DOM-Auszug lesen; null, wenn nicht vorhanden oder nicht lesbar */
-  function entitaeten(s) { return s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'); }
+  var BENANNT = { quot: '"', lt: '<', gt: '>', amp: '&', apos: "'", nbsp: '\u00a0' };
+  function entitaeten(s) {   // einmal durchlaufen: «&amp;amp;» wird «&amp;», nicht «&»
+    return s.replace(/&(?:#(\d+)|#[xX]([0-9a-fA-F]+)|([a-zA-Z]+));/g, function (all, d, h, n) {
+      if (n) return Object.prototype.hasOwnProperty.call(BENANNT, n) ? BENANNT[n] : all;
+      var c = d ? parseInt(d, 10) : parseInt(h, 16);
+      return c > 0 && c <= 0x10ffff ? String.fromCodePoint(c) : all;
+    });
+  }
   function leseLage(dom) {
     var m = /<pre id="BSLAGE">([\s\S]*?)<\/pre>/.exec(String(dom || ''));
     if (!m) return null;
-    try { var o = JSON.parse(entitaeten(m[1])); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    try { var o = JSON.parse(entitaeten(m[1])); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; } catch (e) { return null; }
   }
   P.leseLage = leseLage;
 

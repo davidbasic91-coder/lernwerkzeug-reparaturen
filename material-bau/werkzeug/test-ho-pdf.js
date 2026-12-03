@@ -33,6 +33,8 @@ var L = ctx.PDFLib;
 var paar = vm.runInContext('(function (b, h) { return [b, h]; })', ctx);
 var FELDER_QUELLE = fs.readFileSync(path.join(P, 'src', 'js', '35h-ho-felder.js'), 'utf8');
 var DATEI_QUELLE = fs.readFileSync(path.join(P, 'src', 'js', '35e-ho-datei.js'), 'utf8');
+var PARSE5_QUELLE = fs.readFileSync(path.join(P, 'lib-neu', 'parse5.js'), 'utf8');
+var QUELLE_QUELLE = fs.readFileSync(path.join(P, 'src', 'js', '35b-ho-quelle.js'), 'utf8');
 var PDF_QUELLE = fs.readFileSync(path.join(P, 'src', 'js', '35i-ho-pdf.js'), 'utf8');
 
 async function pdfBauen(n) { var d = await L.PDFDocument.create(); for (var i = 0; i < n; i++) d.addPage(paar(595.28, 841.89)); return await d.save(); }
@@ -80,6 +82,8 @@ function bauen(opt) {
     ArrayBuffer: ArrayBuffer, parseInt: parseInt, RegExp: RegExp, TextDecoder: TextDecoder, TextEncoder: TextEncoder, crypto: require('crypto').webcrypto, setTimeout: setTimeout,
     PDFLib: L, encodeURIComponent: encodeURIComponent, decodeURIComponent: decodeURIComponent };
   c.window = c; c.LW = LW; vm.createContext(c);
+  vm.runInContext(PARSE5_QUELLE, c, { filename: 'parse5.js' });
+  vm.runInContext(QUELLE_QUELLE, c, { filename: '35b-ho-quelle.js' });
   vm.runInContext(DATEI_QUELLE, c, { filename: '35e-ho-datei.js' });
   if (opt.felderStub) c.LW.hoFelder = opt.felderStub; else vm.runInContext(FELDER_QUELLE, c, { filename: '35h-ho-felder.js' });
   vm.runInContext(PDF_QUELLE, c, { filename: '35i-ho-pdf.js' });
@@ -159,6 +163,27 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   pruefe('einspritzen vor </body>', /<script>[\s\S]*<\/script><\/body><\/html>$/.test(m1) && m1.indexOf('A<script>') > 0);
   pruefe('einspritzen ohne </body> am Ende', /^<p>x<\/p>\n<script>/.test(H.einspritzen('<p>x</p>')));
   pruefe('einspritzen: letztes </BODY ', /<script>[\s\S]*<\/script><\/BODY >/.test(H.einspritzen('<body>&lt;/body></body></BODY >')));
+  /* Befund A1 Nr. 5: echtes body-Ende laut Parser, nicht die Textsuche im Schlussfenster */
+  (function () {
+    var tag = '<script>' + H.messskript + '<\/script>';
+    function stelle(name, text, pos) { gleich(name, H.einspritzen(text), pos < 0 ? text + '\n' + tag : text.slice(0, pos) + tag + text.slice(pos)); }
+    var a = '<html><body>A</body><!-- </body> --></html>';
+    stelle('einspritzen: </body> im Kommentar nach dem Ende', a, a.indexOf('</body>'));
+    var b = '<html><body>A</body>\n<!-- ' + new Array(5000).join('z') + ' --></html>';
+    stelle('einspritzen: echtes </body> weiter als 4000 Zeichen vor dem Ende', b, b.indexOf('</body>'));
+    var c2 = '<html><body>A</body></html><!-- </body> -->';
+    stelle('einspritzen: Kommentar hinter </html>', c2, c2.indexOf('</body>'));
+    var d2 = '<body><script>var s = "</body>";<\/script><p>t</p></body>';
+    stelle('einspritzen: </body> im Skripttext', d2, d2.lastIndexOf('</body>'));
+    var e2 = '<html><body>A<!-- </body> --></html>';
+    stelle('einspritzen: nur </body> im Kommentar, kein echtes Ende: ans Ende', e2, -1);
+    var f2 = '<html><body>A</body></html>\r\n';
+    stelle('einspritzen: Zeilenenden bleiben', f2, f2.indexOf('</body>'));
+    gleich('leseLage: Array ist keine Lage', H.leseLage('<pre id="BSLAGE">[1,2]</pre>'), null);
+    gleich('leseLage: Zahl ist keine Lage', H.leseLage('<pre id="BSLAGE">5</pre>'), null);
+    gleich('leseLage: &nbsp; wird dekodiert', H.leseLage('<pre id="BSLAGE">{&quot;a&quot;:&quot;x&nbsp;y&quot;}</pre>'), { a: 'x\u00a0y' });
+    gleich('leseLage: numerische und benannte Entitäten', H.leseLage('<pre id="BSLAGE">{&quot;a&quot;:&quot;&#39;&#x41;&apos;&amp;amp;&quot;}</pre>'), { a: "'A'&amp;" });
+  })();
   gleich('leseLage mit Entitäten', H.leseLage('<pre id="BSLAGE">{&quot;a&quot;:&quot;x &amp; y&quot;}</pre>'), { a: 'x & y' });
   gleich('leseLage ohne pre', H.leseLage('<html></html>'), null);
   gleich('leseLage kaputt', H.leseLage('<pre id="BSLAGE">{nein</pre>'), null);
