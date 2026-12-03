@@ -1,5 +1,5 @@
 /* == 35c-ho-bruecke.js: Brücke zwischen der Live-Ansicht eines HTML-Originals (Rahmen mit dem Skript der Datei) und dem Werkzeug ==
-   BAUPLAN «HTML-Original bearbeiten» Task 2.1 (K1, K2, K3, M3, M17, D11). Besitzer: Craft (Zweig craft-ho-ansicht).
+   BAUPLAN «HTML-Original bearbeiten» Task 2.1 (K1, K2, K3, M3, M17, D11). Besitzer: Opus A (Entscheid David 03.12.; erste Fassung Craft).
 
    Werkzeug-Seite:
    LW.hoBruecke.einsetzen(html, { nonce, praefix, rolle?, farbe? }) -> string   Brückenskript als erstes in <head> (ohne <head>: nach <html>
@@ -16,6 +16,7 @@
 
    Rahmen -> Werkzeug (über den Port): bereit {seiten, hoehe} · wahl {q, kette, tag, text ≤ 120, rechteck, anzahl, von?} · wunsch {q}
      (Doppelklick: möchte bearbeiten) · bearbeitet {q} · abgelehnt {q, grund: kopie|skript|fehlt|leer|rohtext} · text {q, i, vorher, nachher}
+     · texte {q, liste:[{i, vorher, nachher}]} (ein Schritt über mehrere Knoten, i aufsteigend, alle bezogen auf den Stand vor dem Schritt)
      · ruhe {q} (1 s ohne Tippen) · fertig {q, grund} · aufbau {q} (Aufbau im Element geändert) · taste {taste: z|y|s|p, shift}
      · drucke · link {href} · rolle {y} · messung {seiten, schriftFehlt} · gewendet {ok, nr} · treffer {q, nrn}
    Werkzeug -> Rahmen: markiere {q|0, rollen} · bearbeite {q, texte[]} · beende · messe · wende {was: attr|style|texte, nr, …} · regeln {q, liste}
@@ -182,9 +183,13 @@
       clearTimeout(bearb.zeit); bearb.zeit = 0;
       var jetzt = werte(bearb.n).join(''), ae = diff(bearb.basis, jetzt);
       if (ae === null) { aufbau(); return; }
+      if (!ae.length) return;
+      /* eine Botschaft je Bearbeitungsschritt (A3-2): ein Knoten -> text, mehrere -> texte { liste } in Dokumentreihenfolge;
+         alle i beziehen sich auf den Stand VOR diesem Schritt (die Gegenseite wendet absteigend an, ein geleerter Knoten fällt weg) */
+      if (ae.length === 1) sende({ art: 'text', q: bearb.q, i: ae[0].i, vorher: ae[0].vorher, nachher: ae[0].nachher });
+      else sende({ art: 'texte', q: bearb.q, liste: ae.map(function (x) { return { i: x.i, vorher: x.vorher, nachher: x.nachher }; }) });
       for (var k = ae.length - 1; k >= 0; k--) {   // absteigend: ein geleerter Knoten fällt in der Quelle weg, die Nummern davor bleiben
         var x = ae[k];
-        sende({ art: 'text', q: bearb.q, i: x.i, vorher: x.vorher, nachher: x.nachher });
         if (x.nachher === '') bearb.basis.splice(x.i, 1); else bearb.basis[x.i] = x.nachher;
       }
     }
@@ -434,7 +439,7 @@
 
   /* ---------- Prüfen jeder Botschaft (K3) ---------- */
   var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1 };
-  var MAX_TEXT = 200000;
+  var MAX_TEXT = 200000, MAX_KNOTEN = 20000, MAX_SUMME = 2000000;
   function ganz(x, lo, hi) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi; }
   function zahl(x) { return typeof x === 'number' && isFinite(x); }
   function kurz(x, n) { return typeof x === 'string' ? x.slice(0, n) : ''; }
@@ -462,6 +467,17 @@
       case 'text':
         if (!ganz(m.i, 0, 1e6) || typeof m.vorher !== 'string' || typeof m.nachher !== 'string' || m.vorher.length > MAX_TEXT || m.nachher.length > MAX_TEXT) return null;
         return mitQ({ art: 'text', i: m.i, vorher: m.vorher, nachher: m.nachher });
+      case 'texte': {   // A3-2: mehrere Knoten eines Schritts; i streng aufsteigend, Summe der Texte begrenzt
+        if (!Array.isArray(m.liste) || !m.liste.length || m.liste.length > MAX_KNOTEN) return null;
+        var liste = [], summe = 0, vor = -1;
+        for (var j = 0; j < m.liste.length; j++) {
+          var e = m.liste[j] || {};
+          if (!ganz(e.i, vor + 1, 1e6) || typeof e.vorher !== 'string' || typeof e.nachher !== 'string' || e.vorher.length > MAX_TEXT || e.nachher.length > MAX_TEXT) return null;
+          summe += e.vorher.length + e.nachher.length; if (summe > MAX_SUMME) return null;
+          vor = e.i; liste.push({ i: e.i, vorher: e.vorher, nachher: e.nachher });
+        }
+        return mitQ({ art: 'texte', liste: liste });
+      }
       case 'taste': return TASTEN[m.taste] ? { art: 'taste', taste: m.taste, shift: wahr(m.shift) } : null;
       case 'drucke': return { art: 'drucke' };
       case 'puls': return { art: 'puls' };

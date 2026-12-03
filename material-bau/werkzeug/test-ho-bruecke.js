@@ -287,6 +287,32 @@ var w1b = welt({ ohnePlaintext: true }), pb = stempel(w1b, w1b.E('p', {}, [w1b.T
 w1b.an({ art: 'bearbeite', q: 1, texte: ['A'] });
 gleich('F8 Browser ohne plaintext-only: Ersatz contenteditable="true" (Einfügen/Aufbau bleiben geprüft)', pb.getAttribute('contenteditable'), 'true');
 
+/* A3-2 (Prüfliste Nr. 7, Teil 35c): eine Bearbeitung über viele Knoten = EINE Botschaft texte { q, liste:[{ i, vorher, nachher }] } in Dokumentreihenfolge */
+var w5 = welt(), sp5 = [], k5;
+for (k5 = 0; k5 < 60; k5++) sp5.push(w5.E('span', {}, [w5.T('w' + k5 + ' ')]));
+var p5 = stempel(w5, w5.E('p', {}, sp5), 1); w5.body.appendChild(p5);
+w5.an({ art: 'bearbeite', q: 1, texte: sp5.map(function (x) { return x.firstChild.data; }) });
+sp5[0].firstChild.data = 'w0'; for (k5 = 1; k5 < 60; k5++) sp5[k5].firstChild.data = '';   // Auswahl über alle 60 Knoten gelöscht
+var g5 = JSON.parse(JSON.stringify(w5.an({ art: 'beende' })));
+gleich('G1 60 Knoten geändert: genau eine texte-Botschaft, danach fertig', g5.map(function (m) { return m.art; }), ['texte', 'fertig']);
+var t5 = g5[0] || {};
+gleich('G1 liste: 60 Einträge, i aufsteigend 0…59', (t5.liste || []).map(function (x) { return x.i; }), sp5.map(function (x, i) { return i; }));
+gleich('G1 Werte: erster gekürzt, übrige geleert', [t5.q, t5.liste && t5.liste[0], t5.liste && t5.liste[59]], [1, { i: 0, vorher: 'w0 ', nachher: 'w0' }, { i: 59, vorher: 'w59 ', nachher: '' }]);
+var pt5 = JSON.parse(JSON.stringify(pr(t5) || {}));
+gleich('G1 pruefe lässt texte unverändert durch', [pt5.art, pt5.q, pt5.liste], [t5.art, t5.q, t5.liste]);
+var w5b = welt(), sp5b = [];
+for (k5 = 0; k5 < 5; k5++) sp5b.push(w5b.E('span', {}, [w5b.T('v' + k5)]));
+stempel(w5b, w5b.E('p', {}, sp5b), 1); w5b.body.appendChild(sp5b[0].parentNode);
+w5b.an({ art: 'bearbeite', q: 1, texte: ['v0', 'v1', 'v2', 'v3', 'v4'] });
+sp5b[2].firstChild.data = 'v2X';
+gleich('G2 nur ein Knoten geändert: die alte text-Botschaft', JSON.parse(JSON.stringify(w5b.an({ art: 'beende' }))), [{ art: 'text', q: 1, i: 2, vorher: 'v2', nachher: 'v2X' }, { art: 'fertig', q: 1, grund: 'werkzeug' }]);
+pruefe('G3 pruefe texte: i nicht aufsteigend -> abgelehnt', !pr({ art: 'texte', q: 1, liste: [{ i: 2, vorher: 'a', nachher: 'b' }, { i: 1, vorher: 'a', nachher: 'b' }] }));
+pruefe('G3 pruefe texte: i doppelt -> abgelehnt', !pr({ art: 'texte', q: 1, liste: [{ i: 1, vorher: 'a', nachher: 'b' }, { i: 1, vorher: 'c', nachher: 'd' }] }));
+pruefe('G3 pruefe texte: leere liste -> abgelehnt', !pr({ art: 'texte', q: 1, liste: [] }));
+pruefe('G3 pruefe texte: Wert kein String -> abgelehnt', !pr({ art: 'texte', q: 1, liste: [{ i: 0, vorher: 'a', nachher: 5 }] }));
+pruefe('G3 pruefe texte: Summe der Texte zu gross -> abgelehnt', !pr({ art: 'texte', q: 1, liste: [{ i: 0, vorher: new Array(150001).join('a'), nachher: '' }, { i: 1, vorher: new Array(150001).join('a'), nachher: '' }].concat([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(function (i) { return { i: i, vorher: new Array(150001).join('a'), nachher: '' }; })) }));
+pruefe('G3 pruefe texte: ohne q -> abgelehnt', !pr({ art: 'texte', liste: [{ i: 0, vorher: 'a', nachher: 'b' }] }));
+
 /* K1: Text vom Skript verändert; K2/M3: Kopien */
 var w2 = welt(), pk1 = stempel(w2, w2.E('p', {}, [w2.T('Neu vom Skript')]), 1), pk2 = stempel(w2, w2.E('p', {}, [w2.T('Kopie')]), 2), pk3 = stempel(w2, w2.E('p', {}, [w2.T('Kopie')]), 2), leer = stempel(w2, w2.E('p', {}, []), 3), sty = stempel(w2, w2.E('style', {}, [w2.T('a{}')]), 4);
 [pk1, pk2, pk3, leer, sty].forEach(function (x) { w2.body.appendChild(x); });
