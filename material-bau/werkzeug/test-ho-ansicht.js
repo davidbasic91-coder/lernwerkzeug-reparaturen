@@ -52,13 +52,13 @@ function umgebung(opt) {
     jetzt: function () { return '2026-12-03T10:00:00Z'; }, neueId: function (p) { return p + 'x1'; },
     ladeSkript: function () { return Promise.resolve(); },
     oeffne: function (id) { geladen.push(id); return Promise.resolve(); },
-    zeigeAnsicht: function () {}, herunterladen: function (n, b) { dateien.push({ name: n, text: b.teile.join('') }); return Promise.resolve(); },
+    zeigeAnsicht: function () {}, herunterladen: function (n, b) { dateien.push({ name: n, text: b.teile.map(function (x) { return typeof x === 'string' ? x : ''; }).join(''), roh: b.teile }); return Promise.resolve(); },
     ablage: { art: 'konto', speichern: function (d) { gespeichert.push(JSON.parse(JSON.stringify(d))); d.v = 2; return Promise.resolve(); } },
     ui: { el: E, knopf: function (t) { return E('button', { text: t }); }, symbolknopf: function (s, t) { return E('button', { 'aria-label': t }); },
       toast: function (t, a) { toasts.push([t, a]); }, fehler: function (w, e) { toasts.push([w + ': ' + (e && e.message), 'fehler']); },
       frage: function (t) { fragen.push(t); return Promise.resolve(true); }, dialogOffen: function () { return false; } }
   };
-  lade(ctx, 'src/js/35b-ho-quelle.js'); lade(ctx, 'src/js/35c-ho-bruecke.js'); lade(ctx, 'src/js/35g-ho-umbruch.js'); lade(ctx, 'src/js/35d-ho-ansicht.js');
+  lade(ctx, 'src/js/35b-ho-quelle.js'); lade(ctx, 'src/js/35c-ho-bruecke.js'); lade(ctx, 'src/js/35g-ho-umbruch.js'); lade(ctx, 'src/js/35d-ho-ansicht.js'); lade(ctx, 'src/js/35e-ho-datei.js');
   var B = LW.hoBruecke;
   B.verbinde = function (frame, o) { verb.push(o); kanalAuf = function (m) { var x = B.pruefe(m, typeof o.anzahl === 'function' ? o.anzahl() : o.anzahl); if (x) o.auf(x); return !!x; }; return { sende: function (m) { gesendet.push(m); }, verbunden: function () { return true; }, trenne: function () {} }; };
   return { ctx: ctx, LW: LW, O: LW.hoOriginal, Q: LW.hoQuelle, toasts: toasts, gespeichert: gespeichert, gesendet: gesendet, dateien: dateien, fragen: fragen,
@@ -244,6 +244,143 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     e.rahmen({ art: 'wunsch', q: q }); e.rahmen({ art: 'bearbeitet', q: q });
     e.rahmen({ art: 'text', q: q, i: 0, vorher: tk0[0], nachher: neuText });
     return tk0[0];
+  }
+
+  /* D13 (B3 Aufgabe 1, Entscheid David): windows-1252 wird als windows-1252 heruntergeladen, meta bleibt; Zeichen ausserhalb als &#N;, im Skript: nicht, Meldung */
+  {
+    var W16 = fs.readFileSync(path.join(__dirname, 'ho-proben', 'schwer-16-windows-1252.html')), t16 = new TextDecoder('windows-1252').decode(W16);
+    var e16 = await oeffne(t16, { zeichensatz: 'windows-1252', dateiname: 'schwer-16.html' });
+    var texte16 = (function alle(x) { return (x.textContent || '') + ' ' + (x.children || []).map(alle).join(' '); })(e16.ctx.document.body);
+    pruefe('D13 Hülle offen und kein Hinweis «nicht mehr byte-gleich» beim Öffnen', !!findeRahmen(e16.ctx.document.body) && !/byte-gleich|UTF-8/.test(texte16));
+    await e16.O.herunterladen();
+    var dl16 = e16.dateien[0], b16 = dl16 && dl16.roh && dl16.roh[0];
+    pruefe('D13 Download unverändert = Original-Bytes (windows-1252)', !!b16 && typeof b16 !== 'string' && Buffer.from(b16).equals(W16));
+    pruefe('D13 kein Toast «als UTF-8»', !e16.toasts.some(function (t) { return /UTF-8/.test(t[0]); }));
+    var qp16 = qVon(e16.O, 'p');
+    await bearbeiteText(e16, qp16, e16.Q.textknoten(e16.O.analyse(), qp16)[0].wert + ' → fertig');
+    await e16.O.herunterladen();
+    var b16b = e16.dateien[1] && e16.dateien[1].roh[0], s16b = b16b && typeof b16b !== 'string' ? Buffer.from(b16b).toString('latin1') : '';
+    pruefe('D13 geändert: Pfeil als &#8594; in 1252, meta unverändert', /&#8594; fertig/.test(s16b) && /<meta charset="windows-1252">/.test(s16b) && s16b.indexOf('Gr\xfcsse') > 0);
+    var ba = bytesAusserhalb(W16.toString('latin1'), s16b);
+    pruefe('D13 geändert: nur die Stelle anders', ba.v > 0 && ba.h > 0 && s16b.length - ba.v - ba.h === ' &#8594; fertig'.length && W16.length - ba.v - ba.h === 0);
+    /* Zeichen im Skript: kein Download, klare Meldung */
+    var e16s = await oeffne(t16.replace('</body>', '<script>var x = "→";</script></body>'), { zeichensatz: 'windows-1252' });
+    var vorT = e16s.toasts.length;
+    await e16s.O.herunterladen();
+    pruefe('D13 Pfeil im Skript: kein Download', e16s.dateien.length === 0);
+    pruefe('D13 Pfeil im Skript: Meldung mit Zeile', e16s.toasts.slice(vorT).some(function (t) { return /Nicht gespeichert/.test(t[0]) && /Zeile \d+/.test(t[0]); }));
+    /* UTF-8 unverändert wie bisher */
+    var eU = await oeffne('<!DOCTYPE html><p>→</p>', { bom: true });
+    await eU.O.herunterladen();
+    pruefe('D13 UTF-8: Download als Text mit BOM wie bisher', eU.dateien[0] && eU.dateien[0].text === '\ufeff<!DOCTYPE html><p>→</p>');
+    e16.O.wegnehmen(); e16s.O.wegnehmen(); eU.O.wegnehmen();
+  }
+
+  /* D14 (B3 Aufgabe 2, Prüfliste Nr. 7): gebündelte Botschaft { art:'texte', q, liste:[{ i, vorher, nachher }] } → eine Quelländerung, ein Rückgängig-Schritt.
+     Attrappe: die Botschaft geht direkt an den Empfänger von 35d (die Prüfung in 35c baut Opus A). */
+  {
+    var N = 60, teile = []; for (var ti = 0; ti < N; ti++) teile.push('<b>Wort ' + ti + '</b> &amp; ');
+    var t14 = '<!DOCTYPE html>\n<html><head><title>T</title></head><body>\n<p class="viele">' + teile.join('') + 'Ende</p>\n<p>Zweiter Absatz</p>\n</body></html>\n';
+    var e14 = await oeffne(t14), q14 = qVon(e14.O, 'p', 'viele'), auf14 = function (m) { e14.verb[e14.verb.length - 1].auf(m); };
+    var tk14 = e14.Q.textknoten(e14.O.analyse(), q14);
+    pruefe('D14 Probe hat mehr als 50 Textknoten', tk14.length > 50 * 2);
+    e14.rahmen({ art: 'wunsch', q: q14 }); e14.rahmen({ art: 'bearbeitet', q: q14 });
+    var liste14 = tk14.map(function (t) { return { i: t.i, vorher: t.wert, nachher: t.wert.replace('Wort', 'Satz').replace(' & ', ' + ') }; });
+    var soll14 = t14.replace(/Wort (\d+)/g, 'Satz $1').replace(/<\/b> &amp; /g, '</b> + ');
+    var tA = Date.now();
+    auf14({ art: 'texte', q: q14, liste: liste14 }); await warte(5);
+    var dauer14 = Date.now() - tA;
+    gleich('D14 alle ' + liste14.length + ' Änderungen in der Quelle, sonst nichts', e14.O.quelle() === soll14, true);
+    e14.O.rueckgaengig(); await warte(1000);   // Rückgängig wartet bis 800 ms auf «fertig» der laufenden Bearbeitung
+    gleich('D14 ein Rückgängig = Original (ein Schritt)', e14.O.quelle() === t14, true);
+    e14.O.wiederholen(); await warte(1000);
+    gleich('D14 Wiederholen = alle Änderungen', e14.O.quelle() === soll14, true);
+    console.log('   D14: ' + liste14.length + ' Textknoten in ' + dauer14 + ' ms');
+    /* nach «texte» noch ein einzelnes «text»: hängt am selben Schritt (gleiche Bearbeitung) */
+    var tk14b = e14.Q.textknoten(e14.O.analyse(), q14);
+    e14.rahmen({ art: 'text', q: q14, i: tk14b.length - 1, vorher: tk14b[tk14b.length - 1].wert, nachher: 'Schluss' });
+    await warte(5);
+    pruefe('D14 einzelnes «text» bleibt gültig', /Schluss<\/p>/.test(e14.O.quelle()));
+    /* ein Eintrag passt nicht (Text vom Skript): nichts ändern, Meldung, Ansicht neu */
+    var vor14 = e14.O.quelle(), tk14c = e14.Q.textknoten(e14.O.analyse(), q14), nT = e14.toasts.length;
+    var schlecht = tk14c.map(function (t) { return { i: t.i, vorher: t.wert, nachher: t.wert + 'x' }; }); schlecht[30].vorher = 'gibt es nicht';
+    auf14({ art: 'texte', q: q14, liste: schlecht }); await warte(5);
+    pruefe('D14 ein falscher Eintrag: ganze Botschaft verworfen, Quelle unverändert', e14.O.quelle() === vor14);
+    pruefe('D14 ein falscher Eintrag: Meldung', e14.toasts.slice(nT).some(function (t) { return /Skript der Datei/.test(t[0]); }));
+    /* ohne laufende Bearbeitung: nicht übernehmen */
+    e14.rahmen({ art: 'fertig', q: q14 }); await warte(5);
+    var vor14b = e14.O.quelle();
+    auf14({ art: 'texte', q: q14, liste: [{ i: 0, vorher: e14.Q.textknoten(e14.O.analyse(), q14)[0].wert, nachher: 'fremd' }] }); await warte(5);
+    pruefe('D14 ohne Bearbeitung nicht übernommen', e14.O.quelle() === vor14b);
+    e14.O.wegnehmen();
+  }
+
+  /* D15 (B3 Aufgabe 4, Leitung 14:25): eine Definition von «Überlauf»: sichtbare Kinder im Fluss über die Grenze (Seiten mit .faden2: deren Oberkante,
+     sonst Seitenende); absolut/fixed gesetzte Teile (k.lage aus 35c) und .faden2 selbst zählen nicht. Messung direkt an 35d (lage prüft 35c, Opus A). */
+  {
+    var t15 = '<!DOCTYPE html><html><head></head><body><section class="page" id="p1"><p>a</p><div class="deko">d</div></section>' +
+      '<section class="page" id="p2"><p>b</p><div class="faden2">f</div></section><section class="page" id="p3"><p>c</p><div class="deko2">x</div></section></body></html>';
+    var e15 = await oeffne(t15), A15 = e15.O.analyse();
+    function q15(id) { var q = 0; A15.el.forEach(function (n, i) { if ((n.attrs || []).some(function (x) { return x.name === 'id' && x.value === id; })) q = i + 1; }); return q; }
+    function kind(q, tag, kl, top, unten, lage) { var k = { q: q, tag: tag, klassen: kl, h: unten - top, top: top, unten: unten, sichtbar: true, felder: 0 }; if (lage) k.lage = lage; return k; }
+    var p1 = q15('p1'), p2 = q15('p2'), p3 = q15('p3');
+    var mess15 = { art: 'messung', schriftFehlt: [], seiten: [
+      { q: p1, id: 'p1', klassen: 'page', auto: false, faden2: false, faden2Top: null, top: 0, unten: 1123, kinder: [kind(p1 + 1, 'p', '', 40, 900), kind(p1 + 2, 'div', 'deko', 1000, 1300, 'absolute')] },
+      { q: p2, id: 'p2', klassen: 'page', auto: false, faden2: true, faden2Top: 2123, top: 1123, unten: 2246, kinder: [kind(p2 + 1, 'p', '', 1163, 2173), kind(p2 + 2, 'div', 'faden2', 2123, 2223, 'absolute')] },
+      { q: p3, id: 'p3', klassen: 'page', auto: false, faden2: false, faden2Top: null, top: 2246, unten: 3369, kinder: [kind(p3 + 1, 'p', '', 2286, 3446), kind(p3 + 2, 'div', 'deko2', 2300, 3600, 'fixed')] }] };
+    var pu = e15.O.ueberlauf(true); await warte(2);
+    e15.verb[e15.verb.length - 1].auf(mess15);
+    var ue15 = await pu;
+    gleich('D15 Überlauf: p1 (nur absolute Deko darüber) nicht, p2 (Block über .faden2) 50 px, p3 (Block über Seitenende, fixed Deko zählt nicht) 77 px',
+      ue15.map(function (x) { return [x.name, x.px]; }), [['«p2»', 50], ['«p3»', 77]]);
+    var f15 = e15.O.fuer35g(mess15);
+    gleich('D15 fuer35g: gleiche Regel für Seiten ohne .faden2 (p1 kein, p3 77 px)', [f15.messung.seiten[0].ueberlauf, Math.round(f15.messung.seiten[2].ueberlauf)], [undefined, 77]);
+    /* ohne lage (heutige 35c) zählt ein Block wie bisher – nur .faden2 ist sicher ausgenommen */
+    var mess15b = JSON.parse(JSON.stringify(mess15)); mess15b.seiten.forEach(function (s) { s.kinder.forEach(function (k) { delete k.lage; }); });
+    var pu2 = e15.O.ueberlauf(true); await warte(2); e15.verb[e15.verb.length - 1].auf(mess15b);
+    gleich('D15 ohne lage: Deko zählt, .faden2 nicht', (await pu2).map(function (x) { return [x.name, x.px]; }), [['«p1»', 177], ['«p2»', 50], ['«p3»', 231]]);
+    e15.O.wegnehmen();
+  }
+
+  /* D16 (B3 Aufgabe 4, LS 1.05 «k1x»): nach Text (automatischer Umbruch) meldet «passt nicht auf eine Seite» nur für die bearbeitete bzw. vom Umbruch
+     berührte Seite; «Umbruch prüfen» (von Hand) meldet alle */
+  {
+    var t16 = '<!DOCTYPE html><html><head></head><body><section class="page" id="a"><p class="x">Text A</p><div class="faden2">f</div></section>' +
+      '<section class="page" id="b"><p class="y">Text B</p><div class="faden2">f</div></section></body></html>';
+    var e16m = await oeffne(t16, { bauart: 'A' }), A16 = e16m.O.analyse();
+    function q16(tag, kl) { return qVon(e16m.O, tag, kl); }
+    var qa = q16('p', 'x'), qb = q16('p', 'y'), sa = q16('section'), sb = sa + 3;
+    function mess16() {
+      var a = e16m.O.analyse(), qa_ = qVon(e16m.O, 'p', 'x'), qb_ = qVon(e16m.O, 'p', 'y'), sa_ = qVon(e16m.O, 'section'), sb_ = qb_ - 1;
+      return { art: 'messung', schriftFehlt: [], seiten: [
+        { q: sa_, id: 'a', klassen: 'page', auto: false, faden2: true, faden2Top: 1000, top: 0, unten: 1123, kinder: [{ q: qa_, tag: 'p', klassen: 'x', h: 100, top: 40, unten: 140, sichtbar: true, felder: 0 }, { q: qa_ + 1, tag: 'div', klassen: 'faden2', h: 30, top: 1000, unten: 1030, sichtbar: true, felder: 0 }] },
+        { q: sb_, id: 'b', klassen: 'page', auto: false, faden2: true, faden2Top: 2123, top: 1123, unten: 2246, kinder: [{ q: qb_, tag: 'p', klassen: 'y', h: 2000, top: 1163, unten: 3163, sichtbar: true, felder: 0 }, { q: qb_ + 1, tag: 'div', klassen: 'faden2', h: 30, top: 2123, unten: 2153, sichtbar: true, felder: 0 }] }] };
+    }
+    await bearbeiteText(e16m, qa, 'Text A neu');
+    var nT16 = e16m.toasts.length;
+    e16m.rahmen({ art: 'fertig', q: qa, grund: 'esc' }); await warte(5);
+    e16m.verb[e16m.verb.length - 1].auf(mess16()); await warte(5);
+    var auto16 = e16m.toasts.slice(nT16).map(function (t) { return t[0]; });
+    pruefe('D16 automatisch: keine Meldung «passt nicht» für die unveränderte Seite b', !auto16.some(function (t) { return /«b»/.test(t); }));
+    var nT16b = e16m.toasts.length;
+    var pm = e16m.O.umbrechen(false); await warte(5);
+    e16m.verb[e16m.verb.length - 1].auf(mess16()); await pm;
+    pruefe('D16 von Hand: Meldung «passt nicht» für b', e16m.toasts.slice(nT16b).some(function (t) { return /«b»/.test(t[0]) && /passt nicht/.test(t[0]); }));
+    /* Schalter aus (eine Zeile): automatisch wieder alle Seiten */
+    e16m.O.umbruchNurBeruehrte = false;
+    await bearbeiteText(e16m, qVon(e16m.O, 'p', 'x'), 'Text A neu 2');
+    var nT16s = e16m.toasts.length;
+    e16m.rahmen({ art: 'fertig', q: qVon(e16m.O, 'p', 'x'), grund: 'esc' }); await warte(5);
+    e16m.verb[e16m.verb.length - 1].auf(mess16()); await warte(5);
+    pruefe('D16 Schalter aus: automatisch Meldung auch für unveränderte Seite b', e16m.toasts.slice(nT16s).some(function (t) { return /«b»/.test(t[0]) && /passt nicht/.test(t[0]); }));
+    e16m.O.umbruchNurBeruehrte = true;
+    /* bearbeitet man b selbst, kommt die Meldung auch automatisch */
+    await bearbeiteText(e16m, qVon(e16m.O, 'p', 'y'), 'Text B neu');
+    var nT16c = e16m.toasts.length;
+    e16m.rahmen({ art: 'fertig', q: qVon(e16m.O, 'p', 'y'), grund: 'esc' }); await warte(5);
+    e16m.verb[e16m.verb.length - 1].auf(mess16()); await warte(5);
+    pruefe('D16 automatisch, b bearbeitet: Meldung für b', e16m.toasts.slice(nT16c).some(function (t) { return /«b»/.test(t[0]) && /passt nicht/.test(t[0]); }));
+    e16m.O.wegnehmen();
   }
 
   /* D12 (Leitung 14:50): Knopf «PDF mit Feldern» in der Kopfleiste (das Band liegt unter der Hülle) */

@@ -31,7 +31,8 @@ function bauen(dateien, opt) {
   var ctx = { console: console, Promise: Promise, JSON: JSON, Array: Array, Object: Object, String: String, Error: Error, Date: Date, Math: Math, Set: Set, Uint8Array: Uint8Array, ArrayBuffer: ArrayBuffer, parseInt: parseInt,
     TextDecoder: TextDecoder, TextEncoder: TextEncoder, crypto: opt.ohneSubtle ? {} : nodeCrypto.webcrypto, setTimeout: setTimeout };
   ctx.window = ctx; ctx.LW = LW; vm.createContext(ctx);
-  vm.runInContext(fs.readFileSync(path.join(P, 'src', 'js', '35e-ho-datei.js'), 'utf8'), ctx, { filename: '35e-ho-datei.js' });
+  if (opt.mitQuelle) ['lib-neu/parse5.js', 'src/js/35b-ho-quelle.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(P, f), 'utf8'), ctx, { filename: path.basename(f) }); });
+  vm.runInContext(fs.readFileSync(process.env.LW_35E || path.join(P, 'src', 'js', '35e-ho-datei.js'), 'utf8'), ctx, { filename: '35e-ho-datei.js' });   // LW_35E: Gegenprobe mit alter Fassung
   return { LW: LW, H: LW.hoDatei, map: map, log: log, befehle: befehle };
 }
 function abgelehnt(p) { return p.then(function () { return null; }, function (e) { return e; }); }
@@ -70,8 +71,11 @@ var PF = '/Users/x/Dok/seite.html';
   var ungueltig = Buffer.concat([Buffer.from('<p>'), Buffer.from([0xE4, 0xF6, 0xFC]), Buffer.from('</p>')]);   // windows-1252, kein UTF-8
   var wu = bauen({ [PF]: ungueltig });
   var eu = await abgelehnt(wu.H.lese(PF));
-  pruefe('ungültiges UTF-8 abgelehnt', eu instanceof Error && /UTF-8/.test(eu.message));
-  pruefe('ungültiges UTF-8: nichts geschrieben', wu.log.every(function (l) { return l.indexOf('read ') === 0; }));
+  pruefe('kein UTF-8: als windows-1252 gelesen (Entscheid David)', !(eu instanceof Error) && eu === null);
+  var ru = await wu.H.lese(PF);
+  gleich('kein UTF-8: Text und Zeichensatz', [ru.text, ru.zeichensatz, ru.bom], ['<p>äöü</p>', 'windows-1252', false]);
+  pruefe('kein UTF-8: nichts geschrieben', wu.log.every(function (l) { return l.indexOf('read ') === 0; }));
+  gleich('UTF-8: zeichensatz utf-8', r.zeichensatz, 'utf-8');
   pruefe('lese: fehlende Datei -> Fehler', (await abgelehnt(w.H.lese('/gibt/es/nicht.html'))) instanceof Error);
 
   /* ---- schreibe: unverändert = Bytes identisch ---- */
@@ -217,6 +221,82 @@ var PF = '/Users/x/Dok/seite.html';
     var dir = p.slice(0, p.lastIndexOf('/')), tn = dir + '/.' + p.slice(p.lastIndexOf('/') + 1) + '.lw-tmp';
     pruefe('Sonderpfad: Temp im selben Ordner benutzt ' + p, wsp.log.indexOf('rename ' + tn + ' -> ' + p) >= 0);
     pruefe('Sonderpfad: Sicherung direkt im Sicherungsordner ' + p, Object.keys(wsp.map).filter(function (k) { return k.indexOf(SICH + '/') === 0 && k.slice(SICH.length + 1).indexOf('/') < 0; }).length === 1);
+  }
+
+  /* ---- windows-1252 zurückschreiben (Entscheid David 03.12.2026, AUFTRAG-OPUS-B-3 Aufgabe 1) ---- */
+  var wk1 = bauen({}, { mitQuelle: true }), K1 = wk1.H.kodiere;
+  pruefe('kodiere vorhanden', typeof K1 === 'function');
+  if (typeof K1 === 'function') {
+    /* alle 256 Bytes: Browser-Dekodierung und zurück = dieselben Bytes */
+    var alle = new Uint8Array(256); for (var bi = 0; bi < 256; bi++) alle[bi] = bi;
+    var dek = new TextDecoder('windows-1252').decode(alle), rk = K1(dek, 'windows-1252', false);
+    pruefe('1252: alle 256 Bytes hin und zurück gleich', !!rk.bytes && bytesGleich(rk.bytes, alle));
+    gleich('1252: utf-8 unverändert wie TextEncoder', Buffer.from(K1('Grüsse €', 'utf-8', false).bytes).toString('hex'), Buffer.from('Grüsse €', 'utf8').toString('hex'));
+    gleich('1252: utf-8 mit BOM', Buffer.from(K1('a', 'utf-8', true).bytes).toString('hex'), 'efbbbf61');
+    function k1252(t) { var r = K1(t, 'windows-1252', false); return r.bytes ? Buffer.from(r.bytes).toString('latin1') : r; }
+    gleich('1252: Pfeil im Text → &#8594;', k1252('<p>a→b</p>'), '<p>a&#8594;b</p>');
+    gleich('1252: Emoji im Text → &#128512; (ein Zeichen, nicht zwei)', k1252('<p>😀</p>'), '<p>&#128512;</p>');
+    gleich('1252: Pfeil im Attributwert → &#8594;', k1252('<p title="a→b" data-x=c→d>x</p>'), '<p title="a&#8594;b" data-x=c&#8594;d>x</p>');
+    gleich('1252: in textarea/title (RCDATA, Entitäten gelten) → &#8594;', k1252('<title>a→</title><textarea>→</textarea>'), '<title>a&#8594;</title><textarea>&#8594;</textarea>');
+    gleich('1252: € und Umlaute als ein Byte', Buffer.from(K1('<p>ä€”</p>', 'windows-1252', false).bytes).toString('hex'), Buffer.from('<p>').toString('hex') + 'e48094' + Buffer.from('</p>').toString('hex'));
+    [['<script>var s = "→";</script>', 'skript'], ['<style>p::before{content:"→"}</style>', 'stil'], ['<!-- → -->', 'kommentar'], ['<xmp>→</xmp>', 'rohtext'], ['<p→ x>y</p>', 'aufbau'], ['<p a→b="1">y</p>', 'aufbau']].forEach(function (f) {
+      var r = K1('<!DOCTYPE html><html><head></head><body>\n' + f[0] + '</body></html>', 'windows-1252', false);
+      pruefe('1252: Zeichen in ' + f[1] + ' → nicht kodiert, gemeldet', !r.bytes && r.fehler === 'zeichen' && r.stellen[0].ort === f[1] && r.stellen[0].zeile === 2 && /Nicht gespeichert/.test(r.text) && /Zeile 2/.test(r.text));
+    });
+    /* Zusatz 12: CDATA in svg/math kennt keine Entitäten → melden, nichts schreiben; Text daneben im svg weiter &#N; */
+    var cd = K1('<!DOCTYPE html><body>\n<svg><![CDATA[a☃b]]><text>t☃</text></svg></body>', 'windows-1252', false);
+    pruefe('Zusatz 12: Zeichen in CDATA (svg) → nicht kodiert, Ort cdata, Zeile 2', !cd.bytes && cd.fehler === 'zeichen' && cd.stellen.length === 1 && cd.stellen[0].ort === 'cdata' && cd.stellen[0].zeile === 2 && /CDATA/.test(cd.text));
+    gleich('Zusatz 12: svg-Text ausserhalb CDATA → &#9731;', k1252('<svg><text>t☃</text><![CDATA[x]]>☃</svg>'), '<svg><text>t&#9731;</text><![CDATA[x]]>&#9731;</svg>');
+    var cdm = K1('<math><![CDATA[☃]]></math>', 'windows-1252', false);
+    pruefe('Zusatz 12: CDATA in math → gemeldet', !cdm.bytes && cdm.stellen[0].ort === 'cdata');
+    var cdi = K1('<math><mi><![CDATA[☃]]></mi></math>', 'windows-1252', false);   // in <mi> gilt HTML: «<![CDATA[» ist dort ein Kommentar
+    pruefe('Zusatz 12: «CDATA» in math/mi (= Kommentar) → gemeldet', !cdi.bytes && cdi.stellen[0].ort === 'kommentar');
+    var gem = K1('<p>→</p><script>"→"</script>', 'windows-1252', false);
+    pruefe('1252: gemischt (Text ok, Skript nicht) → ganz abgelehnt, nur die Skript-Stelle gemeldet', !gem.bytes && gem.stellen.length === 1 && gem.stellen[0].ort === 'skript');
+
+    /* Probe schwer-16: lesen, unverändert schreiben = Original (sha gleich); eine Änderung = nur diese Bytes */
+    var S16 = fs.readFileSync(path.join(__dirname, 'ho-proben', 'schwer-16-windows-1252.html'));
+    var w16 = bauen({ [PF]: S16 }, { mitQuelle: true }), r16 = await w16.H.lese(PF);
+    gleich('schwer-16: zeichensatz', r16.zeichensatz, 'windows-1252');
+    pruefe('schwer-16: Text richtig dekodiert (Grüsse, Zürich, €)', /Grüsse/.test(r16.text) && /Zürich/.test(r16.text) && r16.text.indexOf('€') >= 0);
+    var d16 = { dateiPfad: PF, dateiSha: r16.sha, dateiBom: r16.bom, zeichensatz: r16.zeichensatz };
+    var s16 = await w16.H.schreibe(d16, r16.text);
+    gleich('schwer-16: unverändert gespeichert = Original-sha', s16.sha, sha(S16));
+    pruefe('schwer-16: unverändert gespeichert = Original-Bytes', bytesGleich(w16.map[PF], S16));
+    var t2 = r16.text.replace('Zürich', 'Zürich-Nord → Süd');
+    var s16b = await w16.H.schreibe(d16, t2), neuB = w16.map[PF];
+    var at = S16.indexOf(Buffer.from('Z\xfcrich', 'latin1')) + 6;
+    pruefe('schwer-16: geändert, Anfang bis zur Stelle gleich', bytesGleich(neuB.subarray(0, at), S16.subarray(0, at)));
+    pruefe('schwer-16: geändert, eingefügt genau «-Nord &#8594; Süd» in 1252', neuB.subarray(at, at + 17).toString('latin1') === '-Nord &#8594; S\xfcd');
+    pruefe('schwer-16: geändert, Rest gleich', bytesGleich(neuB.subarray(at + 17), S16.subarray(at)));
+    gleich('schwer-16: geändert, Länge', neuB.length, S16.length + 17);
+    pruefe('schwer-16: meta charset unverändert windows-1252', /<meta charset="windows-1252">/.test(neuB.toString('latin1')));
+    /* Zeichen im Skript: nichts schreiben, klar melden */
+    var w16c = bauen({ [PF]: S16 }, { mitQuelle: true }), r16c = await w16c.H.lese(PF), anz = w16c.log.length;
+    var e16 = await abgelehnt(w16c.H.schreibe({ dateiPfad: PF, dateiSha: r16c.sha, dateiBom: false, zeichensatz: 'windows-1252' }, r16c.text.replace('</body>', '<script>var x="→";</script></body>')));
+    pruefe('schwer-16: Pfeil im Skript → Fehler «zeichen», Meldung mit Zeile', e16 instanceof Error && e16.code === 'zeichen' && /Zeile \d+/.test(e16.message) && /Skript/.test(e16.message));
+    pruefe('schwer-16: Pfeil im Skript → nichts geschrieben (nur gelesen)', w16c.log.slice(anz).every(function (l) { return l.indexOf('read ') === 0; }) && bytesGleich(w16c.map[PF], S16));
+    /* Zusatz 13: älteres Dokument ohne Feld zeichensatz, Datei windows-1252 → am Ort wieder windows-1252 (aus der Platte bestimmt) */
+    var w13 = bauen({ [PF]: S16 }, { mitQuelle: true }), r13 = await w13.H.lese(PF), d13 = { dateiPfad: PF, dateiSha: r13.sha, dateiBom: false };
+    await w13.H.schreibe(d13, r13.text);
+    pruefe('Zusatz 13: ohne Feld zeichensatz: unverändert = Original-Bytes (windows-1252)', bytesGleich(w13.map[PF], S16));
+    gleich('Zusatz 13: Feld zeichensatz danach gesetzt', d13.zeichensatz, 'windows-1252');
+    var w13u = bauen({ [PF]: ORIG }), r13u = await w13u.H.lese(PF), d13u = { dateiPfad: PF, dateiSha: r13u.sha, dateiBom: false };
+    await w13u.H.schreibe(d13u, r13u.text);
+    pruefe('Zusatz 13: ohne Feld, Datei UTF-8: bleibt UTF-8', bytesGleich(w13u.map[PF], ORIG) && d13u.zeichensatz === 'utf-8');
+    var e13 = await abgelehnt(bauen({ [PF]: S16 }, { mitQuelle: true }).H.schreibe({ dateiPfad: PF, dateiSha: 'falsch', dateiBom: false }, 'x'));
+    pruefe('Zusatz 13: Konflikt-Prüfung bleibt vor allem anderen', e13 instanceof Error && e13.code === 'konflikt');
+    /* Zusatz 8: doppelter BOM EF BB BF EF BB BF bleibt doppelt */
+    var DB = Buffer.concat([Buffer.from([0xEF, 0xBB, 0xBF, 0xEF, 0xBB, 0xBF]), Buffer.from('<p>ä</p>')]);
+    var wdb = bauen({ [PF]: DB }), rdb = await wdb.H.lese(PF);
+    await wdb.H.schreibe({ dateiPfad: PF, dateiSha: rdb.sha, dateiBom: rdb.bom, zeichensatz: rdb.zeichensatz }, rdb.text);
+    pruefe('Zusatz 8: doppelter BOM unverändert gespeichert = Original-Bytes', bytesGleich(wdb.map[PF], DB));
+    /* BOM + windows-1252 (wie 48: BOM abgezogen, Rest 1252) */
+    var B1252 = Buffer.concat([Buffer.from([0xEF, 0xBB, 0xBF]), Buffer.from('<p>'), Buffer.from([0xE4, 0x80]), Buffer.from('</p>')]);
+    var wb2 = bauen({ [PF]: B1252 }, { mitQuelle: true }), rb2 = await wb2.H.lese(PF);
+    gleich('BOM + 1252: Text/Zeichensatz/BOM', [rb2.text, rb2.zeichensatz, rb2.bom], ['<p>ä€</p>', 'windows-1252', true]);
+    await wb2.H.schreibe({ dateiPfad: PF, dateiSha: rb2.sha, dateiBom: rb2.bom, zeichensatz: rb2.zeichensatz }, rb2.text);
+    pruefe('BOM + 1252: unverändert = Original-Bytes', bytesGleich(wb2.map[PF], B1252));
   }
 
   /* ---- q(): echte Shell liest zurück, was hineinging ---- */

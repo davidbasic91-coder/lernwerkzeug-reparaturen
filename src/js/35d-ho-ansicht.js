@@ -118,7 +118,7 @@
     return LW.hoDatei.waehle().then(function (pfad) {
       if (!pfad) return null;
       return LW.hoDatei.lese(pfad).then(function (r) {
-        return O.ausText(r.text, pfad.replace(/^.*\//, ''), { dateiPfad: pfad, dateiSha: r.sha, dateiBom: r.bom, bom: r.bom, zeichensatz: 'utf-8' });
+        return O.ausText(r.text, pfad.replace(/^.*\//, ''), { dateiPfad: pfad, dateiSha: r.sha, dateiBom: r.bom, bom: r.bom, zeichensatz: r.zeichensatz || 'utf-8' });
       });
     });
   };
@@ -377,6 +377,27 @@
     fehlt: 'Dieses Element gibt es in der Ansicht nicht mehr.', leer: 'Dieses Element hat keinen Text. Füge Text über das Code-Feld oder «Einfügen» hinzu.',
     rohtext: 'In diesem Element (Skript, Stil) lässt sich Text nicht direkt ändern. Nimm das Code-Feld.'
   };
+  /* Gebündelte Textänderungen auf EINER Analyse: jede Änderung einzeln über ersetzeText (gleiche Prüfungen wie «text»), ihr Bereich liegt im eigenen
+     Textknoten [s, e); die Bereiche werden von hinten nach vorn eingesetzt. Ein Fehler verwirft die ganze Botschaft (nichts halb übernehmen). */
+  function texteAnwenden(a, q, liste) {
+    var tk = Q().textknoten(a, q), stuecke = [], gesehen = {}, L = a.src.length;
+    for (var k = 0; k < liste.length; k++) {
+      var x = liste[k], t = tk[x.i];
+      if (!t || gesehen[x.i] || t.s == null) return { fehler: 'skript' };
+      gesehen[x.i] = 1;
+      var r = Q().ersetzeText(a, q, x.i, x.vorher, x.nachher);
+      if (typeof r !== 'string') return r;
+      if (r === a.src) continue;
+      var ende = r.length - (L - t.e);   // ersetzeText ändert nur im Knoten: davor und danach gleich
+      if (ende < t.s || r.slice(0, t.s) !== a.src.slice(0, t.s) || r.slice(ende) !== a.src.slice(t.e)) return { fehler: 'ort' };
+      stuecke.push({ s: t.s, e: t.e, neu: r.slice(t.s, ende) });
+    }
+    stuecke.sort(function (u, v) { return u.s - v.s; });
+    var teile = [], pos = 0;
+    stuecke.forEach(function (st) { teile.push(a.src.slice(pos, st.s), st.neu); pos = st.e; });
+    teile.push(a.src.slice(pos));
+    return teile.join('');
+  }
   function empfange(m) {
     if (!S) return;
     switch (m.art) {
@@ -407,6 +428,17 @@
           break;
         }
         O.aendere('Text ändern', r, { ansicht: { was: 'text', q: m.q }, anhaengen: true });
+        break;
+      }
+      case 'texte': {   // Prüfliste Nr. 7: eine Botschaft je Bearbeitung (35c bündelt) → eine Quelländerung, ein Rückgängig-Schritt
+        if (!S.bearbeitet || m.q !== S.bearbQ) break;
+        var rt = texteAnwenden(S.a, m.q, m.liste || []);
+        if (typeof rt !== 'string') {
+          ui.toast(rt && rt.fehler === 'skript' ? 'Dieser Text kommt vom Skript der Datei. Die Änderung wird nicht gespeichert.' : O.fehlerText(rt), 'hinweis');
+          S.kanal.sende({ art: 'beende' }); ladeAnsicht(m.q);
+          break;
+        }
+        if (rt !== S.src) O.aendere('Text ändern', rt, { ansicht: { was: 'text', q: m.q }, anhaengen: true });
         break;
       }
       case 'aufbau': S.bearbeitet = false; ui.toast(FEHLER_TEXT.aufbau, 'hinweis'); ladeAnsicht(m.q); break;
@@ -478,7 +510,7 @@
       var ab = erste ? erste.top : letzterKopf ? (letzterKopf.unten || letzterKopf.top + letzterKopf.h) : ersterSchluss ? ersterSchluss.top : s.top;
       var o = { q: s.q, id: s.id, klassen: s.klassen, auto: s.auto, faden2: s.faden2, platz: s.faden2 ? s.faden2Top - ab : 0,
         kinder: kl.map(function (k) { return { q: k.q, tag: k.tag, klassen: k.klassen, h: k.h, felder: k.felder }; }) };
-      if (!s.faden2) { var unten = s.unten; kl.forEach(function (k) { if (k.sichtbar && k.unten > unten) unten = k.unten; }); if (unten - s.unten > 0.5) o.ueberlauf = unten - s.unten; }
+      if (!s.faden2) { var ue = ueberSeite(s); if (ue) o.ueberlauf = ue; }
       if (!s.q) ohneQ = true;
       if (s.faden2 && !(o.platz > 0)) unplausibel = true;   // .faden2 liegt nicht unter dem Inhalt: kein Lernpfad-Aufbau, nicht umbrechen
       return o;
@@ -486,6 +518,30 @@
     return { messung: { seiten: seiten, ids: ids, verteilt: !!S.doc.verteilt }, ohneQ: ohneQ, unplausibel: unplausibel };
   }
   O.fuer35g = function (m) { return S ? fuer35g(m) : null; };   // für Tests
+  /* EINE Definition von «Überlauf» (Leitung 14:25): Ein sichtbares Kind der Seite im Fluss ragt über die Grenze – bei Seiten mit .faden2 über deren
+     Oberkante (dort beginnt die Fusszeile; gleich wie 35g mit platz rechnet), sonst über das Seitenende. Nicht gezählt: absolut/fixed gesetzte Teile
+     (Deko, Fusszeile: liegen bewusst über dem Rand, k.lage aus der Messung von 35c) und .faden2 selbst. Nicht scrollHeight > clientHeight der Seite:
+     das zählt auch Deko und überstehende Nachfahren mit (LS 1.05: cover 137 px ohne echten Überlauf, gemessen von der Leitung).
+     Rückgabe: px über der Grenze, 0 = passt. */
+  var FADEN2 = /(^|\s)faden2(\s|$)/;
+  /* Id der Seite (section/div.page), in der Element q steht; sonst '' */
+  function seiteVon(a, q) {
+    var n = q >= 1 && a && a.el[q - 1];
+    for (; n && n.tagName; n = n.parentNode) {
+      var kl = (n.attrs || []).filter(function (x) { return x.name === 'class'; })[0], id = (n.attrs || []).filter(function (x) { return x.name === 'id'; })[0];
+      if (/^(section|div)$/.test(n.tagName) && kl && /(^|\s)page(\s|$)/.test(kl.value)) return id ? id.value : '';
+    }
+    return '';
+  }
+  function ueberSeite(s) {
+    var grenze = s.faden2 && typeof s.faden2Top === 'number' ? s.faden2Top : s.unten, unten = grenze;
+    (s.kinder || []).forEach(function (k) {
+      if (k.sichtbar === false || k.lage === 'absolute' || k.lage === 'fixed') return;
+      if (FADEN2.test(Array.isArray(k.klassen) ? k.klassen.join(' ') : String(k.klassen || ''))) return;
+      if (k.unten > unten) unten = k.unten;
+    });
+    return unten - grenze > 0.5 ? unten - grenze : 0;
+  }
   /* Überlauf anzeigen (M11): Lösungsdateien und feste Seiten (Bauart A-L, C) werden nicht umbrochen; das Werkzeug meldet, welche Seite überläuft
      (unterster sichtbarer Block unter dem Seitenende). still: nur melden, wenn etwas überläuft. */
   O.ueberlauf = function (still) {
@@ -496,8 +552,8 @@
       if (!m || S !== meinS) { if (!still) ui.toast('Die Ansicht hat nicht geantwortet.', 'hinweis'); return []; }
       var ueber = [];
       m.seiten.forEach(function (s, i) {
-        var unten = s.unten; s.kinder.forEach(function (k) { if (k.sichtbar && k.unten > unten) unten = k.unten; });
-        if (unten - s.unten > 0.5) ueber.push({ q: s.q, name: s.id ? '«' + s.id + '»' : String(i + 1), px: Math.round(unten - s.unten) });
+        var px = ueberSeite(s);
+        if (px) ueber.push({ q: s.q, name: s.id ? '«' + s.id + '»' : String(i + 1), px: Math.round(px) });
       });
       if (ueber.length) { ui.toast('Überlauf auf Seite ' + ueber.map(function (x) { return x.name + ' (' + x.px + ' px)'; }).join(', ') + '.', 'hinweis'); if (ueber[0].q) O.waehle(ueber[0].q, true); }
       else if (!still) ui.toast('Keine Seite läuft über.', 'ok');
@@ -506,6 +562,9 @@
     });
   };
   /* auto: nach Text (Fertigstellen, 1 s Ruhe) – hängt an den Text-Schritt an (Text + Umbruch = ein Rückgängig-Schritt) */
+  /* SCHALTER (Entscheid David ausstehend, Leitung 03.12.): true = der automatische Umbruch nach Text meldet «passt nicht auf eine Seite» nur für Seiten,
+     die die Bearbeitung oder der Umbruch berührt; false = alle Seiten wie früher. «Umbruch prüfen» von Hand meldet immer alle. */
+  O.umbruchNurBeruehrte = true;
   O.umbrechen = function (auto) {
     if (!S || umbrichtGerade) return Promise.resolve(false);
     if (S.bauart === 'A-L' || S.bauart === 'C') return O.ueberlauf(!!auto).then(function () { return false; });
@@ -513,6 +572,9 @@
     if (!U()) { ui.toast('Der Umbruch fehlt in dieser Fassung.', 'fehler'); return Promise.resolve(false); }
     umbrichtGerade = true;
     var meinS = S, runde = 0, geaendert = false, gemeldet = {};
+    /* LS 1.05 «k1x»: automatisch (nach Text) meldet «passt nicht auf eine Seite» nur für Seiten, die diese Bearbeitung oder der Umbruch berührt;
+       eine unveränderte Seite, die schon vorher zu voll war, meldet «Umbruch prüfen» (von Hand). */
+    var beruehrt = {}; if (auto) { var sb = seiteVon(S.a, S.bearbQ); if (sb) beruehrt[sb] = 1; }
     function ende(x) { umbrichtGerade = false; if (S === meinS) { if (geaendert || !auto) S.anhang = null; if (geaendert) ui.toast('Umbruch angepasst.', 'ok'); else if (!auto) ui.toast('Kein Umbruch nötig.', 'ok'); } return x; }
     function lauf() {
       if (S !== meinS) return ende(false);
@@ -524,7 +586,13 @@
         if (f.unplausibel) { if (!auto) ui.toast('Auf einer Seite liegt die Fusszeile (.faden2) nicht unter dem Inhalt. Der Umbruch wurde nicht angewendet.', 'hinweis'); return ende(false); }
         if (f.ohneQ) { if (!auto) ui.toast('Eine Seite enthält Teile, die das Skript der Datei erzeugt hat. Der Umbruch wurde nicht angewendet.', 'hinweis'); return ende(false); }
         var schritte = U().plane(f.messung), wirk = schritte.filter(function (x) { return x.art !== 'meldung'; });
-        schritte.forEach(function (x) { if (x.art === 'meldung' && !gemeldet[x.text]) { gemeldet[x.text] = 1; if (!auto || x.typ !== 'ueberlauf') ui.toast(x.text, 'hinweis'); } });
+        wirk.forEach(function (x) { ['id', 'nach', 'von', 'seite'].forEach(function (f) { if (typeof x[f] === 'string') beruehrt[x[f]] = 1; }); });
+        schritte.forEach(function (x) {
+          if (x.art !== 'meldung' || gemeldet[x.text]) return;
+          if (auto && x.typ === 'ueberlauf') return;
+          if (auto && O.umbruchNurBeruehrte && x.typ === 'zuGross' && x.seite && !beruehrt[x.seite]) return;
+          gemeldet[x.text] = 1; ui.toast(x.text, 'hinweis');
+        });
         if (!wirk.length) return ende(geaendert);
         if (++runde > 5) { ui.toast('Der Umbruch kam nach 5 Runden nicht zur Ruhe. Bitte die Seiten prüfen.', 'hinweis'); return ende(geaendert); }
         var neu = U().wende(S.a, schritte);
@@ -578,7 +646,13 @@
   O.herunterladen = function () {
     if (!S) return;
     var t = (S.doc.bom ? '﻿' : '') + S.src, name = S.doc.dateiname || (S.doc.titel + '.html');
-    if (S.doc.zeichensatz && S.doc.zeichensatz !== 'utf-8') ui.toast('Die Datei war nicht UTF-8. Heruntergeladen wird sie als UTF-8.', 'hinweis');
+    /* windows-1252 (Entscheid David 03.12.2026): wieder als windows-1252, <meta charset> bleibt; Zeichen ausserhalb als &#N;, in Skript/Stil/Kommentar: nicht, Meldung */
+    if (S.doc.zeichensatz === 'windows-1252') {
+      var k = LW.hoDatei && LW.hoDatei.kodiere ? LW.hoDatei.kodiere(S.src, 'windows-1252', !!S.doc.bom) : null;
+      if (!k) { ui.toast('Die Datei ist windows-1252, das Werkzeug kann sie hier nicht so schreiben. Heruntergeladen wurde nichts.', 'fehler'); return Promise.resolve(false); }
+      if (!k.bytes) { ui.toast(k.text, 'hinweis'); return Promise.resolve(false); }
+      return LW.herunterladen(name, new Blob([k.bytes], { type: 'text/html' }));
+    }
     return LW.herunterladen(name, new Blob([t], { type: 'text/html' }));
   };
   function abbauen() {
@@ -666,7 +740,6 @@
       warten: [], wendeNr: 0, wendeOffen: {}, fehlend: [], seitenImDom: 0, gespText: src, gespVerteilt: !!doc.verteilt, neuLadungen: [] };
     var t = [];
     if (O.netz(a)) t.push('Diese Datei lädt Inhalte aus dem Netz (Schriften, Bilder, Skripte). In der Ansicht ist das erlaubt.');
-    if (doc.zeichensatz && doc.zeichensatz !== 'utf-8') t.push('Die Datei war nicht UTF-8 (' + doc.zeichensatz + '). Gespeichert wird als UTF-8: Sie ist danach nicht mehr byte-gleich.');
     if (LW.ablage.art === 'browser' && src.length > 4e6) t.push('Diese Datei ist sehr gross. Der Speicher des Browsers reicht dafür wahrscheinlich nicht; lade sie nach dem Bearbeiten herunter.');
     if (S.bauart === 'B') t.push('Das Skript dieser Datei baut die Seiten selbst. Ändern lässt sich nur Text, der genau einmal vorkommt; Kopien und Text vom Skript nicht.');
     t.forEach(function (x) { hinweise.appendChild(el('p', { class: 'lw-ho-hinweis lw-text-leise', text: x })); });
