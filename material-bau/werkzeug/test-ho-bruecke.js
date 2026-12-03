@@ -48,6 +48,22 @@ gleich('A5 ohne <head> mit <html>: direkt nach <html>', e4.indexOf('<script>'), 
 var h5 = '<html><head\n><title>t</title>';
 gleich('A6 Zeilenumbruch im Tag', B.stelle(h5), '<html><head\n>'.length);
 gleich('A7 leere Datei', B.stelle(''), 0);
+/* Leitung 6: der Parser beendet Kommentare auch mit «<!-->», «<!--->» und «--!>»; sonst liefe ein Skript der Datei VOR der Brücke.
+   Geprüft mit dem echten parse5: das erste <script> im Dokument ist die Brücke. */
+var p5c = { console: console }; p5c.window = p5c; vm.createContext(p5c); vm.runInContext(fs.readFileSync(path.join(P, 'lib-neu', 'parse5.js'), 'utf8'), p5c);
+function erstesSkript(html) { var d = p5c.parse5.parse(html), gef = null; (function lauf(n) { if (gef) return; (n.childNodes || []).forEach(function (k) { if (!gef && k.tagName === 'script') gef = k; else if (!gef) lauf(k); }); })(d); return gef ? (gef.childNodes[0] || {}).value || '' : ''; }
+var BOESE = '<script>evil()</script>';
+[['<!-->', 'leer'], ['<!--->', 'kurz'], ['<!-- x --!>', 'mit !']].forEach(function (f) {
+  [f[0] + BOESE + '<!DOCTYPE html><html><head></head><body>x</body></html>',
+   '<!DOCTYPE html>' + f[0] + BOESE + '<html><head></head><body>x</body></html>',
+   '<!DOCTYPE html><html>' + f[0] + BOESE + '<head></head><body>x</body></html>',
+   '<!DOCTYPE html><html>' + f[0] + '<head>' + BOESE + '</head><body>x</body></html>'].forEach(function (h, j) {
+    var e = B.einsetzen(h, { nonce: 'n0nce123abc', praefix: 'p1' });
+    pruefe('A10 Kommentarende «' + f[1] + '» (Fall ' + (j + 1) + '): das erste Skript ist die Brücke', erstesSkript(e).indexOf('n0nce123abc') >= 0);
+  });
+});
+gleich('A10 normaler Kommentar bleibt übersprungen', B.stelle('<!-- a --><!DOCTYPE html><html><head><title>t</title>'), '<!-- a --><!DOCTYPE html><html><head>'.length);
+gleich('A10 «<!---->» (leerer Kommentar) übersprungen', B.stelle('<!----><html><head>'), '<!----><html><head>'.length);
 pruefe('A8 falsche Nonce wird abgelehnt', (function () { try { B.einsetzen(h1, { nonce: 'a"b', praefix: 'ab' }); return false; } catch (e) { return true; } })());
 pruefe('A8 falsches Präfix wird abgelehnt', (function () { try { B.einsetzen(h1, { nonce: 'abcdefgh', praefix: 'A-b' }); return false; } catch (e) { return true; } })());
 var e9 = B.einsetzen(h1, { nonce: 'abcdefgh12', praefix: 'p1', farbe: '230,211,181', rolle: 120 });
@@ -102,6 +118,8 @@ pruefe('C1 text: vorher fehlt', !pr({ art: 'text', q: 4, i: 0, nachher: 'b' }));
 pruefe('C1 text: zu lang', !pr({ art: 'text', q: 4, i: 0, vorher: 'a', nachher: new Array(200002).join('x') }));
 gleich('C2 wahl: Text auf 120 gekürzt, Kette nur Zahlen im Bereich', (function () { var m = pr({ art: 'wahl', q: 2, tag: 'h2', text: new Array(300).join('a'), kette: [1, 2, 99, 'x'], anzahl: 2, rechteck: { x: 1, y: 2, b: 3, h: 4 } }); return [m.text.length, m.kette, m.anzahl]; })(), [120, [1, 2], 2]);
 pruefe('C2 wahl ohne Element (q 0) ist erlaubt (Klick ins Leere)', !!pr({ art: 'wahl', q: 0, kette: [] }));
+var mTag = pr({ art: 'wahl', q: 2, tag: ['p'], kette: [], anzahl: 1 });
+pruefe('C2 (Leitung 7) tag als Array: geprüft und als String weitergegeben', !mTag || typeof mTag.tag === 'string');
 gleich('C3 taste nur z, y, s, p', [!!pr({ art: 'taste', taste: 'z', shift: true }), !!pr({ art: 'taste', taste: 'q' })], [true, false]);
 gleich('C4 treffer: nur Zahlen', pr({ art: 'treffer', q: 3, nrn: [1, 'a', 4.5, 7] }).nrn, [1, 7]);
 pruefe('C5 messung: Seiten-Liste nötig', !pr({ art: 'messung' }) && !!pr({ art: 'messung', seiten: [] }));

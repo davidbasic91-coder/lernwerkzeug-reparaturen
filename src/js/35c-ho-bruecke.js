@@ -430,7 +430,12 @@
     h = String(h); var i = 0, n = h.length;
     if (h.charCodeAt(0) === 0xFEFF) i = 1;
     function leer() { while (i < n && /[\t\n\f\r ]/.test(h.charAt(i))) i++; }
-    function kommentare() { for (;;) { leer(); if (h.substr(i, 4) !== '<!--') return; var j = h.indexOf('-->', i + 4); i = j < 0 ? n : j + 3; } }
+    /* Kommentarenden wie der Parser: «<!-->», «<!--->», sonst das frühere von «-->» und «--!>» (Leitung 6) */
+      function kommentare() { for (;;) { leer(); if (h.substr(i, 4) !== '<!--') return; var k = i + 4;
+        if (h.charAt(k) === '>') { i = k + 1; continue; }
+        if (h.substr(k, 2) === '->') { i = k + 2; continue; }
+        var j1 = h.indexOf('-->', k), j2 = h.indexOf('--!>', k);
+        if (j1 >= 0 && (j2 < 0 || j1 <= j2)) i = j1 + 3; else if (j2 >= 0) i = j2 + 4; else i = n; } }
     function tagEnde(j) { var q = ''; for (j = j + 1; j < n; j++) { var c = h.charAt(j); if (q) { if (c === q) q = ''; } else if (c === '"' || c === "'") q = c; else if (c === '>') return j + 1; } return n; }
     function istTag(nm) { return h.substr(i, nm.length + 1).toLowerCase() === '<' + nm && /[\t\n\f\r \/>]/.test(h.charAt(i + nm.length + 1)); }
     kommentare();
@@ -480,7 +485,7 @@
         if (q === 0) return wahr(m.von) ? { art: 'wahl', q: 0, kette: [], von: true } : { art: 'wahl', q: 0, kette: [] };
         if (!TAG.test(String(m.tag || ''))) return null;
         var r = m.rechteck || {};
-        var o = { art: 'wahl', q: q, tag: m.tag, text: kurz(m.text, 120), anzahl: ganz(m.anzahl, 0, 1e6) ? m.anzahl : 0,
+        var o = { art: 'wahl', q: q, tag: String(m.tag), text: kurz(m.text, 120), anzahl: ganz(m.anzahl, 0, 1e6) ? m.anzahl : 0,
           kette: Array.isArray(m.kette) ? m.kette.slice(0, 500).filter(function (x) { return ganz(x, 1, n); }) : [],
           rechteck: { x: zahl(r.x) ? r.x : 0, y: zahl(r.y) ? r.y : 0, b: zahl(r.b) ? r.b : 0, h: zahl(r.h) ? r.h : 0 } };
         if (wahr(m.von)) o.von = true;
@@ -521,7 +526,7 @@
             kinder: s.kinder.map(function (k) {
               k = k || {};
               if (!ganz(k.q, 0, n) || !TAG.test(String(k.tag || ''))) { gut = false; return null; }
-              return { q: k.q, tag: k.tag, klassen: kurz(k.klassen, 500), h: zahl(k.h) ? k.h : 0, top: zahl(k.top) ? k.top : 0, unten: zahl(k.unten) ? k.unten : 0,
+              return { q: k.q, tag: String(k.tag), klassen: kurz(k.klassen, 500), h: zahl(k.h) ? k.h : 0, top: zahl(k.top) ? k.top : 0, unten: zahl(k.unten) ? k.unten : 0,
                 sichtbar: k.sichtbar !== false, felder: ganz(k.felder, 0, 1e6) ? k.felder : 0 };
             }) };
         });
