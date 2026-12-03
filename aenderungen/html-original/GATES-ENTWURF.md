@@ -1,6 +1,6 @@
 # Abnahme «HTML-Original bearbeiten»: drei Gates für David
 
-Stand 03.12.2026, vierte Fassung (gegen den Prüfzweig ho-l-int3 = html-original + ho-a4 9597d4d + ho-b4 3484012 geprüft; A5 und der Rest von B3 fehlen noch, die betroffenen Stellen sind mit [nach A5] bzw. [nach B3] markiert). Alle Knopfnamen und Meldungen sind aus dem Code gelesen, nicht am laufenden Werkzeug gemessen. Wo etwas im Code fehlt oder unklar ist, steht «[fehlt im Code: …]» oder «[ungeprüft: …]».
+Stand 03.12.2026, fünfte Fassung (gegen den Prüfzweig ho-l-int3 = html-original + ho-a4 f50df17 (A5, A6) + ho-b4 b6d102a geprüft). Noch offen bei B: 35g (Umbruch, Inhaltsverlust) und Nr. 11 (Rollposition); betroffen sind Gate 2 Nr. 4 (Sprung) und Gate 6, markiert mit [offen bei B]. Alle Knopfnamen und Meldungen sind aus dem Code gelesen, nicht am laufenden Werkzeug gemessen. Wo etwas im Code fehlt oder unklar ist, steht «[fehlt im Code: …]» oder «[ungeprüft: …]».
 
 ## Vorbereitung (einmal, 3 Minuten)
 
@@ -20,18 +20,18 @@ Zeit: etwa 25 Minuten. Ort: Lernwerkzeug im Browser oder Artifact.
 
 1. Öffne das Lernwerkzeug. Klicke im Band auf **«HTML-Dossier übernehmen»** und wähle `GATE-LS208-kopie.html`.
 2. Es erscheint der Dialog **«Lernpfad-Dossier übernehmen»** mit der Frage «Wie soll die Datei ins Basic Skills Studio kommen?». Die Knöpfe heissen: «Abbrechen», «In Bausteine umwandeln», «Bearbeitbar übernehmen», «Frei gestalten», **«Original bearbeiten»**. Der letzte ist hervorgehoben (empfohlen). Klicke ihn. Erwartet: Meldung «HTML-Original geöffnet: GATE-LS208-kopie.html».
-3. Es öffnet sich die Hülle «HTML-Original bearbeiten» mit Live-Ansicht links und einer Spalte rechts (Abschnitt «Element», darüber «Suchen und ersetzen» sobald du es öffnest). In der Kopfleiste stehen von links nach rechts: der Dateititel mit «· Lernpfad · 37 Seiten» (LS 2.08, unveränderte Kopie), «Gespeichert», **Rückgängig (⌘Z)** und **Wiederholen (⌘⇧Z)** (beide grau, solange es nichts zurückzunehmen gibt), **Suchen**, **Umbruch prüfen**, **Speichern**, **HTML herunterladen**, **PDF mit Feldern** (im Browser grau; fährst du mit der Maus darüber, steht «PDF mit Feldern gibt es in der installierten App.»), **Schliessen**.
+3. Es öffnet sich die Hülle «HTML-Original bearbeiten» mit Live-Ansicht links und einer Spalte rechts (Abschnitt «Element», darüber «Suchen und ersetzen» sobald du es öffnest). In der Kopfleiste stehen von links nach rechts: der Dateititel mit «· Lernpfad · 37 Seiten» (LS 2.08, unveränderte Kopie), «Unverändert», **Rückgängig (⌘Z)** und **Wiederholen (⌘⇧Z)** (beide grau, solange es nichts zurückzunehmen gibt), **Suchen**, **Umbruch prüfen**, **Speichern**, **HTML herunterladen**, **PDF mit Feldern** (im Browser grau; fährst du mit der Maus darüber, steht «PDF mit Feldern gibt es in der installierten App.»), **Schliessen**.
    Bei anderen Bauarten heisst der Knopf «Überlauf prüfen» (Lösungsdatei, feste Seiten) oder fehlt (Datei ohne Seiten). LS 2.08 sollte «Umbruch prüfen» zeigen. Wenn nicht: Bildschirmfoto.
    Prüfe: Sieht die Ansicht aus wie das Original im Browser (Schrift, Farben, Daumenregister, Fusszeile, Bilder)? Blättere zu Seite 1 und Seite 13 und vergleiche.
    Weicht die Seitenzahl von 37 ab oder fehlt ein Knopf: Bildschirmfoto.
-4. Ändere Text: Doppelklicke in der Ansicht in einen normalen Absatz, tippe **sofort** ein Wort dazu (zum Beispiel «TESTWORT») und drücke **Esc** (Enter geht auch). Der Text bleibt, in der Kopfleiste steht «Ungespeicherte Änderungen». Prüfe dabei: Das allererste Tippen nach dem Öffnen kommt an (das war ein Fehler, [nach A5] behoben), und ein Zeichen mit der Option-Taste (zum Beispiel «@» mit ⌥G) erscheint auch. Die Ansicht springt nicht an den Anfang der Datei [nach B3, Zusatz 11].
+4. Ändere Text: Doppelklicke in der Ansicht in einen normalen Absatz, tippe **sofort** ein Wort dazu (zum Beispiel «TESTWORT») und drücke **Esc** (Enter geht auch). Der Text bleibt, in der Kopfleiste steht «Ungespeicherte Änderungen». Prüfe dabei: Das allererste Tippen nach dem Öffnen kommt an (das war ein Fehler, mit A5 behoben), und ein Zeichen mit der Option-Taste (zum Beispiel «@» mit ⌥G) erscheint auch. Die Ansicht springt nicht an den Anfang der Datei [offen bei B, Nr. 11: springt sie, Stelle notieren].
 4b. Mehrere Absätze auf einmal: Doppelklicke in einen Absatz mit **fett** oder *kursiv* gesetzten Wörtern, markiere mit der Maus vom einen bis zum anderen Wort und drücke die Löschtaste. Erwartet: Das Markierte ist weg, «Ungespeicherte Änderungen». Ein **Rückgängig** bringt alles in einem Schritt zurück.
 5. Warte etwa eine Sekunde, ohne etwas zu tun. Merke dir, ob eine Meldung «Umbruch angepasst.» erscheint (Umbruch beim Fertigstellen, D5). Wenn nichts erscheint, ist das in Ordnung, solange die Seite nicht überläuft. Notiere beides.
 6. Verlängere nun absichtlich einen Absatz auf einer vollen Seite um mehrere Sätze (Text kopieren und einfügen), dann **Esc**. Erwartet: Nach etwa einer Sekunde läuft der Umbruch von selbst, Meldung «Umbruch angepasst.», der überlaufende Block rutscht auf die nächste Seite. Klicke danach einmal **«Umbruch prüfen»**. Erwartet: «Kein Umbruch nötig.»
    Der automatische Umbruch fasst nur Seiten an, die du gerade geändert hast (Entscheid David). Eine Seite, die schon im Original zu voll ist, bleibt, wie sie ist; dazu erscheint einmal der Hinweis «Seite «…» läuft schon im Original über (N px); sie bleibt unverändert.» Das ist richtig, kein Fehler. «Umbruch prüfen» von Hand fasst dagegen alle Seiten an.
    [fehlt im Code: Der Satz «Seitenzahlen in der Lösungsdatei prüfen.» aus der ersten Fassung steht nirgends im Code. Wenn er erscheint, ist das neu: Bildschirmfoto.]
 7. Klicke **Rückgängig** (oder ⌘Z). Erwartet: Meldung «Rückgängig: …» mit dem Namen des Schritts; Text und Umbruch gehen zusammen mit einem Schritt zurück; «TESTWORT» aus Schritt 4 bleibt, es steht weiter «Ungespeicherte Änderungen». Klicke **Wiederholen**. Erwartet: «Wiederholt: …», beides kommt zurück. Nochmals **Rückgängig**. (Gibt es nichts mehr zurückzunehmen, steht «Nichts mehr rückgängig zu machen.»; die Knöpfe sind dann grau.)
-   Klicke noch einmal **Rückgängig** (Schritt 4 geht zurück). Erwartet: «TESTWORT» ist weg und in der Kopfleiste steht wieder **«Gespeichert»** (nicht «Ungespeicherte Änderungen»). Klicke **Wiederholen**: «TESTWORT» ist da, es steht «Ungespeicherte Änderungen». Weicht der Stand ab, notiere, bei welchem Klick.
+   Klicke noch einmal **Rückgängig** (Schritt 4 geht zurück). Erwartet: «TESTWORT» ist weg und in der Kopfleiste steht wieder **«Unverändert»** (nicht «Ungespeicherte Änderungen»; «Gespeichert» steht erst, wenn du einmal gespeichert hast). Klicke **Wiederholen**: «TESTWORT» ist da, es steht «Ungespeicherte Änderungen». Weicht der Stand ab, notiere, bei welchem Klick.
 8. Skript-Text ablehnen: Gehe zum Inhaltsverzeichnis (Seite mit «Inhalt») und versuche, einen Eintrag zu ändern, den das Skript der Datei erzeugt hat (Doppelklick, tippen, Esc). Erwartet eine der zwei Meldungen: «Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern.» oder «Dieses Element ist eine Kopie, die das Skript der Datei erzeugt hat. Ändern lässt sich nur das Original (im Elementpfad wählen oder im Code).» Es wird nichts geändert. Beim Ändern per Doppelklick kann stattdessen «Dieser Text kommt vom Skript der Datei. Die Änderung wird nicht gespeichert.» erscheinen: auch richtig.
 9. Element-Panel: Klicke in der Ansicht auf eine Überschrift. In der rechten Spalte erscheint der Abschnitt «Element» mit Elementpfad, den Feldern «id», «Klassen», «Stil» und den Knöpfen **«Text bearbeiten»**, **«Duplizieren»**, **«Nach oben»**, **«Nach unten»**, **«Löschen»**, **«Herkunft suchen»** (bei einem Bild zusätzlich «Bild ersetzen»). Darunter stehen «Code des Elements» (Knöpfe «Code übernehmen», «Zurücksetzen») und «Stil-Regeln».
    Ändere im Feld «Stil» zum Beispiel `color: red`. **Wichtig:** Das Feld «Stil» ist mehrzeilig. Enter macht dort nur eine neue Zeile. Die Änderung gilt erst, wenn du das Feld verlässt (Tab-Taste oder in ein anderes Feld klicken). Erwartet: Die Überschrift wird sofort rot. Mit **Rückgängig** wieder weg. (Das Feld «Klassen» und die Attributfelder übernimmst du dagegen mit Enter.)
@@ -51,7 +51,7 @@ Zeit: etwa 25 Minuten. Ort: Lernwerkzeug im Browser oder Artifact.
 | 4 | Text ändern klappt, erstes Tippen und «@» kommen an, kein Sprung nach oben, «Ungespeicherte Änderungen» | [ ] | [ ] | |
 | 4b | Über fett/kursiv hinweg markieren und löschen, Rückgängig in einem Schritt | [ ] | [ ] | |
 | 6 | Umbruch beim Fertigstellen («Umbruch angepasst.»), «Umbruch prüfen» = «Kein Umbruch nötig.» | [ ] | [ ] | |
-| 7 | Rückgängig / Wiederholen (Text und Umbruch ein Schritt); ganz zurück = «Gespeichert» | [ ] | [ ] | |
+| 7 | Rückgängig / Wiederholen (Text und Umbruch ein Schritt); ganz zurück = «Unverändert» | [ ] | [ ] | |
 | 8 | Skript-Text wird abgelehnt mit Meldung | [ ] | [ ] | |
 | 9 | Element-Panel: Auswahl, Stil ändern (Feld verlassen), Rückgängig | [ ] | [ ] | |
 | 10a | Einfügen: «Absatz» nach dem Element | [ ] | [ ] | |
@@ -140,12 +140,19 @@ Zeit: etwa 30 Minuten. Ort: installierte Mac-App, Google Chrome muss installiert
 
 ---
 
+## Geändert in der fünften Fassung (int3 mit A5, A6, B bis b6d102a)
+
+- Kopfleiste beim Öffnen und nach Rückgängig bis zum Anfang: «Unverändert» statt «Gespeichert» (B, 5e1bcd6, 35d zeigeStand).
+- Gate 2 Nr. 4: A5 ist drin (sofort tippen, Option-Zeichen). Gehen Tasten verloren, kommt genau ein Hinweis «Eingabe nicht übernommen.» (35c, A5-3).
+- Absatz grösser als eine Seite: Die Meldung nennt den Absatz und wählt ihn (B, da88301).
+- Noch offen bei B: 35g (Umbruch) und Nr. 11 (Rollposition). Gate 6 erst danach.
+
 ## Geändert in der vierten Fassung (int3)
 
 - Gate 2 Nr. 4: sofort tippen, Option-Zeichen, kein Sprung (A5, B3 Zusatz 11). Nr. 4b neu: Markieren über mehrere Knoten (Botschaft `texte`, 35c/35d, im Browser gemessen auf int3).
 - Gate 2 Nr. 6: Umbruch nur geänderte Seiten, Hinweistext aus ho-b4 35d:600.
 - Gate 3 Nr. 3: Wortlaut der Meldung aus 48-import-html.js (Leitung, int3). Nr. 14 neu: windows-1252 (35e kodiere, Dialogtext 48).
-- [nach B3] offen: Ob beim blossen Öffnen «Gespeichert.» erscheint (Probe int3), ist bei B in Abklärung.
+- Erledigt in der fünften Fassung: beim blossen Öffnen steht «Unverändert».
 
 ## Geändert gegenüber dem Entwurf
 
