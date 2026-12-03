@@ -530,6 +530,8 @@
         break;
       }
       case 'treffer': LW.melde('ho-treffer', m); break;
+      case 'auswahl': LW.melde('ho-auswahl', m); break;   // nacht-band (B1): Textauswahl im Rahmen (35o)
+      case 'gezogen': LW.melde('ho-gezogen', m); break;   // nacht-band: freies Verschieben (35o schreibt die Quelle)
     }
     erfuelle(m);
   }
@@ -545,7 +547,16 @@
     else if (m.taste === 'y' || (m.taste === 'z' && m.shift)) O.wiederholen();
     else if (m.taste === 's') ui.frage('Speichern?', 'Die Ansicht hat «Speichern» gemeldet. Soll das Werkzeug jetzt speichern?', 'Speichern').then(function (ja) { if (ja) O.speichern(); });
     else if (m.taste === 'p') hinweis('drucke', 'Drucken geht in der Ansicht nicht. Lade das HTML herunter und drucke es im Browser.');
+    else if (/^[biuk]$/.test(m.taste) && LW.hoBand && LW.hoBand.taste) LW.hoBand.taste(m.taste);   // nacht-band: ⌘B/I/U/K aus der Ansicht ans Band (35o)
   }
+  /* nacht-band: aktuelle Textauswahl im Rahmen erfragen (35c antwortet mit «auswahl», nach einem offenen Text-Schritt) -> Promise<auswahl|null> */
+  O.holeAuswahl = function () {
+    if (!S || !S.kanal || !S.kanal.verbunden()) return Promise.resolve(null);
+    var p = erwarte('auswahl', 1500);
+    S.kanal.sende({ art: 'frageauswahl' });
+    return p;
+  };
+  O.verlaufStand = function () { return S ? { rueck: S.verlauf.length, vor: S.vor.length, letzter: S.verlauf.length ? S.verlauf[S.verlauf.length - 1].titel : null } : null; };   // nacht-band (Tests, Band)
 
   /* ---------- Auswahl und Bearbeiten vom Werkzeug aus ---------- */
   O.waehle = function (q, rollen) {

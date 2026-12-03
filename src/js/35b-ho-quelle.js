@@ -301,6 +301,7 @@
     if (b.el.length !== a.el.length + mehr || ganzerText(b) !== ganzerText(a)) return { fehler: 'aufbau' };
     return neu;
   }
+  Q.pruefeAufbau = pruefeNeu;   // nacht-band: für 35o (Listen, Gruppen)
   /* Ist jedes sichtbare Stück der Auswahl schon in einem der Tags? true/false; null = nichts Sichtbares oder Fehler */
   Q.hatHuelle = function (a, q, i0, o0, i1, o1, tags) {
     var st = auswahlStuecke(a, q, i0, o0, i1, o1), m = menge(tags), n = 0;
@@ -315,7 +316,7 @@
     if (!/^[a-z][a-z0-9]*$/.test(String(tag))) return { fehler: 'art' };
     var st = auswahlStuecke(a, q, i0, o0, i1, o1);
     if (!Array.isArray(st)) return st;
-    var gleich = menge((o.gleich || []).concat([tag])), attrs = '';
+    var gleich = menge((o.gleich || []).concat(o.immer ? [] : [tag])), attrs = '';   // o.immer: auch in einem gleichen Tag umhüllen (span mit Stil)
     Object.keys(o.attrs || {}).forEach(function (k) {
       if (!/^[a-z][a-z0-9-]*$/.test(k)) throw new Error('Attributname «' + k + '» geht nicht');
       attrs += ' ' + k + '="' + escAttr(o.attrs[k], '"') + '"';
@@ -383,7 +384,10 @@
     var s1 = L.startTag.startOffset + 1, l1 = nameLaenge(s1);
     var neu;
     if (L.endTag) { var s2 = L.endTag.startOffset + 2, l2 = nameLaenge(s2); neu = src.slice(0, s1) + tag + src.slice(s1 + l1, s2) + tag + src.slice(s2 + l2); }
-    else { var e = ende(n); neu = src.slice(0, s1) + tag + src.slice(s1 + l1, e) + '</' + tag + '>' + src.slice(e); }
+    else {   // nacht-band: ohne End-Tag reicht parse5 das Ende oft bis ans Dateiende; massgebend ist das Ende des letzten Inhalts
+      var e = L.startTag.endOffset;
+      (function tief(x) { (x.childNodes || []).forEach(function (c) { var l = c.sourceCodeLocation; if (l && l.endOffset > e) e = l.endOffset; tief(c); }); })(n);
+      neu = src.slice(0, s1) + tag + src.slice(s1 + l1, e) + '</' + tag + '>' + src.slice(e); }
     var b = pruefeNeu(a, neu, 0);
     if (typeof b !== 'string') return b;
     var nb = Q.analysiere(neu);

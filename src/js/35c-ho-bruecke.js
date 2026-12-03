@@ -21,8 +21,9 @@
      · ruhe {q} (1 s ohne Tippen) · fertig {q, grund} · aufbau {q} (Aufbau im Element geändert) · taste {taste: z|y|s|p, shift}
      · tastenweg {q, anzahl} (nach Doppelklick aufgehaltene Tasten nicht übernommen; das Werkzeug zeigt «Eingabe nicht übernommen.»)
      · drucke · weg (pagehide: neu laden/wegnavigieren) · link {href} · rolle {y} · messung {seiten, schriftFehlt} (Kinder mit lage = position) · gewendet {ok, nr} · treffer {q, nrn}
-     · auswahl {q, i0, o0, i1, o1, anzahl, texte, ausrichtung, grund?, antwort?} (nacht-band; taste auch b|i|u|k)
-   Werkzeug -> Rahmen: markiere {q|0, rollen} · bearbeite {q, texte[]} · beende · messe · wende {was: attr|style|texte, nr, …} · regeln {q, liste} · frageauswahl (nacht-band)
+     · auswahl {q, i0, o0, i1, o1, anzahl, texte, ausrichtung, schrift, groesse, formate, grund?, antwort?} (nacht-band; taste auch b|i|u|k; wahl mit dazu = Shift-Klick)
+     · gezogen {q, dx, dy} (nacht-band: freies Verschieben, nur im ziehmodus)
+   Werkzeug -> Rahmen: markiere {q|0, rollen} · bearbeite {q, texte[]} · beende · messe · wende {was: attr|style|texte, nr, …} · regeln {q, liste} · frageauswahl · ziehmodus {an} (nacht-band)
 
    Im Rahmen gilt dieselbe Textknoten-Regel wie in LW.hoQuelle: alle Textknoten im Teilbaum, ohne Inhalt von script, style, template.
    Bearbeiten nur, wenn die Kennung genau einmal im DOM steht (sonst «Kopie», M3, K2) und die Texte im DOM genau denen der Quelle entsprechen
@@ -221,6 +222,17 @@
       marke.style.width = (r.width + 4) + 'px'; marke.style.height = (r.height + 4) + 'px'; marke.style.display = 'block';
     }
 
+    /* nacht-band: weitere gewählte Elemente (Shift-Klick), je eine dünne Marke; ein zweiter Shift-Klick nimmt das Element wieder weg */
+    var dazu = [];
+    function dazuWeg() { dazu.forEach(function (x) { if (x.m.parentNode) x.m.parentNode.removeChild(x.m); }); dazu = []; }
+    function dazuMarke(n) {
+      for (var j = 0; j < dazu.length; j++) if (dazu[j].n === n) { if (dazu[j].m.parentNode) dazu[j].m.parentNode.removeChild(dazu[j].m); dazu.splice(j, 1); return; }
+      var m = D.createElement('div'), r = n.getBoundingClientRect();
+      m.setAttribute('aria-hidden', 'true');
+      m.style.cssText = 'position:absolute;pointer-events:none;z-index:2147483646;box-sizing:border-box;margin:0;padding:0;border-radius:2px;' +
+        (K.farbe ? 'border:2px dashed rgb(' + K.farbe + ')' : 'outline:2px dashed Highlight') + ';left:' + (r.left + W.pageXOffset - 2) + 'px;top:' + (r.top + W.pageYOffset - 2) + 'px;width:' + (r.width + 4) + 'px;height:' + (r.height + 4) + 'px';
+      D.documentElement.appendChild(m); dazu.push({ n: n, m: m });
+    }
     var gewaehlt = null, bearb = null, punkt = null;
     /* Zusatz 8: zwischen Doppelklick und Start des Bearbeitens (Weg übers Werkzeug) das markierte Wort merken und Tasten puffern */
     var warte = null;   // { q, wort: Range|null, tasten: [], zeit, zu: nach toter Taste nichts mehr puffern, weg: Zahl verlorener Tasten }
@@ -420,8 +432,30 @@
         if (!drin) { var h = a.getAttribute('href') || ''; if (h.charAt(0) === '#') rolleZu(h.slice(1)); else sende({ art: 'link', href: h.slice(0, 300) }); }
       }
       if (drin) return;   // Klick im bearbeiteten Element: Cursor setzen
+      if (e.shiftKey && !bearb) { var nd = gestempelt(t); if (nd) { dazuMarke(nd); var md = info(nd); md.dazu = true; sende(md); } return; }   // nacht-band: Shift-Klick wählt dazu
       if (bearb) beende('klick');
-      waehle(gestempelt(t));
+      dazuWeg(); waehle(gestempelt(t));
+    }, true);
+    /* nacht-band: freies Verschieben. Nur wenn das Werkzeug es einschaltet (ziehmodus) und nur das gewählte Element; während des Ziehens
+       verschiebt die Ansicht das Element nur sichtbar (translate), beim Loslassen kommt «gezogen {q, dx, dy}», die Quelle ändert das Werkzeug */
+    var ziehAn = false, zug = null;
+    D.addEventListener('mousedown', function (e) {
+      if (!e.isTrusted || !ziehAn || bearb || e.button !== 0 || e.shiftKey || !gewaehlt || !D.documentElement.contains(gewaehlt)) return;
+      var t = e.target; if (t && t.nodeType !== 1) t = t.parentNode;
+      if (!t || !gewaehlt.contains(t)) return;
+      e.preventDefault(); e.stopPropagation();
+      zug = { n: gewaehlt, x: e.clientX, y: e.clientY, alt: gewaehlt.style.translate || '', dx: 0, dy: 0 };
+    }, true);
+    D.addEventListener('mousemove', function (e) {
+      if (!zug) return;
+      zug.dx = Math.round(e.clientX - zug.x); zug.dy = Math.round(e.clientY - zug.y);
+      zug.n.style.translate = zug.dx + 'px ' + zug.dy + 'px'; zeigeMarke(zug.n);
+    }, true);
+    D.addEventListener('mouseup', function (e) {
+      if (!zug) return;
+      var z = zug; zug = null; e.preventDefault(); e.stopPropagation();
+      z.n.style.translate = z.alt;
+      if (z.dx || z.dy) sende({ art: 'gezogen', q: qVon(z.n), dx: z.dx, dy: z.dy }); else zeigeMarke(z.n);
     }, true);
     D.addEventListener('dblclick', function (e) {
       if (!e.isTrusted || bearb) return;
@@ -587,9 +621,15 @@
         i1 = k; o1 = e;
       }
       if (i0 < 0) return { art: 'auswahl', q: q, grund: 'leer' };
-      var aus = '';
-      try { var p0 = tk[i0].parentNode; aus = String(W.getComputedStyle(p0).textAlign || ''); } catch (x) { aus = ''; }
-      return { art: 'auswahl', q: q, i0: i0, o0: o0, i1: i1, o1: o1, anzahl: tk.length, texte: tk.slice(i0, i1 + 1).map(function (x) { return x.data; }), ausrichtung: aus };
+      var aus = '', schrift = '', groesse = 0, fm = {};
+      try {
+        var p0 = tk[i0].parentNode, cs = W.getComputedStyle(p0);
+        aus = String(cs.textAlign || ''); schrift = String(cs.fontFamily || '').split(',')[0].replace(/["']/g, '').trim(); groesse = Math.round(parseFloat(cs.fontSize) * 0.75 * 2) / 2 || 0;
+        for (var pf = p0; pf && pf !== n.parentNode && pf.nodeType === 1; pf = pf.parentNode) fm[name(pf)] = 1;   // Formate am Anfang der Auswahl (für «gedrückt»)
+      } catch (x) { aus = ''; }
+      var formate = ['b', 'strong', 'i', 'em', 'u', 's', 'del', 'strike', 'sub', 'sup', 'mark', 'a'].filter(function (x) { return fm[x]; }).join(',');
+      return { art: 'auswahl', q: q, i0: i0, o0: o0, i1: i1, o1: o1, anzahl: tk.length, texte: tk.slice(i0, i1 + 1).map(function (x) { return x.data; }), ausrichtung: aus,
+        schrift: schrift.slice(0, 60), groesse: groesse, formate: formate };
     }
     function meldeAuswahl(antwort) {
       var m = auswahlInfo(), z = JSON.stringify(m);
@@ -691,6 +731,7 @@
       if (m.art === 'markiere') {
         var n = m.q ? (gewaehlt && qVon(gewaehlt) === m.q && D.documentElement.contains(gewaehlt) ? gewaehlt : alle(m.q)[0]) : null;
         if (bearb && (!n || n !== bearb.n)) beende('wahl');
+        dazuWeg();   // nacht-band
         if (n && m.rollen && n.scrollIntoView) n.scrollIntoView({ block: 'center' });
         waehle(n || null, true);
       } else if (m.art === 'bearbeite') bearbeite(m);
@@ -699,6 +740,7 @@
       else if (m.art === 'wende') wende(m);
       else if (m.art === 'regeln') regeln(m);
       else if (m.art === 'frageauswahl') { if (bearb) flush(); meldeAuswahl(true); }   // nacht-band
+      else if (m.art === 'ziehmodus') ziehAn = !!m.an;   // nacht-band: freies Verschieben ein/aus
       else if (m.art === 'puls') sende({ art: 'puls' });   // Herzschlag: das Werkzeug merkt so, ob dieses Dokument noch lebt (Nr. 12)
     };
   }
@@ -770,8 +812,10 @@
           kette: Array.isArray(m.kette) ? m.kette.slice(0, 500).filter(function (x) { return ganz(x, 1, n); }) : [],
           rechteck: { x: zahl(r.x) ? r.x : 0, y: zahl(r.y) ? r.y : 0, b: zahl(r.b) ? r.b : 0, h: zahl(r.h) ? r.h : 0 } };
         if (wahr(m.von)) o.von = true;
+        if (wahr(m.dazu)) o.dazu = true;   // nacht-band: Shift-Klick
         return o;
       }
+      case 'gezogen': return zahl(m.dx) && zahl(m.dy) && Math.abs(m.dx) <= 20000 && Math.abs(m.dy) <= 20000 ? mitQ({ art: 'gezogen', dx: Math.round(m.dx), dy: Math.round(m.dy) }) : null;   // nacht-band
       case 'tastenweg': return ganz(m.anzahl, 1, 1e4) ? mitQ({ art: 'tastenweg', anzahl: m.anzahl }) : null;   // A5-3
       case 'wunsch': {   // Probe m9: gs = erfasste Quellknoten im Element (für die Werte der Quelle)
         var w0 = mitQ({ art: 'wunsch' });
@@ -816,7 +860,9 @@
         var at = [], as = 0;
         for (var ja = 0; ja < m.texte.length; ja++) { if (typeof m.texte[ja] !== 'string' || m.texte[ja].length > MAX_TEXT) return null; as += m.texte[ja].length; if (as > MAX_SUMME) return null; at.push(m.texte[ja]); }
         return { art: 'auswahl', q: q, i0: m.i0, o0: m.o0, i1: m.i1, o1: m.o1, anzahl: m.anzahl, texte: at,
-          ausrichtung: /^[a-z-]{0,20}$/.test(String(m.ausrichtung || '')) ? String(m.ausrichtung || '') : '', antwort: wahr(m.antwort) };
+          ausrichtung: /^[a-z-]{0,20}$/.test(String(m.ausrichtung || '')) ? String(m.ausrichtung || '') : '', antwort: wahr(m.antwort),
+          schrift: /^[^<>"';{}]{0,60}$/.test(String(m.schrift || '')) ? String(m.schrift || '') : '', groesse: zahl(m.groesse) && m.groesse >= 0 && m.groesse <= 1000 ? m.groesse : 0,
+          formate: /^[a-z,]{0,80}$/.test(String(m.formate || '')) ? String(m.formate || '') : '' };
       }
       case 'drucke': return { art: 'drucke' };
       case 'puls': return { art: 'puls' };

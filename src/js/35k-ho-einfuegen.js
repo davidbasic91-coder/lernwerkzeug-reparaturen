@@ -165,6 +165,8 @@
     setTimeout(function () { feld.focus(); }, 50);
   }
 
+  K.einfuegenArt = einfuegen; K.bildWaehlen = bild; K.htmlDialog = ausZwischenablage;   // nacht-band: dieselben Wege für das Band (35o)
+
   /* ---------- Abschnitt im Panel ---------- */
   var zustand = { wo: 'nach', art: 'p', zeilen: 3, spalten: 2 };
   function abschnitt(a, q) {
