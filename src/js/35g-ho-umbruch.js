@@ -267,7 +267,7 @@
         if (z.anfang.length) auftraege.push({ pos: ort(bleibt[0]).startOffset, art: 'ein', start: ort(bleibt[0]).startOffset, wo: 'vor', html: html(z.anfang) + '\n  ' });
         if (z.ende.length) { var l = bleibt[bleibt.length - 1]; auftraege.push({ pos: ort(l).endOffset, art: 'ein', start: ort(l).startOffset, wo: 'nach', html: '\n  ' + html(z.ende) }); }
       } else {
-        var lead = 0; while (lead < kinder.length && (r[lead] === 'fest' || r[lead] === 'kopf')) lead++;
+        var lead = 0; while (lead < kinder.length && (r[lead] === 'kopf' || (r[lead] === 'fest' && klassen(kinder[lead]).indexOf('faden2') < 0))) lead++;   // nicht über .faden2 hinweg (Befund B1b, 8d)
         var anker = kinder.slice(lead).filter(function (n, i) { return r[lead + i] !== 'fluss'; })[0];
         var alle = html(z.anfang.concat(z.ende));
         if (anker) auftraege.push({ pos: ort(anker).startOffset, art: 'ein', start: ort(anker).startOffset, wo: 'vor', html: alle + '\n  ' });
@@ -289,12 +289,51 @@
     /* absteigend nach Position; bei gleicher Position zuerst entfernen. Nach jedem Schritt neu analysieren:
        alles vor der Position bleibt, Elemente werden über ihren Start-Offset wiedergefunden. */
     auftraege.sort(function (x, y) { return y.pos - x.pos || (x.art === 'weg' ? -1 : 0) - (y.art === 'weg' ? -1 : 0); });
-    var cur = a;
+    var schnell = inEinemZug(a, auftraege);
+    if (schnell !== null) return schnell;
+    var cur = a;   // Rückfall (verschachtelte Aufträge, die sich nicht sauber trennen lassen): Schritt für Schritt mit Neu-Analyse
     auftraege.forEach(function (t) {
       var qq = qBeiStart(cur, t.start);
       cur = q.analysiere(text(t.art === 'weg' ? q.entferne(cur, qq) : q.fuegeEin(cur, qq, t.html, t.wo)));
     });
-    return cur;
+    return cur.src;
+  }
+
+  /* Alle Aufträge in einem Zug auf die Bytes der ursprünglichen Analyse (B1a, Laufzeit): gleiche Reihenfolge wie Schritt für Schritt
+     (absteigend, bei gleicher Stelle zuerst entfernen), Bereiche aus der Analyse vor der Änderung. Was innerhalb eines entfernten
+     Bereichs liegt, fällt mit ihm weg (wie beim schrittweisen Weg). Passt etwas nicht sauber (Überlappung), null = Rückfall. */
+  function inEinemZug(a, auftraege) {
+    var q = Q(), st = {}, i;
+    for (i = 0; i < a.el.length; i++) if (!(ort(a.el[i]).startOffset in st)) st[ort(a.el[i]).startOffset] = i + 1;
+    var teile = auftraege.map(function (t) {
+      var qq = st[t.start]; if (!qq) throw new Error('Stelle bei ' + t.start + ' nicht gefunden');
+      var n = a.el[qq - 1], L = ort(n), s0 = L.startOffset, e0 = s0 + text(q.ausschnitt(a, qq)).length;
+      if (t.art === 'weg') return { s: s0, e: e0, html: '' };
+      var at;
+      if (t.wo === 'vor') at = s0;
+      else if (t.wo === 'nach') at = e0;
+      else {   // 'ende': wie LW.hoQuelle.fuegeEin (vor dem End-Tag; ohne End-Tag vor dem Leerraum am Schluss)
+        if (L.endTag) at = L.endTag.startOffset;
+        else { var r0 = L.startTag.endOffset; at = e0 - ((/[\t\n\f\r ]*$/.exec(a.src.slice(r0, e0)) || [''])[0].length); }
+      }
+      return { s: at, e: at, html: t.html };
+    });
+    var wegB = teile.filter(function (x) { return x.e > x.s; });
+    teile = teile.filter(function (x) {
+      return !wegB.some(function (w) {
+        if (w === x) return false;
+        return x.e > x.s ? x.s >= w.s && x.e <= w.e : x.s > w.s && x.s < w.e;   // Bereich darin bzw. Einfügestelle echt darin
+      });
+    });
+    var stuecke = [], cursor = a.src.length;
+    for (i = 0; i < teile.length; i++) {
+      var t = teile[i];
+      if (t.e > cursor) return null;
+      stuecke.push(a.src.slice(t.e, cursor), t.html);
+      cursor = t.s;
+    }
+    stuecke.push(a.src.slice(0, cursor));
+    return stuecke.reverse().join('');
   }
 
   /* Nummern in einem Durchgang: Zahl nach «S. »/«Seite » (nicht «Seite n von m»), rein numerische a.pl; Familien «Seite n von m» je Kette.
@@ -342,18 +381,18 @@
     }
     lauf(a.doc, null);
     aend.sort(function (x, y) { return y.s - x.s; });
-    var src = a.src, q = Q();
-    aend.forEach(function (t) {
-      src = q.ersetzeBereich ? text(q.ersetzeBereich({ src: src, el: [], doc: null }, t.s, t.e, t.neu)) : src.slice(0, t.s) + t.neu + src.slice(t.e);
-    });
-    return src;
+    var stuecke = [], cursor = a.src.length;   // in einem Zug (Bereiche überlappen nicht, absteigend)
+    aend.forEach(function (t) { stuecke.push(a.src.slice(t.e, cursor), t.neu); cursor = t.s; });
+    stuecke.push(a.src.slice(0, cursor));
+    return stuecke.reverse().join('');
   }
 
   U.wende = function (analyse, schritte) {
     var s = (schritte || []).filter(function (x) { return x.art === 'verschiebe' || x.art === 'neueSeite' || x.art === 'entferneSeite'; });
     var num = (schritte || []).filter(function (x) { return x.art === 'nummern'; })[0];
     if (!s.length && !num) return analyse.src;
-    var a = s.length ? phaseStruktur(analyse, s) : analyse;   // phaseStruktur liefert eine frische Analyse
-    return num ? phaseNummern(a, num) : a.src;
+    var src = s.length ? phaseStruktur(analyse, s) : analyse.src;   // phaseStruktur liefert den neuen Quelltext
+    if (!num) return src;
+    return phaseNummern(src === analyse.src ? analyse : Q().analysiere(src), num);
   };
 })();
