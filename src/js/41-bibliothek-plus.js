@@ -166,7 +166,7 @@
     if (e.lernsituation) chips.push(el('span', { class: 'lw-chip lw-bib-chip', 'data-chip': 'lernsituation', text: e.lernsituation }));
     var offen = el('button', { type: 'button', class: 'lw-karte-offen', data: { dok: e.id }, on: { click: function () { LW.oeffne(e.id); } } }, [
       bild, el('span', { class: 'lw-karte-titel', text: e.titel }),
-      el('span', { class: 'lw-karte-meta', text: (e.art === 'htmldossier' ? 'Dossier im Original · ' + e.seiten + ' Seiten' : e.lernpfad ? 'Lernpfad-Dossier · ' + e.seiten + ' Seiten' : e.art === 'praesentation' ? 'Präsentation · ' + e.seiten + (e.seiten === 1 ? ' Folie' : ' Folien') : 'Dokument · ' + e.seiten + (e.seiten === 1 ? ' Seite' : ' Seiten')) + ' · ' + LW.datum(e.geaendert) }),
+      el('span', { class: 'lw-karte-meta', text: (e.art === 'htmldossier' ? 'Dossier im Original · ' + e.seiten + ' Seiten' : e.art === 'htmloriginal' ? 'HTML-Original · ' + e.seiten + (e.seiten === 1 ? ' Seite' : ' Seiten') : e.lernpfad ? 'Lernpfad-Dossier · ' + e.seiten + ' Seiten' : e.art === 'praesentation' ? 'Präsentation · ' + e.seiten + (e.seiten === 1 ? ' Folie' : ' Folien') : 'Dokument · ' + e.seiten + (e.seiten === 1 ? ' Seite' : ' Seiten')) + ' · ' + LW.datum(e.geaendert) }),
       chips.length ? el('span', { class: 'lw-bib-chips' }, chips) : null]);
     var mehr = el('button', { type: 'button', class: 'lw-symbolknopf lw-karte-mehr', 'aria-label': 'Mehr zu «' + e.titel + '»', 'aria-haspopup': 'menu', 'aria-expanded': 'false', 'data-tipp': 'Mehr', 'data-tipp-lage': 'links' }, ui.sym('mehr'));
     function menu(x, y) {

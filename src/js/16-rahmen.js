@@ -232,6 +232,7 @@
   function setzeDoc(doc) {
     speicherFehlerVorbei();   // die Meldung (B4, Konflikt, «bleibt offen») gehört zum Dokument, das jetzt geht
     if (doc && LW.htmlDossier && LW.htmlDossier.offen()) LW.htmlDossier.wegnehmen();   // ein normales Dokument nimmt die Original-Ansicht weg (sofort, ohne Ansichtswechsel)
+    if (doc && LW.hoOriginal && LW.hoOriginal.offen()) LW.hoOriginal.wegnehmen();   // ebenso das HTML-Original (35d); gesichert wurde vorher in allesGespeichert
     var altDoc = LW.zustand.doc;
     /* Dokument-Tabs (16c): den Verlauf des verlassenen Dokuments parken, statt ihn zu verwerfen */
     if (altDoc && LW.dokTabs && LW.dokTabs.parke) LW.dokTabs.parke(altDoc, LW.verlaufNehmen());
@@ -250,6 +251,7 @@
   var dossierNichtGespeichert = false;
   function allesGespeichert() {
     var hd = LW.htmlDossier && LW.htmlDossier.sichern ? LW.htmlDossier.sichern() : Promise.resolve(true);
+    hd = hd.then(function (ok) { return ok === false || !(LW.hoOriginal && LW.hoOriginal.sichern) ? ok : LW.hoOriginal.sichern(); });   // HTML-Original (35d) wie das Dossier: zuerst sichern
     return hd.then(function (ok0) {
       if (ok0 === false) { dossierNichtGespeichert = true; return false; }
       return dokumentGespeichert();
@@ -289,7 +291,8 @@
     function nochmal() { LW.oeffne(id); }
     offenerWechsel = null;   // ein neuer Wechsel ersetzt den gemerkten (M3)
     return allesGespeichert().then(function (ok) { if (!ok) { var e = new Error('nicht gespeichert'); e.nichtGespeichert = true; throw e; } return A.laden(id); }).then(function (doc) {
-      if (doc && doc.art === 'htmldossier' && LW.htmlDossier) { A.merke('zuletzt', id); return LW.htmlDossier.zeige(doc); }   // Original 1:1 (35-htmldossier.js)
+      if (doc && doc.art === 'htmldossier' && LW.htmlDossier) { if (LW.hoOriginal && LW.hoOriginal.offen()) LW.hoOriginal.wegnehmen(); A.merke('zuletzt', id); return LW.htmlDossier.zeige(doc); }   // Original 1:1 (35-htmldossier.js)
+      if (doc && doc.art === 'htmloriginal' && LW.hoOriginal) { A.merke('zuletzt', id); return LW.hoOriginal.zeige(doc); }   // HTML-Original bearbeiten (35d-ho-ansicht.js)
       /* während des Ladens geändert: erst das sichern. Nicht beim selben Dokument («Anderen Stand laden»): das Laden hat dessen Stand übernommen, Speichern überschriebe ihn */
       /* M4: Die Ausnahme gilt nur für «Anderen Stand laden». Öffnet jemand das schon offene Dokument erneut (Bibliothek, Beamer) und wurde
          während des Ladens daran geändert, ist der Stand im Speicher der neuste: er wird gesichert und bleibt (statt des älteren geladenen). */
@@ -451,7 +454,7 @@
     var bild = el('div', { class: 'lw-karte-bild', 'aria-hidden': 'true' }, ui.sym(e.art === 'praesentation' ? 'folie' : 'seite'));
     var offen = el('button', { type: 'button', class: 'lw-karte-offen', data: { dok: e.id }, on: { click: function () { LW.oeffne(e.id); } } }, [
       bild, el('span', { class: 'lw-karte-titel', text: e.titel }),
-      el('span', { class: 'lw-karte-meta', text: (e.art === 'htmldossier' ? 'Dossier im Original · ' + e.seiten + ' Seiten' : e.lernpfad ? 'Lernpfad-Dossier · ' + e.seiten + ' Seiten' : e.art === 'praesentation' ? 'Präsentation · ' + e.seiten + (e.seiten === 1 ? ' Folie' : ' Folien') : 'Dokument · ' + e.seiten + (e.seiten === 1 ? ' Seite' : ' Seiten')) + ' · ' + LW.datum(e.geaendert) })]);
+      el('span', { class: 'lw-karte-meta', text: (e.art === 'htmldossier' ? 'Dossier im Original · ' + e.seiten + ' Seiten' : e.art === 'htmloriginal' ? 'HTML-Original · ' + e.seiten + (e.seiten === 1 ? ' Seite' : ' Seiten') : e.lernpfad ? 'Lernpfad-Dossier · ' + e.seiten + ' Seiten' : e.art === 'praesentation' ? 'Präsentation · ' + e.seiten + (e.seiten === 1 ? ' Folie' : ' Folien') : 'Dokument · ' + e.seiten + (e.seiten === 1 ? ' Seite' : ' Seiten')) + ' · ' + LW.datum(e.geaendert) })]);
     var mehr = el('button', { type: 'button', class: 'lw-symbolknopf lw-karte-mehr', 'aria-label': 'Mehr zu «' + e.titel + '»', title: 'Mehr' }, ui.sym('mehr'));
     function menu(x, y) {
       ui.menu(x, y, [
@@ -661,6 +664,7 @@
   LW.an('tippt', function () { if (LW.zustand.speicher === 'gespeichert') setzeSpeicher('offen'); });
   /* Original-1:1-Dossier (35-htmldossier.js): hat keinen Kern-Speicherlauf, meldet nur seinen Stand. Die Statuszeile folgt ihm; gespeichert wird dort nur über D.speichern. */
   LW.an('htmldossier-stand', function (offenSein) { if (LW.zustand.doc && LW.zustand.speicher !== 'konflikt') setzeSpeicher(offenSein ? 'offen' : 'gespeichert'); });
+  LW.an('ho-stand', function (offenSein) { if (LW.zustand.doc && LW.zustand.speicher !== 'konflikt') setzeSpeicher(offenSein ? 'offen' : 'gespeichert'); });   // HTML-Original (35d), wie oben (M15)
 
   /* ---------- Statuszeile ---------- */
   function zeichneAuswahlStatus() {
@@ -720,6 +724,7 @@
 
   /* ---------- Tastenkürzel ---------- */
   function beiTaste(e) {
+    if (e.defaultPrevented) return;   // schon erledigt (z. B. HTML-Original 35d in der Einfangphase): nicht ein zweites Mal rückgängig/speichern
     var mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
     if (mod && k === 'k') { e.preventDefault(); LW.fuehreAus('befehlsfeld'); return; }
     if (ui.dialogOffen()) return;
@@ -783,7 +788,8 @@
      Nicht in der installierten App: dort schliesst das Fenster über die App selbst (eine Rückfrage des Browsers gibt es da nicht). */
   window.addEventListener('beforeunload', function (e) {
     var doc = LW.zustand.doc;
-    var dossier = !!(LW.htmlDossier && typeof LW.htmlDossier.ungespeichert === 'function' && LW.htmlDossier.ungespeichert());   // M-01: Original 1:1 mit Änderung
+    var dossier = !!(LW.htmlDossier && typeof LW.htmlDossier.ungespeichert === 'function' && LW.htmlDossier.ungespeichert())   // M-01: Original 1:1 mit Änderung
+      || !!(LW.hoOriginal && typeof LW.hoOriginal.ungespeichert === 'function' && LW.hoOriginal.ungespeichert());   // HTML-Original (35d) mit Änderung
     var offen = dossier || (!!doc && !doc.nurLesen && (ungespeichert || LW.zustand.speicher === 'fehler' || LW.zustand.speicher === 'konflikt'));
     if (ungespeichert) jetztSpeichern();
     if (!offen || (LW.app && typeof LW.app.da === 'function' && LW.app.da())) return;

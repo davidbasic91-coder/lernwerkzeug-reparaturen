@@ -1,0 +1,587 @@
+/* == 35d-ho-ansicht.js: HTML-Original bearbeiten – Ansicht, Rückgängig, Speichern, Umbruch (BAUPLAN Task 2.2; K1, K4, M13–M16, M19, D4, D5) ==
+   Besitzer: Craft (Zweig craft-ho-ansicht). Dokumentart 'htmloriginal'. Die Datei bleibt das Original: Feld `dateitext` (nicht `quelle`, M16).
+   Gezeigt wird eine Kopie mit Kennungen (LW.hoQuelle.stempel) in iframe sandbox="allow-scripts", mit der Brücke (35c) als erstem Skript.
+   Jede Änderung geht über LW.hoQuelle (nur die Stelle ändert sich), wird als Unterschied in den Verlauf gelegt (M13) und die Ansicht nachgeführt:
+   Text steht schon im Rahmen; Attribut/Stil per Botschaft `wende`; alles andere (und Bauart B) mit neuem srcdoc an derselben Rollposition.
+
+   Gespeichert (M14): Der Text geht in `seiten` als Stücke { id, ho } an Elementgrenzen; welche Grenze gilt, bestimmt der Inhalt davor (Fingerabdruck),
+   so verschiebt eine Änderung die Stücke dahinter nicht und LW.ablage schreibt nur die geänderten Teile neu (04-ablage.js bleibt unverändert).
+   Im Speicher hält das Dokument nur `dateitext`.
+
+   LW.hoOriginal: ausText(text, name, extra) -> Promise<{ doc, stand }> · zeige(doc) · offen() · speichern() · sichern() · ungespeichert() · wegnehmen()
+     · schliessen(nichtFragen) · herunterladen() · analyse() · quelle() · aendere(titel, neu, opt) -> bool · rueckgaengig() · wiederholen()
+     · waehle(q, rollen) · bearbeite(q) · wahl() · sende(m) · umbrechen() · huelle()
+     Hilfen (rein, für Tests): stuecke(text), textAus(doc), persistent(doc), bauart(a), relativeDateien(a), netz(a), qAnStelle(a, s)
+   Ereignisse (LW.melde): ho-offen {huelle, spalte, kopf, doc} · ho-zu · ho-quelle {a} · ho-wahl {q, …} · ho-bereit · ho-treffer {q, nrn} · ho-stand bool */
+(function () {
+  'use strict';
+  var ui = LW.ui, el = ui.el;
+  var O = LW.hoOriginal = {};
+  function Q() { return LW.hoQuelle; }
+  function U() { return LW.hoUmbruch; }
+  function Br() { return LW.hoBruecke; }
+
+  /* ---------- Stücke für die Ablage (M14) ---------- */
+  var ST_MIN = 6000, ST_MAX = 24000, ST_HART = 60000;
+  function h32(s, a, b) { var h = 0x811c9dc5; for (var i = a; i < b; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
+  O.stuecke = function (text) {
+    text = String(text); var aus = [], an = 0, re = /<\/[A-Za-z][^>]{0,40}>/g, m;
+    while ((m = re.exec(text))) {
+      var e = m.index + m[0].length, len = e - an;
+      while (e - an > ST_HART) { aus.push(text.slice(an, an + ST_HART)); an += ST_HART; len = e - an; }
+      if (len >= ST_MAX || (len >= ST_MIN && h32(text, Math.max(an, e - 48), e) % 5 === 0)) { aus.push(text.slice(an, e)); an = e; }
+    }
+    while (text.length - an > ST_HART) { aus.push(text.slice(an, an + ST_HART)); an += ST_HART; }
+    if (an < text.length || !aus.length) aus.push(text.slice(an));
+    return aus;
+  };
+  function kennung(s) { return 'ho' + h32(s, 0, s.length).toString(36) + s.length.toString(36); }
+  O.persistent = function (doc) {
+    var kopie = {};
+    Object.keys(doc).forEach(function (k) { if (k !== 'dateitext' && k !== 'seiten') kopie[k] = doc[k]; });
+    kopie.seiten = O.stuecke(doc.dateitext).map(function (t) { return { id: kennung(t), ho: t }; });
+    return kopie;
+  };
+  O.textAus = function (doc) {
+    if (typeof doc.dateitext === 'string') return doc.dateitext;
+    return (doc.seiten || []).map(function (s) { return s && typeof s.ho === 'string' ? s.ho : ''; }).join('');
+  };
+
+  /* ---------- Bauart (Tabelle im BAUPLAN) ---------- */
+  function attr(n, name) { var l = n.attrs || []; for (var i = 0; i < l.length; i++) if (l[i].name === name) return l[i].value; return null; }
+  function klassen(n) { return String(attr(n, 'class') || '').split(/[\t\n\f\r ]+/).filter(Boolean); }
+  function elKinder(n) { return (n.childNodes || []).filter(function (k) { return !!k.tagName; }); }
+  O.bauart = function (a) {
+    var seiten = 0, mitFaden = 0, divSeiten = 0, skriptSeiten = false;
+    a.el.forEach(function (n) {
+      var k = klassen(n);
+      if (n.tagName === 'section' && k.indexOf('page') >= 0) { seiten++; if (elKinder(n).some(function (c) { return klassen(c).indexOf('faden2') >= 0; })) mitFaden++; }
+      if (n.tagName === 'div' && k.indexOf('page') >= 0) divSeiten++;
+      if (n.tagName === 'script' && !attr(n, 'src')) {
+        var t = (n.childNodes[0] && n.childNodes[0].value) || '';
+        if (/createElement\(\s*['"](section|div)['"]/.test(t) && /['"\s.]page\b/.test(t)) skriptSeiten = true;
+      }
+    });
+    if (mitFaden) return 'A';
+    if (seiten) return 'A-L';
+    if (skriptSeiten) return 'B';
+    if (divSeiten) return 'C';
+    return 'D';
+  };
+  var BAUART_TEXT = { A: 'Lernpfad', 'A-L': 'Lösungsdatei', B: 'Skript baut Seiten', C: 'feste Seiten', D: 'ohne Seiten' };
+
+  /* ---------- Relative Dateien (M19) und Netz-Adressen ---------- */
+  var REL_ATTR = { img: ['src'], script: ['src'], link: ['href'], source: ['src'], video: ['src', 'poster'], audio: ['src'], iframe: ['src'], embed: ['src'], input: ['src'] };
+  function relativ(u) { u = String(u || '').trim(); return !!u && !/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(u); }
+  O.relativeDateien = function (a) {
+    var aus = [];
+    a.el.forEach(function (n, i) {
+      var namen = REL_ATTR[n.tagName]; if (!namen) return;
+      if (n.tagName === 'link' && !/\b(stylesheet|icon)\b/i.test(attr(n, 'rel') || '')) return;
+      namen.forEach(function (nm) { var w = attr(n, nm); if (w != null && relativ(w)) aus.push({ q: i + 1, tag: n.tagName, name: nm, wert: w }); });
+    });
+    return aus;
+  };
+  O.netz = function (a) {
+    return a.el.some(function (n) { return ['src', 'href'].some(function (nm) { var w = attr(n, nm); return w && /^(https?:)?\/\//i.test(w) && n.tagName !== 'a'; }); });
+  };
+  O.qAnStelle = function (a, s) {
+    for (var i = 0; i < a.el.length; i++) { var L = a.el[i].sourceCodeLocation; if (L && L.startOffset === s) return i + 1; }
+    return 0;
+  };
+
+  /* ---------- Anlegen ---------- */
+  O.ausText = function (text, dateiname, extra) {
+    extra = extra || {};
+    text = String(text || '');
+    var jetzt = LW.jetzt(), name = String(dateiname || 'HTML-Datei');
+    return LW.ladeSkript('lib/parse5.js').then(function () {
+      var a = Q().analysiere(text), titel = '';
+      a.el.some(function (n) { if (n.tagName === 'title') { titel = ((n.childNodes[0] && n.childNodes[0].value) || '').replace(/\s+/g, ' ').trim(); return true; } return false; });
+      var bauart = O.bauart(a);
+      var doc = { v: 2, id: LW.neueId('d'), art: 'htmloriginal', titel: titel || name.replace(/\.html?$/i, ''), erstellt: jetzt, geaendert: jetzt,
+        dateitext: text, seiten: [], seitenZahl: Math.max(1, a.el.filter(function (n) { return /^(section|div)$/.test(n.tagName) && klassen(n).indexOf('page') >= 0; }).length),
+        dateiname: name, bauart: bauart };
+      if (extra.bom) doc.bom = true;
+      if (extra.zeichensatz) doc.zeichensatz = extra.zeichensatz;
+      if (extra.dateiPfad) { doc.dateiPfad = extra.dateiPfad; doc.dateiSha = extra.dateiSha; doc.dateiBom = !!extra.dateiBom; }
+      var stand = { bauart: bauart, relativ: O.relativeDateien(a).length, groesse: text.length };
+      return LW.ablage.speichern(O.persistent(doc)).then(function () { return LW.oeffne(doc.id); }).then(function () { return { doc: doc, stand: stand }; });
+    });
+  };
+
+  /* Mac-App (D4): Datei am Ort öffnen. Die Dateiwahl im Browser kennt keinen Pfad; darum wählt man die Datei hier noch einmal im
+     Dialog des Systems (LW.hoDatei.waehle). Abbruch: null (dann bleibt es bei der Kopie im Werkzeug). Nicht in der echten App geprüft. */
+  O.amOrtMoeglich = function () { return !!(LW.hoDatei && LW.app && LW.app.da && LW.app.da()); };
+  O.oeffneAmOrt = function () {
+    if (!O.amOrtMoeglich()) return Promise.resolve(null);
+    return LW.hoDatei.waehle().then(function (pfad) {
+      if (!pfad) return null;
+      return LW.hoDatei.lese(pfad).then(function (r) {
+        return O.ausText(r.text, pfad.replace(/^.*\//, ''), { dateiPfad: pfad, dateiSha: r.sha, dateiBom: r.bom, bom: r.bom, zeichensatz: 'utf-8' });
+      });
+    });
+  };
+
+  /* ---------- Zustand ---------- */
+  var S = null;   // { doc, src, a, praefix, frame, kanal, huelle, spalte, kopf, verlauf, vor, geaendert, wahl, rolle, bauart, anhang, bearbeitet, warten, ... }
+  var MAX_VERLAUF = 200, MAX_VERLAUF_ZEICHEN = 40e6;
+  function zufall(n) { var z = 'abcdefghijklmnopqrstuvwxyz0123456789', s = ''; for (var i = 0; i < n; i++) s += z.charAt(Math.floor(Math.random() * z.length)); return s; }
+  function farbe() { try { return getComputedStyle(document.documentElement).getPropertyValue('--sand').trim(); } catch (e) { return ''; } }
+  function fehl(was, e) { if (ui.fehler) return ui.fehler(was, e); ui.toast(was + '.', 'fehler'); }
+  O.offen = function () { return S ? S.doc : null; };
+  O.analyse = function () { return S ? S.a : null; };
+  O.quelle = function () { return S ? S.src : null; };
+  O.wahl = function () { return S ? S.wahl : null; };
+  O.huelle = function () { return S ? S.huelle : null; };
+  O.ungespeichert = function () { return !!(S && S.geaendert); };
+  O.sende = function (m) { if (S && S.kanal) S.kanal.sende(m); };
+
+  function zeigeStand(t) {
+    if (!S) return;
+    var s = S.kopf.querySelector('.lw-ho-stand');
+    if (s) s.textContent = t || (S.geaendert ? 'Ungespeicherte Änderungen' : 'Gespeichert');
+    var kr = S.kopf.querySelector('[data-ho="zurueck"]'), kv = S.kopf.querySelector('[data-ho="vor"]');
+    if (kr) kr.disabled = !S.verlauf.length;
+    if (kv) kv.disabled = !S.vor.length;
+  }
+  function setzeGeaendert(an) {
+    if (!S) return;
+    var war = S.geaendert; S.geaendert = an; zeigeStand();
+    if (war !== an) LW.melde('ho-stand', an);
+  }
+
+  /* ---------- Änderungen und Verlauf (M13) ---------- */
+  function groesse(e) { var n = 0; e.patches.forEach(function (p) { n += p.alt.length + p.neu.length; }); return n; }
+  function kuerze() {
+    var summe = 0; S.verlauf.forEach(function (e) { summe += groesse(e); });
+    while (S.verlauf.length > MAX_VERLAUF || (summe > MAX_VERLAUF_ZEICHEN && S.verlauf.length > 1)) summe -= groesse(S.verlauf.shift());
+  }
+  function neueQuelle(src, opt) {
+    S.src = src; S.doc.dateitext = src;
+    S.a = Q().analysiere(src);
+    LW.melde('ho-quelle', { a: S.a, ansicht: opt && opt.ansicht });
+  }
+  var FEHLER_TEXT = {
+    skript: 'Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern.',
+    rohtext: 'In diesem Element (Skript, Stil) lässt sich Text nicht direkt ändern. Nimm das Code-Feld.',
+    aufbau: 'Diese Änderung würde den Aufbau der Datei verändern. Nimm dafür das Code-Feld.',
+    ort: 'Diese Stelle lässt sich in der Datei nicht eindeutig finden. Nimm das Code-Feld.',
+    void: 'Dieses Element hat keinen Inhalt (z. B. ein Bild). Wähle «vor» oder «nach».',
+    ziel: 'Das Ziel liegt im Element selbst.', bereich: 'Der Bereich passt nicht.', art: 'Das geht bei diesem Element nicht.', patch: 'Der Schritt passt nicht mehr zur Datei.'
+  };
+  O.fehlerText = function (f) { return FEHLER_TEXT[f && f.fehler] || 'Das ging nicht.'; };
+  /* titel: Name des Schritts; neu: neue Quelle (oder { fehler }). opt: { ansicht: { was:'text'|'attr'|'style', q, … } | 'struktur', anhaengen, waehle (Stelle in neu), still, umbruch (Bauart A: danach umbrechen, im selben Schritt) } */
+  O.aendere = function (titel, neu, opt) {
+    opt = opt || {};
+    if (!S) return false;
+    if (neu && typeof neu === 'object' && neu.fehler) { if (!opt.still) ui.toast(O.fehlerText(neu), 'hinweis'); return false; }
+    if (typeof neu !== 'string') return false;
+    if (neu === S.src) return true;
+    var p = Q().patch(S.src, neu), ansicht = opt.ansicht || 'struktur';
+    if (opt.anhaengen && S.anhang && S.verlauf[S.verlauf.length - 1] === S.anhang) {
+      S.anhang.patches.push(p);
+      if (S.anhang.ansicht !== ansicht) S.anhang.ansicht = 'struktur';
+      if (titel && S.anhang.titel.indexOf(titel) < 0) S.anhang.titel += ' + ' + titel;
+    } else {
+      var e = { titel: String(titel || 'Änderung'), patches: [p], ansicht: ansicht };
+      S.verlauf.push(e); S.anhang = e;   // ein folgender Text- oder Umbruch-Schritt mit «anhaengen» kommt dazu
+      kuerze();
+    }
+    S.vor = [];
+    var altWahl = S.wahl && S.wahl.q ? S.a.el[S.wahl.q - 1] : null, altStart = altWahl ? altWahl.sourceCodeLocation.startOffset : -1;
+    neueQuelle(neu, opt);
+    setzeGeaendert(true);
+    if (opt.umbruch && S.bauart === 'A') S.umbruchNachBereit = true;   // D5: nach Aufbau-Änderungen umbrechen, sobald die Ansicht neu geladen ist (gleicher Schritt)
+    /* Wahl nachführen: neue Stelle (Einfügen) oder das bisher gewählte Element */
+    var qNeu = 0;
+    if (opt.waehle != null) qNeu = O.qAnStelle(S.a, opt.waehle);
+    else if (altStart >= 0) qNeu = O.qAnStelle(S.a, altStart < p.start ? altStart : altStart + p.neu.length - p.alt.length);
+    nachfuehren(ansicht, qNeu);
+    return true;
+  };
+  function nachfuehren(ansicht, qNeu) {
+    if (ansicht && ansicht !== 'struktur' && S.bauart !== 'B' && S.kanal && S.kanal.verbunden()) {
+      if (ansicht.was === 'text') return;   // steht schon im Rahmen, Aufbau und Kennungen bleiben
+      var nr = ++S.wendeNr, m = { art: 'wende', nr: nr, was: ansicht.was, q: ansicht.q };
+      if (ansicht.was === 'attr') { m.name = ansicht.name; m.wert = ansicht.wert === undefined ? null : ansicht.wert; }
+      else if (ansicht.was === 'style') m.text = Q().rohtext(S.a, ansicht.q).text;
+      else if (ansicht.was === 'texte') m.texte = Q().textknoten(S.a, ansicht.q).map(function (t) { return t.wert; });
+      S.wendeOffen[nr] = qNeu;
+      S.kanal.sende(m);
+      meldeWahlNeu(qNeu);
+      return;
+    }
+    ladeAnsicht(qNeu);
+  }
+  function meldeWahlNeu(q) {
+    if (!q) { S.wahl = null; LW.melde('ho-wahl', null); return; }
+    var alt = S.wahl || {};
+    S.wahl = { q: q, anzahl: alt.q === q ? alt.anzahl : 1, kette: kette(q), tag: S.a.el[q - 1].tagName, rechteck: alt.rechteck || null };
+    LW.melde('ho-wahl', S.wahl);
+  }
+  function kette(q) {
+    var l = [], n = S.a.el[q - 1];
+    while (n) { if (n.lwQ && n.sourceCodeLocation) l.unshift(n.lwQ); n = n.parentNode; }
+    return l;
+  }
+  function wendeVerlauf(rueck) {
+    if (!S) return;
+    var von = rueck ? S.verlauf : S.vor, nach = rueck ? S.vor : S.verlauf;
+    if (!von.length) { ui.toast(rueck ? 'Nichts mehr rückgängig zu machen.' : 'Nichts zum Wiederholen.', 'hinweis'); return; }
+    var e = von.pop(), src = S.src, liste = rueck ? e.patches.slice().reverse() : e.patches;
+    for (var i = 0; i < liste.length; i++) {
+      var r = Q().wendePatch(src, liste[i], rueck);
+      if (typeof r !== 'string') { von.push(e); ui.toast(FEHLER_TEXT.patch, 'fehler'); return; }
+      src = r;
+    }
+    nach.push(e); S.anhang = null;
+    var qAlt = S.wahl ? S.wahl.q : 0;
+    neueQuelle(src);
+    setzeGeaendert(true);
+    ui.toast((rueck ? 'Rückgängig: ' : 'Wiederholt: ') + e.titel, 'ok');
+    var ans = e.ansicht && e.ansicht.was === 'text' ? { was: 'texte', q: e.ansicht.q } : e.ansicht;
+    nachfuehren(ans, qAlt && qAlt <= S.a.el.length ? qAlt : 0);
+  }
+  O.rueckgaengig = function () { beendeBearbeiten().then(function () { wendeVerlauf(true); }); };
+  O.wiederholen = function () { beendeBearbeiten().then(function () { wendeVerlauf(false); }); };
+  /* läuft gerade eine Bearbeitung im Rahmen: beenden und auf den letzten Unterschied warten (400-ms-Bündelung) */
+  function beendeBearbeiten() {
+    if (!S || !S.bearbeitet || !S.kanal || !S.kanal.verbunden()) return Promise.resolve();
+    S.kanal.sende({ art: 'beende' });
+    return erwarte('fertig', 800);
+  }
+
+  /* ---------- Warten auf Botschaften ---------- */
+  function erwarte(art, ms) {
+    return new Promise(function (ok) {
+      if (!S) { ok(null); return; }
+      var w = { art: art, ok: ok, t: setTimeout(function () { S && (S.warten = S.warten.filter(function (x) { return x !== w; })); ok(null); }, ms || 4000) };
+      S.warten.push(w);
+    });
+  }
+  function erfuelle(m) {
+    S.warten = S.warten.filter(function (w) { if (w.art !== m.art) return true; clearTimeout(w.t); w.ok(m); return false; });
+  }
+
+  /* ---------- Ansicht (Rahmen) laden ---------- */
+  function mime(n) {
+    var e = String(n).toLowerCase().replace(/[?#].*$/, '').split('.').pop();
+    return { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', css: 'text/css', js: 'text/javascript',
+      woff: 'font/woff', woff2: 'font/woff2', ttf: 'font/ttf', otf: 'font/otf', mp4: 'video/mp4', mp3: 'audio/mpeg', ico: 'image/x-icon', bmp: 'image/bmp' }[e] || 'application/octet-stream';
+  }
+  function base64(bytes) { var s = '', B = 0x8000; for (var i = 0; i < bytes.length; i += B) s += String.fromCharCode.apply(null, bytes.subarray(i, i + B)); return btoa(s); }
+  /* Mac-App: relative Dateien neben dem Original als data:-Adressen in die Ansichtskopie (M19); dateitext bleibt unverändert.
+     Nur Attributwerte ändern sich, der Aufbau bleibt: die Kennungen (q) der Ansicht passen zur Quelle. */
+  function ansichtsQuelle() {
+    var rel = O.relativeDateien(S.a);
+    S.fehlend = [];
+    if (!rel.length) return Promise.resolve(S.a);
+    var app = LW.app && LW.app.da && LW.app.da() && LW.app.roh ? LW.app.roh() : null;
+    if (!app || !app.fs || !S.doc.dateiPfad) { S.fehlend = rel; return Promise.resolve(S.a); }
+    var ordner = S.doc.dateiPfad.replace(/\/[^\/]*$/, ''), stellen = [];
+    return Promise.all(rel.map(function (r) {
+      var pfad = ordner + '/' + decodeURIComponent(r.wert.replace(/[?#].*$/, ''));
+      return Promise.resolve(app.fs.readFile(pfad)).then(function (roh) {
+        var b = roh instanceof Uint8Array ? roh : new Uint8Array(roh.buffer || roh);
+        var ao = S.a.el[r.q - 1].sourceCodeLocation.startTag.attrs[r.name];
+        if (ao) stellen.push({ s: ao.startOffset, e: ao.endOffset, neu: r.name + '="data:' + mime(r.wert) + ';base64,' + base64(b) + '"' });
+      }, function () { S.fehlend.push(r); });
+    })).then(function () {
+      if (!stellen.length) return S.a;
+      stellen.sort(function (x, y) { return y.s - x.s; });
+      var t = S.src;
+      stellen.forEach(function (x) { t = t.slice(0, x.s) + x.neu + t.slice(x.e); });
+      return Q().analysiere(t);
+    });
+  }
+  function ladeAnsicht(qNachher) {
+    if (!S) return Promise.resolve();
+    var meinS = S;
+    S.wahlNachLaden = qNachher || 0;
+    return beendeBearbeiten().then(ansichtsQuelle).then(function (aAnsicht) {
+      if (S !== meinS) return;
+      if (S.kanal) S.kanal.trenne();
+      S.bearbeitet = false;
+      var nonce = Br().nonce(), html = Br().einsetzen(Q().stempel(aAnsicht, S.praefix), { nonce: nonce, praefix: S.praefix, rolle: S.rolle, farbe: farbe() });
+      S.kanal = Br().verbinde(S.frame, { nonce: nonce, anzahl: function () { return S ? S.a.el.length : 0; }, auf: empfange,
+        verworfen: function (g) { if (g === 'zu-viele' && S && !S.flutGemeldet) { S.flutGemeldet = true; ui.toast('Die Datei sendet sehr viele Botschaften; ein Teil wird nicht beachtet.', 'hinweis'); } } });
+      S.frame.srcdoc = html;
+      LW.melde('ho-fehlend', S.fehlend);
+    }, function (e) { fehl('Die Ansicht liess sich nicht aufbauen', e); });
+  }
+
+  /* ---------- Botschaften aus dem Rahmen ---------- */
+  var GRUND_TEXT = {
+    kopie: 'Dieses Element ist eine Kopie, die das Skript der Datei erzeugt hat. Ändern lässt sich nur das Original (im Elementpfad wählen oder im Code).',
+    skript: 'Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern.',
+    fehlt: 'Dieses Element gibt es in der Ansicht nicht mehr.', leer: 'Dieses Element hat keinen Text. Füge Text über das Code-Feld oder «Einfügen» hinzu.',
+    rohtext: 'In diesem Element (Skript, Stil) lässt sich Text nicht direkt ändern. Nimm das Code-Feld.'
+  };
+  function empfange(m) {
+    if (!S) return;
+    switch (m.art) {
+      case 'bereit':
+        S.seitenImDom = m.seiten;
+        if (S.bauart === 'D' && m.seiten > 0) S.bauart = 'B';
+        if (S.wahlNachLaden) { var q0 = S.wahlNachLaden; S.wahlNachLaden = 0; S.kanal.sende({ art: 'markiere', q: q0 }); }
+        else if (S.wahl) { S.wahl = null; LW.melde('ho-wahl', null); }
+        zeigeBauart();
+        LW.melde('ho-bereit', m);
+        if (S.umbruchNachBereit && !umbrichtGerade) { S.umbruchNachBereit = false; setTimeout(function () { O.umbrechen(true); }, 0); }
+        break;
+      case 'wahl':
+        if (m.von && !m.q) break;   // vom Werkzeug gewählt, aber ohne Gegenstück in der Ansicht (z. B. <head>): die Wahl aus der Quelle bleibt
+        S.wahl = m.q ? m : null;
+        if (m.q && !m.von && S.bearbeitet) S.bearbeitet = false;
+        LW.melde('ho-wahl', S.wahl);
+        break;
+      case 'wunsch': O.bearbeite(m.q); break;
+      case 'bearbeitet': S.bearbeitet = true; S.anhang = null; S.bearbQ = m.q; break;
+      case 'abgelehnt': S.bearbeitet = false; ui.toast(GRUND_TEXT[m.grund] || 'Das lässt sich hier nicht ändern.', 'hinweis'); break;
+      case 'text': {
+        if (!S.bearbeitet || m.q !== S.bearbQ) break;   // nur während einer Bearbeitung, die das Werkzeug selbst begonnen hat
+        var r = Q().ersetzeText(S.a, m.q, m.i, m.vorher, m.nachher);
+        if (typeof r !== 'string') {
+          ui.toast(r && r.fehler === 'skript' ? 'Dieser Text kommt vom Skript der Datei. Die Änderung wird nicht gespeichert.' : O.fehlerText(r), 'hinweis');
+          S.kanal.sende({ art: 'beende' }); ladeAnsicht(m.q);
+          break;
+        }
+        O.aendere('Text ändern', r, { ansicht: { was: 'text', q: m.q }, anhaengen: true });
+        break;
+      }
+      case 'aufbau': S.bearbeitet = false; ui.toast(FEHLER_TEXT.aufbau, 'hinweis'); ladeAnsicht(m.q); break;
+      case 'ruhe': if (S.bauart === 'A') O.umbrechen(true); break;
+      case 'fertig': S.bearbeitet = false; if ((S.bauart === 'A' && S.anhang) || S.bauart === 'A-L' || S.bauart === 'C') O.umbrechen(true); break;
+      case 'taste': taste(m); break;
+      case 'drucke': ui.toast('Die Datei möchte drucken. In der Ansicht geht das nicht: Lade das HTML herunter und drucke es im Browser.', 'hinweis'); break;
+      case 'link': ui.toast('Links öffnen sich in der Ansicht nicht: ' + m.href, 'hinweis'); break;
+      case 'rolle': S.rolle = m.y; break;
+      case 'gewendet': {
+        var qn = S.wendeOffen[m.nr]; delete S.wendeOffen[m.nr];
+        if (!m.ok) ladeAnsicht(qn);
+        else if (qn) S.kanal.sende({ art: 'markiere', q: qn });
+        break;
+      }
+      case 'treffer': LW.melde('ho-treffer', m); break;
+    }
+    erfuelle(m);
+  }
+  function taste(m) {
+    if (m.taste === 'z' && !m.shift) O.rueckgaengig();
+    else if (m.taste === 'y' || (m.taste === 'z' && m.shift)) O.wiederholen();
+    else if (m.taste === 's') ui.frage('Speichern?', 'Die Ansicht hat «Speichern» gemeldet. Soll das Werkzeug jetzt speichern?', 'Speichern').then(function (ja) { if (ja) O.speichern(); });
+    else if (m.taste === 'p') ui.toast('Drucken geht in der Ansicht nicht. Lade das HTML herunter und drucke es im Browser.', 'hinweis');
+  }
+
+  /* ---------- Auswahl und Bearbeiten vom Werkzeug aus ---------- */
+  O.waehle = function (q, rollen) {
+    if (!S) return;
+    if (!(q >= 0 && q <= S.a.el.length)) return;
+    if (q) meldeWahlNeu(q); else meldeWahlNeu(0);
+    O.sende({ art: 'markiere', q: q, rollen: !!rollen });
+  };
+  O.bearbeite = function (q) {
+    if (!S || !(q >= 1 && q <= S.a.el.length)) return;
+    var n = S.a.el[q - 1];
+    if (/^(script|style|template|xmp|noscript|iframe|noembed|noframes|plaintext|textarea|title)$/.test(n.tagName)) { ui.toast(GRUND_TEXT.rohtext, 'hinweis'); return; }
+    O.sende({ art: 'bearbeite', q: q, texte: Q().textknoten(S.a, q).map(function (t) { return t.wert; }) });
+  };
+
+  /* ---------- Umbruch (D5, Bauart A) ---------- */
+  var umbrichtGerade = false;
+  function fuer35g(m) {
+    var ids = [];
+    S.a.el.forEach(function (n) { var i = attr(n, 'id'); if (i) ids.push(i); });
+    var ohneQ = false, unplausibel = false;
+    var seiten = m.seiten.map(function (s) {
+      var rollen = U().rollen(s.kinder), erste = null;
+      s.kinder.forEach(function (k, i) { if (!erste && rollen[i] === 'fluss') erste = k; if (!k.q) ohneQ = true; });
+      var o = { q: s.q, id: s.id, klassen: s.klassen, auto: s.auto, faden2: s.faden2, platz: s.faden2 ? s.faden2Top - (erste ? erste.top : s.top) : 0,
+        kinder: s.kinder.map(function (k) { return { q: k.q, tag: k.tag, klassen: k.klassen, h: k.h, felder: k.felder }; }) };
+      if (!s.faden2) { var unten = s.unten; s.kinder.forEach(function (k) { if (k.sichtbar && k.unten > unten) unten = k.unten; }); if (unten - s.unten > 0.5) o.ueberlauf = unten - s.unten; }
+      if (!s.q) ohneQ = true;
+      if (s.faden2 && !(o.platz > 0)) unplausibel = true;   // .faden2 liegt nicht unter dem Inhalt: kein Lernpfad-Aufbau, nicht umbrechen
+      return o;
+    });
+    return { messung: { seiten: seiten, ids: ids, verteilt: !!S.doc.verteilt }, ohneQ: ohneQ, unplausibel: unplausibel };
+  }
+  /* Überlauf anzeigen (M11): Lösungsdateien und feste Seiten (Bauart A-L, C) werden nicht umbrochen; das Werkzeug meldet, welche Seite überläuft
+     (unterster sichtbarer Block unter dem Seitenende). still: nur melden, wenn etwas überläuft. */
+  O.ueberlauf = function (still) {
+    if (!S) return Promise.resolve([]);
+    var meinS = S;
+    O.sende({ art: 'messe' });
+    return erwarte('messung', 5000).then(function (m) {
+      if (!m || S !== meinS) { if (!still) ui.toast('Die Ansicht hat nicht geantwortet.', 'hinweis'); return []; }
+      var ueber = [];
+      m.seiten.forEach(function (s, i) {
+        var unten = s.unten; s.kinder.forEach(function (k) { if (k.sichtbar && k.unten > unten) unten = k.unten; });
+        if (unten - s.unten > 0.5) ueber.push({ q: s.q, name: s.id ? '«' + s.id + '»' : String(i + 1), px: Math.round(unten - s.unten) });
+      });
+      if (ueber.length) { ui.toast('Überlauf auf Seite ' + ueber.map(function (x) { return x.name + ' (' + x.px + ' px)'; }).join(', ') + '.', 'hinweis'); if (ueber[0].q) O.waehle(ueber[0].q, true); }
+      else if (!still) ui.toast('Keine Seite läuft über.', 'ok');
+      S.ueberlaufZuletzt = ueber;
+      return ueber;
+    });
+  };
+  /* auto: nach Text (Fertigstellen, 1 s Ruhe) – hängt an den Text-Schritt an (Text + Umbruch = ein Rückgängig-Schritt) */
+  O.umbrechen = function (auto) {
+    if (!S || umbrichtGerade) return Promise.resolve(false);
+    if (S.bauart === 'A-L' || S.bauart === 'C') return O.ueberlauf(!!auto).then(function () { return false; });
+    if (S.bauart !== 'A') { if (!auto) ui.toast('Diese Datei hat keine Seiten; einen Umbruch gibt es hier nicht.', 'hinweis'); return Promise.resolve(false); }
+    if (!U()) { ui.toast('Der Umbruch fehlt in dieser Fassung.', 'fehler'); return Promise.resolve(false); }
+    umbrichtGerade = true;
+    var meinS = S, runde = 0, geaendert = false, gemeldet = {};
+    function ende(x) { umbrichtGerade = false; if (S === meinS) { if (geaendert || !auto) S.anhang = null; if (geaendert) ui.toast('Umbruch angepasst.', 'ok'); else if (!auto) ui.toast('Kein Umbruch nötig.', 'ok'); } return x; }
+    function lauf() {
+      if (S !== meinS) return ende(false);
+      O.sende({ art: 'messe' });
+      return erwarte('messung', 5000).then(function (m) {
+        if (!m || S !== meinS) { if (!auto) ui.toast('Die Ansicht hat nicht geantwortet; der Umbruch wurde nicht geprüft.', 'hinweis'); return ende(false); }
+        if (m.schriftFehlt.length) { ui.toast('Die Schrift «' + m.schriftFehlt[0] + '» fehlt. Ohne sie wird nicht umbrochen.', 'hinweis'); return ende(false); }
+        var f = fuer35g(m);
+        if (f.unplausibel) { if (!auto) ui.toast('Auf einer Seite liegt die Fusszeile (.faden2) nicht unter dem Inhalt. Der Umbruch wurde nicht angewendet.', 'hinweis'); return ende(false); }
+        if (f.ohneQ) { if (!auto) ui.toast('Eine Seite enthält Teile, die das Skript der Datei erzeugt hat. Der Umbruch wurde nicht angewendet.', 'hinweis'); return ende(false); }
+        var schritte = U().plane(f.messung), wirk = schritte.filter(function (x) { return x.art !== 'meldung'; });
+        schritte.forEach(function (x) { if (x.art === 'meldung' && !gemeldet[x.text]) { gemeldet[x.text] = 1; if (!auto || x.typ !== 'ueberlauf') ui.toast(x.text, 'hinweis'); } });
+        if (!wirk.length) return ende(geaendert);
+        if (++runde > 5) { ui.toast('Der Umbruch kam nach 5 Runden nicht zur Ruhe. Bitte die Seiten prüfen.', 'hinweis'); return ende(geaendert); }
+        var neu = U().wende(S.a, schritte);
+        if (typeof neu !== 'string') { ui.toast(O.fehlerText(neu), 'hinweis'); return ende(geaendert); }
+        O.aendere('Umbruch', neu, { anhaengen: !!auto || runde > 1 });
+        geaendert = true;
+        return erwarte('bereit', 15000).then(lauf);
+      });
+    }
+    if (!auto) S.anhang = null;
+    return lauf();
+  };
+
+  /* ---------- Speichern, Herunterladen, Schliessen ---------- */
+  var laeuft = null;
+  O.speichern = function () {
+    if (!S) return Promise.resolve(false);
+    if (laeuft) { ui.toast('Speichert noch …', 'hinweis'); return laeuft; }
+    var meinS = S, doc = S.doc;
+    return (laeuft = beendeBearbeiten().then(function () {
+      doc.dateitext = meinS.src; doc.geaendert = LW.jetzt();
+      zeigeStand('Speichert …');
+      var kopie = O.persistent(doc);
+      return LW.ablage.speichern(kopie).then(function () { doc.v = kopie.v; return amOrt(meinS); });
+    }).then(function (ok) {
+      laeuft = null;
+      if (S === meinS) { if (ok !== false) setzeGeaendert(false); else zeigeStand(); }
+      if (ok !== false) ui.toast(doc.dateiPfad && LW.app && LW.app.da && LW.app.da() ? 'Gespeichert, auch in der Originaldatei.' : 'Gespeichert.', 'ok');
+      return ok !== false;
+    }, function (e) { laeuft = null; if (S === meinS) zeigeStand(); fehl('Die Datei liess sich nicht speichern', e); return false; }));
+  };
+  LW.an('ablage-fortschritt', function (x) { if (laeuft && S && x && x.von && x.fertig < x.von) zeigeStand('Speichert … ' + Math.round(x.fertig / x.von * 100) + ' %'); });
+  /* Mac-App (D4): die Originaldatei ersetzen, je Datei einmal bestätigen; Sicherung und Prüfung macht LW.hoDatei */
+  function amOrt(meinS) {
+    var doc = meinS.doc;
+    if (!doc.dateiPfad || !LW.hoDatei || !(LW.app && LW.app.da && LW.app.da())) return Promise.resolve(true);
+    var frage = doc.dateiErlaubt ? Promise.resolve(true)
+      : ui.frage('Originaldatei ersetzen?', '«Speichern» schreibt ab jetzt direkt in die Datei «' + doc.dateiPfad + '». Vorher legt das Werkzeug eine Sicherung an.', 'Ersetzen');
+    return frage.then(function (ja) {
+      if (!ja) { ui.toast('Im Werkzeug gespeichert; die Originaldatei blieb unverändert.', 'hinweis'); return true; }
+      doc.dateiErlaubt = true;
+      return LW.hoDatei.schreibe(doc, meinS.src).then(function () { return LW.ablage.speichern(O.persistent(doc)).then(function () { return true; }); });
+    });
+  }
+  O.sichern = function () { return S && S.geaendert ? O.speichern() : Promise.resolve(true); };
+  O.herunterladen = function () {
+    if (!S) return;
+    var t = (S.doc.bom ? '﻿' : '') + S.src, name = S.doc.dateiname || (S.doc.titel + '.html');
+    if (S.doc.zeichensatz && S.doc.zeichensatz !== 'utf-8') ui.toast('Die Datei war nicht UTF-8. Heruntergeladen wird sie als UTF-8.', 'hinweis');
+    return LW.herunterladen(name, new Blob([t], { type: 'text/html' }));
+  };
+  function abbauen() {
+    if (!S) return;
+    if (S.geaendert) LW.melde('ho-stand', false);
+    if (S.kanal) S.kanal.trenne();
+    S.warten.forEach(function (w) { clearTimeout(w.t); w.ok(null); });
+    if (S.huelle.parentNode) S.huelle.parentNode.removeChild(S.huelle);
+    S = null; document.documentElement.classList.remove('lw-ho-offen');
+    LW.melde('ho-zu');
+  }
+  O.wegnehmen = function () { abbauen(); };
+  O.schliessen = function (nichtFragen) {
+    if (!S) return Promise.resolve(true);
+    var weiter = S.geaendert && !nichtFragen ? O.speichern() : Promise.resolve(true);
+    return weiter.then(function (ok) {
+      if (ok === false) return false;
+      abbauen();
+      LW.zeigeAnsicht('bibliothek');
+      return true;
+    });
+  };
+
+  /* ---------- Hülle mit eigener Spalte für das Panel (K4) ---------- */
+  function zeigeBauart() {
+    if (!S) return;
+    var b = S.kopf.querySelector('.lw-ho-bauart');
+    if (b) b.textContent = ' · ' + (BAUART_TEXT[S.bauart] || '') + (S.seitenImDom ? ' · ' + S.seitenImDom + (S.seitenImDom === 1 ? ' Seite' : ' Seiten') : '');
+    var ku = S.kopf.querySelector('[data-ho="umbruch"]');
+    if (ku) { ku.hidden = !/^(A|A-L|C)$/.test(S.bauart); var kt = ku.lastChild; if (kt && kt.nodeType === 3) kt.textContent = S.bauart === 'A' ? 'Umbruch prüfen' : 'Überlauf prüfen'; }
+  }
+  O.zeige = function (doc) {
+    if (S) {
+      if (S.doc.id === doc.id) return doc;
+      if (S.geaendert) return O.schliessen(false).then(function (ok) { return ok ? O.zeige(doc) : S && S.doc; });
+      abbauen();
+    }
+    if (LW.htmlDossier && LW.htmlDossier.offen && LW.htmlDossier.offen()) LW.htmlDossier.wegnehmen();
+    return LW.ladeSkript('lib/parse5.js').then(function () { return baue(doc); }, function (e) { fehl('Die Datei liess sich nicht öffnen', e); return null; });
+  };
+  function baue(doc) {
+    var src = O.textAus(doc), a;
+    try { a = Q().analysiere(src); } catch (e) { fehl('Die Datei liess sich nicht lesen', e); return null; }
+    doc.dateitext = src; doc.seiten = [];   // im Speicher nur der Text (M14: Stücke entstehen erst beim Speichern)
+    var frame = el('iframe', { class: 'lw-ho-rahmen', title: '«' + doc.titel + '» – Live-Ansicht', sandbox: 'allow-scripts' });
+    var kopf = el('div', { class: 'lw-ho-kopf' }, [
+      el('div', { class: 'lw-ho-titel' }, [el('strong', { text: doc.titel }), el('span', { class: 'lw-text-leise lw-ho-bauart', text: '' })]),
+      el('span', { class: 'lw-ho-stand lw-text-leise', role: 'status', text: 'Gespeichert' }),
+      ui.symbolknopf('rueckgaengig', 'Rückgängig (⌘Z)', function () { O.rueckgaengig(); }),
+      ui.symbolknopf('wiederholen', 'Wiederholen (⌘⇧Z)', function () { O.wiederholen(); }),
+      ui.knopf('Umbruch prüfen', 'ghost', function () { O.umbrechen(false); }, 'seite-runter'),
+      ui.knopf('Speichern', 'ghost', function () { O.speichern(); }, 'download'),
+      ui.knopf('HTML herunterladen', 'ghost', function () { O.herunterladen(); }, 'export'),
+      ui.knopf('Schliessen', 'haupt', function () { O.schliessen(); }, 'schliessen')
+    ]);
+    kopf.children[2].setAttribute('data-ho', 'zurueck');
+    kopf.children[3].setAttribute('data-ho', 'vor');
+    kopf.children[4].setAttribute('data-ho', 'umbruch');
+    var hinweise = el('div', { class: 'lw-ho-hinweise' });
+    var spalte = el('aside', { class: 'lw-ho-spalte', 'aria-label': 'Element und Werkzeuge' });
+    var koerper = el('div', { class: 'lw-ho-koerper' }, [el('div', { class: 'lw-ho-buehne' }, [frame]), spalte]);
+    var huelle = el('div', { class: 'lw-ho', role: 'region', 'aria-label': 'HTML-Original bearbeiten' }, [kopf, hinweise, koerper]);
+    S = { doc: doc, src: src, a: a, praefix: 'q' + zufall(7), frame: frame, kanal: null, huelle: huelle, kopf: kopf, spalte: spalte, hinweise: hinweise,
+      verlauf: [], vor: [], geaendert: false, wahl: null, rolle: 0, bauart: doc.bauart || O.bauart(a), anhang: null, bearbeitet: false, bearbQ: 0,
+      warten: [], wendeNr: 0, wendeOffen: {}, fehlend: [], seitenImDom: 0 };
+    var t = [];
+    if (O.netz(a)) t.push('Diese Datei lädt Inhalte aus dem Netz (Schriften, Bilder, Skripte). In der Ansicht ist das erlaubt.');
+    if (doc.zeichensatz && doc.zeichensatz !== 'utf-8') t.push('Die Datei war nicht UTF-8 (' + doc.zeichensatz + '). Gespeichert wird als UTF-8: Sie ist danach nicht mehr byte-gleich.');
+    if (LW.ablage.art === 'browser' && src.length > 4e6) t.push('Diese Datei ist sehr gross. Der Speicher des Browsers reicht dafür wahrscheinlich nicht; lade sie nach dem Bearbeiten herunter.');
+    if (S.bauart === 'B') t.push('Das Skript dieser Datei baut die Seiten selbst. Ändern lässt sich nur Text, der genau einmal vorkommt; Kopien und Text vom Skript nicht.');
+    t.forEach(function (x) { hinweise.appendChild(el('p', { class: 'lw-ho-hinweis lw-text-leise', text: x })); });
+    zeigeBauart(); zeigeStand();
+    document.body.appendChild(huelle);
+    document.documentElement.classList.add('lw-ho-offen');
+    LW.melde('ho-offen', { huelle: huelle, spalte: spalte, kopf: kopf, doc: doc });
+    ladeAnsicht(0);
+    return doc;
+  }
+
+  /* ---------- Tasten im Werkzeug ---------- */
+  function inFeld(t) { return !!(t && t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]')); }
+  document.addEventListener('keydown', function (e) {
+    if (!S || !(e.metaKey || e.ctrlKey) || e.altKey) return;
+    if (ui.dialogOffen && ui.dialogOffen()) return;
+    var k = String(e.key || '').toLowerCase();
+    if (k === 's') { e.preventDefault(); O.speichern(); return; }
+    if (inFeld(e.target)) return;   // Felder im Panel haben ihr eigenes Rückgängig
+    if (k === 'z' && !e.shiftKey) { e.preventDefault(); O.rueckgaengig(); }
+    else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); O.wiederholen(); }
+  }, true);
+})();

@@ -16,7 +16,7 @@
     var d = LW.zustand && LW.zustand.doc;
     if (!d) return 'Öffne zuerst ein Dokument.';
     if (LW.zustand.modus === 'lernende') return 'In der Lernendenansicht kannst du nichts ändern.';
-    if (d.art === 'htmldossier') return 'Im HTML-Dossier lässt sich die Füllfarbe nicht ändern.';
+    if (d.art === 'htmldossier' || d.art === 'htmloriginal') return 'Im HTML-Dossier lässt sich die Füllfarbe nicht ändern.';
     if (LW.schutzAktiv && LW.schutzAktiv()) return 'Das Dokument ist geschützt.';
     return null;
   }

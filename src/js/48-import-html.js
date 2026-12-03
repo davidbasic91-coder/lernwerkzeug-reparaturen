@@ -26,10 +26,16 @@
   function trimBr(h) { return String(h || '').replace(/^(\s|<br>)+/, '').replace(/(\s|<br>)+$/, '').replace(/(<br>\s*){3,}/g, '<br><br>'); }
 
   /* ---------- 1. Datei prüfen und lesen ---------- */
-  H.dekodiere = function (bytes) {
-    var utf = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+  /* info (frei, M26): wird ergänzt um bom (Datei begann mit EF BB BF) und zeichensatz ('utf-8' | 'windows-1252'). Der Text kommt immer ohne BOM. */
+  H.dekodiere = function (bytes, info) {
+    info = info || {};
+    var utf = new TextDecoder('utf-8', { fatal: false, ignoreBOM: true }).decode(bytes);
+    info.bom = utf.charCodeAt(0) === 0xFEFF;
+    if (info.bom) utf = utf.slice(1);
+    info.zeichensatz = 'utf-8';
     if (utf.indexOf('\ufffd') < 0) return utf;
-    try { return new TextDecoder('windows-1252').decode(bytes); } catch (e) { return utf; }
+    /* Prüfliste Nr. 18: der BOM darf nicht als «ï»¿» in den Text (sonst doppelt beim Speichern) */
+    try { var w = new TextDecoder('windows-1252').decode(info.bom ? bytes.subarray(3) : bytes); info.zeichensatz = 'windows-1252'; return w; } catch (e) { return utf; }
   };
   function pruefeKopf(bytes) {
     if (!bytes || !bytes.length) throw fehler('Die Datei ist leer.');
@@ -715,30 +721,46 @@
       }
       var lauf = function () { return f.arrayBuffer().then(function (ab) {
         var bytes = new Uint8Array(ab); pruefeKopf(bytes);
-        var text = H.dekodiere(bytes);
-        /* Lernpfad-Dossier: bearbeitbar übernehmen (Standard), Original 1:1 behalten oder in Bausteine umwandeln (David 27.11.2026) */
+        var info = {}, text = H.dekodiere(bytes, info);
+        /* D2 (David 03.12.2026): bei jeder HTML-Datei fragen, «Original bearbeiten» empfohlen. D3: «Original 1:1» ist nicht mehr im Dialog
+           (bestehende Dokumente dieser Art öffnen weiter). M27: der Hauptknopf wird beim Anlegen bestimmt, nicht über eine feste Stelle. */
         var istLp = LW.htmlDossier && LW.htmlDossier.istLernpfad(text);
-        var kannBearbeitbar = !!(LW.lpImport && LW.lernpfad && LW.lpZeichner);
-        var kannFrei = !!(LW.lpFrei && LW.lpFrei.uebernimm);
-        var wahl = istLp ? new Promise(function (ok) {
-          var g = false;
-          var knoepfe = [{ text: 'Abbrechen', art: 'ghost' }, { text: 'In Bausteine umwandeln', art: 'ghost', aktion: function () { g = true; ok('bausteine'); } },
-                         { text: 'Original 1:1', art: 'ghost', aktion: function () { g = true; ok('original'); } }];
-          if (kannBearbeitbar) knoepfe.push({ text: 'Bearbeitbar übernehmen', art: kannFrei ? 'ghost' : 'haupt', aktion: function () { g = true; ok('bearbeitbar'); } });
-          else if (!kannFrei) knoepfe[2].art = 'haupt';
-          if (kannFrei) knoepfe.push({ text: 'Frei gestalten', art: 'haupt', aktion: function () { g = true; ok('frei'); } });
-          ui.dialog({ titel: 'Lernpfad-Dossier übernehmen', breite: 560, inhalt: el('div', { class: 'lw-feldgruppe' }, [
-            el('p', { text: 'Wie soll das Dossier ins Basic Skills Studio kommen?' }),
-            kannFrei ? el('p', { class: 'lw-text-leise', text: '«Frei gestalten» (empfohlen): Jedes Element des Dossiers wird ein eigener Rahmen. Du kannst alles einzeln verschieben, vergrössern, umfärben und umschriften, wie in InDesign. Das Übernehmen dauert bei vielen Seiten einen Moment.' }) : null,
+        var kannBearbeitbar = !!(istLp && LW.lpImport && LW.lernpfad && LW.lpZeichner);
+        var kannFrei = !!(istLp && LW.lpFrei && LW.lpFrei.uebernimm);
+        var kannOriginal = !!(LW.hoOriginal && LW.hoOriginal.ausText);
+        var wahl = istLp || kannOriginal ? new Promise(function (ok) {
+          var g = false, knoepfe = [{ text: 'Abbrechen', art: 'ghost' }];
+          function k(text, wert) { knoepfe.push({ text: text, art: 'ghost', id: wert, aktion: function () { g = true; ok(wert); } }); }
+          k('In Bausteine umwandeln', 'bausteine');
+          if (kannBearbeitbar) k('Bearbeitbar übernehmen', 'bearbeitbar');
+          if (kannFrei) k('Frei gestalten', 'frei');
+          if (kannOriginal) k('Original bearbeiten', 'htmloriginal');
+          knoepfe[knoepfe.length - 1].art = 'haupt';   // empfohlen: Original bearbeiten (sonst wie bisher Frei gestalten bzw. Bearbeitbar übernehmen)
+          ui.dialog({ titel: istLp ? 'Lernpfad-Dossier übernehmen' : 'HTML-Datei übernehmen', breite: 560, inhalt: el('div', { class: 'lw-feldgruppe' }, [
+            el('p', { text: 'Wie soll die Datei ins Basic Skills Studio kommen?' }),
+            kannOriginal ? el('p', { class: 'lw-text-leise', text: '«Original bearbeiten» (empfohlen): Die Datei bleibt, wie sie ist, auch mit ihrem eigenen Skript. Du änderst Text, Elemente und Stil-Regeln direkt in der Ansicht; gespeichert wird nur, was du geändert hast.' }) : null,
+            kannFrei ? el('p', { class: 'lw-text-leise', text: '«Frei gestalten»: Jedes Element des Dossiers wird ein eigener Rahmen. Du kannst alles einzeln verschieben, vergrössern, umfärben und umschriften, wie in InDesign. Das Übernehmen dauert bei vielen Seiten einen Moment.' }) : null,
             kannBearbeitbar ? el('p', { class: 'lw-text-leise', text: '«Bearbeitbar übernehmen»: Das Dossier sieht aus wie im Original und lässt sich bearbeiten: Text direkt auf der Seite, Seiten und Bausteine, Prüfregeln und Exporte.' }) : null,
-            el('p', { class: 'lw-text-leise', text: '«Original 1:1»: Es sieht genau aus wie die Datei. Du kannst Text ändern, speichern und als PDF drucken. Prüfregeln, Formatvorlagen und Word/PowerPoint gibt es dafür nicht.' }),
-            el('p', { class: 'lw-text-leise', text: '«In Bausteine umwandeln»: Alles wird bearbeitbar wie ein eigenes Dokument, mit allen Exporten. Die Gestaltung des Dossiers geht dabei verloren.' })].filter(Boolean)),
+            el('p', { class: 'lw-text-leise', text: '«In Bausteine umwandeln»: Alles wird bearbeitbar wie ein eigenes Dokument, mit allen Exporten. Die Gestaltung der Datei geht dabei verloren.' }),
+            info.zeichensatz === 'windows-1252' ? el('p', { class: 'lw-text-leise', text: 'Achtung: Die Datei ist nicht UTF-8 (wahrscheinlich windows-1252). Beim Speichern wird sie UTF-8; Umlaute und Sonderzeichen bitte prüfen.' }) : null].filter(Boolean)),
             knoepfe: knoepfe, beimSchliessen: function () { if (!g) ok(null); } });
         }) : Promise.resolve('bausteine');
         return wahl.then(function (w) {
           if (!w) return null;
           start();
-          if (w === 'original') return LW.htmlDossier.ausText(text, f.name).then(function () { if (fort) fort.fertig('Dossier im Original übernommen: ' + f.name, 'ok'); else ui.toast('Dossier im Original übernommen.', 'ok'); return null; });
+          if (w === 'htmloriginal' && LW.hoOriginal.amOrtMoeglich && LW.hoOriginal.amOrtMoeglich()) {   // Mac-App (D4): Datei am Ort, nochmals im System-Dialog wählen
+            ui.toast('Wähle «' + f.name + '» jetzt noch einmal, damit «Speichern» die Datei am Ort ersetzen kann.', 'hinweis');
+            var alsKopie = function () { return LW.hoOriginal.ausText(text, f.name, { bom: info.bom, zeichensatz: info.zeichensatz }).then(function () { if (fort) fort.fertig('HTML-Original als Kopie im Werkzeug geöffnet: ' + f.name, 'ok'); return null; }); };
+            return LW.hoOriginal.oeffneAmOrt().then(function (r) {
+              if (r) { if (fort) fort.fertig('HTML-Original geöffnet: ' + f.name, 'ok'); return null; }
+              return alsKopie();
+            }, function (e) {
+              if (!e || e.code !== 'kein-utf8') throw e;   // Prüfliste Nr. 19: nicht UTF-8 → am Ort nicht (nichts verfälschen), aber als Kopie wie im Browser
+              ui.toast('Die Datei ist nicht UTF-8. Sie wird als Kopie im Werkzeug geöffnet; die Datei am Ort bleibt unverändert.', 'hinweis');
+              return alsKopie();
+            });
+          }
+          if (w === 'htmloriginal') return LW.hoOriginal.ausText(text, f.name, { bom: info.bom, zeichensatz: info.zeichensatz }).then(function () { if (fort) fort.fertig('HTML-Original geöffnet: ' + f.name, 'ok'); else ui.toast('HTML-Original geöffnet.', 'ok'); return null; });
           if (w === 'bearbeitbar') return LW.lernpfad.uebernimm(text, f.name).then(function (r) {
             var t = 'Dossier übernommen: ' + r.doc.seiten.length + ' Seiten, bearbeitbar.';
             if (fort) fort.weg();

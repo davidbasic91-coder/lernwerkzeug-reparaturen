@@ -1,0 +1,183 @@
+/* == 35k-ho-einfuegen.js: Neue Elemente ins HTML-Original einfügen (BAUPLAN Task 4.3, D13) ==
+   Besitzer: Craft (Zweig craft-ho-ansicht). Abschnitt «Einfügen» im Element-Panel (35f): Absatz, Überschrift h2–h4, Liste, Tabelle (Zeilen × Spalten),
+   Bild (Datei -> data:), Trennlinie, HTML aus der Zwischenablage (geprüft mit parse5). Ort: nach / vor dem gewählten Element, am Anfang / am Ende darin
+   (Void-Elemente nur vor/nach). Klasse: Vorschlag vom nächsten Element gleicher Art (z. B. p.ww-p im Lernpfad), damit das Design der Datei greift.
+   Die Quelle ändert sich nur über LW.hoQuelle.fuegeEin; bei Bauart A folgt der Umbruch (D5) im selben Rückgängig-Schritt.
+   Reine Hilfen (Tests): LW.hoEinfuegen.{ html(art, { klasse, zeilen, spalten, src, alt }), vorschlag(a, q, tag, wo), pruefeHtml(text) -> { ok, fehler[] },
+   setze(a, q, html, wo) -> { src, stelle } | { fehler } }. */
+(function () {
+  'use strict';
+  var ui = LW.ui, el = ui.el;
+  var K = LW.hoEinfuegen = {};
+  function O() { return LW.hoOriginal; }
+  function Q() { return LW.hoQuelle; }
+
+  var ARTEN = [
+    { art: 'p', titel: 'Absatz', tag: 'p' }, { art: 'h2', titel: 'Überschrift 2', tag: 'h2' }, { art: 'h3', titel: 'Überschrift 3', tag: 'h3' },
+    { art: 'h4', titel: 'Überschrift 4', tag: 'h4' }, { art: 'ul', titel: 'Liste', tag: 'ul' }, { art: 'table', titel: 'Tabelle', tag: 'table' },
+    { art: 'img', titel: 'Bild', tag: 'img' }, { art: 'hr', titel: 'Trennlinie', tag: 'hr' }, { art: 'html', titel: 'HTML aus der Zwischenablage', tag: null }
+  ];
+  K.arten = ARTEN;
+  var VOID = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1, meta: 1, source: 1, track: 1, wbr: 1, param: 1 };
+  function escA(t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
+  function escT(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function kl(k) { k = String(k || '').replace(/\s+/g, ' ').trim(); return k ? ' class="' + escA(k) + '"' : ''; }
+
+  K.html = function (art, o) {
+    o = o || {};
+    var c = kl(o.klasse);
+    switch (art) {
+      case 'p': return '<p' + c + '>Neuer Absatz</p>';
+      case 'h2': case 'h3': case 'h4': return '<' + art + c + '>Neue Überschrift</' + art + '>';
+      case 'ul': return '<ul' + c + '><li>Punkt</li></ul>';
+      case 'hr': return '<hr' + c + '>';
+      case 'img': return '<img' + c + ' src="' + escA(o.src || '') + '" alt="' + escA(o.alt || '') + '">';
+      case 'table': {
+        var z = Math.max(1, Math.min(50, o.zeilen | 0 || 2)), s = Math.max(1, Math.min(20, o.spalten | 0 || 2)), h = '<table' + c + '>';
+        for (var i = 0; i < z; i++) { h += '<tr>'; for (var j = 0; j < s; j++) h += '<td>&nbsp;</td>'; h += '</tr>'; }
+        return h + '</table>';
+      }
+    }
+    return '';
+  };
+
+  /* Klasse vom nächsten Element gleicher Art: zuerst unter den Geschwistern am Ort (nächstes zuerst), dann in der ganzen Datei */
+  function attr(n, name) { var l = (n && n.attrs) || []; for (var i = 0; i < l.length; i++) if (l[i].name === name) return l[i].value; return null; }
+  K.vorschlag = function (a, q, tag, wo) {
+    if (!tag) return '';
+    var n = q ? a.el[q - 1] : null, ort = !n ? null : (wo === 'anfang' || wo === 'ende') ? n : n.parentNode;
+    var kinder = ort ? ((ort.content && ort.content.childNodes) || ort.childNodes || []).filter(function (k) { return !!k.tagName; }) : [];
+    var mitte = n ? kinder.indexOf(n) : -1, best = null, abst = 1e9;
+    kinder.forEach(function (k, i) {
+      if (k.tagName !== tag || attr(k, 'class') == null) return;
+      var d = mitte < 0 ? (wo === 'anfang' ? i : kinder.length - i) : Math.abs(i - mitte);
+      if (d < abst) { abst = d; best = k; }
+    });
+    if (best) return attr(best, 'class').replace(/\s+/g, ' ').trim();
+    for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === tag && attr(a.el[i], 'class')) return attr(a.el[i], 'class').replace(/\s+/g, ' ').trim();
+    return '';
+  };
+
+  /* HTML aus der Zwischenablage: muss ohne Fehler als Ausschnitt lesbar sein; nichts Ausführbares */
+  K.pruefeHtml = function (text) {
+    var fehler = [], f;
+    text = String(text || '');
+    if (!text.trim()) return { ok: false, fehler: ['Der Text ist leer.'] };
+    try { f = window.parse5.parseFragment(text, { sourceCodeLocationInfo: true }); }
+    catch (e) { return { ok: false, fehler: ['Der Text lässt sich nicht als HTML lesen.'] }; }
+    /* Aufbau prüfen mit den Positionen von parse5 (das gebündelte parse5 meldet Fehler nicht über onParseError, gemessen):
+       jedes Endtag im Text gehört zu einem Element; jedes Element ohne Endtag darf es weglassen (Void oder optionales Endtag). */
+    var elemente = 0, endtags = {}, OPTIONAL = { p: 1, li: 1, dt: 1, dd: 1, tr: 1, td: 1, th: 1, option: 1, optgroup: 1, tbody: 1, thead: 1, tfoot: 1, colgroup: 1, caption: 1, rt: 1, rp: 1, html: 1, head: 1, body: 1 };
+    (function lauf(n) {
+      ((n.content && n.content.childNodes) || n.childNodes || []).forEach(function (k) {
+        if (!k.tagName) return;
+        var L = k.sourceCodeLocation;
+        if (L && L.endTag) endtags[L.endTag.startOffset] = 1;
+        if (L && L.startTag && !L.endTag && !VOID[k.tagName] && !OPTIONAL[k.tagName] && text.charAt(L.startTag.endOffset - 2) !== '/' && fehler.length < 5) fehler.push('HTML-Fehler: «<' + k.tagName + '>» wird nicht geschlossen.');
+        lauf(k);
+      });
+    })(f);
+    var roh = /<(script|style|textarea|title)\b[\s\S]*?<\/\1\s*>/gi, ohneRoh = text.replace(roh, function (m) { return new Array(m.length + 1).join(' '); }), re = /<\/([A-Za-z][^\t\n\f\r \/>]*)/g, m;
+    while ((m = re.exec(ohneRoh))) if (!endtags[m.index] && fehler.length < 5) fehler.push('HTML-Fehler: «</' + m[1] + '>» ohne passenden Anfang (Zeichen ' + m.index + ').');
+    (function lauf(n) {
+      ((n.content && n.content.childNodes) || n.childNodes || []).forEach(function (k) {
+        if (!k.tagName) return;
+        elemente++;
+        if (/^(script|iframe|object|embed|frame|frameset|base|meta|link)$/.test(k.tagName)) fehler.push('«<' + k.tagName + '>» wird hier nicht eingefügt.');
+        (k.attrs || []).forEach(function (x) {
+          if (/^on/i.test(x.name)) fehler.push('Das Attribut «' + x.name + '» (Skript) wird hier nicht eingefügt.');
+          if (/^\s*javascript:/i.test(x.value)) fehler.push('Ein Link mit «javascript:» wird hier nicht eingefügt.');
+        });
+        lauf(k);
+      });
+    })(f);
+    if (!elemente) fehler.push('Der Text enthält kein Element.');
+    return { ok: !fehler.length, fehler: fehler };
+  };
+
+  /* Einfügen in die Quelle: { src, stelle } (stelle = Beginn des neuen Elements in src) oder { fehler } */
+  K.setze = function (a, q, html, wo) {
+    var n = a.el[q - 1];
+    if (!n) return { fehler: 'ort' };
+    if (VOID[n.tagName] && (wo === 'anfang' || wo === 'ende')) return { fehler: 'void' };
+    var nl = a.zeilenende || '\n', vorne = wo === 'nach' ? nl : '', hinten = wo === 'vor' ? nl : '';
+    var r = Q().fuegeEin(a, q, vorne + html + hinten, wo);
+    if (typeof r !== 'string') return r;
+    var p = Q().patch(a.src, r);
+    return { src: r, stelle: p.start + p.neu.indexOf(html) };
+  };
+
+  function einfuegen(art, wo, klasse, extra) {
+    var a = O().analyse(), w = O().wahl(), q = w && w.q;
+    if (!q) { ui.toast('Wähle zuerst ein Element, neben oder in dem eingefügt werden soll.', 'hinweis'); return; }
+    var html = art === 'html' ? extra.html : K.html(art, { klasse: klasse, zeilen: extra.zeilen, spalten: extra.spalten, src: extra.src, alt: extra.alt });
+    var r = K.setze(a, q, html, wo);
+    if (r.fehler) { ui.toast(O().fehlerText(r), 'hinweis'); return; }
+    var titel = 'Einfügen: ' + (ARTEN.filter(function (x) { return x.art === art; })[0] || {}).titel;
+    O().aendere(titel, r.src, { waehle: r.stelle, umbruch: true });
+  }
+  function bild(wo, klasse) {
+    var e = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/gif,image/webp,image/svg+xml' });
+    e.addEventListener('change', function () {
+      var f = e.files && e.files[0]; if (!f) return;
+      if (f.size > 8 * 1024 * 1024) { ui.toast('Das Bild ist zu gross (über 8 MB).', 'hinweis'); return; }
+      var r = new FileReader();
+      r.onload = function () { einfuegen('img', wo, klasse, { src: String(r.result), alt: f.name.replace(/\.[^.]*$/, '') }); };
+      r.readAsDataURL(f);
+    });
+    e.click();
+  }
+  function ausZwischenablage(wo) {
+    var feld = el('textarea', { class: 'lw-ho-code', rows: '8', spellcheck: 'false', 'aria-label': 'HTML zum Einfügen' });
+    var meldung = el('p', { class: 'lw-text-leise', role: 'status' });
+    ui.dialog({ titel: 'HTML einfügen', breite: 560, inhalt: el('div', { class: 'lw-feldgruppe' }, [
+      el('p', { text: 'Füge den HTML-Text hier ein (⌘V). Er wird geprüft und dann ' + ({ nach: 'nach dem', vor: 'vor dem', anfang: 'am Anfang im', ende: 'am Ende im' }[wo]) + ' gewählten Element eingefügt.' }), feld, meldung]),
+      knoepfe: [{ text: 'Abbrechen', art: 'ghost' }, { text: 'Prüfen und einfügen', art: 'haupt', aktion: function () {
+        var p = K.pruefeHtml(feld.value);
+        if (!p.ok) { meldung.textContent = p.fehler.join(' '); return false; }
+        einfuegen('html', wo, '', { html: feld.value });
+        return true;
+      } }] });
+    setTimeout(function () { feld.focus(); }, 50);
+  }
+
+  /* ---------- Abschnitt im Panel ---------- */
+  var zustand = { wo: 'nach', art: 'p', zeilen: 3, spalten: 2 };
+  function abschnitt(a, q) {
+    if (!q) return null;
+    var n = a.el[q - 1], istVoid = !!VOID[n.tagName];
+    if (istVoid && (zustand.wo === 'anfang' || zustand.wo === 'ende')) zustand.wo = 'nach';
+    var woId = LW.neueId('hok'), klId = LW.neueId('hok');
+    var wo = el('select', { id: woId }, [['nach', 'nach dem Element'], ['vor', 'vor dem Element'], ['anfang', 'am Anfang darin'], ['ende', 'am Ende darin']].map(function (x) {
+      var o = el('option', { value: x[0], text: x[1] }); if (istVoid && (x[0] === 'anfang' || x[0] === 'ende')) o.disabled = true; return o;
+    }));
+    wo.value = zustand.wo;
+    var klasse = el('input', { id: klId, type: 'text', spellcheck: 'false', autocomplete: 'off' });
+    var zeilen = el('input', { type: 'number', min: '1', max: '50', 'aria-label': 'Zeilen der Tabelle' }), spalten = el('input', { type: 'number', min: '1', max: '20', 'aria-label': 'Spalten der Tabelle' });
+    zeilen.value = String(zustand.zeilen); spalten.value = String(zustand.spalten);
+    function tagVon(art) { return (ARTEN.filter(function (x) { return x.art === art; })[0] || {}).tag; }
+    function vorschlagNeu() { klasse.value = K.vorschlag(O().analyse(), q, tagVon(zustand.art), zustand.wo); }
+    vorschlagNeu();
+    wo.addEventListener('change', function () { zustand.wo = wo.value; vorschlagNeu(); });
+    var knoepfe = ARTEN.map(function (x) {
+      var k = ui.knopf(x.titel, 'ghost', function () {
+        zustand.zeilen = +zeilen.value || 3; zustand.spalten = +spalten.value || 2;
+        if (x.art === 'img') bild(zustand.wo, klasse.value);
+        else if (x.art === 'html') ausZwischenablage(zustand.wo);
+        else einfuegen(x.art, zustand.wo, klasse.value, { zeilen: zustand.zeilen, spalten: zustand.spalten });
+      });
+      /* Klassenvorschlag folgt der Art, auf die man zeigt oder fokussiert */
+      function zeige() { if (zustand.art !== x.art) { zustand.art = x.art; vorschlagNeu(); } }
+      k.addEventListener('mouseenter', zeige); k.addEventListener('focus', zeige);
+      return k;
+    });
+    return el('section', { class: 'lw-ho-abschnitt', 'aria-label': 'Neues Element einfügen' }, [
+      el('h3', { text: 'Einfügen' }),
+      el('div', { class: 'lw-ho-zeile' }, [el('label', { for: woId, text: 'Wo' }), wo]),
+      el('div', { class: 'lw-ho-zeile' }, [el('label', { for: klId, text: 'Klasse' }), klasse]),
+      el('div', { class: 'lw-ho-zeile' }, [el('label', { text: 'Tabelle' }), zeilen, el('span', { text: '×' }), spalten]),
+      el('div', { class: 'lw-ho-knoepfe', role: 'group', 'aria-label': 'Was einfügen' }, knoepfe)
+    ]);
+  }
+  if (LW.hoPanel && LW.hoPanel.abschnitt) LW.hoPanel.abschnitt('einfuegen', abschnitt);
+})();

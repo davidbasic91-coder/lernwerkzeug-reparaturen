@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var LW = window.LW;
-  var gesichert = {};   // Pfad -> true, sobald die Sicherung dieser Sitzung gelungen und zurückgelesen ist
+  var gesichert = {};   // Pfad -> true, sobald die Sicherung angelegt, zurückgelesen UND das Speichern gelungen ist
 
   function fehler(code, text) { var e = new Error(text); e.code = code; return e; }
   function roh() { var a = LW.app; var d = a && a.da && a.da() && a.roh ? a.roh() : null; return d && d.fs ? d : null; }
@@ -95,44 +95,65 @@
   /* ---------- schreiben ----------
      doc: { dateiPfad, dateiSha, dateiBom } aus lese(); text: neuer Dateiinhalt (ohne BOM). Rückgabe {pfad, sha}; doc.dateiSha wird nachgeführt. */
   function stempel() { return new Date().toISOString().replace(/[:.]/g, '-'); }
+  /* Rückgabe: Pfad der in diesem Aufruf neu angelegten Sicherung, sonst null. Gemerkt (gesichert) wird erst nach gelungenem Speichern. */
+  function sicherungWeg(d, ziel) {
+    var ordner = LW.app.ordner.sicherung;
+    /* nur die eigene Datei: direkt im Sicherungsordner, Name <name>-<zeitstempel>-<sha8>.html */
+    if (!ziel || ziel.indexOf(ordner + '/') !== 0 || ziel.slice(ordner.length + 1).indexOf('/') >= 0 || !/-[0-9a-f]{8}\.html$/.test(ziel) || !d.fs.rm) return Promise.resolve();
+    return Promise.resolve().then(function () { return d.fs.rm(ziel); }).catch(function () {});
+  }
   function sichern(d, pfad, plattenBytes, shaPlatte) {
-    if (gesichert[pfad]) return Promise.resolve();
+    if (gesichert[pfad]) return Promise.resolve(null);
     var t = teile(pfad), nm = t.name.replace(/\.[^.]*$/, '') || 'Datei';
     var ordner = LW.app.ordner.sicherung, ziel = ordner + '/' + nm + '-' + stempel() + '-' + shaPlatte.slice(0, 8) + '.html';
     return d.fs.mkdir(ordner, { recursive: true }).then(function () { return d.fs.writeFile(ziel, plattenBytes); })
       .then(function () { return d.fs.readFile(ziel); })
       .then(function (z) {
         if (!gleichBytes(bytesVon(z), plattenBytes)) throw fehler('sicherung', 'Die Sicherung der Originaldatei liess sich nicht prüfen. Gespeichert wurde nichts.');
-        gesichert[pfad] = true;
-      });
+        return ziel;
+      }).catch(function (e) { return sicherungWeg(d, ziel).then(function () { throw e; }); });
+  }
+  /* Schreibschutz: stat vor allem anderen; ohne stat oder ohne mode weiter wie bisher (vermutet: die echte API liefert mode). */
+  function pruefeSchreibschutz(d, pfad) {
+    if (!d.fs.stat) return Promise.resolve();
+    return Promise.resolve().then(function () { return d.fs.stat(pfad); }).then(function (st) {
+      if (st && typeof st.mode === 'number' && (st.mode & 0o200) === 0)
+        throw fehler('schreibgeschuetzt', 'Die Datei ist schreibgeschützt. Gespeichert wurde nichts. Hebe den Schutz im Finder auf (Informationen → Freigabe & Zugriffsrechte) oder speichere eine Kopie.');
+    }, function () { /* stat selbst gescheitert: weiter wie bisher, readFile meldet ein echtes Problem */ });
   }
   function schreibe(doc, text) {
     var d, pfad = doc && doc.dateiPfad;
     try { d = mussApp(); } catch (e) { return Promise.reject(e); }
     if (!pfad) return Promise.reject(fehler('kein-pfad', 'Zu diesem Dokument gehört keine Datei.'));
-    var t = teile(pfad), temp = t.ordner + '/.' + t.name + '.lw-tmp', neu, neuSha;
+    var t = teile(pfad), temp = t.ordner + '/.' + t.name + '.lw-tmp', neu, neuSha, angelegt = null;
     var s = String(text == null ? '' : text);
     if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1);
     var nutz = new TextEncoder().encode(s);
     if (doc.dateiBom) { neu = new Uint8Array(nutz.length + 3); neu.set([0xEF, 0xBB, 0xBF], 0); neu.set(nutz, 3); } else neu = new Uint8Array(nutz);
     var platte, shaPlatte;
-    return d.fs.readFile(pfad).then(function (r) {
+    return pruefeSchreibschutz(d, pfad).then(function () { return d.fs.readFile(pfad); }).then(function (r) {
       platte = bytesVon(r);
       return sha256(platte);
     }).then(function (sp) {
       shaPlatte = sp;
       if (!doc.dateiSha || sp !== doc.dateiSha) throw fehler('konflikt', 'Die Datei wurde ausserhalb des Werkzeugs verändert. Gespeichert wurde nichts.');
       return sichern(d, pfad, platte, sp);
-    }).then(function () { return sha256(neu); }).then(function (ns) {
+    }).then(function (z) { angelegt = z; return sha256(neu); }).then(function (ns) {
       neuSha = ns;
-      return d.fs.writeFile(temp, neu).then(function () { return d.fs.readFile(temp); }).then(function (z) { return sha256(bytesVon(z)); }).then(function (zs) {
+      var ordnerName = t.ordner.slice(t.ordner.lastIndexOf('/') + 1) || t.ordner;
+      return d.fs.writeFile(temp, neu).then(null, function (e) {
+        var f = fehler('ordner-gesperrt', 'In diesem Ordner darf das Werkzeug nicht schreiben (' + ordnerName + '). Gespeichert wurde nichts.');
+        f.detail = String((e && e.message) || e);
+        throw f;
+      }).then(function () { return d.fs.readFile(temp); }).then(function (z) { return sha256(bytesVon(z)); }).then(function (zs) {
         if (zs !== neuSha) throw fehler('zurueckgelesen', 'Die zwischengespeicherte Datei stimmt nicht mit dem Inhalt überein. Das Original blieb unberührt.');
         return d.fs.rename(temp, pfad);
       }).catch(function (e) {
         var weg = d.fs.rm ? Promise.resolve(d.fs.rm(temp)).catch(function () {}) : Promise.resolve();
         return weg.then(function () { throw e; });
       });
-    }).then(function () { doc.dateiSha = neuSha; return { pfad: pfad, sha: neuSha }; });
+    }).then(function () { gesichert[pfad] = true; doc.dateiSha = neuSha; return { pfad: pfad, sha: neuSha }; },
+      function (e) { return sicherungWeg(d, angelegt).then(function () { throw e; }); });
   }
 
   LW.hoDatei = { waehle: waehle, lese: lese, schreibe: schreibe, sha256: sha256, q: q,

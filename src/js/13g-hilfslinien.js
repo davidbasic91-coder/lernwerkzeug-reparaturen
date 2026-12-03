@@ -78,7 +78,7 @@
   function grund() {
     var d = LW.zustand.doc;
     if (!d) return 'Öffne zuerst ein Dokument.';
-    if (d.art === 'htmldossier') return 'Hilfslinien gibt es nur in Dokumenten und Präsentationen.';
+    if (d.art === 'htmldossier' || d.art === 'htmloriginal') return 'Hilfslinien gibt es nur in Dokumenten und Präsentationen.';
     if (LW.zustand.modus !== 'bearbeiten') return 'Nur im Modus «Bearbeiten» möglich.';
     if (LW.zustand.ansicht !== 'editor') return 'Hilfslinien gibt es nur im Editor.';
     return (LW.gesperrt && LW.gesperrt()) || true;
@@ -132,7 +132,7 @@
   };
 
   /* ---------- Anzeige ---------- */
-  function ansichtAktiv() { return !!LW.zustand.doc && LW.zustand.doc.art !== 'htmldossier' && LW.zustand.ansicht === 'editor' && LW.zustand.modus === 'bearbeiten'; }
+  function ansichtAktiv() { return !!LW.zustand.doc && LW.zustand.doc.art !== 'htmldossier' && LW.zustand.doc.art !== 'htmloriginal' && LW.zustand.ansicht === 'editor' && LW.zustand.modus === 'bearbeiten'; }
   H.seiteUnter = function (x, y) {
     var b = document.getElementById('lw-seiten'), treffer = null;
     if (!b) return null;

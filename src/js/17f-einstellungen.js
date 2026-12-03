@@ -87,7 +87,7 @@
     } else ziel.appendChild(absatz('Diese Einstellungen gibt es in dieser Fassung nicht.', true));
     var H = LW.hilfslinien, doc = LW.zustand && LW.zustand.doc;
     if (H && H.rasterAbstand && H.setzeRasterAbstand) {
-      if (doc && doc.art !== 'htmldossier') {
+      if (doc && doc.art !== 'htmldossier' && doc.art !== 'htmloriginal') {
         var feld = el('input', { class: 'lw-eingabe lw-einst-zahl', type: 'number', step: '1', 'data-einst': 'raster', 'aria-label': 'Rasterabstand in Millimetern', value: String(H.rasterAbstand(doc)) });
         feld.addEventListener('change', function () {
           var w = parseFloat(String(feld.value).replace(',', '.'));

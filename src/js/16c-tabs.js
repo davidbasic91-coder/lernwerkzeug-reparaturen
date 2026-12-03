@@ -3,7 +3,7 @@
    (nur im Arbeitsspeicher: 16-rahmen.js ruft beim Wechsel parke/hole, 00-kern.js gibt den Verlauf ab und setzt ihn ein).
    - Liste [{id, titel, art}] gemerkt in LW.ablage unter 'tabs'. Aktiver Tab = LW.zustand.doc.id.
    - Tabs von gelöschten oder in den Papierkorb gelegten Dokumenten verschwinden beim Prüfen (ausser dem aktiven: ein neues Dokument ist evtl. noch nicht gespeichert).
-   - Das Original-HTML-Dossier (art 'htmldossier') bekommt keinen Tab.
+   - Das Original-HTML-Dossier (art 'htmldossier') und das HTML-Original (art 'htmloriginal', 35d) bekommen keinen Tab.
    Schnittstelle LW.dokTabs (LW.tabs gehört den Tabstopps): { parke, hole, liste, neuZeichnen } (dazu für Tests und Befehle: pruefen, verschiebe, schliesse, waehle). */
 (function () {
   'use strict';
@@ -39,7 +39,7 @@
   function start() {
     var seen = {};
     lies().forEach(function (t) {
-      if (!t || typeof t.id !== 'string' || seen[t.id] || t.art === 'htmldossier') return;
+      if (!t || typeof t.id !== 'string' || seen[t.id] || t.art === 'htmldossier' || t.art === 'htmloriginal') return;
       seen[t.id] = true;
       tabs.push({ id: t.id, titel: String(t.titel == null ? '' : t.titel), art: t.art || 'dokument' });
     });
@@ -249,7 +249,7 @@
     var p;
     try { p = Promise.resolve(LW.ablage.liste()); } catch (e) { return Promise.resolve([]); }
     return p.then(function (l) {
-      return (Array.isArray(l) ? l : []).filter(function (e) { return e && !e.korb && e.art !== 'htmldossier' && index(e.id) < 0; })
+      return (Array.isArray(l) ? l : []).filter(function (e) { return e && !e.korb && e.art !== 'htmldossier' && e.art !== 'htmloriginal' && index(e.id) < 0; })
         .sort(function (a, b) { return String(b.geaendert || '').localeCompare(String(a.geaendert || '')); }).slice(0, MAX_ZULETZT);
     }, function () { return []; });
   }
@@ -294,7 +294,7 @@
 
   /* ---------- Ereignisse ---------- */
   LW.an('doc-geladen', function (doc) {
-    if (doc && doc.id && doc.art !== 'htmldossier') {
+    if (doc && doc.id && doc.art !== 'htmldossier' && doc.art !== 'htmloriginal') {
       var i = index(doc.id);
       var titel = doc.titel == null ? '' : String(doc.titel);
       if (i < 0) tabs.push({ id: doc.id, titel: titel, art: artVon(doc) });

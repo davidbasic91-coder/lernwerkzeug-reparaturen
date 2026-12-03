@@ -151,7 +151,7 @@
   LW.papierGrund = function (doc) {
     if (!doc) return 'Öffne zuerst ein Dokument.';
     if (doc.art === 'praesentation') return 'Das Papierformat gibt es nur bei Dokumenten. Bei Präsentationen stellst du das Folienformat ein.';
-    if (doc.art === 'htmldossier') return 'Beim HTML-Dossier bleibt das Original, wie es ist. Das Papierformat lässt sich dort nicht ändern.';
+    if (doc.art === 'htmldossier' || doc.art === 'htmloriginal') return 'Beim HTML-Dossier bleibt das Original, wie es ist. Das Papierformat lässt sich dort nicht ändern.';
     if (doc.lernpfad || doc.art === 'lernpfad') return 'Im Lernpfad-Dossier bleibt das Format A4.';
     return true;
   };
