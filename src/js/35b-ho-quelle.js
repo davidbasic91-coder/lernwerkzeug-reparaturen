@@ -104,6 +104,7 @@
         j = i + m[0].length;
         if (imAttr) { var f = j < e && /[=A-Za-z0-9]/.test(src.charAt(j)) ? src.charAt(j) : ''; t = dekodiereAttr(src.slice(i, j), f); if (t === null) return null; }
         else t = dekodiereText(src.slice(i, j));
+        if (imAttr && t === src.slice(i, j) && j > i + 1) { j = i + 1; t = '&'; }   // A3-4: im Attribut kein Verweis (z. B. «&ampx»): wörtlicher Text, Zeichen für Zeichen
       } else if (c === 13) { j = src.charCodeAt(i + 1) === 10 && i + 1 < e ? i + 2 : i + 1; t = '\n'; }
       else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < e) { j = i + 2; t = src.slice(i, j); }
       else { j = i + 1; t = src.charAt(i); }
