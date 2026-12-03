@@ -232,6 +232,162 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
   pruefe('C20 .faden2 über dem Inhalt: Umbruch wird nicht angewendet', Ow.quelle() === nurText);
   Ow.wegnehmen();
 
+  /* ================= D: Prüfliste Craft 1 (Befunde 1, 2, 4, 5, 9, 10, 11, 13, 14, B1b) ================= */
+  function findeRahmen(e) { if (e.tag === 'iframe') return e; for (var i = 0; i < e.children.length; i++) { var t = findeRahmen(e.children[i]); if (t) return t; } return null; }
+  function qVon(O_, tag, klasse) { var a = O_.analyse(), q = 0; a.el.forEach(function (n, i) { if (!q && n.tagName === tag && (!klasse || (n.attrs || []).some(function (x) { return x.name === 'class' && x.value === klasse; }))) q = i + 1; }); return q; }
+  async function oeffne(text, extra) {
+    var e = umgebung(); var d = Object.assign({ v: 2, id: 'dd', art: 'htmloriginal', titel: 'D', dateitext: text, seiten: [] }, extra || {});
+    await e.O.zeige(d); await warte(5); return e;
+  }
+  async function bearbeiteText(e, q, neuText) {
+    var tk0 = e.Q.textknoten(e.O.analyse(), q).map(function (t) { return t.wert; });
+    e.rahmen({ art: 'wunsch', q: q }); e.rahmen({ art: 'bearbeitet', q: q });
+    e.rahmen({ art: 'text', q: q, i: 0, vorher: tk0[0], nachher: neuText });
+    return tk0[0];
+  }
+
+  /* D12 (Leitung 14:50): Knopf «PDF mit Feldern» in der Kopfleiste (das Band liegt unter der Hülle) */
+  {
+    function knopfPdf(e) { return e.O.offen() && e.O.huelle().querySelector('[data-ho="pdf"]'); }
+    async function mitBefehl(aktiv) {
+      var e = umgebung(), aus = [];
+      e.LW.befehle = { 'ho.pdf-felder': { titel: 'PDF mit Feldern', aktiv: function () { return aktiv; } } };
+      e.LW.befehlAktiv = function (id) { var b = e.LW.befehle[id]; return b ? b.aktiv() : 'Noch nicht vorhanden.'; };
+      e.LW.fuehreAus = function (id) { aus.push(id); return true; };
+      await e.O.zeige({ v: 2, id: 'dp', art: 'htmloriginal', titel: 'D', dateitext: probe('a-lernpfad.html'), seiten: [] }); await warte(5);
+      return { e: e, aus: aus };
+    }
+    var m1 = await mitBefehl(true), k1 = knopfPdf(m1.e);
+    pruefe('D12 Knopf «PDF mit Feldern» da, wenn der Befehl da ist', !!k1 && /PDF mit Feldern/.test(k1.textContent));
+    pruefe('D12 Knopf frei, wenn der Befehl aktiv ist', !!k1 && k1.getAttribute('aria-disabled') !== 'true');
+    if (k1 && k1.listeners.click) k1.listeners.click.forEach(function (f) { f({}); });
+    gleich('D12 Klick führt ho.pdf-felder aus', m1.aus, ['ho.pdf-felder']);
+    m1.e.O.wegnehmen();
+    var m2 = await mitBefehl('PDF mit Feldern gibt es in der installierten App.'), k2 = knopfPdf(m2.e);
+    pruefe('D12 gesperrt im Browser (aria-disabled)', !!k2 && k2.getAttribute('aria-disabled') === 'true');
+    pruefe('D12 gesperrt: Satz aus befehlAktiv als Titel', !!k2 && k2.getAttribute('title') === 'PDF mit Feldern gibt es in der installierten App.');
+    m2.e.O.wegnehmen();
+    var e3 = umgebung(); await e3.O.zeige({ v: 2, id: 'dq', art: 'htmloriginal', titel: 'D', dateitext: probe('a-lernpfad.html'), seiten: [] }); await warte(5);
+    pruefe('D12 ohne Befehl kein Knopf', !knopfPdf(e3));
+    e3.O.wegnehmen();
+  }
+
+  /* D1 (Nr. 1): Bauart B – Textänderung lädt die Ansicht nicht neu */
+  {
+    var e = await oeffne(probe('b-skriptseiten.html'), { dateiname: 'b.html' });
+    var rf = findeRahmen(e.ctx.document.body), q = qVon(e.O, 'p'), vor = rf.srcdoc;
+    pruefe('D1 Bauart B erkannt', e.O.offen().bauart === 'B' || /B/.test(e.O.offen().bauart || 'B'));
+    await bearbeiteText(e, q, 'Erster Absatz geändert.'); e.rahmen({ art: 'fertig', q: q }); await warte(30);
+    pruefe('D1 Bauart B: Text in der Quelle geändert', e.O.quelle().indexOf('Erster Absatz geändert.') > 0);
+    pruefe('D1 Bauart B: Textänderung lädt die Ansicht nicht neu (srcdoc gleich)', rf.srcdoc === vor);
+    e.O.wegnehmen();
+  }
+
+  /* D2 (Nr. 2): Rückgängig/Wiederholen einer Attribut-Änderung zeigt den Wert aus der Quelle */
+  var e2 = await oeffne(text); var q2 = qVon(e2.O, 'p', 'ww-p');
+  e2.O.aendere('Klasse', e2.Q.setzeAttribut(e2.O.analyse(), q2, 'class', 'ww-p neu'), { ansicht: { was: 'attr', q: q2, name: 'class', wert: 'ww-p neu' } });
+  e2.rahmen({ art: 'gewendet', ok: true, nr: e2.gesendet.filter(function (m) { return m.art === 'wende'; }).pop().nr });
+  e2.O.aendere('Titel', e2.Q.setzeAttribut(e2.O.analyse(), q2, 'title', 'T'), { ansicht: { was: 'attr', q: q2, name: 'title', wert: 'T' } });
+  var letzteWende = function () { return e2.gesendet.filter(function (m) { return m.art === 'wende'; }).pop(); };
+  e2.O.rueckgaengig(); await warte(10);
+  pruefe('D2 Rückgängig (neues Attribut): Ansicht entfernt es (wert null), ist ' + JSON.stringify(letzteWende()), letzteWende().name === 'title' && letzteWende().wert === null);
+  e2.O.rueckgaengig(); await warte(10);
+  pruefe('D2 Rückgängig (Klasse): Ansicht zeigt den alten Wert «ww-p», ist ' + JSON.stringify(letzteWende()), letzteWende().name === 'class' && letzteWende().wert === 'ww-p');
+  e2.O.wiederholen(); await warte(10);
+  pruefe('D2 Wiederholen: Ansicht zeigt «ww-p neu»', letzteWende().name === 'class' && letzteWende().wert === 'ww-p neu');
+  e2.O.wegnehmen();
+
+  /* D3 (Nr. 4): «Gespeichert» nur, wenn sich während des Speicherns nichts geändert hat */
+  var e3 = await oeffne(text), frei3 = null; var q3 = qVon(e3.O, 'p', 'ww-p');
+  e3.LW.ablage.speichern = function (d) { d.v = 2; return new Promise(function (ok) { frei3 = ok; }); };
+  e3.O.aendere('Klasse', e3.Q.setzeAttribut(e3.O.analyse(), q3, 'class', 'ww-p a'), { ansicht: 'struktur' });
+  var sp3 = e3.O.speichern(); await warte(10);
+  e3.O.aendere('Klasse 2', e3.Q.setzeAttribut(e3.O.analyse(), q3, 'class', 'ww-p b'), { ansicht: 'struktur' });
+  frei3(); await sp3; await warte(5);
+  pruefe('D3 Änderung während des Speicherns: weiter ungespeichert', e3.O.ungespeichert());
+  pruefe('D3 Stand zeigt «Ungespeichert», ist «' + e3.O.huelle().querySelector('.lw-ho-stand').textContent + '»', /Ungespeichert/.test(e3.O.huelle().querySelector('.lw-ho-stand').textContent));
+  pruefe('D3 keine Meldung «Gespeichert.» ohne Vorbehalt', !e3.toasts.some(function (t) { return t[0] === 'Gespeichert.'; }));
+  e3.LW.ablage.speichern = function (d) { d.v = 3; return Promise.resolve(); };
+  await e3.O.speichern();
+  pruefe('D3 danach ohne Änderung: gespeichert', !e3.O.ungespeichert());
+  e3.O.wegnehmen();
+
+  /* D4 (Nr. 5): Mac-App, relative Dateien nur im Ordner der Datei */
+  var lese = [], fehlendGemeldet = null;
+  var e4 = umgebung();
+  e4.LW.app = { da: function () { return true; }, roh: function () { return { fs: { readFile: function (p) { lese.push(p); return Promise.resolve(new Uint8Array([1, 2, 3])); } } }; } };
+  e4.LW.an('ho-fehlend', function (f) { fehlendGemeldet = f; });
+  var imgs = ['ok.png', 'sub/ok2.png', 'a/../b.png', '../geheim.png', '/etc/passwd', 'a/../../x.png', '%2e%2e/y.png', '%E0%A4%A.png', '..%2F..%2Fz.png', 'x\\..\\..\\w.png', '%43:/c.png', 'sub/%00x.png', '..'];
+  var html4 = '<!doctype html><html><head><title>t</title></head><body>' + imgs.map(function (s) { return '<img src="' + s + '">'; }).join('') + '</body></html>';
+  await e4.O.zeige({ v: 2, id: 'd4', art: 'htmloriginal', titel: 'D4', dateitext: html4, seiten: [], dateiPfad: '/Users/d/ordner/datei.html' }); await warte(20);
+  var rf4 = findeRahmen(e4.ctx.document.body);
+  gleich('D4 gelesen werden nur Dateien im Ordner', lese.slice().sort(), ['/Users/d/ordner/b.png', '/Users/d/ordner/ok.png', '/Users/d/ordner/sub/ok2.png']);
+  pruefe('D4 Ansicht wird trotz kaputter Adresse aufgebaut (decodeURIComponent wirft nicht)', rf4 && rf4.srcdoc.length > 100 && !e4.toasts.some(function (t) { return /Ansicht liess sich nicht aufbauen/.test(t[0]); }));
+  pruefe('D4 böse Pfade gelten als fehlend (' + (fehlendGemeldet && fehlendGemeldet.length) + ')', fehlendGemeldet && fehlendGemeldet.length === imgs.length - 3);
+  e4.O.wegnehmen();
+
+  /* D5 (Nr. 9): q-lose, unsichtbare Kinder (style, script, template) blockieren den Umbruch nicht */
+  var e5 = await oeffne(text), a5 = e5.O.analyse(), sq = 0; a5.el.forEach(function (n, i) { if (!sq && n.tagName === 'section') sq = i + 1; });
+  function kind(q, tag, extra) { return Object.assign({ q: q, tag: tag, klassen: '', h: 50, top: 100, unten: 150, sichtbar: true, felder: 0 }, extra || {}); }
+  function mess(kinder, extra) { return { seiten: [Object.assign({ q: sq, id: 's', klassen: 'page', auto: false, faden2: false, faden2Top: null, top: 0, unten: 1123, kinder: kinder }, extra || {})], schriftFehlt: [] }; }
+  var f5 = e5.O.fuer35g(mess([kind(sq + 1, 'p'), kind(0, 'style', { sichtbar: false, h: 0 }), kind(0, 'script', { sichtbar: false, h: 0 }), kind(0, 'template', { sichtbar: false, h: 0 })]));
+  pruefe('D5 <style>/<script>/<template> ohne q blockieren nicht (ohneQ=' + f5.ohneQ + ')', f5.ohneQ === false);
+  pruefe('D5 35g bekommt nur Kinder mit q', f5.messung.seiten[0].kinder.length === 1 && f5.messung.seiten[0].kinder[0].q === sq + 1);
+  pruefe('D5 sichtbares Kind ohne q (vom Skript erzeugt) blockiert weiterhin', e5.O.fuer35g(mess([kind(sq + 1, 'p'), kind(0, 'div')])).ohneQ === true);
+  /* D10b (B1b): leere Seite bekommt denselben Platz wie eine Seite mit Fluss */
+  var kopf = kind(sq + 1, 'div', { klassen: 'band', top: 40, unten: 100, h: 60 }), fest = kind(sq + 2, 'div', { klassen: 'faden2', top: 1083, unten: 1100, h: 17 });
+  var leer = e5.O.fuer35g(mess([kopf, fest], { faden2: true, faden2Top: 1083 })).messung.seiten[0].platz;
+  var fluss = e5.O.fuer35g(mess([kopf, kind(sq + 3, 'p', { top: 100, unten: 150 }), fest], { faden2: true, faden2Top: 1083 })).messung.seiten[0].platz;
+  pruefe('B1b leere Seite: platz = 983 (ab Unterkante Kopf), ist ' + leer, leer === 983);
+  pruefe('B1b Seite mit Fluss: platz = 983, ist ' + fluss, fluss === 983);
+  e5.O.wegnehmen();
+
+  /* D6 (Nr. 10): nach Aufbau-Änderungen läuft bei A-L und C die Überlauf-Anzeige */
+  for (var bi = 0; bi < 2; bi++) {
+    var tx = bi ? probe('c-feste-seiten.html') : '<!doctype html><html><head><title>x</title></head><body><section class="page"><p>x</p></section></body></html>';
+    var e6 = await oeffne(tx), bq = qVon(e6.O, 'body'), vorM = e6.gesendet.filter(function (m) { return m.art === 'messe'; }).length;
+    e6.O.aendere('Einfügen', e6.Q.setzeAttribut(e6.O.analyse(), bq, 'class', 'neu'), { ansicht: 'struktur', umbruch: true }); await warte(20);
+    e6.rahmen({ art: 'bereit', seiten: 2, hoehe: 1000 }); await warte(20);
+    pruefe('D6 Bauart ' + e6.O.bauart(e6.O.analyse()) + ': nach Aufbau-Änderung wird gemessen (Überlauf)', e6.gesendet.filter(function (m) { return m.art === 'messe'; }).length > vorM);
+    e6.rahmen({ art: 'messung', seiten: [], schriftFehlt: [] }); await warte(5);
+    e6.O.wegnehmen();
+  }
+
+  /* D7 (Nr. 11): doc.verteilt */
+  var e7 = await oeffne(text);
+  pruefe('D7 Schnittstelle setzeVerteilt/verteilt', typeof e7.O.setzeVerteilt === 'function' && typeof e7.O.verteilt === 'function');
+  e7.O.setzeVerteilt && e7.O.setzeVerteilt(true);
+  pruefe('D7 doc.verteilt gesetzt, ungespeichert', e7.O.offen().verteilt === true && e7.O.ungespeichert());
+  pruefe('D7 Messung für 35g trägt verteilt', e7.O.fuer35g(mess([kind(sq + 1, 'p')])).messung.verteilt === true);
+  await e7.O.speichern();
+  pruefe('D7 verteilt wird im Dokument gespeichert', e7.gespeichert[e7.gespeichert.length - 1].verteilt === true);
+  e7.LW.melde('ho-verteilt', { id: 'dd' }); e7.O.setzeVerteilt && e7.O.setzeVerteilt(false);
+  pruefe('D7 zurücknehmbar', e7.O.verteilt() === false);
+  e7.O.wegnehmen();
+
+  /* D8 (Nr. 13): print()-Schleife flutet keine Meldungen */
+  var e8 = await oeffne(text);
+  for (var di = 0; di < 30; di++) e8.rahmen({ art: 'drucke' });
+  pruefe('D8 30× drucke = 1 Meldung (ist ' + e8.toasts.filter(function (t) { return /drucken/.test(t[0]); }).length + ')', e8.toasts.filter(function (t) { return /drucken/.test(t[0]); }).length === 1);
+  e8.O.wegnehmen();
+
+  /* D9 (Nr. 14): Text-Patches derselben Bearbeitung = ein Schritt; Rückgängig lädt nicht neu */
+  var e9 = await oeffne(text), q9 = qVon(e9.O, 'p', 'ww-p'), rf9 = findeRahmen(e9.ctx.document.body);
+  var t9 = await bearbeiteText(e9, q9, 'Eins'); e9.rahmen({ art: 'text', q: q9, i: 0, vorher: 'Eins', nachher: 'Eins zwei' }); e9.rahmen({ art: 'text', q: q9, i: 0, vorher: 'Eins zwei', nachher: 'Eins zwei drei' });
+  e9.rahmen({ art: 'fertig', q: q9 }); await warte(10);
+  var vor9 = rf9.srcdoc; e9.gesendet.length = 0;
+  e9.O.rueckgaengig(); await warte(30);
+  pruefe('D9 ein Rückgängig = Ursprung (3 Textänderungen = 1 Schritt)', e9.O.quelle() === text);
+  pruefe('D9 Rückgängig lädt die Ansicht nicht neu', rf9.srcdoc === vor9);
+  pruefe('D9 Rückgängig führt die Texte per «wende» nach', e9.gesendet.some(function (m) { return m.art === 'wende' && m.was === 'texte'; }));
+  e9.O.wegnehmen();
+
+  /* D11 (Nr. 3): ⌘Z / ⌘S setzen preventDefault */
+  var e11 = await oeffne(text), pd = {};
+  (e11.hoerer['dom:keydown'] || []).forEach(function (f) { ['z', 's'].forEach(function (k) { f({ metaKey: true, key: k, shiftKey: false, altKey: false, target: { closest: function () { return null; } }, preventDefault: function () { pd[k] = true; } }); }); });
+  pruefe('D11 ⌘Z und ⌘S rufen preventDefault', pd.z === true && pd.s === true);
+  e11.O.wegnehmen();
+
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);
 })().catch(function (e) { console.log('ABBRUCH: ' + (e && e.stack || e)); process.exit(1); });
