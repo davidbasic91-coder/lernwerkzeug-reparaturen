@@ -127,6 +127,10 @@ pruefe('C5 messung: Seiten-Liste nötig', !pr({ art: 'messung' }) && !!pr({ art:
 function lagen(werte) { var m = pr({ art: 'messung', seiten: [{ q: 1, kinder: werte.map(function (l) { return { q: 2, tag: 'div', lage: l }; }) }] }); return m ? JSON.parse(JSON.stringify(m.seiten[0].kinder.map(function (k) { return 'lage' in k ? k.lage : '-'; }))) : null; }
 gleich('C5b (A6) messung: lage static|relative|absolute|fixed|sticky kommt durch', lagen(['static', 'relative', 'absolute', 'fixed', 'sticky']), ['static', 'relative', 'absolute', 'fixed', 'sticky']);
 gleich('C5b (A6) messung: unbekannte lage wird weggelassen (Botschaft bleibt gültig)', lagen(['absolut', '', ['absolute'], 'ABSOLUTE', null, 'constructor', 'toString']), ['-', '-', '-', '-', '-', '-', '-']);
+/* A7: Nachschlagetabellen nur mit eigenen Schlüsseln (kein constructor/toString/__proto__ aus Object.prototype) */
+gleich('C5c (A7) abgelehnt mit grund constructor/toString/__proto__: verworfen', ['constructor', 'toString', '__proto__'].map(function (g) { return pr({ art: 'abgelehnt', q: 1, grund: g }); }), [null, null, null]);
+pruefe('C5c (A7) abgelehnt mit bekanntem grund weiter gültig', !!pr({ art: 'abgelehnt', q: 1, grund: 'skript' }));
+gleich('C5c (A7) taste constructor/toString: verworfen', ['constructor', 'toString'].map(function (t) { return pr({ art: 'taste', taste: t }); }), [null, null]);
 pruefe('C6 Werte sind Kopien (kein Durchgriff auf Rahmen-Objekte)', (function () { var o = { art: 'link', href: 'http://x' }; var m = pr(o); return m !== o && m.href === 'http://x'; })());
 pruefe('C7 link: href gekürzt', pr({ art: 'link', href: new Array(1000).join('h') }).href.length <= 300);
 pruefe('C8 abgelehnt mit bekanntem Grund', !!pr({ art: 'abgelehnt', q: 3, grund: 'kopie' }) && !pr({ art: 'abgelehnt', q: 3, grund: '<b>' }));
@@ -485,6 +489,13 @@ gleich('Z11 (A5-3) Werkzeug: ein Hinweis «Eingabe nicht übernommen», nicht an
 hinweise.length = 0; v11.port.onmessage({ data: { art: 'abgelehnt', q: 1, grund: 'skript' } });
 gleich('Z11 (A5-3) Werkzeug: abgelehnt geht an 35d (dessen Hinweis), kein eigener', [hinweise.length, v11.got.length], [0, 1]);
 v11.k.trenne();
+
+/* A7: STRENG nur mit eigenen Schlüsseln. Hinweis: m.art ist dort schon von pruefe geprüft, 'constructor' kommt gar nicht bis dahin (der Test ist darum von Anfang an grün) */
+jetzt += 5000;
+var v12 = verbinde2();
+v12.port.onmessage({ data: { art: 'constructor', q: 1 } }); v12.port.onmessage({ data: { art: 'toString' } });
+gleich('E12 (A7) Art constructor/toString über den Port: ungültig, nichts weitergegeben', [v12.got.length, v12.weg], [0, ['ungueltig', 'ungueltig']]);
+v12.k.trenne();
 
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 process.exit(fehler ? 1 : 0);
