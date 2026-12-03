@@ -641,13 +641,25 @@
       }
     });
   }
+  /* Nr. 10: Ist auf der Seite ein einzelner Fluss-Block allein höher als der Platz, nennt die Meldung ihn (Anfang des Texts) und er wird gewählt */
+  function zuGrossBlock(messung, seite) {
+    var s = messung.seiten.filter(function (x) { return x.id === seite; })[0];
+    if (!s) return null;
+    var r = U().rollen(s.kinder), b = null;
+    s.kinder.forEach(function (k, i) { if (r[i] === 'fluss' && k.h > s.platz + 0.5 && (!b || k.h > b.h)) b = k; });
+    if (!b) return null;
+    var text = Q().textknoten(S.a, b.q).map(function (t) { return t.wert; }).join('').replace(/\s+/g, ' ').trim();
+    if (text.length > 40) text = text.slice(0, 40).replace(/\s+\S*$/, '') + ' …';
+    var name = b.tag === 'p' ? 'Ein Absatz' : b.tag === 'table' ? 'Eine Tabelle' : 'Ein Block';
+    return { q: b.q, text: name + ' auf Seite «' + seite + '»' + (text ? ' («' + text + '»)' : '') + ' ist allein länger als eine Seite und passt nicht; bitte kürzen oder teilen.' };
+  }
   O.umbrechen = function (auto) {
     if (!S || umbrichtGerade) return Promise.resolve(false);
     if (S.bauart === 'A-L' || S.bauart === 'C') return O.ueberlauf(!!auto).then(function () { return false; });
     if (S.bauart !== 'A') { if (!auto) ui.toast('Diese Datei hat keine Seiten; einen Umbruch gibt es hier nicht.', 'hinweis'); return Promise.resolve(false); }
     if (!U()) { ui.toast('Der Umbruch fehlt in dieser Fassung.', 'fehler'); return Promise.resolve(false); }
     umbrichtGerade = true;
-    var meinS = S, runde = 0, geaendert = false, gemeldet = {};
+    var meinS = S, runde = 0, geaendert = false, gemeldet = {}, gewaehlt = false;
     /* LS 1.05 «k1x»: automatisch (nach Text) meldet «passt nicht auf eine Seite» nur für Seiten, die diese Bearbeitung oder der Umbruch berührt;
        eine unveränderte Seite, die schon vorher zu voll war, meldet «Umbruch prüfen» (von Hand). */
     var nur = !!auto && O.umbruchNurBeruehrte, ga = nur ? geaenderteSeiten() : null, beruehrt = {}, alle = !nur || ga.alle;
@@ -669,7 +681,10 @@
           if (x.art !== 'meldung' || gemeldet[x.text]) return;
           if (auto && x.typ === 'ueberlauf') return;
           if (!alle && x.typ === 'zuGross' && x.seite && !beruehrt[x.seite]) return;
-          gemeldet[x.text] = 1; ui.toast(x.text, 'hinweis');
+          gemeldet[x.text] = 1;
+          var zg = x.typ === 'zuGross' ? zuGrossBlock(f.messung, x.seite) : null;
+          if (zg) { ui.toast(zg.text, 'hinweis'); if (!gewaehlt) { gewaehlt = true; O.waehle(zg.q, true); } }
+          else ui.toast(x.text, 'hinweis');
         });
         if (!wirk.length) { merkeAbdruck(); return ende(geaendert); }   // erst ein ruhiger Stand gilt als neuer Abdruck; Abbrüche lassen die Änderungen offen
         if (++runde > 5) { ui.toast('Der Umbruch kam nach 5 Runden nicht zur Ruhe. Bitte die Seiten prüfen.', 'hinweis'); merkeAbdruck(); return ende(geaendert); }

@@ -387,6 +387,11 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     var pm = e16m.O.umbrechen(false); await warte(5);
     e16m.verb[e16m.verb.length - 1].auf(mess16()); await pm;
     pruefe('D16 von Hand: Meldung «passt nicht» für b', e16m.toasts.slice(nT16b).some(function (t) { return /«b»/.test(t[0]) && /passt nicht/.test(t[0]); }));
+    /* Nr. 10 (Leitung): die Meldung nennt den Absatz, der allein länger ist als eine Seite (Anfang des Texts), und wählt ihn */
+    var m10 = e16m.toasts.slice(nT16b).filter(function (t) { return /«b»/.test(t[0]); }).map(function (t) { return t[0]; });
+    pruefe('D16/Nr. 10 Meldung nennt den Absatz: «Ein Absatz auf Seite «b» … ist länger als eine Seite; bitte kürzen oder teilen», ist ' + JSON.stringify(m10),
+      m10.some(function (t) { return /Ein Absatz auf Seite «b»/.test(t) && /«Text B»/.test(t) && /länger als eine Seite/.test(t) && /kürzen oder teilen/.test(t); }));
+    pruefe('D16/Nr. 10 der Absatz ist gewählt', e16m.O.wahl && e16m.O.wahl() && e16m.O.wahl().q === qVon(e16m.O, 'p', 'y'));
     /* Schalter aus (eine Zeile): automatisch wieder alle Seiten */
     e16m.O.umbruchNurBeruehrte = false;
     await bearbeiteText(e16m, qVon(e16m.O, 'p', 'x'), 'Text A neu 2');
