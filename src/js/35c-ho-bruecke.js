@@ -20,7 +20,7 @@
      · texte {q, liste:[{i, vorher, nachher}]} (ein Schritt über mehrere Knoten, i aufsteigend, alle bezogen auf den Stand vor dem Schritt)
      · ruhe {q} (1 s ohne Tippen) · fertig {q, grund} · aufbau {q} (Aufbau im Element geändert) · taste {taste: z|y|s|p, shift}
      · tastenweg {q, anzahl} (nach Doppelklick aufgehaltene Tasten nicht übernommen; das Werkzeug zeigt «Eingabe nicht übernommen.»)
-     · drucke · weg (pagehide: neu laden/wegnavigieren) · link {href} · rolle {y} · messung {seiten, schriftFehlt} · gewendet {ok, nr} · treffer {q, nrn}
+     · drucke · weg (pagehide: neu laden/wegnavigieren) · link {href} · rolle {y} · messung {seiten, schriftFehlt} (Kinder mit lage = position) · gewendet {ok, nr} · treffer {q, nrn}
    Werkzeug -> Rahmen: markiere {q|0, rollen} · bearbeite {q, texte[]} · beende · messe · wende {was: attr|style|texte, nr, …} · regeln {q, liste}
 
    Im Rahmen gilt dieselbe Textknoten-Regel wie in LW.hoQuelle: alle Textknoten im Teilbaum, ohne Inhalt von script, style, template.
@@ -363,7 +363,7 @@
           if (k.classList && k.classList.contains('faden2')) f2 = f2 || k;
           var r = k.getBoundingClientRect(), cs = W.getComputedStyle(k), mb = parseFloat(cs.marginBottom) || 0;
           kinder.push({ q: qVon(k), tag: name(k), klassen: String(k.getAttribute('class') || ''), h: r.height + mb, top: r.top + y, unten: r.bottom + y + mb,
-            sichtbar: cs.display !== 'none' && cs.visibility !== 'hidden', felder: k.querySelectorAll(FELD).length + (k.matches(FELD) ? 1 : 0) });
+            sichtbar: cs.display !== 'none' && cs.visibility !== 'hidden', felder: k.querySelectorAll(FELD).length + (k.matches(FELD) ? 1 : 0), lage: cs.position });   // A6: lage für den Überlauf (35d)
         }
         var rs = s.getBoundingClientRect();
         seiten.push({ q: qVon(s), id: s.id || '', klassen: String(s.getAttribute('class') || ''), auto: s.getAttribute('data-lw-auto') === '1', faden2: !!f2,
@@ -488,6 +488,7 @@
   };
 
   /* ---------- Prüfen jeder Botschaft (K3) ---------- */
+  var LAGEN = { static: 1, relative: 1, absolute: 1, fixed: 1, sticky: 1 };
   var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1 };
   var MAX_TEXT = 200000, MAX_KNOTEN = 20000, MAX_SUMME = 2000000;
   function ganz(x, lo, hi) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi; }
@@ -547,8 +548,10 @@
             kinder: s.kinder.map(function (k) {
               k = k || {};
               if (!ganz(k.q, 0, n) || !TAG.test(String(k.tag || ''))) { gut = false; return null; }
-              return { q: k.q, tag: String(k.tag), klassen: kurz(k.klassen, 500), h: zahl(k.h) ? k.h : 0, top: zahl(k.top) ? k.top : 0, unten: zahl(k.unten) ? k.unten : 0,
+              var o = { q: k.q, tag: String(k.tag), klassen: kurz(k.klassen, 500), h: zahl(k.h) ? k.h : 0, top: zahl(k.top) ? k.top : 0, unten: zahl(k.unten) ? k.unten : 0,
                 sichtbar: k.sichtbar !== false, felder: ganz(k.felder, 0, 1e6) ? k.felder : 0 };
+              if (typeof k.lage === 'string' && Object.prototype.hasOwnProperty.call(LAGEN, k.lage)) o.lage = k.lage;   // A6: nur bekannte Werte, sonst weglassen
+              return o;
             }) };
         });
         if (!gut) return null;

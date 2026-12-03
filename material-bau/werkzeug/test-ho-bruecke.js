@@ -123,6 +123,10 @@ pruefe('C2 (Leitung 7) tag als Array: geprüft und als String weitergegeben', !m
 gleich('C3 taste nur z, y, s, p', [!!pr({ art: 'taste', taste: 'z', shift: true }), !!pr({ art: 'taste', taste: 'q' })], [true, false]);
 gleich('C4 treffer: nur Zahlen', pr({ art: 'treffer', q: 3, nrn: [1, 'a', 4.5, 7] }).nrn, [1, 7]);
 pruefe('C5 messung: Seiten-Liste nötig', !pr({ art: 'messung' }) && !!pr({ art: 'messung', seiten: [] }));
+/* A6: lage (cs.position) je Kind kommt durch, wenn bekannt; sonst weggelassen (35d überspringt absolute/fixed beim Überlauf) */
+function lagen(werte) { var m = pr({ art: 'messung', seiten: [{ q: 1, kinder: werte.map(function (l) { return { q: 2, tag: 'div', lage: l }; }) }] }); return m ? JSON.parse(JSON.stringify(m.seiten[0].kinder.map(function (k) { return 'lage' in k ? k.lage : '-'; }))) : null; }
+gleich('C5b (A6) messung: lage static|relative|absolute|fixed|sticky kommt durch', lagen(['static', 'relative', 'absolute', 'fixed', 'sticky']), ['static', 'relative', 'absolute', 'fixed', 'sticky']);
+gleich('C5b (A6) messung: unbekannte lage wird weggelassen (Botschaft bleibt gültig)', lagen(['absolut', '', ['absolute'], 'ABSOLUTE', null, 'constructor', 'toString']), ['-', '-', '-', '-', '-', '-', '-']);
 pruefe('C6 Werte sind Kopien (kein Durchgriff auf Rahmen-Objekte)', (function () { var o = { art: 'link', href: 'http://x' }; var m = pr(o); return m !== o && m.href === 'http://x'; })());
 pruefe('C7 link: href gekürzt', pr({ art: 'link', href: new Array(1000).join('h') }).href.length <= 300);
 pruefe('C8 abgelehnt mit bekanntem Grund', !!pr({ art: 'abgelehnt', q: 3, grund: 'kopie' }) && !pr({ art: 'abgelehnt', q: 3, grund: '<b>' }));
