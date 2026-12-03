@@ -186,7 +186,8 @@
     aufbau: 'Diese Änderung würde den Aufbau der Datei verändern. Nimm dafür das Code-Feld.',
     ort: 'Diese Stelle lässt sich in der Datei nicht eindeutig finden. Nimm das Code-Feld.',
     void: 'Dieses Element hat keinen Inhalt (z. B. ein Bild). Wähle «vor» oder «nach».',
-    ziel: 'Das Ziel liegt im Element selbst.', bereich: 'Der Bereich passt nicht.', art: 'Das geht bei diesem Element nicht.', patch: 'Der Schritt passt nicht mehr zur Datei.'
+    ziel: 'Das Ziel liegt im Element selbst.', bereich: 'Der Bereich passt nicht.', art: 'Das geht bei diesem Element nicht.', patch: 'Der Schritt passt nicht mehr zur Datei.',
+    stelle: 'Der Umbruch passt nicht mehr zur Datei (eine Stelle fehlt). Es wurde nichts geändert; bitte «Umbruch prüfen».'
   };
   O.fehlerText = function (f) { return FEHLER_TEXT[f && f.fehler] || 'Das ging nicht.'; };
   /* titel: Name des Schritts; neu: neue Quelle (oder { fehler }). opt: { ansicht: { was:'text'|'attr'|'style', q, … } | 'struktur', anhaengen, waehle (Stelle in neu), still, umbruch (Bauart A: danach umbrechen, im selben Schritt) } */
