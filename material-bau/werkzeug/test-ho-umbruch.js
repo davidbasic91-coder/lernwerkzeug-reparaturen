@@ -378,6 +378,52 @@ var r17 = U.wende(a17, [{ art: 'verschiebe', kinder: [qG17], von: 'k1', nach: 'k
 gleich('leere Seite: Block vor .faden2', bild(r17).k1b, ['thumbs', 'band', 'G', 'faden2']);
 pruefe('leere Seite: Einrückung wie die Nachbarn', /\n  <p class="ww-p" data-h="30" data-m="G">G<\/p>\n  <div class="faden2/.test(r17));
 
+/* 18 Befund 1 (Inhaltsverlust): ein Block mit Kopf-Klasse, der auf eine Werkzeug-Seite wandert, darf nie verloren gehen.
+   entferneSeite nur, wenn die Seite ausser den beim Anlegen kopierten Teilen (thumbs, faden2, ein Kopf-Block) nichts enthält. */
+(function () {
+  var LZ = b('div', 'lzbar', 40, 'LZ');
+  var Sa = datei([
+    seite('k1', 200, [TH, band(10), p(30, 'A1'), F2]),
+    seite('k1b', 200, [TH, band(10), LZ, F2], ' data-lw-auto="1"')
+  ]);
+  var pa = U.plane(miss(Sa));
+  gleich('Befund 1: Werkzeug-Seite mit gewandertem lzbar wird nicht entfernt', pa.filter(function (x) { return x.art === 'entferneSeite'; }), []);
+  gleich('Befund 1: Seite mit Kopf-Block und nichts sonst: keine Schritte', pa, []);
+  /* die Kette über mehrere Runden: lzbar steht am Ende des Flusses, wandert auf eine neue Seite, danach darf nichts verschwinden */
+  var Sb = datei([seite('k1', 80, [TH, band(10), p(30, 'A1'), p(20, 'A2'), LZ, F2])]);
+  var src = Sb, nach = [];
+  for (var runde = 0; runde < 5; runde++) {
+    var r = rund(src); nach.push(arten(struktur(r.schritte)).join(',') || '-'); src = r.neu;
+    ['A1', 'A2', 'LZ'].forEach(function (m) { pruefe('Befund 1: Runde ' + (runde + 1) + ' enthält ' + m, src.indexOf('data-m="' + m + '"') > 0); });
+  }
+  pruefe('Befund 1: lzbar wanderte tatsächlich auf eine neue Seite (Runde 1: ' + nach[0] + ')', /neueSeite/.test(nach[0]));
+  gleich('Befund 1: Wiederholung bringt Ruhe (Schritte der Runden 3–5)', nach.slice(2), ['-', '-', '-']);
+  gleich('Befund 1: Inhaltsbytes der Blöcke erhalten', [src.split(LZ).length - 1, src.split(p(30, 'A1')).length - 1, src.split(p(20, 'A2')).length - 1], [1, 1, 1]);
+  /* ein überzähliger Kopf-Block (nicht die Kopie der Vorlage) hält die Werkzeug-Seite am Leben, auch ohne Fluss */
+  var Sc = datei([
+    seite('k1', 200, [TH, band(10), p(30, 'A1'), F2]),
+    seite('k1b', 200, [TH, band(10), b('div', 'band', 10, 'B2'), F2], ' data-lw-auto="1"')
+  ]);
+  gleich('Befund 1: zweites .band auf Werkzeug-Seite zählt als Inhalt', U.plane(miss(Sc)).filter(function (x) { return x.art === 'entferneSeite'; }), []);
+})();
+
+/* 19 Befund 2: wende mit Stelle q ausserhalb 1..a.el.length gibt { fehler } zurück, wirft nicht */
+(function () {
+  var a = Q.analysiere(S1), n = a.el.length, qs = [0, -1, n + 1, 99999, 1.5, NaN, null, 'x'];
+  var qOk = 0; a.el.forEach(function (e, i) { if (attr(e, 'data-m') === 'A1') qOk = i + 1; });
+  function versuche(name, schritt) {
+    var r; try { r = U.wende(a, [schritt]); } catch (e) { fehler++; console.log('FEHLER: ' + name + ': Ausnahme «' + e.message + '»'); return; }
+    pruefe(name + ' → { fehler }', r && typeof r === 'object' && typeof r.fehler === 'string');
+  }
+  qs.forEach(function (q) {
+    versuche('Befund 2: verschiebe q=' + q, { art: 'verschiebe', kinder: [qOk, q], von: 'k1', nach: 'k1b', wo: 'anfang' });
+    versuche('Befund 2: entferneSeite q=' + q, { art: 'entferneSeite', q: q, id: 'k1b' });
+    versuche('Befund 2: neueSeite vorlage=' + q, { art: 'neueSeite', id: 'k1c', vorlage: q, nach: 'k1b', platz: 10 });
+  });
+  pruefe('Befund 2: gültiger Plan liefert weiter einen Text', typeof U.wende(a, [{ art: 'verschiebe', kinder: [qOk], von: 'k1', nach: 'k1b', wo: 'anfang' }]) === 'string');
+  gleich('Befund 2: Quelle bleibt unverändert nach Fehler', a.src, S1);
+})();
+
 /* 16 Laufzeit (B1a): wende arbeitet in einem Zug (höchstens eine Analyse für die Nummern) und ist byte-gleich mit dem Stand vorher
    (ho-proben/umbruch-35g-vorher.js) – an allen Musterquellen oben und an Zufallsdossiers (feste Saat). */
 (function () {
@@ -461,6 +507,41 @@ pruefe('leere Seite: Einrückung wie die Nachbarn', /\n  <p class="ww-p" data-h=
   }
   gleich('alt = neu an ' + zn + ' Zufallsdossiers (' + zs + ' mit Umbruch, davon ' + befund17 + ' Fälle Befund 17 ohne Block hinter .faden2)', zg, zn);
   pruefe('Zufallsdossiers decken Umbruch ab', zs > zn / 2);
+
+  /* Befund 3: unrealistische Pläne (zufällige verschiebe/neueSeite/entferneSeite, auch doppelt und widersprüchlich), feste Saat.
+     Wo der alte Weg abbricht (Ausnahme), muss der neue auch abbrechen (Ausnahme oder { fehler }); sonst byte-gleich. */
+  var saat3 = 11; function z3() { saat3 = (saat3 * 16807) % 2147483647; return saat3 / 2147483647; }
+  function ri(n) { return Math.floor(z3() * n); }
+  function seite3(id, n, auto, enge) {
+    var s = '<section class="page" id="' + id + '"' + (auto ? ' data-lw-auto="1"' : '') + '>' + (enge ? '' : '\n  ') + '<div class="thumbs">t</div>' + (enge ? '' : '\n  ') + '<div class="band"><span class="ref">R</span></div>';
+    for (var i = 0; i < n; i++) s += (enge ? '' : '\n  ') + '<p class="ww-p">' + id + '-' + i + '</p>';
+    return s + (enge ? '' : '\n  ') + '<div class="faden2">f</div>' + (enge ? '' : '\n') + '</section>';
+  }
+  function doc3(enge) {
+    var ss = [], k = 2 + ri(3);
+    for (var i = 0; i < k; i++) ss.push(seite3('s' + i, 1 + ri(4), z3() < 0.3, enge));
+    return '<!DOCTYPE html>\n<html><head><title>x</title></head><body>\n' + ss.join(enge ? '' : '\n') + '\n</body></html>\n';
+  }
+  function versuch(f, an, plan) { try { var r = f(an, kopie(plan)); return (r && typeof r === 'object') ? { stopp: r.fehler } : { text: r }; } catch (e) { return { stopp: e.message }; } }
+  var nPlan = 600, nAbbruch = 0, nGleich = 0, schlecht = [];
+  for (var t3 = 0; t3 < nPlan; t3++) {
+    var src3 = doc3(t3 % 4 === 3), a3 = echt(src3), qs3 = [], ids3 = [], alle3 = [];
+    a3.el.forEach(function (n, i) { alle3.push(i + 1); if (n.tagName === 'section') { qs3.push(i + 1); ids3.push(attr(n, 'id')); } });
+    var plan3 = [], m3 = 1 + ri(4);
+    for (var j3 = 0; j3 < m3; j3++) {
+      var w3 = z3();
+      if (w3 < 0.6) { var ks = []; for (var c3 = 1 + ri(2); c3 > 0; c3--) ks.push(alle3[ri(alle3.length)]); plan3.push({ art: 'verschiebe', kinder: ks, von: ids3[ri(ids3.length)], nach: ids3[ri(ids3.length)], wo: z3() < 0.5 ? 'anfang' : 'ende' }); }
+      else if (w3 < 0.8) plan3.push({ art: 'neueSeite', id: 'n' + j3, vorlage: qs3[ri(qs3.length)], nach: ids3[ri(ids3.length)], platz: 100 });
+      else plan3.push({ art: 'entferneSeite', q: z3() < 0.7 ? qs3[ri(qs3.length)] : alle3[ri(alle3.length)], id: 'x' });
+    }
+    var ra = versuch(V.wende.bind(V), QV.analysiere(src3), plan3), rn = versuch(U.wende.bind(U), Q.analysiere(src3), plan3);
+    if (ra.stopp !== undefined) { nAbbruch++; if (rn.stopp === undefined) schlecht.push({ t: t3, alt: ra.stopp, plan: plan3 }); }
+    else if (rn.text !== ra.text) schlecht.push({ t: t3, alt: 'Text', neu: rn.stopp || 'anderer Text', plan: plan3 });
+    else nGleich++;
+  }
+  if (schlecht.length) console.log('  Abweichungen Zufallsvergleich (erste 3): ' + JSON.stringify(schlecht.slice(0, 3)));
+  gleich('Befund 3: alt/neu an ' + nPlan + ' unrealistischen Plänen gleich (alt bricht ab: ' + nAbbruch + ', beide Text und gleich: ' + nGleich + ')', schlecht.length, 0);
+  pruefe('Befund 3: der Zufallsvergleich deckt Abbrüche und Ergebnisse ab', nAbbruch > 20 && nGleich > 100);
 })();
 
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');

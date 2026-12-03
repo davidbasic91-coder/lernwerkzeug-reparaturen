@@ -512,6 +512,9 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     e19.O.wegnehmen();
   }
 
+  /* 35g gibt bei ungültiger Stelle { fehler: 'stelle' } zurück (B3, Befund 2): verständlicher Text statt «Das ging nicht.» */
+  pruefe('Fehlertext für stelle', /Umbruch/.test(O.fehlerText({ fehler: 'stelle' })));
+
   /* D12 (Leitung 14:50): Knopf «PDF mit Feldern» in der Kopfleiste (das Band liegt unter der Hülle) */
   {
     function knopfPdf(e) { return e.O.offen() && e.O.huelle().querySelector('[data-ho="pdf"]'); }

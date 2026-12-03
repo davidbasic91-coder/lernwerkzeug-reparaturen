@@ -84,17 +84,21 @@
   };
 
   function meldung(typ, text, seite) { var m = { art: 'meldung', typ: typ, text: text }; if (seite) m.seite = seite; return m; }
-  function zustand(s) {
-    var r = U.rollen(s.kinder), kopf = [], schluss = [];
-    s.kinder.forEach(function (b, i) { if (r[i] === 'kopf') kopf.push(b); if (r[i] === 'schluss') schluss.push(b); });
-    return { s: s, id: s.id, q: s.q, auto: !!s.auto, neu: false, platz: +s.platz || 0, rollen: r,
-      kopfH: summe(kopf), schlussH: summe(schluss), schlussN: schluss.length, gruppen: U.gruppen(s.kinder, r) };
-  }
-  function benutzt(z) { var h = z.schlussH; z.gruppen.forEach(function (g) { h += g.h; }); return h; }
-  function kopfVorlage(s) {   // was die neue Seite vom Kopf übernimmt: .band, sonst .kopf
-    var r = U.rollen(s.kinder), kopf = s.kinder.filter(function (b, i) { return r[i] === 'kopf'; });
+  function kopfWahl(bloecke, rollen) {   // der Kopf-Block, den neueSeite kopiert (bei neueSeiteHtml gleich gewählt): .band, sonst .kopf
+    var kopf = bloecke.filter(function (b, i) { return rollen[i] === 'kopf'; });
     return kopf.filter(function (b) { return hat(b, ['band']); })[0] || kopf.filter(function (b) { return hat(b, ['kopf']); })[0] || null;
   }
+  function zustand(s) {
+    var r = U.rollen(s.kinder), kopf = [], schluss = [], wahl = kopfWahl(s.kinder, r), fremd = 0;
+    s.kinder.forEach(function (b, i) {
+      if (r[i] === 'kopf') { kopf.push(b); if (b !== wahl) fremd++; }   // fremd: Kopf-Block, den neueSeite nicht kopiert hätte (z. B. gewanderter lzbar): ist Inhalt, nie entfernen
+      if (r[i] === 'schluss') schluss.push(b);
+    });
+    return { s: s, id: s.id, q: s.q, auto: !!s.auto, neu: false, platz: +s.platz || 0, rollen: r,
+      kopfH: summe(kopf), schlussH: summe(schluss), schlussN: schluss.length, fremdN: fremd, gruppen: U.gruppen(s.kinder, r) };
+  }
+  function benutzt(z) { var h = z.schlussH; z.gruppen.forEach(function (g) { h += g.h; }); return h; }
+  function kopfVorlage(s) { return kopfWahl(s.kinder, U.rollen(s.kinder)); }   // was die neue Seite vom Kopf übernimmt
 
   /* simuliere: wie plane, liefert zusätzlich die Messung nach dem Umbruch (gleiche Höhen, neue Seiten geschätzt) */
   U.simuliere = function (m) {
@@ -127,7 +131,7 @@
           if (benutzt(z) + Z[n].gruppen[0].h <= z.platz + TOL) z.gruppen.push(Z[n].gruppen.shift()); else break;
         }
       }
-      var bleibt = Z.filter(function (z) { return !(z.auto && !z.gruppen.length && !z.schlussN); });
+      var bleibt = Z.filter(function (z) { return !(z.auto && !z.gruppen.length && !z.schlussN && !z.fremdN); });
       Z.forEach(function (z) { if (bleibt.indexOf(z) < 0 && !z.neu) weg.push(z); });
       return { kette: k, Z: bleibt, alt: Z, geaendert: bleibt.length !== vorher };
     });
@@ -305,10 +309,16 @@
   function inEinemZug(a, auftraege) {
     var q = Q(), st = {}, i;
     for (i = 0; i < a.el.length; i++) if (!(ort(a.el[i]).startOffset in st)) st[ort(a.el[i]).startOffset] = i + 1;
+    var entfernt = [], eingefuegt = [], unklar = false;   // schon abgearbeitete Aufträge (Reihenfolge wie beim schrittweisen Weg), für die Prüfung der Stelle
     var teile = auftraege.map(function (t) {
       var qq = st[t.start]; if (!qq) throw new Error('Stelle bei ' + t.start + ' nicht gefunden');
       var n = a.el[qq - 1], L = ort(n), s0 = L.startOffset, e0 = s0 + text(q.ausschnitt(a, qq)).length;
-      if (t.art === 'weg') return { s: s0, e: e0, html: '' };
+      /* Der schrittweise Weg fand die Stelle nur, solange dort noch ein Element beginnt. Ist sie schon entfernt oder verdrängt
+         (Block doppelt entfernt, Einfügen an eine entfernte Stelle), ist der Plan inkonsistent: dann nicht still weiterbauen, sondern
+         zum schrittweisen Weg zurück (null), der genau wie früher abbricht (oder, wenn dort zufällig ein Nachbar an die Stelle rückt, gleich baut). */
+      if (entfernt.some(function (w) { return w.s <= t.start && t.start < w.e; }) ||
+          eingefuegt.some(function (x) { return x.at === t.start && x.html.charAt(0) !== '<'; })) unklar = true;
+      if (t.art === 'weg') { entfernt.push({ s: s0, e: e0 }); return { s: s0, e: e0, html: '' }; }
       var at;
       if (t.wo === 'vor') at = s0;
       else if (t.wo === 'nach') at = e0;
@@ -316,8 +326,10 @@
         if (L.endTag) at = L.endTag.startOffset;
         else { var r0 = L.startTag.endOffset; at = e0 - ((/[\t\n\f\r ]*$/.exec(a.src.slice(r0, e0)) || [''])[0].length); }
       }
+      eingefuegt.push({ at: at, html: t.html });
       return { s: at, e: at, html: t.html };
     });
+    if (unklar) return null;
     var wegB = teile.filter(function (x) { return x.e > x.s; });
     teile = teile.filter(function (x) {
       return !wegB.some(function (w) {
@@ -387,10 +399,22 @@
     return stuecke.reverse().join('');
   }
 
+  /* Alle Stellen q der Schritte prüfen, bevor etwas gebaut wird: ganze Zahl in 1..Anzahl Elemente, sonst { fehler: 'stelle' } */
+  function pruefeStellen(analyse, schritte) {
+    var n = (analyse.el || []).length, schlecht = null;
+    function ok(q) { return typeof q === 'number' && isFinite(q) && Math.floor(q) === q && q >= 1 && q <= n; }
+    schritte.forEach(function (x) {
+      var qs = x.art === 'verschiebe' ? (x.kinder || []) : x.art === 'entferneSeite' ? [x.q] : x.art === 'neueSeite' ? [x.vorlage] : [];
+      qs.forEach(function (q) { if (!schlecht && !ok(q)) schlecht = { fehler: 'stelle', art: x.art, q: q, text: 'Stelle ' + q + ' gibt es in der Datei nicht (1 bis ' + n + ').' }; });
+    });
+    return schlecht;
+  }
+
   U.wende = function (analyse, schritte) {
     var s = (schritte || []).filter(function (x) { return x.art === 'verschiebe' || x.art === 'neueSeite' || x.art === 'entferneSeite'; });
     var num = (schritte || []).filter(function (x) { return x.art === 'nummern'; })[0];
     if (!s.length && !num) return analyse.src;
+    var schlecht = pruefeStellen(analyse, s); if (schlecht) return schlecht;
     var src = s.length ? phaseStruktur(analyse, s) : analyse.src;   // phaseStruktur liefert den neuen Quelltext
     if (!num) return src;
     return phaseNummern(src === analyse.src ? analyse : Q().analysiere(src), num);
