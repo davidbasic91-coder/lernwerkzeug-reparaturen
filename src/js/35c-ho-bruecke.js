@@ -21,7 +21,8 @@
      · ruhe {q} (1 s ohne Tippen) · fertig {q, grund} · aufbau {q} (Aufbau im Element geändert) · taste {taste: z|y|s|p, shift}
      · tastenweg {q, anzahl} (nach Doppelklick aufgehaltene Tasten nicht übernommen; das Werkzeug zeigt «Eingabe nicht übernommen.»)
      · drucke · weg (pagehide: neu laden/wegnavigieren) · link {href} · rolle {y} · messung {seiten, schriftFehlt} (Kinder mit lage = position) · gewendet {ok, nr} · treffer {q, nrn}
-   Werkzeug -> Rahmen: markiere {q|0, rollen} · bearbeite {q, texte[]} · beende · messe · wende {was: attr|style|texte, nr, …} · regeln {q, liste}
+     · auswahl {q, i0, o0, i1, o1, anzahl, texte, ausrichtung, grund?, antwort?} (nacht-band; taste auch b|i|u|k)
+   Werkzeug -> Rahmen: markiere {q|0, rollen} · bearbeite {q, texte[]} · beende · messe · wende {was: attr|style|texte, nr, …} · regeln {q, liste} · frageauswahl (nacht-band)
 
    Im Rahmen gilt dieselbe Textknoten-Regel wie in LW.hoQuelle: alle Textknoten im Teilbaum, ohne Inhalt von script, style, template.
    Bearbeiten nur, wenn die Kennung genau einmal im DOM steht (sonst «Kopie», M3, K2) und die Texte im DOM genau denen der Quelle entsprechen
@@ -442,6 +443,13 @@
     D.addEventListener('keydown', function (e) {
       if (!e.isTrusted) return;
       var mod = e.metaKey || e.ctrlKey, k = String(e.key || '').toLowerCase();
+      if (mod && !e.altKey && !e.shiftKey && (k === 'b' || k === 'i' || k === 'u' || k === 'k') && !inFeld(e.target)) {   // nacht-band (B6): Formate ans Werkzeug, Auswahl zuerst
+        e.preventDefault(); e.stopPropagation();
+        if (bearb) flush();
+        meldeAuswahl(true);
+        sende({ art: 'taste', taste: k, shift: false });
+        return;
+      }
       if (mod && !e.altKey && (k === 's' || k === 'p' || ((k === 'z' || k === 'y') && !inFeld(e.target)))) {
         e.preventDefault(); e.stopPropagation();
         if (bearb && (k === 'z' || k === 'y')) beende('taste'); else if (bearb) flush();
@@ -557,6 +565,43 @@
       rollZeit = setTimeout(function () { rollZeit = 0; sende({ art: 'rolle', y: Math.round(W.pageYOffset) }); }, 300);
     }, true);
     W.addEventListener('resize', function () { zeigeMarke(bearb ? bearb.n : gewaehlt); });
+    /* nacht-band (B1): Textauswahl melden. q = gestempeltes Element um die Auswahl, i/o = Textknoten (Regel wie texte) und DOM-Offset von
+       erstem und letztem nicht leeren Stück; texte = Werte der Knoten i0…i1, anzahl = Zahl aller Textknoten in q (Gegenprobe K1 im Werkzeug);
+       ausrichtung = berechnetes text-align am Start. Kopie (Kennung mehrfach): grund kopie. Gesendet bei selectionchange (entprellt, nur bei
+       Änderung) und als Antwort auf frageauswahl (dann zuerst flush). */
+    var auswahlZeit = 0, auswahlLetzt = '';
+    function auswahlInfo() {
+      var sl = W.getSelection();
+      if (!sl || !sl.rangeCount || sl.isCollapsed) return { art: 'auswahl', q: 0 };
+      var r = sl.getRangeAt(0), n = gestempelt(r.commonAncestorContainer);
+      if (!n || !D.documentElement.contains(n)) return { art: 'auswahl', q: 0 };
+      var q = qVon(n);
+      if (alle(q).length !== 1) return { art: 'auswahl', q: q, grund: 'kopie' };
+      var tk = texte(n, []), i0 = -1, o0 = 0, i1 = -1, o1 = 0, k, t, s, e;
+      for (k = 0; k < tk.length; k++) {
+        t = tk[k];
+        if (!r.intersectsNode(t)) continue;
+        s = t === r.startContainer ? r.startOffset : 0; e = t === r.endContainer ? r.endOffset : t.data.length;
+        if (e <= s) continue;
+        if (i0 < 0) { i0 = k; o0 = s; }
+        i1 = k; o1 = e;
+      }
+      if (i0 < 0) return { art: 'auswahl', q: q, grund: 'leer' };
+      var aus = '';
+      try { var p0 = tk[i0].parentNode; aus = String(W.getComputedStyle(p0).textAlign || ''); } catch (x) { aus = ''; }
+      return { art: 'auswahl', q: q, i0: i0, o0: o0, i1: i1, o1: o1, anzahl: tk.length, texte: tk.slice(i0, i1 + 1).map(function (x) { return x.data; }), ausrichtung: aus };
+    }
+    function meldeAuswahl(antwort) {
+      var m = auswahlInfo(), z = JSON.stringify(m);
+      if (!antwort && z === auswahlLetzt) return;
+      auswahlLetzt = z;
+      if (antwort) m.antwort = true;
+      sende(m);
+    }
+    D.addEventListener('selectionchange', function () {
+      if (auswahlZeit) clearTimeout(auswahlZeit);
+      auswahlZeit = setTimeout(function () { auswahlZeit = 0; meldeAuswahl(false); }, 120);
+    });
     W.addEventListener('pagehide', function () { if (bearb) flush(); sende({ art: 'weg' }); });   // A3-5: Dokument geht (neu laden, wegnavigieren): offene Änderung zuerst, dann weg
     W.addEventListener('load', function () {
       function fertig() {
@@ -653,6 +698,7 @@
       else if (m.art === 'messe') messe();
       else if (m.art === 'wende') wende(m);
       else if (m.art === 'regeln') regeln(m);
+      else if (m.art === 'frageauswahl') { if (bearb) flush(); meldeAuswahl(true); }   // nacht-band
       else if (m.art === 'puls') sende({ art: 'puls' });   // Herzschlag: das Werkzeug merkt so, ob dieses Dokument noch lebt (Nr. 12)
     };
   }
@@ -703,7 +749,7 @@
   /* ---------- Prüfen jeder Botschaft (K3) ---------- */
   var LAGEN = { static: 1, relative: 1, absolute: 1, fixed: 1, sticky: 1 };
   function eigen(t, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(t, k); }   // A6/A7: nur eigene Schlüssel (kein constructor, toString, __proto__)
-  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1 };
+  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1, b: 1, i: 1, u: 1, k: 1 };   // b, i, u, k: nacht-band
   var MAX_TEXT = 200000, MAX_KNOTEN = 20000, MAX_SUMME = 2000000;
   function ganz(x, lo, hi) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi; }
   function zahl(x) { return typeof x === 'number' && isFinite(x); }
@@ -761,6 +807,17 @@
         return mitQ({ art: 'texte', liste: liste });
       }
       case 'taste': return eigen(TASTEN, m.taste) ? { art: 'taste', taste: m.taste, shift: wahr(m.shift) } : null;
+      case 'auswahl': {   // nacht-band (B1)
+        if (!ganz(q, 0, n)) return null;
+        if (q === 0) return { art: 'auswahl', q: 0, antwort: wahr(m.antwort) };
+        if (m.grund === 'kopie' || m.grund === 'leer') return { art: 'auswahl', q: q, grund: m.grund, antwort: wahr(m.antwort) };
+        if (!ganz(m.i0, 0, 1e6) || !ganz(m.i1, m.i0, 1e6) || !ganz(m.o0, 0, 1e7) || !ganz(m.o1, 0, 1e7) || !ganz(m.anzahl, m.i1 + 1, MAX_KNOTEN)) return null;
+        if (!Array.isArray(m.texte) || m.texte.length !== m.i1 - m.i0 + 1) return null;
+        var at = [], as = 0;
+        for (var ja = 0; ja < m.texte.length; ja++) { if (typeof m.texte[ja] !== 'string' || m.texte[ja].length > MAX_TEXT) return null; as += m.texte[ja].length; if (as > MAX_SUMME) return null; at.push(m.texte[ja]); }
+        return { art: 'auswahl', q: q, i0: m.i0, o0: m.o0, i1: m.i1, o1: m.o1, anzahl: m.anzahl, texte: at,
+          ausrichtung: /^[a-z-]{0,20}$/.test(String(m.ausrichtung || '')) ? String(m.ausrichtung || '') : '', antwort: wahr(m.antwort) };
+      }
       case 'drucke': return { art: 'drucke' };
       case 'puls': return { art: 'puls' };
       case 'weg': return { art: 'weg' };
@@ -797,7 +854,7 @@
        – hoch (5000): alle übrigen, echte Botschaften der Brücke (z. B. ein Text je Knoten beim Löschen über viele Knoten).
      Verbindung tot (Nr. 12): zweites load des Rahmens nach dem Port (neu geladen/wegnavigiert) oder keine Antwort auf den Herzschlag
      (o.puls ms, Standard 2000; tot nach AUSFALL = 10 Takten ohne Antwort, also ~20 s: ein Skript der Datei, das den Rahmen kurz blockiert (grosse Rechnung, Layout), ist kein Verlust – bei 3 Takten (~6 s) wäre ein lebendes Dokument getötet und sein Port geschlossen worden) -> verloren('neu-geladen'|'keine-antwort'); verbunden() ist dann false. */
-  var STRENG = { drucke: 1, rolle: 1 }, GRENZE_STRENG = 50, GRENZE_HOCH = 5000, AUSFALL = 10;
+  var STRENG = { drucke: 1, rolle: 1, auswahl: 1 }, GRENZE_STRENG = 50, GRENZE_HOCH = 5000, AUSFALL = 10;
   B.verbinde = function (frame, o) {
     var port = null, aus = false, tot = false, fenster = 0, zStreng = 0, zHoch = 0, loads = 0, uhr = null, offen = false, fehlt = 0;
     function anzahl() { return typeof o.anzahl === 'function' ? o.anzahl() : o.anzahl; }
