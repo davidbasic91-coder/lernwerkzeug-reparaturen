@@ -26,6 +26,8 @@ if [ "$1" != "--ohne-bau" ]; then lauf "bau (sh pruefen.sh)" sh pruefen.sh; fi
 for t in material-bau/werkzeug/test-*.js; do
   lauf "$(basename "$t" .js)" node "$t"
 done
+# Task 7.1: Dialog beim Öffnen einer HTML-Datei im echten Chrome (CDP, kein playwright); test-ho-umbruch-echt.js läuft schon über die Schleife oben
+lauf "browser-ho (Dialog HTML-Datei)" node werkzeuge/q01/browser-ho.js
 lauf "invarianten selbsttest" node werkzeuge/gold/invarianten.js selbsttest
 lauf "gold SHA256SUMS" sh -c 'cd werkzeuge/gold && if command -v sha256sum >/dev/null 2>&1; then sha256sum -c SHA256SUMS; else shasum -a 256 -c SHA256SUMS; fi'
 lauf "rundgang-liste = REIHENFOLGE.json" node werkzeuge/q01/liste-pruefen.js

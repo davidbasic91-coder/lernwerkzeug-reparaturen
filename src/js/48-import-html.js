@@ -723,28 +723,32 @@
         var bytes = new Uint8Array(ab); pruefeKopf(bytes);
         var info = {}, text = H.dekodiere(bytes, info);
         /* D2 (David 03.12.2026): bei jeder HTML-Datei fragen, «Original bearbeiten» empfohlen. D3: «Original 1:1» ist nicht mehr im Dialog
-           (bestehende Dokumente dieser Art öffnen weiter). M27: der Hauptknopf wird beim Anlegen bestimmt, nicht über eine feste Stelle. */
+           (bestehende Dokumente dieser Art öffnen weiter). M27: der Hauptknopf wird nach Name bestimmt, nicht über eine feste Stelle (Task 7.1). */
         var istLp = LW.htmlDossier && LW.htmlDossier.istLernpfad(text);
         var kannBearbeitbar = !!(istLp && LW.lpImport && LW.lernpfad && LW.lpZeichner);
         var kannFrei = !!(istLp && LW.lpFrei && LW.lpFrei.uebernimm);
         var kannOriginal = !!(LW.hoOriginal && LW.hoOriginal.ausText);
-        var wahl = istLp || kannOriginal ? new Promise(function (ok) {
-          var g = false, knoepfe = [{ text: 'Abbrechen', art: 'ghost' }];
-          function k(text, wert) { knoepfe.push({ text: text, art: 'ghost', id: wert, aktion: function () { g = true; ok(wert); } }); }
+        var wahl = new Promise(function (ok) {
+          var g = false, knoepfe = [{ text: 'Abbrechen', art: 'ghost' }], haupt = null, rueckfall = null;
+          function k(text, wert, empfohlen) {
+            var kn = { text: text, art: 'ghost', id: wert, aktion: function () { g = true; ok(wert); } };
+            knoepfe.push(kn);
+            if (empfohlen) haupt = kn; else rueckfall = kn;   // Hauptknopf nach Name, nicht nach Stelle (M27); ohne «Original bearbeiten» der zuletzt angelegte andere
+          }
           k('In Bausteine umwandeln', 'bausteine');
           if (kannBearbeitbar) k('Bearbeitbar übernehmen', 'bearbeitbar');
           if (kannFrei) k('Frei gestalten', 'frei');
-          if (kannOriginal) k('Original bearbeiten', 'htmloriginal');
-          knoepfe[knoepfe.length - 1].art = 'haupt';   // empfohlen: Original bearbeiten (sonst wie bisher Frei gestalten bzw. Bearbeitbar übernehmen)
+          if (kannOriginal) k('Original bearbeiten', 'htmloriginal', true);
+          (haupt || rueckfall).art = 'haupt';
           ui.dialog({ titel: istLp ? 'Lernpfad-Dossier übernehmen' : 'HTML-Datei übernehmen', breite: 560, inhalt: el('div', { class: 'lw-feldgruppe' }, [
             el('p', { text: 'Wie soll die Datei ins Basic Skills Studio kommen?' }),
-            kannOriginal ? el('p', { class: 'lw-text-leise', text: '«Original bearbeiten» (empfohlen): Die Datei bleibt, wie sie ist, auch mit ihrem eigenen Skript. Du änderst Text, Elemente und Stil-Regeln direkt in der Ansicht; gespeichert wird nur, was du geändert hast.' }) : null,
+            kannOriginal ? el('p', { class: 'lw-text-leise', text: '«Original bearbeiten» (empfohlen): Die Datei bleibt, wie sie ist, mit Aussehen und eigenem Skript. Du änderst Text, Elemente und Stil-Regeln direkt auf der Seite; gespeichert wird nur, was du geändert hast.' }) : null,
             kannFrei ? el('p', { class: 'lw-text-leise', text: '«Frei gestalten»: Jedes Element des Dossiers wird ein eigener Rahmen. Du kannst alles einzeln verschieben, vergrössern, umfärben und umschriften, wie in InDesign. Das Übernehmen dauert bei vielen Seiten einen Moment.' }) : null,
             kannBearbeitbar ? el('p', { class: 'lw-text-leise', text: '«Bearbeitbar übernehmen»: Das Dossier sieht aus wie im Original und lässt sich bearbeiten: Text direkt auf der Seite, Seiten und Bausteine, Prüfregeln und Exporte.' }) : null,
             el('p', { class: 'lw-text-leise', text: '«In Bausteine umwandeln»: Alles wird bearbeitbar wie ein eigenes Dokument, mit allen Exporten. Die Gestaltung der Datei geht dabei verloren.' }),
             info.zeichensatz === 'windows-1252' ? el('p', { class: 'lw-text-leise', text: 'Achtung: Die Datei ist nicht UTF-8 (wahrscheinlich windows-1252). Beim Speichern wird sie UTF-8; Umlaute und Sonderzeichen bitte prüfen.' }) : null].filter(Boolean)),
             knoepfe: knoepfe, beimSchliessen: function () { if (!g) ok(null); } });
-        }) : Promise.resolve('bausteine');
+        });
         return wahl.then(function (w) {
           if (!w) return null;
           start();
