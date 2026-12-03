@@ -125,16 +125,23 @@ function betroffen(plan) { var o = {}; plan.forEach(function (x) { if (x.art ===
 function kaskade(ziel, art) {
   var kand = art === 'neue' ? einzel.map(function (e) { return e.i; }) : kettenB.filter(function (k) { return k.seiten.length > 1; }).map(function (k) { return k.seiten[0]; });
   var best = null;
-  kand.forEach(function (i) {
-    var s = M0[i], gi = U.gruppen(s.kinder), raw0 = rawRaum(s), voll = benutztSeite(s), basis = raw0 - (s.platz - voll);
-    /* Raum so wählen, dass nur noch ein Teil der Gruppen passt: von vielen Seiten zu wenigen suchen */
+  /* Suche am Modell (plane kostet ~2 ms): platz der Seite i im Modell verkleinern; data-raum ändert platz um denselben Betrag.
+     Erst der gefundene Fall wird als Quelle gebaut und dort nachgeprüft (betroffen === ziel), sonst nächster Kandidat. */
+  function planeMit(i, platz) {
+    var m = { seiten: M0.map(function (s, k) { if (k !== i) return s; var c = {}; for (var x in s) c[x] = s[x]; c.platz = platz; c.ueberlauf = true; return c; }), ids: basisM.ids, verteilt: basisM.verteilt };
+    return U.plane(m);
+  }
+  kand.some(function (i) {
+    var s = M0[i], raw0 = rawRaum(s), voll = benutztSeite(s);
     for (var teil = Math.round(voll * 0.9); teil > 20; teil = Math.round(teil * 0.9)) {
-      var neuRaum = raw0 - s.platz + teil; if (neuRaum <= 0) break;
-      var src = setzeRaum(SRC, basisA, (function () { var o = {}; o[i] = neuRaum; return o; })());
-      var pl = planeAus(src), b = betroffen(pl).length;
-      if (b === ziel && (!best || strukturell(pl).length < best.n)) { best = { src: src, plan: pl, n: strukturell(pl).length, seite: s.id, betroffen: betroffen(pl) }; break; }
+      var pm = planeMit(i, teil), b = betroffen(pm).length;
       if (b > ziel) break;
+      if (b !== ziel) continue;
+      var src = setzeRaum(SRC, basisA, (function () { var o = {}; o[i] = raw0 - s.platz + teil; return o; })());
+      var pl = planeAus(src);
+      if (betroffen(pl).length === ziel) { best = { src: src, plan: pl, n: strukturell(pl).length, seite: s.id, betroffen: betroffen(pl) }; return true; }
     }
+    return false;
   });
   return best;
 }
@@ -212,7 +219,10 @@ function wendeLauf(name, fall, beschr) {
 });
 if (will('kaskade')) {
   wendeLauf('wende Kaskade, 5 neue Seiten (Einzelseite)', kaskade(5, 'neue'), 'Einzelseite überläuft so, dass 5 Folgeseiten entstehen');
-  wendeLauf('wende Kaskade, 5 Folgeseiten (Kette)', kaskade(5, 'kette'), 'erste Seite einer Kette überläuft, 5 Folgeseiten betroffen');
+  /* Kette: längste Kette in gross-155 hat 4 Seiten; mehr als 4 betroffene Seiten sind dort nicht erreichbar (gemessen, Suche am Modell). */
+  var k5 = kaskade(5, 'kette');
+  if (k5) wendeLauf('wende Kaskade, 5 Folgeseiten (Kette)', k5, 'erste Seite einer Kette überläuft, 5 Folgeseiten betroffen');
+  else wendeLauf('wende Kaskade, 4 Folgeseiten (Kette, längste im Dossier)', kaskade(4, 'kette'), 'erste Seite einer 4er-Kette überläuft, 4 Seiten betroffen');
 }
 
 if (JSON_AUS) console.log(JSON.stringify(erg, null, 1));
