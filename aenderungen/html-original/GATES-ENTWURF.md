@@ -1,6 +1,6 @@
 # Abnahme «HTML-Original bearbeiten»: drei Gates für David
 
-Stand 03.12.2026, dritte Fassung (gegen `origin/html-original` 1b81e33 geprüft). Alle Knopfnamen und Meldungen sind aus dem Code gelesen, nicht am laufenden Werkzeug gemessen. Wo etwas im Code fehlt oder unklar ist, steht «[fehlt im Code: …]» oder «[ungeprüft: …]».
+Stand 03.12.2026, vierte Fassung (gegen den Prüfzweig ho-l-int3 = html-original + ho-a4 9597d4d + ho-b4 3484012 geprüft; A5 und der Rest von B3 fehlen noch, die betroffenen Stellen sind mit [nach A5] bzw. [nach B3] markiert). Alle Knopfnamen und Meldungen sind aus dem Code gelesen, nicht am laufenden Werkzeug gemessen. Wo etwas im Code fehlt oder unklar ist, steht «[fehlt im Code: …]» oder «[ungeprüft: …]».
 
 ## Vorbereitung (einmal, 3 Minuten)
 
@@ -24,9 +24,11 @@ Zeit: etwa 25 Minuten. Ort: Lernwerkzeug im Browser oder Artifact.
    Bei anderen Bauarten heisst der Knopf «Überlauf prüfen» (Lösungsdatei, feste Seiten) oder fehlt (Datei ohne Seiten). LS 2.08 sollte «Umbruch prüfen» zeigen. Wenn nicht: Bildschirmfoto.
    Prüfe: Sieht die Ansicht aus wie das Original im Browser (Schrift, Farben, Daumenregister, Fusszeile, Bilder)? Blättere zu Seite 1 und Seite 13 und vergleiche.
    Weicht die Seitenzahl von 37 ab oder fehlt ein Knopf: Bildschirmfoto.
-4. Ändere Text: Doppelklicke in der Ansicht in einen normalen Absatz, tippe ein Wort dazu (zum Beispiel «TESTWORT») und drücke **Esc** (Enter geht auch). Der Text bleibt, in der Kopfleiste steht «Ungespeicherte Änderungen».
+4. Ändere Text: Doppelklicke in der Ansicht in einen normalen Absatz, tippe **sofort** ein Wort dazu (zum Beispiel «TESTWORT») und drücke **Esc** (Enter geht auch). Der Text bleibt, in der Kopfleiste steht «Ungespeicherte Änderungen». Prüfe dabei: Das allererste Tippen nach dem Öffnen kommt an (das war ein Fehler, [nach A5] behoben), und ein Zeichen mit der Option-Taste (zum Beispiel «@» mit ⌥G) erscheint auch. Die Ansicht springt nicht an den Anfang der Datei [nach B3, Zusatz 11].
+4b. Mehrere Absätze auf einmal: Doppelklicke in einen Absatz mit **fett** oder *kursiv* gesetzten Wörtern, markiere mit der Maus vom einen bis zum anderen Wort und drücke die Löschtaste. Erwartet: Das Markierte ist weg, «Ungespeicherte Änderungen». Ein **Rückgängig** bringt alles in einem Schritt zurück.
 5. Warte etwa eine Sekunde, ohne etwas zu tun. Merke dir, ob eine Meldung «Umbruch angepasst.» erscheint (Umbruch beim Fertigstellen, D5). Wenn nichts erscheint, ist das in Ordnung, solange die Seite nicht überläuft. Notiere beides.
 6. Verlängere nun absichtlich einen Absatz auf einer vollen Seite um mehrere Sätze (Text kopieren und einfügen), dann **Esc**. Erwartet: Nach etwa einer Sekunde läuft der Umbruch von selbst, Meldung «Umbruch angepasst.», der überlaufende Block rutscht auf die nächste Seite. Klicke danach einmal **«Umbruch prüfen»**. Erwartet: «Kein Umbruch nötig.»
+   Der automatische Umbruch fasst nur Seiten an, die du gerade geändert hast (Entscheid David). Eine Seite, die schon im Original zu voll ist, bleibt, wie sie ist; dazu erscheint einmal der Hinweis «Seite «…» läuft schon im Original über (N px); sie bleibt unverändert.» Das ist richtig, kein Fehler. «Umbruch prüfen» von Hand fasst dagegen alle Seiten an.
    [fehlt im Code: Der Satz «Seitenzahlen in der Lösungsdatei prüfen.» aus der ersten Fassung steht nirgends im Code. Wenn er erscheint, ist das neu: Bildschirmfoto.]
 7. Klicke **Rückgängig** (oder ⌘Z). Erwartet: Meldung «Rückgängig: …» mit dem Namen des Schritts; Text und Umbruch gehen zusammen mit einem Schritt zurück; «TESTWORT» aus Schritt 4 bleibt, es steht weiter «Ungespeicherte Änderungen». Klicke **Wiederholen**. Erwartet: «Wiederholt: …», beides kommt zurück. Nochmals **Rückgängig**. (Gibt es nichts mehr zurückzunehmen, steht «Nichts mehr rückgängig zu machen.»; die Knöpfe sind dann grau.)
    Klicke noch einmal **Rückgängig** (Schritt 4 geht zurück). Erwartet: «TESTWORT» ist weg und in der Kopfleiste steht wieder **«Gespeichert»** (nicht «Ungespeicherte Änderungen»). Klicke **Wiederholen**: «TESTWORT» ist da, es steht «Ungespeicherte Änderungen». Weicht der Stand ab, notiere, bei welchem Klick.
@@ -46,7 +48,8 @@ Zeit: etwa 25 Minuten. Ort: Lernwerkzeug im Browser oder Artifact.
 |---|---|---|---|---|
 | 2 | Dialog «Original bearbeiten» ist der hervorgehobene Knopf | [ ] | [ ] | |
 | 3 | Ansicht sieht aus wie im Browser, Kopfleiste vollständig, «37 Seiten» | [ ] | [ ] | |
-| 4 | Text ändern klappt, «Ungespeicherte Änderungen» | [ ] | [ ] | |
+| 4 | Text ändern klappt, erstes Tippen und «@» kommen an, kein Sprung nach oben, «Ungespeicherte Änderungen» | [ ] | [ ] | |
+| 4b | Über fett/kursiv hinweg markieren und löschen, Rückgängig in einem Schritt | [ ] | [ ] | |
 | 6 | Umbruch beim Fertigstellen («Umbruch angepasst.»), «Umbruch prüfen» = «Kein Umbruch nötig.» | [ ] | [ ] | |
 | 7 | Rückgängig / Wiederholen (Text und Umbruch ein Schritt); ganz zurück = «Gespeichert» | [ ] | [ ] | |
 | 8 | Skript-Text wird abgelehnt mit Meldung | [ ] | [ ] | |
@@ -64,7 +67,7 @@ Zeit: etwa 25 Minuten. Ort: installierte Mac-App. Du brauchst `GATE3-LS208.html`
 
 1. Öffne das Lernwerkzeug in der Mac-App. Klicke **«HTML-Dossier übernehmen»**, wähle `GATE3-LS208.html`.
 2. Es erscheint der Dialog **«Lernpfad-Dossier übernehmen»** (bei jeder HTML-Datei kommt ein Dialog; «Original bearbeiten» ist der hervorgehobene Knopf). Klicke **«Original bearbeiten»**.
-3. Es erscheint die Meldung «Wähle «GATE3-LS208.html» jetzt noch einmal, damit «Speichern» die Datei am Ort ersetzen kann.» Dann öffnet sich der System-Dialog zur Dateiwahl. Wähle dieselbe Datei nochmals (D4). Erwartet: «HTML-Original geöffnet: GATE3-LS208.html». Wenn stattdessen «HTML-Original als Kopie im Werkzeug geöffnet: …» steht, ging die Dateiwahl nicht (oder du hast abgebrochen): Bildschirmfoto machen, nicht weitermachen. Steht «Die Datei ist nicht UTF-8. Sie wird als Kopie im Werkzeug geöffnet; die Datei am Ort bleibt unverändert.», ist die Datei nicht UTF-8: Bildschirmfoto.
+3. Es erscheint die Meldung «Wähle «GATE3-LS208.html» jetzt noch einmal, damit «Speichern» die Datei am Ort ersetzen kann.» Dann öffnet sich der System-Dialog zur Dateiwahl. Wähle dieselbe Datei nochmals (D4). Erwartet: «HTML-Original geöffnet: GATE3-LS208.html». Wenn stattdessen «HTML-Original als Kopie im Werkzeug geöffnet: …» steht, ging die Dateiwahl nicht (oder du hast abgebrochen): Bildschirmfoto machen, nicht weitermachen. Steht «Die Datei lässt sich nicht verlustfrei lesen (weder UTF-8 noch windows-1252). Sie wird als Kopie im Werkzeug geöffnet; die Datei am Ort bleibt unverändert.»: Bildschirmfoto.
 4. Ändere im Werkzeug einen Absatz (Doppelklick, «GATE3-TEST» einfügen, Esc). Warte eine Sekunde.
 5. Klicke in der Kopfleiste **«Speichern»** (oder ⌘S). Es kommt die Frage **«Originaldatei ersetzen?»**: ««Speichern» schreibt ab jetzt direkt in die Datei «…». Vorher legt das Werkzeug eine Sicherung an.» Die Knöpfe heissen «Abbrechen» und **«Ersetzen»**. Klicke «Ersetzen». Das ist die einmalige Bestätigung je Datei (D4). (Wählst du «Abbrechen», steht «Im Werkzeug gespeichert; die Originaldatei blieb unverändert.»: nur zum Ausprobieren, dann Gate neu starten.)
 6. Erwartet: Meldung «Gespeichert, auch in der Originaldatei.»
@@ -75,6 +78,8 @@ Zeit: etwa 25 Minuten. Ort: installierte Mac-App. Du brauchst `GATE3-LS208.html`
 11. Klicke im Werkzeug **Schliessen**. (Gibt es ungespeicherte Änderungen, speichert das Werkzeug dabei zuerst selbst; es fragt nicht nach Verwerfen.) Öffne die Datei erneut über **«HTML-Dossier übernehmen»** → Dialog → **«Original bearbeiten»** → System-Dialog (wieder dieselbe Datei wählen). Erwartet: Deine Änderungen stehen in der Ansicht.
 12. Zusatzprobe, wenn du magst: Öffne die Datei in einem Texteditor, ändere dort ein Zeichen, speichere. Ändere dann im Werkzeug etwas und klicke «Speichern». Erwartet: Eine Fehlermeldung, die den Satz «Die Datei wurde ausserhalb des Werkzeugs verändert. Gespeichert wurde nichts.» enthält (Schutz vor Überschreiben). [ungeprüft: Der Satz vor diesem Grund lautet laut Code «Die Datei liess sich nicht speichern.», der genaue Gesamtwortlaut hängt von der allgemeinen Fehlertext-Hilfe ab.] Nach diesem Schritt weicht die Datei auf der Platte vom Werkzeug ab: Für Schritt 13 öffne sie neu (wie in Schritt 11).
 13. Zusatzprobe Schreibschutz (`stat.mode`), wenn du magst: Schliesse das Werkzeug-Dokument (**Schliessen**) und öffne `GATE3-LS208.html` neu (wie in Schritt 11). Wähle im Finder die Datei → **Informationen** (⌘I) → **Freigabe & Zugriffsrechte** → bei deinem Benutzer **«Nur Lesen»**. Ändere im Werkzeug ein Wort und klicke **Speichern**. Erwartet: Eine Fehlermeldung mit dem Satz «Die Datei ist schreibgeschützt. Gespeichert wurde nichts. Hebe den Schutz im Finder auf (Informationen → Freigabe & Zugriffsrechte) oder speichere eine Kopie.» Öffne die Datei danach im Texteditor: Dein Wort darf **nicht** drin stehen. Kommt keine Meldung und steht das Wort drin, notiere das als Befund. [ungeprüft: Ob die App `stat.mode` liefert, steht im Code nur als «vermutet» (35e-ho-datei.js:116). Nimm nicht die Option «Gesperrt» im Informationsfenster: sie setzt ein anderes Merkmal als `mode`, ob das Werkzeug sie erkennt, ist ungeprüft.] Stelle die Rechte danach wieder auf «Lesen & Schreiben».
+
+14. Zusatzprobe windows-1252 (Entscheid David: solche Dateien bleiben windows-1252): Kopiere `GATE-w1252.html` (liegt im Repo unter `aenderungen/html-original/belege/`, die Leitung legt sie dir in «Gate-Kopien») und öffne sie wie in Schritt 1–3. Erwartet im Dialog: «Hinweis: Die Datei ist in windows-1252 gespeichert, nicht in UTF-8. «Original bearbeiten» speichert sie wieder als windows-1252. …». Ändere «Grüsse» in «Grüsse → Test» und speichere (⌘S, «Ersetzen»). Öffne die Datei in Safari: «Grüsse → Test» und «Fr. 20.– · €» sehen richtig aus (keine Zeichen wie «Ã¼»).
 
 ### Ankreuzliste Gate 3
 
@@ -90,6 +95,7 @@ Zeit: etwa 25 Minuten. Ort: installierte Mac-App. Du brauchst `GATE3-LS208.html`
 | 11 | Erneut öffnen: Änderungen sind da | [ ] | [ ] | |
 | 12 | Schutz bei ausserhalb geänderter Datei (optional) | [ ] | [ ] | |
 | 13 | Schreibschutz-Meldung bei «Nur Lesen», Datei unverändert (optional) | [ ] | [ ] | |
+| 14 | windows-1252-Datei: Hinweis im Dialog, nach Speichern in Safari Umlaute, «→», «€» richtig | [ ] | [ ] | |
 
 ---
 
@@ -133,6 +139,13 @@ Zeit: etwa 30 Minuten. Ort: installierte Mac-App, Google Chrome muss installiert
 3. Beides an die Leitung schicken, nicht selbst weiterprobieren und die Kopie nicht löschen (sie ist der Beleg). Das Original in `~/Desktop/BFS` bleibt unberührt.
 
 ---
+
+## Geändert in der vierten Fassung (int3)
+
+- Gate 2 Nr. 4: sofort tippen, Option-Zeichen, kein Sprung (A5, B3 Zusatz 11). Nr. 4b neu: Markieren über mehrere Knoten (Botschaft `texte`, 35c/35d, im Browser gemessen auf int3).
+- Gate 2 Nr. 6: Umbruch nur geänderte Seiten, Hinweistext aus ho-b4 35d:600.
+- Gate 3 Nr. 3: Wortlaut der Meldung aus 48-import-html.js (Leitung, int3). Nr. 14 neu: windows-1252 (35e kodiere, Dialogtext 48).
+- [nach B3] offen: Ob beim blossen Öffnen «Gespeichert.» erscheint (Probe int3), ist bei B in Abklärung.
 
 ## Geändert gegenüber dem Entwurf
 

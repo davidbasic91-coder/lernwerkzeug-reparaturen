@@ -749,7 +749,9 @@
             kannFrei ? el('p', { class: 'lw-text-leise', text: '«Frei gestalten»: Jedes Element des Dossiers wird ein eigener Rahmen. Du kannst alles einzeln verschieben, vergrössern, umfärben und umschriften, wie in InDesign. Das Übernehmen dauert bei vielen Seiten einen Moment.' }) : null,
             kannBearbeitbar ? el('p', { class: 'lw-text-leise', text: '«Bearbeitbar übernehmen»: Das Dossier sieht aus wie im Original und lässt sich bearbeiten: Text direkt auf der Seite, Seiten und Bausteine, Prüfregeln und Exporte.' }) : null,
             el('p', { class: 'lw-text-leise', text: '«In Bausteine umwandeln»: Alles wird bearbeitbar wie ein eigenes Dokument, mit allen Exporten. Die Gestaltung der Datei geht dabei verloren.' }),
-            info.zeichensatz === 'windows-1252' ? el('p', { class: 'lw-text-leise', text: 'Achtung: Die Datei ist nicht UTF-8 (wahrscheinlich windows-1252). Beim Speichern wird sie UTF-8; Umlaute und Sonderzeichen bitte prüfen.' }) : null].filter(Boolean)),
+            info.zeichensatz === 'windows-1252' ? el('p', { class: 'lw-text-leise', text: kannOriginal
+              ? 'Hinweis: Die Datei ist in windows-1252 gespeichert, nicht in UTF-8. «Original bearbeiten» speichert sie wieder als windows-1252. Zeichen, die es darin nicht gibt (z. B. «→»), werden als Zeichencode geschrieben (&#8594;); im Browser sehen sie gleich aus.'
+              : 'Hinweis: Die Datei ist nicht UTF-8 (wahrscheinlich windows-1252). Umlaute und Sonderzeichen nach dem Übernehmen bitte prüfen.' }) : null].filter(Boolean)),
             knoepfe: knoepfe, beimSchliessen: function () { if (!g) ok(null); } });
         });
         return wahl.then(function (w) {
@@ -763,7 +765,7 @@
               return alsKopie();
             }, function (e) {
               if (!e || e.code !== 'kein-utf8') throw e;   // Prüfliste Nr. 19: nicht UTF-8 → am Ort nicht (nichts verfälschen), aber als Kopie wie im Browser
-              ui.toast('Die Datei ist nicht UTF-8. Sie wird als Kopie im Werkzeug geöffnet; die Datei am Ort bleibt unverändert.', 'hinweis');
+              ui.toast('Die Datei lässt sich nicht verlustfrei lesen (weder UTF-8 noch windows-1252). Sie wird als Kopie im Werkzeug geöffnet; die Datei am Ort bleibt unverändert.', 'hinweis');
               return alsKopie();
             });
           }

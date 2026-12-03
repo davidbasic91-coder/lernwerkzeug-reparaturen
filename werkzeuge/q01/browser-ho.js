@@ -96,7 +96,7 @@ function waehleDatei(name, text, ohneOriginal) {
     'var ein = null, alt = HTMLInputElement.prototype.click; HTMLInputElement.prototype.click = function () { if (this.type === "file") { ein = this; return; } return alt.apply(this, arguments); };' +
     'LW.fuehreAus("import.html"); HTMLInputElement.prototype.click = alt;' +
     'if (!ein) return { fehler: "keine Dateieingabe" };' +
-    'var dt = new DataTransfer(); dt.items.add(new File([' + JSON.stringify(text) + '], ' + JSON.stringify(name) + ', { type: "text/html" })); ein.files = dt.files; ein.dispatchEvent(new Event("change"));' +
+    'var dt = new DataTransfer(); dt.items.add(new File([' + (Array.isArray(text) ? 'new Uint8Array(' + JSON.stringify(text) + ')' : JSON.stringify(text)) + '],' + JSON.stringify(name) + ', { type: "text/html" })); ein.files = dt.files; ein.dispatchEvent(new Event("change"));' +
     'var d = await warte(function () { return document.querySelector("#lw-dialoge .lw-dialog"); });' +
     'if (!d) return { dialog: false };' +
     'var kn = Array.prototype.map.call(d.querySelectorAll(".lw-dialog-fuss button"), function (b) { return { text: b.textContent.trim(), id: b.getAttribute("data-knopf"), haupt: /lw-knopf--haupt/.test(b.className) }; });' +
@@ -168,6 +168,17 @@ var DIALOG_WEG = '(async function () { var a = document.querySelector("#lw-dialo
       var hD = d.knoepfe.filter(function (k) { return k.haupt; });
       pruefe('C Lernpfad ohne Original: ein Hauptknopf, nicht «Abbrechen», kein «Original bearbeiten»', hD.length === 1 && hD[0].text !== 'Abbrechen' && !d.knoepfe.some(function (k) { return k.text === 'Original bearbeiten'; }), d.knoepfe);
     } else pruefe('C Lernpfad ohne Original: Dialog erscheint', false, d);
+    await b.auswerte(DIALOG_WEG);
+
+    /* E: windows-1252-Datei – Dialog sagt, dass «Original bearbeiten» windows-1252 bleibt (Entscheid David 03.12.2026) */
+    /* Bytes: ü = 0xFC, € = 0x80 (windows-1252), also kein gültiges UTF-8 */
+    var W = [].concat(Array.from(Buffer.from('<!DOCTYPE html><html><head><meta charset="windows-1252"><title>w</title></head><body><p>Gr', 'ascii')), [0xFC], Array.from(Buffer.from('sse ', 'ascii')), [0x80], Array.from(Buffer.from('</p></body></html>', 'ascii')));
+    d = await b.auswerte(waehleDatei('w1252.html', W));
+    pruefe('E windows-1252: Dialog erscheint', d.dialog === true, d);
+    if (d.dialog) {
+      pruefe('E Hinweis: bleibt windows-1252', /wieder als windows-1252/.test(d.text), d.text);
+      pruefe('E kein alter Satz «wird sie UTF-8»', !/wird sie UTF-8/.test(d.text), d.text);
+    }
   } catch (e) {
     fehl++; console.log('  FEHL Lauf abgebrochen: ' + (e && e.message));
   } finally {
