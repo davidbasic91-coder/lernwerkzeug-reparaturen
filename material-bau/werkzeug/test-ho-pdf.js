@@ -117,6 +117,9 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   /* ---- Messskript: Syntax, kein </script, Rechnung ---- */
   var ms = w0.H.messskript;
   var syn = null; try { new vm.Script(ms); } catch (x) { syn = x; }
+  (function () { var m = /var FLAGS = \[([\s\S]*?)\];/.exec(PDF_QUELLE), f = m ? m[1] : '';
+    pruefe('Chrome-Start: FLAGS enthält --use-mock-keychain', f.indexOf("'--use-mock-keychain'") >= 0);
+    pruefe('Chrome-Start: FLAGS enthält --password-store=basic', f.indexOf("'--password-store=basic'") >= 0); })();
   pruefe('Messskript: Syntax gültig', !syn);
   pruefe('Messskript: enthält kein </script', ms.toLowerCase().indexOf('</script') < 0);
   pruefe('Messskript: schreibt BSLAGE', ms.indexOf('BSLAGE') > 0);
