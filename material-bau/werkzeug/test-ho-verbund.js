@@ -306,7 +306,7 @@ gleich('leseLage: leeres pre -> null', PDF.leseLage(domMit('')), null);
 gleich('leseLage: JSON-Zahl -> null', PDF.leseLage(domMit('5')), null);
 gleich('leseLage: JSON null -> null', PDF.leseLage(domMit('null')), null);
 gleich('leseLage: undefined/null/Zahl als Eingabe -> null', [PDF.leseLage(undefined), PDF.leseLage(null), PDF.leseLage(5)], [null, null, null]);
-gleich('leseLage: zwei pre, das erste gilt', PDF.leseLage(domMit('{"a":1}') + domMit('{"a":2}')), { a: 1 });
+gleich('leseLage: zwei pre ohne Marke -> null (Datei kann eine Lage vorlegen, Leitung 7.2)', PDF.leseLage(domMit('{"a":1}') + domMit('{"a":2}')), null);
 gleich('leseLage: pre mit anderer Id -> null', PDF.leseLage('<pre id="X">{"a":1}</pre>'), null);
 var arr = PDF.leseLage(domMit('[1,2]'));
 if (Array.isArray(arr)) befund('35i leseLage (Z. 137-141): ein JSON-Array in <pre id="BSLAGE"> wird als Lage zurückgegeben (typeof object); nur Objekte sollten gelten. Folge im Rahmen: messung.seiten fehlt -> Meldung «keine festen Seiten». Gelesen/gemessen, Randfall.');
