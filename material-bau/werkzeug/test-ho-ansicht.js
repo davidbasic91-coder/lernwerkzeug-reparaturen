@@ -366,6 +366,14 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     var pm = e16m.O.umbrechen(false); await warte(5);
     e16m.verb[e16m.verb.length - 1].auf(mess16()); await pm;
     pruefe('D16 von Hand: Meldung «passt nicht» für b', e16m.toasts.slice(nT16b).some(function (t) { return /«b»/.test(t[0]) && /passt nicht/.test(t[0]); }));
+    /* Schalter aus (eine Zeile): automatisch wieder alle Seiten */
+    e16m.O.umbruchNurBeruehrte = false;
+    await bearbeiteText(e16m, qVon(e16m.O, 'p', 'x'), 'Text A neu 2');
+    var nT16s = e16m.toasts.length;
+    e16m.rahmen({ art: 'fertig', q: qVon(e16m.O, 'p', 'x'), grund: 'esc' }); await warte(5);
+    e16m.verb[e16m.verb.length - 1].auf(mess16()); await warte(5);
+    pruefe('D16 Schalter aus: automatisch Meldung auch für unveränderte Seite b', e16m.toasts.slice(nT16s).some(function (t) { return /«b»/.test(t[0]) && /passt nicht/.test(t[0]); }));
+    e16m.O.umbruchNurBeruehrte = true;
     /* bearbeitet man b selbst, kommt die Meldung auch automatisch */
     await bearbeiteText(e16m, qVon(e16m.O, 'p', 'y'), 'Text B neu');
     var nT16c = e16m.toasts.length;

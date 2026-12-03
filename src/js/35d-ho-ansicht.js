@@ -562,6 +562,9 @@
     });
   };
   /* auto: nach Text (Fertigstellen, 1 s Ruhe) – hängt an den Text-Schritt an (Text + Umbruch = ein Rückgängig-Schritt) */
+  /* SCHALTER (Entscheid David ausstehend, Leitung 03.12.): true = der automatische Umbruch nach Text meldet «passt nicht auf eine Seite» nur für Seiten,
+     die die Bearbeitung oder der Umbruch berührt; false = alle Seiten wie früher. «Umbruch prüfen» von Hand meldet immer alle. */
+  O.umbruchNurBeruehrte = true;
   O.umbrechen = function (auto) {
     if (!S || umbrichtGerade) return Promise.resolve(false);
     if (S.bauart === 'A-L' || S.bauart === 'C') return O.ueberlauf(!!auto).then(function () { return false; });
@@ -587,7 +590,7 @@
         schritte.forEach(function (x) {
           if (x.art !== 'meldung' || gemeldet[x.text]) return;
           if (auto && x.typ === 'ueberlauf') return;
-          if (auto && x.typ === 'zuGross' && x.seite && !beruehrt[x.seite]) return;
+          if (auto && O.umbruchNurBeruehrte && x.typ === 'zuGross' && x.seite && !beruehrt[x.seite]) return;
           gemeldet[x.text] = 1; ui.toast(x.text, 'hinweis');
         });
         if (!wirk.length) return ende(geaendert);
