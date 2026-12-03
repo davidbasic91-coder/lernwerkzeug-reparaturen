@@ -820,7 +820,7 @@
       if (grund) {
         setzeAttr(haupt, 'aria-disabled', 'true');
         setzeAttr(haupt, 'aria-description', grund);
-        if (pfeil && !t.f) setzeAttr(pfeil, 'aria-disabled', 'true');
+        if (pfeil && (!t.f || hoG)) setzeAttr(pfeil, 'aria-disabled', 'true');   // nacht-band: im Original-Modus auch bei Funktionen
       } else {
         entferneAttr(haupt, 'aria-disabled');
         entferneAttr(haupt, 'aria-description');

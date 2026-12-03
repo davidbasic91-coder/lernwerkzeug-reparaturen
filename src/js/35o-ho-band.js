@@ -899,7 +899,7 @@
   B.grundText = function (id) { return BEF[id] ? null : GRUND[id] || 'Im Original-Modus noch nicht gebaut.'; };
   B.befehle = function () { return Object.keys(BEF); };
   B.fuehre = function (id, arg) {
-    var g = B.aktiv(id);
+    var g = B.aktivMit(id, arg);
     if (g !== true) { toast(typeof g === 'string' ? g : 'Das geht gerade nicht.'); return false; }
     try { var r = BEF[id].tun(arg); if (r && r.then) r.then(null, function (e) { console.error('LW hoBand ' + id, e); toast('«' + id + '» ging nicht.', 'fehler'); }); return r; }
     catch (e) { console.error('LW hoBand ' + id, e); toast('«' + id + '» ging nicht.', 'fehler'); return false; }
@@ -908,13 +908,17 @@
   /* ---------- Haken für 14d (// nacht-band) ---------- */
   function befehlVon(t) { return t.f ? (LW.echt && LW.echt[t.f]) || ('funktion:' + t.f) : (t.b || t.haken); }
   B.befehlVon = befehlVon;
-  B.grund = function (t) { var id = befehlVon(t); if (!id || !B.betroffen(id)) return undefined; var g = B.aktiv(id); return g === true ? null : g; };
+  /* Gründe je Argument (ein Befehl, mehrere Knöpfe) */
+  var ARG_GRUND = { 'einfuegen.panel|schaubilder': GRUND['schaubild.einfuegen'], 'einfuegen.panel|diagramme': GRUND['diagramm.einfuegen'], 'einfuegen.panel|piktogramme': 'Piktogramme: noch nicht gebaut (Aufwand klein: Bild einfügen nutzen).',
+    'einfuegen.panel|bausteine': GRUND['bausteine.zeigen'], 'einfuegen.panel|nachschlagen': GRUND['nachschlagen.galerie'], 'einfuegen.panel|felder': GRUND['felder.zeigen'] };
+  B.aktivMit = function (id, arg) { var g = B.aktiv(id); return g === true && arg != null && ARG_GRUND[id + '|' + arg] ? ARG_GRUND[id + '|' + arg] : g; };
+  B.grund = function (t) { var id = befehlVon(t); if (!id || !B.betroffen(id)) return undefined; var g = B.aktivMit(id, t.arg); return g === true ? null : g; };
   B.gedrueckt = function (t) { var b = BEF[befehlVon(t)]; return b && b.gedrueckt ? !!b.gedrueckt() : null; };
   /* Klick: true = erledigt (14d tut nichts mehr). Eigene Menüs gehen vor die des Werkzeugs. */
   B.klick = function (t, anker, nurMenu) {
     if (!B.an()) return false;
     var id = befehlVon(t); if (!id || !B.betroffen(id)) return false;
-    var g = B.aktiv(id), b = BEF[id];
+    var g = B.aktivMit(id, t.arg), b = BEF[id];
     if (g !== true) { toast(typeof g === 'string' ? g : 'Das geht gerade nicht.'); return true; }
     if (b.oeffne && (nurMenu || !t.geteilt)) { b.oeffne(anker); return true; }
     if (b.menu && (nurMenu || (!t.geteilt && (t.menu || t.oeffne)))) { menuBei(anker, b.menu()); return true; }
@@ -994,6 +998,25 @@
       schreibe: function (v) { mitObjekten(t.label || 'Grösse', function (a, qs) { var o = {}; o[z[0]] = v ? v + z[1] : null; return R.stile(a, qs, o); }); } };
   };
 
+  /* ---------- Gründe an Teilen ohne eigene Kennung (Pfeil ▾, Schriftfeld, Kataloge): jedes graue Teil sagt warum ---------- */
+  var GM = 'data-lw-ho-grund';
+  function grundSetzen(e, g) { if (g) { if (e.getAttribute('aria-description') !== g) e.setAttribute('aria-description', g); e.setAttribute(GM, ''); } }
+  function teileBegruenden() {
+    var band = document.getElementById('lw-band'); if (!band) return;
+    if (!B.an()) { band.querySelectorAll('[' + GM + ']').forEach(function (e) { e.removeAttribute('aria-description'); e.removeAttribute(GM); }); return; }
+    band.querySelectorAll('#lw-band-o-inhalt [aria-disabled="true"]').forEach(function (e) {
+      if (e.getAttribute('aria-description') && !e.hasAttribute(GM)) return;
+      var g = null, h = e.previousElementSibling;
+      if (h && (h.getAttribute('aria-description'))) g = h.getAttribute('aria-description');
+      else if (e.closest('.lw-bo-feld-huelle--schrift') || /Schriftgr/.test(e.getAttribute('aria-label') || '')) { var a = B.aktiv('text.schrift'); g = a === true ? null : a; }
+      else if (e.getAttribute('role') === 'option' || e.closest('[class*="katalog"]')) { var d = e.closest('[data-katalog]'), k = d && d.getAttribute('data-katalog'); var a2 = /design/.test(k || '') || (LW.bandO.aktiv && LW.bandO.aktiv() === 'entwurf') ? GRUND['design.anwenden'] : B.aktiv('vorlage.setzen'); g = a2 === true ? null : a2; }
+      grundSetzen(e, g || 'Im Original-Modus: siehe Hauptknopf daneben.');
+    });
+    band.querySelectorAll('[' + GM + ']:not([aria-disabled="true"])').forEach(function (e) { e.removeAttribute('aria-description'); e.removeAttribute(GM); });
+  }
+  B.teileBegruenden = teileBegruenden;
+  var begruendetAn = false;
+
   /* ---------- Band in die Hülle und zurück ---------- */
   var platz = null;
   function bandRein(huelle) {
@@ -1014,7 +1037,7 @@
   function auf() { try { if (LW.bandO && LW.bandO.aktualisiere) LW.bandO.aktualisiere(); } catch (e) { /* weiter */ } }
   B.taste = function (k) { var id = { b: 'text.fett', i: 'text.kursiv', u: 'text.unterstrichen', k: 'link.einfuegen' }[k]; if (id && B.an()) B.fuehre(id); };
 
-  LW.an('ho-offen', function (d) { leiteUm(); element(); B.sel = null; B.mehr = []; B.zieh = false; B.pinsel = null; bandRein(d && d.huelle); });
+  LW.an('ho-offen', function (d) { leiteUm(); element(); if (!begruendetAn && window.MutationObserver) { var bd = document.getElementById('lw-band'); if (bd) { begruendetAn = true; var plan = 0; new MutationObserver(function () { if (plan) return; plan = setTimeout(function () { plan = 0; teileBegruenden(); }, 0); }).observe(bd, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-disabled'] }); } } B.sel = null; B.mehr = []; B.zieh = false; B.pinsel = null; bandRein(d && d.huelle); });
   LW.an('ho-zu', function () { B.sel = null; B.mehr = []; B.zieh = false; B.pinsel = null; bandRaus(); });
   LW.an('ho-auswahl', function (m) { B.sel = m && m.q ? m : null; if (B.pinsel && m && m.q && !m.stelle && !m.grund) pinselAnwenden(); auf(); });
   LW.an('ho-wahl', function (w) {
