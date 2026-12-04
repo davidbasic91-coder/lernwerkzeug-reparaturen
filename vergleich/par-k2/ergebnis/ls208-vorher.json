@@ -1,0 +1,142 @@
+{
+ "datei": "ls208",
+ "modus": "vorher",
+ "chrome": "Chrome/158.0.8127.88",
+ "schritte": {
+  "kopie": {
+   "sha": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+   "gleichOriginal": true,
+   "platte": true
+  },
+  "oeffnen": {
+   "verbunden": true,
+   "rahmenBereit": true,
+   "doc": {
+    "id": "d_mx8s2muu219zq",
+    "zs": "utf-8",
+    "bom": false,
+    "bauart": "A",
+    "dateiname": "ls208.html"
+   },
+   "pickerAufrufe": 1,
+   "dialogKnoepfe": [
+    "Abbrechen",
+    "In Bausteine umwandeln",
+    "Bearbeitbar übernehmen",
+    "Frei gestalten",
+    "Original bearbeiten"
+   ],
+   "meldungen": [
+    "HTML-Datei wird gelesen …",
+    "HTML-Original geöffnet: ls208.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+   ],
+   "dateiShaGleichOriginal": true,
+   "plattenShaGleichOriginal": true,
+   "quelleGleichOriginal": true,
+   "quelleLaenge": 1552327
+  },
+  "aendern": {
+   "gelungen": true,
+   "versuche": 1,
+   "altWort": "orientieren",
+   "meldungenAbgelehnt": []
+  },
+  "speichern1": {
+   "meldung": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ],
+   "dauerMs": 1296,
+   "zeitueberschreitung": false,
+   "datei": {
+    "handleSha": "b02169af6c8100ee18c9357898855674b44839a0d6e91dfd2a31afdc0ed312a2",
+    "handleBytes": 1553206,
+    "plattenSha": "b02169af6c8100ee18c9357898855674b44839a0d6e91dfd2a31afdc0ed312a2",
+    "plattenDatei": "<profil>/Default/File System/000/t/00/00000004",
+    "plattenTreffer": 1,
+    "gleich": true
+   },
+   "shaGleichOriginal": false,
+   "diff": {
+    "laengeAlt": 1553210,
+    "laengeNeu": 1553206,
+    "praefix": 299136,
+    "suffix": 1254063,
+    "entfernt": "orientieren",
+    "eingefuegt": "ZQprobe",
+    "exaktOriginalMitErsetztemWort": true,
+    "stelle": 299136,
+    "ersetzungenMoeglich": 1,
+    "nurEinKleinerBereich": true
+   },
+   "quelleGleichPlatte": true
+  },
+  "download1": {
+   "name": "ls208.html",
+   "bytes": 1553206,
+   "sha": "b02169af6c8100ee18c9357898855674b44839a0d6e91dfd2a31afdc0ed312a2",
+   "gleichDatei": true,
+   "gleichHandle": true
+  },
+  "rueckgaengig": {
+   "klicks": 1,
+   "quelleGleichOriginal": true,
+   "ungespeichertVorSpeichern": true,
+   "meldung": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [],
+   "dateiSha": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+   "plattenSha": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+   "plattenDatei": "<profil>/Default/File System/000/t/00/00000007",
+   "gleichOriginal": true,
+   "handleGleichOriginal": true,
+   "download": {
+    "name": "ls208.html",
+    "sha": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+    "gleichOriginal": true,
+    "bytes": 1553210
+   }
+  }
+ },
+ "meldungen": [
+  {
+   "schritt": "Speichern 1",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ]
+  }
+ ],
+ "fehler": [],
+ "konsole": [],
+ "versuche": [
+  {
+   "nr": 1,
+   "wort": "orientieren",
+   "tag": "DIV",
+   "seite": [
+    562,
+    608
+   ],
+   "ergebnis": "Bearbeiten gestartet",
+   "meldung": null,
+   "auswahl": "orientieren",
+   "imRahmen": "Sich an ethischen Prinzipien ZQprobe",
+   "quelleEnthaeltWort": true,
+   "ungespeichert": true,
+   "altWortAuswahl": "orientieren"
+  }
+ ],
+ "bytes": 1553210,
+ "shaOrig": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+ "umgebung": "{\"sicher\":true,\"oben\":true,\"moeglich\":true,\"ua\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",\"url\":\"http://localhost:9311/neu/index.html\"}",
+ "konsolenfehler": 0,
+ "sitzungen": [
+  "iframe about:srcdoc"
+ ]
+}
