@@ -259,6 +259,35 @@ pruefe('M2 ohne Anfangsausdruck im Skript: keine Zuordnung (sichtbarer Satz «be
 var BR = lesen('35c-ho-bruecke');
 pruefe('M3 Brücke: Klick auf summary klappt nicht auf (preventDefault), Knopf wie Link verzögert, Text unter dem Zeiger vor dem falschen Wort', /closest\('summary'\)\) e\.preventDefault/.test(BR) && /bt = !a && t && t\.closest \? t\.closest\('button'\)/.test(BR) && /ep\.contains\(t\)/.test(BR) && /textAmPunkt\(\)\) && t2 !== t/.test(BR));
 
+/* ===== Teil N: gleiche Werte mehrfach: nie eine Stelle raten (Zeilen nennen, wählen lassen «nur diese» / «alle»), Pfad bestimmt eindeutig ===== */
+function wrapN(json, sk) { return '<!DOCTYPE html><html><head><title>t</title></head><body><main id="app"></main>' + (json ? '<script type="application/json" id="daten">' + json + '</script>' : '') + '<script>\n' + sk + '\n</script></body></html>'; }
+var SKN1 = 'const STATUS_WORT = {offen:"Offen", sitzt:"Sitzt"};\nconst D = JSON.parse(document.getElementById("daten").textContent);\nD.uebungen.forEach(u => rm.append(h("a", {href:"#a-"+u.id, title:u.titel.replace(/<[^>]+>/g,"") + ": " + STATUS_WORT[u.s]})));';
+var aN1 = Q.analysiere(wrapN('{"uebungen":[{"id":"u1","titel":"Plan prüfen","s":"offen"},{"id":"u2","titel":"Plan prüfen","s":"sitzt"}]}', SKN1)), kN1 = E.klassifiziere(aN1, ['Plan prüfen: Offen'], {})[0];
+pruefe('N1 zwei gleiche Titel in den Daten: der Titelteil trägt keine geratene Stelle, sondern «unklar» mit beiden Fundstellen und Zeilen; der eindeutige Statuswort-Teil bleibt', kN1.art === 'l' && !kN1.segs.some(function (x) { return x.wert === 'Plan prüfen'; }) && kN1.unklar && kN1.unklar.length === 1 && kN1.unklar[0].stellen.length === 2 && kN1.unklar[0].stellen.every(function (x) { return x.zeile >= 1; }) && /Zeile/.test(kN1.unklar[0].satz) && kN1.segs.some(function (x) { return x.wert === 'Offen'; }));
+var nA = E.setzeLiteral(aN1, kN1.unklar[0].stellen[0].segs[0].lit, 'Plan prüfen', 'Plan neu'), nB = E.setzeLiteral(aN1, kN1.unklar[0].stellen[1].segs[0].lit, 'Plan prüfen', 'Plan neu');
+pruefe('N1b «nur diese»: jede der beiden Fundstellen lässt sich einzeln schreiben (nur ein Eintrag ändert sich), Rückgängig = Original', typeof nA === 'string' && typeof nB === 'string' && (nA.match(/Plan neu/g) || []).length === 1 && (nB.match(/Plan neu/g) || []).length === 1 && nA !== nB && sha(rueck(SKN1 && aN1.src, nA)) === sha(aN1.src));
+var nC = E.wendeEdits ? null : null;
+var SKN2 = 'const STATUS_WORT = {offen:"Offen", neu:"Offen"};\nconst D = JSON.parse(document.getElementById("daten").textContent);\nD.uebungen.forEach(u => rm.append(h("a", {href:"#a-"+u.id, title:u.titel + ": " + STATUS_WORT[u.s]})));';
+var kN2 = E.klassifiziere(Q.analysiere(wrapN('{"uebungen":[{"id":"u1","titel":"A b","s":"offen"},{"id":"u2","titel":"C d","s":"neu"}]}', SKN2)), ['A b: Offen'], {})[0];
+pruefe('N2 STATUS_WORT mit zwei gleichen Werten: der Statuswort-Teil ist «unklar» (zwei Fundstellen mit Zeile), nicht geraten', kN2.art === 'l' && kN2.unklar && kN2.unklar[0].stellen.length === 2 && !kN2.segs.some(function (x) { return x.wert === 'Offen'; }));
+var SKN3 = 'const D = JSON.parse(document.getElementById("daten").textContent);\nrm.append(h("p", {}, `LS ${D.meta.ls} | ${D.meta.lang}`));';
+var aN3 = Q.analysiere(wrapN('{"meta":{"ls":"1.07","lang":"Kind"},"alt":{"ls":"1.07"}}', SKN3)), kN3 = E.klassifiziere(aN3, ['LS 1.07 | Kind'], {})[0];
+pruefe('N3 «LS 1.07» bei zwei gleichen Werten (meta.ls und alt.ls): der Pfad D.meta.ls bestimmt meta.ls eindeutig, kein Raten', kN3.art === 'l' && !kN3.unklar && kN3.segs.some(function (x) { return x.wert === '1.07' && /"ls":"1.07","lang/.test(aN3.src.slice(0, 0) + aN3.src) && E.literale(aN3)[x.lit].d.pfad === 'meta.ls'; }));
+var kN3b = E.klassifiziere(Q.analysiere(wrapN('{"meta":{"ls":"1.07","lang":"Kind"},"alt":{"ls":"1.07"}}', 'const D = JSON.parse(document.getElementById("daten").textContent);\nrm.append(h("p", {}, `LS ${x.ls} | ${D.meta.lang}`));')), ['LS 1.07 | Kind'], {})[0];
+pruefe('N3b ohne Pfad im Ausdruck (x.ls) bleibt der gleiche Wert «unklar» (zwei Fundstellen), nicht geraten', kN3b.art === 'l' && kN3b.unklar && kN3b.unklar[0].stellen.length === 2);
+var kN4 = E.klassifiziere(Q.analysiere(wrapN('{"a":[{"min":5},{"min":5}]}', 'const D = JSON.parse(document.getElementById("daten").textContent);\nD.a.forEach(u=>rm.append(h("p",{},fmt(u.min*60))));')), ['5:00'], {})[0];
+pruefe('N4 Minuten: zwei Einträge mit 5 = gleiche Zeit: abgelehnt mit Zeilen, zwei Fundstellen zur Wahl (Dialog mit Format minss)', kN4.art === 'x' && kN4.grund === 'mehrfach' && kN4.stellen.length === 2 && kN4.stellen.every(function (x) { return x.dialog && x.segs[0].fmt === 'minss' && x.zeile >= 1; }) && /Zeile/.test(kN4.satz));
+var SKN5 = 'const D = JSON.parse(document.getElementById("daten").textContent);\nD.a.forEach(u=>rm.append(h("p",{},u.t)));';
+var aN5 = Q.analysiere(wrapN('{"a":[{"t":"Hallo Welt"},{"t":"Hallo Welt"}]}', SKN5)), kN5 = E.klassifiziere(aN5, ['Hallo Welt'], {})[0];
+pruefe('N5 JSON-Wert zweimal: x mit zwei Fundstellen (Zeile, Auszug) zur Wahl', kN5.art === 'x' && kN5.stellen.length === 2 && kN5.stellen[0].auszug === 'Hallo Welt');
+var s5a = E.setzeLiteral(aN5, kN5.stellen[0].segs[0].lit, 'Hallo Welt', 'Hallo Mond'), s5b = E.setzeLiteral(aN5, kN5.stellen[1].segs[0].lit, 'Hallo Welt', 'Hallo Mond');
+var s5alle = (function () { var lauf = aN5.src; [kN5.stellen[1], kN5.stellen[0]].forEach(function (st) { var r = E.setzeLiteral(aN5, st.segs[0].lit, 'Hallo Welt', 'Hallo Mond'); lauf = Q.wendePatch(lauf, Q.patch(aN5.src, r), false); }); return lauf; })();
+pruefe('N5b «nur diese» ändert einen Eintrag, «alle» beide; JSON gültig; Rückgängig = Original', (s5a.match(/Hallo Mond/g) || []).length === 1 && (s5b.match(/Hallo Mond/g) || []).length === 1 && (s5alle.match(/Hallo Mond/g) || []).length === 2 && !!JSON.parse(/id="daten">([\s\S]*?)<\/script>/.exec(s5alle)[1]) && sha(rueck(aN5.src, s5alle)) === sha(aN5.src));
+var kN6 = E.klassifiziere(Q.analysiere(wrapN('', 'svg.innerHTML = `<title>Start</title>`; svg2.innerHTML = `<title>Start</title>`;')), ['Start'], { eltern: { tag: 'title', cls: '' } })[0];
+pruefe('N6 SVG-Titel «Start» zweimal im Skript: x mit zwei Fundstellen und Zeilen, kein Raten', kN6.art === 'x' && kN6.stellen && kN6.stellen.length === 2 && /Zeile/.test(kN6.satz));
+var D35 = lesen('35d-ho-ansicht');
+pruefe('N7 Ansicht: Dialog «Welche Stelle ändern?» mit «Nur Zeile …» und «Alle … Stellen», für abgelehnte «mehrfach» (Tippen und SVG/Tooltip) und für unklare Teile (zusammengesetzte Texte)', /function stellenWahl/.test(D35) && /Nur Zeile /.test(D35) && /'Alle ' \+ st\.length/.test(D35) && /mehrfachWaehlen\(q, erz\[ek\]/.test(D35) && /mehrfachWaehlen\(m\.q, T, kl/.test(D35) && /kl\.unklar\.filter/.test(D35));
+
 /* ===== Teil E: Gegenprobe ===== */
 var LWa = umgebung(DATEIEN, true), Ra = LWa.hoBand.rein, Q2 = LWa.hoQuelle;
 var Ea = LWa.hoErzeugt, ca = Ea.klassifiziere(Q2.analysiere(SF), ['Sitzt'], { umfeld: ['Neu für mich', 'Unsicher'] })[0];

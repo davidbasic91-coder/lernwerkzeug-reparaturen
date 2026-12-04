@@ -340,6 +340,20 @@
   function poolText(a) { if (!cacheT.has(a)) cacheT.set(a, LW.hoQuelle.alleTexte(a).filter(function (t) { return t.q && t.i >= 0 && t.s != null; })); return cacheT.get(a); }
   function vorkommen(hay, nadel) { var o = [], p = -1; if (!nadel) return o; while ((p = hay.indexOf(nadel, p + 1)) >= 0) o.push(p); return o; }
   function mal(n) { return n === 2 ? 'zweimal' : n + '-mal'; }
+  /* nacht-ls107b: Fundstellen bei gleichem Wortlaut mehrfach: nie raten. Jede Fundstelle nennt ihre Zeile in der Datei und ihre Stücke (segs); die Ansicht (35d) lässt wählen («nur diese» / «alle»). */
+  function zeileAn(a, pos) { return a.src.slice(0, pos).split('\n').length; }
+  function zeilenText(zl) { var z = []; zl.forEach(function (x) { if (x && z.indexOf(x) < 0) z.push(x); }); z.sort(function (p, q) { return p - q; }); return z.length ? ' (' + (z.length === 1 ? 'Zeile ' : 'Zeilen ') + z.slice(0, 8).join(', ') + (z.length > 8 ? ' …' : '') + ')' : ''; }
+  function auszugVon(w, off) { var s0 = Math.max(0, off - 20), t = w.slice(s0, off + 40).replace(/\s+/g, ' '); return (s0 > 0 ? '…' : '') + t + (off + 40 < w.length ? '…' : ''); }
+  function stellenAus(a, hits, T) {
+    return hits.map(function (h) {
+      var segs = h.segs || [{ s: 0, e: T.length, lit: h.lit.i, off: h.off, wert: h.lit.wert }];
+      return { segs: segs, zeile: zeileAn(a, h.lit.s), auszug: auszugVon(h.lit.wert, h.off || 0), daten: !!h.lit.json };
+    });
+  }
+  function mehrfachX(a, stellen, wo, anzahl) {
+    var zl = stellen.map(function (x) { return x.zeile; });
+    return { art: 'x', grund: 'mehrfach', anzahl: anzahl || stellen.length, stellen: stellen, satz: 'Dieser Text steht ' + mal(anzahl || stellen.length) + ' ' + wo + zeilenText(zl) + '. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts, ohne dass du wählst.' };
+  }
   var MIN_KOPIE = 10, MIN_TEIL = 4;   // ein Literal, das im Wortlaut steckt, zählt erst ab 4 Zeichen (ohne Leerraum an den Rändern)
 
   /* nacht-artb: Ein kurzer Wortlaut (unter MIN_TEIL Zeichen) zählt in einer Zeichenkette nur, wenn er sie ganz füllt oder zwischen Tags steht
@@ -456,10 +470,17 @@
     while ((m = r1.exec(expr))) props[m[1]] = 1;
     while ((m = r2.exec(expr))) idx[m[1]] = 1;
     while ((m = r3.exec(expr))) bare[m[0]] = 1;
-    return E.daten(a).filter(function (e) {
+    var erg = E.daten(a).filter(function (e) {
       if (!((props[e.key] && !e.skalar) || (idx[e.objekt]) || (e.skalar && bare[e.objekt]))) return false;
       return !!eintragGleich(e, w) && e.lit;
     });
+    if (erg.length > 1) {   // nacht-ls107b: gleicher Wert mehrfach: der Pfad im Ausdruck (D.meta.ls) bestimmt die Stelle eindeutig, wenn er nur einen Eintrag trifft
+      var rc = /([A-Za-z_$][\w$]*)((?:\s*\??\.\s*[A-Za-z_$][\w$]*|\s*\[\s*["'][^"']+["']\s*\])+)/g, ketten = [], mc;
+      while ((mc = rc.exec(expr))) { var sg = mc[2].replace(/\[\s*["']([^"']+)["']\s*\]/g, '.$1').replace(/\s|\?/g, '').replace(/^\./, ''); if (sg.indexOf('.') >= 0 || sg) ketten.push(sg); }
+      var enger = erg.filter(function (e) { var pf = String(e.pfad || '').replace(/\[\d+\]/g, ''); return ketten.some(function (k) { return pf === k || pf.slice(-k.length - 1) === '.' + k; }) && ketten.some(function (k) { return k.indexOf('.') >= 0; }); });
+      if (enger.length >= 1 && enger.length < erg.length) erg = enger;
+    }
+    return erg;
   }
   /* nacht-ls107b: Vorlage mit HTML (`Lernbegleiter <span>LS ${x}</span>`): der angezeigte Textknoten beginnt hinter dem letzten «>» des ersten festen Stücks und endet vor dem ersten «<» des letzten;
      dazwischen darf kein Tag stehen. Liefert eine Kopie der Teile mit von/bis (Ausschnitt des Wertes) oder null. */
@@ -510,7 +531,7 @@
         for (var p = pos; p <= T.length; p++) { acc.push({ h: t, s: pos, e: p }); rec(k + 1, p, acc); acc.pop(); }
       })(0, 0, []);
       zu.forEach(function (acc) {
-        var segs = [], score = 0, ref = [];
+        var segs = [], score = 0, ref = [], unklar = [];
         acc.forEach(function (x) {
           if (x.f) { if (x.f.lit && !(x.f.von != null && x.e === x.s)) segs.push({ s: x.s, e: x.e, lit: x.f.lit.i, off: x.f.von != null ? x.f.von : 0, wert: x.f.lit.wert, vorlage: true }); return; }
           var rs = refsFuer(a, x.h.src, T.slice(x.s, x.e));
@@ -518,9 +539,11 @@
             var r = rs[0], art = eintragGleich(r, T.slice(x.s, x.e)), sg = { s: x.s, e: x.e, lit: r.lit.i, off: 0, wert: r.lit.wert, daten: true };
             if (r.art === 'zahl') sg.fmt = art;
             segs.push(sg); score++; ref.push(r);
+          } else if (rs.length > 1) {   // nacht-ls107b: derselbe Wert steht mehrfach in den Daten: nie raten, die Ansicht lässt wählen
+            unklar.push({ s: x.s, e: x.e, stellen: rs.map(function (r) { var sg2 = { s: x.s, e: x.e, lit: r.lit.i, off: 0, wert: r.lit.wert, daten: true }; if (r.art === 'zahl') sg2.fmt = eintragGleich(r, T.slice(x.s, x.e)); return { segs: [sg2], zeile: zeileAn(a, r.lit.s), auszug: r.pfad || r.key, daten: true, dialog: !!sg2.fmt }; }) });
           }
         });
-        if (score) kand.push({ segs: segs, score: score });
+        if (score) kand.push({ segs: segs, score: score, unklar: unklar });
       });
     });
     if (!kand.length) return null;
@@ -530,7 +553,9 @@
       if (kand.some(function (x) { return JSON.stringify(x.segs.map(function (y) { return [y.s, y.e, y.lit]; })) !== g0; })) return null;
     }
     var segs0 = kand[0].segs;
-    return { art: 'l', segs: segs0, html: false, zusammengesetzt: true, daten: true, vorlage: true, dialog: segs0.some(function (x) { return !!x.fmt; }) };
+    var res = { art: 'l', segs: segs0, html: false, zusammengesetzt: true, daten: true, vorlage: true, dialog: segs0.some(function (x) { return !!x.fmt; }) };
+    if (kand[0].unklar && kand[0].unklar.length) res.unklar = kand[0].unklar.map(function (u) { return { s: u.s, e: u.e, stellen: u.stellen, satz: 'Dieser Teil kommt aus ' + u.stellen.length + ' gleichen Werten in den Daten' + zeilenText(u.stellen.map(function (x) { return x.zeile; })) + '. Das Werkzeug kann nicht sagen, welcher gemeint ist.' }; });
+    return res;
   }
   function minutenBeleg(a, key) {
     var re = new RegExp('(?:\\.\\s*|\\[\\s*[\'"]|\\b)' + esc(key) + '\\b[^;\\n]{0,30}\\*\\s*60\\b');
@@ -544,7 +569,10 @@
       var w = abstimmung(a, cand.map(function (e) { return { lit: e.lit }; }), hinweis.umfeld, T);
       if (w) cand = [w.lit.d];
     }
-    if (cand.length > 1) return { art: 'x', grund: 'mehrfach', anzahl: cand.length, satz: 'Diese Zeit kommt aus ' + cand.length + ' Einträgen «' + cand[0].key + '» in den Daten der Datei. Das Werkzeug kann nicht sagen, welcher gemeint ist, und ändert nichts.' };
+    if (cand.length > 1) {
+      var zst = cand.map(function (e) { return { segs: [{ s: 0, e: T.length, lit: e.lit.i, off: 0, wert: e.wert, daten: true, fmt: 'minss' }], zeile: zeileAn(a, e.lit.s), auszug: e.pfad || e.key, daten: true, dialog: true }; });
+      return { art: 'x', grund: 'mehrfach', anzahl: cand.length, stellen: zst, satz: 'Diese Zeit kommt aus ' + cand.length + ' Einträgen «' + cand[0].key + '» in den Daten der Datei' + zeilenText(zst.map(function (x) { return x.zeile; })) + '. Das Werkzeug kann nicht sagen, welcher gemeint ist, und ändert nichts, ohne dass du wählst.' };
+    }
     var e = cand[0];
     return { art: 'l', segs: [{ s: 0, e: T.length, lit: e.lit.i, off: 0, wert: e.wert, daten: true, fmt: 'minss' }], html: false, daten: true, dialog: true };
   }
@@ -590,13 +618,13 @@
       if (zl.length === 1) kZiel = zl[0];
     }
     /* b) der Wortlaut ist aus Literalen zusammengesetzt: Literale, die im Wortlaut genau einmal stehen */
-    var teile = [], mehrfachTeil = 0;
+    var teile = [], mehrfachTeil = 0, mehrfachZeilen = [];
     function zerlege(mitJson) {   // nacht-ls107b: erst nur Skript-Zeichenketten; findet sich nichts, auch Werte aus den Daten (JSON) ab 6 Zeichen
       var gruppen = {}, tl = [], mt = 0, kk;
       lits.forEach(function (l) { if ((!l.json || (mitJson && l.wert.trim().length >= 6)) && l.wert.trim().length >= MIN_TEIL && vorkommen(T, l.wert).length === 1) (gruppen[l.wert] = gruppen[l.wert] || []).push(l); });
       Object.keys(gruppen).forEach(function (w) {
         if (gruppen[w].length > 1 && Array.isArray(hinweis.umfeld) && hinweis.umfeld.length) { var pk = abstimmung(a, gruppen[w].map(function (l) { return { lit: l }; }), hinweis.umfeld, T); if (pk) gruppen[w] = [pk.lit]; }   // Umfeld entscheidet auch bei zusammengesetzten Texten
-        if (gruppen[w].length > 1) { mt = Math.max(mt, gruppen[w].length); return; }
+        if (gruppen[w].length > 1) { mt = Math.max(mt, gruppen[w].length); gruppen[w].forEach(function (l) { mehrfachZeilen.push(zeileAn(a, l.s)); }); return; }
         var p = T.indexOf(w); tl.push({ s: p, e: p + w.length, lit: gruppen[w][0].i, off: 0, wert: w });
       });
       tl.sort(function (x, y) { return x.s - y.s || y.e - x.e; });
@@ -629,7 +657,7 @@
     if (kZiel && T.trim().length < MIN_TEIL) return { art: 'k', g: kZiel.g, off: kZiel.off, ziel: true };   // kurze Wortlaute (Nummern): das Ziel des Links ist sicherer als eine Zeichenkette
     if (la.length === 1) return { art: 'l', segs: la[0].segs || [{ s: 0, e: T.length, lit: la[0].lit.i, off: la[0].off, wert: la[0].lit.wert }], html: /<[a-zA-Z\/!][^>]*>/.test(la[0].lit.wert) };
     if (kZiel) return { art: 'k', g: kZiel.g, off: kZiel.off, ziel: true };
-    if (la.length > 1) return { art: 'x', grund: 'mehrfach', anzahl: la.length, satz: 'Dieser Text steht ' + mal(la.length) + ' im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts.' };
+    if (la.length > 1) return mehrfachX(a, stellenAus(a, la, T), 'im Skript der Datei');
     if (kEin) return { art: 'k', g: kEin.g, off: kEin.off };
     var dv = vorlageDaten(a, T) || zeitDaten(a, T, hinweis);   // nacht-timer: Text aus einer Vorlage mit Werten aus den Daten, Zeit aus «Minuten × 60»
     if (dv) return dv;
@@ -640,10 +668,10 @@
       if (jh.length > 1) { var jg = jh.filter(function (x) { return x.segs || x.lit.wert === T || /<[a-zA-Z\/!][^>]*>/.test(x.lit.wert); }); if (jg.length >= 1 && jg.length < jh.length) jh = jg; }   // nacht-ls107b: ganze Zeichenkette geht vor Teiltreffern
       if (jh.length > 1 && hinweis.nachbar) { var jn = jh.filter(function (x) { return nachbarnPassen(x, hinweis.nachbar, a); }); if (jn.length >= 1) jh = jn; }
       if (jh.length === 1) return { art: 'l', segs: jh[0].segs || [{ s: 0, e: T.length, lit: jh[0].lit.i, off: jh[0].off, wert: jh[0].lit.wert }], html: /<[a-zA-Z\/!][^>]*>/.test(jh[0].lit.wert), json: true };
-      if (jh.length > 1) return { art: 'x', grund: 'mehrfach', anzahl: jh.length, satz: 'Dieser Text steht ' + mal(jh.length) + ' in den Daten der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts.' };
+      if (jh.length > 1) return mehrfachX(a, stellenAus(a, jh, T), 'in den Daten der Datei');
     }
-    if (k.length > 1) return { art: 'x', grund: 'mehrfach', anzahl: k.length, satz: 'Dieser Text ist eine Kopie und steht ' + mal(k.length) + ' im Körper der Datei. Das Werkzeug kann nicht sagen, welche Stelle der Ursprung ist, und ändert nichts.' };
-    if (mehrfachTeil) return { art: 'x', grund: 'mehrfach', anzahl: mehrfachTeil, satz: 'Ein Teil dieses Textes steht ' + mal(mehrfachTeil) + ' im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts.' };
+    if (k.length > 1) { var kal = LW.hoQuelle.alleTexte(a); return { art: 'x', grund: 'mehrfach', anzahl: k.length, satz: 'Dieser Text ist eine Kopie und steht ' + mal(k.length) + ' im Körper der Datei' + zeilenText(k.map(function (x) { return kal[x.g] && kal[x.g].s != null ? zeileAn(a, kal[x.g].s) : 0; })) + '. Das Werkzeug kann nicht sagen, welche Stelle der Ursprung ist, und ändert nichts.' }; }
+    if (mehrfachTeil) return { art: 'x', grund: 'mehrfach', anzahl: mehrfachTeil, satz: 'Ein Teil dieses Textes steht ' + mal(mehrfachTeil) + ' im Skript der Datei' + zeilenText(mehrfachZeilen) + '. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts.' };
     /* nacht-ls107b: kurzer Wortlaut, den das Skript mit einem Ausdruck am Textanfang aus einem Text der Datei schneidet (lsNr aus <h1>: /^\s*LS\s*(\d+\.\d+)/, angezeigt «LS » + Nummer): Anfang genau eines Textes der Datei,
        dessen Element das Skript liest (Tag-Name steht im Skript) und das den Anfangsausdruck mit dem ersten Wort des Wortlauts hat. Gilt als Kopie davon; die Änderung dort erscheint im berechneten Text. */
     if (!lang && !k.length && T.trim().length >= 3) {
