@@ -39,10 +39,10 @@
       if (n.lwImTemplate) return;
       var t = n.tagName, ok = false;
       if (art === 'inhalt') ok = /^h[1-4]$/.test(t);
-      else if (art === 'tabellen') ok = t === 'caption';
+      else if (art === 'tabellen') ok = t === 'caption' || attr(n, 'data-lw-tabellenbeschriftung') != null;   // abc-C1 2b-12: weitere Tabellenbeschriftungen unter der Tabelle (35o R.beschriftung)
       else if (art === 'abbildungen') {
         if (t === 'figcaption') ok = true;
-        else if (/(^|\s)beschriftung(\s|$)/.test(attr(n, 'class') || '')) { ok = true; for (var p = n.parentNode; p; p = p.parentNode) if (p.tagName === 'table') ok = false; }
+        else if (/(^|\s)beschriftung(\s|$)/.test(attr(n, 'class') || '') && attr(n, 'data-lw-tabellenbeschriftung') == null) { ok = true; for (var p = n.parentNode; p; p = p.parentNode) if (p.tagName === 'table') ok = false; }
       }
       if (ok && text(n)) l.push(i + 1);
     });

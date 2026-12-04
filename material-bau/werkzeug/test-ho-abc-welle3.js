@@ -141,6 +141,40 @@ function rein(h) { S.laden(h); }
   var HS2 = HS.replace(' rowspan="2"', '').replace('<td>b</td></tr><tr><td>a</td></tr>', '<td>b</td></tr><tr><td>x</td><td>a</td></tr>');
   S.laden(HS2); waehle(S, 'g'); var rs2 = await tu(S, 'tabelle.sortieren-auf');
   pruefe('S1 Gegenprobe: ohne senkrechte Verbindung wird sortiert (ein Schritt)', rs2 === true && S.verlauf.length === 1 && S.src.indexOf('<td>c</td>') < S.src.indexOf('Gruppe') && S.src.indexOf('Gruppe') < S.src.indexOf('<td>x</td>'));
+  /* ===== C1 2b-6, 2b-9, 2b-12: Tabellen wie Word ===== */
+  function qidT(an, id) { var r = 0; an.el.forEach(function (n, k) { if (R.attr(an, k + 1, 'id') === id) r = k + 1; }); return r; }
+  var HT1 = '<!DOCTYPE html><html><head><title>t</title></head><body><p>vor</p>\n<table><tr><td id="z">nur</td></tr></table>\n<p>nach</p></body></html>';
+  var at1x = Q.analysiere(HT1), tt1 = R.tabelle(at1x, qidT(at1x, 'z'));
+  var w1 = R.zeileWeg(at1x, tt1);
+  pruefe('T6 letzte Zeile löschen = Tabelle löschen (wie Word) (ist: ' + JSON.stringify(w1).slice(0, 70) + ')', typeof w1 === 'string' && w1.indexOf('<table') < 0 && w1.indexOf('<p>vor</p>') >= 0 && w1.indexOf('<p>nach</p>') > 0);
+  pruefe('T6 Zeile: Rückgängig = Original-Bytes', typeof w1 === 'string' && sha(undo(HT1, w1)) === sha(HT1));
+  var w2 = R.spalteWeg(at1x, tt1);
+  pruefe('T6 letzte Spalte löschen = Tabelle löschen (wie Word)', typeof w2 === 'string' && w2.indexOf('<table') < 0 && w2.indexOf('<p>nach</p>') > 0 && sha(undo(HT1, w2)) === sha(HT1));
+  var HT2 = '<!DOCTYPE html><html><head><title>t</title></head><body><table><tr><td id="z">a</td><td>b</td></tr></table></body></html>', at2x = Q.analysiere(HT2), tt2 = R.tabelle(at2x, qidT(at2x, 'z')), w3 = R.zeileWeg(at2x, tt2);
+  pruefe('T6 Zeile mit zwei Spalten, einzige Zeile: ebenfalls Tabelle weg', typeof w3 === 'string' && w3.indexOf('<table') < 0);
+  var HT3 = '<!DOCTYPE html><html><head><title>t</title></head><body><table><tr><td id="z">a</td></tr><tr><td>b</td></tr></table></body></html>', at3x = Q.analysiere(HT3), tt3 = R.tabelle(at3x, qidT(at3x, 'z')), w4 = R.zeileWeg(at3x, tt3);
+  pruefe('T6 Gegenprobe: bei zwei Zeilen wird nur die Zeile gelöscht', typeof w4 === 'string' && w4.indexOf('<table') > 0 && w4.indexOf('>a<') < 0 && w4.indexOf('>b<') > 0);
+
+  /* 2b-9: Tabelle teilen schon an Zeile 1 (Kopfzeile oben, Rest unten) – wie Word, das ab der ersten Zeile teilt */
+  var HT4 = '<!DOCTYPE html><html><head><title>t</title></head><body><table><tr><th id="k">Kopf</th></tr><tr><td id="d1">a</td></tr><tr><td id="d2">b</td></tr></table></body></html>', at4x = Q.analysiere(HT4);
+  var tl0 = R.tabelleTeilen(at4x, R.tabelle(at4x, qidT(at4x, 'd1')));
+  pruefe('T9 Teilen an der ersten Datenzeile geht (ist: ' + JSON.stringify(tl0).slice(0, 80) + ')', typeof tl0 === 'string' && (tl0.match(/<table/g) || []).length === 2);
+  var tl1 = R.tabelleTeilen(at4x, R.tabelle(at4x, qidT(at4x, 'k')));
+  pruefe('T9 Teilen an Zeile 1: leerer Absatz vor der Tabelle, eine Tabelle (wie Word) (ist: ' + JSON.stringify(tl1).slice(0, 90) + ')', typeof tl1 === 'string' && (tl1.match(/<table/g) || []).length === 1 && /<p>&nbsp;<\/p>\s*<table>/.test(tl1));
+  pruefe('T9 Zeile 1 teilen: Rückgängig = Original-Bytes', typeof tl1 === 'string' && sha(undo(HT4, tl1)) === sha(HT4));
+  pruefe('T9 erste Datenzeile teilen: Rückgängig = Original-Bytes; Kopf steht in beiden Tabellen', typeof tl0 === 'string' && sha(undo(HT4, tl0)) === sha(HT4) && (tl0.match(/Kopf/g) || []).length === 2);
+  var HT4b = '<!DOCTYPE html><html><head><title>t</title></head><body><table><tr><td id="e1">a</td></tr><tr><td id="e2">b</td></tr></table></body></html>', at4b = Q.analysiere(HT4b), tl2 = R.tabelleTeilen(at4b, R.tabelle(at4b, qidT(at4b, 'e2')));
+  pruefe('T9 Gegenprobe: Tabelle ohne Kopf, an Zeile 2 geteilt: zwei Tabellen', typeof tl2 === 'string' && (tl2.match(/<table/g) || []).length === 2);
+
+  /* 2b-12: zweite Beschriftung einer Tabelle wird angehängt (als eigener Absatz mit Klasse «beschriftung», ein caption pro Tabelle ist HTML-Regel) */
+  var HT5 = '<!DOCTYPE html><html><head><title>t</title></head><body><table><caption>Tabelle 1</caption><tr><td id="z">a</td></tr></table><p>danach</p></body></html>', at5x = Q.analysiere(HT5), tt5 = R.tabelle(at5x, qidT(at5x, 'z'));
+  var cb = R.beschriftung(at5x, tt5, 'Tabelle 2: Nachtrag');
+  pruefe('T12 zweite Beschriftung: Quelle statt «Gibt es schon» (ist: ' + JSON.stringify(cb).slice(0, 70) + ')', typeof cb === 'string' && cb.indexOf('Tabelle 2: Nachtrag') > cb.indexOf('</table>') && cb.indexOf('Tabelle 2: Nachtrag') < cb.indexOf('<p>danach</p>') && (cb.match(/<caption/g) || []).length === 1);
+  pruefe('T12 Rückgängig = Original-Bytes', typeof cb === 'string' && sha(undo(HT5, cb)) === sha(HT5));
+  var HT6 = '<!DOCTYPE html><html><head><title>t</title></head><body><table><tr><td id="z">a</td></tr></table></body></html>', at6x = Q.analysiere(HT6), cb1 = R.beschriftung(at6x, R.tabelle(at6x, qidT(at6x, 'z')), 'Tabelle 1');
+  pruefe('T12 Gegenprobe: erste Beschriftung bleibt ein <caption>', typeof cb1 === 'string' && /<table><caption>Tabelle 1<\/caption>/.test(cb1));
+  var cb2 = typeof cb === 'string' ? Q.analysiere(cb) : null, cb3 = cb2 ? R.beschriftung(cb2, R.tabelle(cb2, qidT(cb2, 'z')), 'Tabelle 3') : null;
+  pruefe('T12 dritte Beschriftung ebenfalls möglich', typeof cb3 === 'string' && cb3.indexOf('Tabelle 3') > 0);
 //@@ENDE@@
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);

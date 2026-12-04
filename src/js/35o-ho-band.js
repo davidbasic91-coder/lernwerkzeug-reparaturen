@@ -941,10 +941,11 @@
     });
     return nurZellenText(a, zellOps(a, ops), neuZ);
   };
-  R.zeileWeg = function (a, t) { return t.zeilen.length < 2 ? fehl('letzte') : Q().entferne(a, t.zeile); };
+  /* abc-C1 2b-6: wie Word: ist es die einzige Zeile (Spalte), geht mit ihr die ganze Tabelle */
+  R.zeileWeg = function (a, t) { return t.zeilen.length < 2 ? Q().entferne(a, t.tabelle) : Q().entferne(a, t.zeile); };
   R.spalteWeg = function (a, t) {
     var g = R.raster(a, t.tabelle), e = g.zellen.filter(function (x) { return x.q === t.zelle; })[0]; if (!e) return fehl('tabelle');
-    var n = g.belegt.reduce(function (m, r) { return Math.max(m, r.length); }, 0); if (n < 2) return fehl('letzte');
+    var n = g.belegt.reduce(function (m, r) { return Math.max(m, r.length); }, 0); if (n < 2) return Q().entferne(a, t.tabelle);
     var c = e.c, gesehen = {}, schmaler = [], weg = [];
     g.belegt.forEach(function (reihe) { var x = reihe[c]; if (!x || gesehen[x.q]) return; gesehen[x.q] = 1; if (x.cs > 1) schmaler.push(x); else weg.push(x.q); });
     var src = a.src, b = a;
@@ -958,8 +959,10 @@
   };
   R.beschriftung = function (a, t, text) {   // <caption> als erstes Kind der Tabelle
     var tab = knoten(a, t.tabelle);
-    if (kinder(tab).some(function (k) { return k.tagName === 'caption'; })) return fehl('schon');
-    return Q().fuegeEin(a, t.tabelle, '<caption>' + String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</caption>', 'anfang');
+    var et = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    /* abc-C1 2b-12: eine Tabelle hat höchstens ein <caption> (HTML); jede weitere Beschriftung steht als Absatz «beschriftung» unter der Tabelle (wie weitere Beschriftungen in Word), gekennzeichnet für das Tabellenverzeichnis */
+    if (kinder(tab).some(function (k) { return k.tagName === 'caption'; })) return Q().fuegeEin(a, t.tabelle, '<p class="beschriftung" data-lw-tabellenbeschriftung="">' + et + '</p>', 'nach');
+    return Q().fuegeEin(a, t.tabelle, '<caption>' + et + '</caption>', 'anfang');
   };
 
   /* ---------- Seiten (Bauart mit section.page / div.page) ---------- */
@@ -1252,7 +1255,11 @@
      nacht/ablehnungen: auch über tbody-Grenzen und mit verbundenen Zellen: eine senkrecht verbundene Zelle über der Teilung wird gekürzt, ihr Rest steht
      als leere verbundene Zelle in der ersten Zeile der neuen Tabelle. Zeilen im tfoot bleiben in der ersten Tabelle. */
   R.tabelleTeilen = function (a, t) {
-    var l = R.sortierZeilen(a, t), tr0 = knoten(a, t.zeile), ix = l.indexOf(tr0); if (ix < 1) return fehl('teilen');
+    var l = R.sortierZeilen(a, t), tr0 = knoten(a, t.zeile), ix = l.indexOf(tr0);
+    /* abc-C1 2b-9: wie Word: an der ersten Zeile der Tabelle steht danach ein leerer Absatz davor (die Tabelle rückt nach unten); an der ersten Datenzeile unter einer Kopfzeile wird zwischen Kopf und Daten geteilt */
+    var alleZ = zeilen(knoten(a, t.tabelle));
+    if (alleZ[0] === tr0) return Q().fuegeEin(a, t.tabelle, '<p>&nbsp;</p>' + (a.zeilenende || '\n'), 'vor');
+    if (ix < 0) return fehl('teilen');
     if (l.some(function (x) { return !ort(x); })) return fehl('ort');
     var g = R.raster(a, t.tabelle), rs = g.zeilen.indexOf(t.zeile), ops = [], nr = 0, src = a.src;
     var quer = g.zellen.filter(function (z) { return z.r < rs && z.r + z.rs > rs; });
@@ -2630,7 +2637,7 @@
    ['zeile-weg', 'Zeile löschen', R.zeileWeg], ['spalte-weg', 'Spalte löschen', R.spalteWeg], ['kopfzeile', 'Kopfzeile', R.kopfzeile]].forEach(function (x) {
     def('tabelle.' + x[0], tabGrund, function () { return tabelle().then(function (z) { return z.fehler ? schreibe(x[1], z) : schreibe(x[1], x[2](z.a, z.t), { umbruch: true }); }); });
   });
-  def('tabelle.beschriftung', tabGrund, function () { return tabelle().then(function (z) { if (z.fehler) return schreibe('Beschriftung', z); return ui.eingabe('Tabelle beschriften', 'Beschriftung', 'Tabelle 1', 'Einfügen').then(function (v) { return v ? schreibe('Beschriftung', R.beschriftung(z.a, z.t, v), { umbruch: true }) : false; }); }); });
+  def('tabelle.beschriftung', tabGrund, function () { return tabelle().then(function (z) { if (z.fehler) return schreibe('Beschriftung', z); return ui.eingabe('Tabelle beschriften', 'Beschriftung', 'Tabelle ' + (z.a.el.filter(function (n, i) { return n.tagName === 'caption' || R.attr(z.a, i + 1, 'data-lw-tabellenbeschriftung') != null; }).length + 1), 'Einfügen').then(function (v) { return v ? schreibe('Beschriftung', R.beschriftung(z.a, z.t, v), { umbruch: true }) : false; }); }); });
   BEF['bild.beschriftung'] = { aktiv: wahlGrund, tun: function () { return ui.eingabe('Beschriftung', 'Text', 'Abbildung 1', 'Einfügen').then(function (v) { return v ? einsetzen('Beschriftung', '<p class="beschriftung">' + R.escT(v) + '</p>', 'nach') : false; }); } };
   /* Einfügen */
   function einfuegenArt(art) { return K() && K().einfuegenArt ? (K().einfuegenArt(art, 'nach'), true) : false; }
