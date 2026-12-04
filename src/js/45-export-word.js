@@ -1432,12 +1432,29 @@
   LW.docxSchmuckName = SCHMUCK_NAME;
   function objName(r) { return r.typ === 'bild' ? 'Bild' : (LW.rahmentypen && LW.rahmentypen[r.typ] && LW.rahmentypen[r.typ].name) || 'Objekt'; }
   function wo(ctx, si) { return ctx.praes ? 'auf Folie ' + (si + 1) : si < 0 ? 'im Folienmaster' : 'auf Seite ' + (si + 1); }
-  /* Link eines Objekts: Webadresse und E-Mail gehen an Bildern; Sprünge auf Seiten oder Absätze kennt Word an Bildern nicht */
+  /* Link eines Objekts: Webadresse und E-Mail als Link am Bild (a:hlinkClick); ein Sprung (#Block, @Seite, naechste/vorherige/erste/letzte)
+     wird ein interner Link auf eine Textmarke: Marke U+E004 Name U+E005 im Bildnamen, linkDatei() legt danach w:hyperlink w:anchor um den Lauf
+     mit dem Bild (wie bei Text, Einfügen > Link > Aktuelles Dokument). nacht/ablehnungen */
+  function sprungZiel(doc, ix, l, si) {
+    if (l.charAt(0) === '#') return ix.seiteVon[l.slice(1)] ? l.slice(1) : null;
+    var n = (doc.seiten || []).length, z = -1;
+    if (l.charAt(0) === '@') (doc.seiten || []).forEach(function (s, i) { if (s && s.id === l.slice(1)) z = i; });
+    else if (l === 'naechste') z = si + 1; else if (l === 'vorherige') z = si - 1; else if (l === 'erste') z = 0; else if (l === 'letzte') z = n - 1;
+    if (z < 0 || z >= n) return null;
+    var erst = null;
+    (doc.seiten[z].rahmen || []).forEach(function (rr) { if (!erst) LW.rahmenBloecke(rr, doc).forEach(function (b) { if (!erst && b && b.id != null) erst = b.id; }); });
+    return erst != null ? erst : { seite: z };   // Seite ohne Text: Textmarke am Absatz, mit dem die Seite in Word beginnt
+  }
+  function seitenMarke(z) { return 'lw_seite_' + (z + 1); }
+  LW.docxExport.sprungZiel = sprungZiel;
   function objektLink(ctx, r, si) {
     var l = String(r.link || '').trim();
     if (!l) return null;
     if (/^(https?:|mailto:)/i.test(l)) return l;
-    ctx.meldungen.push('Ein Sprung an einem Objekt ' + wo(ctx, si) + ' ist in Word nicht möglich und weggelassen (Links auf Webadressen und E-Mail gehen).');
+    var z = si >= 0 ? sprungZiel(ctx.doc, ctx.ix, l, si) : null;
+    if (z != null && typeof z === 'object' && ctx.seitenMarken[z.seite]) { ctx.objektSpruenge = (ctx.objektSpruenge || 0) + 1; return { anker: seitenMarke(z.seite) }; }
+    if (z != null && typeof z !== 'object' && ctx.marken[z]) { ctx.objektSpruenge = (ctx.objektSpruenge || 0) + 1; return { anker: marke(z) }; }
+    ctx.meldungen.push('Ein Sprung an einem Objekt ' + wo(ctx, si) + ' führt ins Leere (das Ziel gibt es nicht mehr) und ist weggelassen.');
     return null;
   }
   /* Textumbruch (K-07): r.umfluss 'rechteck' = Quadrat, 'oben-unten' = Oben und unten, 'kontur' = Passend; Abstand (mm) in margins (EMU).
@@ -1501,7 +1518,7 @@
   }
   /* Objekt -> ImageRun (verankert, wenn opt.anker), oder null mit Meldung */
   /* Etappe 5: Video und Ton (typ 'medium') als Vorschaubild (posterId, sonst Bild des Rahmentyps); Zeichnung als Bild des Rahmentyps,
-     ohne ein solches werden die Striche hier selbst gezeichnet. Übergänge und Animationen gibt es in Word nicht; sie entfallen ohne Hinweis. */
+     ohne ein solches werden die Striche hier selbst gezeichnet. Übergänge und Animationen gibt es in Word nicht; der Bericht nennt sie (nacht/ablehnungen). */
   function bytesAusDataUrl(d) { var b = atob(d.split(',')[1]), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
   function zeichnungPng(r, ppmm) {
     var c = document.createElement('canvas'); c.width = Math.max(1, Math.round((+r.b || 1) * ppmm)); c.height = Math.max(1, Math.round((+r.h || 1) * ppmm));
@@ -1568,7 +1585,7 @@
       }
       if ((r.typ === 'bild' || r.typ === 'form') && !p.gespiegelt && (r.spiegelH || r.spiegelV)) o.transformation.flip = { horizontal: !!r.spiegelH, vertical: !!r.spiegelV };
       if (r.dekorativ) o.decorative = true;
-      var link = objektLink(ctx, r, si); if (link) o.link = link;
+      var link = objektLink(ctx, r, si); if (link && link.anker) o.altText.name = '\uE004' + link.anker + '\uE005' + o.altText.name; else if (link) o.link = link;
       if ('lage' in opt) { if (opt.lage) o.floating = opt.lage; }   // EX-NF02: am Absatz verankert (null = inline)
       else if (opt.anker) o.floating = floating(D, r, opt.hinten, opt.z, ctx, opt.umfluss);
       ctx.objekte.bilder += 1;
@@ -1870,6 +1887,47 @@
       });
     }).catch(function (e) {
       if (window.console) console.warn('LW Word runde Ecken', e);
+      return blob;
+    });
+  }
+  /* Sprünge an Objekten: Lauf mit dem markierten Bild in w:hyperlink w:anchor legen (CT_Hyperlink enthält Läufe, EG_PContent; ein Lauf mit w:drawing
+     ist ein gewöhnlicher Lauf). Steht das Bild in einer Gruppe (mehrere Bilder in einem Lauf), gilt der Link nicht für die Gruppe: Meldung. nacht/ablehnungen */
+  function linkXml(xml) {
+    var res = { n: 0, gruppe: 0, ziele: [] }, MK = /\uE004([^\uE005]*)\uE005/;
+    var out = xml.replace(/<w:r>(?:(?!<\/w:r>)[\s\S])*?<w:drawing>[\s\S]*?<\/w:drawing>[\s\S]*?<\/w:r>/g, function (run) {
+      var m = MK.exec(run); if (!m) return run;
+      var sauber = run.replace(/\uE004[^\uE005]*\uE005/g, '');
+      if (/<wpg:wgp\b/.test(run)) { res.gruppe++; return sauber; }
+      res.n++;
+      var rid = 'rIdLWSprung' + res.n;   // dazu a:hlinkClick am Bild (wp:docPr, erstes Kind) mit Beziehung auf «#Textmarke», wie ein Link am Bild
+      res.ziele.push({ id: rid, anker: m[1] });
+      var klick = '<a:hlinkClick xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" r:id="' + rid + '"/>';
+      sauber = sauber.replace(/<wp:docPr\b([^>]*?)(\/>|>)/, function (g, at, ende) { return '<wp:docPr' + at + '>' + klick + (ende === '/>' ? '</wp:docPr>' : ''); });
+      return '<w:hyperlink w:anchor="' + m[1] + '" w:history="1">' + sauber + '</w:hyperlink>';
+    });
+    res.xml = out.replace(/\uE004[^\uE005]*\uE005/g, '');
+    return res;
+  }
+  function linkRels(rels, ziele) {
+    var t = ziele.map(function (z) { return '<Relationship Id="' + z.id + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="#' + z.anker + '" TargetMode="External"/>'; }).join('');
+    return rels.replace('</Relationships>', t + '</Relationships>');
+  }
+  LW.docxExport.linkRels = linkRels;
+  LW.docxExport.linkXml = linkXml;
+  function linkDatei(ctx, blob) {
+    if (!ctx.objektSpruenge) return Promise.resolve(blob);
+    var jz = window.JSZip ? Promise.resolve() : LW.ladeSkript('lib/jszip.min.js');
+    return jz.then(function () { return window.JSZip.loadAsync(blob); }).then(function (zip) {
+      return zip.file('word/document.xml').async('string').then(function (x) {
+        var r = linkXml(x);
+        if (r.gruppe) ctx.meldungen.push(r.gruppe === 1 ? 'Ein Sprung an einem Objekt in einer Gruppe ist in der Word-Datei nicht übernommen (die Gruppe ist ein Ganzes).' : r.gruppe + ' Sprünge an Objekten in Gruppen sind in der Word-Datei nicht übernommen (die Gruppe ist ein Ganzes).');
+        LW.docxExport.objektSpruenge = r.n;
+        zipText(zip, 'word/document.xml', r.xml);
+        return (r.ziele.length ? zip.file('word/_rels/document.xml.rels').async('string').then(function (rl) { zipText(zip, 'word/_rels/document.xml.rels', linkRels(rl, r.ziele)); }) : Promise.resolve()).then(function () { return zip.generateAsync({ type: 'blob', mimeType: blob.type || 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', compression: 'DEFLATE' }); });
+      });
+    }).catch(function (e) {
+      if (window.console) console.warn('LW Word Objektlinks', e);
+      ctx.meldungen.push('Sprünge an Objekten liessen sich nicht in die Word-Datei übernehmen.');
       return blob;
     });
   }
@@ -2399,6 +2457,22 @@
         while ((t = re.exec(st.html))) if (ix.seiteVon[t[1]]) m[t[1]] = true;
       });
     });
+    (doc.seiten || []).forEach(function (s, si) {   // Sprünge an Objekten (objektLink): Ziel braucht eine Textmarke. nacht/ablehnungen
+      (s && s.rahmen || []).forEach(function (r) {
+        var l = r && String(r.link || '').trim(); if (!l || /^(https?:|mailto:)/i.test(l)) return;
+        var z = sprungZiel(doc, ix, l, si); if (z != null && typeof z !== 'object') m[z] = true;
+      });
+    });
+    return m;
+  }
+  function sammleSeitenMarken(doc, ix) {   // Seiten ohne Text als Sprungziel eines Objekts. nacht/ablehnungen
+    var m = {};
+    (doc.seiten || []).forEach(function (s, si) {
+      (s && s.rahmen || []).forEach(function (r) {
+        var l = r && String(r.link || '').trim(); if (!l || /^(https?:|mailto:)/i.test(l)) return;
+        var z = sprungZiel(doc, ix, l, si); if (z != null && typeof z === 'object') m[z.seite] = true;
+      });
+    });
     return m;
   }
 
@@ -2420,7 +2494,7 @@
       var r = praes ? { o: 20, r: 20, u: 20, l: 20 } : (doc.raender || { o: 20, r: 20, u: 20, l: 25 });
       var textMm = Math.max(20, seitenBreite - (+r.l || 0) - (+r.r || 0));
       var ctx = { ids: ids, zids: zeichen.ids, zwerte: zeichen.werte, meldungen: [], uebersprungen: {}, felder: { ankreuz: 0, linie: 0 }, numbering: { n: 0, konfig: [], liste: stilTeil(doc, 'liste'), doc: doc }, textBreite: twipMm(textMm), textBreiteMm: textMm,
-        doc: doc, ix: ix, marken: sammleMarken(doc, ix), gesetzt: {}, beschriftungen: 0, verzeichnisse: {}, kf: {}, kfFelder: { seite: 0, seiten: 0, kapitel: 0 }, umfluss: { rechteck: 0, obenUnten: 0, kontur: 0 }, umflussTeils: [], umflussTextfeld: [], gruppenMarken: [], gruppenSeiten: {}, blockLaeufe: {}, ankerRueck: {}, ankerGebunden: 0, ohneAnkerObj: 0, storyAbsaetze: null, tabStile: tabellenStile(doc),
+        doc: doc, ix: ix, marken: sammleMarken(doc, ix), seitenMarken: sammleSeitenMarken(doc, ix), gesetzt: {}, beschriftungen: 0, verzeichnisse: {}, kf: {}, kfFelder: { seite: 0, seiten: 0, kapitel: 0 }, umfluss: { rechteck: 0, obenUnten: 0, kontur: 0 }, umflussTeils: [], umflussTextfeld: [], gruppenMarken: [], gruppenSeiten: {}, blockLaeufe: {}, ankerRueck: {}, ankerGebunden: 0, ohneAnkerObj: 0, storyAbsaetze: null, tabStile: tabellenStile(doc),
         hatZiel: function (id) { return !!ix.seiteVon[id]; } };
       // Name der Formatvorlage «Überschrift 1» in Word (für STYLEREF in der Kopfzeile)
       Object.keys(doc.vorlagen || {}).forEach(function (id) {
@@ -2443,6 +2517,11 @@
       ctx.kom = doc.fassungSicht === 'lern' ? null : kommentarWerk(doc);
       if (ctx.kom && !ctx.kom.da) ctx.kom = null;
       if (praes && doc.master && (doc.master.elemente || []).length) ctx.meldungen.push('Die Elemente des Folienmasters sind in Word nicht übernommen.');
+      (function () {   // nacht/ablehnungen: Animationen und Übergänge entfielen bisher ohne Hinweis (Kommentar «sie entfallen ohne Hinweis»)
+        var an = 0, ue = 0;
+        (doc.seiten || []).forEach(function (sx) { if (!sx) return; if (Array.isArray(sx.animationen)) an += sx.animationen.length; if (sx.uebergang) ue++; });
+        if (an || ue) ctx.meldungen.push('Animationen und Übergänge gibt es in Word nicht: ' + [an ? (an === 1 ? 'eine Animation' : an + ' Animationen') : '', ue ? (ue === 1 ? 'ein Übergang' : ue + ' Übergänge') : ''].filter(Boolean).join(' und ') + (an + ue === 1 ? ' fehlt' : ' fehlen') + ' in der Word-Datei (in PowerPoint bleiben sie).');
+      })();
       ctx.stilRegel = {};
       ctx.storyId = praes ? null : storyWahl(doc);   // X-01a: Haupttext als Story (nur mit Textfluss)
       if (ctx.storyId) {   // EX-NF02: Absätze der Hauptstory = mögliche Ziele verankerter Objekte
@@ -2486,7 +2565,9 @@
         if (praes) {
           // Jede Folie ein Abschnitt (Titel als Überschrift, dann die Inhalte in Lesereihenfolge)
           proSeite.forEach(function (el) {
-            abschnitte.push({ properties: { type: D.SectionType.NEXT_PAGE, page: seitenEig }, children: el.inhalt.length ? el.inhalt : [leer(false)] });
+            var kid = el.inhalt.length ? el.inhalt : [leer(false)], si0 = proSeite.indexOf(el);
+            if (ctx.seitenMarken[si0]) kid = [new D.Paragraph({ style: ids.standard, spacing: { before: 0, after: 0, line: 20, lineRule: 'exact' }, children: [new D.Bookmark({ id: seitenMarke(si0), children: [] })] })].concat(kid);   // nacht/ablehnungen
+            abschnitte.push({ properties: { type: D.SectionType.NEXT_PAGE, page: seitenEig }, children: kid });
           });
         } else {
           // Ein Abschnitt des Lernwerkzeugs (K-13, LW.abschnitte) ist ein Abschnitt in Word, mit eigenen Rändern, Kopf- und Fusszeilen und eigener Seitenzählung.
@@ -2507,6 +2588,7 @@
             if (story && k === 0 && story.vorn) kinder.push(story.vorn);
             for (var i = a.vonSeite; i <= a.bisSeite && i < proSeite.length; i++) {
               var el = proSeite[i];
+              if (story && !story.fest[i] && ctx.seitenMarken[i]) kinder.push(new D.Paragraph({ style: ids.standard, spacing: { before: 0, after: 0, line: 20, lineRule: 'exact' }, children: [new D.Bookmark({ id: seitenMarke(i), children: [] })] }));   // nacht/ablehnungen
               if (story && !story.fest[i]) {
                 // Story: der Strom läuft durch; nur eine Seite ohne passenden Absatz trägt ihre Objekte an einem eigenen kaum sichtbaren Absatz
                 if (story.eigen[i]) kinder.push(new D.Paragraph({ style: ids.standard, spacing: { before: 0, after: 0, line: 20, lineRule: 'exact' }, children: el.anker }));
@@ -2514,11 +2596,12 @@
                 Array.prototype.push.apply(kinder, el.ende);
                 continue;
               }
-              if (i > a.vonSeite || el.anker.length) {
+              var smk = ctx.seitenMarken[i] ? [new D.Bookmark({ id: seitenMarke(i), children: [] })] : [];   // nacht/ablehnungen: Sprungziel Seite
+              if (i > a.vonSeite || el.anker.length || smk.length) {
                 // Eine Seite des Lernwerkzeugs ist ein fester Behälter: jede Folgeseite beginnt in Word auf einer neuen Seite (am Abschnittsanfang der Abschnittsumbruch).
                 // Der Umbruch steht an einem eigenen, kaum sichtbaren Absatz vor dem ersten Inhalt der Folgeseite.
                 // An diesem ersten Absatz der Seite hängen die verankerten Objekte (auf der ersten Seite nur, wenn es welche gibt).
-                kinder.push(new D.Paragraph({ style: ids.standard, pageBreakBefore: i > a.vonSeite, spacing: { before: 0, after: 0, line: 20, lineRule: 'exact' }, children: el.anker }));
+                kinder.push(new D.Paragraph({ style: ids.standard, pageBreakBefore: i > a.vonSeite, spacing: { before: 0, after: 0, line: 20, lineRule: 'exact' }, children: smk.concat(el.anker) }));
               }
               Array.prototype.push.apply(kinder, el.inhalt);
               Array.prototype.push.apply(kinder, el.ende);
@@ -2610,7 +2693,7 @@
           numbering: { config: ctx.numbering.konfig.length ? ctx.numbering.konfig : [{ reference: 'lw-leer', levels: listenEbenen(D, 'punkt') }] },
           sections: abschnitte
         });
-        return D.Packer.toBlob(d).then(function (blob) { return gruppenDatei(ctx, blob); }).then(function (blob) { return ketteDatei(ctx, blob); }).then(function (blob) { return stilDatei(ctx, blob); }).then(function (blob) { return spiegelDatei(ctx, doc, blob); }).then(function (blob) { return rundDatei(ctx, blob); }).then(function (blob) {
+        return D.Packer.toBlob(d).then(function (blob) { return gruppenDatei(ctx, blob); }).then(function (blob) { return ketteDatei(ctx, blob); }).then(function (blob) { return stilDatei(ctx, blob); }).then(function (blob) { return spiegelDatei(ctx, doc, blob); }).then(function (blob) { return rundDatei(ctx, blob); }).then(function (blob) { return linkDatei(ctx, blob); }).then(function (blob) {
           var m = [];
           ctx.meldungen.forEach(function (t) { m.push(t); });
           var u = Object.keys(ctx.uebersprungen).map(function (k) { return k + (ctx.uebersprungen[k] > 1 ? ' (' + ctx.uebersprungen[k] + ' mal)' : ''); });
@@ -2644,7 +2727,11 @@
     function n(k, eins, viele) { return k === 1 ? eins : k + ' ' + viele; }
     if (z.felder && !(doc.schutz && doc.schutz.art === 'felder')) out.push(n(z.felder, 'Ein Ausfüllfeld wird', 'Ausfüllfelder werden') + ' in Word zu ' + (z.felder === 1 ? 'einer Linie' : 'Linien') + ' zum Schreiben von Hand.');   // 45-export-word.js:983-1004 (echte Formularfelder nur mit Schutz «felder», :2092)
     if (z.ebenenWeg) out.push(z.ebenenWeg === 1 ? 'Ein Objekt auf einer ausgeblendeten oder nicht druckbaren Ebene fehlt in der Word-Datei.' : z.ebenenWeg + ' Objekte auf ausgeblendeten oder nicht druckbaren Ebenen fehlen in der Word-Datei.');   // :2220
-    if (z.spruenge) out.push(z.spruenge === 1 ? 'Ein Sprung an einem Objekt geht in Word nicht; Links auf Webadressen und E-Mail gehen.' : z.spruenge + ' Sprünge an Objekten gehen in Word nicht; Links auf Webadressen und E-Mail gehen.');   // :1198-1201
+    if (z.spruenge) {   // Sprünge an Objekten werden interne Links (objektLink); verloren geht nur ein Sprung ohne Ziel. nacht/ablehnungen
+      var ixv = (LW.dossier && LW.dossier.index && LW.dossier.index(doc)) || { seiteVon: {} }, leer = 0;
+      (doc.seiten || []).forEach(function (s, si) { (s && s.rahmen || []).forEach(function (r) { var l = r && String(r.link || '').trim(); if (l && !/^(https?:|mailto:)/i.test(l) && sprungZiel(doc, ixv, l, si) == null) leer++; }); });
+      if (leer) out.push(leer === 1 ? 'Ein Sprung an einem Objekt führt ins Leere und fehlt in Word.' : leer + ' Sprünge an Objekten führen ins Leere und fehlen in Word.');
+    }
     if (z.aufnahmen) out.push('Sprachaufnahmen sind in Word nicht enthalten.');   // :2125
     if (z.medien) out.push((z.medien === 1 ? 'Ein Video oder Ton steht' : z.medien + ' Videos oder Töne stehen') + ' in Word nur als Vorschaubild.');   // :2127
     if (praes && doc.master && (doc.master.elemente || []).length) out.push('Die Elemente des Folienmasters sind in Word nicht enthalten.');   // :2092
