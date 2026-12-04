@@ -46,7 +46,7 @@ gleich('F4 Stelle = bisheriger Absatz (mit id)', s4 && s4.slice(r.stelle, r.stel
 r = R.teileAbsatz(a, qL, 0, 4);
 diff('F5 Enter im Listenpunkt', H, r, { alt: '', neu: '</li><li>' });
 /* F6 Text direkt im div: kein Absatz -> Meldung */
-gleich('F6 Enter ohne Absatz', R.teileAbsatz(a, qD, 0, 3), { fehler: 'absatz' });
+r = R.teileAbsatz(a, qD, 0, 3); diff('F6 Enter ohne Absatz: neuer Absatz wie Word (nacht/ablehnungen)', H, r, { alt: ' Text', neu: '<div> Text</div>' });
 /* F7 Entität: Stelle nach «A &amp;» (dekodiert 3) */
 r = R.teileAbsatz(a, qE, 0, 3);
 diff('F7 Enter nach einer Entität', H, r, { alt: '', neu: '</p><p>' });

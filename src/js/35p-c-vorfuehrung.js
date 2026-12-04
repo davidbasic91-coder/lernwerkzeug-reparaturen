@@ -347,13 +347,16 @@
     return X.html(artId, sTeil).then(function (r) {
       var titel = '«' + r.name + '» einfügen';
       var p = K() && K().pruefeHtml ? K().pruefeHtml(r.html) : { ok: true };
-      if (p && p.ok === false) { toast('Der Baustein liess sich nicht als HTML einfügen: ' + (p.fehler || []).join(' ')); return false; }
+      if (p && p.ok === false && !p.nurAktiv) { toast('Der Baustein liess sich nicht als HTML einfügen: ' + (p.fehler || []).join(' ')); return false; }
+      return (p && p.nurAktiv ? K().freigabe(p) : Promise.resolve(true)).then(function (ja) { if (!ja) return false; return weiter(); });   // Nr. 56 (Weg A)
+      function weiter() {
       X.letzter = { art: artId, bytes: r.html.length, ganzeSeite: r.ganzeSeite, blockzahl: r.blockzahl, objekte: r.objekte, notiz: r.notiz };
       if (!r.ganzeSeite) return B.einsetzen(titel, r.html, 'nach');
       return seiteFuer().then(function (sp) {
         if (!sp) { toast('Die Datei hat keine Seiten (section/div mit Klasse «page»). Ganzseitige Bausteine brauchen eine Seite.'); return false; }
         return B.schreibe(titel, T.seiteMit(O().analyse(), sp, r.html), { umbruch: true });
       });
+      }
     });
   };
   function galerie(arg) {

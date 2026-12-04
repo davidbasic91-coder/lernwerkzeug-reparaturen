@@ -4,7 +4,7 @@
 
    Messung (Form):
    { seiten: [{ q, id, klassen, auto (data-lw-auto="1"), faden2 (direktes Kind .faden2), platz (px: Oberkante .faden2 − Oberkante erster Fluss-Block),
-                ueberlauf? (nur Seiten ohne .faden2), nr? (gedruckte Seitenzahl, sonst Index + 1),
+                ueberlauf? (nur Seiten ohne .faden2; dort ist platz = Seitenende − Oberkante erster Fluss-Block, nacht/ablehnungen), nr? (gedruckte Seitenzahl, sonst Index + 1),
                 kinder: [{ q, tag, klassen, h (px inkl. margin-bottom), felder? (Anzahl Eingabefelder) }] }],   // kinder = alle direkten Element-Kinder der section, in Reihenfolge
      ids?: [alle Ids der Datei], verteilt?: true wenn die Datei schon an Lernende ging }
    q = Stelle in der Analyse (LW.hoQuelle.analysiere), mit der gemessen wurde.
@@ -13,7 +13,14 @@
              { art: 'verschiebe', kinder: [q], von (Id), nach (Id), wo: 'anfang'|'ende' }
              { art: 'entferneSeite', q, id }
              { art: 'nummern', karte: { alt: neu }, familien: [[Id, …]] }
-             { art: 'meldung', typ: 'ueberlauf'|'zuGross'|'keineId'|'felder'|'loesung', seite?, text } */
+             { art: 'teile', q, seite (Id), wie: 'reihen'|'punkte'|'kinder'|'zeilen', schnitte: [{ q } | { i, o }] }   (nacht/ablehnungen, 35g:127)
+             { art: 'meldung', typ: 'ueberlauf'|'zuGross'|'keineId'|'felder'|'loesung', seite?, text }
+   nacht/ablehnungen (35g:127, wie Word): Passt ein einzelner Block nicht auf die Seite, wird er geteilt statt gemeldet, wenn die Messung seine Teile kennt:
+   kind.teile = { art: 'reihen' (Tabellenzeilen ausser thead/tfoot) | 'punkte' (li einer Liste) | 'kinder' (Kind-Elemente eines Kastens) | 'zeilen' (Textzeilen),
+                  liste: [{ q, h } | { i, o, h }] } (i/o = Textknoten und Zeichen wie LW.hoQuelle.textknoten, Beginn der Zeile).
+   Ein Schritt «teile» schneidet den Block an den Stellen, wo die Seite voll ist; die Teile sind danach eigene Blöcke, die die nächste Runde wie
+   jeden Block auf die Folgeseiten verteilt. Tabelle: Kopf (thead, colgroup) kommt in jeden Teil, tfoot in den letzten. Textzeilen: mindestens zwei
+   Zeilen am Ende (Absatzkontrolle wie Word). Inline-Hüllen werden an der Schnittstelle geschlossen und im neuen Absatz ohne id wieder geöffnet. */
 (function () {
   'use strict';
   var LW = window.LW = window.LW || {};
@@ -64,10 +71,15 @@
   function fortsetzung(grund, id) {
     return !!grund && typeof id === 'string' && id.length === grund.length + 1 && id.indexOf(grund) === 0 && /[b-z]/.test(id.charAt(grund.length));
   }
+  function ohneFadenTeilbar(s) { return !s.faden2 && !!s.ueberlauf && !!s.id && +s.platz > 0; }
   U.ketten = function (seiten) {
     var ketten = [], akt = null;
     seiten.forEach(function (s, i) {
-      if (!s.faden2) { akt = null; return; }
+      if (!s.faden2) {   // nacht/ablehnungen: Seite ohne .faden2, die überläuft, bricht um wie Word (Platz bis zum Seitenende); Fortsetzungen des Werkzeugs gehören dazu
+        if (akt && akt.ohne && s.auto && fortsetzung(akt.grund, s.id)) { akt.seiten.push(i); return; }
+        if (ohneFadenTeilbar(s)) { akt = { grund: s.id, seiten: [i], ohne: true }; ketten.push(akt); return; }
+        akt = null; return;
+      }
       if (akt && fortsetzung(akt.grund, s.id)) akt.seiten.push(i);
       else { akt = { grund: s.id || '', seiten: [i] }; ketten.push(akt); }
     });
@@ -101,11 +113,33 @@
   function kopfVorlage(s) { return kopfWahl(s.kinder, U.rollen(s.kinder)); }   // was die neue Seite vom Kopf übernimmt
 
   /* simuliere: wie plane, liefert zusätzlich die Messung nach dem Umbruch (gleiche Höhen, neue Seiten geschätzt) */
+  /* 35g:127: Schnitte für den letzten Block der (einzigen) Gruppe, der nicht passt. frei1 = Platz auf dieser Seite, frei = Platz einer Folgeseite */
+  function teilPlan(z, platzNeu) {
+    var g = z.gruppen[z.gruppen.length - 1]; if (!g) return null;
+    var b = g.kinder[g.kinder.length - 1], t = b && b.teile, l = t && t.liste;
+    if (!l || l.length < 2 || !/^(reihen|punkte|kinder|zeilen)$/.test(t.art)) return null;
+    var sum = summe(l), rest = Math.max(0, (+b.h || 0) - sum);
+    var vorne = 0; z.gruppen.forEach(function (x) { if (x !== g) vorne += x.h; });
+    var cap = z.platz - z.schlussH - vorne - (g.h - (+b.h || 0)) - rest, capN = platzNeu - rest;
+    var schnitte = [], acc = 0, start = 0;
+    for (var i = 0; i < l.length; i++) {
+      var h = +l[i].h || 0;
+      if (acc + h > cap + TOL && i > start) { schnitte.push(i); start = i; acc = 0; cap = capN; }
+      acc += h;
+    }
+    if (t.art === 'zeilen' && schnitte.length && l.length - schnitte[schnitte.length - 1] < 2) {   // Absatzkontrolle: keine einzelne letzte Zeile
+      var vor = schnitte.length > 1 ? schnitte[schnitte.length - 2] : 0;
+      if (schnitte[schnitte.length - 1] - vor > 2) schnitte[schnitte.length - 1]--;
+    }
+    if (!schnitte.length) return null;
+    return { art: 'teile', q: b.q, seite: z.id, wie: t.art, schnitte: schnitte.map(function (i) { var x = l[i]; return t.art === 'zeilen' ? { i: x.i, o: x.o } : { q: x.q }; }) };
+  }
+
   U.simuliere = function (m) {
-    var seiten = m.seiten || [], meld = [], neueSeiten = [], weg = [], aenderung = false;
+    var seiten = m.seiten || [], meld = [], neueSeiten = [], weg = [], aenderung = false, teilen = [];
     var alle = (m.ids || seiten.map(function (s) { return s.id; })).filter(Boolean);
     seiten.forEach(function (s) {
-      if (!s.faden2 && s.ueberlauf) meld.push(meldung('ueberlauf', 'Seite «' + (s.id || '?') + '» läuft über. Seiten ohne Fusszeile (.faden2) werden nicht umbrochen.', s.id));
+      if (!s.faden2 && s.ueberlauf && !ohneFadenTeilbar(s)) meld.push(meldung('ueberlauf', 'Seite «' + (s.id || '?') + '» läuft über. ' + (!s.id ? 'Sie hat keine Id; ohne Id lässt sich keine Fortsetzungsseite benennen.' : 'Ihr Seitenende liess sich nicht messen.'), s.id));
     });
     var ergebnis = U.ketten(seiten).map(function (k) {
       var Z = k.seiten.map(function (i) { return zustand(seiten[i]); }), vorher = Z.length;
@@ -124,7 +158,12 @@
           }
           ziel.gruppen.unshift(z.gruppen.pop());
         }
-        if (benutzt(z) > z.platz + TOL) meld.push(meldung('zuGross', 'Seite «' + z.id + '»: Der Inhalt passt nicht auf eine Seite und lässt sich nicht weiter teilen.', z.id));
+        if (benutzt(z) > z.platz + TOL) {
+          var vt = Z.filter(function (x) { return !x.neu; }).pop(), kbt = kopfVorlage(vt.s);
+          var tp = teilPlan(z, vt.platz + vt.kopfH - (kbt ? +kbt.h || 0 : 0));
+          if (tp) teilen.push(tp);
+          else meld.push(meldung('zuGross', 'Seite «' + z.id + '»: Der Inhalt passt nicht auf eine Seite und lässt sich nicht weiter teilen.', z.id));
+        }
         /* zurückziehen (D9): nur aus Werkzeug-Seiten, leere Werkzeug-Seiten überspringen, nie über Davids Seiten hinweg */
         for (var n = j + 1; n < Z.length && Z[n].auto; ) {
           if (!Z[n].gruppen.length) { n++; continue; }
@@ -135,6 +174,8 @@
       Z.forEach(function (z) { if (bleibt.indexOf(z) < 0 && !z.neu) weg.push(z); });
       return { kette: k, Z: bleibt, alt: Z, geaendert: bleibt.length !== vorher };
     });
+    /* 35g:127: erst teilen (eigener Schritt), die nächste Runde misst neu und verteilt die Teile */
+    if (teilen.length) return { schritte: teilen.concat(meld), messung: m, teilen: true };
 
     /* Schritte aus dem Endstand: je Seite Segmente fremder Blöcke */
     var schritte = [], verschiebe = [], felder = false, herkunft = {};
@@ -167,7 +208,7 @@
     weg.forEach(function (z) { wegIds[z.id] = true; });
     schritte.forEach(function (x) { if (x.art === 'neueSeite') neueSeiten.forEach(function (z) { if (z.id === x.id) z.nachId = x.nach; }); });
     seiten.forEach(function (s) {
-      if (!wegIds[s.id] || !s.faden2) reihe.push({ s: s });
+      if (!wegIds[s.id] || !(s.faden2 || s.auto)) reihe.push({ s: s });
       var kette = [s.id], weiter = true;
       while (weiter) {
         weiter = false;
@@ -201,7 +242,7 @@
       } else {
         var n = x.neu, vs = n.vorlage.s, fest = vs.kinder.filter(function (b) { return hat(b, FEST); }), mitte2 = [];
         n.gruppen.forEach(function (g) { mitte2 = mitte2.concat(g.kinder); });
-        nachher.push({ q: null, id: n.id, klassen: vs.klassen, auto: true, faden2: true, platz: n.platz,
+        nachher.push({ q: null, id: n.id, klassen: vs.klassen, auto: true, faden2: !!vs.faden2, platz: n.platz,
           kinder: fest.filter(function (b) { return hat(b, ['thumbs']); }).concat(n.kopfBlock ? [n.kopfBlock] : [], mitte2, fest.filter(function (b) { return hat(b, ['faden2']); })) });
       }
     });
@@ -410,7 +451,88 @@
     return schlecht;
   }
 
+  /* ---------- 35g:127: Block teilen ---------- */
+  function ohneId(tag) { return tag.replace(/\s+id\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/i, ''); }
+  function startTag(a, n) { var L = ort(n); return a.src.slice(L.startOffset, L.startTag.endOffset); }
+  function aussen(a, n) { var q = qVon(a, n), s0 = ort(n).startOffset; return { s: s0, e: s0 + text(Q().ausschnitt(a, q)).length }; }
+  function html(a, n) { var r = aussen(a, n); return a.src.slice(r.s, r.e); }
+  function endTagVon(n) { return '</' + n.tagName + '>'; }
+  function mitAttr(tag, name, wert) {   // Attribut im Starttag setzen oder ersetzen
+    var re = new RegExp('(\\s)' + name + '\\s*=\\s*("[^"]*"|\'[^\']*\'|[^\\s>]+)', 'i');
+    if (re.test(tag)) return tag.replace(re, '$1' + name + '="' + wert + '"');
+    return tag.replace(/(\s*\/?>)$/, ' ' + name + '="' + wert + '"$1');
+  }
+  function teileEin(a, st) {
+    var n = a.el[st.q - 1]; if (!n || !ort(n) || !ort(n).startTag || !ort(n).endTag) throw new Error('teile: Block ohne Anfang oder Ende in der Quelle');
+    var ed = [], kopf = ohneId(startTag(a, n)), ende = aussen(a, n).e;
+    function schnittEl(x) { var e = a.el[x.q - 1]; if (!e) throw new Error('teile: Schnittstelle fehlt'); return e; }
+    if (st.wie === 'reihen') {
+      var reihen = [], koepfe = [], fuss = null, tb = [];
+      kinderEl(n).forEach(function (k) {
+        if (k.tagName === 'thead' || k.tagName === 'colgroup') koepfe.push(k);
+        else if (k.tagName === 'tfoot') fuss = k;
+        else if (k.tagName === 'tbody') { tb.push(k); kinderEl(k).forEach(function (r) { if (r.tagName === 'tr') reihen.push(r); }); }
+        else if (k.tagName === 'tr') reihen.push(k);
+      });
+      (n.childNodes || []).forEach(function (k) { if (k.tagName === 'tbody' && !ort(k)) kinderEl(k).forEach(function (r) { if (r.tagName === 'tr') reihen.push(r); }); });   // tbody ohne Tag in der Quelle
+      reihen.sort(function (x, y) { return ort(x).startOffset - ort(y).startOffset; });
+      var idx = st.schnitte.map(function (x) { return reihen.indexOf(schnittEl(x)); });
+      if (idx.some(function (i) { return i <= 0; })) throw new Error('teile: Schnitt liegt nicht zwischen Tabellenzeilen');
+      var kopfHtml = koepfe.map(function (k) { return html(a, k); }).join('');
+      var stuecke = idx.map(function (i, j) {
+        var bis = j + 1 < idx.length ? idx[j + 1] : reihen.length;
+        return kopf + kopfHtml + '<tbody>' + reihen.slice(i, bis).map(function (r) { return html(a, r); }).join('') + '</tbody>' + (j === idx.length - 1 && fuss ? html(a, fuss) : '') + '</table>';
+      });
+      var weg = reihen.slice(idx[0]), ganzWeg = {};
+      tb.forEach(function (t) { var rs = kinderEl(t).filter(function (r) { return r.tagName === 'tr'; }); if (rs.length && rs.every(function (r) { return weg.indexOf(r) >= 0; })) ganzWeg[ort(t).startOffset] = t; });
+      Object.keys(ganzWeg).forEach(function (k) { ed.push(aussen(a, ganzWeg[k])); });
+      weg.forEach(function (r) { if (!ganzWeg[ort(r.parentNode) && ort(r.parentNode).startOffset]) ed.push(aussen(a, r)); });
+      if (fuss) ed.push(aussen(a, fuss));
+      ed.forEach(function (x) { x.html = ''; });
+      ed.push({ s: ende, e: ende, html: '\n' + stuecke.join('\n') });
+    } else if (st.wie === 'punkte' || st.wie === 'kinder') {
+      var ks = kinderEl(n), id2 = st.schnitte.map(function (x) { return ks.indexOf(schnittEl(x)); });
+      if (id2.some(function (i) { return i <= 0; })) throw new Error('teile: Schnitt liegt nicht zwischen den Teilen');
+      var ol = n.tagName === 'ol' && !/\sreversed\b/i.test(kopf), start0 = parseInt(attr(n, 'start'), 10); if (!isFinite(start0)) start0 = 1;
+      var st2 = id2.map(function (i, j) {
+        var bis = j + 1 < id2.length ? id2[j + 1] : ks.length, tg = kopf;
+        if (ol) tg = mitAttr(kopf, 'start', String(start0 + ks.slice(0, i).filter(function (k) { return k.tagName === 'li'; }).length));
+        return tg + ks.slice(i, bis).map(function (k) { return html(a, k); }).join('') + endTagVon(n);
+      });
+      ed.push({ s: ort(ks[id2[0]]).startOffset, e: aussen(a, ks[ks.length - 1]).e, html: '' });
+      ed.push({ s: ende, e: ende, html: '\n' + st2.join('\n') });
+    } else if (st.wie === 'zeilen') {
+      var innenS = ort(n).startTag.endOffset, innenE = ort(n).endTag.startOffset;
+      st.schnitte.forEach(function (x) {
+        var s0 = Q().quellStelle(a, st.q, x.i, x.o); if (typeof s0 !== 'number') throw new Error('teile: Zeile nicht in der Quelle');
+        if (s0 <= innenS || s0 >= innenE) throw new Error('teile: Zeile am Rand');
+        var kette = [];
+        (function lauf(k) {
+          kinderEl(k).forEach(function (c) {
+            var L = ort(c); if (!(L.startOffset < s0 && s0 < (L.endTag ? L.endTag.endOffset : L.endOffset))) return;
+            if (!L.startTag || !L.endTag || s0 < L.startTag.endOffset || s0 > L.endTag.startOffset) throw new Error('teile: Schnitt in einem Tag');
+            kette.push(c); lauf(c);
+          });
+        })(n);
+        var zu = kette.slice().reverse().map(endTagVon).join(''), auf = kette.map(function (c) { return ohneId(startTag(a, c)); }).join('');
+        ed.push({ s: s0, e: s0, html: zu + endTagVon(n) + '\n' + kopf + auf });
+      });
+    } else throw new Error('teile: unbekannte Art');
+    return ed;
+  }
+  function wendeTeile(a, ts) {
+    var ed = [];
+    ts.forEach(function (st) { ed = ed.concat(teileEin(a, st)); });
+    ed.sort(function (x, y) { return y.s - x.s || y.e - x.e; });
+    var src = a.src, letzt = Infinity;
+    ed.forEach(function (x) { if (x.e > letzt) throw new Error('teile: Stellen überlappen'); src = src.slice(0, x.s) + x.html + src.slice(x.e); letzt = x.s; });
+    return src;
+  }
+  U.wendeTeile = function (a, ts) { return wendeTeile(a, ts); };
+
   U.wende = function (analyse, schritte) {
+    var ts = (schritte || []).filter(function (x) { return x.art === 'teile'; });
+    if (ts.length) return wendeTeile(analyse, ts);   // 35g:127: Teilen ist eine Runde für sich
     var s = (schritte || []).filter(function (x) { return x.art === 'verschiebe' || x.art === 'neueSeite' || x.art === 'entferneSeite'; });
     var num = (schritte || []).filter(function (x) { return x.art === 'nummern'; })[0];
     if (!s.length && !num) return analyse.src;

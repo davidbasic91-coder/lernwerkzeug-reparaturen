@@ -82,7 +82,7 @@
       var s = seiten[k], p = { f: f, k: k, typ: f.typ === 'text' || f.typ === 'auswahl' ? f.typ : 'kaestchen', name: null, radio: f.typ === 'radio' };   // nacht-par-e/-j: auswahl = Auswahlfeld (/Ch)
       if (!p.radio) {
         p.name = f.name ? String(f.name) : String(s.id !== undefined ? s.id : 's' + (k + 1)).replace(/\./g, '_') + '-f' + (zaehler[k] < 10 ? '0' : '') + zaehler[k];
-        if (fest[p.name]) doppelt.push(p.name); else fest[p.name] = 1;
+        if (fest[p.name]) { doppelt.push(p.name); p.name = eindeutig(p.name, fest); } else fest[p.name] = 1;   // nacht/ablehnungen: zweites Feld gleichen Namens wird «name_2» (wie zwei getrennte Eingabefelder im HTML)
       }
       var x = f.x * PX_PT, y = f.y * PX_PT, b = f.b * PX_PT, h = f.h * PX_PT;   // kette.py:220
       if (p.typ === 'text' || p.typ === 'auswahl') {
@@ -92,7 +92,7 @@
       } else p.rect = [x, y, x + b, y + h];
       plan.push(p);
     });
-    if (doppelt.length) throw fehlerMit('Feldname doppelt: ' + doppelt.filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ') + '. Die Felder werden nicht gesetzt.', 'namen');
+    H.hinweise = doppelt.length ? ['Feldname doppelt: ' + doppelt.filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ') + '. Die weiteren Felder mit diesem Namen heissen im PDF mit angehängter Nummer (_2, _3 …), damit jedes für sich ausgefüllt wird.'] : [];
     plan.forEach(function (p) {            // radio → Kästchen je Option (D7); Name aus Gruppe + Option wie auswahl.py
       if (!p.radio) return;                // mit data-feld (f.name): dieser Name bleibt als Präfix, «<name>-<Option>» (wie ampelpick in 35i)
       var f = p.f, hatOpt = f.option !== undefined || f.wert !== undefined, opt = f.option !== undefined ? f.option : (f.wert !== undefined ? f.wert : (f.name || ''));

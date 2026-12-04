@@ -57,6 +57,11 @@
   function zahlText(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '’'); }
 
   var logik = { bildRechteck: bildRechteck, punktZuPixel: punktZuPixel, ausschnittRahmen: ausschnittRahmen, modusVon: modusVon, insRahmen: insRahmen, ausRahmen: ausRahmen, zahlText: zahlText };
+  /* nacht/ablehnungen: Arbeitsgrösse für sehr grosse Bilder (höchstens max Pixel, Seitenverhältnis bleibt) */
+  logik.arbeitsGroesse = function (w, h, max) {
+    if (!(w * h > max)) return { w: w, h: h, verkleinert: null };
+    var f = Math.sqrt(max / (w * h)); return { w: Math.max(1, Math.floor(w * f)), h: Math.max(1, Math.floor(h * f)), verkleinert: { w: w, h: h } };
+  };
   LW.zauberstabBildLogik = logik;
   if (typeof module !== 'undefined' && module.exports) module.exports = logik;
   if (typeof document === 'undefined' || !LW.ui || !LW.zauberstabPixel) return;   // ohne Seite (Test) endet hier
@@ -116,12 +121,15 @@
       return ladeBild(m.dataUrl).then(function (img) {
         var w = m.bpx || img.naturalWidth, h = m.hpx || img.naturalHeight;
         if (!(w > 0 && h > 0)) throw new Error('Das Bild hat keine Grösse.');
-        if (w * h > MAX_PIXEL) { var e = new Error('Das Bild ist zu gross für den Zauberstab.'); e.gross = true; throw e; }
+        /* nacht/ablehnungen: sehr grosse Bilder (über 100 MP) nicht ablehnen, sondern verkleinert bearbeiten (wie Word, das Bilder beim Bearbeiten
+           und Speichern ohnehin herunterrechnet). Auswahl und Ergebnis haben dann die verkleinerte Grösse (höchstens 100 MP). */
+        var ag = logik.arbeitsGroesse(w, h, (LW.zauberstabBild && LW.zauberstabBild.maxPixel) || MAX_PIXEL), verkleinert = ag.verkleinert; w = ag.w; h = ag.h;   // maxPixel: Prüfhaken
         var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
         var g = cv.getContext('2d', { willReadFrequently: true });
         g.drawImage(img, 0, 0, w, h);
         var d = g.getImageData(0, 0, w, h);
-        var eintrag = { id: medienId, w: w, h: h, pixel: d.data };
+        var eintrag = { id: medienId, w: w, h: h, pixel: d.data, verkleinert: verkleinert };
+        if (verkleinert) ui.toast('Das Bild ist sehr gross (' + Math.round(verkleinert.w * verkleinert.h / 1e6) + ' MP). Der Zauberstab arbeitet mit einer verkleinerten Fassung (' + w + ' × ' + h + ' Pixel).', 'hinweis');
         cacheSetze(eintrag);
         return eintrag;
       });
@@ -240,7 +248,7 @@
       setzeAuswahl({ art: z.art, id: z.id, seiteId: info.seiteId, medienId: mid, maske: erg.maske8 || erg.maske, w: px.w, h: px.h, anzahl: erg.anzahl, pfad: '' });
     }, function (err) {
       if (mein !== marke) return;
-      ui.toast(err && err.gross ? 'Das Bild ist zu gross für den Zauberstab.' : 'Das Bild lässt sich nicht lesen. Der Zauberstab geht hier nicht.', 'hinweis');
+      ui.toast('Das Bild lässt sich nicht lesen (' + ((err && err.message) || 'unbekannt') + ').', 'hinweis');   // nacht/ablehnungen: «zu gross» gibt es nicht mehr
     });
   }
   function istSeite(ziel) { return !!(ziel && ziel.closest && ziel.closest('.lw-seite')); }

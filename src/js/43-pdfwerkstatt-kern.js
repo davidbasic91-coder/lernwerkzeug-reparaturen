@@ -30,12 +30,218 @@
         if (!n) throw fehler('Diese PDF-Datei hat keine Seiten.', 'leer');
         return d;
       }, function (e) {
-        if (e && /encrypt/i.test(String(e.name) + String(e.message))) throw fehler('Diese PDF-Datei ist mit einem Passwort geschützt. Das geht hier nicht.', 'passwort');
+        if (e && /encrypt/i.test(String(e.name) + String(e.message))) {   // nacht/ablehnungen: öffnen mit Passwort (vorher: «Das geht hier nicht.»)
+          return ladeVerschluesselt(bytes).then(function (d) {
+            var n = 0; try { n = d.getPageCount(); } catch (x) { throw fehler('Diese PDF-Datei lässt sich nicht lesen. Vielleicht ist sie beschädigt.', 'nicht_lesbar'); }
+            if (!n) throw fehler('Diese PDF-Datei hat keine Seiten.', 'leer');
+            return d;
+          }, function (x) { if (x && x.satz) throw x; throw fehler('Diese verschlüsselte PDF-Datei lässt sich nicht lesen. Vielleicht ist sie beschädigt.', 'nicht_lesbar'); });
+        }
         throw fehler('Diese PDF-Datei lässt sich nicht lesen. Vielleicht ist sie beschädigt.', 'nicht_lesbar');
       });
     });
   }
   K.lade = lade;
+  /* ---------- Passwortschutz (nacht/ablehnungen): verschlüsselte PDF öffnen, bearbeiten und wieder verschlüsselt speichern, wie Acrobat/Word ----------
+     pdf-lib kann nicht entschlüsseln. Hier: Standard-Sicherheit der PDF-Norm (ISO 32000) für RC4 40/128 Bit (R2–R4), AES-128 (V4/AESV2) und
+     AES-256 (R5/R6, AESV3). Ablauf: (1) Verschlüsselungs-Wörterbuch und /ID lesen (Objektströme übersprungen), (2) Schlüssel aus dem Passwort
+     ('' zuerst: Dateien nur mit Rechte-Passwort öffnen ohne Frage; sonst die in dieser Sitzung eingegebenen Passwörter, als Benutzer- oder Besitzerpasswort),
+     (3) neu laden, dabei Objektströme vor dem Lesen entschlüsseln, danach alle Zeichenketten und Ströme der Objekte entschlüsseln.
+     Beim Speichern wird mit demselben Schlüssel wieder verschlüsselt (gleiches /Encrypt, gleiche /ID); danach steht im Speicher wieder der Klartext. */
+  var S_PAD = [0x28, 0xBF, 0x4E, 0x5E, 0x4E, 0x75, 0x8A, 0x41, 0x64, 0x00, 0x4E, 0x56, 0xFF, 0xFA, 0x01, 0x08, 0x2E, 0x2E, 0x00, 0xB6, 0xD0, 0x68, 0x3E, 0x80, 0x2F, 0x0C, 0xA9, 0xFE, 0x64, 0x53, 0x69, 0x7A];
+  K.passwoerter = [];   // in dieser Sitzung eingegeben (nur im Speicher)
+  K.passwortMerken = function (pw) { pw = String(pw == null ? '' : pw); if (K.passwoerter.indexOf(pw) < 0) K.passwoerter.push(pw); };
+  function md5(d) {   // RFC 1321, d: Uint8Array -> Uint8Array(16)
+    var n = d.length, l = ((n + 8) >> 6) + 1, w = new Int32Array(l * 16), i;
+    for (i = 0; i < n; i++) w[i >> 2] |= d[i] << ((i % 4) * 8);
+    w[n >> 2] |= 0x80 << ((n % 4) * 8); w[l * 16 - 2] = n * 8; w[l * 16 - 1] = Math.floor(n / 0x20000000);
+    var S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21], T = [], a0 = 0x67452301, b0 = 0xefcdab89 | 0, c0 = 0x98badcfe | 0, d0 = 0x10325476;
+    for (i = 0; i < 64; i++) T[i] = (Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
+    for (var k = 0; k < l * 16; k += 16) {
+      var A = a0, B = b0, C = c0, D = d0;
+      for (i = 0; i < 64; i++) {
+        var f, g, r = i >> 4;
+        if (r === 0) { f = (B & C) | (~B & D); g = i; } else if (r === 1) { f = (D & B) | (~D & C); g = (5 * i + 1) % 16; } else if (r === 2) { f = B ^ C ^ D; g = (3 * i + 5) % 16; } else { f = C ^ (B | ~D); g = (7 * i) % 16; }
+        var t = D; D = C; C = B; var x = (A + f + T[i] + w[k + g]) | 0, s = S[r * 4 + (i % 4)]; B = (B + ((x << s) | (x >>> (32 - s)))) | 0; A = t;
+      }
+      a0 = (a0 + A) | 0; b0 = (b0 + B) | 0; c0 = (c0 + C) | 0; d0 = (d0 + D) | 0;
+    }
+    var o = new Uint8Array(16);[a0, b0, c0, d0].forEach(function (v, j) { for (var b = 0; b < 4; b++) o[j * 4 + b] = (v >>> (8 * b)) & 255; });
+    return o;
+  }
+  K.md5 = md5;
+  function rc4(key, d) { var s = [], i, j = 0, t, o = new Uint8Array(d.length); for (i = 0; i < 256; i++) s[i] = i; for (i = 0; i < 256; i++) { j = (j + s[i] + key[i % key.length]) & 255; t = s[i]; s[i] = s[j]; s[j] = t; } i = j = 0; for (var k = 0; k < d.length; k++) { i = (i + 1) & 255; j = (j + s[i]) & 255; t = s[i]; s[i] = s[j]; s[j] = t; o[k] = d[k] ^ s[(s[i] + s[j]) & 255]; } return o; }
+  function cat() { var l = 0, i; for (i = 0; i < arguments.length; i++) l += arguments[i].length; var o = new Uint8Array(l), p = 0; for (i = 0; i < arguments.length; i++) { o.set(arguments[i], p); p += arguments[i].length; } return o; }
+  function gleichB(a, b, n) { for (var i = 0; i < n; i++) if (a[i] !== b[i]) return false; return true; }
+  function sub() { if (!(window.crypto && window.crypto.subtle)) throw fehler('Diese PDF-Datei ist mit AES verschlüsselt; dem Browser fehlt hier die Verschlüsselung (nur über https oder in der App).', 'krypto'); return window.crypto.subtle; }
+  function sha(n, d) { return sub().digest('SHA-' + n, d).then(function (x) { return new Uint8Array(x); }); }
+  function aesKey(k, art) { return sub().importKey('raw', k, { name: 'AES-CBC' }, false, [art]); }
+  function aesEnc(k, iv, d) { return aesKey(k, 'encrypt').then(function (ck) { return sub().encrypt({ name: 'AES-CBC', iv: iv }, ck, d); }).then(function (x) { return new Uint8Array(x); }); }
+  function aesEncRoh(k, iv, d) { return aesEnc(k, iv, d).then(function (x) { return x.slice(0, d.length); }); }   // ohne Auffüllen (d ist ein Vielfaches von 16)
+  function aesDec(k, iv, d) { return aesKey(k, 'decrypt').then(function (ck) { return sub().decrypt({ name: 'AES-CBC', iv: iv }, ck, d); }).then(function (x) { return new Uint8Array(x); }); }
+  function aesDecRoh(k, iv, d) {   // ohne Auffüllen: einen gültigen Auffüll-Block anhängen (seine Verschlüsselung mit dem letzten Block als IV)
+    var letzt = d.length >= 16 ? d.slice(d.length - 16) : iv, pad = new Uint8Array(16).fill(16);
+    return aesEnc(k, letzt, pad).then(function (c) { return aesDec(k, iv, cat(d, c.slice(0, 16))); });
+  }
+  function bytesVon(o) { var L_ = L(); if (o instanceof L_.PDFString || o instanceof L_.PDFHexString) return o.asBytes(); return null; }
+  function zahlVon(o, std) { var v = o && o.asNumber ? o.asNumber() : NaN; return isNaN(v) ? std : v; }
+  function nameVon(o) { return o && o.asString ? o.asString().replace(/^\//, '') : o && o.toString ? String(o.toString()).replace(/^\//, '') : ''; }
+  function utf8(s) { return new TextEncoder().encode(s); }
+  function latin(s) { var o = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) o[i] = s.charCodeAt(i) & 255; return o; }
+  function pad32(pw) { var p = latin(pw).slice(0, 32); return cat(p, new Uint8Array(S_PAD).slice(0, 32 - p.length)); }
+  /* Schutzangaben aus dem Verschlüsselungs-Wörterbuch */
+  function schutzLies(pdf) {
+    var ctx = pdf.context, enc = ctx.trailerInfo.Encrypt; if (!enc) return null;
+    var e = enc instanceof L().PDFRef ? ctx.lookup(enc) : enc, g = function (k) { return e.get(name(k)); };
+    var filt = nameVon(g('Filter')); if (filt && filt !== 'Standard') throw fehler('Diese PDF-Datei ist mit einem Zertifikat oder einem fremden Verfahren («' + filt + '») geschützt. Öffnen geht nur mit diesem Verfahren (z. B. in Acrobat mit dem Zertifikat).', 'schutz_fremd');
+    var V = zahlVon(g('V'), 0), R = zahlVon(g('R'), 2), Lg = zahlVon(g('Length'), 40), stm = 'V2', str = 'V2', cf = g('CF');
+    function cfm(nm) { if (!nm || nm === 'Identity') return 'Identity'; var d = cf && cf.get ? cf.get(name(nm)) : null; var m = d && d.get ? nameVon(d.get(name('CFM'))) : 'V2'; if (d && d.get && d.get(name('Length'))) Lg = Math.max(Lg, zahlVon(d.get(name('Length')), 0) * (zahlVon(d.get(name('Length')), 0) <= 32 ? 8 : 1)); return m || 'V2'; }
+    if (V >= 4) { stm = cfm(nameVon(g('StmF')) || 'Identity'); str = cfm(nameVon(g('StrF')) || 'Identity'); }
+    var id = ctx.trailerInfo.ID, id0 = new Uint8Array(0); if (id && id.get) { var x = id.get(0); id0 = bytesVon(x) || id0; }
+    var em = g('EncryptMetadata'), encMeta = !(em && em.asBoolean && em.asBoolean() === false) && String(em) !== 'false';
+    return { ref: enc instanceof L().PDFRef ? enc : null, V: V, R: R, n: V === 1 ? 5 : Math.min(16, Math.max(5, Lg / 8)), stm: stm, str: str, O: bytesVon(g('O')), U: bytesVon(g('U')), OE: bytesVon(g('OE')), UE: bytesVon(g('UE')),
+      P: zahlVon(g('P'), 0), id0: id0, encMeta: encMeta };
+  }
+  function schluesselR4(s, pwPad) {   // Algorithmus 2
+    var p = s.P >>> 0, pb = new Uint8Array([p & 255, (p >>> 8) & 255, (p >>> 16) & 255, (p >>> 24) & 255]);
+    var h = md5(cat(pwPad, s.O.slice(0, 32), pb, s.id0, s.R >= 4 && !s.encMeta ? new Uint8Array([255, 255, 255, 255]) : new Uint8Array(0)));
+    if (s.R >= 3) for (var i = 0; i < 50; i++) h = md5(h.slice(0, s.n));
+    return h.slice(0, s.n);
+  }
+  function benutzerPruefR4(s, k) {   // Algorithmus 4/5
+    if (s.R === 2) return gleichB(rc4(k, new Uint8Array(S_PAD)), s.U, 32);
+    var x = rc4(k, md5(cat(new Uint8Array(S_PAD), s.id0)));
+    for (var i = 1; i <= 19; i++) x = rc4(k.map(function (b) { return b ^ i; }), x);
+    return gleichB(x, s.U, 16);
+  }
+  function besitzerZuBenutzer(s, pw) {   // Algorithmus 7: aus dem Besitzerpasswort das (aufgefüllte) Benutzerpasswort
+    var h = md5(pad32(pw)); if (s.R >= 3) for (var i = 0; i < 50; i++) h = md5(h); var k = h.slice(0, s.n), x = s.O.slice(0, 32);
+    if (s.R === 2) return rc4(k, x);
+    for (var j = 19; j >= 0; j--) x = rc4(k.map(function (b) { return b ^ j; }), x);
+    return x;
+  }
+  function hash2B(pw, salz, udata, R) {   // Algorithmus 2.B (R6), für R5 einfach SHA-256
+    var start = cat(pw, salz, udata);
+    if (R === 5) return sha(256, start);
+    return sha(256, start).then(function (K0) {
+      var Kx = K0, i = 0;
+      function runde() {
+        var eins = cat(pw, Kx, udata), K1 = new Uint8Array(eins.length * 64); for (var r = 0; r < 64; r++) K1.set(eins, r * eins.length);
+        return aesEncRoh(Kx.slice(0, 16), Kx.slice(16, 32), K1).then(function (E) {
+          var sm = 0; for (var b = 0; b < 16; b++) sm += E[b];
+          return sha([256, 384, 512][sm % 3], E).then(function (n) { Kx = n; i++; if (i < 64 || E[E.length - 1] > i - 32) return runde(); return Kx.slice(0, 32); });
+        });
+      }
+      return runde();
+    });
+  }
+  function schluesselR6(s, pw) {   // Algorithmus 2.A: Benutzer- oder Besitzerpasswort -> Dateischlüssel oder null
+    var p = utf8(String(pw).normalize ? String(pw).normalize('NFKC') : String(pw)).slice(0, 127), U = s.U.slice(0, 48), O = s.O.slice(0, 48), null16 = new Uint8Array(16);
+    return hash2B(p, O.slice(32, 40), U, s.R).then(function (h) {
+      if (gleichB(h, O, 32)) return hash2B(p, O.slice(40, 48), U, s.R).then(function (z) { return aesDecRoh(z, null16, s.OE.slice(0, 32)); });
+      return hash2B(p, U.slice(32, 40), new Uint8Array(0), s.R).then(function (h2) {
+        if (!gleichB(h2, U, 32)) return null;
+        return hash2B(p, U.slice(40, 48), new Uint8Array(0), s.R).then(function (z) { return aesDecRoh(z, null16, s.UE.slice(0, 32)); });
+      });
+    });
+  }
+  function schluesselMit(s, pw) {   // -> Promise<Uint8Array|null>
+    if (s.R >= 5) return schluesselR6(s, pw);
+    var k = schluesselR4(s, pad32(pw)); if (benutzerPruefR4(s, k)) return Promise.resolve(k);
+    var k2 = schluesselR4(s, besitzerZuBenutzer(s, pw)); return Promise.resolve(benutzerPruefR4(s, k2) ? k2 : null);
+  }
+  function objSchluessel(s, ref, aes) {   // Algorithmus 1
+    if (s.R >= 5) return s.key;
+    var nr = ref.objectNumber, gen = ref.generationNumber;
+    var h = md5(cat(s.key, new Uint8Array([nr & 255, (nr >> 8) & 255, (nr >> 16) & 255, gen & 255, (gen >> 8) & 255]), aes ? new Uint8Array([0x73, 0x41, 0x6C, 0x54]) : new Uint8Array(0)));
+    return h.slice(0, Math.min(s.n + 5, 16));
+  }
+  function ent(s, ref, d, art) {   // art 'stm' | 'str' -> Promise<Uint8Array>
+    var m = s[art]; if (m === 'Identity') return Promise.resolve(d);
+    var aes = m === 'AESV2' || m === 'AESV3', k = objSchluessel(s, ref, aes);
+    if (!aes) return Promise.resolve(rc4(k, d));
+    if (d.length < 32 || d.length % 16) return Promise.resolve(d.length < 16 ? new Uint8Array(0) : d.slice(16));
+    return aesDec(k, d.slice(0, 16), d.slice(16)).then(null, function () { return aesDecRoh(k, d.slice(0, 16), d.slice(16)); });
+  }
+  function ver(s, ref, d, art) {
+    var m = s[art]; if (m === 'Identity') return Promise.resolve(d);
+    var aes = m === 'AESV2' || m === 'AESV3', k = objSchluessel(s, ref, aes);
+    if (!aes) return Promise.resolve(rc4(k, d));
+    var iv = window.crypto.getRandomValues(new Uint8Array(16));
+    return aesEnc(k, iv, d).then(function (c) { return cat(iv, c); });
+  }
+  /* alle Zeichenketten und Ströme eines Objekts umrechnen (f: ent oder ver); merke = [] sammelt Rückgängig-Schritte */
+  function wandle(s, ref, obj, f, merke) {
+    var L_ = L(), auftraege = [];
+    function str(parent, key, o) {
+      auftraege.push(f(s, ref, o.asBytes(), 'str').then(function (b) {
+        var hex = ''; for (var i = 0; i < b.length; i++) hex += (b[i] < 16 ? '0' : '') + b[i].toString(16);
+        var neu = L_.PDFHexString.of(hex); if (merke) merke.push([parent, key, o]);
+        if (parent instanceof L_.PDFArray) parent.set(key, neu); else parent.set(key, neu);
+      }));
+    }
+    function geh(o, parent, key) {
+      if (o instanceof L_.PDFString || o instanceof L_.PDFHexString) { if (parent) str(parent, key, o); return; }
+      if (o instanceof L_.PDFDict) { o.entries().forEach(function (p) { geh(p[1], o, p[0]); }); return; }
+      if (o instanceof L_.PDFArray) { for (var i = 0; i < o.size(); i++) geh(o.get(i), o, i); return; }
+      if (o instanceof L_.PDFRawStream) {
+        geh(o.dict, null, null);
+        var typ = nameVon(o.dict.get(name('Type'))); if (typ === 'XRef' || (typ === 'Metadata' && !s.encMeta)) return;
+        auftraege.push(f(s, ref, o.contents, 'stm').then(function (b) { if (merke) merke.push([o, 'contents', o.contents]); o.contents = b; o.dict.set(name('Length'), L_.PDFNumber.of(b.length)); }));
+        return;
+      }
+      if (o instanceof L_.PDFStream && o.dict) geh(o.dict, null, null);
+    }
+    geh(obj, null, null);
+    return Promise.all(auftraege);
+  }
+  /* pdf-lib für die Dauer eines Ladens anpassen: oben gelesene Objekte merken; Objektströme entschlüsseln (s gesetzt) oder überspringen (s null) */
+  var schutzKette = Promise.resolve();
+  function ladeMitSchutz(bytes, s) {
+    var L_ = L(), P = L_.PDFParser.prototype, OS = L_.PDFObjectStreamParser, kopfAlt = P.parseIndirectObjectHeader, osAlt = OS.forStream, oben = [], letzte = null;
+    P.parseIndirectObjectHeader = function () { var r = kopfAlt.apply(this, arguments); letzte = r; oben.push(r); return r; };
+    OS.forStream = function (st) {
+      var ref = letzte, args = arguments;
+      return { parseIntoContext: function () {
+        if (!s) return Promise.resolve();
+        return ent(s, ref, st.contents, 'stm').then(function (b) { st.contents = b; return osAlt.apply(OS, args).parseIntoContext(); });
+      } };
+    };
+    function zurueck() { P.parseIndirectObjectHeader = kopfAlt; OS.forStream = osAlt; }
+    var p = L_.PDFDocument.load(bytes, { updateMetadata: false, ignoreEncryption: true });
+    return p.then(function (d) { zurueck(); d.lwOben = oben; return d; }, function (e) { zurueck(); throw e; });
+  }
+  function ladeVerschluesselt(bytes) {
+    var lauf = schutzKette.then(function () {
+      return ladeMitSchutz(bytes, null).then(function (d0) {
+        var s = schutzLies(d0); if (!s) return d0;
+        if (!s.O || !s.U || (s.R >= 5 && (!s.OE || !s.UE))) throw fehler('Das Verschlüsselungs-Wörterbuch der PDF-Datei ist unvollständig. Sie lässt sich nicht öffnen.', 'nicht_lesbar');
+        var liste = [''].concat(K.passwoerter.filter(function (x) { return x !== ''; })), i = 0;
+        function versuch() {
+          if (i >= liste.length) throw fehler('Diese PDF-Datei ist mit einem Passwort geschützt. Bitte das Passwort eingeben.', 'passwort');
+          return schluesselMit(s, liste[i++]).then(function (k) { return k ? k : versuch(); });
+        }
+        return versuch().then(function (k) {
+          s.key = k;
+          return ladeMitSchutz(bytes, s).then(function (d) {
+            var encRef = s.ref ? s.ref.toString() : '', gesehen = {}, alle = [];
+            d.lwOben.forEach(function (r) { var t = r.toString(); if (t === encRef || gesehen[t]) return; gesehen[t] = 1; var o = d.context.lookup(r); if (o) alle.push(wandle(s, r, o, ent, null)); });
+            return Promise.all(alle).then(function () { d.lwSchutz = s; return d; });
+          });
+        });
+      });
+    });
+    schutzKette = lauf.then(null, function () {});
+    return lauf;
+  }
+  /* vor dem Speichern verschlüsseln, nach dem Speichern den Klartext zurück */
+  function speichereGeschuetzt(pdf, speichern) {
+    var s = pdf.lwSchutz; if (!s) return speichern();
+    var merke = [], encRef = s.ref ? s.ref.toString() : '', alle = [];
+    pdf.context.enumerateIndirectObjects().forEach(function (p) { if (p[0].toString() !== encRef) alle.push(wandle(s, p[0], p[1], ver, merke)); });
+    function zurueck() { for (var i = merke.length - 1; i >= 0; i--) { var m = merke[i]; if (m[1] === 'contents') { m[0].contents = m[2]; m[0].dict.set(name('Length'), L().PDFNumber.of(m[2].length)); } else m[0].set(m[1], m[2]); } }
+    return Promise.all(alle).then(function () { return speichern(); }).then(function (b) { zurueck(); return b; }, function (e) { zurueck(); throw e; });
+  }
   /* Alles, was von der Katalogwurzel und der Info aus nicht mehr erreichbar ist, fliegt raus (sonst bliebe der Inhalt gelöschter Seiten in der Datei).
      «gesperrt»: Verweise auf entfernte Seiten werden nicht verfolgt (ein Verweis ins Leere gilt in PDF als null). */
   function aufraeumen(pdf, gesperrt) {
@@ -48,7 +254,7 @@
       }
       stapel.push(o);
     }
-    nimm(ctx.trailerInfo.Root); if (ctx.trailerInfo.Info) nimm(ctx.trailerInfo.Info);
+    nimm(ctx.trailerInfo.Root); if (ctx.trailerInfo.Info) nimm(ctx.trailerInfo.Info); if (ctx.trailerInfo.Encrypt) nimm(ctx.trailerInfo.Encrypt);   // Encrypt: nacht/ablehnungen
     while (stapel.length) {
       var o = stapel.pop();
       if (o instanceof L_.PDFDict) { o.entries().forEach(function (p) { nimm(p[1]); }); }
@@ -60,7 +266,7 @@
   function speichere(pdf, gesperrt) {
     try { pdf.setModificationDate(new Date()); } catch (e) { /* egal */ }
     aufraeumen(pdf, gesperrt);
-    return pdf.save({ useObjectStreams: false });
+    return speichereGeschuetzt(pdf, function () { return pdf.save({ useObjectStreams: false }); });   // nacht/ablehnungen: Schutz bleibt
   }
   /* Vorlesestruktur (getaggtes PDF): bleibt bei Drehen und Verschieben, geht bei Löschen, Herausziehen, Zusammenfügen und Teilen verloren
      und wird dann GANZ entfernt, damit kein Baum mit Verweisen auf fehlende Seiten bleibt (wie im Studio). */

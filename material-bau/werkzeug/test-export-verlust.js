@@ -71,7 +71,8 @@ gleich('docx: Ankreuzfeld bleibt Feld', V(doc('dokument', [text([{ id: 'c', typ:
 var wd = doc('dokument', [{ id: 'o', typ: 'bild', link: '@s2', bloecke: [] }, { id: 'm', typ: 'medium', bloecke: [] }], { bogen: true });
 wd.seiten[1].aufnahme = { medienId: 'x' };
 w = V(wd, 'docx');
-pruefe('docx: Sprung am Objekt', hat(w, 'Ein Sprung an einem Objekt geht in Word nicht'));
+pruefe('docx: Sprung am Objekt auf eine Seite geht mit (nacht/ablehnungen)', !hat(w, 'Sprung an einem Objekt'));
+pruefe('docx: Sprung am Objekt ins Leere', hat(V(doc('dokument', [{ id: 'o', typ: 'bild', link: '#weg', bloecke: [] }]), 'docx'), 'Ein Sprung an einem Objekt führt ins Leere'));
 pruefe('docx: Sprachaufnahmen', hat(w, 'Sprachaufnahmen sind in Word nicht enthalten'));
 pruefe('docx: Video nur Vorschaubild', hat(w, 'in Word nur als Vorschaubild'));
 pruefe('docx: Doppelseiten', hat(w, 'Word zeigt die Seiten einzeln'));

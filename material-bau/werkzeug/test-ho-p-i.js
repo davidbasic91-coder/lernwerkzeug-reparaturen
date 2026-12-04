@@ -105,7 +105,7 @@ var g4 = ablegen({ typ: 'html', name: 'a.html', daten: '<p>zu <b>offen</p></div>
 var g5 = ablegen({ typ: 'text', name: 'a.txt', daten: 'Erster Absatz\nzweite Zeile\n\nZweiter <Absatz> & mehr' }, pq);
 pruefe('D3 Textdatei: je Absatz ein <p>, maskiert', g5 && /<p>Erster Absatz zweite Zeile<\/p>\s*<p>Zweiter &lt;Absatz&gt; &amp; mehr<\/p>/.test(g5[1]));
 pruefe('D3 Rückgängig = Original', g5 && sha(Q.wendePatch(g5[1], Q.patch(H, g5[1]), true)) === sha0);
-var g6 = ablegen({ typ: 'text', name: 'x.exe', daten: '' }, pq); pruefe('D4 nicht unterstützt/zu gross: Hinweis, nichts geschrieben', !g6 && toasts.length === 1 && /Bilder/.test(toasts[0]));
+var g6 = ablegen({ typ: 'text', name: 'x.exe', daten: '' }, pq); pruefe('D4 leere Datei: Hinweis, nichts geschrieben (nacht/ablehnungen: keine Typ-/Grössengrenze mehr)', !g6 && toasts.length === 1 && /leer/.test(toasts[0]));
 Bd.q0 = 0;
 var g7 = ablegen({ typ: 'text', name: 'a.txt', daten: 'ohne Ziel' }, 0); pruefe('D5 ohne Ablagestelle und ohne Wahl: am Ende der ersten Seite', g7 && /ohne Ziel<\/p>\s*<\/section>/.test(g7[1]));
 
@@ -124,4 +124,73 @@ pruefe('F4 35o: taste:text-bearbeiten über bearbeiteVon', /bearbeiteVon \? O\(\
 pruefe('F5 35f: Reiterkopf-Haken und P.neu', /P\.kopf/.test(lies('35f-ho-panel.js')) && /P\.neu = /.test(lies('35f-ho-panel.js')));
 pruefe('F6 REIHENFOLGE enthält 35p-i-panels.js', /35p-i-panels\.js/.test(fs.readFileSync(path.join(P, 'src', 'REIHENFOLGE.json'), 'utf8')));
 
-console.log('test-ho-p-i: ' + ok + ' ok, ' + fehler + ' Fehler'); process.exit(fehler ? 1 : 0);
+/* nacht/ablehnungen: Ziehen und Ablegen ohne Typ- und Grössengrenze (vorher «Diese Datei lässt sich nicht einfügen … bis 8 MB … bis 2 MB») */
+(function () {
+  var a0 = { el: [] };
+  var v = PI.ablageHtml(a0, 0, { typ: 'video', name: 'film.mp4', daten: 'data:video/mp4;base64,AAAA' });
+  pruefe('AB-D1 Video eingebettet', v.html === '<video controls preload="metadata" src="data:video/mp4;base64,AAAA" title="film"></video>');
+  var t = PI.ablageHtml(a0, 0, { typ: 'ton', name: 'ton.mp3', daten: 'data:audio/mpeg;base64,AAAA' });
+  pruefe('AB-D2 Ton eingebettet', /^<audio controls/.test(t.html));
+  var d = PI.ablageHtml(a0, 0, { typ: 'datei', name: 'Plan "A".pdf', daten: 'data:application/pdf;base64,JVBERi0=' });
+  pruefe('AB-D3 andere Datei als Download-Link', d.html === '<p><a href="data:application/pdf;base64,JVBERi0=" download="Plan &quot;A&quot;.pdf">Plan "A".pdf</a></p>');
+  var x = PI.ablageHtml(a0, 0, { typ: 'datei', name: 'x.xml', daten: 'data:text/xml;base64,PHg+' });
+  pruefe('AB-D4 XML/HTML nie als Seite: octet-stream', /href="data:application\/octet-stream;base64,PHg\+"/.test(x.html));
+  var g = PI.ablageHtml(a0, 0, { typ: 'bild', name: 'gross.png', daten: '', fehler: 'Bildformat image/tiff kann der Browser nicht anzeigen; bitte als PNG oder JPEG speichern' });
+  pruefe('AB-D5 nicht anzeigbares Bild: Meldung mit Grund', /image\/tiff/.test(g.fehler));
+  pruefe('AB-D6 keine Grössengrenze mehr im Rahmen (35c)', !/8 \* 1024 \* 1024/.test(lies('35c-ho-bruecke.js')) && !/8 \* 1024 \* 1024/.test(lies('35f-ho-panel.js')) && !/8 \* 1024 \* 1024/.test(lies('35k-ho-einfuegen.js')) && !/[28] \* 1024 \* 1024/.test(lies('35o-ho-band.js')));
+})();
+/* nacht/ablehnungen, Nr. 56 (David, Weg A): HTML mit Skript/iframe wird nach Rückfrage «Enthält Skript/iframe, trotzdem einfügen?» unverändert eingefügt;
+   Abbrechen fügt nichts ein; nichts wird still entfernt. Rückgängig (Q.patch/Q.wendePatch wie 35d) = Original, sha256 gleich. */
+(async function () {
+  var crypto = require('crypto'); function sha(x) { return crypto.createHash('sha256').update(x, 'utf8').digest('hex'); }
+  function rueck(alt, neu) { return Q.wendePatch(neu, Q.patch(alt, neu), true); }
+  var K = LW.hoEinfuegen, fragen = [], antwort = true;
+  LW.ui.frage = function (titel, text, ja) { fragen.push([titel, text, ja]); return Promise.resolve(antwort); };
+  var H56 = '<!DOCTYPE html><html><head><title>t</title></head><body>\n<section class="page"><p>Eins</p></section>\n</body></html>';
+  var SK = '<div class="w"><script>var x = 1 < 2 && "a";</script><iframe src="https://example.org/" title="e"></iframe><p onclick="f()">Klick</p></div>';
+  var pr = K.pruefeHtml(SK);
+  pruefe('N56-1 Prüfung: nur Ausführbares -> nurAktiv mit Liste', pr.ok === false && pr.nurAktiv === true && pr.aktiv.length === 3);
+  pruefe('N56-1 echter HTML-Fehler bleibt Fehler (keine Rückfrage)', K.pruefeHtml('<p>a</p></div><script>x</script>').nurAktiv !== true);
+  /* Weg 1: Dialog «HTML einfügen» (35k) */
+  function dialogLauf(text) {
+    var def = null; LW.ui.dialog = function (d) { def = d; };
+    var a = Q.analysiere(H56); Bd.a0 = a; Bd.q0 = 0; for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'p') { Bd.q0 = i + 1; break; }
+    LW.hoOriginal.src = null; geschrieben.length = 0;
+    K.htmlDialog('nach');
+    var feld = def.inhalt.k[1]; feld.value = text;
+    return Promise.resolve(def.knoepfe[1].aktion());
+  }
+  fragen.length = 0; antwort = true;
+  var zu = await dialogLauf(SK);
+  gleich('N56-2 Ja: Rückfrage mit genau dem Text', fragen.map(function (f) { return f[0]; }), ['Enthält Skript/iframe, trotzdem einfügen?']);
+  var neu = LW.hoOriginal.src;
+  pruefe('N56-2 Ja: eingefügt, Skript, iframe und onclick unverändert (Byte-Unterschied = genau der Ausschnitt)', zu === true && typeof neu === 'string' && neu === H56.replace('<p>Eins</p>', '<p>Eins</p>\n' + SK));
+  pruefe('N56-2 Ja: Rückgängig = Original (sha256)', typeof neu === 'string' && sha(rueck(H56, neu)) === sha(H56));
+  fragen.length = 0; antwort = false;
+  zu = await dialogLauf(SK);
+  pruefe('N56-3 Abbrechen: gefragt, nichts eingefügt, Dialog bleibt offen', fragen.length === 1 && LW.hoOriginal.src === null && geschrieben.length === 0 && zu === false);
+  fragen.length = 0; antwort = true;
+  zu = await dialogLauf('<p>harmlos</p>');
+  pruefe('N56-4 ohne Skript: keine Rückfrage, eingefügt', fragen.length === 0 && LW.hoOriginal.src === H56.replace('<p>Eins</p>', '<p>Eins</p>\n<p>harmlos</p>'));
+  /* Weg 2: Ziehen und Ablegen einer HTML-Datei (35p-i): Skripte bleiben, Rückfrage */
+  var ab = regs.filter(function (r) { return r[0] === 'ho-ablage'; })[0][1];
+  var seite = '<html><head><title>x</title></head><body><p>Neu</p><script>machWas()</script></body></html>';
+  var r1 = PI.ablageHtml(Q.analysiere(H56), 0, { typ: 'html', name: 's.html', daten: seite });
+  pruefe('N56-5 Ablage: Skript wird nicht mehr still entfernt', r1.html === '<p>Neu</p><script>machWas()</script>' && !!r1.pruefung);
+  var a = Q.analysiere(H56); Bd.a0 = a; LW.hoOriginal.src = null; geschrieben.length = 0; fragen.length = 0; antwort = false;
+  var qp = 0; for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'p') { qp = i + 1; break; }
+  await ab({ q: qp, typ: 'html', name: 's.html', daten: seite });
+  pruefe('N56-6 Ablage, Abbrechen: nichts eingefügt', fragen.length === 1 && LW.hoOriginal.src === null);
+  antwort = true; fragen.length = 0;
+  await ab({ q: qp, typ: 'html', name: 's.html', daten: seite });
+  var n2 = LW.hoOriginal.src;
+  pruefe('N56-7 Ablage, Ja: mit Skript eingefügt', fragen.length === 1 && typeof n2 === 'string' && n2.indexOf('<p>Neu</p><script>machWas()</script>') > 0);
+  pruefe('N56-7 Ablage, Ja: Rückgängig = Original (sha256)', typeof n2 === 'string' && sha(rueck(H56, n2)) === sha(H56));
+  /* keine Stelle mehr, die Ausführbares still entfernt oder ohne Rückfrage ablehnt */
+  ['35o-ho-band.js', '35p-c-vorfuehrung.js', '35p-d-werkzeug.js', '35p-i-panels.js', '35k-ho-einfuegen.js'].forEach(function (d) {
+    var t = lies(d);
+    pruefe('N56-8 ' + d + ': pruefeHtml-Ablehnung lässt nurAktiv durch zur Rückfrage', (t.match(/pruefeHtml\(/g) || []).length <= (t.match(/nurAktiv/g) || []).length);
+  });
+  pruefe('N56-8 35p-i: kein replace(<script…) mehr', !/replace\(\/<script/.test(lies('35p-i-panels.js')));
+  console.log('test-ho-p-i: ' + ok + ' ok, ' + fehler + ' Fehler'); process.exit(fehler ? 1 : 0);
+})().catch(function (e) { console.log('FEHLER: ' + (e && e.stack || e)); process.exit(1); });

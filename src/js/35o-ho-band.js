@@ -18,6 +18,8 @@
   var LW = window.LW;
   var B = LW.hoBand = {};
   var R = B.rein = {};
+  /* CSS-Bezeichner mit Escapes (\: \31 23) -> Klassenname im Attribut. nacht/ablehnungen */
+  R.cssUnescape = function (t) { return String(t).replace(/\\([0-9a-fA-F]{1,6}) ?|\\([^\n])/g, function (g, h, c) { if (h) { var n = parseInt(h, 16); return n > 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : '\uFFFD'; } return c; }); };
   R.svgWurzel = function (a, q) {   // nacht-par-i: äusserstes svg um ein Element (sonst q selbst)
     var n = a.el[q - 1], wurzel = 0;
     for (var v = n; v; v = v.parentNode) if (v.tagName === 'svg' && v.lwQ && a.el[v.lwQ - 1] === v) wurzel = v.lwQ;
@@ -563,7 +565,7 @@
     return s.map(function (i) { return g[i]; });
   }
   R.folgen = folgen;
-  R.liste = function (a, qs, art) {
+  R.liste = function (a, qs, art, ohneTeile) {
     var lis = qs.map(function (q) { return vonTag(a, q, ['li']); });
     if (lis.every(Boolean)) {   // schon in einer Liste: gleiche Art = aufheben, andere Art = umbenennen
       var L = elternQ(a, lis[0]);
@@ -574,8 +576,8 @@
       /* nacht-cknoepfe2 (Entscheid David 04.12.): nicht mehr abgelehnt. Aufheben ist erlaubt; vor dem Schreiben warnt 35p-j (LW.hoSkriptSchutz) mit Grund. */
       return R.listeAuf(a, L);
     }
-    if (lis.some(Boolean)) return fehl('gemischt');
-    var f = folgen(a, qs); if (!f) return fehl('folge');
+    if (lis.some(Boolean)) return ohneTeile ? fehl('gemischt') : R.listeTeile(a, qs, art);   // nacht/ablehnungen: teils Liste (früher 'gemischt') -> alles wird Liste dieser Art, wie Word
+    var f = folgen(a, qs); if (!f) return ohneTeile ? fehl('folge') : R.listeTeile(a, qs, art);   // nicht direkt folgend (früher 'folge') -> jede zusammenhängende Gruppe wird eine Liste
     var src = a.src, s0 = ort(knoten(a, f[0])).startOffset, e1 = ort(knoten(a, f[f.length - 1])).startOffset + Q().ausschnitt(a, f[f.length - 1]).length, teile = [];
     f.forEach(function (q, k) {
       var n = knoten(a, q), roh = Q().ausschnitt(a, q), L = ort(n);
@@ -586,6 +588,36 @@
     var neu = src.slice(0, s0) + '<' + art + '>' + teile.join('') + '</' + art + '>' + src.slice(e1);
     var erw = 1 + f.filter(function (q) { var n = knoten(a, q); return !(n.tagName === 'p' && !(n.attrs || []).length && ort(n).endTag); }).length;
     return Q().pruefeAufbau(a, neu, erw);
+  };
+  /* nacht/ablehnungen: Liste auf eine gemischte oder nicht zusammenhängende Auswahl. Gruppen: Listenpunkte je Liste (andere Art -> Liste umbenennen,
+     gleiche Art bleibt), übrige Blöcke je Folge von Geschwistern (-> neue Liste). Von hinten nach vorn, damit die Stellen davor gelten. */
+  R.listeTeile = function (a, qs, art) {
+    var gruppen = [], beiL = {}, rest = [];
+    qs.forEach(function (q) {
+      var li = vonTag(a, q, ['li']);
+      if (li) { var L = elternQ(a, li); if (!L || !/^(ul|ol)$/.test(knoten(a, L).tagName)) return; if (!beiL[L]) { beiL[L] = { art: 'liste', q: L }; gruppen.push(beiL[L]); } }
+      else rest.push(q);
+    });
+    rest.sort(function (x, y) { return ort(knoten(a, x)).startOffset - ort(knoten(a, y)).startOffset; });
+    var lauf = [];
+    rest.forEach(function (q) {
+      if (lauf.length && folgen(a, lauf.concat([q]))) lauf.push(q);
+      else { if (lauf.length) gruppen.push({ art: 'bloecke', qs: lauf }); lauf = [q]; }
+    });
+    if (lauf.length) gruppen.push({ art: 'bloecke', qs: lauf });
+    if (!gruppen.length) return fehl('art');
+    gruppen.forEach(function (g) { g.s = ort(knoten(a, g.q || g.qs[0])).startOffset; g.n = g.qs ? g.qs.map(function (q) { return ort(knoten(a, q)).startOffset; }) : null; });
+    gruppen.sort(function (x, y) { return y.s - x.s; });
+    var cur = a;
+    for (var i = 0; i < gruppen.length; i++) {
+      var g = gruppen[i], qBei = function (st) { for (var k = 0; k < cur.el.length; k++) if (ort(cur.el[k]) && ort(cur.el[k]).startOffset === st) return k + 1; return 0; };
+      var r;
+      if (g.art === 'liste') { var lq = qBei(g.s); if (!lq) return fehl('ort'); if (knoten(cur, lq).tagName === art) continue; r = Q().benenneUm(cur, lq, art); }
+      else { var bq = g.n.map(qBei); if (bq.some(function (x) { return !x; })) return fehl('ort'); r = R.liste(cur, bq, art, true); }
+      if (istFehler(r)) return r;
+      cur = Q().analysiere(typeof r === 'string' ? r : r.src);
+    }
+    return cur === a ? fehl('art') : cur.src;
   };
   /* ---------- nacht-par-f (P1): Auswahl über einen Schritt hinweg; Enter teilt den Absatz ---------- */
   /* Auswahl m (Regel der Brücke) -> Zeichen-Offsets im Text des ganzen Dokuments (Q.alleTexte) und der markierte Text; null = nicht abbildbar */
@@ -635,7 +667,7 @@
     if (!t || !ort(t)) return fehl('skript');
     var b = null, kette = [];
     for (var n = t.parentNode; n && n.tagName; n = n.parentNode) { if (TEIL_ABSATZ[n.tagName]) { b = n; break; } if (BLOCK.indexOf(n.tagName) >= 0 || n.tagName === 'body') break; kette.unshift(n); }
-    if (!b) return fehl('absatz');
+    if (!b) return teileLauf(a, q, i, o, t, kette, n);   // nacht/ablehnungen: Text ohne eigenen Absatz (direkt in td, div, section …): wie Word ein neuer Absatz
     var Lb = ort(b); if (!Lb || !Lb.startTag) return fehl('ort');
     for (var k = 0; k < kette.length; k++) if (!ort(kette[k]) || !ort(kette[k]).startTag || !ort(kette[k]).endTag) return fehl('ort');
     var s = Q().quellStelle(a, q, i, o); if (typeof s !== 'number') return s;
@@ -660,6 +692,35 @@
     neu = src.slice(0, s) + mitte + src.slice(s); stelle = s + zu.length + (Lb.endTag ? b.tagName.length + 3 : 0);
     return mitStelle(Q().pruefeAufbau(a, neu, 1 + kette.length), stelle);
   };
+  /* nacht/ablehnungen: Enter in Text, der in keinem Absatz steht (anonymer Textlauf in td/th, div, section, caption, body …). Wie Word (und Chrome beim
+     Bearbeiten): der Lauf wird an der Stelle geteilt, der zweite Teil kommt in ein neutrales <div> (ohne Klasse, ohne Abstand); Inline-Hüllen werden
+     geschlossen und im neuen <div> wieder geöffnet. Am Ende: <div><br></div> nach dem Lauf; am Anfang: <div><br></div> davor. In <pre>: Zeilenwechsel. */
+  function teileLauf(a, q, i, o, t, kette, C) {
+    if (!C || !C.tagName || !ort(C) || !ort(C).startTag) return fehl('ort');
+    for (var k = 0; k < kette.length; k++) if (!ort(kette[k]) || !ort(kette[k]).startTag || !ort(kette[k]).endTag) return fehl('ort');
+    var s = Q().quellStelle(a, q, i, o); if (typeof s !== 'number') return s;
+    var src = a.src, LC = ort(C);
+    if (C.tagName === 'pre' || C.tagName === 'textarea') {   // Zeilenwechsel im vorformatierten Text (Elementzahl bleibt, Text wächst um den Wechsel)
+      var nlz = a.zeilenende === '\r\n' ? '\r\n' : '\n', zw = src.slice(0, s) + (s === LC.startTag.endOffset ? nlz + nlz : nlz) + src.slice(s), bz;   // nlz doppelt: direkt nach <pre> schluckt der Parser einen Zeilenwechsel
+      try { bz = Q().analysiere(zw); } catch (e) { return fehl('aufbau'); }
+      return bz.el.length === a.el.length ? mitStelle(zw, LC.startOffset) : fehl('aufbau');
+    }
+    var oben = kette.length ? kette[0] : t, sg = kinder(C), ix = sg.indexOf(oben); if (ix < 0) return fehl('ort');
+    function inline(x) { return x.nodeName === '#text' || x.nodeName === '#comment' || (x.tagName && BLOCK.indexOf(x.tagName) < 0 && !/^(ul|ol|dl|table|hr|form|fieldset|nav|menu|p|h[1-6])$/.test(x.tagName)); }
+    var v = ix, h = ix; while (v > 0 && inline(sg[v - 1])) v--; while (h < sg.length - 1 && inline(sg[h + 1])) h++;
+    for (var j = v; j <= h; j++) if (!ort(sg[j])) return fehl('ort');
+    var lauf = sg.slice(v, h + 1), texte = [];
+    lauf.forEach(function (x) { if (x.nodeName === '#text') texte.push(x); else if (x.tagName) textliste(x, texte); });
+    var ti = texte.indexOf(t); if (ti < 0) return fehl('ort');
+    var vor = texte.slice(0, ti).map(function (x) { return x.value; }).join('') + t.value.slice(0, o), nach = t.value.slice(o) + texte.slice(ti + 1).map(function (x) { return x.value; }).join('');
+    var LEER = /^[\t\n\f\r ]*$/, start = ort(sg[v]).startOffset, ende = ort(sg[h]).endOffset, leerDiv = '<div><br></div>', neu;
+    if (LEER.test(nach)) { neu = src.slice(0, ende) + leerDiv + src.slice(ende); return mitStelle(Q().pruefeAufbau(a, neu, 2), ende); }
+    if (LEER.test(vor)) { neu = src.slice(0, start) + leerDiv + src.slice(start); return mitStelle(Q().pruefeAufbau(a, neu, 2), C.tagName === 'body' ? start + leerDiv.length : LC.startOffset); }
+    var zu = kette.slice().reverse().map(function (x) { return '</' + x.tagName + '>'; }).join(''), auf = kette.map(function (x) { var L = ort(x); return ohneId(src.slice(L.startOffset, L.startTag.endOffset)); }).join('');
+    neu = src.slice(0, s) + zu + '<div>' + auf + src.slice(s, ende) + '</div>' + src.slice(ende);
+    return mitStelle(Q().pruefeAufbau(a, neu, 1 + kette.length), s + zu.length);
+  }
+  R.teileLauf = teileLauf;
   R.listeAuf = function (a, L) {   // <ul><li>x</li></ul> -> <p>x</p> (li mit Block-Kindern: nur der Inhalt)
     var n = knoten(a, L), Ln = ort(n), src = a.src; if (!Ln.endTag) return fehl('ort');
     var aus = '', pos = Ln.startTag.endOffset, weniger = 1;
@@ -728,19 +789,47 @@
   R.verschiebeFrei = function (a, q, dx, dy) {
     var pos = R.stilWert(a, q, 'position'), l = R.stilWert(a, q, 'left'), t = R.stilWert(a, q, 'top');
     function px(v) { return v && /^-?[\d.]+px$/.test(v) ? parseFloat(v) : v ? NaN : 0; }
-    var lx = px(l), ty = px(t);
-    if (isNaN(lx) || isNaN(ty)) return fehl('einheit');
-    var w = { left: Math.round(lx + dx) + 'px', top: Math.round(ty + dy) + 'px' };
+    /* nacht/ablehnungen: left/top in anderen Einheiten (mm, %, em, calc …): wie Word verschieben, die Verschiebung kommt als px dazu (calc) */
+    function plus(v, d) {
+      if (!isNaN(px(v))) return Math.round(px(v) + d) + 'px';
+      var m = /^calc\((.*) ([+-]) (\d+(?:\.\d+)?)px\)$/.exec(v); if (m) { var z = Math.round((m[2] === '-' ? -1 : 1) * parseFloat(m[3]) + d); return z ? 'calc(' + m[1] + (z < 0 ? ' - ' : ' + ') + Math.abs(z) + 'px)' : m[1]; }
+      if (/^-?[\d.]+(mm|cm|pt|%|em|rem|vw|vh|in|pc|ex|ch)$/.test(v) || /^(calc|var|min|max|clamp)\(/.test(v)) return d ? 'calc(' + v + (d < 0 ? ' - ' : ' + ') + Math.abs(Math.round(d)) + 'px)' : v;
+      return v === 'auto' ? Math.round(d) + 'px' : null;
+    }
+    var w = { left: plus(l, dx), top: plus(t, dy) };
+    if (w.left === null || w.top === null) return fehl('einheit');
     if (!pos || pos === 'static') w.position = 'relative';
     if (w.left === '0px' && w.top === '0px' && w.position === undefined && pos === 'relative' && !l && !t) return a.src;
     return R.stile(a, [q], w);
   };
   R.gruppieren = function (a, qs) {
-    var f = folgen(a, qs); if (!f || f.length < 2) return fehl('folge');
+    var f = folgen(a, qs);
+    if (!f && qs.length >= 2) return R.gruppierenFrei(a, qs);   // nacht/ablehnungen: frei liegende Objekte (absolute) im selben Element, nicht nebeneinander
+    if (!f || f.length < 2) return fehl('folge');
     var nr = 1; a.el.forEach(function (n) { var g = parseInt(attr(n, 'data-lw-gruppe'), 10); if (g >= nr) nr = g + 1; });
     var s0 = ort(knoten(a, f[0])).startOffset, e1 = ort(knoten(a, f[f.length - 1])).startOffset + Q().ausschnitt(a, f[f.length - 1]).length;
     var neu = a.src.slice(0, s0) + '<div data-lw-gruppe="' + nr + '">' + a.src.slice(s0, e1) + '</div>' + a.src.slice(e1);
     return Q().pruefeAufbau(a, neu, 1);
+  };
+  /* Wie Word Formen gruppiert: nur frei liegende Objekte (position absolute/fixed im style) gleicher Eltern. Die späteren rücken hinter das erste
+     (ihre Lage bezieht sich auf dasselbe Element, bleibt also); die Gruppe steht an der Stelle des ersten. Objekte im Textfluss gruppiert Word nicht. */
+  R.gruppierenFrei = function (a, qs) {
+    var g = geschwister(a, qs[0]), idx = qs.map(function (q) { return g.indexOf(q); });
+    if (idx.some(function (i) { return i < 0; })) return fehl('folge');
+    if (!qs.every(function (q) { return /^(absolute|fixed)$/.test(String(R.stilWert(a, q, 'position') || '')); })) return fehl('folge');
+    var sortiert = qs.slice().sort(function (x, y) { return ort(knoten(a, x)).startOffset - ort(knoten(a, y)).startOffset; });
+    var teile = sortiert.map(function (q) { return Q().ausschnitt(a, q); }), src = a.src;
+    for (var k = sortiert.length - 1; k >= 1; k--) {   // von hinten: spätere entfernen
+      var L = ort(knoten(a, sortiert[k])); src = src.slice(0, L.startOffset) + src.slice(L.startOffset + teile[k].length);
+    }
+    var nr = 1; a.el.forEach(function (n) { var x = parseInt(attr(n, 'data-lw-gruppe'), 10); if (x >= nr) nr = x + 1; });
+    var L0 = ort(knoten(a, sortiert[0])), e0 = L0.startOffset + teile[0].length;
+    var neu = src.slice(0, L0.startOffset) + '<div data-lw-gruppe="' + nr + '">' + teile.join('') + '</div>' + src.slice(e0);
+    var b; try { b = Q().analysiere(neu); } catch (e) { return fehl('aufbau'); }   // eigene Prüfung: Text wandert mit, darum gleiche Elemente (+ div) und gleiche Zeichen
+    var tags = function (x) { return x.el.map(function (n) { return n.tagName; }).sort().join(','); };
+    var zeichen = function (x) { return x.el.filter(function (n) { return n.tagName === 'body'; }).map(function () { return Q().alleTexte(x).map(function (t) { return t.wert; }).join('').split('').sort().join(''); })[0]; };
+    if (b.el.length !== a.el.length + 1 || tags(b) !== tags({ el: a.el.concat([{ tagName: 'div' }]) }) || zeichen(b) !== zeichen(a)) return fehl('aufbau');
+    return neu;
   };
   R.gruppeAuf = function (a, q) {
     var n = knoten(a, q), L = ort(n);
@@ -776,21 +865,31 @@
     var r = Q().fuegeEin(a, t.zeile, wo === 'oben' ? html + nl : nl + html, wo === 'oben' ? 'vor' : 'nach');
     return istFehler(r) ? r : nurZellenText(a, r, 1 + z.length);
   };
+  /* nacht/ablehnungen: Spalten einfügen und löschen über das Raster (wie Word auch bei verbundenen Zellen): eine Zelle, die über die neue Grenze reicht,
+     wird breiter (colspan + 1); eine verbundene Zelle in der gelöschten Spalte wird schmaler (colspan − 1). Neue Zellen: &nbsp;, Tag wie der Nachbar. */
+  function zellOps(a, ops) { ops.sort(function (x, y) { return y.off - x.off || y.nr - x.nr; }); var src = a.src; ops.forEach(function (o) { src = o.tun(src); }); return src; }
   R.spalteEin = function (a, t, wo) {
-    if (t.verbunden || !t.gleich) return fehl('verbunden');
-    var src = a.src;
-    absteigend(a, t.zeilen).forEach(function (rq) {
-      var c = zellen(knoten(a, rq))[t.spalte], tg = c.tagName;
-      src = Q().fuegeEin(mitSrc(a, src), c.lwQ, '<' + tg + '>&nbsp;</' + tg + '>', wo === 'links' ? 'vor' : 'nach');
+    var g = R.raster(a, t.tabelle), e = g.zellen.filter(function (x) { return x.q === t.zelle; })[0]; if (!e) return fehl('tabelle');
+    var k = wo === 'links' ? e.c : e.c + e.cs, ops = [], neuZ = 0, breiter = {}, nr = 0;
+    g.zeilen.forEach(function (trq, r) {
+      var reihe = g.belegt[r] || [], l = reihe[k - 1], re = reihe[k];
+      if (l && re && l === re) { if (l.r === r && !breiter[l.q]) { breiter[l.q] = 1; var L0 = ort(knoten(a, l.q)), cs = l.cs + 1, q0 = l.q; ops.push({ off: L0.startOffset, nr: nr++, tun: function (s) { return Q().setzeAttribut(mitSrc(a, s), q0, 'colspan', String(cs)); } }); } return; }
+      var vorb = (wo === 'links' ? re || l : l || re), tg = vorb ? knoten(a, vorb.q).tagName : 'td', html = '<' + tg + '>&nbsp;</' + tg + '>';
+      var vor = g.zellen.filter(function (x) { return x.r === r && x.c < k; }).pop(), off;
+      if (vor) off = ort(knoten(a, vor.q)).endOffset; else off = ort(knoten(a, trq)).startTag.endOffset;
+      neuZ++; ops.push({ off: off, nr: nr++, tun: function (s) { return s.slice(0, off) + html + s.slice(off); } });
     });
-    return nurZellenText(a, src, t.zeilen.length);
+    return nurZellenText(a, zellOps(a, ops), neuZ);
   };
   R.zeileWeg = function (a, t) { return t.zeilen.length < 2 ? fehl('letzte') : Q().entferne(a, t.zeile); };
   R.spalteWeg = function (a, t) {
-    if (t.verbunden || !t.gleich) return fehl('verbunden');
-    if (zellen(knoten(a, t.zeile)).length < 2) return fehl('letzte');
-    var src = a.src;
-    absteigend(a, t.zeilen.map(function (rq) { return zellen(knoten(a, rq))[t.spalte].lwQ; })).forEach(function (cq) { src = Q().entferne(mitSrc(a, src), cq); });
+    var g = R.raster(a, t.tabelle), e = g.zellen.filter(function (x) { return x.q === t.zelle; })[0]; if (!e) return fehl('tabelle');
+    var n = g.belegt.reduce(function (m, r) { return Math.max(m, r.length); }, 0); if (n < 2) return fehl('letzte');
+    var c = e.c, gesehen = {}, schmaler = [], weg = [];
+    g.belegt.forEach(function (reihe) { var x = reihe[c]; if (!x || gesehen[x.q]) return; gesehen[x.q] = 1; if (x.cs > 1) schmaler.push(x); else weg.push(x.q); });
+    var src = a.src, b = a;
+    schmaler.forEach(function (x) { src = Q().setzeAttribut(b, x.q, 'colspan', x.cs - 1 > 1 ? String(x.cs - 1) : null); b = Q().analysiere(src); });
+    absteigend(b, weg).forEach(function (cq) { src = Q().entferne(mitSrc(b, src), cq); });
     return src;
   };
   R.kopfzeile = function (a, t) {   // erste Zeile: td <-> th
@@ -1017,49 +1116,92 @@
     var src = a.src; ops.forEach(function (o) { src = o.tun(src); });
     return src;
   };
-  function datenZeilen(a, t) {   // Zeilen ausser thead/tfoot und reinen th-Zeilen; alle im selben Eltern-Element
-    var l = t.zeilen.map(function (q) { return knoten(a, q); }).filter(function (tr) { return !/^(thead|tfoot)$/.test(tr.parentNode.tagName) && !zellen(tr).every(function (c) { return c.tagName === 'th'; }); });
-    if (!l.length || l.some(function (tr) { return tr.parentNode !== l[0].parentNode || !ort(tr); })) return null;
-    var k = kinder(l[0].parentNode).filter(function (x) { return x.tagName; }), i0 = k.indexOf(l[0]);
-    return l.every(function (tr, i) { return k[i0 + i] === tr; }) ? l : null;
-  }
+  /* nacht/ablehnungen: Sortieren wie Word. Kopfzeilen = die Zeilen am Anfang, die im thead stehen oder nur th haben; Zeilen im tfoot bleiben stehen.
+     Alle übrigen Zeilen werden sortiert, auch über mehrere tbody hinweg (jede Stelle einer Datenzeile bekommt die Zeile, die nach dem Sortieren dorthin
+     gehört). Waagrecht verbundene Zellen gehen (Spalte nach dem Raster); senkrecht verbundene Zellen in den Datenzeilen lehnt auch Word ab. */
+  R.sortierZeilen = function (a, t) {
+    var tab = knoten(a, t.tabelle), zl = zeilen(tab), kopf = true;
+    return zl.filter(function (tr) {
+      if (tr.parentNode.tagName === 'tfoot') return false;
+      if (kopf && (tr.parentNode.tagName === 'thead' || zellen(tr).every(function (c) { return c.tagName === 'th'; }))) return false;
+      kopf = false; return true;
+    });
+  };
   R.sortieren = function (a, t, ab) {
-    if (t.verbunden || !t.gleich) return fehl('verbunden');
-    var l = datenZeilen(a, t); if (!l || l.length < 2) return fehl('sortieren');
+    var l = R.sortierZeilen(a, t); if (l.length < 2) return fehl('sortieren');
+    if (l.some(function (tr) { return !ort(tr); })) return fehl('ort');
+    var g = R.raster(a, t.tabelle), e = g.zellen.filter(function (x) { return x.q === t.zelle; })[0], sp = e ? e.c : t.spalte;
+    var rIdx = l.map(function (tr) { return g.zeilen.indexOf(tr.lwQ); });
+    var senk = g.zellen.some(function (z) { return z.rs > 1 && rIdx.some(function (r) { return r >= z.r && r < z.r + z.rs; }); });
+    if (senk) return fehl('senkrecht');
     var coll = typeof Intl !== 'undefined' ? new Intl.Collator('de', { numeric: true, sensitivity: 'base' }) : null;
-    var schl = l.map(function (tr, i) { var c = zellen(tr)[t.spalte]; return { i: i, k: c ? textliste(c, []).map(function (x) { return x.value; }).join('').replace(/\s+/g, ' ').trim() : '' }; });
+    var schl = l.map(function (tr, i) { var r = rIdx[i], z = g.belegt[r] && g.belegt[r][sp], c = z && z.r === r ? knoten(a, z.q) : null; return { i: i, k: c ? textliste(c, []).map(function (x) { return x.value; }).join('').replace(/\s+/g, ' ').trim() : '' }; });
     var neu = schl.slice().sort(function (x, y) { var v = coll ? coll.compare(x.k, y.k) : (x.k < y.k ? -1 : x.k > y.k ? 1 : 0); return (ab ? -v : v) || x.i - y.i; });
     if (neu.every(function (x, i) { return x.i === i; })) return fehl('sortiert');
-    var st = l.map(function (tr) { return a.src.slice(ort(tr).startOffset, ort(tr).endOffset); }), luecken = [];
-    for (var i = 1; i < l.length; i++) luecken.push(a.src.slice(ort(l[i - 1]).endOffset, ort(l[i]).startOffset));
-    var mitte = neu.map(function (x, i) { return st[x.i] + (i < luecken.length ? luecken[i] : ''); }).join('');
-    return a.src.slice(0, ort(l[0]).startOffset) + mitte + a.src.slice(ort(l[l.length - 1]).endOffset);
+    var st = l.map(function (tr) { return a.src.slice(ort(tr).startOffset, ort(tr).endOffset); }), src = a.src;
+    for (var i = l.length - 1; i >= 0; i--) src = src.slice(0, ort(l[i]).startOffset) + st[neu[i].i] + src.slice(ort(l[i]).endOffset);
+    return src;
   };
-  R.breiten = function (a, t) {   // Spalten gleich breit: table-layout:fixed, Breite in % an der ersten Zeile
-    if (t.verbunden || !t.gleich) return fehl('verbunden');
-    var tab = knoten(a, t.tabelle), hatCol = false;
-    (function lauf(n) { kinder(n).forEach(function (k) { if (k.tagName === 'col' || k.tagName === 'colgroup') hatCol = true; else if (k.tagName && k.tagName !== 'table') lauf(k); }); })(tab);
-    if (hatCol) return fehl('spalten');
-    var erste = zellen(knoten(a, t.zeilen[0])), p = (Math.round(100000 / erste.length) / 1000) + '%';
-    var src = R.stile(a, erste.map(function (c) { return c.lwQ; }), { width: p });
+  R.breiten = function (a, t) {   // Spalten gleich breit (wie Word «Spalten gleichmässig verteilen»): table-layout:fixed, Breiten in %
+    /* nacht/ablehnungen: Hat die Tabelle <col>/<colgroup> oder verbundene Zellen, bekommen die <col> die Breiten (fehlende <col> werden ergänzt bzw.
+       ein <colgroup> am Anfang der Tabelle eingesetzt); sonst wie bisher die Zellen der ersten Zeile. */
+    var tab = knoten(a, t.tabelle), cols = [], gruppen = [];
+    (function lauf(n) { kinder(n).forEach(function (k) { if (k.tagName === 'col') cols.push(k); else if (k.tagName === 'colgroup') { gruppen.push(k); lauf(k); } }); })(tab);
+    var g = R.raster(a, t.tabelle), n = g.belegt.reduce(function (m, r) { return Math.max(m, r.length); }, 0); if (n < 1) return fehl('tabelle');
+    var pz = function (k) { return (Math.round(100000 * k / n) / 1000) + '%'; };
     var w = { 'table-layout': 'fixed' }; if (!R.stilWert(a, t.tabelle, 'width')) w.width = '100%';
-    return R.stile(mitSrc(a, src), [t.tabelle], w);
+    if (!cols.length && !gruppen.length && !t.verbunden && t.gleich) {
+      var erste = zellen(knoten(a, t.zeilen[0]));
+      var src0 = R.stile(a, erste.map(function (c) { return c.lwQ; }), { width: pz(1) });
+      return R.stile(mitSrc(a, src0), [t.tabelle], w);
+    }
+    var src = R.stile(a, [t.tabelle], w), b = Q().analysiere(src), summe = 0;
+    cols.forEach(function (c) { var sp = Math.max(1, +attr(c, 'span') || 1); summe += sp; src = R.stile(b, [c.lwQ], { width: pz(sp) }); b = Q().analysiere(src); });
+    if (!cols.length && gruppen.length) {   // <colgroup span="…"> ohne <col>: <col> hinein
+      var gq = gruppen[0], gsp = Math.max(1, +attr(gq, 'span') || 1), ein = '';
+      for (var j = 0; j < Math.min(gsp, n); j++) ein += '<col style="width:' + pz(1) + '">';
+      summe = Math.min(gsp, n); src = Q().fuegeEin(b, gq.lwQ, ein, 'anfang'); if (istFehler(src)) return src; b = Q().analysiere(src);
+      if (attr(gq, 'span') != null) { src = Q().setzeAttribut(b, gq.lwQ, 'span', null); b = Q().analysiere(src); }
+    }
+    if (summe < n) {
+      var mehr = ''; for (var k = summe; k < n; k++) mehr += '<col style="width:' + pz(1) + '">';
+      var letzte = null; b.el.forEach(function (x) { if (x.tagName === 'col' && ort(x)) { for (var v = x.parentNode; v; v = v.parentNode) if (v === b.el[t.tabelle - 1]) { letzte = x; break; } } });
+      if (letzte) src = Q().fuegeEin(b, letzte.lwQ, mehr, 'nach');
+      else {
+        var cap = kinder(b.el[t.tabelle - 1]).filter(function (x) { return x.tagName === 'caption'; })[0];
+        src = cap ? Q().fuegeEin(b, cap.lwQ, '<colgroup>' + mehr + '</colgroup>', 'nach') : Q().fuegeEin(b, t.tabelle, '<colgroup>' + mehr + '</colgroup>', 'anfang');
+      }
+    }
+    return src;
   };
-  R.tabelleTeilen = function (a, t) {   // ab der gewählten Zeile eine zweite Tabelle direkt danach; Kopfzeile (th oder thead) wird kopiert
-    if (t.verbunden) return fehl('verbunden');
-    var tr = knoten(a, t.zeile), l = datenZeilen(a, t);
-    if (!l || l.indexOf(tr) < 1) return fehl('teilen');
-    var tab = knoten(a, t.tabelle), Lt = ort(tab), nl = a.zeilenende || '\n', kopf = '';
-    var erste = knoten(a, t.zeilen[0]);
-    if (erste.parentNode.tagName === 'thead' && ort(erste.parentNode)) kopf = a.src.slice(ort(erste.parentNode).startOffset, ort(erste.parentNode).endOffset);
-    else if (l.indexOf(erste) < 0 && ort(erste)) kopf = a.src.slice(ort(erste).startOffset, ort(erste).endOffset);
-    var von = ort(tr).startOffset, bis = ort(l[l.length - 1]).endOffset, rest = a.src.slice(von, bis), el = tr.parentNode;
-    if (el.tagName === 'tbody' && ort(el)) rest = a.src.slice(ort(el).startTag.startOffset, ort(el).startTag.endOffset) + rest + '</tbody>';
-    var start = a.src.slice(Lt.startTag.startOffset, Lt.startTag.endOffset).replace(/\s+id\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/i, '');
-    var neu = nl + start + kopf + rest + '</table>';
-    var s = a.src.slice(0, Lt.endOffset) + neu + a.src.slice(Lt.endOffset);
-    var vonL = von; while (vonL > 0 && /[ \t\r\n]/.test(s.charAt(vonL - 1))) vonL--;
-    return s.slice(0, vonL) + s.slice(bis);
+  /* Tabelle teilen (wie Word): ab der gewählten Zeile eine zweite Tabelle direkt danach; Kopfzeile (th am Anfang oder thead) wird kopiert.
+     nacht/ablehnungen: auch über tbody-Grenzen und mit verbundenen Zellen: eine senkrecht verbundene Zelle über der Teilung wird gekürzt, ihr Rest steht
+     als leere verbundene Zelle in der ersten Zeile der neuen Tabelle. Zeilen im tfoot bleiben in der ersten Tabelle. */
+  R.tabelleTeilen = function (a, t) {
+    var l = R.sortierZeilen(a, t), tr0 = knoten(a, t.zeile), ix = l.indexOf(tr0); if (ix < 1) return fehl('teilen');
+    if (l.some(function (x) { return !ort(x); })) return fehl('ort');
+    var g = R.raster(a, t.tabelle), rs = g.zeilen.indexOf(t.zeile), ops = [], nr = 0, src = a.src;
+    var quer = g.zellen.filter(function (z) { return z.r < rs && z.r + z.rs > rs; });
+    quer.forEach(function (z) {
+      var tg = knoten(a, z.q).tagName, rest = z.r + z.rs - rs, html = '<' + tg + (rest > 1 ? ' rowspan="' + rest + '"' : '') + (z.cs > 1 ? ' colspan="' + z.cs + '"' : '') + '>&nbsp;</' + tg + '>';
+      var vor = g.zellen.filter(function (x) { return x.r === rs && x.c < z.c; }).pop(), off = vor ? ort(knoten(a, vor.q)).endOffset : ort(tr0).startTag.endOffset;
+      ops.push({ off: off, nr: nr++, tun: function (s) { return s.slice(0, off) + html + s.slice(off); } });
+    });
+    if (ops.length) { src = zellOps(a, ops); }
+    var b = Q().analysiere(src);
+    quer.forEach(function (z) { var oben = rs - z.r; src = Q().setzeAttribut(b, z.q, 'rowspan', oben > 1 ? String(oben) : null); b = Q().analysiere(src); });
+    var tab = knoten(b, t.tabelle), tr = knoten(b, t.zeile), tb = { tabelle: t.tabelle, zeilen: zeilen(tab).map(function (r) { return r.lwQ; }) };
+    var lb = R.sortierZeilen(b, tb), Lt = ort(tab), nl = b.zeilenende || '\n', kopf = '', erste = knoten(b, tb.zeilen[0]);
+    if (erste.parentNode.tagName === 'thead' && ort(erste.parentNode)) kopf = src.slice(ort(erste.parentNode).startOffset, ort(erste.parentNode).endOffset);
+    else if (lb.indexOf(erste) < 0) { var kz = zeilen(tab).filter(function (r) { return lb.indexOf(r) < 0 && r.parentNode.tagName !== 'tfoot' && ort(r); }); kz = kz.filter(function (r) { return zeilen(tab).indexOf(r) < zeilen(tab).indexOf(lb[0]); }); kopf = kz.map(function (r) { return src.slice(ort(r).startOffset, ort(r).endOffset); }).join(''); }
+    var letzte = lb[lb.length - 1], von = ort(tr).startOffset, bis = ort(letzte).endOffset, rest2 = src.slice(von, bis), el = tr.parentNode, elL = letzte.parentNode;
+    if (el.tagName === 'tbody' && ort(el)) rest2 = src.slice(ort(el).startTag.startOffset, ort(el).startTag.endOffset) + rest2;
+    if (elL.tagName === 'tbody' && ort(elL)) rest2 = rest2 + '</tbody>';
+    var start = src.slice(Lt.startTag.startOffset, Lt.startTag.endOffset).replace(/\s+id\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/i, '');
+    var neuT = nl + start + kopf + rest2 + '</table>';
+    var s2 = src.slice(0, Lt.endOffset) + neuT + src.slice(Lt.endOffset);
+    var vonL = von; while (vonL > 0 && /[ \t\r\n]/.test(s2.charAt(vonL - 1))) vonL--;
+    return s2.slice(0, vonL) + s2.slice(bis);
   };
   R.STIL.tabstil = 'table[data-lw-tabstil="gl"] tr>:first-child{font-weight:700;background:rgba(0,0,0,.05)}table[data-lw-tabstil="up"] tr>:first-child{width:3em;text-align:center}table[data-lw-tabstil="up"] tr>:last-child{width:40%}table[data-lw-tabstil="fill"] td{height:10mm;vertical-align:top}table[data-lw-tabstil="ampel"] tr>:first-child{width:7em;white-space:nowrap}';
   R.STIL.ampel = '[data-lw-ampel]>:first-child{-webkit-print-color-adjust:exact;print-color-adjust:exact}[data-lw-ampel]>:first-child::before{margin-right:.35em}' +
@@ -1107,13 +1249,25 @@
       return '<span data-lw-tabanker="d" style="display:flex;width:0;white-space:nowrap"><span data-lw-tabteil="ganz" style="display:flex;width:0;justify-content:flex-end">' + g + '</span>' + (r || i >= 0 ? tabTeil(r, 'rest') : '') + '</span>'; }
     return tabTeil(h);
   }
+  /* nacht/ablehnungen: Füllzeichen auch bei zentrierten und Dezimal-Tabs (wie Word). Der Text eines solchen Tabs ragt über die Stelle nach links
+     (zentriert: halbe Breite, dezimal: Teil vor dem Komma) und nach rechts. Ein unsichtbarer Platzhalter gleicher Breite (Text als erzeugter Inhalt
+     ::before aus data-lw-tabplatz, also kein zweiter Text in der Datei; zentriert mit zoom:.5 = halbe Breite) steht vor bzw. nach der Füllung. */
+  function tabKlartext(h) { return String(h).replace(/<[^>]*>/g, '').replace(/&nbsp;|&#160;/g, '\u00a0').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'); }
+  function tabPlatz(h, art, seite) {   // seite 'l' (vor der Stelle) | 'r' (nach der Stelle)
+    var txt = tabKlartext(h); if (art === 'd') { var i = dezimalTeilung(h); txt = i < 0 ? (seite === 'l' ? txt : '') : tabKlartext(seite === 'l' ? h.slice(0, i) : h.slice(i)); }
+    if (!txt) return '';
+    return '<span data-lw-tabplatz="' + escA(txt) + '"' + (art === 'm' ? ' data-lw-halb=""' : '') + ' aria-hidden="true"></span>';
+  }
+  R.STIL.tabplatz = '[data-lw-tabplatz]{visibility:hidden;white-space:pre;flex:none}[data-lw-tabplatz]::before{content:attr(data-lw-tabplatz)}[data-lw-tabplatz][data-lw-halb]{zoom:.5}';
   R.tabsInnen = function (tabs, segs) {
     var out = '';
     for (var c = 0; c <= tabs.length; c++) {
       var z = '';
       if (c === 0) z += tabTeil(segs[0]); else if (tabs[c - 1].art !== 'r') z += tabAnfang(segs[c], tabs[c - 1].art);
+      if (c > 0 && c < tabs.length && tabs[c].fuell && /^[md]$/.test(tabs[c - 1].art)) z += tabPlatz(segs[c], tabs[c - 1].art, 'r');   // nacht/ablehnungen
       if (c < tabs.length) {
         z += '<span data-lw-tabfuell="' + tabs[c].fuell + '" style="flex:1 1 auto;min-width:.5em;margin:0 .2em;border-bottom:' + TAB_FUELL[tabs[c].fuell] + '"></span>';
+        if (tabs[c].fuell && /^[md]$/.test(tabs[c].art)) z += tabPlatz(segs[c + 1], tabs[c].art, 'l');   // nacht/ablehnungen
         if (tabs[c].art === 'r') z += '<span data-lw-tabteil="" style="white-space:nowrap">' + segs[c + 1] + '</span>';
       }
       out += tabZelle(z);
@@ -1121,7 +1275,7 @@
     return out;
   };
   function tabsPruefe(tabs) {
-    for (var i = 0; i < tabs.length; i++) { var t = tabs[i]; if (!(t.pos > 0 && t.pos < 100) || !TAB_ARTEN[t.art] || !(t.fuell in TAB_FUELL)) return fehl('wert'); if ((t.art === 'm' || t.art === 'd') && t.fuell) return fehl('fuellung'); if (i && !(t.pos > tabs[i - 1].pos)) return fehl('reihenfolge'); }
+    for (var i = 0; i < tabs.length; i++) { var t = tabs[i]; if (!(t.pos > 0 && t.pos < 100) || !TAB_ARTEN[t.art] || !(t.fuell in TAB_FUELL)) return fehl('wert'); if (i && !(t.pos > tabs[i - 1].pos)) return fehl('reihenfolge'); }
     return null;
   }
   R.tabsSetze = function (a, q, tabs, segs) {   // schreibt Inhalt, data-lw-tabs und die Rasterstile; ohne Tabs = Teile hintereinander, Stile weg
@@ -1131,7 +1285,8 @@
     if (tabs.length) {
       var spalten = tabs.map(function (t, i) { return cm(t.pos - (i ? tabs[i - 1].pos : 0)); }).join(' ') + ' minmax(0,1fr)';
       st = Q().stilSetze(Q().stilSetze(Q().stilSetze(st, 'display', 'grid'), 'grid-template-columns', spalten), 'align-items', 'baseline');
-      src = Q().setzeAttribut(b, q, 'style', st); return Q().setzeAttribut(Q().analysiere(src), q, 'data-lw-tabs', R.tabsText(tabs));
+      src = Q().setzeAttribut(b, q, 'style', st); src = Q().setzeAttribut(Q().analysiere(src), q, 'data-lw-tabs', R.tabsText(tabs));
+      return inhalt.indexOf('data-lw-tabplatz') >= 0 ? R.stilBlock(Q().analysiere(src), 'tabplatz') : src;   // nacht/ablehnungen
     }
     if (!war) return src;
     st = Q().stilSetze(Q().stilSetze(Q().stilSetze(st, 'display', null), 'grid-template-columns', null), 'align-items', null);
@@ -1828,9 +1983,11 @@
     src = R.attrs(Q().analysiere(src), [q], 'data-lw-formel', latex);
     return R.stile(Q().analysiere(src), [q], { width: (Math.round(Math.max(1, +bMm || 0) * 10) / 10) + 'mm', height: 'auto' });
   };
-  R.mediumHtml = function (adresse) {   // Video oder Ton über eine Adresse (Datei neben der HTML oder https); keine eingebetteten Daten
-    adresse = String(adresse || '').trim(); if (!adresse || /^data:/i.test(adresse) || !R.urlGut(adresse)) return fehl('link');
-    var ton = /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus)(\?|#|$)/i.test(adresse);
+  R.mediumHtml = function (adresse) {   // Video oder Ton über eine Adresse (Datei neben der HTML oder https) oder eingebettet (data:video/…, data:audio/…; nacht/ablehnungen, wie Word)
+    adresse = String(adresse || '').trim();
+    var dm = /^data:(video|audio)\/[\w.+-]+[;,]/i.exec(adresse);
+    if (!adresse || (/^data:/i.test(adresse) && !dm) || (!dm && !R.urlGut(adresse))) return fehl('link');
+    var ton = dm ? dm[1].toLowerCase() === 'audio' : /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus)(\?|#|$)/i.test(adresse);
     return ton ? '<audio src="' + escA(adresse) + '" controls></audio>' : '<video src="' + escA(adresse) + '" controls style="max-width:100%"></video>';
   };
   /* Eigene HTML-Bausteine: Ausschnitt eines Elements; beim Einsetzen fallen id-Attribute weg (sonst doppelte Sprungziele) */
@@ -2041,7 +2198,7 @@
     folge: 'Die gewählten Elemente müssen direkt aufeinander folgen (gleiche Ebene).', gemischt: 'Die Auswahl ist teils Liste, teils nicht.', verbunden: 'Die Tabelle hat verbundene Zellen; Spalten gehen hier nicht.',
     letzte: 'Die letzte Zeile bzw. Spalte bleibt stehen.', rand: 'Weiter geht es nicht.', 'keine-gruppe': 'Das gewählte Element ist keine Gruppe.', einheit: 'Die Lage ist nicht in px angegeben.',
     schon: 'Gibt es schon.', art: 'Das geht bei diesem Element nicht.', bereich: 'Die Markierung lässt sich hier nicht umhüllen.', wahl: 'Zuerst ein Element in der Seite anklicken.',
-    tabelle: 'Zuerst in eine Tabellenzelle klicken.', absatz: 'Ein neuer Absatz geht hier nicht: Der Text steht nicht in einem Absatz (p, h1–h6, li, dt, dd).',   // absatz: nacht-par-f
+    tabelle: 'Zuerst in eine Tabellenzelle klicken.', absatz: 'Ein neuer Absatz geht hier nicht: Der Text steht nicht in einem Absatz (p, h1–h6, li, dt, dd).',   // absatz: nacht-par-f (nacht/ablehnungen: tritt nicht mehr auf, teileLauf)
     seite: 'Die Datei hat keine Seiten (section/div mit Klasse «page»).', leer: 'Nichts gefunden.' };
   function meldung(f) { return (f.fehler === 'erz' && f.satz) || TEXTE[f.fehler] || O().fehlerText(f); }   // nacht-artb: erz = eigener Satz (Text vom Skript)
   function toast(t, art) { ui.toast(t, art || 'hinweis'); }
@@ -2163,10 +2320,14 @@
       a = O().analyse();
       if (!zq) return schreibe(titel, { fehler: 'keine' });
       var p = K() && K().pruefeHtml ? K().pruefeHtml(html) : { ok: true };
-      if (p && p.ok === false) { toast(p.fehler || 'Dieses HTML geht nicht.'); return false; }
-      var r = K().setze(a, zq, mitMarke(html), wo || 'nach');
-      if (r.fehler) return schreibe(titel, r);
-      return O().aendere(titel, r.src, { waehle: r.stelle, umbruch: true });
+      if (p && p.ok === false && !p.nurAktiv) { toast(p.fehler || 'Dieses HTML geht nicht.'); return false; }
+      return (p && p.nurAktiv ? K().freigabe(p) : Promise.resolve(true)).then(function (ja) {   // Nr. 56 (Weg A): Rückfrage statt Ablehnung; Abbrechen fügt nichts ein
+        if (!ja) return false;
+        a = O().analyse();
+        var r = K().setze(a, zq, mitMarke(html), wo || 'nach');
+        if (r.fehler) return schreibe(titel, r);
+        return O().aendere(titel, r.src, { waehle: r.stelle, umbruch: true });
+      });
     });
   }
   B.einsetzen = einsetzen;
@@ -2274,17 +2435,18 @@
       klassen().forEach(function (c) { vs.push(['<span class="' + c.id.replace(/^klasse:/, '') + '">', '</span>']); });
       return LW.hoErzeugt.huelleErz(a, html.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), '', '', { nurWeg: true, varianten: vs });
     });
-    var k = String(id || '').replace(/^klasse:/, '');
-    if (!/^[\w-]+$/.test(k)) return false;
+    var k = cssUnescape(String(id || '').replace(/^klasse:/, ''));   // nacht/ablehnungen: jeder Klassenname (auch ä, Escapes wie \:), früher still «return false»
+    if (!k || /\s/.test(k)) { toast(k ? 'Ein Klassenname ohne Leerzeichen: «' + k + '» wären mehrere Klassen.' : 'Diese Zeichenvorlage gibt es in der Datei nicht.'); return false; }
     return mitText('Zeichenvorlage', function (a, m) { return Q().umschliesse(a, m.q, m.i0, m.o0, m.i1, m.o1, 'span', { immer: true, attrs: { 'class': k } }); }, undefined, function (a, plan) {   // nacht-ls107b: Text vom Skript: <span class="k"> um den markierten Text in der Zeichenkette des Skripts
-      var o = '<span class="' + k + '">';
+      var o = '<span class="' + k.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">';
       return R.huelleErz(a, plan, 'Zeichenvorlage', o, '</span>', { varianten: [[o, '</span>']] });
     });
   }, { menu: function () { return klassen().map(function (k) { return { text: k.name, aktion: function () { B.fuehre('zeichenvorlage.setzen', k.id); } }; }).concat(['trenner', { text: 'Keine (Format löschen)', aktion: function () { B.fuehre('zeichenvorlage.setzen', 'keine'); } }]); } });
+  var cssUnescape = R.cssUnescape;
   function klassen() {
     var a = O() && O().analyse(), C = LW.hoCss; if (!a || !C) return [];
     var g = {}, aus = [];
-    try { C.regeln(a).forEach(function (r) { var m = /^([a-z0-9]*)\.([\w-]+)$/.exec(String(r.selektor).trim()); if (m && !g[m[2]] && aus.length < 30 && !r.media) { g[m[2]] = 1; aus.push({ id: 'klasse:' + m[2], name: '.' + m[2] + (m[1] ? ' (' + m[1] + ')' : ''), r: r }); } }); } catch (e) { /* keine Regeln */ }
+    try { C.regeln(a).forEach(function (r) { var m = /^([a-z0-9]*)\.((?:[\w-]|[^\x00-\x7f]|\\[0-9a-fA-F]{1,6} ?|\\[^0-9a-fA-F\n])+)$/.exec(String(r.selektor).trim()); if (m && !g[m[2]] && aus.length < 30 && !r.media) { g[m[2]] = 1; aus.push({ id: 'klasse:' + m[2], name: '.' + cssUnescape(m[2]) + (m[1] ? ' (' + m[1] + ')' : ''), r: r }); } }); } catch (e) { /* keine Regeln */ }
     return aus;
   }
   B.vorlagen = function () {
@@ -2927,7 +3089,8 @@
 
   /* ---------- Tabelle, Teil 2 (nacht-band, Block 2) ---------- */
   TEXTE.nachbar = 'Daneben bzw. darunter liegt keine Zelle mit gleicher Höhe bzw. Breite.';
-  TEXTE.sortieren = 'Sortieren geht hier nicht: Die Datenzeilen stehen nicht zusammen in einem Teil der Tabelle (oder es ist nur eine).';
+  TEXTE.sortieren = 'Zum Sortieren braucht es mindestens zwei Datenzeilen (ohne Kopf- und Fusszeilen).';   // nacht/ablehnungen: Datenzeilen über tbody-Grenzen werden sortiert
+  TEXTE.senkrecht = 'Tabellen mit senkrecht verbundenen Zellen lassen sich nicht sortieren (so auch in Word). Zuerst die Zellen teilen.';   // nacht/ablehnungen
   TEXTE.sortiert = 'Die Zeilen sind schon so sortiert.';
   TEXTE.spalten = 'Die Tabelle legt ihre Spaltenbreiten mit <col> fest; die werden hier nicht überschrieben.';
   TEXTE.teilen = 'Zuerst in eine Datenzeile ab der zweiten klicken; ab dieser Zeile entsteht die zweite Tabelle.';
@@ -2979,7 +3142,7 @@
       var e = document.createElement('input'); e.type = 'file'; e.accept = accept;
       e.addEventListener('change', function () {
         var f = e.files && e.files[0]; if (!f) return ok(null);
-        if (f.size > 8 * 1024 * 1024) { toast('Das Bild ist zu gross (über 8 MB).'); return ok(null); }
+        if (/image/.test(accept) && LW.hoBildLesen) { LW.hoBildLesen(f).then(function (rb) { if (rb.fehler) toast(rb.fehler); ok(rb.fehler ? null : rb.url); }); return; }   // nacht/ablehnungen: ohne 8-MB-Grenze, jedes Format, das der Browser zeigt
         var r = new FileReader(); r.onload = function () { ok(String(r.result)); }; r.onerror = function () { ok(null); }; r.readAsDataURL(f);
       });
       e.click();
@@ -2988,7 +3151,7 @@
   function bildGrund() { return bildQ() ? true : TEXTE.bild; }
   def('bild.ersetzen', bildGrund, function () {
     var q = bildQ();
-    return B.dateiWaehlen('image/png,image/jpeg,image/gif,image/webp,image/svg+xml').then(function (d) { return d ? schreibe('Bild ersetzen', R.bildErsetzen(O().analyse(), q, d), { umbruch: true }) : false; });
+    return B.dateiWaehlen('image/*').then(function (d) { return d ? schreibe('Bild ersetzen', R.bildErsetzen(O().analyse(), q, d), { umbruch: true }) : false; });
   });
   def('bild.verhaeltnis', bildGrund, function () { return schreibe('Originalverhältnis', R.verhaeltnis(O().analyse(), bildQ()), { umbruch: true }); });
   def('bild.zuschneiden-prozent', bildGrund, function () {
@@ -3312,7 +3475,7 @@
   });
   def('bild.frei', seiteGrund, function () {
     var p = aktSeite();
-    return B.dateiWaehlen('image/png,image/jpeg,image/gif,image/webp,image/svg+xml').then(function (d) { return d ? schreibe('Bild frei einfügen', R.bildFrei(O().analyse(), p, d, ''), { umbruch: true }) : false; });
+    return B.dateiWaehlen('image/*').then(function (d) { return d ? schreibe('Bild frei einfügen', R.bildFrei(O().analyse(), p, d, ''), { umbruch: true }) : false; });
   });
 
   /* ---------- Block 6 (nacht-band): AutoText, Formel, Video/Ton einfügen, eigene HTML-Bausteine, Vorlesen, Vergleichen ---------- */
@@ -3355,9 +3518,18 @@
   });
   /* Video oder Ton einfügen (über eine Adresse) */
   def('medium.einfuegen', zielGrund, function (arg) {
-    var go = function (v) { var h = R.mediumHtml(v); if (R.istFehler(h)) { toast('Bitte eine Adresse angeben: eine Datei neben der HTML (z. B. film.mp4) oder https://…'); return false; } return einsetzen(/^<audio/.test(h) ? 'Ton einfügen' : 'Video einfügen', h, 'nach'); };
+    var go = function (v) { var h = R.mediumHtml(v); if (R.istFehler(h)) { toast('Bitte eine Video- oder Tondatei wählen oder eine Adresse angeben: eine Datei neben der HTML (z. B. film.mp4) oder https://…'); return false; } return einsetzen(/^<audio/.test(h) ? 'Ton einfügen' : 'Video einfügen', h, 'nach'); };
     if (typeof arg === 'string') return go(arg);
-    return ui.eingabe('Video oder Ton einfügen', 'Adresse der Datei: neben der HTML (z. B. film.mp4, ton.mp3) oder https://… Die Datei wird nicht eingebettet.', '', 'Einfügen').then(function (v) { return v ? go(v) : false; });
+    var adresse = function () { return ui.eingabe('Video oder Ton einfügen', 'Adresse der Datei: neben der HTML (z. B. film.mp4, ton.mp3) oder https://…', '', 'Einfügen').then(function (v) { return v ? go(v) : false; }); };
+    var einbetten = function () { return B.dateiWaehlen('video/*,audio/*').then(function (d) { return d ? go(d) : false; }); };   // nacht/ablehnungen: eingebettet in die HTML-Datei
+    return new Promise(function (ok) {
+      var gewaehlt = false;
+      ui.dialog({ titel: 'Video oder Ton einfügen', breite: 460, inhalt: ui.el('p', { text: 'Die Datei in die HTML einbetten (wie Word: die HTML wird um die Grösse der Datei grösser) oder über eine Adresse verknüpfen?' }),
+        knoepfe: [{ text: 'Abbrechen', art: 'ghost' },
+          { text: 'Adresse …', aktion: function () { gewaehlt = true; ok(adresse()); } },
+          { text: 'Datei einbetten …', art: 'haupt', aktion: function () { gewaehlt = true; ok(einbetten()); } }],
+        beimSchliessen: function () { if (!gewaehlt) ok(false); } });
+    });
   });
   /* Eigene HTML-Bausteine (Ablage «ho-bausteine», gelten in allen Originalen) */
   var HB = 'ho-bausteine', hbListe = [];
@@ -3368,7 +3540,7 @@
   def('baustein.speichern', function () { return LW.ablage && LW.ablage.wertSetzen ? wahlGrund() : 'Die Ablage fehlt.'; }, function (arg) {
     var a = O().analyse(), q = wq(), html = R.bausteinVon(a, q);
     if (R.istFehler(html)) return schreibe('Baustein sichern', html);
-    if (html.length > 2 * 1024 * 1024) { toast('Der Baustein ist zu gross (über 2 MB, meist wegen eingebetteter Bilder).'); return false; }
+    // nacht/ablehnungen: keine 2-MB-Grenze mehr (die Ablage ist IndexedDB; Word kennt bei Bausteinen keine Grenze)
     var go = function (name) {
       name = String(name || '').trim().slice(0, 80); if (!name) return false;
       return hbLaden().then(function () { hbListe = hbListe.filter(function (e) { return e.name !== name; }).concat([{ name: name, html: html }]); return hbSichern(); }).then(function () { toast('Baustein «' + name + '» gesichert. «Bausteine» setzt ihn in jedes Original ein.', 'ok'); return true; });
@@ -3937,7 +4109,7 @@
   /* ---------- Tabstopps an festen Stellen (Block 15): setzen (Dialog), bearbeiten/löschen (Dialog), verschieben; Lineal in Block 16 ---------- */
   var TAB_ART_W = [['l', 'Links'], ['r', 'Rechts'], ['m', 'Zentriert'], ['d', 'Dezimal (Komma)']], TAB_FUELL_W = [['', 'Keine'], ['.', 'Punkte ……'], ['-', 'Striche ----'], ['_', 'Linie ____']];
   TEXTE.reihenfolge = 'Die Tabstopps eines Absatzes stehen von links nach rechts: die Stelle muss zwischen dem Tab davor und dem Tab danach liegen.';
-  TEXTE.fuellung = 'Füllzeichen gibt es hier nur bei linken und rechten Tabs (bei zentriert und dezimal liefen sie unter den Text).';
+  // nacht/ablehnungen: TEXTE.fuellung entfällt, Füllzeichen gehen bei allen Tab-Arten (R.tabsInnen, tabPlatz)
   function tabZahl(v) { return Number(String(v == null ? '' : v).trim().replace(',', '.')); }
   def('tabs.setzen', zielGrund, function (arg) {
     return tabQ(true).then(function (zt) { return zt.erzTab ? stelle(true).then(function (zs) { return tabErzDialog(zt, zs, arg); }) : tabsSetzenNormal(arg); });

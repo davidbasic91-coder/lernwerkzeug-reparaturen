@@ -93,15 +93,24 @@
   function escT(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   /* -> { html, titel } | { fehler } */
   P.ablageHtml = function (a, q, m) {
-    if (!m || !m.daten) return { fehler: 'Diese Datei lässt sich nicht einfügen. Möglich sind Bilder (PNG, JPEG, GIF, WebP, SVG bis 8 MB) sowie HTML- und Textdateien bis 2 MB.' };
+    if (!m || !m.daten) return { fehler: m && m.fehler ? 'Die Datei lässt sich nicht einfügen: ' + m.fehler + '.' : 'Die Datei ist leer.' };   // nacht/ablehnungen: keine Typ- und Grössengrenze mehr
     var tag = m.typ === 'bild' ? 'img' : 'p', klasse = K() && q ? K().vorschlag(a, q, tag, m.vor ? 'vor' : 'nach') : '';
     if (m.typ === 'bild') return { titel: 'Bild einfügen (hineingezogen)', html: K().html('img', { klasse: klasse, src: m.daten, alt: String(m.name || '').replace(/\.[^.]*$/, '') }) };
+    var nameOhne = String(m.name || '').replace(/\.[^.]*$/, ''), escA = function (t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+    if (m.typ === 'video' || m.typ === 'ton') {   // nacht/ablehnungen: eingebettet (data:), wie Word ein Video einbettet
+      var mt = m.typ === 'video' ? 'video' : 'audio';
+      return { titel: (mt === 'video' ? 'Video' : 'Ton') + ' einfügen (hineingezogen)', html: '<' + mt + ' controls preload="metadata"' + (klasse ? ' class="' + escA(klasse) + '"' : '') + ' src="' + escA(m.daten) + '" title="' + escA(nameOhne) + '"></' + mt + '>' };
+    }
+    if (m.typ === 'datei') {   // nacht/ablehnungen: jede andere Datei eingebettet als Link zum Herunterladen (Word: Objekt als Symbol)
+      var du = String(m.daten).replace(/^data:(?:text\/html|application\/xhtml\+xml|image\/svg\+xml|text\/xml|application\/xml)?(;|,)/i, 'data:application/octet-stream$1');   // nie als Seite öffnen
+      return { titel: 'Datei einfügen (hineingezogen)', html: '<p' + (klasse ? ' class="' + escA(klasse) + '"' : '') + '><a href="' + escA(du) + '" download="' + escA(m.name || 'Datei') + '">' + escT(m.name || 'Datei') + '</a></p>' };
+    }
     if (m.typ === 'html') {
       var t = m.daten;
-      var bm = /<body[^>]*>([\s\S]*?)(?:<\/body>|$)/i.exec(t); if (bm) t = bm[1].replace(/<script[\s\S]*?<\/script>/gi, '');   // ganze Seite: nur der Inhalt von body, ohne Skripte
+      var bm = /<body[^>]*>([\s\S]*?)(?:<\/body>|$)/i.exec(t); if (bm) t = bm[1];   // ganze Seite: der Inhalt von body; Skripte bleiben (Nr. 56, Weg A: nie still entfernen)
       var p = K().pruefeHtml(t);
-      if (p && p.ok === false) return { fehler: (p.fehler && p.fehler[0]) || 'Dieses HTML geht nicht.' };
-      return { titel: 'HTML einfügen (hineingezogen)', html: t.trim() };
+      if (p && p.ok === false && !p.nurAktiv) return { fehler: (p.fehler && p.fehler[0]) || 'Dieses HTML geht nicht.' };
+      return { titel: 'HTML einfügen (hineingezogen)', html: t.trim(), pruefung: p && p.nurAktiv ? p : null };
     }
     var ab = String(m.daten).replace(/\r\n?/g, '\n').split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
     if (!ab.length) return { fehler: 'Die Textdatei ist leer.' };
@@ -119,9 +128,14 @@
     var r = P.ablageHtml(a, q, m);
     if (r.fehler) { ui.toast(r.fehler, 'hinweis'); return; }
     if (!q) { ui.toast('Zuerst ein Element anklicken: dort wird eingefügt.', 'hinweis'); return; }
-    var s2 = K().setze(a, q, B.mitMarke ? B.mitMarke(r.html) : r.html, wo);
-    if (s2.fehler) { B.schreibe(r.titel, s2); return; }
-    O().aendere(r.titel, s2.src, { waehle: s2.stelle, umbruch: true });
+    function los() {
+      var a2 = O().analyse();
+      var s2 = K().setze(a2, q, B.mitMarke ? B.mitMarke(r.html) : r.html, wo);
+      if (s2.fehler) { B.schreibe(r.titel, s2); return false; }
+      return O().aendere(r.titel, s2.src, { waehle: s2.stelle, umbruch: true });
+    }
+    if (r.pruefung) return K().freigabe(r.pruefung).then(function (ja) { return ja ? los() : false; });   // Nr. 56 (Weg A): Rückfrage; Abbrechen fügt nichts ein
+    return los();
   });
 
   /* ---------- 5. Bereiche rechts ---------- */

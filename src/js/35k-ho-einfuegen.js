@@ -68,8 +68,11 @@
   };
 
   /* HTML aus der Zwischenablage: muss ohne Fehler als Ausschnitt lesbar sein; nichts Ausführbares */
+  /* nacht/ablehnungen, Nr. 56 (David, Weg A): Ausführbares (script, iframe, object, embed, frame, base, meta, link, on*-Attribute, javascript:, data:text/html)
+     ist kein Fehler mehr, sondern eine Warnung: { ok:false, nurAktiv:true, aktiv:[…] }. Wer einfügt, fragt mit K.freigabe() «trotzdem einfügen?»;
+     Ja fügt alles unverändert ein, Abbrechen fügt nichts ein. Es wird nie still etwas entfernt. */
   K.pruefeHtml = function (text) {
-    var fehler = [], f;
+    var fehler = [], aktiv = [], f;
     text = String(text || '');
     if (!text.trim()) return { ok: false, fehler: ['Der Text ist leer.'] };
     try { f = window.parse5.parseFragment(text, { sourceCodeLocationInfo: true }); }
@@ -92,18 +95,29 @@
       ((n.content && n.content.childNodes) || n.childNodes || []).forEach(function (k) {
         if (!k.tagName) return;
         elemente++;
-        if (/^(script|iframe|object|embed|frame|frameset|base|meta|link)$/.test(k.tagName)) fehler.push('«<' + k.tagName + '>» wird hier nicht eingefügt.');
+        if (/^(script|iframe|object|embed|frame|frameset|base|meta|link)$/.test(k.tagName)) aktiv.push('«<' + k.tagName + '>»');
         (k.attrs || []).forEach(function (x) {
-          if (/^on/i.test(x.name)) fehler.push('Das Attribut «' + x.name + '» (Skript) wird hier nicht eingefügt.');
+          if (/^on/i.test(x.name)) aktiv.push('das Attribut «' + x.name + '» (Skript)');
           var wert = String(x.value).replace(/[\u0000-\u001f\ufffd]/g, '').replace(/^\s+/, '');   // parse5 hat Entitäten schon aufgelöst; Tab/LF/CR/Steuerzeichen ignoriert der Browser im Schema
-          if (/^(javascript|vbscript):/i.test(wert)) fehler.push('Ein Link mit «' + wert.split(':')[0].toLowerCase() + ':» wird hier nicht eingefügt.');
-          else if (/^data:\s*text\/html/i.test(wert)) fehler.push('Ein Wert mit «data:text/html» wird hier nicht eingefügt.');
+          if (/^(javascript|vbscript):/i.test(wert)) aktiv.push('ein Link mit «' + wert.split(':')[0].toLowerCase() + ':»');
+          else if (/^data:\s*text\/html/i.test(wert)) aktiv.push('ein Wert mit «data:text/html»');
         });
         lauf(k);
       });
     })(f);
     if (!elemente) fehler.push('Der Text enthält kein Element.');
-    return { ok: !fehler.length, fehler: fehler };
+    aktiv = aktiv.filter(function (v, i) { return aktiv.indexOf(v) === i; });
+    if (fehler.length || !aktiv.length) return { ok: !fehler.length, fehler: fehler, aktiv: aktiv };
+    return { ok: false, nurAktiv: true, aktiv: aktiv, fehler: ['Enthält ' + aktiv.join(', ') + '.'] };
+  };
+  K.FRAGE = 'Enthält Skript/iframe, trotzdem einfügen?';
+  /* Promise<true|false>: true = einfügen. Mit echten Fehlern (HTML-Fehler, leer) false; nur Ausführbares → Rückfrage. */
+  K.freigabe = function (p) {
+    if (!p || p.ok !== false) return Promise.resolve(true);
+    if (!p.nurAktiv) return Promise.resolve(false);
+    var fr = LW.ui && LW.ui.frage;
+    if (!fr) return Promise.resolve(false);
+    return Promise.resolve(fr(K.FRAGE, 'Der Ausschnitt enthält ' + p.aktiv.join(', ') + '. Das wird unverändert eingefügt und kann in der Datei ausgeführt werden. «Abbrechen» fügt nichts ein.', 'Trotzdem einfügen', 'sperre')).then(function (ja) { return ja === true; });
   };
 
   var AUSWAHL = { select: { option: 1, optgroup: 1 }, optgroup: { option: 1 } };
@@ -160,21 +174,21 @@
   };
   function bild(wo, klasse) {
     var a0 = O().analyse(), w0 = O().wahl(), hatWahl = !!(w0 && w0.q), gewaehlt = null;
-    var datei = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/gif,image/webp,image/svg+xml', 'data-ho': 'bild-datei', 'aria-label': 'Bilddatei wählen' });
+    var datei = el('input', { type: 'file', accept: 'image/*', 'data-ho': 'bild-datei', 'aria-label': 'Bilddatei wählen' });
     var alt = el('input', { type: 'text', 'aria-label': 'Alternativtext', autocomplete: 'off', placeholder: 'Beschreibung für Screenreader' });
     var ort = el('select', { 'aria-label': 'Ort' }, (hatWahl ? [['nach', 'nach dem gewählten Element'], ['vor', 'vor dem gewählten Element'], ['anfang', 'am Anfang darin'], ['ende', 'am Ende darin']] : [['ende', 'am Ende der letzten Seite']]).map(function (x) { return el('option', { value: x[0], text: x[1] }); }));
     if (hatWahl) ort.value = wo || 'nach';
     var vorschau = el('img', { alt: '', style: 'max-width:100%;max-height:180px;display:none;margin-top:8px' });
-    var meldung = el('p', { class: 'lw-text-leise', role: 'status', text: 'Wähle eine Bilddatei (PNG, JPEG, GIF, WebP oder SVG, bis 8 MB), ziehe sie hierher oder füge ein kopiertes Bild ein (⌘V).' });
+    var meldung = el('p', { class: 'lw-text-leise', role: 'status', text: 'Wähle eine Bilddatei (jedes Format, das der Browser anzeigt, ohne Grössengrenze), ziehe sie hierher oder füge ein kopiertes Bild ein (⌘V).' });
     var zone = el('div', { class: 'lw-ho-bildzone', 'data-ho': 'bild-zone', style: 'border:2px dashed currentColor;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px' }, [datei, vorschau]);
-    function nimm(f) {
+    function nimm(f) {   // nacht/ablehnungen: jedes Bild, ohne 8-MB-Grenze (LW.hoBildLesen, 35f); was der Browser nicht zeigt, mit Grund
       if (!f) return;
-      if (!BILD_ART.test(f.type || '')) { meldung.textContent = 'Diese Datei ist kein Bild, das hier geht (PNG, JPEG, GIF, WebP, SVG).'; return; }
-      if (f.size > BILD_MAX) { meldung.textContent = 'Das Bild ist zu gross (über 8 MB).'; return; }
-      var r = new FileReader();
-      r.onload = function () { gewaehlt = { src: String(r.result), name: f.name || 'Bild' }; vorschau.src = gewaehlt.src; vorschau.style.display = 'block'; if (!alt.value) alt.value = gewaehlt.name.replace(/\.[^.]*$/, ''); meldung.textContent = '«' + gewaehlt.name + '» ist bereit (' + Math.max(1, Math.round(f.size / 1024)) + ' KB).'; };
-      r.onerror = function () { meldung.textContent = 'Die Datei liess sich nicht lesen.'; };
-      r.readAsDataURL(f);
+      if (!/^image\//.test(f.type || '') && !/\.(png|jpe?g|gif|webp|svg|bmp|ico|avif|tiff?|heic)$/i.test(f.name || '')) { meldung.textContent = 'Diese Datei ist kein Bild.'; return; }
+      meldung.textContent = 'Lese «' + (f.name || 'Bild') + '» …';
+      LW.hoBildLesen(f).then(function (rb) {
+        if (rb.fehler) { meldung.textContent = rb.fehler; return; }
+        gewaehlt = { src: rb.url, name: f.name || 'Bild' }; vorschau.src = gewaehlt.src; vorschau.style.display = 'block'; if (!alt.value) alt.value = gewaehlt.name.replace(/\.[^.]*$/, ''); meldung.textContent = '«' + gewaehlt.name + '» ist bereit (' + Math.max(1, Math.round(f.size / 1024)) + ' KB).';
+      });
     }
     datei.addEventListener('change', function () { nimm(datei.files && datei.files[0]); });
     zone.addEventListener('dragover', function (e) { e.preventDefault(); });
@@ -195,9 +209,10 @@
     ui.dialog({ titel: 'HTML einfügen', breite: 560, inhalt: el('div', { class: 'lw-feldgruppe' }, [
       el('p', { text: 'Füge den HTML-Text hier ein (⌘V). Er wird geprüft und dann ' + ({ nach: 'nach dem', vor: 'vor dem', anfang: 'am Anfang im', ende: 'am Ende im' }[wo]) + ' gewählten Element eingefügt.' }), feld, meldung]),
       knoepfe: [{ text: 'Abbrechen', art: 'ghost' }, { text: 'Prüfen und einfügen', art: 'haupt', aktion: function () {
-        var p = K.pruefeHtml(feld.value);
-        if (!p.ok) { meldung.textContent = p.fehler.join(' '); return false; }
-        einfuegen('html', wo, '', { html: feld.value });
+        var p = K.pruefeHtml(feld.value), html = feld.value;
+        if (!p.ok && !p.nurAktiv) { meldung.textContent = p.fehler.join(' '); return false; }
+        if (p.nurAktiv) return K.freigabe(p).then(function (ja) { if (ja) einfuegen('html', wo, '', { html: html }); return ja ? true : false; });   // Nr. 56: Rückfrage; Abbrechen fügt nichts ein
+        einfuegen('html', wo, '', { html: html });
         return true;
       } }] });
     setTimeout(function () { feld.focus(); }, 50);

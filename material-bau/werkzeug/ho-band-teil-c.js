@@ -74,7 +74,7 @@ module.exports = function (T) {
   s = R.liste(a, [qZ, qD], 'ul'); diff('C9 Liste aus zwei Absätzen', H, s); enthaelt('C9 Liste: Inhalt', s, '<ul><li>Zwei</li>\n<li>Drei</li></ul>');
   var la2 = Q.analysiere(s); s2 = R.liste(la2, [qVon(la2, 'li', 0)], 'ul'); gleich('C9 Liste aufheben = Original', s2, H);
   s2 = R.liste(la2, [qVon(la2, 'li', 0)], 'ol'); enthaelt('C9 Liste umbenennen', s2, '<ol><li>Zwei</li>\n<li>Drei</li></ol>');
-  gleich('C9 nicht folgend abgelehnt', R.liste(a, [qA, qZ], 'ul'), { fehler: 'folge' });
+  s = R.liste(a, [qA, qZ], 'ul'); diff('C9 nicht folgend: je Gruppe eine Liste (nacht/ablehnungen)', H, s); enthaelt('C9 nicht folgend: Inhalt', s, '<ul><li>Zwei</li></ul>'); enthaelt('C9 nicht folgend: erster', s, '<ul><li><p id="a">Ein <b>fettes</b> Wort</p></li></ul>');
   /* C10 Objekte */
   diff('C10 Löschen', H, R.loeschen(a, [qZ]), { alt: '<p>Zwei</p>', neu: '' });
   s = R.loeschen(a, [qZ, qD, qVon(a, 'b')]); diff('C10 Löschen mehrere', H, s); enthaelt('C10 mehrere: Inhalt', s, 'Ein  Wort</p>');
@@ -99,7 +99,7 @@ module.exports = function (T) {
   s = R.kopfzeile(a, t); diff('C11 Kopfzeile aus', H, s); enthaelt('C11 Kopfzeile: td', s, '<tr><td>K1</td><td>K2</td></tr>');
   diff('C11 Beschriftung', H, R.beschriftung(a, t, 'T<1>'), { alt: '', neu: 'caption>T&lt;1></caption><' });
   var vx = '<!DOCTYPE html><html><head></head><body><table><tr><td colspan="2">a</td></tr><tr><td>b</td><td>c</td></tr></table></body></html>', vb = Q.analysiere(vx);
-  gleich('C11 verbundene Zellen: Spalte abgelehnt', R.spalteEin(vb, R.tabelle(vb, qVon(vb, 'td', 1)), 'rechts'), { fehler: 'verbunden' });
+  enthaelt('C11 verbundene Zellen: Spalte wie Word (nacht/ablehnungen)', R.spalteEin(vb, R.tabelle(vb, qVon(vb, 'td', 1)), 'rechts'), '<td colspan="3">a</td></tr><tr><td>b</td><td>&nbsp;</td><td>c</td>');
   /* C12 Seiten, Einfügen, Kennzeichen */
   gleich('C12 Seiten', R.seiten(a).length, 1);
   diff('C12 neue Seite', H, R.neueSeite(a, R.seiten(a)[0]), { alt: '', neu: 'section class="page">\n</section>\n<' });
@@ -207,7 +207,7 @@ module.exports = function (T) {
   var sAuf = R.sortieren(tb, tdq(tb, 0), false); gleich('C16 schon sortiert', R.sortieren(Q.analysiere(sAuf), tdq(Q.analysiere(sAuf), 0), false), { fehler: 'sortiert' });
   gleich('C16 Kopfzeile bleibt oben', sAuf.indexOf('<tr><th>Name') < sAuf.indexOf('Aarau'), true);
   s = R.breiten(tb, tdq(tb, 0)); diff('C16 Spalten gleich breit', TB, s); enthaelt('C16 Breiten', s, '<table class="tbl" style="table-layout:fixed;width:100%"><tr><th style="width:33.333%">');
-  gleich('C16 Breiten mit col: Fehler', R.breiten(Q.analysiere(TB.replace('<tr><th>', '<colgroup><col style="width:5em"></colgroup><tr><th>')), tdq(Q.analysiere(TB.replace('<tr><th>', '<colgroup><col style="width:5em"></colgroup><tr><th>')), 0)), { fehler: 'spalten' });
+  enthaelt('C16 Breiten mit col: die <col> bekommen die Breiten (nacht/ablehnungen)', R.breiten(Q.analysiere(TB.replace('<tr><th>', '<colgroup><col style="width:5em"></colgroup><tr><th>')), tdq(Q.analysiere(TB.replace('<tr><th>', '<colgroup><col style="width:5em"></colgroup><tr><th>')), 0)), '<colgroup><col style="width:33.333%"><col style="width:33.333%"><col style="width:33.333%"></colgroup>');
   s = R.tabelleTeilen(tb, tdq(tb, 3)); diff('C16 Tabelle teilen', TB, s); enthaelt('C16 Tabelle teilen: zweite Tabelle mit Kopf', s, '<tr><td>Bern</td><td>10</td><td>a</td></tr>\n</table>\n<table class="tbl"><tr><th>Name</th><th>Wert</th><th>X</th></tr><tr><td>Aarau</td>');
   gleich('C16 Tabelle teilen zwei Tabellen', (s.match(/<table/g) || []).length, 2);
   gleich('C16 Tabelle teilen erste Datenzeile: Fehler', R.tabelleTeilen(tb, tdq(tb, 0)), { fehler: 'teilen' });
@@ -343,7 +343,7 @@ module.exports = function (T) {
   s = R.formelErsetzen(bx, bf, png0, 'b^2', 'Formel: b^2', 20); diff('C22 Formel bearbeiten', BX, s); enthaelt('C22 Formel bearbeiten: Werte', s, '<img id="f" src="' + png0 + '" alt="Formel: b^2" data-lw-formel="b^2" style="width:20mm;height:auto">');
   gleich('C22 Formel bearbeiten: keine Formel', R.formelErsetzen(bx, bp1, png0, 'b', '', 2), { fehler: 'formel' });
   gleich('C22 Video', R.mediumHtml('film.mp4'), '<video src="film.mp4" controls style="max-width:100%"></video>'); gleich('C22 Ton', R.mediumHtml('https://example.org/a.MP3?x=1'), '<audio src="https://example.org/a.MP3?x=1" controls></audio>');
-  gleich('C22 Medium: keine Daten-Adresse', R.mediumHtml('data:video/mp4;base64,AA'), { fehler: 'link' }); gleich('C22 Medium: javascript', R.mediumHtml('javascript:x'), { fehler: 'link' });
+  gleich('C22 Medium: eingebettet (nacht/ablehnungen)', [R.mediumHtml('data:video/mp4;base64,AA'), R.mediumHtml('data:audio/mpeg;base64,AA')], ['<video src="data:video/mp4;base64,AA" controls style="max-width:100%"></video>', '<audio src="data:audio/mpeg;base64,AA" controls></audio>']); gleich('C22 Medium: data:text/html bleibt aus', R.mediumHtml('data:text/html,<b>'), { fehler: 'link' }); gleich('C22 Medium: javascript', R.mediumHtml('javascript:x'), { fehler: 'link' });
   gleich('C22 Baustein von Element', R.bausteinVon(bx, bd1), '<div id="d1" class="k"><p id="p2">A <b>fett</b></p></div>'); gleich('C22 Baustein: nicht body', R.bausteinVon(bx, qVon(bx, 'body', 0)), { fehler: 'wahl' });
   gleich('C22 Baustein ohne ids', R.ohneIds('<div id="d1" class="k"><p id=\'p2\' data-id="x">A</p><a href="#id=1">l</a></div>'), '<div class="k"><p data-id="x">A</p><a href="#id=1">l</a></div>');
   gleich('C22 Text eines Elements', R.textVon(bx, qVon(bx, 'section', 0)), 'Hallo Welt A fett');
@@ -432,7 +432,7 @@ module.exports = function (T) {
   enthaelt('C29 Spalten 6 + 8 cm', s2, 'grid-template-columns:6cm 8cm minmax(0,1fr)');
   var t2 = Q.analysiere(s2); gleich('C29 Teile wieder gelesen', R.tabsLies(t2, qT).segs, ['Name ', 'Datum ', '12,50']);
   gleich('C29 Stelle davor abgelehnt (Reihenfolge)', R.tabEinfuegen(t1, m2, { pos: 5, art: 'l', fuell: '' }), { fehler: 'reihenfolge' });
-  gleich('C29 Füllzeichen bei zentriert abgelehnt', R.tabEinfuegen(t0, mT(t0, 5), { pos: 6, art: 'm', fuell: '.' }), { fehler: 'fuellung' });
+  enthaelt('C29 Füllzeichen bei zentriert wie Word (nacht/ablehnungen)', R.tabEinfuegen(t0, mT(t0, 5), { pos: 6, art: 'm', fuell: '.' }), '<span data-lw-tabplatz="Datum 12,50" data-lw-halb="" aria-hidden="true"></span>');
   /* bearbeiten: Tab 1 rechtsbündig, Tab 2 zentriert */
   var s3 = R.tabsAendern(t2, qT, [{ pos: 6, art: 'r', fuell: '-' }, { pos: 14, art: 'm', fuell: '' }]); diff('C29 bearbeiten rechts/zentriert', s2, s3);
   enthaelt('C29 Rechts: Text am Ende der Zelle', s3, '<span data-lw-tabfuell="-" style="flex:1 1 auto;min-width:.5em;margin:0 .2em;border-bottom:1px dashed"></span><span data-lw-tabteil="" style="white-space:nowrap">Datum </span>');

@@ -104,7 +104,7 @@
   var zwingendOffen = false;
   /* A5-4: im Code-Feld getippter, nicht übernommener Text geht bei keinem gewöhnlichen Neuzeichnen verloren (auch nicht beim Verlassen des Felds) */
   var codeFeld = null;   // { f, code }
-  function codeOffen() { return !!(codeFeld && spalte && spalte.contains(codeFeld.f) && codeFeld.f.value !== codeFeld.code); }
+  function codeOffen() { return !!(codeFeld && spalte && spalte.contains(codeFeld.f) && !codeFeld.f.readOnly && codeFeld.f.value !== codeFeld.code); }   // readOnly: nacht/ablehnungen (Feld wird noch gefüllt)
   function zeichneBald(zwingend) {
     if (!spalte) return;
     if (zwingend) zwingendOffen = true;
@@ -214,14 +214,30 @@
     return abschnitt('Element', teile, { 'aria-label': 'Gewähltes Element' });
   }
 
+  /* nacht/ablehnungen: Bild aus Datei lesen, ohne Grössen- und Formatgrenze (wie Word: jedes Bild). Was der Browser nicht anzeigen kann
+     (z. B. TIFF, HEIC in Chrome), wird mit Grund gemeldet: Versuch über new Image(). -> Promise<{ url } | { fehler }> */
+  LW.hoBildLesen = function (f) {
+    return new Promise(function (ok) {
+      var r = new FileReader();
+      r.onerror = function () { ok({ fehler: 'Die Datei liess sich nicht lesen.' }); };
+      r.onload = function () {
+        var url = String(r.result || ''), im = new Image(), fertig = false;
+        im.onload = function () { if (!fertig) { fertig = true; ok({ url: url, b: im.naturalWidth, h: im.naturalHeight }); } };
+        im.onerror = function () { if (!fertig) { fertig = true; ok({ fehler: 'Dieses Bildformat (' + (f.type || String(f.name || '').replace(/^.*\./, '.') || 'unbekannt') + ') kann der Browser nicht anzeigen, darum auch die HTML-Datei nicht. Bitte das Bild als PNG oder JPEG speichern und erneut wählen.' }); } };
+        im.src = url;
+      };
+      r.readAsDataURL(f);
+    });
+  };
   function bildErsetzen(q, tag, merk) {
-    var e = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/gif,image/webp,image/svg+xml' });
+    var e = el('input', { type: 'file', accept: 'image/*' });
     e.addEventListener('change', function () {
       var f = e.files && e.files[0]; if (!f) return;
-      if (f.size > 8 * 1024 * 1024) { ui.toast('Das Bild ist zu gross (über 8 MB).', 'hinweis'); return; }
-      var r = new FileReader();
-      r.onload = function () { var a2 = frisch(q, tag, merk); if (!a2) return; if (aendere('Bild ersetzen', Q().setzeAttribut(a2, q, 'src', String(r.result)), { ansicht: { was: 'attr', q: q, name: 'src', wert: String(r.result) } })) nachfuehren(merk, q, tag); };
-      r.readAsDataURL(f);
+      LW.hoBildLesen(f).then(function (rb) {
+      if (rb.fehler) { ui.toast(rb.fehler, 'hinweis'); return; }
+      var r = { result: rb.url };
+      (function () { var a2 = frisch(q, tag, merk); if (!a2) return; if (aendere('Bild ersetzen', Q().setzeAttribut(a2, q, 'src', String(r.result)), { ansicht: { was: 'attr', q: q, name: 'src', wert: String(r.result) } })) nachfuehren(merk, q, tag); })();
+      });
     });
     e.click();
   }
@@ -243,15 +259,15 @@
 
   function teilCode(a, q) {
     var tag = knoten(a, q).tagName, code = Q().ausschnitt(a, q);
-    var gross = code.length > 200000;
+    var gross = code.length > 200000;   // nacht/ablehnungen: auch ein sehr grosses Element steht ganz im Feld und lässt sich ändern; nur das Füllen kommt nach dem Zeichnen
     var f = el('textarea', { class: 'lw-ho-code', rows: '10', spellcheck: 'false', 'aria-label': 'Code des gewählten Elements' });
-    f.value = gross ? code.slice(0, 200000) : code;
-    if (gross) f.readOnly = true;
-    codeFeld = { f: f, code: f.value };
+    if (gross) { f.placeholder = 'Der Code wird geladen …'; f.readOnly = true; setTimeout(function () { f.value = code; f.readOnly = false; f.placeholder = ''; }, 0); }
+    else f.value = code;
+    codeFeld = { f: f, code: code };
     f.addEventListener('blur', function () { if (offenWartet) { offenWartet = false; zeichneBald(); } });
     var kn = el('div', { class: 'lw-ho-knoepfe' }, [
       knopf('Code übernehmen', function () {
-        if (gross) { ui.toast('Das Element ist zu gross für das Code-Feld.', 'hinweis'); return; }
+        if (f.readOnly) { ui.toast('Der Code wird noch geladen.', 'hinweis'); return; }   // nacht/ablehnungen (vorher: «zu gross für das Code-Feld»)
         if (f.value === code) { ui.toast('Der Code ist unverändert.', 'hinweis'); return; }
         var a = frisch(q, tag, { code: code }, true); if (!a) return;   // A3-3: nur, wenn das Element noch genau den angezeigten Code hat; A5-4: Text bleibt im Feld
         var s = knoten(a, q).sourceCodeLocation.startOffset;
@@ -260,7 +276,7 @@
       }),
       knopf('Zurücksetzen', function () { f.value = code; if (offenWartet) { offenWartet = false; zeichneBald(); } })
     ]);
-    return abschnitt('Code des Elements', [f, kn].concat(gross ? [el('p', { class: 'lw-ho-leer', text: 'Gekürzt angezeigt (sehr grosses Element); ändern geht hier nicht.' })] : []));
+    return abschnitt('Code des Elements', [f, kn].concat(gross ? [el('p', { class: 'lw-ho-leer', text: 'Sehr grosses Element (' + Math.round(code.length / 1024) + ' KB): ganzer Code im Feld.' })] : []));   // nacht/ablehnungen
   }
 
   /* ---------- Stil-Regeln (Oberfläche Task 4.2; Logik LW.hoCss aus 35j) ---------- */

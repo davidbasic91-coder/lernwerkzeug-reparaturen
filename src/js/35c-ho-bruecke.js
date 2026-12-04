@@ -962,11 +962,19 @@
       var n = gestempelt(e.target), q = n ? qVon(n) : 0, vor = false;
       try { if (n) { var rg = n.getBoundingClientRect(); vor = e.clientY < rg.top + rg.height / 2; } } catch (x) { /* nach */ }
       var nm = String(f.name || ''), ty = String(f.type || '').toLowerCase(), typ = /^image\/(png|jpe?g|gif|webp|svg\+xml|bmp)$/.test(ty) ? 'bild' : (/\.html?$/i.test(nm) || ty === 'text/html') ? 'html' : (/\.(txt|md|csv)$/i.test(nm) || ty === 'text/plain') ? 'text' : '';
-      if (!typ) { sende({ art: 'ablage', q: q, typ: 'text', name: nm, daten: '', vor: vor }); return; }
-      if (f.size > (typ === 'bild' ? 8 * 1024 * 1024 : 2 * 1024 * 1024)) { sende({ art: 'ablage', q: q, typ: 'text', name: nm, daten: '', vor: vor }); return; }
+      // nacht/ablehnungen: ohne Grössengrenze; Video/Ton eingebettet, jede andere Datei als eingebettete Datei (Link zum Herunterladen), wie Word «Objekt einfügen»
+      if (!typ) typ = /^video\//.test(ty) ? 'video' : /^audio\//.test(ty) ? 'ton' : /^image\//.test(ty) ? 'bild' : 'datei';
       var r = new FileReader();
-      r.onload = function () { sende({ art: 'ablage', q: q, typ: typ, name: nm, daten: String(r.result || ''), vor: vor }); };
-      if (typ === 'bild') r.readAsDataURL(f); else r.readAsText(f);
+      r.onload = function () {
+        var daten = String(r.result || '');
+        if (typ !== 'bild') { sende({ art: 'ablage', q: q, typ: typ, name: nm, mime: ty, daten: daten, vor: vor }); return; }
+        var im = new Image();   // Versuch: zeigt der Browser das Bild? (TIFF/HEIC nein) -> sonst Meldung mit Grund
+        im.onload = function () { sende({ art: 'ablage', q: q, typ: typ, name: nm, mime: ty, daten: daten, vor: vor }); };
+        im.onerror = function () { sende({ art: 'ablage', q: q, typ: typ, name: nm, daten: '', fehler: 'Bildformat ' + (ty || nm.replace(/^.*\./, '.')) + ' kann der Browser nicht anzeigen; bitte als PNG oder JPEG speichern', vor: vor }); };
+        im.src = daten;
+      };
+      r.onerror = function () { sende({ art: 'ablage', q: q, typ: typ, name: nm, daten: '', fehler: String(r.error && r.error.message || 'Lesefehler'), vor: vor }); };
+      if (typ === 'html' || typ === 'text') r.readAsText(f); else r.readAsDataURL(f);
     }, true);
     /* Unsichtbare Zeichen (n1-a): Hat das bearbeitete Element Text, der nicht zu sehen ist (z. B. Klammern, die das Skript der Datei in ein
        verstecktes Element legt), löscht der Browser ihn beim Löschen nebenan mit (gemessen). Dann löschen wir selbst und nur sichtbare Zeichen. */
@@ -1245,6 +1253,51 @@
 
     /* ---------- Messen (für LW.hoUmbruch, Form oben in 35g) ---------- */
     var FELD = 'input,textarea,select,[data-feld],.ampelpick';
+    /* nacht/ablehnungen (35g:127): Teile eines hohen Blocks, damit der Umbruch ihn wie Word teilen kann (Form in 35g oben). Nur für Blöcke über
+       einem Viertel der Seitenhöhe; Höhe je Teil = Abstand der Oberkanten (der letzte bis zur Unterkante). */
+    var KASTEN = /^(div|section|article|aside|blockquote|figure|form|fieldset|main|nav|details|dl)$/, TEXTBLOCK = /^(p|h[1-6]|li|dt|dd|blockquote|div|pre|address|figcaption|caption|td|th)$/;
+    function hoehen(liste, unten) {
+      return liste.map(function (x, i) { return Math.max(0, (i + 1 < liste.length ? liste[i + 1].top : unten) - x.top); });
+    }
+    function teileVon(k, r) {
+      var tg = name(k), els, out;
+      function stapel(kinder) {   // Elemente untereinander, alle gestempelt
+        if (kinder.length < 2) return null;
+        var l = [];
+        for (var i = 0; i < kinder.length; i++) {
+          var c = kinder[i], q = qVon(c), rc = c.getBoundingClientRect(), cs = W.getComputedStyle(c);
+          if (!q || cs.position === 'absolute' || cs.position === 'fixed' || cs.float !== 'none') return null;
+          if (l.length && rc.top < l[l.length - 1].bottom - 1) return null;
+          l.push({ q: q, top: rc.top, bottom: rc.bottom });
+        }
+        var hs = hoehen(l, r.bottom);
+        return l.map(function (x, i) { return { q: x.q, h: hs[i] }; });
+      }
+      if (tg === 'table') {
+        els = Array.prototype.filter.call(k.rows || [], function (tr) { var p = name(tr.parentNode); return p !== 'thead' && p !== 'tfoot'; });
+        out = stapel(els); return out ? { art: 'reihen', liste: out } : null;
+      }
+      var kinder = Array.prototype.slice.call(k.children || []).filter(function (c) { return !OHNE[name(c)]; });
+      var nurText = !Array.prototype.some.call(k.childNodes, function (c) { return c.nodeType === 3 && /\S/.test(c.data); });
+      if ((tg === 'ul' || tg === 'ol') && kinder.length >= 2) { out = stapel(kinder); return out ? { art: 'punkte', liste: out } : null; }
+      if (KASTEN.test(tg) && nurText && kinder.length >= 2) { out = stapel(kinder); if (out) return { art: 'kinder', liste: out }; }
+      if (!TEXTBLOCK.test(tg)) return null;
+      var block = false;
+      Array.prototype.forEach.call(k.querySelectorAll('*'), function (e) { var d = W.getComputedStyle(e).display; if (!/^(inline|contents|none)/.test(d) && name(e) !== 'br') block = true; });
+      if (block) return null;
+      var tk = texte(k, []), zeilen = [], rg = D.createRange(), letzt = -Infinity;
+      for (var i = 0; i < tk.length; i++) {
+        for (var o = 0; o < tk[i].data.length; o++) {
+          rg.setStart(tk[i], o); rg.setEnd(tk[i], o + 1);
+          var rs = rg.getClientRects(); if (!rs.length || !rs[0].height) continue;
+          if (rs[0].top > letzt + Math.max(2, rs[0].height / 2)) { zeilen.push({ i: i, o: o, top: rs[0].top }); }
+          letzt = Math.max(letzt, rs[0].top);
+        }
+      }
+      if (zeilen.length < 2) return null;
+      var hz = hoehen(zeilen, r.bottom);
+      return { art: 'zeilen', liste: zeilen.map(function (z, j) { return { i: z.i, o: z.o, h: hz[j] }; }) };
+    }
     function messe() {
       var y = W.pageYOffset, seiten = [];
       Array.prototype.forEach.call(qsa('section.page, div.page'), function (s) {
@@ -1254,6 +1307,7 @@
           var r = k.getBoundingClientRect(), cs = W.getComputedStyle(k), mb = parseFloat(cs.marginBottom) || 0;
           kinder.push({ q: qVon(k), tag: name(k), klassen: String(k.getAttribute('class') || ''), h: r.height + mb, top: r.top + y, unten: r.bottom + y + mb,
             sichtbar: cs.display !== 'none' && cs.visibility !== 'hidden', felder: k.querySelectorAll(FELD).length + (k.matches(FELD) ? 1 : 0), lage: cs.position });   // A6: lage für den Überlauf (35d)
+          if (r.height > s.getBoundingClientRect().height / 4 && cs.position !== 'absolute' && cs.position !== 'fixed') { try { var tl = teileVon(k, r); if (tl) kinder[kinder.length - 1].teile = tl; } catch (e) { /* ohne Teile: Meldung wie bisher */ } }   // nacht/ablehnungen 35g:127
         }
         var rs = s.getBoundingClientRect();
         seiten.push({ q: qVon(s), id: s.id || '', klassen: String(s.getAttribute('class') || ''), auto: s.getAttribute('data-lw-auto') === '1', faden2: !!f2,
@@ -1576,6 +1630,14 @@
               var o = { q: k.q, tag: String(k.tag), klassen: kurz(k.klassen, 500), h: zahl(k.h) ? k.h : 0, top: zahl(k.top) ? k.top : 0, unten: zahl(k.unten) ? k.unten : 0,
                 sichtbar: k.sichtbar !== false, felder: ganz(k.felder, 0, 1e6) ? k.felder : 0 };
               if (eigen(LAGEN, k.lage)) o.lage = k.lage;   // A6: nur bekannte Werte, sonst weglassen
+              var tl = k.teile;   // nacht/ablehnungen 35g:127: Teile eines hohen Blocks (Form in 35g), streng geprüft; Unpassendes fällt weg
+              if (tl && typeof tl === 'object' && /^(reihen|punkte|kinder|zeilen)$/.test(String(tl.art)) && Array.isArray(tl.liste) && tl.liste.length >= 2 && tl.liste.length <= 20000) {
+                var zl = tl.art === 'zeilen', li = tl.liste.map(function (x) {
+                  x = x || {}; if (!zahl(x.h) || x.h < 0) return null;
+                  return zl ? (ganz(x.i, 0, 1e7) && ganz(x.o, 0, 1e9) ? { i: x.i, o: x.o, h: x.h } : null) : (ganz(x.q, 1, n) ? { q: x.q, h: x.h } : null);
+                });
+                if (li.every(Boolean)) o.teile = { art: tl.art, liste: li };
+              }
               return o;
             }) };
         });

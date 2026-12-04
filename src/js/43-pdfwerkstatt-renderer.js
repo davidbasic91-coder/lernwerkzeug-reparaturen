@@ -30,6 +30,8 @@
   /* ---------- pdf.js ---------- */
   function oeffnePdfjs(bytes) {
     var ladeAuftrag = pdfjs.getDocument({ data: kopie(bytes), isEvalSupported: false, enableScripting: false, useSystemFonts: true });
+    /* nacht/ablehnungen: geschützte PDF mit den in dieser Sitzung eingegebenen Passwörtern öffnen ('' zuerst macht pdf.js selbst) */
+    var pwi = 0; ladeAuftrag.onPassword = function (setze) { var l = (K && K.passwoerter) || []; if (pwi < l.length) setze(l[pwi++]); else ladeAuftrag.destroy(); };
     return ladeAuftrag.promise.then(function (doc) {
       var textCache = {}, ketten = Promise.resolve(), zu = false;
       function seitenText(n) {
