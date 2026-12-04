@@ -175,6 +175,8 @@ function rein(h) { S.laden(h); }
   pruefe('T12 Gegenprobe: erste Beschriftung bleibt ein <caption>', typeof cb1 === 'string' && /<table><caption>Tabelle 1<\/caption>/.test(cb1));
   var cb2 = typeof cb === 'string' ? Q.analysiere(cb) : null, cb3 = cb2 ? R.beschriftung(cb2, R.tabelle(cb2, qidT(cb2, 'z')), 'Tabelle 3') : null;
   pruefe('T12 dritte Beschriftung ebenfalls möglich', typeof cb3 === 'string' && cb3.indexOf('Tabelle 3') > 0);
+  var HZ = S.LW.hoBand.restH, cbA = cb2;
+  pruefe('T12 Tabellenverzeichnis nimmt caption und die weitere Beschriftung; Abbildungsverzeichnis nimmt sie nicht', !!cbA && HZ.verzeichnisZiele(cbA, 'tabellen').length === 2 && HZ.verzeichnisZiele(cbA, 'abbildungen').length === 0);
 //@@ENDE@@
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);
