@@ -99,7 +99,7 @@ module.exports = function (T) {
   s = R.kopfzeile(a, t); diff('C11 Kopfzeile aus', H, s); enthaelt('C11 Kopfzeile: td', s, '<tr><td>K1</td><td>K2</td></tr>');
   diff('C11 Beschriftung', H, R.beschriftung(a, t, 'T<1>'), { alt: '', neu: 'caption>T&lt;1></caption><' });
   var vx = '<!DOCTYPE html><html><head></head><body><table><tr><td colspan="2">a</td></tr><tr><td>b</td><td>c</td></tr></table></body></html>', vb = Q.analysiere(vx);
-  gleich('C11 verbundene Zellen: Spalte abgelehnt', R.spalteEin(vb, R.tabelle(vb, qVon(vb, 'td', 1)), 'rechts'), { fehler: 'verbunden' });
+  enthaelt('C11 verbundene Zellen: Spalte wie Word (nacht/ablehnungen)', R.spalteEin(vb, R.tabelle(vb, qVon(vb, 'td', 1)), 'rechts'), '<td colspan="3">a</td></tr><tr><td>b</td><td>&nbsp;</td><td>c</td>');
   /* C12 Seiten, Einfügen, Kennzeichen */
   gleich('C12 Seiten', R.seiten(a).length, 1);
   diff('C12 neue Seite', H, R.neueSeite(a, R.seiten(a)[0]), { alt: '', neu: 'section class="page">\n</section>\n<' });
@@ -185,7 +185,7 @@ module.exports = function (T) {
   var sAuf = R.sortieren(tb, tdq(tb, 0), false); gleich('C16 schon sortiert', R.sortieren(Q.analysiere(sAuf), tdq(Q.analysiere(sAuf), 0), false), { fehler: 'sortiert' });
   gleich('C16 Kopfzeile bleibt oben', sAuf.indexOf('<tr><th>Name') < sAuf.indexOf('Aarau'), true);
   s = R.breiten(tb, tdq(tb, 0)); diff('C16 Spalten gleich breit', TB, s); enthaelt('C16 Breiten', s, '<table class="tbl" style="table-layout:fixed;width:100%"><tr><th style="width:33.333%">');
-  gleich('C16 Breiten mit col: Fehler', R.breiten(Q.analysiere(TB.replace('<tr><th>', '<colgroup><col style="width:5em"></colgroup><tr><th>')), tdq(Q.analysiere(TB.replace('<tr><th>', '<colgroup><col style="width:5em"></colgroup><tr><th>')), 0)), { fehler: 'spalten' });
+  enthaelt('C16 Breiten mit col: die <col> bekommen die Breiten (nacht/ablehnungen)', R.breiten(Q.analysiere(TB.replace('<tr><th>', '<colgroup><col style="width:5em"></colgroup><tr><th>')), tdq(Q.analysiere(TB.replace('<tr><th>', '<colgroup><col style="width:5em"></colgroup><tr><th>')), 0)), '<colgroup><col style="width:33.333%"><col style="width:33.333%"><col style="width:33.333%"></colgroup>');
   s = R.tabelleTeilen(tb, tdq(tb, 3)); diff('C16 Tabelle teilen', TB, s); enthaelt('C16 Tabelle teilen: zweite Tabelle mit Kopf', s, '<tr><td>Bern</td><td>10</td><td>a</td></tr>\n</table>\n<table class="tbl"><tr><th>Name</th><th>Wert</th><th>X</th></tr><tr><td>Aarau</td>');
   gleich('C16 Tabelle teilen zwei Tabellen', (s.match(/<table/g) || []).length, 2);
   gleich('C16 Tabelle teilen erste Datenzeile: Fehler', R.tabelleTeilen(tb, tdq(tb, 0)), { fehler: 'teilen' });
@@ -410,7 +410,7 @@ module.exports = function (T) {
   enthaelt('C29 Spalten 6 + 8 cm', s2, 'grid-template-columns:6cm 8cm minmax(0,1fr)');
   var t2 = Q.analysiere(s2); gleich('C29 Teile wieder gelesen', R.tabsLies(t2, qT).segs, ['Name ', 'Datum ', '12,50']);
   gleich('C29 Stelle davor abgelehnt (Reihenfolge)', R.tabEinfuegen(t1, m2, { pos: 5, art: 'l', fuell: '' }), { fehler: 'reihenfolge' });
-  gleich('C29 Füllzeichen bei zentriert abgelehnt', R.tabEinfuegen(t0, mT(t0, 5), { pos: 6, art: 'm', fuell: '.' }), { fehler: 'fuellung' });
+  enthaelt('C29 Füllzeichen bei zentriert wie Word (nacht/ablehnungen)', R.tabEinfuegen(t0, mT(t0, 5), { pos: 6, art: 'm', fuell: '.' }), '<span data-lw-tabplatz="Datum 12,50" data-lw-halb="" aria-hidden="true"></span>');
   /* bearbeiten: Tab 1 rechtsbündig, Tab 2 zentriert */
   var s3 = R.tabsAendern(t2, qT, [{ pos: 6, art: 'r', fuell: '-' }, { pos: 14, art: 'm', fuell: '' }]); diff('C29 bearbeiten rechts/zentriert', s2, s3);
   enthaelt('C29 Rechts: Text am Ende der Zelle', s3, '<span data-lw-tabfuell="-" style="flex:1 1 auto;min-width:.5em;margin:0 .2em;border-bottom:1px dashed"></span><span data-lw-tabteil="" style="white-space:nowrap">Datum </span>');
