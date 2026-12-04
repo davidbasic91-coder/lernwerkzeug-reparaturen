@@ -1,0 +1,4036 @@
+{
+ "kurz": "lernbegleiter-ls107",
+ "shaKopie": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "start": "2026-12-04T11:07:13.861Z",
+ "argv": [
+  "lernbegleiter-ls107",
+  "--schreiben",
+  "--views=verstehen,abrufen,ueben,fall,pruefung,stand"
+ ],
+ "stellen": [
+  {
+   "nr": 11,
+   "key": "Lernbegleiter#1",
+   "typ": "k",
+   "wert": "Lernbegleiter ",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 111.40625,
+    "zu": false,
+    "vis": true
+   }
+  },
+  {
+   "nr": 12,
+   "key": "LS 1.07#1",
+   "typ": "x-attribut",
+   "wert": "LS 1.07",
+   "woerter": 2,
+   "ansicht": "start",
+   "erwartet": false,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 20.53125,
+    "zu": false,
+    "vis": true
+   }
+  },
+  {
+   "nr": 34,
+   "key": "Entwurf zur Durchsicht. Die Inhalte sind noch nicht freigegeben.#1",
+   "typ": "x-berechnet",
+   "wert": "Entwurf zur Durchsicht. Die Inhalte sind noch nicht freigegeben.",
+   "woerter": 9,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Entwurf",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 37,
+   "key": "LS 1.07 | Menschen mit Beeinträchtigung#1",
+   "typ": "x-berechnet",
+   "wert": "LS 1.07 | Menschen mit Beeinträchtigung",
+   "woerter": 6,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "LS",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 38,
+   "key": "Planen#1",
+   "typ": "x-berechnet",
+   "wert": "Planen",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Planen",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 81,
+   "key": "Einzel- und Gruppenaktivitäten zielorientiert planen#1",
+   "typ": "x-attribut",
+   "wert": "Einzel- und Gruppenaktivitäten zielorientiert planen",
+   "woerter": 5,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Einzel",
+   "feld": null,
+   "meldung": [
+    "Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 82,
+   "key": "42 Übungen warten auf Sie. Jeder Punkt ist eine Übung.#1",
+   "typ": "x-mehrfach",
+   "wert": "42 Übungen warten auf Sie. Jeder Punkt ist eine Übung.",
+   "woerter": 10,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "42",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht zweimal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 83,
+   "key": "offen#1",
+   "typ": "x-mehrfach",
+   "wert": "offen",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "offen",
+   "feld": {
+    "tag": "span",
+    "text": "offen"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -2,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 84,
+   "key": "begonnen#1",
+   "typ": "x-mehrfach",
+   "wert": "begonnen",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "begonnen",
+   "feld": {
+    "tag": "span",
+    "text": "begonnen"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 85,
+   "key": "sitzt#1",
+   "typ": "x-mehrfach",
+   "wert": "sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "sitzt",
+   "feld": {
+    "tag": "span",
+    "text": "sitzt"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -2,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 86,
+   "key": "Wo stehen Sie?#1",
+   "typ": "x-mehrfach",
+   "wert": "Wo stehen Sie?",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Wo",
+   "feld": {
+    "tag": "a",
+    "text": "Wo stehen Sie?"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": 1,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 87,
+   "key": "Weiter üben#1",
+   "typ": "x-mehrfach",
+   "wert": "Weiter üben",
+   "woerter": 2,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Weiter",
+   "feld": {
+    "tag": "a",
+    "text": "Weiter üben"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -3,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 88,
+   "key": "Wo stehen Sie?#2",
+   "typ": "x-mehrfach",
+   "wert": "Wo stehen Sie?",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Wo",
+   "feld": {
+    "tag": "h2",
+    "text": "Wo stehen Sie?"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": 1,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 89,
+   "key": "Schätzen Sie jedes Lernziel ein. Dann sehen Sie, wo Sie beginnen.#1",
+   "typ": "l",
+   "wert": "Schätzen Sie jedes Lernziel ein. Dann sehen Sie, wo Sie beginnen.",
+   "woerter": 11,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Schätzen",
+   "feld": {
+    "tag": "p",
+    "text": "Schätzen Sie jedes Lernziel ein. Dann sehen Sie, wo Sie beginnen."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 90,
+   "key": "Die K-Stufe zeigt, wie anspruchsvoll ein Lernziel oder eine Übung ist: K1 Wissen, K2 Verstehen, K3 Anwenden.#1",
+   "typ": "l",
+   "wert": "Die K-Stufe zeigt, wie anspruchsvoll ein Lernziel oder eine Übung ist: K1 Wissen",
+   "woerter": 17,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Die",
+   "feld": {
+    "tag": "p",
+    "text": "Die K-Stufe zeigt, wie anspruchsvoll ein Lernziel oder eine Übung ist: K1 Wissen"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": 0,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 91,
+   "key": "Planung und Aktivität#1",
+   "typ": "x-berechnet",
+   "wert": "Planung und Aktivität",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Planung",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 92,
+   "key": "1#1",
+   "typ": "x-mehrfach",
+   "wert": "1",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "1",
+   "feld": null,
+   "meldung": [
+    "Dieser Text steht zweimal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 93,
+   "key": "Ich kann mich mit dem Thema Planung auseinandersetzen und reflektiere meine Haltung dazu.#1",
+   "typ": "x-berechnet",
+   "wert": "Ich kann mich mit dem Thema Planung auseinandersetzen und reflektiere meine Halt",
+   "woerter": 13,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 94,
+   "key": "K2#1",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 95,
+   "key": "Neu für mich#1",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 96,
+   "key": "Unsicher#1",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 97,
+   "key": "Sitzt#1",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 98,
+   "key": "2#1",
+   "typ": "x-mehrfach",
+   "wert": "2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 99,
+   "key": "Ich kann den Begriff Planung definieren und verschiedene Planungsinstrumente nennen.#1",
+   "typ": "x-mehrfach",
+   "wert": "Ich kann den Begriff Planung definieren und verschiedene Planungsinstrumente nen",
+   "woerter": 10,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht 3-mal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 100,
+   "key": "K2#2",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 101,
+   "key": "Neu für mich#2",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 102,
+   "key": "Unsicher#2",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 103,
+   "key": "Sitzt#2",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 104,
+   "key": "3#1",
+   "typ": "l",
+   "wert": "3",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "3",
+   "feld": {
+    "tag": "span",
+    "text": "3"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Die Änderung ergibt nach dem Neuladen nicht den neuen Text (die Zuordnung zur Quelle war nicht richtig). Sie wird zurückgenommen.",
+     "Rückgängig: Text ändern"
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 105,
+   "key": "Ich kann den Begriff Aktivität (Einzelaktivität, Gruppenaktivität) erläutern.#1",
+   "typ": "x-mehrfach",
+   "wert": "Ich kann den Begriff Aktivität (Einzelaktivität, Gruppenaktivität) erläutern.",
+   "woerter": 8,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht 3-mal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 106,
+   "key": "K2#3",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 107,
+   "key": "Neu für mich#3",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 108,
+   "key": "Unsicher#3",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 109,
+   "key": "Sitzt#3",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 110,
+   "key": "4#1",
+   "typ": "x-attribut",
+   "wert": "4",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "4",
+   "feld": null,
+   "meldung": [
+    "Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 111,
+   "key": "Ich kann in konkreten Praxisbeispielen die Vorteile einer Tagesplanung erläutern.#1",
+   "typ": "x-berechnet",
+   "wert": "Ich kann in konkreten Praxisbeispielen die Vorteile einer Tagesplanung erläutern",
+   "woerter": 10,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 112,
+   "key": "K2#4",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 113,
+   "key": "Neu für mich#4",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 114,
+   "key": "Unsicher#4",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 115,
+   "key": "Sitzt#4",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 116,
+   "key": "In sechs Schritten planen#1",
+   "typ": "x-berechnet",
+   "wert": "In sechs Schritten planen",
+   "woerter": 4,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "In",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 117,
+   "key": "5#1",
+   "typ": "x-berechnet",
+   "wert": "5",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "5",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 118,
+   "key": "Ich kann mithilfe der 6-Schritte-Treppe eine bedürfnis- und zielorientierte Aktivität für die betreuten Personen planen und dokumentieren.#1",
+   "typ": "x-berechnet",
+   "wert": "Ich kann mithilfe der 6-Schritte-Treppe eine bedürfnis- und zielorientierte Akti",
+   "woerter": 17,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 119,
+   "key": "K2#5",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 120,
+   "key": "Neu für mich#5",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 121,
+   "key": "Unsicher#5",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 122,
+   "key": "Sitzt#5",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 123,
+   "key": "6#1",
+   "typ": "x-attribut",
+   "wert": "6",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "6",
+   "feld": null,
+   "meldung": [
+    "Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 124,
+   "key": "Ich kann anhand der Checklisten der 6-Schritte-Methode/IPERKA das Vorgehen einer Tagesplanung für die betreuten Personen beschreiben/dokumentieren.#1",
+   "typ": "x-berechnet",
+   "wert": "Ich kann anhand der Checklisten der 6-Schritte-Methode/IPERKA das Vorgehen einer",
+   "woerter": 16,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 125,
+   "key": "K2#6",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 126,
+   "key": "Neu für mich#6",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 127,
+   "key": "Unsicher#6",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 128,
+   "key": "Sitzt#6",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 129,
+   "key": "Ziele formulieren und prüfen#1",
+   "typ": "x-berechnet",
+   "wert": "Ziele formulieren und prüfen",
+   "woerter": 4,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ziele",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 130,
+   "key": "7#1",
+   "typ": "x-attribut",
+   "wert": "7",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "7",
+   "feld": null,
+   "meldung": [
+    "Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 131,
+   "key": "Ich kann die Bedeutung von Zielen für mich selbst und die betreuten Personen erläutern.#1",
+   "typ": "x-berechnet",
+   "wert": "Ich kann die Bedeutung von Zielen für mich selbst und die betreuten Personen erl",
+   "woerter": 14,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 132,
+   "key": "K3#1",
+   "typ": "x-berechnet",
+   "wert": "K3",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K3",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 133,
+   "key": "Neu für mich#7",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 134,
+   "key": "Unsicher#7",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 135,
+   "key": "Sitzt#7",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 136,
+   "key": "8#1",
+   "typ": "x-attribut",
+   "wert": "8",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "8",
+   "feld": null,
+   "meldung": [
+    "Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 137,
+   "key": "Ich kann Ziele nach SMART und nach den W-Fragen formulieren.#1",
+   "typ": "l",
+   "wert": "Ich kann Ziele nach SMART und nach den W-Fragen formulieren.",
+   "woerter": 10,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Ich",
+   "feld": {
+    "tag": "p",
+    "text": "Ich kann Ziele nach SMART und nach den W-Fragen formulieren."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 138,
+   "key": "K3#2",
+   "typ": "x-berechnet",
+   "wert": "K3",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K3",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 139,
+   "key": "Neu für mich#8",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 140,
+   "key": "Unsicher#8",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 141,
+   "key": "Sitzt#8",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 142,
+   "key": "9#1",
+   "typ": "x-berechnet",
+   "wert": "9",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "9",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 143,
+   "key": "Ich kann formulierte Ziele (eigene oder fremde Ziele) auf methodische Korrektheit nach SMART und W-Fragen prüfen.#1",
+   "typ": "l",
+   "wert": "Ich kann formulierte Ziele (eigene oder fremde Ziele) auf methodische Korrekthei",
+   "woerter": 16,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Ich",
+   "feld": {
+    "tag": "p",
+    "text": "Ich kann formulierte Ziele (eigene oder fremde Ziele) auf methodische Korrekthei"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 144,
+   "key": "K3#3",
+   "typ": "x-berechnet",
+   "wert": "K3",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K3",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 145,
+   "key": "Neu für mich#9",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 146,
+   "key": "Unsicher#9",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 147,
+   "key": "Sitzt#9",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 148,
+   "key": "Sie fühlen sich sicher.#1",
+   "typ": "l",
+   "wert": "Sie fühlen sich sicher.",
+   "woerter": 4,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Sie",
+   "feld": {
+    "tag": "p",
+    "text": "Sie fühlen sich sicher."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Die Änderung ergibt nach dem Neuladen nicht den neuen Text (die Zuordnung zur Quelle war nicht richtig). Sie wird zurückgenommen.",
+     "Rückgängig: Text ändern"
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 148,
+   "key": "Ihr Vorschlag erscheint hier.#1",
+   "typ": "l",
+   "wert": "Ihr Vorschlag erscheint hier.",
+   "woerter": 4,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Ihr",
+   "feld": {
+    "tag": "p",
+    "text": "Ihr Vorschlag erscheint hier."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": 0,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 149,
+   "key": "Wählen Sie bei jedem Lernziel «Neu für mich», «Unsicher» oder «Sitzt».#1",
+   "typ": "l",
+   "wert": "Wählen Sie bei jedem Lernziel «Neu für mich», «Unsicher» oder «Sitzt».",
+   "woerter": 11,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Wählen",
+   "feld": {
+    "tag": "p",
+    "text": "Wählen Sie bei jedem Lernziel «Neu für mich», «Unsicher» oder «Sitzt»."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -3,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 150,
+   "key": "Verstehen#1",
+   "typ": "x-mehrfach",
+   "wert": "Verstehen",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Verstehen",
+   "feld": {
+    "tag": "strong",
+    "text": "Verstehen"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -6,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 151,
+   "key": "Erklärungen und Begriffe. In Ruhe lesen.#1",
+   "typ": "l",
+   "wert": "Erklärungen und Begriffe. In Ruhe lesen.",
+   "woerter": 6,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Erklärungen",
+   "feld": {
+    "tag": "span",
+    "text": "Erklärungen und Begriffe. In Ruhe lesen."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -8,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 152,
+   "key": "18 Erklärungen, 47 Begriffe#1",
+   "typ": "l",
+   "wert": "18 Erklärungen, 47 Begriffe",
+   "woerter": 4,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "18",
+   "feld": {
+    "tag": "small",
+    "text": "18 Erklärungen, 47 Begriffe"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 153,
+   "key": "Abrufen#1",
+   "typ": "x-mehrfach",
+   "wert": "Abrufen",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Abrufen",
+   "feld": {
+    "tag": "strong",
+    "text": "Abrufen"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -4,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 154,
+   "key": "Karten, Rätsel und Quiz. Kurz und oft.#1",
+   "typ": "l",
+   "wert": "Karten, Rätsel und Quiz. Kurz und oft.",
+   "woerter": 7,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Karten",
+   "feld": {
+    "tag": "span",
+    "text": "Karten, Rätsel und Quiz. Kurz und oft."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -3,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 155,
+   "key": "47 Karteikarten, 12 Rätsel und Spiele#1",
+   "typ": "l",
+   "wert": "47 Karteikarten, 12 Rätsel und Spiele",
+   "woerter": 6,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "47",
+   "feld": {
+    "tag": "small",
+    "text": "47 Karteikarten, 12 Rätsel und Spiele"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 156,
+   "key": "Üben#1",
+   "typ": "x-mehrfach",
+   "wert": "Üben",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Üben",
+   "feld": {
+    "tag": "strong",
+    "text": "Üben"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -1,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 157,
+   "key": "Aufgaben mit Tipps. So oft Sie wollen.#1",
+   "typ": "l",
+   "wert": "Aufgaben mit Tipps. So oft Sie wollen.",
+   "woerter": 7,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Aufgaben",
+   "feld": {
+    "tag": "span",
+    "text": "Aufgaben mit Tipps. So oft Sie wollen."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 158,
+   "key": "25 Übungen#1",
+   "typ": "x-mehrfach",
+   "wert": "25 Übungen",
+   "woerter": 2,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "25",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht zweimal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 159,
+   "key": "Am Fall#1",
+   "typ": "x-mehrfach",
+   "wert": "Am Fall",
+   "woerter": 2,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Am",
+   "feld": {
+    "tag": "strong",
+    "text": "Am Fall"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": 1,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 160,
+   "key": "Die Praxissituation. Wissen anwenden.#1",
+   "typ": "l",
+   "wert": "Die Praxissituation. Wissen anwenden.",
+   "woerter": 4,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Die",
+   "feld": {
+    "tag": "span",
+    "text": "Die Praxissituation. Wissen anwenden."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": 0,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 161,
+   "key": "5 Teile, 5 Übungen#1",
+   "typ": "l",
+   "wert": "5 Teile, 5 Übungen",
+   "woerter": 4,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Teile",
+   "feld": {
+    "tag": "small",
+    "text": "5 Teile, 5 Übungen"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -2,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 162,
+   "key": "Prüfungsnah#1",
+   "typ": "x-mehrfach",
+   "wert": "Prüfungsnah",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Prüfungsnah",
+   "feld": {
+    "tag": "strong",
+    "text": "Prüfungsnah"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -8,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 163,
+   "key": "Aufgaben wie im QV. Mit Anleitung.#1",
+   "typ": "l",
+   "wert": "Aufgaben wie im QV. Mit Anleitung.",
+   "woerter": 6,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Aufgaben",
+   "feld": {
+    "tag": "span",
+    "text": "Aufgaben wie im QV. Mit Anleitung."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 164,
+   "key": "2 Aufgaben im QV-Format#1",
+   "typ": "l",
+   "wert": "2 Aufgaben im QV-Format",
+   "woerter": 4,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Aufgaben",
+   "feld": {
+    "tag": "small",
+    "text": "2 Aufgaben im QV-Format"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 165,
+   "key": "Mein Stand#1",
+   "typ": "x-mehrfach",
+   "wert": "Mein Stand",
+   "woerter": 2,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Mein",
+   "feld": {
+    "tag": "strong",
+    "text": "Mein Stand"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -1,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 166,
+   "key": "Was sitzt. Was Sie noch üben.#1",
+   "typ": "l",
+   "wert": "Was sitzt. Was Sie noch üben.",
+   "woerter": 6,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Was",
+   "feld": {
+    "tag": "span",
+    "text": "Was sitzt. Was Sie noch üben."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": 0,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 167,
+   "key": "Lernstand je Lernziel#1",
+   "typ": "l",
+   "wert": "Lernstand je Lernziel",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Lernstand",
+   "feld": {
+    "tag": "small",
+    "text": "Lernstand je Lernziel"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -6,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 2062,
+   "key": "Lernbegleiter LS 1.07 | Einzel- und Gruppenaktivitäten zielorientiert planen#1",
+   "typ": "x-berechnet",
+   "wert": "Lernbegleiter LS 1.07 | Einzel- und Gruppenaktivitäten zielorientiert planen",
+   "woerter": 9,
+   "ansicht": "start",
+   "erwartet": false,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 75.421875,
+    "zu": false,
+    "vis": true
+   }
+  },
+  {
+   "nr": 2063,
+   "key": "FaBe EFZ verkürzte Grundbildung | Menschen mit Beeinträchtigung | David Basic#1",
+   "typ": "x-berechnet",
+   "wert": "FaBe EFZ verkürzte Grundbildung | Menschen mit Beeinträchtigung | David Basic",
+   "woerter": 11,
+   "ansicht": "start",
+   "erwartet": false,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 28.390625,
+    "zu": false,
+    "vis": true
+   }
+  },
+  {
+   "nr": 2064,
+   "key": "Ihre Antworten bleiben auf diesem Gerät. Nichts wird verschickt.#1",
+   "typ": "l",
+   "wert": "Ihre Antworten bleiben auf diesem Gerät. Nichts wird verschickt.",
+   "woerter": 9,
+   "ansicht": "start",
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 21.640625,
+    "zu": false,
+    "vis": true
+   }
+  },
+  {
+   "nr": 169,
+   "key": "Lernweg#1",
+   "typ": "x-mehrfach",
+   "wert": "Lernweg",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Lernweg",
+   "feld": {
+    "tag": "p",
+    "text": "Lernweg"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -4,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 170,
+   "key": "Verstehen#2",
+   "typ": "x-mehrfach",
+   "wert": "Verstehen",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Verstehen",
+   "feld": {
+    "tag": "h2",
+    "text": "Verstehen"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -6,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 171,
+   "key": "Lesen Sie die Erklärungen. Die Begriffe stehen darunter.#1",
+   "typ": "l",
+   "wert": "Lesen Sie die Erklärungen. Die Begriffe stehen darunter.",
+   "woerter": 8,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "ansichtNeuGesetzt": true,
+   "wort": "Lesen",
+   "feld": {
+    "tag": "p",
+    "text": "Lesen Sie die Erklärungen. Die Begriffe stehen darunter."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -2,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 172,
+   "key": "Planung und Aktivität#2",
+   "typ": "x-berechnet",
+   "wert": "Planung und Aktivität",
+   "woerter": 3,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Planung",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 173,
+   "key": "In sechs Schritten planen#2",
+   "typ": "x-berechnet",
+   "wert": "In sechs Schritten planen",
+   "woerter": 4,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "In",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 174,
+   "key": "Ziele formulieren und prüfen#2",
+   "typ": "x-berechnet",
+   "wert": "Ziele formulieren und prüfen",
+   "woerter": 4,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Ziele",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 175,
+   "key": "Planung und Aktivität#3",
+   "typ": "x-berechnet",
+   "wert": "Planung und Aktivität",
+   "woerter": 3,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Planung",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 176,
+   "key": "Lernziel 1#1",
+   "typ": "x-mehrfach",
+   "wert": "Lernziel 1",
+   "woerter": 2,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Lernziel",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht 3-mal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 177,
+   "key": "K2#7",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 178,
+   "key": "Ich kann mich mit dem Thema Planung auseinandersetzen und reflektiere meine Haltung dazu.#2",
+   "typ": "x-berechnet",
+   "wert": "Ich kann mich mit dem Thema Planung auseinandersetzen und reflektiere meine Halt",
+   "woerter": 13,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 179,
+   "key": "Das Dilemma der Planung und die Argumente dagegen#1",
+   "typ": "x-berechnet",
+   "wert": "Das Dilemma der Planung und die Argumente dagegen",
+   "woerter": 8,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Das",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 180,
+   "key": "Das Sprichwort «Wer exakt plant, irrt genauer» zeigt das Dilemma der Planung. Ohne Planung ist man dem Zufall ausgeliefert, doch auch die beste Planung bildet die Wirklichkeit nie genau ab. Das Lehrmittel nennt fünf Argumente gegen eine Planung. Verplanung heisst, Planung mit Fremdbestimmung gleichzusetzen, und Manipulation heisst, Personen zu etwas zu animieren, das sie nicht wollen. Bei der Kreativität schliesst ein stur festgelegter Ablauf sie aus, bei der Spontanität verhindert Planung das spontane Reagieren. Beim Zeitaufwand heisst es, eine gute Planung brauche viel Zeit, die im Alltag fehle.#1",
+   "typ": "x-mehrfach",
+   "wert": "Das Sprichwort «Wer exakt plant, irrt genauer» zeigt das Dilemma der Planung. Oh",
+   "woerter": 88,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Das",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht 4-mal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 181,
+   "key": "Nachlesen: Careum HKB B (2021), S. 19#1",
+   "typ": "l",
+   "wert": "Nachlesen: Careum HKB B (2021), S. 19",
+   "woerter": 7,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Nachlesen",
+   "feld": {
+    "tag": "p",
+    "text": "Nachlesen: Careum HKB B (2021), S. 19"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -6,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 182,
+   "key": "Argumente für eine Planung und Ihre eigene Haltung#1",
+   "typ": "x-berechnet",
+   "wert": "Argumente für eine Planung und Ihre eigene Haltung",
+   "woerter": 8,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Argumente",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 183,
+   "key": "Das Lehrmittel nennt neun Argumente für eine Planung: Ziele, Sicherheit, Kommunikation, Spontanität, Vertrauen, Informationsverarbeitung, Bedürfnis, Evaluation und Aufklärung. Die Spontanität steht auf beiden Seiten: Wer durch Planung ein grosses Handlungsrepertoire erwirbt, kann spontan und flexibel reagieren. Wer plant, weiss, was er will, und erhält Sicherheit. Er kann anderen mitteilen, was er vorhat, und später begründen, weshalb er etwas getan hat. Bedürfnisorientiertes Arbeiten setzt eine gründliche Planung voraus, und über Ziele lässt sich nur nachdenken, wenn sie geplant wurden. Die Ablehnung von Planung beruht häufig auf falschen Vorstellungen, darum lohnt es sich zu prüfen, woher Ihre eigene Haltung kommt.#1",
+   "typ": "x-berechnet",
+   "wert": "Das Lehrmittel nennt neun Argumente für eine Planung: Ziele, Sicherheit, Kommuni",
+   "woerter": 98,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Das",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 184,
+   "key": "Nachlesen: Careum HKB B (2021), S. 19 bis 20#1",
+   "typ": "l",
+   "wert": "Nachlesen: Careum HKB B (2021), S. 19 bis 20",
+   "woerter": 9,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Nachlesen",
+   "feld": {
+    "tag": "p",
+    "text": "Nachlesen: Careum HKB B (2021), S. 19 bis 20"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -6,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 185,
+   "key": "Verplanung#1",
+   "typ": "x-berechnet",
+   "wert": "Verplanung",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Verplanung",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 186,
+   "key": "Das Argument sagt, Planung bedeute Fremdbestimmung. Dem steht gegenüber, dass es in der Betreuung um Selbstbestimmung und Partizipation geht.#1",
+   "typ": "x-berechnet",
+   "wert": "Das Argument sagt, Planung bedeute Fremdbestimmung. Dem steht gegenüber, dass es",
+   "woerter": 19,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Das",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 187,
+   "key": "Beispiel: Eine Fachperson legt den ganzen Nachmittag fest, ohne die betreuten Personen zu fragen.#1",
+   "typ": "l",
+   "wert": "Beispiel: Eine Fachperson legt den ganzen Nachmittag fest, ohne die betreuten Pe",
+   "woerter": 14,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Eine Fachperson legt den ganzen Nachmittag fest, ohne die betreuten Pe"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 188,
+   "key": "Careum HKB B (2021), S. 19#1",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 19",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 189,
+   "key": "Manipulation#1",
+   "typ": "x-berechnet",
+   "wert": "Manipulation",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Manipulation",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 190,
+   "key": "Als Argument gegen Planung heisst das: Man animiert die betreuten Personen zu etwas, das sie gar nicht wollen.#1",
+   "typ": "x-berechnet",
+   "wert": "Als Argument gegen Planung heisst das: Man animiert die betreuten Personen zu et",
+   "woerter": 18,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Als",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 191,
+   "key": "Beispiel: Eine Fachperson überredet eine betreute Person zu einem Angebot, das sie nicht mag.#1",
+   "typ": "l",
+   "wert": "Beispiel: Eine Fachperson überredet eine betreute Person zu einem Angebot, das s",
+   "woerter": 14,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Eine Fachperson überredet eine betreute Person zu einem Angebot, das s"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 192,
+   "key": "Careum HKB B (2021), S. 19#2",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 19",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 193,
+   "key": "Spontanität#1",
+   "typ": "x-berechnet",
+   "wert": "Spontanität",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Spontanität",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 194,
+   "key": "Gegen eine Planung heisst es, sie verhindere Spontanität. Dafür heisst es, wer durch Planung ein grosses Handlungsrepertoire erwirbt, könne spontan und flexibel reagieren.#1",
+   "typ": "x-berechnet",
+   "wert": "Gegen eine Planung heisst es, sie verhindere Spontanität. Dafür heisst es, wer d",
+   "woerter": 23,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Gegen",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 195,
+   "key": "Beispiel: Eine Fachperson hat mehrere Aktivitäten vorbereitet und wechselt spontan, als das erste Angebot nicht ankommt.#1",
+   "typ": "l",
+   "wert": "Beispiel: Eine Fachperson hat mehrere Aktivitäten vorbereitet und wechselt spont",
+   "woerter": 16,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 196,
+   "key": "Careum HKB B (2021), S. 19 bis 20#1",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 19 bis 20",
+   "woerter": 8,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 197,
+   "key": "Evaluation#1",
+   "typ": "x-berechnet",
+   "wert": "Evaluation",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Evaluation",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 198,
+   "key": "Über Ziele lässt sich nur nachdenken, wenn sie geplant wurden. Die Evaluation zeigt, ob die Ziele erreicht wurden und warum oder warum nicht.#1",
+   "typ": "x-berechnet",
+   "wert": "Über Ziele lässt sich nur nachdenken, wenn sie geplant wurden. Die Evaluation ze",
+   "woerter": 23,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Über",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 199,
+   "key": "Beispiel: Nach einem Angebot prüft die Fachperson, ob das geplante Ziel erreicht wurde.#1",
+   "typ": "l",
+   "wert": "Beispiel: Nach einem Angebot prüft die Fachperson, ob das geplante Ziel erreicht",
+   "woerter": 13,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Nach einem Angebot prüft die Fachperson, ob das geplante Ziel erreicht"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 200,
+   "key": "Careum HKB B (2021), S. 20#1",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 20",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 201,
+   "key": "Argumente für eine Planung#1",
+   "typ": "x-berechnet",
+   "wert": "Argumente für eine Planung",
+   "woerter": 4,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Argumente",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 202,
+   "key": "Das Lehrmittel nennt neun: Ziele, Sicherheit, Kommunikation, Spontanität (erst Planung ermöglicht flexibles Reagieren), Vertrauen, Informationsverarbeitung, Bedürfnis, Evaluation und Aufklärung.#1",
+   "typ": "x-berechnet",
+   "wert": "Das Lehrmittel nennt neun: Ziele, Sicherheit, Kommunikation, Spontanität (erst P",
+   "woerter": 19,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Das",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 203,
+   "key": "Beispiel: Wer plant, kann später begründen, weshalb er etwas getan hat. Das ist das Argument Aufklärung.#1",
+   "typ": "l",
+   "wert": "Beispiel: Wer plant, kann später begründen, weshalb er etwas getan hat. Das ist ",
+   "woerter": 16,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Wer plant, kann später begründen, weshalb er etwas getan hat. Das ist "
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 204,
+   "key": "Careum HKB B (2021), S. 20#2",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 20",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 205,
+   "key": "Argumente gegen eine Planung#1",
+   "typ": "x-berechnet",
+   "wert": "Argumente gegen eine Planung",
+   "woerter": 4,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Argumente",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 206,
+   "key": "Das Lehrmittel nennt fünf: Verplanung, Manipulation, Kreativität, Spontanität (Planung verhindere spontanes Reagieren) und Zeitaufwand. Sie warnen vor einer Planung, die stur durchgezogen wird.#1",
+   "typ": "x-berechnet",
+   "wert": "Das Lehrmittel nennt fünf: Verplanung, Manipulation, Kreativität, Spontanität (P",
+   "woerter": 23,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Das",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 207,
+   "key": "Beispiel: «Für einen genauen Plan fehlt uns im Alltag die Zeit» ist das Argument Zeitaufwand.#1",
+   "typ": "l",
+   "wert": "Beispiel: «Für einen genauen Plan fehlt uns im Alltag die Zeit» ist das Argument",
+   "woerter": 15,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: «Für einen genauen Plan fehlt uns im Alltag die Zeit» ist das Argument"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 208,
+   "key": "Careum HKB B (2021), S. 19#3",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 19",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 209,
+   "key": "Dazu üben#1",
+   "typ": "l",
+   "wert": "Dazu üben",
+   "woerter": 2,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Dazu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 210,
+   "key": "Lernziel 2#1",
+   "typ": "x-mehrfach",
+   "wert": "Lernziel 2",
+   "woerter": 2,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Lernziel",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht 3-mal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 211,
+   "key": "K2#8",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 212,
+   "key": "Ich kann den Begriff Planung definieren und verschiedene Planungsinstrumente nennen.#2",
+   "typ": "x-mehrfach",
+   "wert": "Ich kann den Begriff Planung definieren und verschiedene Planungsinstrumente nen",
+   "woerter": 10,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 213,
+   "key": "Was Planung ist#1",
+   "typ": "x-berechnet",
+   "wert": "Was Planung ist",
+   "woerter": 3,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Was",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 214,
+   "key": "Planung ist die gedankliche Vorwegnahme von Handlungsschritten. Dazu werden Ziele, Massnahmen, Mittel und Wege durchdacht, die für eine künftige Zielerreichung nötig sind. Planung beinhaltet auch Entscheidungen, zum Beispiel für einen Weg zum Ziel. Nach Schilling werden die betreuten Personen nicht einfach verplant. Im Idealfall entsteht durch die gemeinsame Zukunftsgestaltung Vertrauen. Die Planung gilt als wichtigster Schritt der Arbeitsvorbereitung, weil man den Arbeitsprozess in Gedanken durchgeht und so Irrwege vermeidet.#1",
+   "typ": "l",
+   "wert": "Planung ist die gedankliche Vorwegnahme von Handlungsschritten. Dazu werden Ziel",
+   "woerter": 69,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Planung",
+   "feld": {
+    "tag": "p",
+    "text": "Planung ist die gedankliche Vorwegnahme von Handlungsschritten. Dazu werden Ziel"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 215,
+   "key": "Nachlesen: Careum HKB B (2021), S. 18#1",
+   "typ": "l",
+   "wert": "Nachlesen: Careum HKB B (2021), S. 18",
+   "woerter": 7,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "ansichtNeuGesetzt": true,
+   "wort": "Nachlesen",
+   "feld": {
+    "tag": "p",
+    "text": "Nachlesen: Careum HKB B (2021), S. 18"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -6,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 216,
+   "key": "Planungsinstrumente#1",
+   "typ": "x-berechnet",
+   "wert": "Planungsinstrumente",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Planungsinstrumente",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 217,
+   "key": "Planungsinstrumente heissen im Lehrmittel auch Planungshilfen, und sie bringen anfallende Arbeiten in einen zeitlichen Ablauf. Dazu zählen Vorlagen wie Formulare, Checklisten und Raster, die alle Mitarbeitenden einer Institution gleich verwenden. Weitere Beispiele sind das Wochenplanungsraster und der Stundenplan für die Tagesplanung mit den Spalten Zeit, Aktivität, Bemerkung und zuständige Person. Der Zeit- und Arbeitsplan wird im Team vorbereitet und legt fest, wer was bis wann erledigt. Das Fragenraster fragt: Für wen planen wir, welche Ziele, was, wo, wann und womit? Je nach Instrument bringen sie Vorteile wie Zeitersparnis und Überblick.#1",
+   "typ": "l",
+   "wert": "Planungsinstrumente heissen im Lehrmittel auch Planungshilfen, und sie bringen a",
+   "woerter": 90,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Planungsinstrumente",
+   "feld": {
+    "tag": "p",
+    "text": "Planungsinstrumente heissen im Lehrmittel auch Planungshilfen, und sie bringen a"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 218,
+   "key": "Nachlesen: Careum HKB B (2021), S. 18, 20 und 21; HEP Band 2 (2022), S. 296#1",
+   "typ": "l",
+   "wert": "Nachlesen: Careum HKB B (2021), S. 18, 20 und 21; HEP Band 2 (2022), S. 296",
+   "woerter": 16,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "ansichtNeuGesetzt": true,
+   "wort": "Nachlesen",
+   "feld": {
+    "tag": "p",
+    "text": "Nachlesen: Careum HKB B (2021), S. 18, 20 und 21; HEP Band 2 (2022), S. 296"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -6,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 219,
+   "key": "Planung#1",
+   "typ": "x-berechnet",
+   "wert": "Planung",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Planung",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 220,
+   "key": "Planung ist die gedankliche Vorwegnahme von Handlungsschritten. Dazu werden Ziele, Massnahmen, Mittel und Wege durchdacht, und es fallen Entscheidungen.#1",
+   "typ": "x-mehrfach",
+   "wert": "Planung ist die gedankliche Vorwegnahme von Handlungsschritten. Dazu werden Ziel",
+   "woerter": 19,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Planung",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht 4-mal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 221,
+   "key": "Beispiel: Eine Fachperson überlegt am Vortag, welche Schritte, Mittel und Wege ein Angebot am nächsten Nachmittag braucht.#1",
+   "typ": "l",
+   "wert": "Beispiel: Eine Fachperson überlegt am Vortag, welche Schritte, Mittel und Wege e",
+   "woerter": 17,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Eine Fachperson überlegt am Vortag, welche Schritte, Mittel und Wege e"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 222,
+   "key": "Careum HKB B (2021), S. 18#1",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 18",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 223,
+   "key": "Planungsinstrument#1",
+   "typ": "x-berechnet",
+   "wert": "Planungsinstrument",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Planungsinstrument",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 224,
+   "key": "Planungsinstrument und Planungshilfe meinen dasselbe. Sie bringen anfallende Arbeiten in einen zeitlichen Ablauf und verwalten sie, zum Beispiel als Checkliste oder Wochenplanungsraster.#1",
+   "typ": "l",
+   "wert": "Planungsinstrument und Planungshilfe meinen dasselbe. Sie bringen anfallende Arb",
+   "woerter": 22,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Planungsinstrument",
+   "feld": {
+    "tag": "p",
+    "text": "Planungsinstrument und Planungshilfe meinen dasselbe. Sie bringen anfallende Arb"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 225,
+   "key": "Beispiel: Alle Fachpersonen einer Institution planen mit derselben Vorlage, zum Beispiel mit einem Raster.#1",
+   "typ": "l",
+   "wert": "Beispiel: Alle Fachpersonen einer Institution planen mit derselben Vorlage, zum ",
+   "woerter": 14,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "ansichtNeuGesetzt": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Alle Fachpersonen einer Institution planen mit derselben Vorlage, zum "
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 226,
+   "key": "Careum HKB B (2021), S. 18 und 20#1",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 18 und 20",
+   "woerter": 8,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 227,
+   "key": "Stundenplan#1",
+   "typ": "x-berechnet",
+   "wert": "Stundenplan",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Stundenplan",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 228,
+   "key": "Ein Raster für die Tagesplanung mit den Spalten Zeit, Aktivität, Bemerkung und zuständige Person. Die Zeilen laufen stündlich von 07:00 bis 18:00.#1",
+   "typ": "x-berechnet",
+   "wert": "Ein Raster für die Tagesplanung mit den Spalten Zeit, Aktivität, Bemerkung und z",
+   "woerter": 22,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Ein",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 229,
+   "key": "Beispiel: In der Zeile 14:00 steht die Aktivität, in der letzten Spalte die zuständige Person.#1",
+   "typ": "l",
+   "wert": "Beispiel: In der Zeile 14:00 steht die Aktivität, in der letzten Spalte die zust",
+   "woerter": 15,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: In der Zeile 14:00 steht die Aktivität, in der letzten Spalte die zust"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 230,
+   "key": "Careum HKB B (2021), S. 20 bis 21#1",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 20 bis 21",
+   "woerter": 8,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 231,
+   "key": "Zeit- und Arbeitsplan#1",
+   "typ": "x-berechnet",
+   "wert": "Zeit- und Arbeitsplan",
+   "woerter": 3,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Zeit",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 232,
+   "key": "Ein Plan, den das Team vorbereitet. Er legt fest, wer was bis wann erledigt.#1",
+   "typ": "l",
+   "wert": "Ein Plan, den das Team vorbereitet. Er legt fest, wer was bis wann erledigt.",
+   "woerter": 14,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Ein",
+   "feld": {
+    "tag": "p",
+    "text": "Ein Plan, den das Team vorbereitet. Er legt fest, wer was bis wann erledigt."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 233,
+   "key": "Beispiel: Vor einem Anlass tragen alle ein, welche Aufgabe sie bis zu welchem Tag übernehmen.#1",
+   "typ": "l",
+   "wert": "Beispiel: Vor einem Anlass tragen alle ein, welche Aufgabe sie bis zu welchem Ta",
+   "woerter": 15,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "ansichtNeuGesetzt": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Vor einem Anlass tragen alle ein, welche Aufgabe sie bis zu welchem Ta"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 234,
+   "key": "HEP Band 2 (2022), S. 296#1",
+   "typ": "x-berechnet",
+   "wert": "HEP Band 2 (2022), S. 296",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "HEP",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 235,
+   "key": "Fragenraster#1",
+   "typ": "l",
+   "wert": "Fragenraster",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Fragenraster",
+   "feld": {
+    "tag": "h4",
+    "text": "Fragenraster"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 236,
+   "key": "Ein Raster mit sechs Fragen zur Planung von Angeboten: Für wen planen wir, welche Ziele, was, wo, wann und womit?#1",
+   "typ": "l",
+   "wert": "Ein Raster mit sechs Fragen zur Planung von Angeboten: Für wen planen wir, welch",
+   "woerter": 20,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "ansichtNeuGesetzt": true,
+   "wort": "Ein",
+   "feld": {
+    "tag": "p",
+    "text": "Ein Raster mit sechs Fragen zur Planung von Angeboten: Für wen planen wir, welch"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 237,
+   "key": "Beispiel: Vor einem Angebot beantwortet das Team die sechs Fragen der Reihe nach.#1",
+   "typ": "l",
+   "wert": "Beispiel: Vor einem Angebot beantwortet das Team die sechs Fragen der Reihe nach",
+   "woerter": 13,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "ansichtNeuGesetzt": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Vor einem Angebot beantwortet das Team die sechs Fragen der Reihe nach"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 238,
+   "key": "HEP Band 2 (2022), S. 296#2",
+   "typ": "x-berechnet",
+   "wert": "HEP Band 2 (2022), S. 296",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "HEP",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 239,
+   "key": "Dazu üben#2",
+   "typ": "l",
+   "wert": "Dazu üben",
+   "woerter": 2,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Dazu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 240,
+   "key": "Lernziel 3#1",
+   "typ": "x-mehrfach",
+   "wert": "Lernziel 3",
+   "woerter": 2,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Lernziel",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht 3-mal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 241,
+   "key": "K2#9",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 242,
+   "key": "Ich kann den Begriff Aktivität (Einzelaktivität, Gruppenaktivität) erläutern.#2",
+   "typ": "x-mehrfach",
+   "wert": "Ich kann den Begriff Aktivität (Einzelaktivität, Gruppenaktivität) erläutern.",
+   "woerter": 8,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 243,
+   "key": "Was eine Aktivität ist#1",
+   "typ": "x-berechnet",
+   "wert": "Was eine Aktivität ist",
+   "woerter": 4,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Was",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 244,
+   "key": "«Aktivität» bedeutet aktives Verhalten, Betätigungsdrang, Energie, Handlung, Tätigkeit oder Massnahme. Ein aktiver Mensch gilt heute als Mensch mit positiver Lebenseinstellung. Zum Beruf der Fachperson Betreuung gehört, passende Aktivitäten zu planen, durchzuführen, zu dokumentieren und auszuwerten. Eine Einzelaktivität führt die Fachperson mit einer betreuten Person durch, eine Gruppenaktivität mit mehreren betreuten Personen zusammen. Das Lehrmittel erklärt dieses Begriffspaar nicht ausdrücklich, sondern zeigt den Unterschied an Beispielen. Bei Gruppenaktivitäten spielen Gruppengrösse und Gruppenzusammensetzung eine wichtige Rolle: Je einheitlicher die Gruppe, desto gezielter lässt sich eine Aktivität anbieten.#1",
+   "typ": "x-mehrfach",
+   "wert": "«Aktivität» bedeutet aktives Verhalten, Betätigungsdrang, Energie, Handlung, Tät",
+   "woerter": 85,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Aktivität",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 245,
+   "key": "Nachlesen: Careum HKB B (2021), S. 17, 18, 19 und 21#1",
+   "typ": "l",
+   "wert": "Nachlesen: Careum HKB B (2021), S. 17, 18, 19 und 21",
+   "woerter": 11,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Nachlesen",
+   "feld": {
+    "tag": "p",
+    "text": "Nachlesen: Careum HKB B (2021), S. 17, 18, 19 und 21"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -6,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 246,
+   "key": "Grundsätze einer erfolgreichen Aktivität#1",
+   "typ": "x-berechnet",
+   "wert": "Grundsätze einer erfolgreichen Aktivität",
+   "woerter": 4,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Grundsätze",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 247,
+   "key": "Für eine erfolgreiche Einzel- oder Gruppenaktivität nennt das Lehrmittel mehrere Grundsätze. Die eigene Motivation ist sehr wichtig, denn Freude steckt an, Motivationslosigkeit aber ebenso. Weniger Erwartungsdruck kann helfen, und Ruhe und Zeit sind ebenfalls wichtig. Die Aktivität muss den betreuten Personen angepasst sein, also ihren Fähigkeiten und Beeinträchtigungen. Zur Partizipation gehört, dass die betreuten Personen in Planung und Durchführung einbezogen werden, und die Räumlichkeiten müssen zur Aktivität passen. Neues wird immer zuerst selbst ausprobiert, man bietet nicht zu viel Verschiedenes auf einmal an, und Aktivitäten können auch wiederholt werden.#1",
+   "typ": "x-mehrfach",
+   "wert": "Für eine erfolgreiche Einzel- oder Gruppenaktivität nennt das Lehrmittel mehrere",
+   "woerter": 89,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Für",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht 4-mal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 248,
+   "key": "Nachlesen: Careum HKB B (2021), S. 17 bis 18#1",
+   "typ": "l",
+   "wert": "Nachlesen: Careum HKB B (2021), S. 17 bis 18",
+   "woerter": 9,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Nachlesen",
+   "feld": {
+    "tag": "p",
+    "text": "Nachlesen: Careum HKB B (2021), S. 17 bis 18"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -6,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 249,
+   "key": "Aktivität#1",
+   "typ": "x-berechnet",
+   "wert": "Aktivität",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Aktivität",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 250,
+   "key": "«Aktivität» bedeutet aktives Verhalten, Betätigungsdrang, Energie, Handlung, Tätigkeit oder Massnahme. Ein aktiver Mensch gilt heute als Mensch mit positiver Lebenseinstellung.#1",
+   "typ": "x-berechnet",
+   "wert": "«Aktivität» bedeutet aktives Verhalten, Betätigungsdrang, Energie, Handlung, Tät",
+   "woerter": 20,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Aktivität",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 251,
+   "key": "Beispiel: Eine betreute Person malt, singt oder spielt mit anderen.#1",
+   "typ": "l",
+   "wert": "Beispiel: Eine betreute Person malt, singt oder spielt mit anderen.",
+   "woerter": 10,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Eine betreute Person malt, singt oder spielt mit anderen."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 252,
+   "key": "Careum HKB B (2021), S. 17#1",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 17",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 253,
+   "key": "Einzelaktivität#1",
+   "typ": "x-berechnet",
+   "wert": "Einzelaktivität",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Einzelaktivität",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 254,
+   "key": "Eine Aktivität, die die Fachperson mit einer betreuten Person durchführt. Das Lehrmittel erklärt das Wort nicht ausdrücklich, sondern zeigt es an Beispielen.#1",
+   "typ": "x-berechnet",
+   "wert": "Eine Aktivität, die die Fachperson mit einer betreuten Person durchführt. Das Le",
+   "woerter": 22,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Eine",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 255,
+   "key": "Beispiel: Eine Fachperson liest einer betreuten Person in einem ruhigen Raum eine Geschichte vor.#1",
+   "typ": "l",
+   "wert": "Beispiel: Eine Fachperson liest einer betreuten Person in einem ruhigen Raum ein",
+   "woerter": 14,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Eine Fachperson liest einer betreuten Person in einem ruhigen Raum ein"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 256,
+   "key": "Careum HKB B (2021), S. 19#4",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 19",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 257,
+   "key": "Gruppenaktivität#1",
+   "typ": "x-attribut",
+   "wert": "Gruppenaktivität",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Gruppenaktivität",
+   "feld": null,
+   "meldung": [
+    "Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 258,
+   "key": "Eine Aktivität, die die Fachperson mit mehreren betreuten Personen zusammen durchführt. Das Lehrmittel zeigt das an Beispielen und nennt Gruppengrösse und Gruppenzusammensetzung als wichtig.#1",
+   "typ": "x-berechnet",
+   "wert": "Eine Aktivität, die die Fachperson mit mehreren betreuten Personen zusammen durc",
+   "woerter": 24,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Eine",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 259,
+   "key": "Beispiel: Eine Fachperson bietet sechs betreuten Personen ein gemeinsames Malangebot an.#1",
+   "typ": "l",
+   "wert": "Beispiel: Eine Fachperson bietet sechs betreuten Personen ein gemeinsames Malang",
+   "woerter": 11,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Eine Fachperson bietet sechs betreuten Personen ein gemeinsames Malang"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 260,
+   "key": "Careum HKB B (2021), S. 18 und 21#1",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 18 und 21",
+   "woerter": 8,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 261,
+   "key": "Partizipation#1",
+   "typ": "x-berechnet",
+   "wert": "Partizipation",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Partizipation",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 262,
+   "key": "Partizipation heisst, dass man die betreuten Personen in die Planung und in die Durchführung einer Aktivität einbezieht.#1",
+   "typ": "x-berechnet",
+   "wert": "Partizipation heisst, dass man die betreuten Personen in die Planung und in die ",
+   "woerter": 17,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Partizipation",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 263,
+   "key": "Beispiel: Eine Fachperson fragt vor dem Angebot, welche Aktivität die Personen gern machen möchten.#1",
+   "typ": "l",
+   "wert": "Beispiel: Eine Fachperson fragt vor dem Angebot, welche Aktivität die Personen g",
+   "woerter": 14,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Eine Fachperson fragt vor dem Angebot, welche Aktivität die Personen g"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 264,
+   "key": "Careum HKB B (2021), S. 18#2",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 18",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 265,
+   "key": "Dazu üben#3",
+   "typ": "l",
+   "wert": "Dazu üben",
+   "woerter": 2,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Dazu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 266,
+   "key": "Lernziel 4#1",
+   "typ": "x-mehrfach",
+   "wert": "Lernziel 4",
+   "woerter": 2,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Lernziel",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht 3-mal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 267,
+   "key": "K2#10",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 268,
+   "key": "Ich kann in konkreten Praxisbeispielen die Vorteile einer Tagesplanung erläutern.#2",
+   "typ": "x-berechnet",
+   "wert": "Ich kann in konkreten Praxisbeispielen die Vorteile einer Tagesplanung erläutern",
+   "woerter": 10,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 269,
+   "key": "Die Tagesplanung und ihre Vorteile#1",
+   "typ": "x-berechnet",
+   "wert": "Die Tagesplanung und ihre Vorteile",
+   "woerter": 5,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Die",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 270,
+   "key": "Zum Alltag der Fachperson Betreuung gehört das Planen von Tagesablauf, Wochenaktivitäten, Veranstaltungen und Ausflügen. Eine sorgfältige Planung ist unabdingbar, damit effizient (wirtschaftlich) und effektiv (wirkungsvoll) gearbeitet werden kann. Ein Tagesplan bringt Abwechslung in den Alltag und rhythmisiert ihn. So entsteht ein gesunder Wechsel von Spannung und Entspannung, von Kreativem und Alltäglichem. Dem Rhythmus der betreuten Personen und der Mitarbeitenden wird Rechnung getragen, und Leerläufe lassen sich weitgehend vermeiden. Aktivitäten geben dem Tag Struktur, und Leerzeiten zur freien Verfügung gehören ebenfalls in den Tag.#1",
+   "typ": "x-mehrfach",
+   "wert": "Zum Alltag der Fachperson Betreuung gehört das Planen von Tagesablauf, Wochenakt",
+   "woerter": 83,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Zum",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht 29-mal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 271,
+   "key": "Nachlesen: Careum HKB B (2021), S. 15, 18 und 20#1",
+   "typ": "l",
+   "wert": "Nachlesen: Careum HKB B (2021), S. 15, 18 und 20",
+   "woerter": 10,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Nachlesen",
+   "feld": {
+    "tag": "p",
+    "text": "Nachlesen: Careum HKB B (2021), S. 15, 18 und 20"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -6,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 272,
+   "key": "Planungshilfen und weitere Vorteile#1",
+   "typ": "x-berechnet",
+   "wert": "Planungshilfen und weitere Vorteile",
+   "woerter": 4,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Planungshilfen",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 273,
+   "key": "Planungshilfen haben je nach Art besondere Vorteile für die Fachperson Betreuung, zum Beispiel Zeitersparnis und Überblick. In einer Institution beziehen sich alle Fachpersonen auf dieselben Grundlagen, wenn alle mit denselben Vorlagen planen. Der Stundenplan hält Zeit, Aktivität, Bemerkung und zuständige Person fest. Wer plant, erhält zudem Sicherheit und kann anderen mitteilen, was er vorhat. Bei der Tagesplanung sind auch weitere feste Termine im Tagesablauf zu berücksichtigen.#1",
+   "typ": "x-berechnet",
+   "wert": "Planungshilfen haben je nach Art besondere Vorteile für die Fachperson Betreuung",
+   "woerter": 66,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Planungshilfen",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 274,
+   "key": "Nachlesen: Careum HKB B (2021), S. 18, 20 und 21#1",
+   "typ": "l",
+   "wert": "Nachlesen: Careum HKB B (2021), S. 18, 20 und 21",
+   "woerter": 10,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Nachlesen",
+   "feld": {
+    "tag": "p",
+    "text": "Nachlesen: Careum HKB B (2021), S. 18, 20 und 21"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -6,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 275,
+   "key": "Tagesplanung#1",
+   "typ": "x-berechnet",
+   "wert": "Tagesplanung",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Tagesplanung",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 276,
+   "key": "Ein Tagesplan bringt Abwechslung in den Alltag und rhythmisiert ihn. Dabei trägt man dem Rhythmus der betreuten Personen und der Mitarbeitenden Rechnung.#1",
+   "typ": "x-berechnet",
+   "wert": "Ein Tagesplan bringt Abwechslung in den Alltag und rhythmisiert ihn. Dabei trägt",
+   "woerter": 22,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Ein",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 277,
+   "key": "Beispiel: Auf ein lebhaftes Angebot am Vormittag folgt eine ruhige Phase, bevor das Mittagessen beginnt.#1",
+   "typ": "l",
+   "wert": "Beispiel: Auf ein lebhaftes Angebot am Vormittag folgt eine ruhige Phase, bevor ",
+   "woerter": 15,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Auf ein lebhaftes Angebot am Vormittag folgt eine ruhige Phase, bevor "
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 278,
+   "key": "Careum HKB B (2021), S. 18 und 20#2",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 18 und 20",
+   "woerter": 8,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 279,
+   "key": "Leerläufe#1",
+   "typ": "x-berechnet",
+   "wert": "Leerläufe",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Leerläufe",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 280,
+   "key": "Mit einer geschickten Planung lassen sich Leerläufe weitgehend vermeiden. Das Lehrmittel erklärt das Wort nicht ausdrücklich, nennt aber das Vermeiden von Leerläufen als Vorteil einer geschickten Planung.#1",
+   "typ": "x-berechnet",
+   "wert": "Mit einer geschickten Planung lassen sich Leerläufe weitgehend vermeiden. Das Le",
+   "woerter": 27,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Mit",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 281,
+   "key": "Beispiel: Die Gruppe wartet, weil das Material noch nicht bereitliegt.#1",
+   "typ": "l",
+   "wert": "Beispiel: Die Gruppe wartet, weil das Material noch nicht bereitliegt.",
+   "woerter": 10,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Die Gruppe wartet, weil das Material noch nicht bereitliegt."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 282,
+   "key": "Careum HKB B (2021), S. 20#3",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 20",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 283,
+   "key": "Leerzeiten#1",
+   "typ": "x-berechnet",
+   "wert": "Leerzeiten",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Leerzeiten",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 284,
+   "key": "Neben Aktivitäten gehören Leerzeiten in den Alltag. Jede Person hat dann Zeit zu ihrer freien Verfügung und gestaltet sie nach den eigenen Bedürfnissen.#1",
+   "typ": "x-berechnet",
+   "wert": "Neben Aktivitäten gehören Leerzeiten in den Alltag. Jede Person hat dann Zeit zu",
+   "woerter": 23,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Neben",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 285,
+   "key": "Beispiel: Am Nachmittag bleibt eine Stunde, in der jede Person lesen, ruhen oder spazieren kann.#1",
+   "typ": "l",
+   "wert": "Beispiel: Am Nachmittag bleibt eine Stunde, in der jede Person lesen, ruhen oder",
+   "woerter": 15,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Beispiel",
+   "feld": {
+    "tag": "p",
+    "text": "Beispiel: Am Nachmittag bleibt eine Stunde, in der jede Person lesen, ruhen oder"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 286,
+   "key": "Careum HKB B (2021), S. 15#1",
+   "typ": "x-berechnet",
+   "wert": "Careum HKB B (2021), S. 15",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Careum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 287,
+   "key": "Dazu üben#4",
+   "typ": "l",
+   "wert": "Dazu üben",
+   "woerter": 2,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Dazu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 288,
+   "key": "In sechs Schritten planen#3",
+   "typ": "x-berechnet",
+   "wert": "In sechs Schritten planen",
+   "woerter": 4,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "In",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 289,
+   "key": "Lernziel 5#1",
+   "typ": "x-mehrfach",
+   "wert": "Lernziel 5",
+   "woerter": 2,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Lernziel",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht 3-mal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 290,
+   "key": "K2#11",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 291,
+   "key": "Ich kann mithilfe der 6-Schritte-Treppe eine bedürfnis- und zielorientierte Aktivität für die betreuten Personen planen und dokumentieren.#2",
+   "typ": "x-berechnet",
+   "wert": "Ich kann mithilfe der 6-Schritte-Treppe eine bedürfnis- und zielorientierte Akti",
+   "woerter": 17,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 292,
+   "key": "Die sechs Schritte der Treppe#1",
+   "typ": "x-berechnet",
+   "wert": "Die sechs Schritte der Treppe",
+   "woerter": 5,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "wort": "Die",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 293,
+   "key": "Die 6-Schritte-Treppe ist eine Orientierungshilfe für die Planung von Aktivitäten. Ursprünglich wurde sie für die Arbeit mit Kindern entwickelt, und das Lehrmittel ergänzt sie um Aspekte der Erwachsenenbetreuung. Die Schritte heissen: 1 Standortbestimmung der Gruppe, 2 Festlegen der Ziele, 3 Planung der Aktivität. Dann folgen 4 Durchführung der Aktivität, 5 Auswertung und Nachbereitung der Aktivität und 6 Reflexion des eigenen Handelns. Die Treppe lässt sich auch als Kreislauf darstellen und ist mit dem Betreuungs- oder Pflegeprozess vergleichbar. IPERKA ist ein anderes Modell, das ebenfalls sechs Schritte hat.#1",
+   "typ": "l",
+   "wert": "Die 6-Schritte-Treppe ist eine Orientierungshilfe für die Planung von Aktivitäte",
+   "woerter": 87,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Die",
+   "feld": {
+    "tag": "p",
+    "text": "Die 6-Schritte-Treppe ist eine Orientierungshilfe für die Planung von Aktivitäte"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 294,
+   "key": "Nachlesen: Careum HKB B (2021), S. 21 bis 22#1",
+   "typ": "l",
+   "wert": "Nachlesen: Careum HKB B (2021), S. 21 bis 22",
+   "woerter": 9,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "ansichtNeuGesetzt": true,
+   "wort": "Nachlesen",
+   "feld": {
+    "tag": "p",
+    "text": "Nachlesen: Careum HKB B (2021), S. 21 bis 22"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -6,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 295,
+   "key": "Bedürfnis- und zielorientiert planen und festhalten#1",
+   "typ": "x-berechnet",
+   "wert": "Bedürfnis- und zielorientiert planen und festhalten",
+   "woerter": 6,
+   "ansicht": "verstehen",
+   "erwartet": false,
+   "ansichtNeuGesetzt": true,
+   "wort": "Bedürfnis",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 296,
+   "key": "Bedürfnisorientiert planen Sie, wenn Sie in Schritt 1 klären, was die Gruppe im Moment interessiert und welche Bedürfnisse im Vordergrund stehen. Zielorientiert planen Sie, wenn Sie in Schritt 2 Ziele festlegen, bevor Sie in Schritt 3 die Aktivität organisieren. Dokumentieren gehört nach Careum neben Planen, Durchführen und Auswerten zu den Aufgaben der Fachperson. Planungshilfen wie Vorlagen halten die Planung schriftlich fest und werden in der Institution gleich verwendet. Ein Beispiel für eine Planungshilfe ist der Stundenplan mit den Spalten Zeit, Aktivität, Bemerkung und zuständige Person. Für die Planung der Aktivität halten Sie die Punkte aus Schritt 3 fest: Thema, Material, Räumlichkeiten, Kosten, Erreichbarkeit, personelle Planung, Informationsplanung und Problemmanagement.#1",
+   "typ": "l",
+   "wert": "Bedürfnisorientiert planen Sie, wenn Sie in Schritt 1 klären, was die Gruppe im ",
+   "woerter": 108,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "wort": "Bedürfnisorientiert",
+   "feld": {
+    "tag": "p",
+    "text": "Bedürfnisorientiert planen Sie, wenn Sie in Schritt 1 klären, was die Gruppe im "
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 297,
+   "key": "Nachlesen: Careum HKB B (2021), S. 17 bis 18, 20 bis 23#1",
+   "typ": "l",
+   "wert": "Nachlesen: Careum HKB B (2021), S. 17 bis 18, 20 bis 23",
+   "woerter": 12,
+   "ansicht": "verstehen",
+   "erwartet": true,
+   "ansichtNeuGesetzt": true,
+   "wort": "Nachlesen",
+   "feld": {
+    "tag": "p",
+    "text": "Nachlesen: Careum HKB B (2021), S. 17 bis 18, 20 bis 23"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -6,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  }
+ ],
+ "gesamt": 2090,
+ "ansichten": {
+  "verstehen": "ansicht-start:0 ansicht-verstehen:1 ansicht-abrufen:0 ansicht-ueben:0 ansicht-fall:0 ansicht-pruefung:0 ansicht-stand:0"
+ }
+}

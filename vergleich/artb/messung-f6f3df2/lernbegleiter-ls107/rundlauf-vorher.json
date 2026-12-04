@@ -1,0 +1,120 @@
+{
+ "datei": "lernbegleiter-ls107",
+ "modus": "vorher",
+ "chrome": "Chrome/158.0.8127.88",
+ "schritte": {
+  "kopie": {
+   "sha": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+   "gleichOriginal": true,
+   "platte": true
+  },
+  "oeffnen": {
+   "verbunden": true,
+   "rahmenBereit": true,
+   "doc": {
+    "id": "d_mx8vfbg52d389",
+    "zs": "utf-8",
+    "bom": false,
+    "bauart": "D",
+    "dateiname": "lernbegleiter-ls107.html"
+   },
+   "pickerAufrufe": 1,
+   "dialogKnoepfe": [
+    "Abbrechen",
+    "In Bausteine umwandeln",
+    "Original bearbeiten"
+   ],
+   "meldungen": [
+    "HTML-Datei wird gelesen …",
+    "HTML-Original geöffnet: lernbegleiter-ls107.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+   ],
+   "dateiShaGleichOriginal": true,
+   "plattenShaGleichOriginal": true,
+   "quelleGleichOriginal": true,
+   "quelleLaenge": 241090
+  },
+  "aendern": {
+   "gelungen": false,
+   "altWort": "Ich",
+   "ziel": {
+    "nr": 143,
+    "art": "l",
+    "grund": null,
+    "wert": "Ich kann formulierte Ziele (eigene oder fremde Ziele) auf methodische Korrektheit nach SMART und W-Fragen prüfen.",
+    "sichtbar": true,
+    "gestempelt": true,
+    "eltern": {
+     "tag": "p",
+     "cls": ""
+    }
+   },
+   "bestand": {
+    "stellen": 2090,
+    "je": {
+     "k": 1,
+     "x-attribut": 50,
+     "x-berechnet": 1046,
+     "l": 513,
+     "x-mehrfach": 480
+    },
+    "sichtbar": 95
+   }
+  }
+ },
+ "meldungen": [],
+ "fehler": [],
+ "konsole": [],
+ "versuche": [
+  {
+   "doppelklick": {
+    "ce": {
+     "tag": "p",
+     "cls": "",
+     "text": "Ich kann formulierte Ziele (eigene oder fremde Ziele) auf methodische Korrektheit nach SMART und W-Fragen prüfen."
+    },
+    "auswahl": "Ich"
+   },
+   "meldung": []
+  },
+  {
+   "nachEnter": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "ansichtTreffer": [],
+    "quelleEnthaeltWort": false,
+    "ungespeichert": false
+   }
+  }
+ ],
+ "bytes": 243291,
+ "shaOrig": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "umgebung": "{\"sicher\":true,\"oben\":true,\"moeglich\":true,\"ua\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",\"url\":\"http://127.0.0.1:9731/neu/index.html\"}",
+ "bestand": {
+  "stellen": 2090,
+  "je": {
+   "k": 1,
+   "x-attribut": 50,
+   "x-berechnet": 1046,
+   "l": 513,
+   "x-mehrfach": 480
+  },
+  "sichtbar": 95
+ },
+ "ziel": {
+  "nr": 143,
+  "art": "l",
+  "grund": null,
+  "wert": "Ich kann formulierte Ziele (eigene oder fremde Ziele) auf methodische Korrektheit nach SMART und W-Fragen prüfen.",
+  "sichtbar": true,
+  "gestempelt": true,
+  "eltern": {
+   "tag": "p",
+   "cls": ""
+  }
+ },
+ "konsolenfehler": 0,
+ "sitzungen": [
+  "iframe about:srcdoc"
+ ]
+}

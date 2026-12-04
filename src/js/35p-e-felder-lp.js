@@ -256,7 +256,7 @@
         var st = r.stil || {}, k = st.kontur, rad = Array.isArray(st.radius) ? st.radius.map(function (x) { return r2(x) + 'mm'; }).join(' ') : r2(st.radius || 0) + 'mm', ix = st.innen || [0, 0, 0, 0];
         var css = lage + ';display:flex;flex-direction:column;justify-content:' + (st.vertikal === 'oben' ? 'flex-start' : st.vertikal === 'unten' ? 'flex-end' : 'center')
           + (st.fuellung ? ';background:' + st.fuellung : '') + (k ? ';border:' + r2(Math.max(0.25, k.breite * PT)) + 'mm solid ' + k.farbe : '') + ';border-radius:' + rad + ';padding:' + ix.map(function (x) { return r2(x || 0) + 'mm'; }).join(' ');
-        var bl = (bloeckeVon ? bloeckeVon(r) : r.bloecke || []).filter(function (b) { return b && b.html; });
+        var von = bloeckeVon || LW.rahmenBloecke, bl = (von ? von(r) : []).filter(function (b) { return b && b.html; });   // Entscheid C (David 04.12.): nur über LW.rahmenBloecke lesen, kein direkter Zugriff (Cloud par-k2)
         return '<div data-lw-sb-teil="text" style="' + escA(css) + '">' + bl.map(function (b) { return '<p style="margin:0;text-align:' + (b.ausrichtung === 'rechts' ? 'right' : b.ausrichtung === 'mitte' ? 'center' : b.ausrichtung === 'block' ? 'justify' : 'left') + '">' + b.html + '</p>'; }).join('') + '</div>';
       }
       var lw = (r.linienbreite || 0) * PT, g = pfad ? pfad(r.form, r.b, r.h, lw) : null; if (!g || !g.teile) return '';

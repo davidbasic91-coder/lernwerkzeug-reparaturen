@@ -1,0 +1,495 @@
+{
+ "kurz": "modell-folien",
+ "shaKopie": "899e8849a939fa17e8a45fbe9951c405e09a72519f7012f90bd9dccb5845d607",
+ "start": "2026-12-04T07:58:32.550Z",
+ "stellen": [
+  {
+   "nr": 12,
+   "typ": "l",
+   "wert": "Modelllektion · Merkmal 9 nach Hilbert Meyer",
+   "woerter": 7,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Modelllektion",
+   "feld": {
+    "tag": "p",
+    "text": "Modelllektion · Merkmal 9 nach Hilbert Meyer"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 14,
+   "typ": "l",
+   "wert": "Transparente Leistungs­erwartungen.",
+   "woerter": 2,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Transparente",
+   "feld": {
+    "tag": "h1",
+    "text": "Transparente Leistungs­erwartungen."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 16,
+   "typ": "l",
+   "wert": "Sie lernen heute als Lehrpersonen. Und Sie beobachten, wie ich Merkmal 9 selbst ",
+   "woerter": 14,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Sie",
+   "feld": {
+    "tag": "p",
+    "text": "Sie lernen heute als Lehrpersonen. Und Sie beobachten, wie ich Merkmal 9 selbst "
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 18,
+   "typ": "l",
+   "wert": "Das war: Erläutern",
+   "woerter": 3,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Das",
+   "feld": {
+    "tag": "span",
+    "text": "Das war: Erläutern"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 19,
+   "typ": "l",
+   "wert": "Das war: Zeigen",
+   "woerter": 3,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Das",
+   "feld": {
+    "tag": "span",
+    "text": "Das war: Zeigen"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 20,
+   "typ": "l",
+   "wert": "Das war: Offenlegen",
+   "woerter": 3,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Das",
+   "feld": {
+    "tag": "span",
+    "text": "Das war: Offenlegen"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 21,
+   "typ": "l",
+   "wert": "Das war: Rückmelden",
+   "woerter": 3,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Das",
+   "feld": {
+    "tag": "span",
+    "text": "Das war: Rückmelden"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 23,
+   "typ": "l",
+   "wert": "Achten Sie auf diese Karten am Plakat.",
+   "woerter": 7,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Achten",
+   "feld": {
+    "tag": "p",
+    "text": "Achten Sie auf diese Karten am Plakat."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 24,
+   "typ": "x-mehrfach",
+   "wert": "11.20",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": false,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 23.083587646484375,
+    "zu": false,
+    "vis": true
+   }
+  },
+  {
+   "nr": 25,
+   "typ": "x-mehrfach",
+   "wert": "bis 11.21",
+   "woerter": 2,
+   "sichtbarImBestand": true,
+   "erwartet": false,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 26.102294921875,
+    "zu": false,
+    "vis": true
+   }
+  },
+  {
+   "nr": 284,
+   "typ": "l",
+   "wert": "11.20 bis 11.21",
+   "woerter": 3,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 20.703125,
+    "zu": false,
+    "vis": true
+   }
+  },
+  {
+   "nr": 285,
+   "typ": "l",
+   "wert": "Ankommen · Folie 1/16",
+   "woerter": 4,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 85.328125,
+    "zu": false,
+    "vis": true
+   }
+  },
+  {
+   "nr": 287,
+   "typ": "l",
+   "wert": "Merke",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Merke",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 288,
+   "typ": "l",
+   "wert": "Eine Minute, dann Ziele: Doppelrolle sagen und auf die Karten zeigen.",
+   "woerter": 11,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Eine",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 290,
+   "typ": "l",
+   "wert": "Ziel",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Ziel",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 291,
+   "typ": "l",
+   "wert": "Ankommen und Doppelrolle klären: Die TN lernen über Merkmal 9 und beobachten, wi",
+   "woerter": 26,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Ankommen",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 293,
+   "typ": "l",
+   "wert": "Kontrolle",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Kontrolle",
+   "feld": null,
+   "meldung": [
+    "Diese Stelle lässt sich in der Datei nicht eindeutig finden. Nimm das Code-Feld.",
+    "Diese Stelle lässt sich in der Datei nicht eindeutig finden. Nimm das Code-Feld."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 294,
+   "typ": "l",
+   "wert": "11.20: Lektion beginnt später? Bis 2 Min. Verspätung: Reserve. Mehr: Stufe 1 von",
+   "woerter": 18,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "11",
+   "feld": null,
+   "meldung": [
+    "Die Auswahl hat sich verändert. Wähle das Element neu."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": false
+  },
+  {
+   "nr": 296,
+   "typ": "l",
+   "wert": "Tun",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 297,
+   "typ": "l",
+   "wert": "Um 11.20 Stoppuhr starten, Uhr mit Plan vergleichen",
+   "woerter": 8,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 298,
+   "typ": "l",
+   "wert": "Begrüssen, Thema nennen, Doppelrolle sagen",
+   "woerter": 5,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 299,
+   "typ": "l",
+   "wert": "Auf die Karten «Das war: …» am Plakat hinweisen",
+   "woerter": 9,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 301,
+   "typ": "l",
+   "wert": "Material",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 302,
+   "typ": "l",
+   "wert": "Plakat und farbige Positionskarte hängen",
+   "woerter": 5,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 303,
+   "typ": "l",
+   "wert": "Wandtafel links: Ablauf, rechts frei",
+   "woerter": 5,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 304,
+   "typ": "l",
+   "wert": "Karten «Das war: …» am Pult in Reihenfolge",
+   "woerter": 8,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 305,
+   "typ": "l",
+   "wert": "Uhr und Stoppuhr sichtbar",
+   "woerter": 4,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 307,
+   "typ": "l",
+   "wert": "Ansage im Wortlaut",
+   "woerter": 3,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 308,
+   "typ": "l",
+   "wert": "A1 Begrüssung und Rolle (11.20–11.21)",
+   "woerter": 5,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 309,
+   "typ": "l",
+   "wert": "«Guten Tag. Willkommen zur letzten Lektion vor dem Plenum. Mein Thema ist Merkma",
+   "woerter": 19,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 311,
+   "typ": "l",
+   "wert": "Sie sind heute in einer Doppelrolle. Sie lernen als Lehrpersonen etwas über Merk",
+   "woerter": 27,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 313,
+   "typ": "l",
+   "wert": "Achten Sie darauf, wo ich die vier Teilmerkmale umsetze. Immer wenn eines vorkam",
+   "woerter": 29,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 315,
+   "typ": "l",
+   "wert": "Plan B",
+   "woerter": 2,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  },
+  {
+   "nr": 320,
+   "typ": "l",
+   "wert": "Stolpersteine",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "knoten fehlt"
+  }
+ ],
+ "download": {
+  "sha": "1b05cccdd95064049795daad22dba9bd7a4ea12b2848048ded2d149fb237e485",
+  "gleichKopie": false
+ },
+ "zusammen": {
+  "l / bearbeitbar": {
+   "stellen": 8,
+   "woerter": 42
+  },
+  "x-mehrfach / nicht anklickbar": {
+   "stellen": 2,
+   "woerter": 3
+  },
+  "l / nicht anklickbar": {
+   "stellen": 2,
+   "woerter": 7
+  },
+  "l / abgelehnt": {
+   "stellen": 6,
+   "woerter": 58
+  },
+  "l / knoten fehlt": {
+   "stellen": 16,
+   "woerter": 132
+  }
+ },
+ "abweichungen": [
+  {
+   "nr": 287,
+   "typ": "l",
+   "wert": "Merke",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 288,
+   "typ": "l",
+   "wert": "Eine Minute, dann Ziele: Doppelrolle sagen und auf die Karten zeigen.",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 290,
+   "typ": "l",
+   "wert": "Ziel",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 291,
+   "typ": "l",
+   "wert": "Ankommen und Doppelrolle klären: Die TN lernen über Merkmal 9 und beobachten, wi",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 293,
+   "typ": "l",
+   "wert": "Kontrolle",
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Diese Stelle lässt sich in der Datei nicht eindeutig finden. Nimm das Code-Feld.",
+    "Diese Stelle lässt sich in der Datei nicht eindeutig finden. Nimm das Code-Feld."
+   ]
+  },
+  {
+   "nr": 294,
+   "typ": "l",
+   "wert": "11.20: Lektion beginnt später? Bis 2 Min. Verspätung: Reserve. Mehr: Stufe 1 von",
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Die Auswahl hat sich verändert. Wähle das Element neu."
+   ]
+  }
+ ],
+ "quelleImmerGleich": false,
+ "ende": "2026-12-04T08:01:07.134Z"
+}
