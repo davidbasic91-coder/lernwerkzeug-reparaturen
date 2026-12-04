@@ -181,5 +181,60 @@ module.exports = function (T) {
   diff('C15 Sollzeit ändern', s, R.meta(Q.analysiere(s), 'lw-soll-minuten', 45), { alt: '90', neu: '45' });
   gleich('C15 Sollzeit weg = Original', R.meta(Q.analysiere(s), 'lw-soll-minuten', null), KH);
   var leer = R.leeresOriginal('Neu <1>'); pruefe('C15 neues Original lesbar, eine Seite', R.seiten(Q.analysiere(leer)).length === 1 && leer.indexOf('<title>Neu &lt;1&gt;</title>') > 0);
+
+  /* C16 Block 2 Tabelle: verbinden, teilen, sortieren, Breiten, Tabelle teilen, Stil, Ampel */
+  var TB = '<!DOCTYPE html><html><head><title>T</title></head><body>\n<table class="tbl"><tr><th>Name</th><th>Wert</th><th>X</th></tr>\n<tr><td>Bern</td><td>10</td><td>a</td></tr>\n<tr><td>Aarau</td><td>2</td><td>&nbsp;</td></tr>\n<tr><td>Chur</td><td>2</td><td>c</td></tr>\n</table>\n</body></html>';
+  var tb = Q.analysiere(TB), tdq = function (b, nr) { return R.tabelle(b, qVon(b, 'td', nr)); };
+  s = R.verbinden(tb, tdq(tb, 1), 'rechts'); diff('C16 verbinden rechts', TB, s); enthaelt('C16 verbinden rechts: Inhalt', s, '<td colspan="2">10<br>a</td></tr>');
+  s = R.verbinden(tb, tdq(tb, 4), 'rechts'); enthaelt('C16 verbinden mit leerer Zelle', s, '<td colspan="2">2</td></tr>');
+  s = R.verbinden(tb, tdq(tb, 5), 'unten'); diff('C16 leere Zelle nimmt Inhalt', TB, s); enthaelt('C16 leere Zelle nimmt Inhalt: Text', s, '<td rowspan="2">c</td></tr>\n<tr><td>Chur</td><td>2</td></tr>');
+  var s2 = R.verbinden(tb, tdq(tb, 0), 'unten'); diff('C16 verbinden unten', TB, s2); enthaelt('C16 verbinden unten: Inhalt', s2, '<td rowspan="2">Bern<br>Aarau</td>');
+  gleich('C16 rechts am Rand: Fehler', R.verbinden(tb, tdq(tb, 2), 'rechts'), { fehler: 'nachbar' });
+  var b2 = Q.analysiere(s2), s3 = R.zelleTeilen(b2, tdq(b2, 0)); diff('C16 Zelle teilen (rowspan)', s2, s3); enthaelt('C16 Zelle teilen: neue Zelle unten', s3, '<tr><td>&nbsp;</td><td>2</td>');
+  var b3 = Q.analysiere(R.verbinden(tb, tdq(tb, 1), 'rechts')), s4 = R.zelleTeilen(b3, tdq(b3, 1)); enthaelt('C16 Zelle teilen (colspan)', s4, '<td>10<br>a</td><td>&nbsp;</td></tr>');
+  s = R.zelleTeilen(tb, tdq(tb, 0)); diff('C16 einfache Zelle in zwei Spalten', TB, s); enthaelt('C16 Nachbarn colspan', s, '<th colspan="2">Name</th>'); enthaelt('C16 neue Zelle', s, '<td>Bern</td><td>&nbsp;</td>');
+  s = R.sortieren(tb, tdq(tb, 0), false); diff('C16 sortieren auf', TB, s); enthaelt('C16 sortieren: Reihenfolge', s, '<tr><td>Aarau</td><td>2</td><td>&nbsp;</td></tr>\n<tr><td>Bern</td><td>10</td><td>a</td></tr>\n<tr><td>Chur</td>');
+  s = R.sortieren(tb, tdq(tb, 1), false); enthaelt('C16 sortieren Zahlen (2 vor 10, stabil)', s, '<tr><td>Aarau</td><td>2</td><td>&nbsp;</td></tr>\n<tr><td>Chur</td><td>2</td><td>c</td></tr>\n<tr><td>Bern</td>');
+  s = R.sortieren(tb, tdq(tb, 0), true); enthaelt('C16 sortieren ab', s, '<tr><td>Chur</td><td>2</td><td>c</td></tr>\n<tr><td>Bern</td>');
+  var sAuf = R.sortieren(tb, tdq(tb, 0), false); gleich('C16 schon sortiert', R.sortieren(Q.analysiere(sAuf), tdq(Q.analysiere(sAuf), 0), false), { fehler: 'sortiert' });
+  gleich('C16 Kopfzeile bleibt oben', sAuf.indexOf('<tr><th>Name') < sAuf.indexOf('Aarau'), true);
+  s = R.breiten(tb, tdq(tb, 0)); diff('C16 Spalten gleich breit', TB, s); enthaelt('C16 Breiten', s, '<table class="tbl" style="table-layout:fixed;width:100%"><tr><th style="width:33.333%">');
+  gleich('C16 Breiten mit col: Fehler', R.breiten(Q.analysiere(TB.replace('<tr><th>', '<colgroup><col style="width:5em"></colgroup><tr><th>')), tdq(Q.analysiere(TB.replace('<tr><th>', '<colgroup><col style="width:5em"></colgroup><tr><th>')), 0)), { fehler: 'spalten' });
+  s = R.tabelleTeilen(tb, tdq(tb, 3)); diff('C16 Tabelle teilen', TB, s); enthaelt('C16 Tabelle teilen: zweite Tabelle mit Kopf', s, '<tr><td>Bern</td><td>10</td><td>a</td></tr>\n</table>\n<table class="tbl"><tr><th>Name</th><th>Wert</th><th>X</th></tr><tr><td>Aarau</td>');
+  gleich('C16 Tabelle teilen zwei Tabellen', (s.match(/<table/g) || []).length, 2);
+  gleich('C16 Tabelle teilen erste Datenzeile: Fehler', R.tabelleTeilen(tb, tdq(tb, 0)), { fehler: 'teilen' });
+  s = R.tabStil(tb, tdq(tb, 0), 'gl'); diff('C16 Tabellenstil', TB, s); enthaelt('C16 Tabellenstil Kennzeichen', s, '<table class="tbl" data-lw-tabstil="gl">'); enthaelt('C16 Tabellenstil Stilblock', s, '<style data-lw-stil="tabstil">');
+  gleich('C16 Tabellenstil Standard = Original', R.tabStil(Q.analysiere(s), tdq(Q.analysiere(s), 0), 'standard').replace(/<style data-lw-stil="tabstil">[^<]*<\/style>/, ''), TB);
+  s = R.ampel(tb, tdq(tb, 0), 'ge'); diff('C16 Ampel', TB, s); enthaelt('C16 Ampel Zeile', s, '<tr data-lw-ampel="ge"><td>Bern</td>'); enthaelt('C16 Ampel Stil', s, '<style data-lw-stil="ampel">');
+  gleich('C16 Ampel falsche Farbe', R.ampel(tb, tdq(tb, 0), 'blau'), { fehler: 'art' });
+
+  /* C17 Block 2 Objekte/Bilder: Lage, Verteilen, gleiche Grösse, Bild ersetzen, Verhältnis, Zuschneiden */
+  var OB = '<!DOCTYPE html><html><head><title>O</title></head><body>\n<div class="k">A</div><div class="k" style="color:red">B</div><div class="k">C</div>\n<img src="x.png" alt="Bild" width="200" style="height:80px">\n</body></html>';
+  var ob = Q.analysiere(OB), dq = function (nr) { return qVon(ob, 'div', nr); }, iq = qVon(ob, 'img', 0);
+  s = R.lage(ob, dq(0), { breite: '6cm', hoehe: '', links: '12', oben: '' }); diff('C17 Lage und Grösse', OB, s, { alt: '', neu: ' style="width:6cm;left:12px;position:relative"' });
+  gleich('C17 Lage: ungültige Zahl', R.lage(ob, dq(0), { breite: 'breit' }), { fehler: 'zahl' });
+  gleich('C17 Länge lesen', [R.laenge('12,5'), R.laenge('3 mm'), R.laenge(''), R.laenge('x')], ['12.5px', '3mm', null, undefined]);
+  s = R.verteilen(ob, [{ q: dq(0), x: 0, y: 0, b: 10, h: 5 }, { q: dq(1), x: 20, y: 0, b: 10, h: 5 }, { q: dq(2), x: 100, y: 0, b: 10, h: 5 }], 'h');
+  diff('C17 waagrecht verteilen', OB, s); enthaelt('C17 verteilen: nur das mittlere rückt (+30px)', s, '<div class="k" style="color:red;left:30px;top:0px;position:relative">B</div>');
+  gleich('C17 verteilen: zwei sind zu wenig', R.verteilen(ob, [{ q: dq(0), x: 0, y: 0, b: 1, h: 1 }, { q: dq(1), x: 5, y: 0, b: 1, h: 1 }], 'h'), { fehler: 'drei' });
+  s = R.verteilen(ob, [{ q: dq(0), x: 0, y: 0, b: 10, h: 10 }, { q: dq(1), x: 0, y: 20, b: 10, h: 10 }, { q: dq(2), x: 0, y: 40, b: 10, h: 10 }], 'v'); gleich('C17 schon gleichmässig = unverändert', s, OB);
+  s = R.gleichGross(ob, { b: 120.5, h: 40 }, [dq(1), dq(2)], 'breite'); diff('C17 gleiche Breite', OB, s); enthaelt('C17 gleiche Breite: Wert', s, '<div class="k" style="color:red;box-sizing:border-box;width:120.5px">B</div><div class="k" style="box-sizing:border-box;width:120.5px">C</div>');
+  var png = 'data:image/png;base64,iVBORw0KGgo=';
+  s = R.bildErsetzen(ob, iq, png); diff('C17 Bild ersetzen', OB, s, { alt: 'x.png', neu: png });
+  gleich('C17 Bild ersetzen: nur Bilddaten', R.bildErsetzen(ob, iq, 'javascript:alert(1)'), { fehler: 'art' });
+  gleich('C17 Bild ersetzen: kein Bild', R.bildErsetzen(ob, dq(0), png), { fehler: 'bild' });
+  s = R.verhaeltnis(ob, iq); diff('C17 Originalverhältnis', OB, s, { alt: '80px', neu: 'auto' });
+  s = R.zuschneiden(ob, iq, { oben: '10', rechts: '0', unten: '5,5', links: '0' }); diff('C17 Zuschneiden', OB, s, { alt: '', neu: ';object-view-box:inset(10% 0% 5.5% 0%)' });
+  gleich('C17 Zuschnitt lesen', R.zuschnittLies(Q.analysiere(s), iq), { oben: 10, rechts: 0, unten: 5.5, links: 0 });
+  gleich('C17 Zuschnitt 0 = Original', R.zuschneiden(Q.analysiere(s), iq, { oben: 0, rechts: 0, unten: 0, links: 0 }), OB);
+  gleich('C17 Zuschneiden zu viel', R.zuschneiden(ob, iq, { oben: 60, rechts: 0, unten: 50, links: 0 }), { fehler: 'prozent' });
+
+  /* C18 Block 2 lesende Prüfungen: Text je Block, Barrierefreiheit der HTML */
+  var PB = '<!DOCTYPE html><html><head><title></title><style>p{x:1}</style></head><body>\n<h1>Titel</h1><h3>Sprung</h3><p>Ein <b>fetter</b> Satz.</p><ul><li>Punkt</li></ul>\n<img src="a.png"><img src="b.png" alt="b.png"><a href="#x"></a>\n<table><tr><td>1</td></tr></table><script>var t="nicht";</script>\n</body></html>';
+  var pb = Q.analysiere(PB);
+  gleich('C18 Text je Block', R.textBloecke(pb).map(function (b) { return b.text; }), ['Titel', 'Sprung', 'Ein fetter Satz.', 'Punkt', '1']);
+  gleich('C18 Barrierefreiheit HTML', R.barrierefreiHtml(pb).map(function (f) { return f.art + ':' + f.text.slice(0, 20); }),
+    ['muss:Der Titel der Seite ', 'muss:Die Sprache der Seit', 'sollte:Überschrift springt ', 'muss:Bild ohne Alternativ', 'sollte:Alternativtext ist e', 'muss:Link ohne lesbaren N', 'sollte:Tabelle ohne Kopfzel']);
+  gleich('C18 saubere Datei: nichts', R.barrierefreiHtml(Q.analysiere('<!DOCTYPE html><html lang="de"><head><title>T</title></head><body><h1>A</h1><h2>B</h2><img src="a.png" alt="Ein Kind"><table><tr><th>K</th></tr></table></body></html>')), []);
   T.fehler = (T.fehler || 0) + fehler0; T.ok = (T.ok || 0) + ok0;
 };
