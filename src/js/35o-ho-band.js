@@ -526,6 +526,10 @@
   R.ANIMATIONEN = ['erscheinen', 'einblenden', 'einfliegen', 'zoomen', 'pulsieren', 'vergroessern'];
   R.AUSGANG = ['ausblenden', 'hinausfliegen'];   // nacht-band (B8): Ausgangs-Effekte wirken nur in der Vorführung beim Verlassen der Seite; ohne Regel in der Datei bleibt der Inhalt sichtbar
   R.hatStil = function (a, art) { return a.el.some(function (n) { return n.tagName === 'style' && attr(n, 'data-lw-stil') === art; }); };
+  R.wahlNachStil = function (a, art, neu, q) {   // Wahl q bleibt auf demselben Element, auch wenn ein neuer Stilblock die Nummern verschiebt; gibt startOffset oder null
+    if (!q || typeof neu !== 'string' || R.hatStil(a, art) || neu.indexOf('data-lw-stil="' + art + '"') < 0) return null;
+    try { var b = Q().analysiere(neu), alt = a.el[q - 1], n = b.el[q]; if (!n || !alt || n.tagName !== alt.tagName) return null; return n.sourceCodeLocation.startOffset; } catch (e) { return null; }
+  };
   R.stilBlock = function (a, art) {   // gibt die Quelle mit dem Block zurück (unverändert, wenn es ihn schon gibt)
     if (R.hatStil(a, art)) return a.src;
     var html = '<style data-lw-stil="' + art + '">' + R.STIL[art] + '</style>';
@@ -1905,8 +1909,7 @@
   /* Stilblock im head verschiebt die Nummern der Elemente danach um 1: Wahl mitnehmen */
   function wahlNachStil(a, art, neu) {   // opt für schreibe: Wahl auf dasselbe Element, auch wenn ein neuer Stilblock die Nummern verschiebt
     var w = O().wahl(); if (!w || !w.q || typeof neu !== 'string') return undefined;
-    var plus = !R.hatStil(a, art) && neu.indexOf('data-lw-stil="' + art + '"') >= 0 ? 1 : 0; if (!plus) return undefined;
-    try { return { waehle: Q().analysiere(neu).el[w.q + plus - 1].sourceCodeLocation.startOffset }; } catch (e) { return undefined; }
+    var st = R.wahlNachStil(a, art, neu, w.q); return st == null ? undefined : { waehle: st };
   }
   B.wahlNachStil = wahlNachStil;
   function mitObjektenStil(titel, art, fn) { return objekte().then(function (z) { if (z.fehler) return schreibe(titel, z); var neu = fn(z.a, z.qs), w = O().wahl(); var plus = !R.istFehler(neu) && !R.hatStil(z.a, art) && typeof neu === 'string' && neu.indexOf('data-lw-stil="' + art + '"') >= 0 ? 1 : 0; var st; if (plus && w && w.q) { try { st = Q().analysiere(neu).el[w.q + plus - 1].sourceCodeLocation.startOffset; } catch (e) { st = null; } } return schreibe(titel, neu, st != null ? { waehle: st } : undefined); }); }

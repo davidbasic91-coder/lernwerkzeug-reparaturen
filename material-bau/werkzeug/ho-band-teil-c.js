@@ -427,6 +427,21 @@ module.exports = function (T) {
   var eh = R.attrs(a, [qZ, qD], R.MARKER.ebene, 'Bilder'), eA = Q.analysiere(eh), el2 = R.loeschen(eA, R.inEbene(eA, 'Bilder'));
   diff('C29 Ebene löschen mit Inhalt', eh, el2); pruefe('C29 Inhalt weg', el2.indexOf('Zwei') < 0 && el2.indexOf('data-lw-ebene') < 0); pruefe('C29 Rest bleibt', el2.indexOf('fettes') > 0);
 
+  /* C30 (A2) Wahl nach neuem Stilblock: bleibt auf demselben Element (Wasserzeichen, Nicht drucken) */
+  (function () {
+    var qS = qVon(a, 'section'), s1 = R.attrsMitStil(a, [qS], 'data-lw-wasserzeichen', 'ENTWURF', 'wasserzeichen');
+    var st = R.wahlNachStil(a, 'wasserzeichen', s1, qS);
+    pruefe('C30 Wasserzeichen: Wahl gefunden', typeof st === 'number');
+    enthaelt('C30 Wasserzeichen: Wahl = dieselbe Seite', s1.slice(st, st + 60), '<section class="page" id="p1"');
+    var b1 = Q.analysiere(s1); pruefe('C30 zweites Mal: kein Versatz', R.wahlNachStil(b1, 'wasserzeichen', R.attrsMitStil(b1, [qVon(b1, 'section')], 'data-lw-wasserzeichen', 'X', 'wasserzeichen'), qVon(b1, 'section')) === null);
+    var s2 = R.attrsMitStil(a, [qH], R.MARKER.nichtDrucken, '', 'druck'), st2 = R.wahlNachStil(a, 'druck', s2, qH);
+    enthaelt('C30 Nicht drucken: Wahl = dieselbe Überschrift', s2.slice(st2, st2 + 20), '<h2 id="t"');
+    var H0 = '<!DOCTYPE html><html><body>\n<p>A</p>\n<section class="page" id="s"><p>B</p></section>\n</body></html>', a0 = Q.analysiere(H0), q0 = qVon(a0, 'section');
+    var s3 = R.attrsMitStil(a0, [q0], 'data-lw-wasserzeichen', 'E', 'wasserzeichen'), st3 = R.wahlNachStil(a0, 'wasserzeichen', s3, q0);
+    enthaelt('C30 ohne head: Wahl = dieselbe Seite', s3.slice(st3, st3 + 30), '<section class="page" id="s"');
+    diff('C30 ohne head', H0, s3);
+  })();
+
   /* C31 Leitung 04.12.: 6 Werkzeug-Befehle laufen im Original-Modus durch (nicht gesperrt); 8 werden gebaut; D7 wartet */
   (function () {
     var c2 = { console: console, document: {}, setTimeout: setTimeout }; c2.window = c2; c2.LW = { ui: {}, an: function () {}, hoQuelle: Q }; vm.createContext(c2);   // UI-Teil mit Attrappen (nur Kennungen, kein Lauf)
