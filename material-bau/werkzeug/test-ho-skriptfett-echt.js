@@ -48,7 +48,7 @@ function httpHol(port, pfad) {
 async function starte(exe) {
   var eigen = !process.env.LW_PROFIL, dir = eigen ? fs.mkdtempSync(path.join(os.tmpdir(), 'lw-skriptfett-')) : process.env.LW_PROFIL, port0 = parseInt(process.env.LW_CDP_PORT || '0', 10) || 0;
   if (!eigen) { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); }
-  var kind = cp.spawn(exe, ['--headless=new', '--remote-debugging-port=' + port0, '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--use-mock-keychain', '--password-store=basic', 'about:blank'], { stdio: 'ignore', detached: true });
+  var kind = cp.spawn(exe, ['--headless=new', '--remote-debugging-port=' + port0, '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--use-mock-keychain', '--password-store=basic'].concat(process.platform === 'linux' && process.getuid && process.getuid() === 0 ? ['--no-sandbox'] : [], ['about:blank']), { stdio: 'ignore', detached: true });
   var ws = null;
   function zu() { try { if (ws) ws.close(); } catch (e) { /* egal */ } try { process.kill(-kind.pid, 'SIGKILL'); } catch (e) { try { kind.kill('SIGKILL'); } catch (e2) { /* weg */ } } if (eigen) try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* egal */ } }
   process.on('exit', zu);
@@ -83,10 +83,13 @@ async function lauf() {
   var a = Q.analysiere(SRC), praefix = 'qtest01', ATTR = 'data-lw-q-' + praefix;
   var html = B.einsetzen(Q.stempel(a, praefix), { nonce: 'n0nce123abcdef', praefix: praefix });
   async function klick(x, y, n) { await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x, y: y }); for (var i = 1; i <= n; i++) { await cdp('Input.dispatchMouseEvent', { type: 'mousePressed', x: x, y: y, button: 'left', clickCount: i }); await cdp('Input.dispatchMouseEvent', { type: 'mouseReleased', x: x, y: y, button: 'left', clickCount: i }); } }
+  /* Markieren von x0 bis x1: Klick an den Anfang (Schreibmarke), dann die Markierung über die Auswahl-Schnittstelle von der Stelle bei x0 bis zur Stelle bei x1 setzen (caretRangeFromPoint). Ein Ziehen mit der Maus
+     per CDP und Umschalt+Pfeil bilden in headless Chrome keine Markierung (gemessen: leer, auch mit dem Stand 37cfcf0); die Brücke meldet die Markierung über selectionchange, wie bei jeder Markierung. */
   async function ziehe(x0, x1, y) {
-    await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x0, y: y }); await cdp('Input.dispatchMouseEvent', { type: 'mousePressed', x: x0, y: y, button: 'left', clickCount: 1 });
-    for (var k = 1; k <= 5; k++) await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x0 + (x1 - x0) * k / 5, y: y, buttons: 1 });
-    await cdp('Input.dispatchMouseEvent', { type: 'mouseReleased', x: x1, y: y, button: 'left', clickCount: 1 });
+    await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x0, y: y }); await cdp('Input.dispatchMouseEvent', { type: 'mousePressed', x: x0, y: y, button: 'left', buttons: 1, clickCount: 1 });
+    await cdp('Input.dispatchMouseEvent', { type: 'mouseReleased', x: x0, y: y, button: 'left', buttons: 0, clickCount: 1 }); await schlafe(150);
+    await aus('(function(){var a=document.caretRangeFromPoint(' + x0 + ',' + y + '),b=document.caretRangeFromPoint(' + x1 + ',' + y + ');if(a&&b)getSelection().setBaseAndExtent(a.startContainer,a.startOffset,b.startContainer,b.startOffset);return true})()');
+    await schlafe(150);
   }
   async function laden(quelle) {
     await cdp('Page.navigate', { url: 'data:text/html;charset=utf-8,' + encodeURIComponent(quelle || html) });

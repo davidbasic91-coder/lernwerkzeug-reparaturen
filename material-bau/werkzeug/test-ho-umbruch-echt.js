@@ -2,7 +2,7 @@
    Aufruf: node material-bau/werkzeug/test-ho-umbruch-echt.js
    Kein playwright, keine npm-Pakete: nur Node-Bordmittel (child_process, fs, os, path, http, globales WebSocket; Node 22). Der Browser wird per Pfad gesucht
    (LW_CHROME, dann macOS-Chrome, macOS-Chromium, /opt/pw-browsers/chromium-STERN/chrome-linux64/chrome, dann google-chrome, chromium, chromium-browser im PATH;
-   LW_CHROME_NUR=1: nur LW_CHROME zulassen), mit --headless=new und --remote-debugging-port=0 gestartet und über das Chrome DevTools Protocol (CDP, WebSocket) gesteuert.
+   LW_CHROME_NUR=1: nur LW_CHROME zulassen), mit --headless=new und einem freien festen --remote-debugging-port gestartet (Port über /json/version abgefragt) und über das Chrome DevTools Protocol (CDP, WebSocket) gesteuert.
    Kein Browser oder Start gescheitert: «ROT: nicht gemessen – …», Exitcode 1 (nie grün ohne Messung).
 
    Messkette je Probe und Runde, so wie Craft (Zweig origin/craft-ho-stand1, 35c/35d) es tut:
@@ -143,6 +143,7 @@ function httpHol(port, methode, pfad) {
   });
 }
 /* Startet Chrome, verbindet, liefert {seite, schliesse}. Wirft Error mit Grund, wenn der Start scheitert. */
+function freierPort() { return new Promise(function (res, rej) { var sv = require('net').createServer(); sv.on('error', rej); sv.listen(0, '127.0.0.1', function () { var p = sv.address().port; sv.close(function () { res(p); }); }); }); }
 async function starteBrowser(exe) {
   var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lw-umbruch-chrome-')), kind = null, ws = null, fertig = false;
   function raeume() {
@@ -153,7 +154,8 @@ async function starteBrowser(exe) {
   }
   process.on('exit', raeume);
   try {
-    var args = ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--use-mock-keychain', '--password-store=basic'];
+    var frei = await freierPort();   // nacht-ls107b: freier fester Port statt 0: Chrome schreibt DevToolsActivePort nicht überall (Mac); der Port wird über /json/version abgefragt
+    var args = ['--headless=new', '--remote-debugging-port=' + frei, '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--use-mock-keychain', '--password-store=basic'];
     if (process.platform === 'linux' && process.getuid && process.getuid() === 0) args.push('--no-sandbox');
     args.push('about:blank');
     var ende = null, fehlerStart = null;
@@ -163,9 +165,10 @@ async function starteBrowser(exe) {
     var port = 0, t1 = Date.now();
     while (!port) {
       if (fehlerStart || ende) throw new Error(fehlerStart || ende + ' vor DevToolsActivePort');
-      if (Date.now() - t1 > 20000) throw new Error('DevToolsActivePort nach 20 s nicht da');
+      if (Date.now() - t1 > 60000) throw new Error('Chrome meldet sich nach 60 s nicht (weder DevToolsActivePort noch /json/version auf Port ' + frei + ')');
       try { port = parseInt(fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0], 10) || 0; } catch (e) { /* noch nicht da */ }
-      if (!port) await schlafe(25);
+      if (!port) { try { await httpHol(frei, 'GET', '/json/version'); port = frei; } catch (e) { /* noch nicht da */ } }
+      if (!port) await schlafe(100);
     }
     var info; try { info = JSON.parse(await httpHol(port, 'PUT', '/json/new?about:blank')); } catch (e) { info = null; }
     if (!info || !info.webSocketDebuggerUrl) {
