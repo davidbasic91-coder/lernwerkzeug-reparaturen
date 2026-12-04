@@ -204,7 +204,7 @@
   };
   /* nacht-skriptfett: ganzes Element, das das Skript der Datei erzeugt hat (kein Stempel in der Quelle): Fett/Kursiv/Unterstrichen als Stilregel im <style data-lw-erzstil> der Datei, mit dem
      Selektor des Elements (Kette von Tag-Namen ab der nächsten Id). Das Skript wird nicht angefasst; was es beim Laden aufbaut, bekommt die Regel. Ein zweites Mal entfernt sie wieder (Schalter). */
-  var ERZSTIL = { fett: ['font-weight', '700'], kursiv: ['font-style', 'italic'], unterstrichen: ['text-decoration', 'underline'], durchgestrichen: ['text-decoration', 'line-through'] };
+  var ERZSTIL = { fett: ['font-weight', '700'], kursiv: ['font-style', 'italic'], unterstrichen: ['text-decoration', 'underline'], durchgestrichen: ['text-decoration', 'line-through'], hoch: ['vertical-align', 'super'], tief: ['vertical-align', 'sub'] };   // abc-C1 Nr. 3: hoch/tief = vertical-align + kleinere Schrift (wie sup/sub), beide schliessen sich aus
   function erzRegeln(text) { return String(text).split('\n').map(function (z) { return z.trim(); }).filter(Boolean).map(function (z) { var m = /^(.*?)\{(.*)\}$/.exec(z); return m ? { sel: m[1].trim(), dekl: m[2].split(';').map(function (d) { return d.trim(); }).filter(Boolean) } : null; }).filter(Boolean); }
   function erzText(regeln) { return regeln.filter(function (r) { return r.dekl.length; }).map(function (r) { return r.sel + '{' + r.dekl.join(';') + '}'; }).join('\n'); }
   R.stilErz = function (a, st, art, bez) {
@@ -215,6 +215,13 @@
     if (bl) { var ro = Q().rohtext(a, bl); if (ro.fehler) return fehl('aufbau'); tx = ro.text; }
     var regeln = erzRegeln(tx), reg = regeln.filter(function (x) { return x.sel === st.sel; })[0];
     function tokens(d) { return d ? d.replace(/\s*!important\s*$/, '').split(/\s+/).filter(Boolean) : []; }
+    if (art === 'hoch' || art === 'tief') {   // ein Wert für vertical-align: gleicher Wert = ausschalten, anderer = ersetzen
+      if (!reg) { reg = { sel: st.sel, dekl: [] }; regeln.push(reg); }
+      var vI = reg.dekl.findIndex(function (d) { return d.slice(0, d.indexOf(':')).trim() === 'vertical-align'; });
+      var fI = reg.dekl.findIndex(function (d) { return d.slice(0, d.indexOf(':')).trim() === 'font-size'; });
+      if (vI >= 0 && tokens(reg.dekl[vI].slice(reg.dekl[vI].indexOf(':') + 1)).indexOf(wert) >= 0) reg.dekl = reg.dekl.filter(function (d, k) { return k !== vI && k !== fI; });
+      else { var vd = 'vertical-align:' + wert + '!important'; if (vI >= 0) reg.dekl[vI] = vd; else reg.dekl.push(vd); if (fI < 0) reg.dekl.push('font-size:smaller!important'); }
+    } else {
     var dIdx = reg ? reg.dekl.findIndex(function (d) { return d.slice(0, d.indexOf(':')).trim() === prop; }) : -1;
     if (reg && dIdx >= 0) {
       var ist = tokens(reg.dekl[dIdx].slice(reg.dekl[dIdx].indexOf(':') + 1)), hat = ist.indexOf(wert) >= 0;
@@ -222,6 +229,7 @@
       if (ist.length) reg.dekl[dIdx] = prop + ':' + ist.join(' ') + '!important'; else reg.dekl.splice(dIdx, 1);
     } else if (reg) reg.dekl.push(prop + ':' + wert + '!important');
     else regeln.push({ sel: st.sel, dekl: [prop + ':' + wert + '!important'] });
+    }
     var neuTx = erzText(regeln);
     if (bl) {
       var ro2 = Q().rohtext(a, bl);

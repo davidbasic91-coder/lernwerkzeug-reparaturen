@@ -1,0 +1,66 @@
+/* test-ho-abc-welle3.js: Reparaturen C1/C2/C3 (Zweig pruef/reparatur-1): ein Knopf wirkt wie beschriftet ODER lehnt mit wahrem Grund ab; Rückgängig = Original-Bytes.
+   Reine Logik mit Attrappen (wie test-ho-abc-welle1.js). Aufruf: node material-bau/werkzeug/test-ho-abc-welle3.js (Exit 1 bei Fehler) */
+'use strict';
+var fs = require('fs'), vm = require('vm'), path = require('path'), crypto = require('crypto');
+var P = path.resolve(__dirname, '..', '..'), fehler = 0, ok = 0;
+function pruefe(n, b) { if (b) ok++; else { fehler++; console.log('FEHLER: ' + n); } }
+function gleich(n, a, b) { var x = JSON.stringify(a), y = JSON.stringify(b); pruefe(n + (x === y ? '' : '\n ist:  ' + x + '\n soll: ' + y), x === y); }
+function sha(s) { return crypto.createHash('sha256').update(s, 'utf8').digest('hex'); }
+function lesen(f) { return fs.readFileSync(path.join(P, 'src', 'js', f + '.js'), 'utf8'); }
+
+function umgebung() {
+  var ctx = { console: console, TextEncoder: TextEncoder, Date: Date, Math: Math, JSON: JSON, WeakMap: WeakMap, WeakSet: WeakSet, Promise: Promise, setTimeout: function () { return 0; }, clearTimeout: function () {}, document: {} }; ctx.window = ctx; vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(P, 'lib-neu', 'parse5.js'), 'utf8'), ctx);
+  var S = { toasts: [], menus: [], dialoge: [], eingaben: [], eingabeAntwort: null, src: '', a: null, wq: 0, auswahl: null, verlauf: [], medien: {} };
+  function el(t, a, k) { var o = { t: t, a: a, k: k, kinder: [], appendChild: function (c) { o.kinder.push(c); return c; } }; return o; }
+  ctx.LW = {
+    ui: { el: el, knopf: function (t) { return { knopf: t }; }, toast: function (t) { S.toasts.push(t); }, menu: function (x, y, e, o) { S.menus.push({ eintraege: e, titel: o && o.titel }); },
+      dialog: function (o) { S.dialoge.push(o); return o; }, eingabe: function (titel, label, wert, jaText, opt) { S.eingaben.push({ titel: titel, label: label, wert: wert, opt: opt }); return Promise.resolve(S.eingabeAntwort); } },
+    an: function () {}
+  };
+  ['35b-ho-quelle', '35c-ho-bruecke', '35q-ho-erzeugt', '35k-ho-einfuegen', '35o-ho-band'].forEach(function (f) { vm.runInContext(lesen(f), ctx, { filename: f }); });
+  var LW = ctx.LW;
+  LW.hoOriginal = {
+    offen: function () { return { titel: 'T' }; }, analyse: function () { return S.a; }, quelle: function () { return S.src; }, fehlerText: function () { return 'Fehler'; },
+    wahl: function () { return S.wq ? { q: S.wq } : null; }, holeAuswahl: function () { return Promise.resolve(S.auswahl ? JSON.parse(JSON.stringify(S.auswahl)) : null); },
+    aendere: function (t, neu) { S.verlauf.push(S.src); S.src = neu; S.a = LW.hoQuelle.analysiere(neu); return true; }, sende: function () {}, waehle: function () {},
+    verlaufListe: function () { return { rueck: ['Schritt A'], vor: [] }; }, springe: function () { return Promise.resolve(); }
+  };
+  S.laden = function (html) { S.src = html; S.a = LW.hoQuelle.analysiere(html); S.verlauf = []; S.wq = 0; S.auswahl = null; S.toasts.length = 0; S.menus.length = 0; S.dialoge.length = 0; S.eingaben.length = 0; };
+  S.rueck = function () { if (S.verlauf.length) { S.src = S.verlauf.pop(); S.a = LW.hoQuelle.analysiere(S.src); } };
+  S.LW = LW; S.ctx = ctx;
+  return S;
+}
+function qId(S, id) { var a = S.a; for (var i = 0; i < a.el.length; i++) if (S.LW.hoBand.rein.attr(a, i + 1, 'id') === id) return i + 1; return 0; }
+function waehle(S, id) { S.wq = qId(S, id); S.auswahl = null; S.LW.hoBand.sel = null; }
+function textwahl(S, id) {   // Markierung «ganzer Text» im ersten Textknoten des Elements
+  var q = qId(S, id), tk = S.LW.hoQuelle.textknoten(S.a, q);
+  S.wq = q; S.auswahl = { art: 'auswahl', q: q, i0: 0, o0: 0, i1: 0, o1: tk[0].wert.length, anzahl: tk.length, texte: [tk[0].wert], herk: [tk[0].g], hoff: [0] };
+  S.LW.hoBand.sel = S.auswahl;
+}
+function warte(ms) { return new Promise(function (f) { setTimeout(f, ms); }); }
+function tu(S, id, arg) {   // Antwort des Befehls; hängt er (Dialog, der nie antwortet), nach 40 ms «HAENGT»
+  var r; try { r = S.LW.hoBand.fuehre(id, arg); } catch (e) { return Promise.resolve('AUSNAHME'); }
+  return Promise.race([Promise.resolve(r).then(function (x) { return x; }, function () { return 'AUSNAHME'; }), warte(40).then(function () { return 'HAENGT'; })]);
+}
+
+var S = umgebung(), B = S.LW.hoBand, R = B.rein, Q = S.LW.hoQuelle;
+function rein(h) { S.laden(h); }
+
+(async function () {
+  /* ===== C1 Nr. 3: hoch/tief auf ein ganzes vom Skript erzeugtes Element ===== */
+  var SC = '<!DOCTYPE html><html><head><title>t</title></head><body><div id="app"></div><script>document.getElementById("app").appendChild(h("p",{},"Eins"));</script></body></html>', ELS = { sel: '#app > p:nth-of-type(1)', tag: 'p' };
+  function undo(alt, neu) { return Q.wendePatch(neu, Q.patch(alt, neu), true); }
+  var h1 = R.stilErz(Q.analysiere(SC), ELS, 'hoch', 'Hochgestellt');
+  pruefe('N3 hoch am Skript-Element: Regel vertical-align:super + kleinere Schrift (ist: ' + JSON.stringify(h1) + ')', typeof h1 === 'string' && /#app > p:nth-of-type\(1\)\{vertical-align:super!important;font-size:smaller!important\}/.test(h1));
+  pruefe('N3 hoch: Rückgängig = Original-Bytes', typeof h1 === 'string' && sha(undo(SC, h1)) === sha(SC));
+  var h2 = typeof h1 === 'string' ? R.stilErz(Q.analysiere(h1), ELS, 'tief', 'Tiefgestellt') : null;
+  pruefe('N3 danach tief: ersetzt hoch (schliessen sich aus), keine zwei vertical-align', typeof h2 === 'string' && h2.indexOf('vertical-align:sub!important') > 0 && h2.indexOf('super') < 0 && (h2.match(/vertical-align/g) || []).length === 1);
+  var h3 = typeof h2 === 'string' ? R.stilErz(Q.analysiere(h2), ELS, 'tief', 'Tiefgestellt') : null;
+  pruefe('N3 tief nochmals: Schalter aus, Datei = Original (Byte für Byte)', h3 === SC);
+  var h4 = R.stilErz(Q.analysiere(SC), ELS, 'fett', 'Fett'), h5 = typeof h4 === 'string' ? R.stilErz(Q.analysiere(h4), ELS, 'hoch', 'Hochgestellt') : null, h6 = typeof h5 === 'string' ? R.stilErz(Q.analysiere(h5), ELS, 'hoch', 'Hochgestellt') : null;
+  pruefe('N3 hoch neben Fett: Fett bleibt, hoch weg beim zweiten Mal', typeof h5 === 'string' && h5.indexOf('font-weight:700') > 0 && h5.indexOf('vertical-align:super') > 0 && typeof h6 === 'string' && h6.indexOf('font-weight:700') > 0 && h6.indexOf('vertical-align') < 0 && h6.indexOf('font-size') < 0);
+//@@ENDE@@
+  console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
+  process.exit(fehler ? 1 : 0);
+})().catch(function (e) { console.log('AUSNAHME im Test: ' + (e && e.stack || e)); process.exit(1); });

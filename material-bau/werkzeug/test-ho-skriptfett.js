@@ -147,7 +147,7 @@ pruefe('E5 zweites Element: eigene Regel in demselben Block', typeof e5 === 'str
 var e6 = R.stilErz(Q.analysiere(e5), { sel: '#app > p:nth-of-type(3)', tag: 'p' }, 'durchgestrichen', 'Durchgestrichen');
 pruefe('E6 Unterstrichen und Durchgestrichen zusammen: text-decoration mit beiden Werten', typeof e6 === 'string' && e6.indexOf('text-decoration:underline line-through!important') > 0);
 gleich('E7 Selektor mit { oder Anführungszeichen: abgelehnt', [R.stilErz(aC, { sel: 'p{color:red}', tag: 'p' }, 'fett', 'Fett'), R.stilErz(aC, { sel: 'p"x', tag: 'p' }, 'fett', 'Fett')], [{ fehler: 'skript' }, { fehler: 'skript' }]);
-gleich('E8 Tiefgestellt geht am ganzen Element nicht (kein Stil dafür): Hinweis statt Änderung', R.stilErz(aC, ST, 'tief', 'Tiefgestellt'), { fehler: 'art' });
+gleich('E8 Marker (kein Stil dafür) geht am ganzen Element nicht: Hinweis statt Änderung', R.stilErz(aC, ST, 'marker', 'Marker'), { fehler: 'art' });
 
 /* ================= Teil F: Brücke prüft die neuen Angaben ================= */
 var okQ = 5;
