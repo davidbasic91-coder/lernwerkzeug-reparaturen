@@ -1,0 +1,340 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/lernbegleiter-ls107.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/dl/lernbegleiter-ls107-vorher",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/profil/9900",
+  "schritte": [
+   {
+    "art": "wort",
+    "wort": "Verstehen"
+   },
+   {
+    "art": "eval",
+    "js": "LW.hoOriginal.holeAuswahl().then(m=>({m:JSON.stringify(m).slice(0,600),wahl:JSON.stringify(LW.hoOriginal.wahl()).slice(0,300),sel:JSON.stringify(LW.hoBand.sel).slice(0,300),mehr:LW.hoBand.mehr.length}))"
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "klick",
+    "befehl": "liste.nummer"
+   },
+   {
+    "art": "wort",
+    "wort": "Verstehen"
+   },
+   {
+    "art": "reiter",
+    "name": "Layout"
+   },
+   {
+    "art": "klick",
+    "befehl": "absatz.abschnitt"
+   },
+   {
+    "art": "wort",
+    "wort": "Verstehen"
+   },
+   {
+    "art": "reiter",
+    "name": "Layout"
+   },
+   {
+    "art": "klick",
+    "befehl": "absatz.zusammenhalten"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:02:39.042Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 102,
+    "pickerAufrufe": 1,
+    "bereitMs": 358
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "wort",
+   "wort": "Verstehen",
+   "r1": {
+    "ok": true,
+    "eltern": "<a data-lw-q-qk8nrryj=\"22\" href=\"#verstehen\" data-v=\"verstehen\">Verstehen</a>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<a data-lw-q-qk8nrryj=\"22\" href=\"#verstehen\" data-v=\"verstehen\">Verstehen</a>"
+   },
+   "auswahl": "Verstehen",
+   "ce": true
+  },
+  {
+   "schritt": "eval",
+   "js": "LW.hoOriginal.holeAuswahl().then(m=>({m:JSON.stringify(m).slice(0,600),wahl:JSON.stringify(LW.hoOriginal.wahl()).slice(0,300),sel:JSON.stringify(LW.hoBand.sel).slice(0,300),mehr:LW.hoBand.mehr.length}",
+   "wert": {
+    "m": "{\"art\":\"auswahl\",\"q\":22,\"i0\":0,\"o0\":0,\"i1\":0,\"o1\":9,\"anzahl\":1,\"texte\":[\"Verstehen\"],\"ausrichtung\":\"start\",\"antwort\":true,\"schrift\":\"Inter\",\"groesse\":9,\"formate\":\"a\",\"stelle\":false,\"herk\":[18],\"hoff\":[0]}",
+    "wahl": "{\"art\":\"wahl\",\"q\":22,\"tag\":\"a\",\"text\":\"Verstehen\",\"anzahl\":1,\"kette\":[1,6,14,15,18,21,22],\"rechteck\":{\"x\":848.34375,\"y\":0,\"b\":72.4375,\"h\":44}}",
+    "sel": "{\"art\":\"auswahl\",\"q\":22,\"i0\":0,\"o0\":0,\"i1\":0,\"o1\":9,\"anzahl\":1,\"texte\":[\"Verstehen\"],\"ausrichtung\":\"start\",\"antwort\":true,\"schrift\":\"Inter\",\"groesse\":9,\"formate\":\"a\",\"stelle\":false,\"herk\":[18],\"hoff\":[0]}",
+    "mehr": 0
+   }
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "liste.nummer",
+   "info": {
+    "label": "Nummerierung",
+    "disabled": null,
+    "titel": "Nummerierung (Pfeil: Zahlenformat, Neu beginnen, Liste bearbeiten)"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Nummerierung"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Nummerierung"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Nummerierung"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": true,
+   "quelleGleichOriginal": false,
+   "konsolenFehler": []
+  },
+  {
+   "schritt": "wort",
+   "wort": "Verstehen",
+   "r1": {
+    "ok": false,
+    "grund": "verdeckt"
+   },
+   "r2": {
+    "ok": false,
+    "grund": "verdeckt"
+   },
+   "auswahl": "Verstehen",
+   "ce": false
+  },
+  {
+   "schritt": "reiter",
+   "name": "Layout",
+   "id": "layout"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "absatz.abschnitt",
+   "info": {
+    "label": "Abschnitt",
+    "disabled": null,
+    "titel": "Abschnittsumbruch davor (neuer Abschnitt im Textfluss)"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 2,
+       "vor": 0,
+       "letzter": "Abschnittsumbruch"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 2,
+       "vor": 0,
+       "letzter": "Abschnittsumbruch"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 2,
+       "vor": 0,
+       "letzter": "Abschnittsumbruch"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": true,
+   "quelleGleichOriginal": false,
+   "konsolenFehler": []
+  },
+  {
+   "schritt": "wort",
+   "wort": "Verstehen",
+   "r1": {
+    "ok": false,
+    "grund": "verdeckt"
+   },
+   "r2": {
+    "ok": false,
+    "grund": "verdeckt"
+   },
+   "auswahl": "Verstehen",
+   "ce": false
+  },
+  {
+   "schritt": "reiter",
+   "name": "Layout",
+   "id": "layout"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "absatz.zusammenhalten",
+   "info": {
+    "label": "Nicht vom nächsten Absatz trennen",
+    "disabled": null,
+    "titel": "Nicht vom nächsten Absatz trennen"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 3,
+       "vor": 0,
+       "letzter": "Absätze zusammenhalten"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 3,
+       "vor": 0,
+       "letzter": "Absätze zusammenhalten"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 3,
+       "vor": 0,
+       "letzter": "Absätze zusammenhalten"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": true,
+   "quelleGleichOriginal": false,
+   "konsolenFehler": []
+  }
+ ],
+ "shaOriginal": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "ende": "2026-12-04T13:03:08.205Z",
+ "konsolenFehler": []
+}

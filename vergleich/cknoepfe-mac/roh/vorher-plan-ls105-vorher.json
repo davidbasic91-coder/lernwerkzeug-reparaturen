@@ -1,0 +1,14 @@
+{"datei":"/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/ls105.html","url":"http://127.0.0.1:9901/b-cknoepfe/neu/index.html","chromePort":9900,
+"dl":"/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/dl/ls105-vorher","profil":"/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/profil/9900",
+"schritte":[
+ {"art":"reiter","name":"Start"},{"art":"wort","wort":"ermöglichen"},{"art":"reiter","name":"Start"},
+ {"art":"klick","befehl":"text.format-weg"},
+ {"art":"wort","wort":"ermöglichen"},{"art":"reiter","name":"Start"},{"art":"klick","befehl":"W11","proben":[300,1500,4000]},{"art":"escape"},
+ {"art":"wort","wort":"ermöglichen"},{"art":"reiter","name":"Einfügen"},{"art":"klick","befehl":"einfuegen.panel","name":"Bilder","gruppe":"illustrationen"},
+ {"art":"escape"},
+ {"art":"wort","wort":"ermöglichen"},{"art":"reiter","name":"Überprüfen"},{"art":"klick","befehl":"stilsuche.zeigen","proben":[300,1500,4000,10000,20000]},{"art":"escape"},
+ {"art":"wort","wort":"ermöglichen"},{"art":"reiter","name":"Überprüfen"},{"art":"klick","befehl":"W14"},{"art":"escape"},
+ {"art":"wort","wort":"ermöglichen"},{"art":"reiter","name":"Ansicht"},{"art":"klick","befehl":"zoom.100"},
+ {"art":"klick","befehl":"zoom.einpassen","proben":[300,1500]},
+ {"art":"eval","js":"(()=>{const h=LW.hoOriginal.huelle(),b=h.querySelector('.lw-ho-buehne'),f=h.querySelector('.lw-ho-buehne iframe');const d=f.contentDocument;return {buehneW:b.clientWidth,iframeW:f.clientWidth,docScrollW:d.documentElement.scrollWidth,bodyKinder:[...d.body.children].slice(0,5).map(e=>e.tagName+'.'+e.className+':'+Math.round(e.getBoundingClientRect().width))}})()"}
+]}

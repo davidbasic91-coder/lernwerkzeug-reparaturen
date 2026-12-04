@@ -1,0 +1,248 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/ls208.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls208-g4",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/mac-ls208-g4",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 4 Einpassen\""
+   },
+   {
+    "art": "reiter",
+    "name": "Ansicht"
+   },
+   {
+    "art": "klick",
+    "befehl": "zoom.100",
+    "proben": [
+     300,
+     1500
+    ]
+   },
+   {
+    "art": "klick",
+    "befehl": "zoom.einpassen",
+    "proben": [
+     300,
+     1500
+    ]
+   },
+   {
+    "art": "eval",
+    "js": "(()=>{const h=LW.hoOriginal.huelle(),b=h.querySelector('.lw-ho-buehne'),f=h.querySelector('.lw-ho-buehne iframe');return {buehneBreite:b.clientWidth,iframeZoom:f.style.zoom,iframeBreite:f.offsetWidth,contentDocument:f.contentDocument===null?'null':'da'}})()"
+   },
+   {
+    "art": "fev",
+    "js": "(()=>{const p=document.querySelector('section.page,div.page');return {seiteBreite:p?p.offsetWidth:null,bodyBreite:document.body.offsetWidth}})()"
+   },
+   {
+    "art": "bild",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls208-4-einpassen.png"
+   },
+   {
+    "art": "klick",
+    "befehl": "zoom.100",
+    "proben": [
+     300
+    ]
+   }
+  ]
+ },
+ "start": "2026-12-04T13:43:12.352Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 103,
+    "pickerAufrufe": 1,
+    "bereitMs": 409
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 4 Einpassen\"",
+   "wert": "=== 4 Einpassen"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Ansicht",
+   "id": "ansicht"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "zoom.100",
+   "info": {
+    "label": "Zoom 100 %",
+    "disabled": null,
+    "titel": "Zoom 100 %"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "103ms Zoom 100 %"
+     ],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "103ms Zoom 100 %"
+     ],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "klick",
+   "befehl": "zoom.einpassen",
+   "info": {
+    "label": "Einpassen",
+    "disabled": null,
+    "titel": "Einpassen"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "1.87",
+      "bZoom": 1.87,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "101ms Einpassen (Seitenbreite): Zoom 187 %"
+     ],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "1.87",
+      "bZoom": 1.87,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "101ms Einpassen (Seitenbreite): Zoom 187 %"
+     ],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "eval",
+   "js": "(()=>{const h=LW.hoOriginal.huelle(),b=h.querySelector('.lw-ho-buehne'),f=h.querySelector('.lw-ho-buehne iframe');return {buehneBreite:b.clientWidth,iframeZoom:f.style.zoom,iframeBreite:f.offsetWidth,",
+   "wert": {
+    "buehneBreite": 1508,
+    "iframeZoom": "1.87",
+    "iframeBreite": 806,
+    "contentDocument": "null"
+   }
+  },
+  {
+   "schritt": "fev",
+   "js": "(()=>{const p=document.querySelector('section.page,div.page');return {seiteBreite:p?p.offsetWidth:null,bodyBreite:document.body.offsetWidth}})()",
+   "wert": {
+    "seiteBreite": 794,
+    "bodyBreite": 830
+   }
+  },
+  {
+   "schritt": "bild",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls208-4-einpassen.png"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "zoom.100",
+   "info": {
+    "label": "Zoom 100 %",
+    "disabled": null,
+    "titel": "Zoom 100 %"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "144ms Zoom 100 %"
+     ],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "neueKonsolenFehler": []
+  }
+ ],
+ "shaOriginal": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+ "ende": "2026-12-04T13:43:26.525Z",
+ "konsolenFehler": []
+}

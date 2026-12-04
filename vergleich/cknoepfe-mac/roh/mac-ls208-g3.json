@@ -1,0 +1,433 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/ls208.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls208-g3",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/mac-ls208-g3",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 3 Suchen\""
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "klick",
+    "befehl": "W11",
+    "proben": [
+     300,
+     1500
+    ]
+   },
+   {
+    "art": "feld",
+    "sel": "section[aria-label=\"Suchen und ersetzen\"] input[type=search]",
+    "text": "Beispiel"
+   },
+   {
+    "art": "knopfText",
+    "text": "Suchen",
+    "in": "section[aria-label=\"Suchen und ersetzen\"]",
+    "proben": [
+     300,
+     1500,
+     3000
+    ]
+   },
+   {
+    "art": "fev",
+    "js": "(()=>{const h=CSS.highlights;const g=n=>h.get(n)?h.get(n).size:0;return {alle:g('lw-suche-ho'),aktiv:g('lw-suche-aktiv-ho'),namen:[...h.keys()]}})()"
+   },
+   {
+    "art": "bild",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls208-3-suche-treffer.png"
+   },
+   {
+    "art": "feld",
+    "sel": "section[aria-label=\"Suchen und ersetzen\"] input[type=text]",
+    "text": "Exempel"
+   },
+   {
+    "art": "knopfText",
+    "text": "Alle ersetzen",
+    "in": "section[aria-label=\"Suchen und ersetzen\"]",
+    "proben": [
+     300,
+     1500,
+     4000
+    ]
+   },
+   {
+    "art": "fev",
+    "js": "(()=>{const h=CSS.highlights;const g=n=>h.get(n)?h.get(n).size:0;return {alle:g('lw-suche-ho'),aktiv:g('lw-suche-aktiv-ho'),namen:[...h.keys()]}})()"
+   },
+   {
+    "art": "download",
+    "name": "such-nach"
+   },
+   {
+    "art": "oeffneTab",
+    "url": "@dl",
+    "js": "({exempel:(document.body.innerText.match(/Exempel/g)||[]).length,beispiel:(document.body.innerText.match(/Beispiel/g)||[]).length})"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "rueck",
+    "max": 20
+   },
+   {
+    "art": "download",
+    "name": "such-rueck"
+   },
+   {
+    "art": "knopfText",
+    "text": "Schliessen",
+    "in": "section[aria-label=\"Suchen und ersetzen\"]"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:42:27.935Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 103,
+    "pickerAufrufe": 1,
+    "bereitMs": 436
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 3 Suchen\"",
+   "wert": "=== 3 Suchen"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "W11",
+   "info": {
+    "label": "Suchen",
+    "disabled": null,
+    "titel": "Suchen und Ersetzen (⌘F) (⌘F)"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": true,
+      "suchfeldFokus": true,
+      "suchspalte": "Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf Auswahl Hinweise Suchen und ersetzen Suchen Ersetzen durch Bereich nur sichtbarer Text auch Attribute auch CSS",
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": true,
+      "suchfeldFokus": true,
+      "suchspalte": "Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf Auswahl Hinweise Suchen und ersetzen Suchen Ersetzen durch Bereich nur sichtbarer Text auch Attribute auch CSS",
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "feld",
+   "sel": "section[aria-label=\"Suchen und ersetzen\"] input[type=search]",
+   "text": "Beispiel",
+   "wert": "Beispiel",
+   "fokus": true
+  },
+  {
+   "schritt": "knopfText",
+   "text": "Suchen",
+   "in": "section[aria-label=\"Suchen und ersetzen\"]",
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": true,
+      "suchfeldFokus": true,
+      "suchspalte": "Gewählt: html › body › section#karte.page › div.map › div.part › div.lz › span Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf Auswahl Hinweise Suchen und ers",
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": []
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": true,
+      "suchfeldFokus": true,
+      "suchspalte": "Gewählt: html › body › section#karte.page › div.map › div.part › div.lz › span Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf Auswahl Hinweise Suchen und ers",
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": []
+    },
+    {
+     "ms": 3000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": true,
+      "suchfeldFokus": true,
+      "suchspalte": "Gewählt: html › body › section#karte.page › div.map › div.part › div.lz › span Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf Auswahl Hinweise Suchen und ers",
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": []
+    }
+   ],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "fev",
+   "js": "(()=>{const h=CSS.highlights;const g=n=>h.get(n)?h.get(n).size:0;return {alle:g('lw-suche-ho'),aktiv:g('lw-suche-aktiv-ho'),namen:[...h.keys()]}})()",
+   "wert": {
+    "alle": 0,
+    "aktiv": 0,
+    "namen": []
+   }
+  },
+  {
+   "schritt": "bild",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls208-3-suche-treffer.png"
+  },
+  {
+   "schritt": "feld",
+   "sel": "section[aria-label=\"Suchen und ersetzen\"] input[type=text]",
+   "text": "Exempel",
+   "wert": "Exempel",
+   "fokus": true
+  },
+  {
+   "schritt": "knopfText",
+   "text": "Alle ersetzen",
+   "in": "section[aria-label=\"Suchen und ersetzen\"]",
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": true,
+      "suchfeldFokus": true,
+      "suchspalte": "Gewählt: html › body › section#karte.page › div.map › div.part › div.lz › span Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf Auswahl Hinweise Suchen und ers",
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Alle ersetzen (14)"
+      }
+     },
+     "toasts": [
+      "244ms 14 ersetzt."
+     ]
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": true,
+      "suchfeldFokus": true,
+      "suchspalte": "Gewählt: html › body › section#karte.page › div.map › div.part › div.lz › span Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf Auswahl Hinweise Suchen und ers",
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Alle ersetzen (14)"
+      }
+     },
+     "toasts": [
+      "244ms 14 ersetzt."
+     ]
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": true,
+      "suchfeldFokus": true,
+      "suchspalte": "Gewählt: html › body › section#karte.page › div.map › div.part › div.lz › span Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf Auswahl Hinweise Suchen und ers",
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Alle ersetzen (14)"
+      }
+     },
+     "toasts": [
+      "244ms 14 ersetzt."
+     ]
+    }
+   ],
+   "quelleGeaendert": true,
+   "quelleGleichOriginal": false,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "fev",
+   "js": "(()=>{const h=CSS.highlights;const g=n=>h.get(n)?h.get(n).size:0;return {alle:g('lw-suche-ho'),aktiv:g('lw-suche-aktiv-ho'),namen:[...h.keys()]}})()",
+   "wert": {
+    "alle": 0,
+    "aktiv": 0,
+    "namen": []
+   }
+  },
+  {
+   "schritt": "download",
+   "name": "such-nach",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls208-g3/such-nach/ls208.html",
+   "sha": "be0e89d1cfbc7ff5285561ed8d9928da248978d9932f8223b33f9a0db4881db1",
+   "gleichOriginal": false,
+   "bytes": 1553196,
+   "quelleGleichDownload": true
+  },
+  {
+   "schritt": "oeffneTab",
+   "url": "http://127.0.0.1:9901/b-ckbeleg-tmp/dl/mac-ls208-g3/such-nach/ls208.html",
+   "wert": {
+    "exempel": 14,
+    "beispiel": 0
+   },
+   "ausnahme": null,
+   "bild": null
+  },
+  {
+   "schritt": "rueck",
+   "klicks": 1,
+   "quelleGleichOriginal": true
+  },
+  {
+   "schritt": "download",
+   "name": "such-rueck",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls208-g3/such-rueck/ls208.html",
+   "sha": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+   "gleichOriginal": true,
+   "bytes": 1553210,
+   "quelleGleichDownload": true
+  },
+  {
+   "schritt": "knopfText",
+   "text": "Schliessen",
+   "in": "section[aria-label=\"Suchen und ersetzen\"]",
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 1,
+       "letzter": null
+      }
+     },
+     "toasts": []
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 1,
+       "letzter": null
+      }
+     },
+     "toasts": []
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 1,
+       "letzter": null
+      }
+     },
+     "toasts": []
+    }
+   ],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "neueKonsolenFehler": []
+  }
+ ],
+ "shaOriginal": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+ "letzterDl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls208-g3/such-rueck/ls208.html",
+ "ende": "2026-12-04T13:43:04.291Z",
+ "konsolenFehler": [
+  "Log.entryAdded {\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1796391772350.22,\"url\":\"http://127.0.0.1:9901/favicon.ico\",\"networkRequestId\":\"88095.45\"}}"
+ ]
+}

@@ -25,6 +25,8 @@
     for (var v = n; v; v = v.parentNode) if (v.tagName === 'svg' && v.lwQ && a.el[v.lwQ - 1] === v) wurzel = v.lwQ;
     return wurzel || q;
   };
+  /* mac-cknoepfe: Zoom für «Einpassen» (Seitenbreite): Breite der Bühne (px) und des Inhalts (CSS-px im Rahmen); 16 px Rand, 30–200 %, abgerundet auf ganze % */
+  R.einpassZoom = function (buehne, inhalt) { return inhalt > 0 && buehne > 0 ? Math.max(0.3, Math.min(2, Math.floor((buehne - 16) / inhalt * 100) / 100)) : null; };
   function Q() { return LW.hoQuelle; }
 
   /* =====================================================================================
@@ -377,6 +379,11 @@
     return src;
   };
   R.formatWeg = function (a, m) {
+    /* mac-cknoepfe: Ist das gewählte Element selbst eine Format-Hülle (<b>, <i> …, auch verschachtelt), fiele es beim Entfernen weg und die Kette meldete «aufbau»
+       (gemessen: ls105 «Abgrenzen», ls208 «Denkleistung»). Darum im nächsten Element ausserhalb dieser Hüllen rechnen. */
+    var qb = m.q, n = knoten(a, m.q);
+    while (n && FORMAT_WEG.indexOf(n.tagName) >= 0 && elternQ(a, qb)) { qb = elternQ(a, qb); n = knoten(a, qb); }
+    if (qb !== m.q) { var c0 = zeichenIn(a, qb, m.q, m.i0, m.o0), c1 = zeichenIn(a, qb, m.q, m.i1, m.o1), mb = c0 >= 0 && c1 >= 0 ? bereichNeu(a, qb, c0, c1) : null; if (mb) m = mb; }
     var st = FORMAT_WEG.map(function (t) { return function (ak, mm) { return Q().hatHuelle(ak, mm.q, mm.i0, mm.o0, mm.i1, mm.o1, [t]) === false && !teilweise(ak, mm, t) ? ak.src : Q().entferneHuelle(ak, mm.q, mm.i0, mm.o0, mm.i1, mm.o1, [t]); }; });
     st.push(function (ak, mm) { return stilSpanWeg(ak, mm); });
     return R.kette(a, m, st);
@@ -391,17 +398,22 @@
     for (var k = m.i0; k <= m.i1; k++) {
       var sp = tl[k].parentNode;
       if (!sp || sp.tagName !== 'span' || g[ort(sp) && ort(sp).startOffset] || !ort(sp) || !ort(sp).endTag) continue;
-      if ((sp.attrs || []).some(function (x) { return x.name !== 'style'; })) continue;
+      if (!(sp.attrs || []).length || (sp.attrs || []).some(function (x) { return x.name !== 'style'; })) continue;   // mac-cknoepfe: <span> ohne Attribut trägt keine Formatierung, bleibt
       var eigene = textliste(sp, []), i0 = tl.indexOf(eigene[0]), i1 = tl.indexOf(eigene[eigene.length - 1]);
       if (i0 < m.i0 || i1 > m.i1 || (i0 === m.i0 && m.o0 > 0) || (i1 === m.i1 && m.o1 < tl[i1].value.length)) continue;
       g[ort(sp).startOffset] = 1; weg.push(sp);
     }
     if (!weg.length) return a.src;
+    /* mac-cknoepfe: Ist der <span style> das Ziel selbst (ganzes Element gewählt), bleibt er stehen und verliert nur das style (sonst fiele das Ziel weg: «aufbau») */
+    var selbst = knoten(a, m.q), mitSelbst = weg.indexOf(selbst) >= 0;
+    weg = weg.filter(function (sp) { return sp !== selbst; });
     var src = a.src;
     weg.sort(function (x, y) { return ort(y).startOffset - ort(x).startOffset; }).forEach(function (sp) {
       var L = ort(sp); src = src.slice(0, L.startOffset) + src.slice(L.startTag.endOffset, L.endTag.startOffset) + src.slice(L.endTag.endOffset);
     });
-    return Q().pruefeAufbau(a, src, -weg.length);
+    if (weg.length) { src = Q().pruefeAufbau(a, src, -weg.length); if (istFehler(src)) return src; }
+    if (mitSelbst) src = Q().setzeAttribut(mitSrc(a, src), m.q, 'style', null);
+    return src;
   }
   /* Stil am Text (Farbe, Schrift, Grösse, Hintergrund): deckt die Auswahl genau einen <span> ab, ändert sich dessen style; sonst neuer <span style> */
   R.stilText = function (a, m, name, wert) {
@@ -2208,7 +2220,8 @@
     schon: 'Gibt es schon.', art: 'Das geht bei diesem Element nicht.', bereich: 'Die Markierung lässt sich hier nicht umhüllen.', wahl: 'Zuerst ein Element in der Seite anklicken.',
     tabelle: 'Zuerst in eine Tabellenzelle klicken.', absatz: 'Ein neuer Absatz geht hier nicht: Der Text steht nicht in einem Absatz (p, h1–h6, li, dt, dd).',   // absatz: nacht-par-f (nacht/ablehnungen: tritt nicht mehr auf, teileLauf)
     seite: 'Die Datei hat keine Seiten (section/div mit Klasse «page»).', leer: 'Nichts gefunden.' };
-  function meldung(f) { return (f.fehler === 'erz' && f.satz) || TEXTE[f.fehler] || O().fehlerText(f); }   // nacht-artb: erz = eigener Satz (Text vom Skript)
+  function hatKopf() { var a = O() && O().analyse(); return !!a && a.el.some(function (n) { return n.tagName === 'head'; }) && a.el.some(function (n) { return n.tagName === 'body'; }); }   // mac-cknoepfe
+  function meldung(f) { if (f.fehler === 'aufbau' && !TEXTE.aufbau) return hatKopf() ? O().fehlerText(f) : TEXTE.kopf; return (f.fehler === 'erz' && f.satz) || TEXTE[f.fehler] || O().fehlerText(f); }   // aufbau: mac-cknoepfe   // nacht-artb: erz = eigener Satz (Text vom Skript)
   function toast(t, art) { ui.toast(t, art || 'hinweis'); }
   /* Schreibt eine neue Quelle als einen Schritt; Fehler als Hinweis */
   function schreibe(titel, neu, opt) {
@@ -2608,8 +2621,13 @@
     { oeffne: function (anker) { farbMenu(anker, 'Seitenfarbe (alle Seiten)', function (f) { B.fuehre('seite.farbe', f); }, 'Keine Farbe'); } });
   /* Ansicht und Überprüfen */
   def('zoom.100', function () { return true; }, function () { return zoom(1); });
-  def('zoom.einpassen', function () { return true; }, function () { var h = O().huelle(), b = h && h.querySelector('.lw-ho-buehne'), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!b || !f) return false; var w = f.contentDocument && f.contentDocument.documentElement ? f.contentDocument.documentElement.scrollWidth : 0; return zoom(w ? Math.max(0.3, Math.min(2, (b.clientWidth - 16) / w)) : 1, 'Auf die Breite eingepasst: '); });   // nacht-cknoepfe: eigene Meldung
-  function zoom(z, vor) { var h = O().huelle(), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!f) return false; B.zoom = z; f.style.zoom = z === 1 ? '' : String(Math.round(z * 100) / 100); toast((vor || '') + 'Zoom ' + Math.round(z * 100) + ' %'); return true; }
+  /* mac-cknoepfe: Einpassen = Seitenbreite (wie Word). Der Rahmen ist sandboxed (contentDocument = null), darum kam vorher immer 100 % heraus; die Breite meldet die Brücke («bereit»). */
+  def('zoom.einpassen', function () { return O().inhaltBreite && O().inhaltBreite() > 0 ? true : 'Die Breite der Seite ist noch nicht bekannt (die Ansicht lädt noch).'; }, function () {
+    var h = O().huelle(), b = h && h.querySelector('.lw-ho-buehne'), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!b || !f) return false;
+    var z = R.einpassZoom(b.clientWidth, O().inhaltBreite()); if (!z) { toast('Die Breite der Seite ist nicht bekannt.'); return false; }
+    return zoom(z, 'Einpassen (Seitenbreite): Zoom ');
+  });
+  function zoom(z, text) { var h = O().huelle(), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!f) return false; B.zoom = z; f.style.zoom = z === 1 ? '' : String(Math.round(z * 100) / 100); toast((text || 'Zoom ') + Math.round(z * 100) + ' %'); return true; }   // text: mac-cknoepfe
   def('zaehlen.zeigen', function () { return true; }, function () {
     var a = O().analyse(), t = [];
     (function lauf(n) { (n.childNodes || []).forEach(function (k) { if (k.nodeName === '#text') t.push(k.value); else if (k.tagName && !/^(script|style|template|head)$/.test(k.tagName)) lauf(k); }); })(a.doc);
@@ -3245,7 +3263,9 @@
   TEXTE.eins = 'Die Liste beginnt schon bei 1.';
   TEXTE.name = 'Bitte einen Namen ohne " < > & angeben.';
   TEXTE.fn = 'Diese Fussnote gibt es nicht mehr.';
-  /* nacht-cknoepfe: der Satz «Die Datei hat keinen head- und keinen body-Teil.» stand für jeden Fehler 'aufbau' und stimmte fast nie; es gilt der Text von 35d (Diese Änderung würde den Aufbau der Datei verändern …) */
+  /* mac-cknoepfe: Hier setzte «if (!TEXTE.aufbau)» den head/body-Satz als Text für «aufbau». Damit zeigte jeder Fehler «aufbau» diesen Satz,
+     auch wenn die Datei head und body hat (z. B. «Formatierung löschen» in modell.html, Endmessung). Jetzt entscheidet meldung() nach der Datei. */
+  TEXTE.kopf = 'Die Datei hat keinen head- und keinen body-Teil.';
   /* Änderung im head (Stilblock, title, Regel) oder nur an Attributen: alles im body rückt um gleich viele Elemente (auch 0, aber an andere Stellen); die Wahl wandert mit */
   function wahlVerschoben(a, neu) {
     var w = O().wahl(); if (!w || !w.q || typeof neu !== 'string') return undefined;

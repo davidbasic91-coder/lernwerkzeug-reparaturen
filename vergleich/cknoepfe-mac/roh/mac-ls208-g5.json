@@ -1,0 +1,202 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/ls208.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls208-g5",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/mac-ls208-g5",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 5 Formatierung l\\u00f6schen auf fettem Wort\""
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "wort",
+    "wort": "Denkleistung"
+   },
+   {
+    "art": "eval",
+    "js": "JSON.stringify(LW.hoOriginal.wahl()).slice(0,200)"
+   },
+   {
+    "art": "klick",
+    "befehl": "text.format-weg"
+   },
+   {
+    "art": "download",
+    "name": "fett-nach"
+   },
+   {
+    "art": "oeffneTab",
+    "url": "@dl",
+    "js": "({fettMitWort:[...document.querySelectorAll('b,strong')].filter(e=>e.textContent.trim()===\"Denkleistung\").length,wortDa:document.body.innerText.indexOf(\"Denkleistung\")>=0})"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "rueck",
+    "max": 20
+   },
+   {
+    "art": "download",
+    "name": "fett-rueck"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:54:53.561Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 103,
+    "pickerAufrufe": 1,
+    "bereitMs": 427
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 5 Formatierung l\\u00f6schen auf fettem Wort\"",
+   "wert": "=== 5 Formatierung löschen auf fettem Wort"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "wort",
+   "wort": "Denkleistung",
+   "r1": {
+    "ok": true,
+    "eltern": "<b data-lw-q-q0iu5yvr=\"907\">Denkleistung</b>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<b data-lw-q-q0iu5yvr=\"907\">Denkleistung</b>"
+   },
+   "auswahl": "Denkleistung",
+   "ce": true
+  },
+  {
+   "schritt": "eval",
+   "js": "JSON.stringify(LW.hoOriginal.wahl()).slice(0,200)",
+   "wert": "{\"art\":\"wahl\",\"q\":907,\"tag\":\"b\",\"text\":\"Denkleistung\",\"anzahl\":1,\"kette\":[1,7,859,901,905,906,907],\"rechteck\":{\"x\":412.9375,\"y\":14405.703125,\"b\":83.1875,\"h\":16}}"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "text.format-weg",
+   "info": {
+    "label": "Formatierung löschen",
+    "disabled": null,
+    "titel": "Direkte Formatierung entfernen (Schrift, Grösse, Farbe, Zeilenabstand)"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Formatierung löschen"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Formatierung löschen"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Formatierung löschen"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": true,
+   "quelleGleichOriginal": false,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "download",
+   "name": "fett-nach",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls208-g5/fett-nach/ls208.html",
+   "sha": "577c2a151641cd69290ad48b91b69a5dff328ae07b3eb7b9be0126183771cf4b",
+   "gleichOriginal": false,
+   "bytes": 1553203,
+   "quelleGleichDownload": true
+  },
+  {
+   "schritt": "oeffneTab",
+   "url": "http://127.0.0.1:9901/b-ckbeleg-tmp/dl/mac-ls208-g5/fett-nach/ls208.html",
+   "wert": {
+    "fettMitWort": 0,
+    "wortDa": true
+   },
+   "ausnahme": null,
+   "bild": null
+  },
+  {
+   "schritt": "rueck",
+   "klicks": 1,
+   "quelleGleichOriginal": true
+  },
+  {
+   "schritt": "download",
+   "name": "fett-rueck",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls208-g5/fett-rueck/ls208.html",
+   "sha": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+   "gleichOriginal": true,
+   "bytes": 1553210,
+   "quelleGleichDownload": true
+  }
+ ],
+ "shaOriginal": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+ "letzterDl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls208-g5/fett-rueck/ls208.html",
+ "ende": "2026-12-04T13:55:23.035Z",
+ "konsolenFehler": [
+  "Log.entryAdded {\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1796392514474.461,\"url\":\"http://127.0.0.1:9901/favicon.ico\",\"networkRequestId\":\"9749.45\"}}"
+ ]
+}

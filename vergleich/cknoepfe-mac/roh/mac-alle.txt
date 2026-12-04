@@ -1,0 +1,272 @@
+######## mac-ls105-g1.json
+  {"schritt": "import", "T": {"importMs": 102, "pickerAufrufe": 1, "bereitMs": 901}, "konsolenFehler": 0}
+
+=== 1 Bilder
+ wort ermöglichen auswahl='ermöglichen' r1=True
+ klick einfuegen.panel: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=1 konsole=[] zoom= such=None info={"label": "Bilder", "disabled": null, "titel": "Bilder und Material im Einfüge-Panel"}
+ datei: ov=[] toasts=[] quelleGeändert=True
+ setzeDatei FEHLER Feld fehlt: ov=[] toasts=None quelleGeändert=None
+ knopfText Bild einfügen FEHLER Knopf nicht gefunden: toasts=None ov=[] quelleGeändert=None gleichOrig=None dateiwahl=- konsole=[] zoom=None such=None 
+ download bild-nach sha=ae37114b4bf2 gleichOrig=False bytes=5182852 
+ oeffneTab wert={"img": [{"alt": "probe-rot", "w": 60, "h": 40}]} 
+ rück klicks=1 gleichOrig=True
+ download bild-rueck sha=1c4e01c1b504 gleichOrig=True bytes=5182637 
+
+Konsolenfehler gesamt: 1 ['Log.entryAdded {"entry":{"source":"network","level":"error","text":"Failed to load resource: the server responded with a status of 404 (File not found)","timestamp":1796391212840.787,"url":"http://127']
+######## mac-ls105-g2.json
+  {"schritt": "import", "T": {"importMs": 104, "pickerAufrufe": 1, "bereitMs": 685}, "konsolenFehler": 0}
+
+=== 2 Vergleichen
+ klick W14: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=1 konsole=[] zoom= such=None info={"label": "Vergleichen", "disabled": null, "titel": "Vergleichen"}
+ datei: ov=['lw-dialog: Vergleich mit der gewählten Datei 2 Unterschiede im Text (nur lesen; Gestaltung wird nicht verglichen). «Neu» steht im offenen Original, «Weg» nur in der gewähl'] toasts=[] quelleGeändert=False
+ setzeDatei FEHLER Feld fehlt: ov=[] toasts=None quelleGeändert=None
+
+Konsolenfehler gesamt: 0 []
+######## mac-ls105-g3.json
+  {"schritt": "import", "T": {"importMs": 102, "pickerAufrufe": 1, "bereitMs": 563}, "konsolenFehler": 0}
+
+=== 3 Suchen
+ klick W11: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom= such=Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf  info={"label": "Suchen", "disabled": null, "titel": "Suchen und Ersetzen (⌘F) (⌘F)"}
+ feld ] input[type=search] wert='Beispiel' fokus=True 
+ knopfText Suchen: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=- konsole=[] zoom= such=Gewählt: html › body › section#karte.page › p Eigenschaften Absatz und Zeichen Formatvorla 
+ fev {"alle": 0, "aktiv": 0, "namen": []}
+ feld n"] input[type=text] wert='Exempel' fokus=True 
+ knopfText Alle ersetzen: toasts=['1583ms 146 ersetzt.'] ov=[] quelleGeändert=True gleichOrig=False dateiwahl=- konsole=[] zoom= such=Gewählt: html › body › section#karte.page › p Eigenschaften Absatz und Zeichen Formatvorla 
+ fev {"alle": 0, "aktiv": 0, "namen": []}
+ download such-nach sha=339a75587b34 gleichOrig=False bytes=5182491 
+ oeffneTab wert={"exempel": 146, "beispiel": 0} 
+ rück klicks=1 gleichOrig=True
+ download such-rueck sha=1c4e01c1b504 gleichOrig=True bytes=5182637 
+ knopfText Schliessen: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=- konsole=[] zoom= such=None 
+
+Konsolenfehler gesamt: 1 ['Log.entryAdded {"entry":{"source":"network","level":"error","text":"Failed to load resource: the server responded with a status of 404 (File not found)","timestamp":1796391283112.669,"url":"http://127']
+######## mac-ls105-g4.json
+  {"schritt": "import", "T": {"importMs": 102, "pickerAufrufe": 1, "bereitMs": 828}, "konsolenFehler": 0}
+
+=== 4 Einpassen
+ klick zoom.100: toasts=['295ms Zoom 100 %'] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom= such=None info={"label": "Zoom 100 %", "disabled": null, "titel": "Zoom 100 %"}
+ klick zoom.einpassen: toasts=['309ms Einpassen (Seitenbreite): Zoom 187 %'] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom=1.87 such=None info={"label": "Einpassen", "disabled": null, "titel": "Einpassen"}
+ fev {"seiteBreite": 794, "bodyBreite": 830}
+ klick zoom.100: toasts=['285ms Zoom 100 %'] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom= such=None info={"label": "Zoom 100 %", "disabled": null, "titel": "Zoom 100 %"}
+
+Konsolenfehler gesamt: 0 []
+######## mac-ls105-g5.json
+  {"schritt": "import", "T": {"importMs": 102, "pickerAufrufe": 1, "bereitMs": 974}, "konsolenFehler": 0}
+
+=== 5 Formatierung löschen auf fettem Wort
+ wort Abgrenzen auswahl='Abgrenzen' r1=True
+ klick text.format-weg: toasts=[] ov=[] quelleGeändert=True gleichOrig=False dateiwahl=0 konsole=[] zoom= such=None info={"label": "Formatierung löschen", "disabled": null, "titel": "Direkte Formatierung entfernen (Schrif
+ download fett-nach sha=83128f1cf273 gleichOrig=False bytes=5182630 
+ oeffneTab wert={"fettMitWort": 0, "wortDa": true} 
+ rück klicks=1 gleichOrig=True
+ download fett-rueck sha=1c4e01c1b504 gleichOrig=True bytes=5182637 
+
+Konsolenfehler gesamt: 1 ['Log.entryAdded {"entry":{"source":"network","level":"error","text":"Failed to load resource: the server responded with a status of 404 (File not found)","timestamp":1796392476823.408,"url":"http://127']
+######## mac-ls105-g6.json
+  {"schritt": "import", "T": {"importMs": 103, "pickerAufrufe": 1, "bereitMs": 857}, "konsolenFehler": 0}
+
+=== 6 Aufzählung
+ wort ermöglichen auswahl='ermöglichen' r1=True
+ klick liste.punkt: toasts=[] ov=[] quelleGeändert=True gleichOrig=False dateiwahl=0 konsole=[] zoom= such=None info={"label": "Aufzählung", "disabled": null, "titel": "Aufzählung"}
+ download punkt-nach sha=d7c651d1a17e gleichOrig=False bytes=5182655 
+ rück klicks=1 gleichOrig=True
+ download punkt-rueck sha=1c4e01c1b504 gleichOrig=True bytes=5182637 
+
+Konsolenfehler gesamt: 0 []
+######## mac-ls105-g7.json
+  {"schritt": "import", "T": {"importMs": 102, "pickerAufrufe": 1, "bereitMs": 780}, "konsolenFehler": 0}
+
+=== 7 Stilsuche
+ wort ermöglichen auswahl='ermöglichen' r1=True
+ klick stilsuche.zeigen: toasts=[] ov=['lw-dialog: Stilsuche (nur lesen) 2 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist'] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom= such=None info={"label": "Stilsuche", "disabled": null, "titel": 
+
+Konsolenfehler gesamt: 0 []
+######## mac-ls107-g6.json
+  {"schritt": "import", "T": {"importMs": 101, "pickerAufrufe": 1, "bereitMs": 435}, "konsolenFehler": 0}
+
+=== 6 Aufzählung
+ wort Verstehen auswahl='Verstehen' r1=True
+ klick liste.punkt: toasts=[] ov=[] quelleGeändert=True gleichOrig=False dateiwahl=0 konsole=['Runtime.exceptionThrown {"timestamp":1796391454083.006,"exceptionDetails":{"exceptionId":1,"text":"Uncaught","lineNumber":3158,"columnNumber":16,"scri'] zoom= such=None info={"label": "Aufzählung", "disabled": null, "titel": "Aufzäh
+ download punkt-nach sha=28ab688420d3 gleichOrig=False bytes=243254 
+ rück klicks=1 gleichOrig=True
+ download punkt-rueck sha=0405c26f7b4e gleichOrig=True bytes=243291 
+
+Konsolenfehler gesamt: 1 ['Runtime.exceptionThrown {"timestamp":1796391454083.006,"exceptionDetails":{"exceptionId":1,"text":"Uncaught","lineNumber":3158,"columnNumber":16,"scriptId":"4","url":"about:srcdoc","stackTrace":{"call']
+######## mac-ls107-g6b-abschnitt.json
+  {"schritt": "import", "T": {"importMs": 103, "pickerAufrufe": 1, "bereitMs": 485}, "konsolenFehler": 0}
+
+=== 6b-abschnitt absatz.abschnitt
+ wort Verstehen auswahl='Verstehen' r1=True
+ klick absatz.abschnitt: toasts=[] ov=[] quelleGeändert=True gleichOrig=False dateiwahl=0 konsole=[] zoom= such=None info={"label": "Abschnitt", "disabled": null, "titel": "Abschnittsumbruch davor (neuer Abschnitt im Textf
+ download absatz.abschnitt-nach sha=06d4524d1d5d gleichOrig=False bytes=243317 
+ rück klicks=1 gleichOrig=True
+ download absatz.abschnitt-rueck sha=0405c26f7b4e gleichOrig=True bytes=243291 
+
+Konsolenfehler gesamt: 0 []
+######## mac-ls107-g6b-nummer.json
+  {"schritt": "import", "T": {"importMs": 103, "pickerAufrufe": 1, "bereitMs": 466}, "konsolenFehler": 0}
+
+=== 6b-nummer liste.nummer
+ wort Verstehen auswahl='Verstehen' r1=True
+ klick liste.nummer: toasts=[] ov=[] quelleGeändert=True gleichOrig=False dateiwahl=0 konsole=[] zoom= such=None info={"label": "Nummerierung", "disabled": null, "titel": "Nummerierung (Pfeil: Zahlenformat, Neu beginne
+ download liste.nummer-nach sha=4762ae731843 gleichOrig=False bytes=243291 
+ rück klicks=1 gleichOrig=True
+ download liste.nummer-rueck sha=0405c26f7b4e gleichOrig=True bytes=243291 
+
+Konsolenfehler gesamt: 0 []
+######## mac-ls107-g6b-zusammenhalten.json
+  {"schritt": "import", "T": {"importMs": 102, "pickerAufrufe": 1, "bereitMs": 495}, "konsolenFehler": 0}
+
+=== 6b-zusammenhalten absatz.zusammenhalten
+ wort Verstehen auswahl='Verstehen' r1=True
+ klick absatz.zusammenhalten: toasts=[] ov=[] quelleGeändert=True gleichOrig=False dateiwahl=0 konsole=[] zoom= such=None info={"label": "Nicht vom nächsten Absatz trennen", "disabled": null, "titel": "Nicht vom nächsten Absatz
+ download absatz.zusammenhalten-nach sha=bc282695fe14 gleichOrig=False bytes=243318 
+ rück klicks=1 gleichOrig=True
+ download absatz.zusammenhalten-rueck sha=0405c26f7b4e gleichOrig=True bytes=243291 
+
+Konsolenfehler gesamt: 0 []
+######## mac-ls208-g1.json
+  {"schritt": "import", "T": {"importMs": 103, "pickerAufrufe": 1, "bereitMs": 395}, "konsolenFehler": 0}
+
+=== 1 Bilder
+ wort Definition auswahl='Definition' r1=True
+ klick einfuegen.panel: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=1 konsole=[] zoom= such=None info={"label": "Bilder", "disabled": null, "titel": "Bilder und Material im Einfüge-Panel"}
+ datei: ov=[] toasts=[] quelleGeändert=True
+ setzeDatei FEHLER Feld fehlt: ov=[] toasts=None quelleGeändert=None
+ knopfText Bild einfügen FEHLER Knopf nicht gefunden: toasts=None ov=[] quelleGeändert=None gleichOrig=None dateiwahl=- konsole=[] zoom=None such=None 
+ download bild-nach sha=1e8f99139444 gleichOrig=False bytes=1553425 
+ oeffneTab wert={"img": [{"alt": "probe-rot", "w": 60, "h": 40}]} 
+ rück klicks=1 gleichOrig=True
+ download bild-rueck sha=b80539fe51a1 gleichOrig=True bytes=1553210 
+
+Konsolenfehler gesamt: 1 ['Log.entryAdded {"entry":{"source":"network","level":"error","text":"Failed to load resource: the server responded with a status of 404 (File not found)","timestamp":1796391590166.95,"url":"http://127.']
+######## mac-ls208-g2.json
+  {"schritt": "import", "T": {"importMs": 109, "pickerAufrufe": 1, "bereitMs": 608}, "konsolenFehler": 0}
+
+=== 2 Vergleichen
+ klick W14: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=1 konsole=[] zoom= such=None info={"label": "Vergleichen", "disabled": null, "titel": "Vergleichen"}
+  {"fehler": "Error: {\"code\":-32000,\"message\":\"No node found for given backend id\"}\n    at pend.<computed> (/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/sonde/cdp.js:12:98)\n    at ws.onmessage (/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/sonde/cdp
+
+Konsolenfehler gesamt: 0 []
+######## mac-ls208-g3.json
+  {"schritt": "import", "T": {"importMs": 103, "pickerAufrufe": 1, "bereitMs": 436}, "konsolenFehler": 0}
+
+=== 3 Suchen
+ klick W11: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom= such=Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf  info={"label": "Suchen", "disabled": null, "titel": "Suchen und Ersetzen (⌘F) (⌘F)"}
+ feld ] input[type=search] wert='Beispiel' fokus=True 
+ knopfText Suchen: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=- konsole=[] zoom= such=Gewählt: html › body › section#karte.page › div.map › div.part › div.lz › span Eigenschaft 
+ fev {"alle": 0, "aktiv": 0, "namen": []}
+ feld n"] input[type=text] wert='Exempel' fokus=True 
+ knopfText Alle ersetzen: toasts=['244ms 14 ersetzt.'] ov=[] quelleGeändert=True gleichOrig=False dateiwahl=- konsole=[] zoom= such=Gewählt: html › body › section#karte.page › div.map › div.part › div.lz › span Eigenschaft 
+ fev {"alle": 0, "aktiv": 0, "namen": []}
+ download such-nach sha=be0e89d1cfbc gleichOrig=False bytes=1553196 
+ oeffneTab wert={"exempel": 14, "beispiel": 0} 
+ rück klicks=1 gleichOrig=True
+ download such-rueck sha=b80539fe51a1 gleichOrig=True bytes=1553210 
+ knopfText Schliessen: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=- konsole=[] zoom= such=None 
+
+Konsolenfehler gesamt: 1 ['Log.entryAdded {"entry":{"source":"network","level":"error","text":"Failed to load resource: the server responded with a status of 404 (File not found)","timestamp":1796391772350.22,"url":"http://127.']
+######## mac-ls208-g4.json
+  {"schritt": "import", "T": {"importMs": 103, "pickerAufrufe": 1, "bereitMs": 409}, "konsolenFehler": 0}
+
+=== 4 Einpassen
+ klick zoom.100: toasts=['103ms Zoom 100 %'] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom= such=None info={"label": "Zoom 100 %", "disabled": null, "titel": "Zoom 100 %"}
+ klick zoom.einpassen: toasts=['101ms Einpassen (Seitenbreite): Zoom 187 %'] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom=1.87 such=None info={"label": "Einpassen", "disabled": null, "titel": "Einpassen"}
+ fev {"seiteBreite": 794, "bodyBreite": 830}
+ klick zoom.100: toasts=['144ms Zoom 100 %'] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom= such=None info={"label": "Zoom 100 %", "disabled": null, "titel": "Zoom 100 %"}
+
+Konsolenfehler gesamt: 0 []
+######## mac-ls208-g5.json
+  {"schritt": "import", "T": {"importMs": 103, "pickerAufrufe": 1, "bereitMs": 427}, "konsolenFehler": 0}
+
+=== 5 Formatierung löschen auf fettem Wort
+ wort Denkleistung auswahl='Denkleistung' r1=True
+ klick text.format-weg: toasts=[] ov=[] quelleGeändert=True gleichOrig=False dateiwahl=0 konsole=[] zoom= such=None info={"label": "Formatierung löschen", "disabled": null, "titel": "Direkte Formatierung entfernen (Schrif
+ download fett-nach sha=577c2a151641 gleichOrig=False bytes=1553203 
+ oeffneTab wert={"fettMitWort": 0, "wortDa": true} 
+ rück klicks=1 gleichOrig=True
+ download fett-rueck sha=b80539fe51a1 gleichOrig=True bytes=1553210 
+
+Konsolenfehler gesamt: 1 ['Log.entryAdded {"entry":{"source":"network","level":"error","text":"Failed to load resource: the server responded with a status of 404 (File not found)","timestamp":1796392514474.461,"url":"http://127']
+######## mac-ls208-g6.json
+  {"schritt": "import", "T": {"importMs": 102, "pickerAufrufe": 1, "bereitMs": 315}, "konsolenFehler": 0}
+
+=== 6 Aufzählung
+ wort Definition auswahl='Definition' r1=True
+ klick liste.punkt: toasts=[] ov=[] quelleGeändert=True gleichOrig=False dateiwahl=0 konsole=[] zoom= such=None info={"label": "Aufzählung", "disabled": null, "titel": "Aufzählung"}
+ download punkt-nach sha=68a33fd33dd3 gleichOrig=False bytes=1553228 
+ rück klicks=1 gleichOrig=True
+ download punkt-rueck sha=b80539fe51a1 gleichOrig=True bytes=1553210 
+
+Konsolenfehler gesamt: 0 []
+######## mac-ls208-g7.json
+  {"schritt": "import", "T": {"importMs": 104, "pickerAufrufe": 1, "bereitMs": 426}, "konsolenFehler": 0}
+
+=== 7 Stilsuche
+ wort Definition auswahl='Definition' r1=True
+ klick stilsuche.zeigen: toasts=[] ov=['lw-dialog: Stilsuche (nur lesen) 2 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist'] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom= such=None info={"label": "Stilsuche", "disabled": null, "titel": 
+
+Konsolenfehler gesamt: 0 []
+######## mac-wissen-ls206-g1.json
+  {"schritt": "import", "T": {"importMs": 113, "pickerAufrufe": 1, "bereitMs": 257}, "konsolenFehler": 0}
+
+=== 1 Bilder
+ wort Definition auswahl='DEFINITION' r1=True
+ klick einfuegen.panel: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=1 konsole=[] zoom= such=None info={"label": "Bilder", "disabled": null, "titel": "Bilder und Material im Einfüge-Panel"}
+ datei: ov=[] toasts=[] quelleGeändert=True
+ setzeDatei FEHLER Feld fehlt: ov=[] toasts=None quelleGeändert=None
+ knopfText Bild einfügen FEHLER Knopf nicht gefunden: toasts=None ov=[] quelleGeändert=None gleichOrig=None dateiwahl=- konsole=[] zoom=None such=None 
+ download bild-nach sha=1abed4ed8745 gleichOrig=False bytes=168392 
+ oeffneTab wert={"img": [{"alt": "probe-rot", "w": 60, "h": 40}]} 
+ rück klicks=1 gleichOrig=True
+ download bild-rueck sha=42009028049e gleichOrig=True bytes=168177 
+
+Konsolenfehler gesamt: 1 ['Log.entryAdded {"entry":{"source":"network","level":"error","text":"Failed to load resource: the server responded with a status of 404 (File not found)","timestamp":1796392006205.202,"url":"http://127']
+######## mac-wissen-ls206-g2.json
+  {"schritt": "import", "T": {"importMs": 103, "pickerAufrufe": 1, "bereitMs": 222}, "konsolenFehler": 0}
+
+=== 2 Vergleichen
+ klick W14: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=1 konsole=[] zoom= such=None info={"label": "Vergleichen", "disabled": null, "titel": "Vergleichen"}
+ datei: ov=['lw-dialog: Vergleich mit der gewählten Datei 1 Unterschiede im Text (nur lesen; Gestaltung wird nicht verglichen). «Neu» steht im offenen Original, «Weg» nur in der gewähl'] toasts=[] quelleGeändert=False
+ setzeDatei FEHLER Feld fehlt: ov=[] toasts=None quelleGeändert=None
+
+Konsolenfehler gesamt: 0 []
+######## mac-wissen-ls206-g3.json
+  {"schritt": "import", "T": {"importMs": 106, "pickerAufrufe": 1, "bereitMs": 237}, "konsolenFehler": 0}
+
+=== 3 Suchen
+ klick W11: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom= such=Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf  info={"label": "Suchen", "disabled": null, "titel": "Suchen und Ersetzen (⌘F) (⌘F)"}
+ feld ] input[type=search] wert='Beispiel' fokus=True 
+ knopfText Suchen: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=- konsole=[] zoom= such=Gewählt: html › body › section#w1.page › div.w1-list › div › span Eigenschaften Absatz und 
+ fev {"alle": 0, "aktiv": 0, "namen": []}
+ feld n"] input[type=text] wert='Exempel' fokus=True 
+ knopfText Alle ersetzen: toasts=['62ms 9 ersetzt.'] ov=[] quelleGeändert=True gleichOrig=False dateiwahl=- konsole=[] zoom= such=Gewählt: html › body › section#w1.page › div.w1-list › div › span Eigenschaften Absatz und 
+ fev {"alle": 0, "aktiv": 0, "namen": []}
+ download such-nach sha=a34c3ab28510 gleichOrig=False bytes=168168 
+ oeffneTab wert={"exempel": 9, "beispiel": 0} 
+ rück klicks=1 gleichOrig=True
+ download such-rueck sha=42009028049e gleichOrig=True bytes=168177 
+ knopfText Schliessen: toasts=[] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=- konsole=[] zoom= such=None 
+
+Konsolenfehler gesamt: 1 ['Log.entryAdded {"entry":{"source":"network","level":"error","text":"Failed to load resource: the server responded with a status of 404 (File not found)","timestamp":1796392252797.981,"url":"http://127']
+######## mac-wissen-ls206-g4.json
+  {"schritt": "import", "T": {"importMs": 102, "pickerAufrufe": 1, "bereitMs": 173}, "konsolenFehler": 0}
+
+=== 4 Einpassen
+ klick zoom.100: toasts=['36ms Zoom 100 %'] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom= such=None info={"label": "Zoom 100 %", "disabled": null, "titel": "Zoom 100 %"}
+ klick zoom.einpassen: toasts=['20ms Einpassen (Seitenbreite): Zoom 187 %'] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom=1.87 such=None info={"label": "Einpassen", "disabled": null, "titel": "Einpassen"}
+ fev {"seiteBreite": 794, "bodyBreite": 830}
+ klick zoom.100: toasts=['41ms Zoom 100 %'] ov=[] quelleGeändert=False gleichOrig=True dateiwahl=0 konsole=[] zoom= such=None info={"label": "Zoom 100 %", "disabled": null, "titel": "Zoom 100 %"}
+
+Konsolenfehler gesamt: 0 []
+######## mac-wissen-ls206-g6.json
+  {"schritt": "import", "T": {"importMs": 103, "pickerAufrufe": 1, "bereitMs": 228}, "konsolenFehler": 0}
+
+=== 6 Aufzählung
+ wort Definition auswahl='DEFINITION' r1=True
+ klick liste.punkt: toasts=[] ov=[] quelleGeändert=True gleichOrig=False dateiwahl=0 konsole=[] zoom= such=None info={"label": "Aufzählung", "disabled": null, "titel": "Aufzählung"}
+ download punkt-nach sha=05c7801afa99 gleichOrig=False bytes=168195 
+ rück klicks=1 gleichOrig=True
+ download punkt-rueck sha=42009028049e gleichOrig=True bytes=168177 
+
+Konsolenfehler gesamt: 0 []

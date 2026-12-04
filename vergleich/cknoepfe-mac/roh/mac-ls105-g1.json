@@ -1,0 +1,268 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/ls105.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls105-g1",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/mac-ls105-g1",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 1 Bilder\""
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "wort",
+    "wort": "ermöglichen"
+   },
+   {
+    "art": "reiter",
+    "name": "Einfügen"
+   },
+   {
+    "art": "klick",
+    "befehl": "einfuegen.panel",
+    "name": "Bilder",
+    "gruppe": "illustrationen",
+    "proben": [
+     300,
+     1500
+    ]
+   },
+   {
+    "art": "bild",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls105-1-bild-dialog.png"
+   },
+   {
+    "art": "datei",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/material/probe-rot.png"
+   },
+   {
+    "art": "setzeDatei",
+    "sel": ".lw-dialog input[data-ho=bild-datei]",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/material/probe-rot.png"
+   },
+   {
+    "art": "knopfText",
+    "text": "Bild einfügen",
+    "in": ".lw-dialog"
+   },
+   {
+    "art": "bild",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls105-1-bild-fertig.png"
+   },
+   {
+    "art": "download",
+    "name": "bild-nach"
+   },
+   {
+    "art": "oeffneTab",
+    "url": "@dl",
+    "js": "({img:[...document.querySelectorAll('img')].filter(i=>i.src.startsWith('data:image/png')&&i.naturalWidth===60&&i.naturalHeight===40).map(i=>({alt:i.alt,w:i.naturalWidth,h:i.naturalHeight}))})"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "rueck",
+    "max": 20
+   },
+   {
+    "art": "download",
+    "name": "bild-rueck"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:33:06.543Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 102,
+    "pickerAufrufe": 1,
+    "bereitMs": 901
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 1 Bilder\"",
+   "wert": "=== 1 Bilder"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "wort",
+   "wort": "ermöglichen",
+   "r1": {
+    "ok": true,
+    "eltern": "<div data-lw-q-qrbwbe1v=\"13\" class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<div data-lw-q-qrbwbe1v=\"13\" class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "auswahl": "ermöglichen",
+   "ce": true
+  },
+  {
+   "schritt": "reiter",
+   "name": "Einfügen",
+   "id": "einfuegen"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "einfuegen.panel",
+   "name": "Bilder",
+   "info": {
+    "label": "Bilder",
+    "disabled": null,
+    "titel": "Bilder und Material im Einfüge-Panel"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    }
+   ],
+   "dateiwahl": [
+    {
+     "frameId": "35AB8E7E28971C3E9F7E122A72A74203",
+     "mode": "selectSingle",
+     "backendNodeId": 135
+    }
+   ],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "bild",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls105-1-bild-dialog.png"
+  },
+  {
+   "schritt": "datei",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/material/probe-rot.png",
+   "chooser": {
+    "frameId": "35AB8E7E28971C3E9F7E122A72A74203",
+    "mode": "selectSingle",
+    "backendNodeId": 135
+   },
+   "proben": [
+    {
+     "ms": 1500,
+     "overlays": [],
+     "toasts": []
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "toasts": []
+    }
+   ],
+   "quelleGeaendert": true,
+   "diffLaenge": 215
+  },
+  {
+   "schritt": "setzeDatei",
+   "sel": ".lw-dialog input[data-ho=bild-datei]",
+   "fehler": "Feld fehlt",
+   "overlays": []
+  },
+  {
+   "schritt": "knopfText",
+   "text": "Bild einfügen",
+   "in": ".lw-dialog",
+   "fehler": "Knopf nicht gefunden",
+   "overlays": []
+  },
+  {
+   "schritt": "bild",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls105-1-bild-fertig.png"
+  },
+  {
+   "schritt": "download",
+   "name": "bild-nach",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls105-g1/bild-nach/ls105.html",
+   "sha": "ae37114b4bf2f49265f5c8cd4daf4a4c0c59bc5cd363217ccbdd17b7c01f4910",
+   "gleichOriginal": false,
+   "bytes": 5182852,
+   "quelleGleichDownload": true
+  },
+  {
+   "schritt": "oeffneTab",
+   "url": "http://127.0.0.1:9901/b-ckbeleg-tmp/dl/mac-ls105-g1/bild-nach/ls105.html",
+   "wert": {
+    "img": [
+     {
+      "alt": "probe-rot",
+      "w": 60,
+      "h": 40
+     }
+    ]
+   },
+   "ausnahme": null,
+   "bild": null
+  },
+  {
+   "schritt": "rueck",
+   "klicks": 1,
+   "quelleGleichOriginal": true
+  },
+  {
+   "schritt": "download",
+   "name": "bild-rueck",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls105-g1/bild-rueck/ls105.html",
+   "sha": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+   "gleichOriginal": true,
+   "bytes": 5182637,
+   "quelleGleichDownload": true
+  }
+ ],
+ "shaOriginal": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "letzterDl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls105-g1/bild-rueck/ls105.html",
+ "ende": "2026-12-04T13:33:41.173Z",
+ "konsolenFehler": [
+  "Log.entryAdded {\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1796391212840.787,\"url\":\"http://127.0.0.1:9901/favicon.ico\",\"networkRequestId\":\"76010.199\"}}"
+ ]
+}

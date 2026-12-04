@@ -1,0 +1,181 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/ls105.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls105-g6",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/mac-ls105-g6",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 6 Aufz\\u00e4hlung\""
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "wort",
+    "wort": "ermöglichen"
+   },
+   {
+    "art": "klick",
+    "befehl": "liste.punkt",
+    "proben": [
+     300,
+     1500,
+     4000
+    ]
+   },
+   {
+    "art": "download",
+    "name": "punkt-nach"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "rueck",
+    "max": 20
+   },
+   {
+    "art": "download",
+    "name": "punkt-rueck"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:36:03.310Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 103,
+    "pickerAufrufe": 1,
+    "bereitMs": 857
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 6 Aufz\\u00e4hlung\"",
+   "wert": "=== 6 Aufzählung"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "wort",
+   "wort": "ermöglichen",
+   "r1": {
+    "ok": true,
+    "eltern": "<div data-lw-q-qsth06p2=\"13\" class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<div data-lw-q-qsth06p2=\"13\" class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "auswahl": "ermöglichen",
+   "ce": true
+  },
+  {
+   "schritt": "klick",
+   "befehl": "liste.punkt",
+   "info": {
+    "label": "Aufzählung",
+    "disabled": null,
+    "titel": "Aufzählung"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Aufzählung"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Aufzählung"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Aufzählung"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": true,
+   "quelleGleichOriginal": false,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "download",
+   "name": "punkt-nach",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls105-g6/punkt-nach/ls105.html",
+   "sha": "d7c651d1a17e96f1aabe311ffbcf43fcf3feeb67fdcfa3027749e100f14ad455",
+   "gleichOriginal": false,
+   "bytes": 5182655,
+   "quelleGleichDownload": true
+  },
+  {
+   "schritt": "rueck",
+   "klicks": 1,
+   "quelleGleichOriginal": true
+  },
+  {
+   "schritt": "download",
+   "name": "punkt-rueck",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls105-g6/punkt-rueck/ls105.html",
+   "sha": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+   "gleichOriginal": true,
+   "bytes": 5182637,
+   "quelleGleichDownload": true
+  }
+ ],
+ "shaOriginal": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "letzterDl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls105-g6/punkt-rueck/ls105.html",
+ "ende": "2026-12-04T13:36:30.447Z",
+ "konsolenFehler": []
+}

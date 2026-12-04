@@ -1,0 +1,25 @@
+{
+ "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/modell.html",
+ "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+ "chromePort": 9900,
+ "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/dl/modell-vorher",
+ "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/profil/9900",
+ "schritte": [
+  {
+   "art": "wort",
+   "wort": "David"
+  },
+  {
+   "art": "eval",
+   "js": "LW.hoOriginal.holeAuswahl().then(m=>{const a=LW.hoOriginal.analyse();const R=LW.hoBand.rein;const f=R.pruefeAuswahl(a,m);let r=null;try{r=f||R.formatWeg(a,m.stelle?R.wort(a,m):m)}catch(e){r=\"EXC \"+e.message}return {m:JSON.stringify(m).slice(0,400),pruef:f,wahl:JSON.stringify(LW.hoOriginal.wahl()).slice(0,200),erg:typeof r===\"string\"?(r===a.src?\"gleich\":\"neu \"+r.length):r,tag:a.el[m.q-1]&&a.el[m.q-1].tagName}})"
+  },
+  {
+   "art": "reiter",
+   "name": "Start"
+  },
+  {
+   "art": "klick",
+   "befehl": "text.format-weg"
+  }
+ ]
+}

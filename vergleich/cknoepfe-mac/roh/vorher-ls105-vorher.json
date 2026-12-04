@@ -1,0 +1,802 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/ls105.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/dl/ls105-vorher",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/profil/9900",
+  "schritte": [
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "wort",
+    "wort": "ermöglichen"
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "klick",
+    "befehl": "text.format-weg"
+   },
+   {
+    "art": "wort",
+    "wort": "ermöglichen"
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "klick",
+    "befehl": "W11",
+    "proben": [
+     300,
+     1500,
+     4000
+    ]
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "wort",
+    "wort": "ermöglichen"
+   },
+   {
+    "art": "reiter",
+    "name": "Einfügen"
+   },
+   {
+    "art": "klick",
+    "befehl": "einfuegen.panel",
+    "name": "Bilder",
+    "gruppe": "illustrationen"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "wort",
+    "wort": "ermöglichen"
+   },
+   {
+    "art": "reiter",
+    "name": "Überprüfen"
+   },
+   {
+    "art": "klick",
+    "befehl": "stilsuche.zeigen",
+    "proben": [
+     300,
+     1500,
+     4000,
+     10000,
+     20000
+    ]
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "wort",
+    "wort": "ermöglichen"
+   },
+   {
+    "art": "reiter",
+    "name": "Überprüfen"
+   },
+   {
+    "art": "klick",
+    "befehl": "W14"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "wort",
+    "wort": "ermöglichen"
+   },
+   {
+    "art": "reiter",
+    "name": "Ansicht"
+   },
+   {
+    "art": "klick",
+    "befehl": "zoom.100"
+   },
+   {
+    "art": "klick",
+    "befehl": "zoom.einpassen",
+    "proben": [
+     300,
+     1500
+    ]
+   },
+   {
+    "art": "eval",
+    "js": "(()=>{const h=LW.hoOriginal.huelle(),b=h.querySelector('.lw-ho-buehne'),f=h.querySelector('.lw-ho-buehne iframe');const d=f.contentDocument;return {buehneW:b.clientWidth,iframeW:f.clientWidth,docScrollW:d.documentElement.scrollWidth,bodyKinder:[...d.body.children].slice(0,5).map(e=>e.tagName+'.'+e.className+':'+Math.round(e.getBoundingClientRect().width))}})()"
+   }
+  ]
+ },
+ "start": "2026-12-04T12:59:31.099Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 101,
+    "pickerAufrufe": 1,
+    "bereitMs": 500
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "wort",
+   "wort": "ermöglichen",
+   "r1": {
+    "ok": true,
+    "eltern": "<div data-lw-q-q02xds9p=\"13\" class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<div data-lw-q-q02xds9p=\"13\" class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "auswahl": "ermöglichen",
+   "ce": true
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "text.format-weg",
+   "info": {
+    "label": "Formatierung löschen",
+    "disabled": null,
+    "titel": "Direkte Formatierung entfernen (Schrift, Grösse, Farbe, Zeilenabstand)"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "256ms Keine Änderung nötig."
+     ],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "256ms Keine Änderung nötig."
+     ],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "256ms Keine Änderung nötig."
+     ],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "konsolenFehler": []
+  },
+  {
+   "schritt": "wort",
+   "wort": "ermöglichen",
+   "r1": {
+    "ok": true,
+    "eltern": "<div data-lw-q-q02xds9p=\"13\" class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<div data-lw-q-q02xds9p=\"13\" class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "auswahl": "ermöglichen",
+   "ce": true
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "W11",
+   "info": {
+    "label": "Suchen",
+    "disabled": null,
+    "titel": "Suchen und Ersetzen (⌘F) (⌘F)"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": true,
+      "suchfeldFokus": true,
+      "suchspalte": "Gewählt: html › body › section#cover.page.cover › div.box › div.sub Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf Auswahl Hinweise Suchen und ersetzen Suche",
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": true,
+      "suchfeldFokus": true,
+      "suchspalte": "Gewählt: html › body › section#cover.page.cover › div.box › div.sub Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf Auswahl Hinweise Suchen und ersetzen Suche",
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": true,
+      "suchfeldFokus": true,
+      "suchspalte": "Gewählt: html › body › section#cover.page.cover › div.box › div.sub Eigenschaften Absatz und Zeichen Formatvorlagen Farben Ebenen Tabelle Bild Seiten Verlauf Auswahl Hinweise Suchen und ersetzen Suche",
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "konsolenFehler": []
+  },
+  {
+   "schritt": "wort",
+   "wort": "ermöglichen",
+   "r1": {
+    "ok": true,
+    "eltern": "<div data-lw-q-q02xds9p=\"13\" class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<div data-lw-q-q02xds9p=\"13\" class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "auswahl": "ermöglichen",
+   "ce": true
+  },
+  {
+   "schritt": "reiter",
+   "name": "Einfügen",
+   "id": "einfuegen"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "einfuegen.panel",
+   "name": "Bilder",
+   "info": {
+    "label": "Bilder",
+    "disabled": null,
+    "titel": "Bilder und Material im Einfüge-Panel"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    }
+   ],
+   "dateiwahl": [
+    {
+     "frameId": "1D446BBF4999F963C369C093281F3F13",
+     "mode": "selectSingle",
+     "backendNodeId": 399
+    }
+   ],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "konsolenFehler": []
+  },
+  {
+   "schritt": "wort",
+   "wort": "ermöglichen",
+   "r1": {
+    "ok": true,
+    "eltern": "<div data-lw-q-q02xds9p=\"13\" class=\"sub\" contenteditable=\"plaintext-only\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<div data-lw-q-q02xds9p=\"13\" class=\"sub\" contenteditable=\"plaintext-only\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "auswahl": "ermöglichen",
+   "ce": true
+  },
+  {
+   "schritt": "reiter",
+   "name": "Überprüfen",
+   "id": "ueberpruefen"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "stilsuche.zeigen",
+   "info": {
+    "label": "Stilsuche",
+    "disabled": null,
+    "titel": "Stilsuche"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [
+      "lw-dialog: Stilsuche (nur lesen) 2 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist hier nicht gebaut. H"
+     ],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [
+      "lw-dialog: Stilsuche (nur lesen) 2 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist hier nicht gebaut. H"
+     ],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [
+      "lw-dialog: Stilsuche (nur lesen) 2 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist hier nicht gebaut. H"
+     ],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 10000,
+     "overlays": [
+      "lw-dialog: Stilsuche (nur lesen) 2 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist hier nicht gebaut. H"
+     ],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 20000,
+     "overlays": [
+      "lw-dialog: Stilsuche (nur lesen) 2 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist hier nicht gebaut. H"
+     ],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "konsolenFehler": []
+  },
+  {
+   "schritt": "wort",
+   "wort": "ermöglichen",
+   "r1": {
+    "ok": true,
+    "eltern": "<div data-lw-q-q02xds9p=\"13\" class=\"sub\" contenteditable=\"plaintext-only\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<div data-lw-q-q02xds9p=\"13\" class=\"sub\" contenteditable=\"plaintext-only\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "auswahl": "ermöglichen",
+   "ce": true
+  },
+  {
+   "schritt": "reiter",
+   "name": "Überprüfen",
+   "id": "ueberpruefen"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "W14",
+   "info": {
+    "label": "Vergleichen",
+    "disabled": null,
+    "titel": "Vergleichen"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    }
+   ],
+   "dateiwahl": [
+    {
+     "frameId": "1D446BBF4999F963C369C093281F3F13",
+     "mode": "selectSingle",
+     "backendNodeId": 406
+    }
+   ],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "konsolenFehler": []
+  },
+  {
+   "schritt": "wort",
+   "wort": "ermöglichen",
+   "r1": {
+    "ok": true,
+    "eltern": "<div data-lw-q-q02xds9p=\"13\" class=\"sub\" contenteditable=\"plaintext-only\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<div data-lw-q-q02xds9p=\"13\" class=\"sub\" contenteditable=\"plaintext-only\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "auswahl": "ermöglichen",
+   "ce": true
+  },
+  {
+   "schritt": "reiter",
+   "name": "Ansicht",
+   "id": "ansicht"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "zoom.100",
+   "info": {
+    "label": "Zoom 100 %",
+    "disabled": null,
+    "titel": "Zoom 100 %"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "252ms Zoom 100 %"
+     ],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "252ms Zoom 100 %"
+     ],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "252ms Zoom 100 %"
+     ],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "konsolenFehler": []
+  },
+  {
+   "schritt": "klick",
+   "befehl": "zoom.einpassen",
+   "info": {
+    "label": "Einpassen",
+    "disabled": null,
+    "titel": "Einpassen"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "278ms Zoom 100 %"
+     ],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "278ms Zoom 100 %"
+     ],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "konsolenFehler": []
+  },
+  {
+   "fehler": "Error: {\"exceptionId\":1,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":205,\"scriptId\":\"61\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"61\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":205},{\"functionName\":\"\",\"scriptId\":\"61\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":360}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: Cannot read properties of null (reading 'documentElement')\\n    at <anonymous>:1:206\\n    at <anonymous>:1:361\",\"objectId\":\"2725607062511365737.2.2\"}}\n    at Object.evalJs (/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/sonde/cdp.js:17:181)\n    at async /private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/sonde/sonde.js:58:30"
+  }
+ ],
+ "shaOriginal": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "ende": "2026-12-04T13:00:46.820Z",
+ "konsolenFehler": []
+}

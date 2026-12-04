@@ -1,0 +1,268 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/wissen-ls206.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-wissen-ls206-g1",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/mac-wissen-ls206-g1",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 1 Bilder\""
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "wort",
+    "wort": "Definition"
+   },
+   {
+    "art": "reiter",
+    "name": "Einfügen"
+   },
+   {
+    "art": "klick",
+    "befehl": "einfuegen.panel",
+    "name": "Bilder",
+    "gruppe": "illustrationen",
+    "proben": [
+     300,
+     1500
+    ]
+   },
+   {
+    "art": "bild",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-wissen-ls206-1-bild-dialog.png"
+   },
+   {
+    "art": "datei",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/material/probe-rot.png"
+   },
+   {
+    "art": "setzeDatei",
+    "sel": ".lw-dialog input[data-ho=bild-datei]",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/material/probe-rot.png"
+   },
+   {
+    "art": "knopfText",
+    "text": "Bild einfügen",
+    "in": ".lw-dialog"
+   },
+   {
+    "art": "bild",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-wissen-ls206-1-bild-fertig.png"
+   },
+   {
+    "art": "download",
+    "name": "bild-nach"
+   },
+   {
+    "art": "oeffneTab",
+    "url": "@dl",
+    "js": "({img:[...document.querySelectorAll('img')].filter(i=>i.src.startsWith('data:image/png')&&i.naturalWidth===60&&i.naturalHeight===40).map(i=>({alt:i.alt,w:i.naturalWidth,h:i.naturalHeight}))})"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "rueck",
+    "max": 20
+   },
+   {
+    "art": "download",
+    "name": "bild-rueck"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:46:23.340Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 113,
+    "pickerAufrufe": 1,
+    "bereitMs": 257
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 1 Bilder\"",
+   "wert": "=== 1 Bilder"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "wort",
+   "wort": "Definition",
+   "r1": {
+    "ok": true,
+    "eltern": "<b data-lw-q-qwh33ggm=\"751\">Definition</b>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<b data-lw-q-qwh33ggm=\"751\">Definition</b>"
+   },
+   "auswahl": "DEFINITION",
+   "ce": true
+  },
+  {
+   "schritt": "reiter",
+   "name": "Einfügen",
+   "id": "einfuegen"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "einfuegen.panel",
+   "name": "Bilder",
+   "info": {
+    "label": "Bilder",
+    "disabled": null,
+    "titel": "Bilder und Material im Einfüge-Panel"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    }
+   ],
+   "dateiwahl": [
+    {
+     "frameId": "4868F195F062E1F25C02895970845185",
+     "mode": "selectSingle",
+     "backendNodeId": 156
+    }
+   ],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "bild",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-wissen-ls206-1-bild-dialog.png"
+  },
+  {
+   "schritt": "datei",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/material/probe-rot.png",
+   "chooser": {
+    "frameId": "4868F195F062E1F25C02895970845185",
+    "mode": "selectSingle",
+    "backendNodeId": 156
+   },
+   "proben": [
+    {
+     "ms": 1500,
+     "overlays": [],
+     "toasts": []
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "toasts": []
+    }
+   ],
+   "quelleGeaendert": true,
+   "diffLaenge": 215
+  },
+  {
+   "schritt": "setzeDatei",
+   "sel": ".lw-dialog input[data-ho=bild-datei]",
+   "fehler": "Feld fehlt",
+   "overlays": []
+  },
+  {
+   "schritt": "knopfText",
+   "text": "Bild einfügen",
+   "in": ".lw-dialog",
+   "fehler": "Knopf nicht gefunden",
+   "overlays": []
+  },
+  {
+   "schritt": "bild",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-wissen-ls206-1-bild-fertig.png"
+  },
+  {
+   "schritt": "download",
+   "name": "bild-nach",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-wissen-ls206-g1/bild-nach/wissen-ls206.html",
+   "sha": "1abed4ed8745e8809f6d1ce48d99a940219cb0f3c4e30609ff0bb50e221a5ad5",
+   "gleichOriginal": false,
+   "bytes": 168392,
+   "quelleGleichDownload": true
+  },
+  {
+   "schritt": "oeffneTab",
+   "url": "http://127.0.0.1:9901/b-ckbeleg-tmp/dl/mac-wissen-ls206-g1/bild-nach/wissen-ls206.html",
+   "wert": {
+    "img": [
+     {
+      "alt": "probe-rot",
+      "w": 60,
+      "h": 40
+     }
+    ]
+   },
+   "ausnahme": null,
+   "bild": null
+  },
+  {
+   "schritt": "rueck",
+   "klicks": 1,
+   "quelleGleichOriginal": true
+  },
+  {
+   "schritt": "download",
+   "name": "bild-rueck",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-wissen-ls206-g1/bild-rueck/wissen-ls206.html",
+   "sha": "42009028049e090408b04b39a538927204b7e459499ae016021847f51de58f99",
+   "gleichOriginal": true,
+   "bytes": 168177,
+   "quelleGleichDownload": true
+  }
+ ],
+ "shaOriginal": "42009028049e090408b04b39a538927204b7e459499ae016021847f51de58f99",
+ "letzterDl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-wissen-ls206-g1/bild-rueck/wissen-ls206.html",
+ "ende": "2026-12-04T13:46:54.150Z",
+ "konsolenFehler": [
+  "Log.entryAdded {\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1796392006205.202,\"url\":\"http://127.0.0.1:9901/favicon.ico\",\"networkRequestId\":\"93333.3\"}}"
+ ]
+}

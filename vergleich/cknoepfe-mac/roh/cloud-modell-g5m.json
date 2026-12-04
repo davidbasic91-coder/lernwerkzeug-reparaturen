@@ -1,0 +1,385 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/modell.html",
+  "url": "http://127.0.0.1:9901/b-ckbeleg/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/cloud-modell-g5m",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/cloud-modell-g5m",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 5m Formatierung löschen modell (David, nach Ausschneiden)\""
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "wort",
+    "wort": "David"
+   },
+   {
+    "art": "klick",
+    "befehl": "text.format-weg"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "rueck",
+    "max": 20
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "wort",
+    "wort": "David"
+   },
+   {
+    "art": "klick",
+    "befehl": "bearbeiten.ausschneiden"
+   },
+   {
+    "art": "eval",
+    "js": "JSON.stringify(LW.hoOriginal.wahl()).slice(0,200)"
+   },
+   {
+    "art": "klick",
+    "befehl": "text.format-weg"
+   },
+   {
+    "art": "eval",
+    "js": "JSON.stringify(LW.hoOriginal.wahl()).slice(0,200)"
+   },
+   {
+    "art": "download",
+    "name": "fw-nach"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "rueck",
+    "max": 20
+   },
+   {
+    "art": "download",
+    "name": "fw-rueck"
+   }
+  ]
+ },
+ "start": "2026-12-04T14:15:08.751Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 103,
+    "pickerAufrufe": 1,
+    "bereitMs": 242
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 5m Formatierung löschen modell (David, nach Ausschneiden)\"",
+   "wert": "=== 5m Formatierung löschen modell (David, nach Ausschneiden)"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "wort",
+   "wort": "David",
+   "r1": {
+    "ok": true,
+    "eltern": "<span data-lw-q-qyzfeu1n=\"19\">David Basic</span>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<span data-lw-q-qyzfeu1n=\"19\">David Basic</span>"
+   },
+   "auswahl": "David",
+   "ce": true
+  },
+  {
+   "schritt": "klick",
+   "befehl": "text.format-weg",
+   "info": {
+    "label": "Formatierung löschen",
+    "disabled": null,
+    "titel": "Direkte Formatierung entfernen (Schrift, Grösse, Farbe, Zeilenabstand)"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "62ms Keine Änderung nötig."
+     ],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "62ms Keine Änderung nötig."
+     ],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "62ms Keine Änderung nötig."
+     ],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "rueck",
+   "klicks": 0,
+   "quelleGleichOriginal": true
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "wort",
+   "wort": "David",
+   "r1": {
+    "ok": true,
+    "eltern": "<span data-lw-q-qyzfeu1n=\"19\">David Basic</span>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<span data-lw-q-qyzfeu1n=\"19\">David Basic</span>"
+   },
+   "auswahl": "David",
+   "ce": true
+  },
+  {
+   "schritt": "klick",
+   "befehl": "bearbeiten.ausschneiden",
+   "info": {
+    "label": "Ausschneiden",
+    "disabled": null,
+    "titel": "Ausschneiden (⌘X)"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Ausschneiden"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Ausschneiden"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Ausschneiden"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": true,
+   "quelleGleichOriginal": false,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "eval",
+   "js": "JSON.stringify(LW.hoOriginal.wahl()).slice(0,200)",
+   "wert": "{\"art\":\"wahl\",\"q\":19,\"tag\":\"span\",\"text\":\"Stand: 01.12.2026\",\"anzahl\":1,\"kette\":[1,6,7,8,14,18,19],\"rechteck\":{\"x\":440.28125,\"y\":1048.78125,\"b\":100.28125,\"h\":17.03125},\"von\":true}"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "text.format-weg",
+   "info": {
+    "label": "Formatierung löschen",
+    "disabled": null,
+    "titel": "Direkte Formatierung entfernen (Schrift, Grösse, Farbe, Zeilenabstand)"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 2,
+       "vor": 0,
+       "letzter": "Formatierung löschen"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 2,
+       "vor": 0,
+       "letzter": "Formatierung löschen"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 2,
+       "vor": 0,
+       "letzter": "Formatierung löschen"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": true,
+   "quelleGleichOriginal": false,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "eval",
+   "js": "JSON.stringify(LW.hoOriginal.wahl()).slice(0,200)",
+   "wert": "null"
+  },
+  {
+   "schritt": "download",
+   "name": "fw-nach",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/cloud-modell-g5m/fw-nach/modell.html",
+   "sha": "a1e87dbdb22438c4fab1924ff978f36a42fa274c1cca524333966c735d80ad80",
+   "gleichOriginal": false,
+   "bytes": 92000,
+   "quelleGleichDownload": true
+  },
+  {
+   "schritt": "rueck",
+   "klicks": 2,
+   "quelleGleichOriginal": true
+  },
+  {
+   "schritt": "download",
+   "name": "fw-rueck",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/cloud-modell-g5m/fw-rueck/modell.html",
+   "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+   "gleichOriginal": true,
+   "bytes": 92037,
+   "quelleGleichDownload": true
+  }
+ ],
+ "shaOriginal": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+ "letzterDl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/cloud-modell-g5m/fw-rueck/modell.html",
+ "ende": "2026-12-04T14:15:45.402Z",
+ "konsolenFehler": []
+}

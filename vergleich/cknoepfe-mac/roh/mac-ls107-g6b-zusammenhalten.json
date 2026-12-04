@@ -1,0 +1,190 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/lernbegleiter-ls107.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls107-g6b-zusammenhalten",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/mac-ls107-g6b-zusammenhalten",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 6b-zusammenhalten absatz.zusammenhalten\""
+   },
+   {
+    "art": "reiter",
+    "name": "Layout"
+   },
+   {
+    "art": "wort",
+    "wort": "Verstehen"
+   },
+   {
+    "art": "reiter",
+    "name": "Layout"
+   },
+   {
+    "art": "klick",
+    "befehl": "absatz.zusammenhalten",
+    "proben": [
+     300,
+     1500,
+     4000
+    ]
+   },
+   {
+    "art": "download",
+    "name": "absatz.zusammenhalten-nach"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "rueck",
+    "max": 20
+   },
+   {
+    "art": "download",
+    "name": "absatz.zusammenhalten-rueck"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:38:55.366Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 102,
+    "pickerAufrufe": 1,
+    "bereitMs": 495
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 6b-zusammenhalten absatz.zusammenhalten\"",
+   "wert": "=== 6b-zusammenhalten absatz.zusammenhalten"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Layout",
+   "id": "layout"
+  },
+  {
+   "schritt": "wort",
+   "wort": "Verstehen",
+   "r1": {
+    "ok": true,
+    "eltern": "<a data-lw-q-qgwl1smy=\"22\" href=\"#verstehen\" data-v=\"verstehen\">Verstehen</a>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<a data-lw-q-qgwl1smy=\"22\" href=\"#verstehen\" data-v=\"verstehen\">Verstehen</a>"
+   },
+   "auswahl": "Verstehen",
+   "ce": true
+  },
+  {
+   "schritt": "reiter",
+   "name": "Layout",
+   "id": "layout"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "absatz.zusammenhalten",
+   "info": {
+    "label": "Nicht vom nächsten Absatz trennen",
+    "disabled": null,
+    "titel": "Nicht vom nächsten Absatz trennen"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Absätze zusammenhalten"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Absätze zusammenhalten"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Absätze zusammenhalten"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": true,
+   "quelleGleichOriginal": false,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "download",
+   "name": "absatz.zusammenhalten-nach",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls107-g6b-zusammenhalten/absatz.zusammenhalten-nach/lernbegleiter-ls107.html",
+   "sha": "bc282695fe1478ecc87bda70547163146be702c4c3cee846de6f7bf46be318ad",
+   "gleichOriginal": false,
+   "bytes": 243318,
+   "quelleGleichDownload": true
+  },
+  {
+   "schritt": "rueck",
+   "klicks": 1,
+   "quelleGleichOriginal": true
+  },
+  {
+   "schritt": "download",
+   "name": "absatz.zusammenhalten-rueck",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls107-g6b-zusammenhalten/absatz.zusammenhalten-rueck/lernbegleiter-ls107.html",
+   "sha": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+   "gleichOriginal": true,
+   "bytes": 243291,
+   "quelleGleichDownload": true
+  }
+ ],
+ "shaOriginal": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "letzterDl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls107-g6b-zusammenhalten/absatz.zusammenhalten-rueck/lernbegleiter-ls107.html",
+ "ende": "2026-12-04T13:39:18.757Z",
+ "konsolenFehler": []
+}
