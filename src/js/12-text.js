@@ -13,6 +13,8 @@
   var LP_GRUND = 'Im Lernpfad-Dossier hat jede Seite ihre eigene Gestaltung. Formatvorlagen, Zeilenabstand und Listenebenen des Werkzeugs gelten dort nicht.';
   function imLernpfadText() { return !!(LW.lernpfad && LW.lernpfad.imText && LW.lernpfad.imText()); }
   LW.LP_GRUND = LP_GRUND;
+  /* M-06 Rest: Absatzformate in der Markierung (Lernpfad), sonst null; Grundlage des Gedrückt-Zustands von Ausrichtung und Liste */
+  function lpFormate() { return LW.lernpfad && typeof LW.lernpfad.absatzFormate === 'function' ? LW.lernpfad.absatzFormate() : null; }
   function mitMarkierung() {
     var g = imText(); if (g !== true) return g;
     return E.auswahl().text ? true : 'Markiere zuerst Text.';
@@ -132,7 +134,9 @@
   function listenBefehl(id, titel, art) {
     LW.befehl(id, {
       titel: titel, funktion: art === 'punkt' ? 'W19' : null, aktiv: imText,
-      gedrueckt: function () { var a = E.auswahl(), f = a.blockIds[0] && LW.block(a.blockIds[0]); return !!(f && f.block.liste && f.block.liste.art === art); },
+      gedrueckt: function () {
+        var lp = lpFormate(); if (lp) return lp.every(function (x) { return !!(x.liste && x.liste.art === (art === 'punkt' ? 'aufzaehlung' : 'nummerierung')); });   // M-06: Lernpfad liest das Absatzformat
+        var a = E.auswahl(), f = a.blockIds[0] && LW.block(a.blockIds[0]); return !!(f && f.block.liste && f.block.liste.art === art); },
       ausfuehren: function () {
         var la = art === 'punkt' ? 'aufzaehlung' : 'nummerierung';   // M-06: im Lernpfad-Text das Absatzformat der Studio-Absätze
         var lp = LW.lernpfad && LW.lernpfad.absatzAendern ? LW.lernpfad.absatzAendern(titel, function (fm, alle) {
@@ -171,7 +175,9 @@
   LW.blockAusrichtung = function (b) { return (b && b.ausrichtung) || vorlagenAusrichtung(b) || 'links'; };
   [['links', 'Linksbündig'], ['mitte', 'Zentriert'], ['rechts', 'Rechtsbündig']].forEach(function (x) {
     LW.befehl('text.aus-' + x[0], { titel: x[1], aktiv: imText,
-      gedrueckt: function () { var a = E.auswahl(), f = a.blockIds[0] && LW.block(a.blockIds[0]); return !!f && LW.blockAusrichtung(f.block) === x[0]; },
+      gedrueckt: function () {
+        var lp = lpFormate(); if (lp) return lp.every(function (fm) { return (fm.ausrichtung || 'links') === x[0]; });   // M-06: Lernpfad liest das Absatzformat
+        var a = E.auswahl(), f = a.blockIds[0] && LW.block(a.blockIds[0]); return !!f && LW.blockAusrichtung(f.block) === x[0]; },
       ausfuehren: function () {
         var lp = LW.lernpfad && LW.lernpfad.absatzAendern ? LW.lernpfad.absatzAendern(x[1], function (fm) { if (x[0] === 'links') delete fm.ausrichtung; else fm.ausrichtung = x[0]; }) : null;   // M-06
         if (lp !== null) return lp;

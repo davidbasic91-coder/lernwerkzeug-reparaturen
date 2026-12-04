@@ -383,6 +383,17 @@
     return e && e.closest ? e.closest('[data-lp-edit]') : null;
   }
   L.imText = function () { return !!textAnMarke(); };
+  /* M-06 Rest: Absatzformate (format.ausrichtung, format.liste) der Absätze in der Markierung, nur lesend, für den Gedrückt-Zustand der Band-Knöpfe.
+     null = Schreibmarke nicht im Lernpfad-Text; sonst ein Feld von Format-Objekten (leer = Absatz ohne eigenes Format). */
+  L.absatzFormate = function () {
+    var t = textAnMarke(); if (!t) return null;
+    var s = window.getSelection(); if (!s.rangeCount) return null;
+    var info = infos.get(t), f = info && LW.block(info.blockId); if (!f) return null;
+    var alt = holeAm(f.block.props, info.zeiger); if (!istText(alt)) return null;
+    var r = s.getRangeAt(0), lese = leseText(t, snaps.get(t), alt), out = [];
+    lese.quellen.forEach(function (q, i) { if (!q || r.intersectsNode(q)) out.push(lese.text.absaetze[i].format || {}); });
+    return out.length ? out : null;
+  };
   /* M-06: Absatzformat (format.ausrichtung, format.liste) der Absätze in der Markierung ändern, ein Rückgängig-Schritt.
      fn(format, alleFormateVorher) ändert format; null = Schreibmarke nicht im Lernpfad-Text, false = nichts geändert. */
   L.absatzAendern = function (titel, fn) {
