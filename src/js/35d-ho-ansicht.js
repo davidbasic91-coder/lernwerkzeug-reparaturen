@@ -531,9 +531,9 @@
       }
       case 'treffer': LW.melde('ho-treffer', m); break;
       case 'auswahl': LW.melde('ho-auswahl', m); break;   // nacht-band (B1): Textauswahl im Rahmen (35o)
-      case 'gezogen': LW.melde('ho-gezogen', m); break;
+      case 'gezogen': LW.melde('ho-gezogen', m); break;   // nacht-band: freies Verschieben (35o schreibt die Quelle)
       case 'gross': LW.melde('ho-gross', m); break;   // nacht-band: Alt+Pfeil
-      case 'kontext': LW.melde('ho-kontext', m); break;   // nacht-band: Rechtsklick   // nacht-band: freies Verschieben (35o schreibt die Quelle)
+      case 'kontext': LW.melde('ho-kontext', m); break;   // nacht-band: Rechtsklick
     }
     erfuelle(m);
   }
