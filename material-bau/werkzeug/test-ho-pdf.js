@@ -117,10 +117,13 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   /* ---- Messskript: Syntax, kein </script, Rechnung ---- */
   var ms = w0.H.messskript;
   var syn = null; try { new vm.Script(ms); } catch (x) { syn = x; }
+  (function () { var m = /var FLAGS = \[([\s\S]*?)\];/.exec(PDF_QUELLE), f = m ? m[1] : '';
+    pruefe('Chrome-Start: FLAGS enthält --use-mock-keychain', f.indexOf("'--use-mock-keychain'") >= 0);
+    pruefe('Chrome-Start: FLAGS enthält --password-store=basic', f.indexOf("'--password-store=basic'") >= 0); })();
   pruefe('Messskript: Syntax gültig', !syn);
   pruefe('Messskript: enthält kein </script', ms.toLowerCase().indexOf('</script') < 0);
   pruefe('Messskript: schreibt BSLAGE', ms.indexOf('BSLAGE') > 0);
-  pruefe('Messskript: Selektoren der Aufgabe', ms.indexOf('section.page, div.page') > 0 && ms.indexOf('[data-feld], textarea, input[type=checkbox], input[type=radio], div.ampelpick') > 0);
+  pruefe('Messskript: Selektoren der Aufgabe', ms.indexOf('section.page, div.page') > 0 && ms.indexOf('[data-feld], textarea, input, select, [contenteditable], div.ampelpick') > 0);
   // Dokumentmodell: Seite 1 mit Zoom 0,5 (Rechteck halb so gross wie Layout), Seite 2 ohne
   function el(o) { o.parentElement = o.parentElement || null; o.closest = function (s) { for (var p = this; p; p = p.parentElement) if (p.__sel && s.split(',').some(function (x) { return p.__sel.indexOf(x.trim()) >= 0; })) return p; return null; };
     o.getAttribute = function (n) { return o.attrs && o.attrs[n] !== undefined ? o.attrs[n] : null; }; o.classList = { contains: function (c) { return (o.klassen || []).indexOf(c) >= 0; } };
@@ -157,6 +160,64 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
       { seite: 2, typ: 'kaestchen', x: 90, y: 100, b: 16, h: 16, name: 'amp-f01-gr', tu: 'Ampel Frage (gr)' },
       { seite: 2, typ: 'kaestchen', x: 110, y: 100, b: 16, h: 16, name: 'amp-f01-ro', tu: 'Ampel Frage (ro)' }]));
   }
+
+  /* ---- Messskript: Feld-Erkennung (istFeld) auf einem Dokumentmodell; Nachbau mit tagName, type, getAttribute, parentElement.closest ---- */
+  (function () {
+    function mk(tag, attrs, eltern, typ) {
+      var o = { tagName: tag.toUpperCase(), type: typ, attrs: attrs || {}, parentElement: eltern || null, children: [], l: 0, t: 0, w: 100, h: 20 };
+      o.getAttribute = function (n) { return o.attrs[n] !== undefined ? o.attrs[n] : null; };
+      o.classList = { contains: function () { return false; } };
+      o.getBoundingClientRect = function () { return { left: o.l, top: o.t, width: o.w, height: o.h }; };
+      o.closest = function (s) {   // [attribut]-Selektoren, ab dem Element selbst, wie im Browser
+        var m = /^\[([a-z-]+)\]$/.exec(s); if (!m) return null;   // andere Selektoren (z. B. label): keine Treffer im Nachbau
+        for (var p = o; p; p = p.parentElement) if (p.attrs[m[1]] !== undefined) return p;
+        return null;
+      };
+      return o;
+    }
+    function messen(bauer) {
+      var seite = mk('section', {}); seite.id = 'p1'; seite.offsetWidth = 800; seite.offsetHeight = 1200; seite.w = 800; seite.h = 1200;
+      var liste = bauer(seite);
+      liste.forEach(function (x, i) { x.t = 10 + i * 30; });   // je Element eine eigene Zeile, damit man sie unterscheidet
+      var out = [], d = { readyState: 'complete', fonts: null, body: { appendChild: function (n) { out.push(n); } },
+        createElement: function () { return {}; }, querySelector: function () { return null; },
+        querySelectorAll: function (sel) { return sel.indexOf('section.page') === 0 ? [seite] : liste; } };
+      var c = { document: d, window: { addEventListener: function () {} }, setTimeout: function (f) { f(); }, JSON: JSON, Array: Array, String: String, Math: Math };
+      vm.createContext(c); vm.runInContext(ms, c);
+      var l = out.length ? JSON.parse(out[0].textContent) : null;
+      return l && l.felder ? l.felder.map(function (f) { return Math.round((f.y - 10) / 30); }) : null;   // Indizes der erkannten Elemente
+    }
+    function einzeln(name, tag, attrs, typ, soll) {
+      gleich('istFeld: ' + name, messen(function (s) { return [mk(tag, attrs, s, typ)]; }), soll ? [0] : []);
+    }
+    einzeln('input ohne Typ -> Feld', 'input', {}, undefined, true);
+    einzeln('input type="" -> Feld', 'input', {}, '', true);
+    einzeln('input text -> Feld', 'input', {}, 'text', true);
+    einzeln('input number -> Feld', 'input', {}, 'number', true);
+    einzeln('input date -> Feld', 'input', {}, 'date', true);
+    einzeln('input hidden -> kein Feld', 'input', {}, 'hidden', false);
+    einzeln('input button -> kein Feld', 'input', {}, 'button', false);
+    einzeln('input password -> kein Feld', 'input', {}, 'password', false);
+    ['submit', 'reset', 'image', 'file', 'range', 'color'].forEach(function (t) { einzeln('input ' + t + ' -> kein Feld', 'input', {}, t, false); });
+    einzeln('input TEXT gross -> Feld', 'input', {}, 'TEXT', true);
+    einzeln('input PASSWORD gross -> kein Feld', 'input', {}, 'PASSWORD', false);
+    einzeln('select -> Feld', 'select', {}, 'select-one', true);
+    einzeln('contenteditable="" -> Feld', 'div', { contenteditable: '' }, undefined, true);
+    einzeln('contenteditable="true" -> Feld', 'div', { contenteditable: 'true' }, undefined, true);
+    einzeln('contenteditable="false" -> kein Feld', 'div', { contenteditable: 'false' }, undefined, false);
+    einzeln('div ohne contenteditable -> kein Feld', 'div', {}, undefined, false);
+    gleich('istFeld: verschachtelt contenteditable -> nur das äusserste', messen(function (s) {
+      var a = mk('div', { contenteditable: '' }, s), b = mk('div', { contenteditable: 'true' }, a);
+      return [a, b];
+    }), [0]);
+    gleich('istFeld: contenteditable=false aussen, innen true -> innen zählt', messen(function (s) {
+      var a = mk('div', { contenteditable: 'false' }, s), b = mk('div', { contenteditable: 'true' }, a);
+      return [a, b];
+    }), [1]);
+    gleich('istFeld: gemischte Liste behält Reihenfolge', messen(function (s) {
+      return [mk('input', {}, s, 'text'), mk('input', {}, s, 'hidden'), mk('select', {}, s), mk('input', {}, s, 'button'), mk('div', { contenteditable: 'false' }, s), mk('div', { contenteditable: '' }, s)];
+    }), [0, 2, 5]);
+  })();
 
   /* ---- einspritzen und BSLAGE lesen ---- */
   var H = w0.H;
