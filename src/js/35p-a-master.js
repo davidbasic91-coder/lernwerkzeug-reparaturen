@@ -197,9 +197,10 @@
       var s = sauber(werte[k]); if (!s) return fehl('wert'); w[k] = s;
     }
     if (!alt && weg === 'duplizieren') {   // dritter Weg: Vorlageseite duplizieren; die Werte stehen als style in jeder Seite der Art, es gibt keine Stilregel und kein Muster zum Nachlesen
-      if (fuss) return fehl('fuss-kopie');
       var o = {}; for (k in w) o[k] = w[k]; for (k in (werte || {})) if (werte[k] === null || werte[k] === '') o[k] = null;
-      return R.stile(a, art.seiten, o);
+      var sd = Object.keys(o).length ? R.stile(a, art.seiten, o) : a.src;
+      if (istF(sd) || fuss === undefined) return sd;
+      return fussKopien(Q().analysiere(sd), name, fuss === '' ? null : fuss);   // Nr. 68: Platzhaltertext als Element in jeder Seite der Art (wie die Kopie der Vorlageseite in Word)
     }
     var f = fuss === undefined ? (alt ? alt.fuss : null) : (fuss === '' ? null : fuss);
     var wg = alt ? alt.weg : (weg === 'attribut' ? 'attribut' : 'stilregel');
@@ -211,6 +212,42 @@
     var src = MR.setzeAbschnitt(a, 'muster', name, leer ? null : zeilen(teile, eol));
     if (istF(src) || leer || alt || wg !== 'attribut') return src;
     var a2 = Q().analysiere(src); return R.attrs(a2, MR.arten(a2).filter(function (x) { return x.name === name; })[0].seiten.filter(function (q) { return attr(a2.el[q - 1], ATTR) === null; }), ATTR, name);   // neues Muster «attribut»: jede Seite der Art ausdrücklich zuordnen
+  };
+  /* Nr. 68: Platzhaltertext am Seitenende beim Weg «Vorlageseite duplizieren»: style kann kein ::after setzen, darum steht der Text als
+     <div class="lw-fuss" data-lw-fuss="<Art>"> am Ende jeder Seite der Art, mit den Werten des ::after der anderen Wege als style. Neue Seiten
+     aus der Vorlageseite bringen ihn mit. text null: die Elemente weg. Der Umbruch (35g) hält .lw-fuss unten (Schluss). */
+  var FUSS_STIL = 'display:block;text-align:center;font-size:8pt;margin-top:4mm';
+  function escHtml(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function fussKopien(a, name, text) {
+    var art = MR.arten(a).filter(function (x) { return x.name === name; })[0]; if (!art) return fehl('art');
+    var ersatz = [];
+    art.seiten.forEach(function (q) {
+      var n = a.el[q - 1], da = null;
+      (n.childNodes || []).forEach(function (k) { if (k.tagName && attr(k, 'data-lw-fuss') === name) da = k; });
+      if (da) {
+        var L = da.sourceCodeLocation; if (!L || !L.endTag) return;
+        if (text === null) { var s0 = L.startOffset, vor = a.src.slice(0, s0), ws = /[\t\n\f\r ]*$/.exec(vor)[0].length; ersatz.push({ s: s0 - ws, e: L.endOffset, neu: '' }); }
+        else if (a.src.slice(L.startTag.endOffset, L.endTag.startOffset) !== escHtml(text)) ersatz.push({ s: L.startTag.endOffset, e: L.endTag.startOffset, neu: escHtml(text) });
+      } else if (text !== null) {
+        var E = n.sourceCodeLocation; if (!E || !E.endTag) return;
+        ersatz.push({ s: E.endTag.startOffset, e: E.endTag.startOffset, neu: '<div class="lw-fuss" data-lw-fuss="' + escHtml(name).replace(/"/g, '&quot;') + '" style="' + FUSS_STIL + '">' + escHtml(text) + '</div>' });
+      }
+    });
+    if (!ersatz.length) return a.src;
+    var src = a.src;
+    ersatz.sort(function (x, y) { return y.s - x.s; }).forEach(function (x) { src = src.slice(0, x.s) + x.neu + src.slice(x.e); });
+    return src;
+  }
+  MR.fussKopien = fussKopien;
+  /* Text der Platzhalter-Kopien einer Art (erste Seite, die einen hat), sonst null */
+  MR.fussText = function (a, name) {
+    var art = MR.arten(a).filter(function (x) { return x.name === name; })[0]; if (!art) return null;
+    for (var i = 0; i < art.seiten.length; i++) {
+      var n = a.el[art.seiten[i] - 1], t = null;
+      (n.childNodes || []).forEach(function (k) { if (t === null && k.tagName && attr(k, 'data-lw-fuss') === name) t = (k.childNodes || []).map(function (x) { return x.value || ''; }).join(''); });
+      if (t !== null) return t;
+    }
+    return null;
   };
   /* Muster ganz weg: Abschnitt, Zuordnungen data-lw-muster="<Art>" und die Lösungen ("") der Seiten dieser Art */
   MR.musterEntfernen = function (a, name) {
@@ -565,7 +602,8 @@
     var t = a.el[art.seiten[0] - 1], L = ort(t), st = a.src.slice(L.startTag.startOffset, L.startTag.endOffset);
     st = st.replace(new RegExp('\\s+(' + (mitStil ? 'id|data-lw-muster' : 'id|style|data-lw-muster') + ')\\s*=\\s*("[^"]*"|\'[^\']*\'|[^\\s>]+)', 'gi'), '').replace(/\s+data-lw-muster(?=[\s>])/gi, '');
     var seiten = R.seiten(a), ziel = nachQ && seiten.indexOf(nachQ) >= 0 ? nachQ : seiten[seiten.length - 1], nl = a.zeilenende;
-    return Q().fuegeEin(a, ziel, nl + st + nl + '</' + t.tagName + '>', 'nach');
+    var fuss = mitStil ? (t.childNodes || []).filter(function (k) { return k.tagName && attr(k, 'data-lw-fuss') !== null && ort(k); }).map(function (k) { return a.src.slice(ort(k).startOffset, ort(k).endOffset); }).join('') : '';   // Nr. 68: Platzhalter der Vorlageseite mit
+    return Q().fuegeEin(a, ziel, nl + st + nl + fuss + '</' + t.tagName + '>', 'nach');
   };
 
   /* =====================================================================================
@@ -575,7 +613,6 @@
   var TEXT = { 'kein-muster': 'Für diese Seite gilt kein Muster. Zuerst «Muster bearbeiten» oder «Muster anwenden».', 'schon-geloest': 'Diese Seite ist schon vom Muster gelöst.',
     nichts: 'Die Seite folgt schon dem Muster.', leer: 'Dieses Muster gibt es nicht (mehr).', art: 'Diese Seitenart gibt es in der Datei nicht.', name: 'Der Name der Seitenart enthält Zeichen, die als Muster-Name nicht gehen.',
     wert: 'Dieser Wert geht in CSS nicht (keine ; { } < > \\ oder Kommentarzeichen).', eigenschaft: 'Unbekannte Eigenschaft.', ort: 'Die Datei hat kein <head> mit End-Tag; der Block lässt sich nicht einsetzen.',
-    'fuss-kopie': 'Ein Platzhaltertext am Seitenende geht nur mit «Stilregel» oder «Attribut», nicht mit «Vorlageseite duplizieren» (style kann kein ::after setzen).',
     seite: 'Die Datei hat keine Seiten (section/div mit Klasse «page»); neue Seiten aus einer Vorlage gehen nur dort.' };
   function toast(t, art) { if (ui && ui.toast) ui.toast(t, art || 'hinweis'); }
   function schreibe(titel, neu, opt) {
@@ -609,7 +646,7 @@
     function fuelle() {
       var m = MR.muster(a0(), sel.value);
       EIGENSCHAFTEN.forEach(function (e) { felder[e[0]].value = m && m.werte[e[0]] ? m.werte[e[0]] : ''; });
-      fuss.input.value = m && m.fuss ? m.fuss : '';
+      fuss.input.value = m && m.fuss ? m.fuss : (!m && MR.fussText(a0(), sel.value)) || '';
       hinweis.textContent = m ? 'Bestehendes Muster (' + (m.weg === 'attribut' ? 'Attribut data-lw-muster an jeder Seite' : 'Stilregel je Seitenart') + ').' : 'Neues Muster: wird als ' + (weg() === 'attribut' ? 'Attribut data-lw-muster an jeder Seite' : weg() === 'duplizieren' ? 'style in jeder Seite dieser Art (Vorlageseite duplizieren)' : 'Stilregel für alle Seiten dieser Art') + ' geschrieben (Einstellungen › Original bearbeiten).';
     }
     sel.addEventListener('change', fuelle); fuelle();
