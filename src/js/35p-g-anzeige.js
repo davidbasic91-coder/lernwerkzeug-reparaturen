@@ -501,6 +501,16 @@
         } else if (m.was === 'funde') wellenFunde(m);
         else if (m.was === 'neu-pruefen') planeWellen(0);
         else if (m.was === 'sicht') { letzteSicht = -1; meldeSicht(); }
+        else if (m.was === 'zeige') {   // Navigation: zugeklappte <details> um das Ziel öffnen (nur Ansicht, nicht die Quelle), dann hinrollen
+          var n = X.alle(m.q)[0];
+          if (n) {
+            for (var p = n.parentNode; p && p.nodeType === 1; p = p.parentNode) {
+              if (p.localName !== 'details' || p.open) continue;
+              var su = p.querySelector(':scope > summary'); if (!(su && su.contains(n))) p.open = true;
+            }
+            if (n.scrollIntoView) n.scrollIntoView({ block: 'center' });
+          }
+        }
       },
       filter: filter
     };
@@ -721,7 +731,7 @@
     var el = ui.el, a = O().analyse(), g = A.gliederung(a), s = A.seiten(a), w = O().wahl(), wq = w && w.q ? w.q : 0;
     var liste = el('ul', { class: 'lw-ho-nav', role: 'tree', 'aria-label': 'Überschriften' }, g.map(function (h) {
       var b = el('button', { type: 'button', class: 'lw-ho-nav-ziel', 'data-q': String(h.q), style: 'padding-left:' + ((h.ebene - 1) * 12 + 4) + 'px', 'aria-current': h.q === wq ? 'true' : null, text: (h.text || '(ohne Text)') + (h.seite ? '  · S. ' + h.seite : '') });
-      b.addEventListener('click', function () { O().waehle(h.q, true); });
+      b.addEventListener('click', function () { O().sende({ art: 'anzeige', was: 'zeige', q: h.q }); O().waehle(h.q, true); });
       return el('li', { role: 'treeitem', 'aria-level': String(h.ebene) }, [b]);
     }));
     var kinder = [g.length ? liste : el('p', { class: 'lw-text-leise', text: 'Die Datei hat keine Überschriften (h1–h6).' })];
