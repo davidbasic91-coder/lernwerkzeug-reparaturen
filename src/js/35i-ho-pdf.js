@@ -544,7 +544,18 @@
         melde('Felder einsetzen …');
         try {
           if (!(window.PDFLib && window.PDFLib.PDFDocument)) await LW.ladeSkript('lib/pdf-lib.min.js');   // 35h braucht pdf-lib; bisher kam es nur nach einem normalen PDF-Export (40-export-pdf.js)
-          var mitFeldern = await LW.hoFelder.setze(pdf, messung);
+          var mitFeldern;
+          try { mitFeldern = await LW.hoFelder.setze(pdf, messung); }
+          catch (e0) {
+            /* nacht/ablehnungen: bricht eine Seite im Druck anders um als am Bildschirm, wird die Lage der Felder im Druck selbst gemessen (Farbmarken wie bei D/E/F),
+               statt das PDF ohne Felder abzugeben. Die Farbmarken ändern weder Grösse noch Umbruch, darum passt die Messung zum Druck. */
+            if (!(e0 && e0.code === 'seitenzahl')) throw e0;
+            var zweite = await reiterMessung();
+            if (!zweite) throw e0;
+            meldungen.push(e0.message.replace(/ Es werden keine Felder gesetzt\.$/, '') + ' Die Felder wurden darum im Druck selbst gemessen.');
+            messung = zweite; erg.seiten = messung.seiten.length;
+            mitFeldern = await LW.hoFelder.setze(pdf, messung);
+          }
           erg.pdf = mitFeldern; erg.mitFelder = true;
           (LW.hoFelder.hinweise || []).forEach(function (h) { meldungen.push(h); });   // nacht/ablehnungen
           messung.felder.forEach(function (f) { if (f.typ === 'text') erg.anzahl.text++; else if (f.typ === 'auswahl') erg.anzahl.auswahl = (erg.anzahl.auswahl || 0) + 1; else erg.anzahl.kaestchen++; });

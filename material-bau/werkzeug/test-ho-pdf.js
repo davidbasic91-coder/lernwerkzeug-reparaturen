@@ -380,7 +380,7 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   var wa = bauen({ chromeOrt: [CHROME], pdfSeiten: 3 });
   r = await wa.H.erzeuge(doc());
   pruefe('Seitenzahl ungleich: PDF ohne Felder', r.mitFelder === false && (await L.PDFDocument.load(r.pdf)).getForm().getFields().length === 0);
-  pruefe('Seitenzahl ungleich: Meldung nennt 3 und 2', r.meldungen.length === 1 && /3 Seiten/.test(r.meldungen[0]) && /2/.test(r.meldungen[0]));
+  pruefe('Seitenzahl ungleich, Nachmessen im Druck nicht lesbar: Meldung nennt 3 und 2', r.meldungen.length === 2 && /nicht lesen/.test(r.meldungen[0]) && /3 Seiten/.test(r.meldungen[1]) && /2/.test(r.meldungen[1]));
   gleich('Seitenzahl ungleich: nichts übrig', spuren(wa), []);
 
   /* ---- D8: Bauart ohne Seiten ---- */
@@ -450,8 +450,9 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
     try { new vm.Script(ms); new vm.Script(ms0); } catch (x) { syn2 = x; }
     pruefe('Markierskript: Syntax gültig, kein </script, mit und ohne Farbe', !syn2 && ms.toLowerCase().indexOf('</script') < 0 && ms.indexOf('true);') > 0 && ms0.indexOf('false);') > 0);
   })();
-  async function markerPdf() {
+  async function markerPdf(n) {
     var d = await L.PDFDocument.create(), p1 = d.addPage(paar(595.28, 841.89)), p2 = d.addPage(paar(595.28, 841.89));
+    for (var z = 2; z < (n || 2); z++) d.addPage(paar(595.28, 841.89));
     p1.drawRectangle({ x: 75, y: 700, width: 150, height: 30, color: L.rgb(1 / 255, 0, 1 / 255) });          // n = 1 (Text)
     p2.drawRectangle({ x: 75, y: 600, width: 12, height: 12, color: L.rgb(1 / 255, 0, 2 / 255) });           // n = 2 (Kästchen)
     p2.drawRectangle({ x: 75, y: 500, width: 120, height: 20, color: L.rgb(1 / 255, 0, 3 / 255) });          // n = 3 (Auswahl)
@@ -470,6 +471,13 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   gleich('markerLage: Seite, Lage in px, Teile', [lm.felder[1], lm.felder[2], lm.felder[3]].map(function (f) { return [f.seite, f.x, f.y, f.b, f.h, f.teile]; }),
     [[1, 100, 149.19, 200, 40, 1], [2, 100, 306.52, 16, 16, 1], [2, 100, 429.19, 160, 26.67, 1]]);
   pruefe('Reiter: Arbeitsdatei im Markierlauf mit Farbskript, Druck ohne Skript, alles gelöscht', wr.inhalte[1].text.indexOf('true);') > 0 && wr.inhalte[2].text.indexOf('<script>') < 0 && spuren(wr).length === 0);
+  /* nacht/ablehnungen (35h:67): A-Datei, deren Druck anders umbricht (3 statt 2 Seiten): Felder werden im Druck selbst gemessen, statt wegzufallen */
+  var dumps = 0, wu = bauen({ chromeOrt: [CHROME], pdfSeiten: 3, markerPdf: function () { return markerPdf(3); },
+    lage: function () { return ++dumps === 1 ? dom(lageJson(MESSUNG2)) : dom(lageJson(mliste)); } });
+  r = await wu.H.erzeuge(doc());
+  pruefe('35h:67 anderer Umbruch: PDF mit Feldern aus der Druckmessung', r.mitFelder === true && r.seiten === 3 && r.anzahl.text === 1 && r.anzahl.kaestchen === 1 && r.anzahl.auswahl === 1);
+  pruefe('35h:67 Meldung nennt den anderen Umbruch und das Nachmessen', r.meldungen.some(function (m) { return /3 Seiten/.test(m) && /im Druck selbst gemessen/.test(m); }));
+  pruefe('35h:67 Felder liegen im PDF auf den Seiten des Drucks', (await L.PDFDocument.load(r.pdf)).getForm().getFields().length === 3 && spuren(wu).length === 0);
   var wr2 = bauen({ chromeOrt: [CHROME], lage: dom(lageJson(mliste)), markerPdf: markerPdf, pdfSeiten: 3 });
   r = await wr2.H.erzeuge(doc({ bauart: 'D' }));
   pruefe('Reiter: Seitenzahl Marker-PDF ≠ Druck-PDF: ohne Felder, Meldung', r.mitFelder === false && r.meldungen.some(function (m) { return /3 Seiten/.test(m); }));
