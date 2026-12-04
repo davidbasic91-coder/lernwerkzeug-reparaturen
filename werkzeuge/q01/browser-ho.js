@@ -94,7 +94,7 @@ function waehleDatei(name, text, ohneOriginal) {
     'await warte(function () { return window.LW && LW.befehle && LW.befehle["import.html"] && LW.hoOriginal; }, 20000);' +
     (ohneOriginal ? 'window.__hoSicher = LW.hoOriginal; LW.hoOriginal = undefined;' : '') +
     'var ein = null, alt = HTMLInputElement.prototype.click; HTMLInputElement.prototype.click = function () { if (this.type === "file") { ein = this; return; } return alt.apply(this, arguments); };' +
-    'LW.fuehreAus("import.html"); HTMLInputElement.prototype.click = alt;' +
+    'LW.fuehreAus("import.html"); await warte(function () { return ein; }, 3000); HTMLInputElement.prototype.click = alt;' +   // nacht-par-k: mit 35n kommt die Eingabe erst nach dem (ohne Geste abgelehnten) showOpenFilePicker, also später
     'if (!ein) return { fehler: "keine Dateieingabe" };' +
     'var dt = new DataTransfer(); dt.items.add(new File([' + (Array.isArray(text) ? 'new Uint8Array(' + JSON.stringify(text) + ')' : JSON.stringify(text)) + '],' + JSON.stringify(name) + ', { type: "text/html" })); ein.files = dt.files; ein.dispatchEvent(new Event("change"));' +
     'var d = await warte(function () { return document.querySelector("#lw-dialoge .lw-dialog"); });' +
