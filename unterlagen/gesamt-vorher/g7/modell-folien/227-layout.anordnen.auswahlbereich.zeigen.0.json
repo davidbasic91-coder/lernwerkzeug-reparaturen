@@ -1,0 +1,55 @@
+{
+ "nr": 227,
+ "slug": "227-layout.anordnen.auswahlbereich.zeigen.0",
+ "datei": "modell-folien",
+ "id": "auswahlbereich.zeigen",
+ "reiter": "layout",
+ "gruppe": "anordnen",
+ "label": "Auswahlbereich",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Auswahlbereich rechts: alle Elemente der Seite; Umschalt-Klick wählt mehrere, Ziehen ändert die Reihenfolge.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Auswahlbereich rechts: alle Elemente der Seite; Umschalt-Klick wählt mehrere, Ziehen ändert die Reihenfolge.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Auswahlbereich rechts öffnen (alle Objekte der Seite)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "false\" data-rov=\"\" tabindex=\"-1\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-master\"></use></svg><span class=\"lw-bo-wort\">Auswahl</span></button></div><div class=\"lw-bo-stapel lw-bo-stapel--2",
+  "neu": "true\" data-rov=\"\" tabindex=\"-1\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-master\"></use></svg><span class=\"lw-bo-wort\">Auswahl</span></button></div><div class=\"lw-bo-stapel lw-bo-stapel--2\"",
+  "umfeld": "reich rechts öffnen (alle Objekte der Seite)\" aria-pressed=\"true\" data-rov=\"\" tabindex=\"-1\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-master\"></use></svg><span class=\"lw-bo-wort\">Auswahl</s"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9168
+}

@@ -1,0 +1,55 @@
+{
+ "nr": 279,
+ "slug": "279-ansicht.anzeigen.raster.ausrichten.0",
+ "datei": "modell",
+ "id": "raster.ausrichten",
+ "reiter": "ansicht",
+ "gruppe": "anzeigen",
+ "label": "Am Raster ausrichten",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Am Raster ausrichten ist an: Beim freien Verschieben rastet das Element am Raster ein (10 mm), auch wenn das Raster nicht angezeigt wird. Mit Alt ziehst du frei.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Am Raster ausrichten ist an: Beim freien Verschieben rastet das Element am Raster ein (10 mm), auch wenn das Raster nicht angezeigt wird. Mit Alt ziehst du frei.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 7,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Am Raster ausrichten",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "/button><button type=\"button\" role=\"checkbox\" aria-checked=\"true\" class=\"lw-bo-haken lw-w\" data-befehl=\"raster.ausrichten\" "
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9233
+}

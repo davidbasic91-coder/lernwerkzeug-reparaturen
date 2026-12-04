@@ -1,0 +1,51 @@
+{
+ "nr": 282,
+ "slug": "282-ansicht.bereiche-ansicht.verlauf.zeigen.0",
+ "datei": "lzk216-lernende",
+ "id": "verlauf.zeigen",
+ "reiter": "ansicht",
+ "gruppe": "bereiche-ansicht",
+ "label": "Verlauf",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Verlauf: 0 Schritt(e) rückgängig, 1 wiederholbar",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Verlauf: 0 Schritt(e) rückgängig, 1 wiederholbar",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 6,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Schritte-Verlauf öffnen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "282-ansicht.bereiche-ansicht.verlauf.zeigen.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6466
+}

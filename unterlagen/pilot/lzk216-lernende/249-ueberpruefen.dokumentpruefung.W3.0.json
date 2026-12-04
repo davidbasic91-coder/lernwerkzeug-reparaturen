@@ -1,0 +1,57 @@
+{
+ "nr": 249,
+ "slug": "249-ueberpruefen.dokumentpruefung.W3.0",
+ "datei": "lzk216-lernende",
+ "id": "W3",
+ "reiter": "ueberpruefen",
+ "gruppe": "dokumentpruefung",
+ "label": "Grammatik",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Claude ist hier nicht verfügbar. Diese Hilfe braucht das Internet und deine Anmeldung bei Claude.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Claude ist hier nicht verfügbar. Diese Hilfe braucht das Internet und deine Anmeldung bei Claude. | Claude ist hier nicht verfügbar. Diese Hilfe braucht das Internet und deine Anmeldung bei Claude.",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Claude ist hier nicht verfügbar. Diese Hilfe braucht das Internet und deine Anmeldung bei Claude.",
+ "tipp": "Grammatik · Claude ist hier nicht verfügbar. Diese Hilfe braucht das Internet und deine Anmeldung bei Claude.",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "249-ueberpruefen.dokumentpruefung.W3.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13461
+}

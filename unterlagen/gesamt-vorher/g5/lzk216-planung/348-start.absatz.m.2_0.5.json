@@ -1,0 +1,62 @@
+{
+ "nr": 348,
+ "slug": "348-start.absatz.m.2_0.5",
+ "datei": "lzk216-planung",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "2,0",
+ "art": "Menüeintrag",
+ "elter": "Zeilenabstand",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": " style=\"line-height:2\"",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die Kette auf einen Blick",
+  "wort": "Kette"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 6898,
+  "altLen": 0,
+  "neuLen": 22,
+  "alt": "",
+  "neu": " style=\"line-height:2\"",
+  "umfeld": "yle=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><div class=\"t\" style=\"line-height:2\">Die Kette auf einen Blick</div><div class=\"s\">Planungsübers"
+ },
+ "foto": "348-start.absatz.m.2_0.5.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7632
+}

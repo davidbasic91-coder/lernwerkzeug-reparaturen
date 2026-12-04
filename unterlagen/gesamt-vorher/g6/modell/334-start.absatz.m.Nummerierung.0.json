@@ -1,0 +1,70 @@
+{
+ "nr": 334,
+ "slug": "334-start.absatz.m.Nummerierung.0",
+ "datei": "modell",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "Nummerierung",
+ "art": "Menüeintrag",
+ "elter": "Nummerierung (Optionen)",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "ol><li><div class=\"cover-kicker\">Merkmal 9 nach Hilbert Meyer</div></li></ol",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [
+  [
+   "Rahmen unten",
+   "Rahmen oben",
+   "Oben und unten",
+   "Rahmen aussen",
+   "Kein Rahmen"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9484,
+  "altLen": 58,
+  "neuLen": 76,
+  "alt": "div class=\"cover-kicker\">Merkmal 9 nach Hilbert Meyer</div",
+  "neu": "ol><li><div class=\"cover-kicker\">Merkmal 9 nach Hilbert Meyer</div></li></ol",
+  "umfeld": "=\"cover-nine\">9</div></div>\n  <div class=\"cover-card\">\n    <ol><li><div class=\"cover-kicker\">Merkmal 9 nach Hilbert Meyer</div></li></ol>\n    <h1>Modelllektion Transparente Leistungserwartungen</h"
+ },
+ "foto": "334-start.absatz.m.Nummerierung.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7984
+}

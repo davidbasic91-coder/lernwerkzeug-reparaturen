@@ -1,0 +1,62 @@
+{
+ "nr": 305,
+ "slug": "305-start.schrift.m.kleinbuchstaben.1",
+ "datei": "modell",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "kleinbuchstaben",
+ "art": "Menüeintrag",
+ "elter": "Gross-/Kleinschreibung",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "m",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9509,
+  "altLen": 1,
+  "neuLen": 1,
+  "alt": "M",
+  "neu": "m",
+  "umfeld": "v>\n  <div class=\"cover-card\">\n    <div class=\"cover-kicker\">merkmal 9 nach Hilbert Meyer</div>\n    <h1>Modelllektion Tran"
+ },
+ "foto": "305-start.schrift.m.kleinbuchstaben.1.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7627
+}

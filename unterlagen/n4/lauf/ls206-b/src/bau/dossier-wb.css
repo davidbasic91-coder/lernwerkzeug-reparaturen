@@ -1,0 +1,35 @@
+/* Agent wb: Wissen W4 bis W6, Glossar, Literatur (LS 2.06) */
+.wb-lead{font-size:11pt;line-height:1.38;margin:1.5mm 0 2.5mm}
+.wb-tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2mm;margin:2mm 0 3mm}
+.wb-tl>div{min-width:0;border-radius:8px;color:#fff;padding:2mm 1.6mm;font-size:11pt;line-height:1.25}
+.wb-tl span{display:block;font-size:9pt;letter-spacing:0;text-transform:uppercase;opacity:.92}
+.wb-tl b{display:block;font-family:"Century Gothic",Questrial,sans-serif;font-size:11pt;margin:.4mm 0}
+.wb-tl i{display:block;font-style:normal;font-size:11pt;opacity:.95}
+.wb-tl .p1{background:#c9a07a;color:#3a2314}.wb-tl .p2{background:#a87754}.wb-tl .p3{background:#7d4b33}.wb-tl .p4{background:#5f3a28}.wb-tl .p5{background:#4a2c1e}
+.wb-tl3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wb-tl3 .p1{background:#c9a07a;color:#3a2314}.wb-tl3 .p3{background:#7d4b33}.wb-tl3 .p5{background:#4a2c1e}
+table.wbt{width:100%;border-collapse:collapse;margin:1mm 0 2mm}
+table.wbt th{background:var(--m);color:#fff;font-size:11pt;text-align:left;padding:1.4mm 2mm}
+table.wbt td{font-size:11pt;line-height:1.28;padding:1.4mm 2mm;vertical-align:top;border-bottom:1px solid #e0e3d0}
+table.wbt td:first-child{width:22%;background:#f6ece3}
+table.wbt4 td:first-child{width:9%;text-align:center}
+.wb-two{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:2.5mm 0}
+.wb-two>div,.wb-two2>div{background:#fafbf6;border:1px solid #e0e3d0;border-radius:8px;padding:2.5mm 3mm;font-size:11pt;line-height:1.3}
+.wb-two b,.wb-two2 b{display:flex;align-items:center;gap:1.5mm;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);margin-bottom:1mm}
+.wb-two .ic,.wb-two2 .ic{width:19px;height:19px;flex:none;color:var(--g)}
+.wb-two2{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:2.5mm 0}
+.wb-two2>div{display:block}
+.wb-svg{width:100%;height:auto;display:block;margin:1.5mm 0 2.5mm}
+.wb-steps{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;margin:2mm 0}
+.wb-steps>div{display:block;background:#fafbf6;border:1px solid #e0e3d0;border-radius:8px;padding:2.5mm 3mm 2.5mm 11mm;position:relative;font-size:11pt;line-height:1.3}
+.wb-steps span{position:absolute;left:2.5mm;top:2.5mm;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--g);color:#fff;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center}
+.wb-steps b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);margin-bottom:.8mm}
+.wb-gap{font-size:11pt;line-height:1.35;margin:2mm 0}
+.wb-cap{font-size:9pt;color:#555;margin:0 0 2mm}
+.wb-leg{display:flex;gap:6mm;font-size:11pt;margin:1mm 0}
+.wb-leg span:before{content:"";display:inline-block;width:4mm;height:4mm;border-radius:2px;background:var(--c);margin-right:1.5mm;vertical-align:-.6mm}
+.wb-lit{display:grid;grid-template-columns:1fr;gap:4mm;font-size:11pt;line-height:1.4}
+.wb-lit-sec{background:#fafbf6;border:1px solid #e0e3d0;border-left:5px solid #7d4b33;border-radius:0 8px 8px 0;padding:3mm 4mm}
+.wb-lit-sec .tit{font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;color:var(--d);font-size:11pt}
+.wb-lit-sec ul{margin:1.5mm 0 0;padding-left:5mm}
+.wb-lit-sec li{margin-bottom:.8mm}

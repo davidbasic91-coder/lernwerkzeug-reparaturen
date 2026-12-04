@@ -1,0 +1,59 @@
+{
+ "nr": 4,
+ "slug": "004-start.zwischenablage.W18.0",
+ "datei": "lzk210-lernende",
+ "id": "W18",
+ "reiter": "start",
+ "gruppe": "zwischenablage",
+ "label": "Format übertragen",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Kein Zeichenformat an dieser Stelle. Ziel wird ohne Format.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Kein Zeichenformat an dieser Stelle. Ziel wird ohne Format.",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 22,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Format übertragen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": " data-taste=\"F\" data-tipp=\"Format übertragen\" aria-pressed=\"true\" data-rov=\"\" tabindex=\"-1\"><svg class=\"lw-sym\" aria-hidden"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9766
+}

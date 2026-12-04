@@ -1,0 +1,58 @@
+{
+ "nr": 218,
+ "slug": "218-layout.textfluss.fluss.umschalten.0",
+ "datei": "modell-folien",
+ "id": "fluss.umschalten",
+ "reiter": "layout",
+ "gruppe": "textfluss",
+ "label": "Textfluss",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Die Datei hat keine zwei Seiten (section/div mit Klasse «page»). | Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).",
+ "zielVersuche": [
+  "keins",
+  "wort",
+  "absatz",
+  "liste(nicht gewählt)"
+ ],
+ "ziel": "absatz",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).",
+ "tipp": "Textfluss ein- oder ausschalten: Text läuft über die Seiten weiter (gedrückt = ein) · Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "218-layout.textfluss.fluss.umschalten.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13752
+}

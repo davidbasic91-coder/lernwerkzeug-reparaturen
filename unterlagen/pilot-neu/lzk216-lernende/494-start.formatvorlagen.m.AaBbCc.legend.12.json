@@ -1,0 +1,26 @@
+{
+ "nr": 494,
+ "slug": "494-start.formatvorlagen.m.AaBbCc.legend.12",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCc.legend",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Eintrag «AaBbCc.legend» nicht an Stelle 12 (Menü ist zustandsabhängig)",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "foto": "494-start.formatvorlagen.m.AaBbCc.legend.12.png"
+}

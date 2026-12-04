@@ -1,0 +1,29 @@
+{
+ "nr": 99,
+ "slug": "099-start.formatvorlagen.m.AaBbCc.cover-card.26",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCc.cover-card",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Eintrag «AaBbCc.cover-card» nicht an Stelle 26 (Menü ist zustandsabhängig)",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 6,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "foto": "099-start.formatvorlagen.m.AaBbCc.cover-card.26.png"
+}

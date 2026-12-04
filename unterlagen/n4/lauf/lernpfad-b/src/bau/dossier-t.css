@@ -1,0 +1,16 @@
+/* Agent t: part 1 */
+/* both practice pictures uncropped */
+#t1p .story img{height:auto;aspect-ratio:auto;object-fit:contain}
+#t1p .story{grid-template-columns:68mm 1fr}
+#t1p .story.rev{grid-template-columns:1fr 68mm}
+/* the three questions inside step 1 of the entry task */
+.steps span.tq{display:block;margin-top:1mm;padding-left:3.5mm;text-indent:-3.5mm}
+table.t-gut td:first-child{width:34mm;font-weight:700}
+table.t-gut th:nth-child(2),table.t-gut td:nth-child(2){width:34mm}
+/* solutions: tighter spacing on L12, wider first column on L11 */
+.lv.t-eng{gap:1mm;margin-top:1mm}
+.lv.t-eng>div{padding:.8mm 4mm;line-height:1.28}
+.lv.t-eng p{margin:0}
+table.tw.ls.t-eng{margin:1mm 0 0}
+table.tw.ls.t-eng td{padding-top:.5mm;padding-bottom:.5mm;line-height:1.25}
+#l11 table.tw.ls td:first-child{width:50mm}

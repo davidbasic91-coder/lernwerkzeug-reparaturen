@@ -1,0 +1,63 @@
+{
+ "nr": 2,
+ "slug": "002-start.zwischenablage.bearbeiten.ausschneiden.0",
+ "datei": "ls105",
+ "id": "bearbeiten.ausschneiden",
+ "reiter": "start",
+ "gruppe": "zwischenablage",
+ "label": "Ausschneiden",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Selbstbestimmung ermöglichen und Entsche",
+  "wort": "ermöglichen"
+ },
+ "zielWahl": {
+  "q": 13,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Ausschneiden (⌘X)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 2746261,
+  "altLen": 89,
+  "neuLen": 0,
+  "alt": "<div class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>",
+  "neu": "",
+  "umfeld": "05</div>\n<h1>Selbstbestimmung und Entscheidungsfindung</h1>\n\n<div class=\"dates\"><span class=\"\">TEIL 1</span><span class="
+ },
+ "foto": "002-start.zwischenablage.bearbeiten.ausschneiden.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10466
+}

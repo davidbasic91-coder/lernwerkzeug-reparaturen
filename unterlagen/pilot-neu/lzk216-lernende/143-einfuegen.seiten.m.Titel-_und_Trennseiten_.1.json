@@ -1,0 +1,55 @@
+{
+ "nr": 143,
+ "slug": "143-einfuegen.seiten.m.Titel-_und_Trennseiten_.1",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "seiten",
+ "label": "Titel- und Trennseiten …",
+ "art": "Menüeintrag",
+ "elter": "Neue Seite einfügen (Optionen)",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "\n<div class=\"page\" style=\"--ln:#6B4E9E;--bg:#EDE7F7;--dk:#48336C;\">\n</div>",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 64453,
+  "altLen": 0,
+  "neuLen": 74,
+  "alt": "",
+  "neu": "\n<div class=\"page\" style=\"--ln:#6B4E9E;--bg:#EDE7F7;--dk:#48336C;\">\n</div>",
+  "umfeld": "HK d4<span class=\"r\">BFS Basel · FaBe EFZ</span></div></div>\n<div class=\"page\" style=\"--ln:#6B4E9E;--bg:#EDE7F7;--dk:#48336C;\">\n</div></body></html>"
+ },
+ "foto": "143-einfuegen.seiten.m.Titel-_und_Trennseiten_.1.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6561
+}

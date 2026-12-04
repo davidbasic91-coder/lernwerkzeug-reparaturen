@@ -1,0 +1,63 @@
+{
+ "nr": 17,
+ "slug": "017-start.schrift.vorlage.farbe.0",
+ "datei": "lzk216-lernende",
+ "id": "vorlage.farbe",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Schriftfarbe",
+ "art": "Menü-Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (6 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Schriftfarbe · markierter Text",
+ "hoGrund": false,
+ "menue": [
+  [
+   "Akzent",
+   "Fläche",
+   "Linie",
+   "Text / Überschrift",
+   "Hintergrund",
+   "Andere Farbe …"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "false\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-einfuegen\" class=\"lw-bo-tab\" aria-selected=\"false\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"-1\" data-reiter=\"einfuegen\" data-ta",
+  "neu": "true\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-einfuegen\" class=\"lw-bo-tab\" aria-selected=\"false\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"-1\" data-reiter=\"einfuegen\" data-tas",
+  "umfeld": "=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"true\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-einfuegen\" class=\"lw-bo-tab\" aria-selected=\"false\" aria-controls=\"lw-b"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7564
+}

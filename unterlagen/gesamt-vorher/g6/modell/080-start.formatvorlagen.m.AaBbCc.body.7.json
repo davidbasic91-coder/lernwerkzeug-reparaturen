@@ -1,0 +1,47 @@
+{
+ "nr": 80,
+ "slug": "080-start.formatvorlagen.m.AaBbCc.body.7",
+ "datei": "modell",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCc.body",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Unverändert",
+ "jsDialoge": [],
+ "foto": "080-start.formatvorlagen.m.AaBbCc.body.7.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5218
+}

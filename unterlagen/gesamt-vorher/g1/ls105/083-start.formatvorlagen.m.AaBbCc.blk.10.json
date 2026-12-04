@@ -1,0 +1,28 @@
+{
+ "nr": 83,
+ "slug": "083-start.formatvorlagen.m.AaBbCc.blk.10",
+ "datei": "ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCc.blk",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "–",
+ "unterart": "Eintrag «AaBbCc.blk» gibt es in dieser Datei nicht (dateiabhängige Liste)",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 5989,
+  "tag": "svg"
+ },
+ "_fc": 1
+}

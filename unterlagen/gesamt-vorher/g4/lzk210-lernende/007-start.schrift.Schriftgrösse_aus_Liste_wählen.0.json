@@ -1,0 +1,74 @@
+{
+ "nr": 7,
+ "slug": "007-start.schrift.Schriftgrösse_aus_Liste_wählen.0",
+ "datei": "lzk210-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Schriftgrösse aus Liste wählen",
+ "art": "Zahlenfeld-Schritt",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (17 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 22,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Liste der Schriftgrössen",
+ "hoGrund": false,
+ "menue": [
+  [
+   "8 Pt.",
+   "9 Pt.",
+   "10 Pt.",
+   "10,5 Pt.",
+   "11 Pt.",
+   "12 Pt.",
+   "14 Pt.",
+   "16 Pt.",
+   "18 Pt.",
+   "20 Pt.",
+   "22 Pt.",
+   "24 Pt.",
+   "26 Pt.",
+   "28 Pt.",
+   "36 Pt.",
+   "48 Pt.",
+   "72 Pt."
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": ">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-einfuegen\" class=\"lw-bo-tab\" aria-selected=\"false\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"-1\" data-reiter=\"einfuegen\" data-taste=\"N",
+  "neu": " aria-haspopup=\"menu\" aria-expanded=\"true\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-einfuegen\" class=\"lw-bo-tab\" aria-selected=\"false\" aria-controls=\"lw-band-o-inhalt\" tabindex=",
+  "umfeld": "nd-o-inhalt\" tabindex=\"0\" data-reiter=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"true\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-einfuegen\" class=\"lw-bo-tab\" aria"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7635
+}

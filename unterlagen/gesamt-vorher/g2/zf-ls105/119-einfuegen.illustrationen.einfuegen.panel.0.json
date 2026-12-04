@@ -1,0 +1,78 @@
+{
+ "nr": 119,
+ "slug": "119-einfuegen.illustrationen.einfuegen.panel.0",
+ "datei": "zf-ls105",
+ "id": "einfuegen.panel",
+ "reiter": "einfuegen",
+ "gruppe": "illustrationen",
+ "label": "Schaubild",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Schaubild einfügen",
+   "knoepfe": [
+    "Einrücken",
+    "Ausrücken",
+    "Abbrechen",
+    "Einfügen"
+   ],
+   "felder": 5,
+   "text": "Schaubild einfügen Art Liste Ablauf Kreislauf Pyramide Aufbau Gegenüberstellung Zeitstrahl Matrix 2 × 2 Trichter Stufen Venn (Mengen) Mittelpunkt mit Strahlen E"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Schaubild eingefügt. Doppelklick darauf: Schaubild ändern.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABdwAAAHHCAYAAACla5ovAAAQAElEQVR4AezdB5hcVfkw8DObRgiBUIMUQQhVOiIgIAkISO+9oygWsIAKn4KAsYGg4F8FgzQBgUBoASkiT",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 1182,
+  "tag": "p"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Schaubilder im Einfüge-Panel (Pfeil: bearbeitbar oder als Bild)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "119-einfuegen.illustrationen.einfuegen.panel.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 157340,
+  "altLen": 0,
+  "neuLen": 43586,
+  "alt": "",
+  "neu": "img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABdwAAAHHCAYAAACla5ovAAAQAElEQVR4AezdB5hcVfkw8DObRgiBUIMUQQhVOiIgIAkISO+9oygWsIAKn4KAsYGg4F8FgzQBgUBoASkiTemdgIAJRXoPhJK6++0ZmMnM3Lt9dnfmzi8PZ+fec097f/fmefSdm7NNoZt/xm03anS+bLv8LeM+KX/eZ",
+  "umfeld": "er.getBoundingClientRect().top-abst);}});});})();</script>\n<img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABdwAAAHHCAYAAACla5ovAAAQAElEQVR4AezdB5hcVfkw8DObRgiBUIMUQQhVOiIgIAkISO+9oygWsIAKn4KAsYGg4F8FgzQBgUBoASkiTemdgIAJRXoPhJK6++0ZmMnM3Lt9dnfmzi8PZ+fec097f/fmefSdm7NNoZt/xm03anS+bLv8LeM+KX/eZ"
+ },
+ "foto": "119-einfuegen.illustrationen.einfuegen.panel.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9633
+}

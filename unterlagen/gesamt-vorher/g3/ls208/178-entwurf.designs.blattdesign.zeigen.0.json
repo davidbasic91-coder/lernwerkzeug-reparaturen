@@ -1,0 +1,94 @@
+{
+ "nr": 178,
+ "slug": "178-entwurf.designs.blattdesign.zeigen.0",
+ "datei": "ls208",
+ "id": "blattdesign.zeigen",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "Blatt-Design",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Blatt-Design (Original)",
+   "knoepfe": [
+    "Vektor",
+    "Bauhaus",
+    "Retro",
+    "Liquid",
+    "Mandala",
+    "Neo-Deco",
+    "Sunburst",
+    "80er",
+    "90er",
+    "3D",
+    "Schliessen"
+   ],
+   "felder": 1,
+   "text": "Blatt-Design (Original) Vektor Bauhaus Retro Liquid Mandala Neo-Deco Sunburst 80er 90er 3D Seitenränder der Vorlage übernehmen (Innenabstand der Seiten) Schlies"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Blatt-Design «Vektor»: Farben und 5 Formatvorlagen als Stilregeln geschrieben; ohne Gegenstück in der HTML: hinweis, kopf-blatt, auftrag, selbsteinschaetzung, zeitangabe; Kästen: .box, .ww-box, .x-box; Nummern: .num, .pl, .pnr2; 7 Schmuckformen als Zeichnung hinter jeder Seite; auch: Kopf-/Fusszeile (kopf); Kasten-Spalten: kein Kasten der Datei enthält eine Liste.",
+   "art": "ok"
+  },
+  {
+   "text": "Seiten wurden umbrochen: Seitenzahlen in der Lösungsdatei prüfen.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Umbruch angepasst.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-master>\n/* lw-blatt: blatt-vektor */\nhtml:not(#lw-blatt) { --t: #1B232B; --d: #0F3D5E; --l: #5C6F80; --b: #F2F5F8; --o: #E8A317; --b2: #FFFFFF; }\n",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Blatt-Design für Arbeitsblätter wählen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "178-entwurf.designs.blattdesign.zeigen.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 215316,
+  "altLen": 1326567,
+  "neuLen": 1332758,
+  "alt": "/head><body>\n<section class=\"page cover\" id=\"cover\" data-baustein=\"Titelseite\" data-lz=\"1|Titelseite\"><img src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwA",
+  "neu": "style data-lw-master>\n/* lw-blatt: blatt-vektor */\nhtml:not(#lw-blatt) { --t: #1B232B; --d: #0F3D5E; --l: #5C6F80; --b: #F2F5F8; --o: #E8A317; --b2: #FFFFFF; }\nhtml:not(#lw-blatt) body { background-color: #FFFFFF; color: #1B232B; }\nhtml:not",
+  "umfeld": "sdCsHG73E5m6IofpNkIyREEOiDVEQVUgIiow3WW/nZEUH/9k=)}</style><style data-lw-master>\n/* lw-blatt: blatt-vektor */\nhtml:not(#lw-blatt) { --t: #1B232B; --d: #0F3D5E; --l: #5C6F80; --b: #F2F5F8; --o: #E8A317; --b2: #FFFFFF; }\nhtml:not(#lw-blatt) body { background-color: #FFFFFF; color: #1B232B; }\nhtml:not"
+ },
+ "foto": "178-entwurf.designs.blattdesign.zeigen.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9615
+}

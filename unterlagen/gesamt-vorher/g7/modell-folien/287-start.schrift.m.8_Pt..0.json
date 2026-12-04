@@ -1,0 +1,59 @@
+{
+ "nr": 287,
+ "slug": "287-start.schrift.m.8_Pt..0",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "8 Pt.",
+ "art": "Menüeintrag",
+ "elter": "Schriftgrösse aus Liste wählen",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Dieser Text kommt vom Skript der Datei, nicht aus der HTML. Er lässt sich hier nicht ändern.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Dieser Text kommt vom Skript der Datei, nicht aus der HTML. Er lässt sich hier nicht ändern.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "false\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"-1\" data-reiter=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"false\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-einf",
+  "neu": "true\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"0\" data-reiter=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"false\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-einfue",
+  "umfeld": "b\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"true\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"0\" data-reiter=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"false\">Start</but"
+ },
+ "jsDialoge": [],
+ "ansichtNichtZurueck": true,
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6368
+}

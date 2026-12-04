@@ -1,0 +1,75 @@
+{
+ "nr": 234,
+ "slug": "234-layout.objektformate.objektformat.neu.0",
+ "datei": "modell-folien",
+ "id": "objektformat.neu",
+ "reiter": "layout",
+ "gruppe": "objektformate",
+ "label": "Tabellenformat",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Neues Objektformat",
+   "knoepfe": [
+    "Abbrechen",
+    "Anlegen"
+   ],
+   "felder": 1,
+   "text": "Neues Objektformat Name (die Gestaltung des Elements wird zum Format) Abbrechen Anlegen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-stil=\"objektformate\">[data-lw-objektformat=\"Format 1\"]:not(#lw-0):not(#lw-1){}</style></head>\n<body>\n<div id=\"stage\" data-lw-objektformat=\"Format ",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Tabellenformat: neu aus der Tabelle, anwenden, bearbeiten, lösen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "234-layout.objektformate.objektformat.neu.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 10030,
+  "altLen": 28,
+  "neuLen": 161,
+  "alt": "/head>\n<body>\n<div id=\"stage",
+  "neu": "style data-lw-stil=\"objektformate\">[data-lw-objektformat=\"Format 1\"]:not(#lw-0):not(#lw-1){}</style></head>\n<body>\n<div id=\"stage\" data-lw-objektformat=\"Format 1",
+  "umfeld": "s)}\n.pnotes{background:var(--hell);overflow:auto}\n</style>\n<style data-lw-stil=\"objektformate\">[data-lw-objektformat=\"Format 1\"]:not(#lw-0):not(#lw-1){}</style></head>\n<body>\n<div id=\"stage\" data-lw-objektformat=\"Format 1\"></div>\n<div id=\"black\"></div>\n<aside id=\"notes\" class=\"nt\""
+ },
+ "foto": "234-layout.objektformate.objektformat.neu.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10029
+}

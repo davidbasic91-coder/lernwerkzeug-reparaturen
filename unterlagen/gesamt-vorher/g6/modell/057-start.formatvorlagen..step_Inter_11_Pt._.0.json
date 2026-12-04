@@ -1,0 +1,32 @@
+{
+ "nr": 57,
+ "slug": "057-start.formatvorlagen..step_Inter_11_Pt._.0",
+ "datei": "modell",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": ".step (Inter, 11 Pt.)",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Knopf im Band nicht sichtbar",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "foto": "057-start.formatvorlagen..step_Inter_11_Pt._.0.png"
+}

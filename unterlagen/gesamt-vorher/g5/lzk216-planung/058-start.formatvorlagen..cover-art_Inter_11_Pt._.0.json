@@ -1,0 +1,34 @@
+{
+ "nr": 58,
+ "slug": "058-start.formatvorlagen..cover-art_Inter_11_Pt._.0",
+ "datei": "lzk216-planung",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": ".cover-art (Inter, 11 Pt.)",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "–",
+ "unterart": "Eintrag gibt es in dieser Datei nicht (dateiabhängige Galerie)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "tabelle",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1
+}

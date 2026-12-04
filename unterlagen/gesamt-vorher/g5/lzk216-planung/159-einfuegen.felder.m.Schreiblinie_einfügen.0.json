@@ -1,0 +1,51 @@
+{
+ "nr": 159,
+ "slug": "159-einfuegen.felder.m.Schreiblinie_einfügen.0",
+ "datei": "lzk216-planung",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "felder",
+ "label": "Schreiblinie einfügen",
+ "art": "Menüeintrag",
+ "elter": "Ausfüllfelder (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "\" data-rov=\"\" tabindex=\"-1\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-k-rahmen\"></use></svg><span class=\"lw-bo-wort\">Textfeld</span></button><span class=\"lw-bo-geteilt lw-bo-geteilt--g\"><bu",
+  "neu": " · Zuerst Text in der Seite markieren oder ein Element anklicken.\" data-rov=\"\" tabindex=\"-1\" aria-disabled=\"true\" aria-description=\"Zuerst Text in der Seite markieren oder ein Element anklicken.\"><svg",
+  "umfeld": "-befehl=\"textrahmen.neu\" data-taste=\"TX\" data-tipp=\"Textfeld · Zuerst Text in der Seite markieren oder ein Element anklicken.\" data-rov=\"\" tabindex=\"-1\" aria-disabled=\"true\" aria-description=\"Zuerst T"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5269
+}

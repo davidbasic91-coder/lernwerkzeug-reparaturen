@@ -1,0 +1,75 @@
+{
+ "nr": 522,
+ "slug": "522-k-ho-lernpfad.ho-lp-schaubild.schaubild.dossier.0",
+ "datei": "lzk216-lernende",
+ "id": "schaubild.dossier",
+ "reiter": "k-ho-lernpfad",
+ "gruppe": "ho-lp-schaubild",
+ "label": "Schaubild einfügen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Schaubild aus Formen einfügen (Texte bleiben im Original bearbeitbar)",
+   "knoepfe": [
+    "Abbrechen",
+    "Einfügen"
+   ],
+   "felder": 6,
+   "text": "Schaubild aus Formen einfügen (Texte bleiben im Original bearbeitbar) Schaubild Kreise ineinander Mindmap Waage (Pro und Kontra) Morphologischer Kasten Zeitstra"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "\n<div data-lw-schaubild-dossier=\"kreise\" role=\"img\" aria-label=\"Kreise ineinander\" style=\"position:relative;width:170mm;height:71.4mm;margin:4mm auto;break-insi",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Schaubild aus Formen einfügen (bearbeitbar)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "522-k-ho-lernpfad.ho-lp-schaubild.schaubild.dossier.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 6164,
+  "altLen": 0,
+  "neuLen": 5184,
+  "alt": "",
+  "neu": "\n<div data-lw-schaubild-dossier=\"kreise\" role=\"img\" aria-label=\"Kreise ineinander\" style=\"position:relative;width:170mm;height:71.4mm;margin:4mm auto;break-inside:avoid\"><svg data-lw-sb-teil=\"form\" viewBox=\"0 0 71.4 71.4\" preserveAspectRati",
+  "umfeld": "A4A4A;\"><div class=\"t\">Die ganze Kette auf einen Blick</div>\n<div data-lw-schaubild-dossier=\"kreise\" role=\"img\" aria-label=\"Kreise ineinander\" style=\"position:relative;width:170mm;height:71.4mm;margin:4mm auto;break-inside:avoid\"><svg data-lw-sb-teil=\"form\" viewBox=\"0 0 71.4 71.4\" preserveAspectRati"
+ },
+ "foto": "522-k-ho-lernpfad.ho-lp-schaubild.schaubild.dossier.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10091
+}

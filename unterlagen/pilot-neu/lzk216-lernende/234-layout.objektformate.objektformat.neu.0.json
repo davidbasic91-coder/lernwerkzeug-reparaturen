@@ -1,0 +1,75 @@
+{
+ "nr": 234,
+ "slug": "234-layout.objektformate.objektformat.neu.0",
+ "datei": "lzk216-lernende",
+ "id": "objektformat.neu",
+ "reiter": "layout",
+ "gruppe": "objektformate",
+ "label": "Tabellenformat",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Neues Objektformat",
+   "knoepfe": [
+    "Abbrechen",
+    "Anlegen"
+   ],
+   "felder": 1,
+   "text": "Neues Objektformat Name (die Gestaltung des Elements wird zum Format) Abbrechen Anlegen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-stil=\"objektformate\">[data-lw-objektformat=\"Format 1\"]:not(#lw-0):not(#lw-1){}</style></head><body><div class=\"page\" style=\"--ln:#767676;--bg:#F0F",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Tabellenformat: neu aus der Tabelle, anwenden, bearbeiten, lösen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "234-layout.objektformate.objektformat.neu.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 4520,
+  "altLen": 1605,
+  "neuLen": 1738,
+  "alt": "/head><body><div class=\"page\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight",
+  "neu": "style data-lw-stil=\"objektformate\">[data-lw-objektformat=\"Format 1\"]:not(#lw-0):not(#lw-1){}</style></head><body><div class=\"page\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=",
+  "umfeld": "r:#444; }\n.gap { font-weight:700; color:#8A5312; }\n</style><style data-lw-stil=\"objektformate\">[data-lw-objektformat=\"Format 1\"]:not(#lw-0):not(#lw-1){}</style></head><body><div class=\"page\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio="
+ },
+ "foto": "234-layout.objektformate.objektformat.neu.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10134
+}

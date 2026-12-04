@@ -1,0 +1,62 @@
+{
+ "nr": 28,
+ "slug": "028-start.absatz.text.aus-mitte.0",
+ "datei": "modell-folien",
+ "id": "text.aus-mitte",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "Zentriert",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Quelle geändert, Sollwirkung geprüft",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Zentriert",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 10030,
+  "altLen": 0,
+  "neuLen": 112,
+  "alt": "",
+  "neu": "style data-lw-erzstil>\n#stage > section:nth-of-type(1) > p:nth-of-type(1){text-align:center!important}\n</style><",
+  "umfeld": "s)}\n.pnotes{background:var(--hell);overflow:auto}\n</style>\n<style data-lw-erzstil>\n#stage > section:nth-of-type(1) > p:nth-of-type(1){text-align:center!important}\n</style></head>\n<body>\n<div id=\"stage\"></div>\n<div id=\"black\"></div>\n"
+ },
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8409
+}

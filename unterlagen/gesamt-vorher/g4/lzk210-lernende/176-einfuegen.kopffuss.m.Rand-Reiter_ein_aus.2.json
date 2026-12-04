@@ -1,0 +1,50 @@
+{
+ "nr": 176,
+ "slug": "176-einfuegen.kopffuss.m.Rand-Reiter_ein_aus.2",
+ "datei": "lzk210-lernende",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "kopffuss",
+ "label": "Rand-Reiter ein/aus",
+ "art": "Menüeintrag",
+ "elter": "Kopf- und Fusszeile (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Seiten haben keine Überschriften. Die Rand-Reiter zeigen die Kapitel, also die Überschriften der Datei.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Die Seiten haben keine Überschriften. Die Rand-Reiter zeigen die Kapitel, also die Überschriften der Datei.",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 424,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "176-einfuegen.kopffuss.m.Rand-Reiter_ein_aus.2.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5655
+}

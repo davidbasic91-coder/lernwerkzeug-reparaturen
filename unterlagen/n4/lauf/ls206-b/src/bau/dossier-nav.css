@@ -1,0 +1,29 @@
+/* Inhaltsverzeichnis: Unterkapitel von Kapitel 1, eine Seite */
+.tr.l3{padding-left:6mm;font-size:10pt;color:#6b5e55;font-family:"Century Gothic",Questrial,sans-serif}
+a.tr.l3{padding-left:14mm}
+.toc{margin-top:2mm}
+.tr{padding-top:.55mm;padding-bottom:.55mm}
+.tr.l1{margin-top:1.8mm}
+/* Sozialform: mehrere Symbole nebeneinander */
+.meta .syms{display:flex;gap:1.2mm;flex:none}
+.meta .syms.m .sym{width:6mm;height:6mm}
+/* Wegweiser ohne Wegbox: Bild etwas hoeher */
+.wwimg.small .bimg{height:46mm}
+/* Seitenleiste: Teile mit Unterpunkten */
+.thumbs{top:12mm;gap:.8mm;align-items:flex-end}
+.thumbs>a{width:5mm;height:auto;padding:1.6mm 0;min-height:0}
+.thumbs>a.on{width:8.5mm}
+/* Unterpunkte senkrecht wie die Reiter, nur beim aktuellen Teil, 9 pt (Davids Wunsch 19.11.2026) */
+.thumbs .subs{display:flex;flex-direction:column;align-items:flex-end;gap:.5mm;margin-bottom:.8mm}
+.thumbs .subs a.sub{writing-mode:vertical-rl;transform:rotate(180deg);width:auto;min-width:4mm;height:auto;min-height:0;display:block;white-space:nowrap;margin:0;padding:2mm .6mm;
+  font-family:"Century Gothic",Questrial,sans-serif;font-size:9pt;font-weight:800;line-height:1.1;letter-spacing:.02em;text-transform:none;text-align:center;
+  hyphens:manual;overflow-wrap:normal;word-break:keep-all;background:#f1e9e1;color:var(--m);border:0;border-radius:0 5px 5px 0;text-decoration:none}
+/* Unterpunkte wie die Reiter: gleiche Farben, Form und Schrift (Davids Wunsch 19.11.2026) */
+.thumbs .subs a.sub:hover{background:#ead9cb}
+.thumbs .subs a.sub.cur{color:#fff}
+.thumbs .subs.k1 a.sub.cur,.thumbs .subs.k3 a.sub.cur,.thumbs .subs.k5 a.sub.cur{background:var(--d)}
+.thumbs .subs.k2 a.sub.cur,.thumbs .subs.k4 a.sub.cur,.thumbs .subs.k6 a.sub.cur{background:var(--m)}
+@media print{.thumbs .subs a.sub{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Nur die Unterpunkte des aktuellen Teils sichtbar; alle stehen im HTML, damit das Studio auf jeder Seite dieselbe Leiste liest */
+.thumbs .subs{display:none}
+.thumbs .subs.auf{display:flex}

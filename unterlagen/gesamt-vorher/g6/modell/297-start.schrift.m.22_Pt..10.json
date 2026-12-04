@@ -1,0 +1,62 @@
+{
+ "nr": 297,
+ "slug": "297-start.schrift.m.22_Pt..10",
+ "datei": "modell",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "22 Pt.",
+ "art": "Menüeintrag",
+ "elter": "Schriftgrösse aus Liste wählen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "<span style=\"font-size:22pt\">Merkmal</span>",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9509,
+  "altLen": 7,
+  "neuLen": 43,
+  "alt": "Merkmal",
+  "neu": "<span style=\"font-size:22pt\">Merkmal</span>",
+  "umfeld": "v>\n  <div class=\"cover-card\">\n    <div class=\"cover-kicker\"><span style=\"font-size:22pt\">Merkmal</span> 9 nach Hilbert Meyer</div>\n    <h1>Modelllektion Transparen"
+ },
+ "foto": "297-start.schrift.m.22_Pt..10.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7637
+}

@@ -1,0 +1,54 @@
+{
+ "nr": 305,
+ "slug": "305-start.schrift.m.kleinbuchstaben.1",
+ "datei": "lzk210-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "kleinbuchstaben",
+ "art": "Menüeintrag",
+ "elter": "Gross-/Kleinschreibung",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Keine Änderung nötig.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Keine Änderung nötig.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 22,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "305-start.schrift.m.kleinbuchstaben.1.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6214
+}

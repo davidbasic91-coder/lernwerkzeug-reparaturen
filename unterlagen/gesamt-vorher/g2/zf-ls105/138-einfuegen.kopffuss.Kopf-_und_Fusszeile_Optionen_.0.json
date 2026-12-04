@@ -1,0 +1,60 @@
+{
+ "nr": 138,
+ "slug": "138-einfuegen.kopffuss.Kopf-_und_Fusszeile_Optionen_.0",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "kopffuss",
+ "label": "Kopf- und Fusszeile (Optionen)",
+ "art": "Pfeil (Menü)",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Datei hat keine Seiten (section/div mit Klasse «page»).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Die Datei hat keine Seiten (section/div mit Klasse «page»). | Die Datei hat keine Seiten (section/div mit Klasse «page»).",
+ "zielVersuche": [
+  "keins",
+  "wort",
+  "absatz",
+  "liste",
+  "tabelle(nicht gewählt)",
+  "objekt(nicht gewählt)"
+ ],
+ "ziel": "liste",
+ "zielInfo": {
+  "tag": "li",
+  "text": "Worum es geht",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Die Datei hat keine Seiten (section/div mit Klasse «page»).",
+ "tipp": "",
+ "hoGrund": true,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "138-einfuegen.kopffuss.Kopf-_und_Fusszeile_Optionen_.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 17428
+}

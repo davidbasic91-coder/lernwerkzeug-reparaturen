@@ -1,0 +1,29 @@
+{
+ "nr": 79,
+ "slug": "079-start.formatvorlagen.m.AaBbCc.band.6",
+ "datei": "lzk210-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCc.band",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Eintrag «AaBbCc.band» nicht an Stelle 6 (Menü ist zustandsabhängig)",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 6,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "foto": "079-start.formatvorlagen.m.AaBbCc.band.6.png"
+}

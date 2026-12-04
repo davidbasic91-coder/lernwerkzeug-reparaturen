@@ -1,0 +1,55 @@
+{
+ "nr": 158,
+ "slug": "158-einfuegen.bausteine.m.Dossier-Bausteine_Galerie_.2",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "bausteine",
+ "label": "Dossier-Bausteine (Galerie) …",
+ "art": "Menüeintrag",
+ "elter": "Bausteine (Optionen)",
+ "dialoge": [
+  {
+   "titel": "Bausteine aus deinen Dossiers",
+   "knoepfe": [
+    "Schliessen"
+   ],
+   "felder": 0,
+   "text": "Bausteine aus deinen Dossiers Klick auf ein Muster fügt es als HTML in voller Grösse nach dem gewählten Element ein (Titel- und Trennseiten als neue Seite). Dan"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Dialog zeigt Inhalt",
+ "begruendung": "Bausteine aus deinen Dossiers",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "158-einfuegen.bausteine.m.Dossier-Bausteine_Galerie_.2-dialog.png",
+ "dialogNurInfo": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6148
+}

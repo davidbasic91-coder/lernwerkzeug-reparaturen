@@ -1,0 +1,28 @@
+{
+ "nr": 107,
+ "slug": "107-start.formatvorlagen.m.AaBbCc.toc-p.34",
+ "datei": "ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCc.toc-p",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "–",
+ "unterart": "Eintrag «AaBbCc.toc-p» gibt es in dieser Datei nicht (dateiabhängige Liste)",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 5989,
+  "tag": "svg"
+ },
+ "_fc": 1
+}

@@ -1,0 +1,36 @@
+{
+ "nr": 61,
+ "slug": "061-start.formatvorlagen..cover-kicker_Inter_9_Pt._.0",
+ "datei": "ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": ".cover-kicker (Inter, 9 Pt.)",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "–",
+ "unterart": "Eintrag gibt es in dieser Datei nicht (dateiabhängige Galerie)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "liste",
+  "tabelle",
+  "bild",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "1Problembestimmen2Anforderungenund Ziele",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 5989,
+  "tag": "svg"
+ },
+ "_fc": 1
+}

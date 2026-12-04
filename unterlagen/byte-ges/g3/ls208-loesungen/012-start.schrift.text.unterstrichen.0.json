@@ -1,0 +1,64 @@
+{
+ "nr": 12,
+ "slug": "012-start.schrift.text.unterstrichen.0",
+ "datei": "ls208-loesungen",
+ "id": "text.unterstrichen",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Unterstrichen",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Quelle geändert, Sollwirkung geprüft",
+ "begruendung": "",
+ "vorfeld": null,
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "BKU1 | LS 2.08: Sich an ethischen Prinzi",
+  "wort": "ethischen"
+ },
+ "zielWahl": {
+  "q": 9,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Unterstrichen (⌘U)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 132382,
+  "altLen": 9,
+  "neuLen": 16,
+  "alt": "ethischen",
+  "neu": "<u>ethischen</u>",
+  "umfeld": "\" id=\"l11\"><div class=\"kopf\"><b>BKU1 | LS 2.08:</b> Sich an <u>ethischen</u> Prinzipien orientieren<br><b>HK a1:</b> Der eigenen Berufsr"
+ },
+ "zaehl": {},
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8376
+}

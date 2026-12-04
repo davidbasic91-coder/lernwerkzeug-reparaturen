@@ -1,0 +1,88 @@
+{
+ "nr": 71,
+ "slug": "071-start.formatvorlagen.zeichenvorlage.setzen.0",
+ "datei": "modell-folien",
+ "id": "zeichenvorlage.setzen",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Zeichenvorlage",
+ "art": "Menü-Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (31 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Zeichenvorlage auf den markierten Text anwenden",
+ "hoGrund": false,
+ "menue": [
+  [
+   ".slide",
+   ".eyebrow",
+   ".frage (h2)",
+   ".lead",
+   ".klein",
+   ".dw",
+   ".ziele",
+   ".massstab",
+   ".fall",
+   ".zone",
+   ".tps",
+   ".vorfrage",
+   ".tm",
+   ".bn",
+   ".kernsatz",
+   ".zwei",
+   ".pos",
+   ".raster",
+   ".teile",
+   ".infos",
+   ".tandems",
+   ".bigtimer",
+   ".ring",
+   ".ampel",
+   ".dot",
+   ".ori",
+   ".bar",
+   ".pres (body)",
+   ".ptop",
+   ".pbox",
+   "Keine (Format löschen)"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"true\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7603
+}

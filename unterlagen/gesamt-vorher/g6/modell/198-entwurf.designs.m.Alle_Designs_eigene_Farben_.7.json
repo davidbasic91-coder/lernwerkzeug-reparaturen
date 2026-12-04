@@ -1,0 +1,73 @@
+{
+ "nr": 198,
+ "slug": "198-entwurf.designs.m.Alle_Designs_eigene_Farben_.7",
+ "datei": "modell",
+ "id": "",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "Alle Designs & eigene Farben …",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Designs anzeigen",
+ "dialoge": [
+  {
+   "titel": "Designs (Original)",
+   "knoepfe": [
+    "Kupfer hell",
+    "Sand",
+    "Weiss klassisch",
+    "Lehmbraun",
+    "Walnuss",
+    "Rahmen dunkel",
+    "Nacht",
+    "Schliessen"
+   ],
+   "felder": 0,
+   "text": "Designs (Original) Kupfer hell Sand Weiss klassisch Lehmbraun Walnuss Rahmen dunkel Nacht Schliessen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-master>\n/* lw-design: Kupfer hell */\nhtml:not(#lw-design) { --pt: #2C100E; --aa: #2C100E; --e: #8C6542; --wc: #EBE1D4; --w: #8F3E2E; --ol: #F8F5F1",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "198-entwurf.designs.m.Alle_Designs_eigene_Farben_.7-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9249,
+  "altLen": 0,
+  "neuLen": 733,
+  "alt": "",
+  "neu": "style data-lw-master>\n/* lw-design: Kupfer hell */\nhtml:not(#lw-design) { --pt: #2C100E; --aa: #2C100E; --e: #8C6542; --wc: #EBE1D4; --w: #8F3E2E; --ol: #F8F5F1; }\nhtml:not(#lw-design) body { background-color: #F8F5F1; color: #2C100E; }\nhtm",
+  "umfeld": "ly) */\n.page[data-over=\"1\"]{outline:3px solid red}\n</style><style data-lw-master>\n/* lw-design: Kupfer hell */\nhtml:not(#lw-design) { --pt: #2C100E; --aa: #2C100E; --e: #8C6542; --wc: #EBE1D4; --w: #8F3E2E; --ol: #F8F5F1; }\nhtml:not(#lw-design) body { background-color: #F8F5F1; color: #2C100E; }\nhtm"
+ },
+ "foto": "198-entwurf.designs.m.Alle_Designs_eigene_Farben_.7.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8156
+}

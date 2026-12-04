@@ -1,0 +1,57 @@
+{
+ "nr": 12,
+ "slug": "012-start.schrift.text.unterstrichen.0",
+ "datei": "lernbegleiter-ls107",
+ "id": "text.unterstrichen",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Unterstrichen",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Unterstrichen geht hier nicht: Der Text wird im Skript an Stellen gebraucht, die das Werkzeug nicht auf HTML umstellen kann (Zeile 1185): eine Verwendung, die kein ganzes Kind-Argument von h(…) oder append(…) ist, oder eine Zuweisung, die nicht nur eine einfache Zeichenkette ohne &, < und > setzt. Es würden dort die Tags sichtbar oder sich die Anzeige ändern. Das Werkzeug lässt den Text, wie er ist.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Unterstrichen geht hier nicht: Der Text wird im Skript an Stellen gebraucht, die das Werkzeug nicht auf HTML umstellen kann (Zeile 1185): eine Verwendung, die kein ganzes Kind-Argument von h(…) oder append(…) ist, oder eine Zuweisung, die nicht nur eine einfache Zeichenkette ohne &, < und > setzt. Es würden dort die Tags sichtbar oder sich die Anzeige ändern. Das Werkzeug lässt den Text, wie er ist.",
+ "vorfeld": null,
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Entwurf zur Durchsicht. Die Inhalte sind",
+  "wort": "Entwurf"
+ },
+ "zielWahl": {
+  "q": 33,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Unterstrichen (⌘U)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "zaehl": {},
+ "foto": "012-start.schrift.text.unterstrichen.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7075
+}

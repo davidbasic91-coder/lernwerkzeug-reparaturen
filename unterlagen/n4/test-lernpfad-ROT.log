@@ -1,0 +1,41 @@
+### 1 Bau 1
+Seiten: 37
+Lösungsseiten: 4
+exit=0
+sha d.html b80539fe51a1d9b7; Kopien: 0
+### 2 Gegenprobe: Bau ohne Änderung (unbearbeitet -> keine Kopie)
+Seiten: 37
+Lösungsseiten: 4
+exit=0
+sha d.html b80539fe51a1d9b7 (gleich Bau 1: ja); Kopien: 0
+### 3 im «Lernwerkzeug» bearbeiten (Wort ändern)
+sha bearbeitet 7bc8c2c0410dc200
+### 4 Neubau über bearbeitete Datei
+Seiten: 37
+Lösungsseiten: 4
+exit=0
+d-loesungen.html
+d.html
+sha d.html nach Neubau b80539fe51a1d9b7 (gleich Bau 1: ja); Kopien: 0
+Kopie d.lernwerkzeug-*.html: FEHLT
+Kopie d-loesungen.lernwerkzeug-*.html: FEHLT
+grep SEITEX in d.html neu: 0
+### 5 nochmals bauen, ohne Änderung: keine weitere Kopie
+Kopien: 0
+### 6 neue Datei (Zieldatei fehlt) = Neubau, keine Kopie
+Kopien: 0 (vorher gleich); d.html vorhanden: ja
+### 7 Datei ohne Kennzeichen (alter Bau)
+Kopien: 0 -> 0; Kopie der alten Datei byte-gleich: 
+### 8 Studio-Fassung: bearbeitet, neu erzeugen
+footer bars: 36, page styles: 23, InDesign marks: 59, band numbers: 13, field heights: 11
+footer bars: 36, page styles: 23, InDesign marks: 59, band numbers: 13, field heights: 11
+exit=0
+Studio-Kopie: FEHLT
+### 9 check.py (Chrome-Pfad im Testexemplar ersetzt): erst bauen, dann Haupt-, Lösungs- und Studio-Datei bearbeiten, dann check.py nochmals
+Dateien nach check 1: 3
+FileNotFoundError: [Errno 2] No such file or directory: '/nicht/vorhanden'
+Kopien im Gerüstordner: 0
+Haupt-Kopie byte-gleich: 
+Lösungs-Kopie byte-gleich: 
+Studio-Kopie byte-gleich: 
+Haupt-Datei nach check ohne SEITEQ: 0

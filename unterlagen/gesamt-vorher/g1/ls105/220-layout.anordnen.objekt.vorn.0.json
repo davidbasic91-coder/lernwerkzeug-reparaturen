@@ -1,0 +1,63 @@
+{
+ "nr": 220,
+ "slug": "220-layout.anordnen.objekt.vorn.0",
+ "datei": "ls105",
+ "id": "objekt.vorn",
+ "reiter": "layout",
+ "gruppe": "anordnen",
+ "label": "Ganz nach vorn",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": " style=\"z-index:1;position:relative\"",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Selbstbestimmung ermöglichen und Entsche",
+  "wort": "ermöglichen"
+ },
+ "zielWahl": {
+  "q": 13,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Nach vorn",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 2746277,
+  "altLen": 0,
+  "neuLen": 36,
+  "alt": "",
+  "neu": " style=\"z-index:1;position:relative\"",
+  "umfeld": "bstbestimmung und Entscheidungsfindung</h1>\n<div class=\"sub\" style=\"z-index:1;position:relative\">Selbstbestimmung ermöglichen und Entscheidungsfindung unter"
+ },
+ "foto": "220-layout.anordnen.objekt.vorn.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10447
+}

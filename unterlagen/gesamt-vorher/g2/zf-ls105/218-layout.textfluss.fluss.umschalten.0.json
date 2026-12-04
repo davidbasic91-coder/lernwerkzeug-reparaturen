@@ -1,0 +1,60 @@
+{
+ "nr": 218,
+ "slug": "218-layout.textfluss.fluss.umschalten.0",
+ "datei": "zf-ls105",
+ "id": "fluss.umschalten",
+ "reiter": "layout",
+ "gruppe": "textfluss",
+ "label": "Textfluss",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Die Datei hat keine zwei Seiten (section/div mit Klasse «page»). | Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).",
+ "zielVersuche": [
+  "keins",
+  "wort",
+  "absatz",
+  "liste",
+  "tabelle(nicht gewählt)",
+  "objekt(nicht gewählt)"
+ ],
+ "ziel": "liste",
+ "zielInfo": {
+  "tag": "li",
+  "text": "Worum es geht",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).",
+ "tipp": "Textfluss ein- oder ausschalten: Text läuft über die Seiten weiter (gedrückt = ein) · Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "218-layout.textfluss.fluss.umschalten.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 17478
+}

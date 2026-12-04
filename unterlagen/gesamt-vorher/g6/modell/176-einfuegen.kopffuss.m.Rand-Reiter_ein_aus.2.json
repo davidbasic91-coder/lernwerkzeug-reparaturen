@@ -1,0 +1,60 @@
+{
+ "nr": 176,
+ "slug": "176-einfuegen.kopffuss.m.Rand-Reiter_ein_aus.2",
+ "datei": "modell",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "kopffuss",
+ "label": "Rand-Reiter ein/aus",
+ "art": "Menüeintrag",
+ "elter": "Kopf- und Fusszeile (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-stil=\"randreiter\">:is(section,div,article).page:has(>[data-lw-randreiter]){position:relative}[data-lw-randreiter]{position:absolute;box-sizing:bor",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9249,
+  "altLen": 3006,
+  "neuLen": 4833,
+  "alt": "/head>\n<body>\n<div id=\"out\">\n<div class=\"page cover\">\n  <div class=\"cover-art\"><div class=\"ring r1\"></div><div class=\"ring r2\"></div><div class=\"ring r3\"></div>\n    <div class=\"cover-nine\">9</div></div>\n  <div class=\"cover-card\">\n    <div c",
+  "neu": "style data-lw-stil=\"randreiter\">:is(section,div,article).page:has(>[data-lw-randreiter]){position:relative}[data-lw-randreiter]{position:absolute;box-sizing:border-box;pointer-events:none;overflow:visible;z-index:4;-webkit-print-color-adjus",
+  "umfeld": "ly) */\n.page[data-over=\"1\"]{outline:3px solid red}\n</style><style data-lw-stil=\"randreiter\">:is(section,div,article).page:has(>[data-lw-randreiter]){position:relative}[data-lw-randreiter]{position:absolute;box-sizing:border-box;pointer-events:none;overflow:visible;z-index:4;-webkit-print-color-adjus"
+ },
+ "foto": "176-einfuegen.kopffuss.m.Rand-Reiter_ein_aus.2.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6604
+}

@@ -1,0 +1,60 @@
+{
+ "nr": 245,
+ "slug": "245-referenzen.beschriftungen.W26.0",
+ "datei": "modell",
+ "id": "W26",
+ "reiter": "referenzen",
+ "gruppe": "beschriftungen",
+ "label": "Links, Sprünge und Verweise",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (10 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Links, Sprünge und Verweise",
+ "hoGrund": false,
+ "menue": [
+  [
+   "#kap-1",
+   "#kap-2",
+   "#kap-3",
+   "#kap-4",
+   "#kap-5",
+   "#kap-6",
+   "#kap-7",
+   "#kap-8",
+   "#kap-9",
+   "#kap-10"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "erenzen\" data-taste=\"S\" aria-haspopup=\"menu\" aria-expanded=\"true\">Referenzen</button><button type=\"button\" role=\"tab\" id=\"l"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6513
+}

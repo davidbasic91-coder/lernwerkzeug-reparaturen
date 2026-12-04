@@ -1,0 +1,55 @@
+{
+ "nr": 213,
+ "slug": "213-layout.absatz-layout.Verringern.3",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "layout",
+ "gruppe": "absatz-layout",
+ "label": "Verringern",
+ "art": "Zahlenfeld-Schritt",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Keine Änderung nötig.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Keine Änderung nötig.",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "213-layout.absatz-layout.Verringern.3.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7177
+}

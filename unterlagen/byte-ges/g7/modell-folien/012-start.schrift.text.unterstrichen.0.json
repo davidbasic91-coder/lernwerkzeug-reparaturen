@@ -1,0 +1,64 @@
+{
+ "nr": 12,
+ "slug": "012-start.schrift.text.unterstrichen.0",
+ "datei": "modell-folien",
+ "id": "text.unterstrichen",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Unterstrichen",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Quelle geändert, Sollwirkung geprüft",
+ "begruendung": "",
+ "vorfeld": null,
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Unterstrichen (⌘U)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 11559,
+  "altLen": 7,
+  "neuLen": 15,
+  "alt": "Merkmal",
+  "neu": "<u>Merkmal<\\/u>",
+  "umfeld": "\"timer\": 0, \"html\": \"\\n<p class=\\\"eyebrow\\\">Modelllektion · <u>Merkmal<\\/u> 9 nach Hilbert Meyer<\\/p>\\n<h1>Transparente Leistungs&shy;e"
+ },
+ "zaehl": {},
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8377
+}

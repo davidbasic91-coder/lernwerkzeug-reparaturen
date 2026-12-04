@@ -1,0 +1,63 @@
+{
+ "nr": 34,
+ "slug": "034-start.formatvorlagen.Standard_p_Inter_11_Pt._.0",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Standard (p) (Inter, 11 Pt.)",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "p class=\"t\">Die ganze Kette auf einen Blick</p",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Standard (p) (Inter, 11 Pt.)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 6113,
+  "altLen": 50,
+  "neuLen": 46,
+  "alt": "div class=\"t\">Die ganze Kette auf einen Blick</div",
+  "neu": "p class=\"t\">Die ganze Kette auf einen Blick</p",
+  "umfeld": "s=\"el hdr\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><p class=\"t\">Die ganze Kette auf einen Blick</p><div class=\"s\">LS 2.16 · fünf Schritte, eine Weiche, ein Zu"
+ },
+ "foto": "034-start.formatvorlagen.Standard_p_Inter_11_Pt._.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8486
+}

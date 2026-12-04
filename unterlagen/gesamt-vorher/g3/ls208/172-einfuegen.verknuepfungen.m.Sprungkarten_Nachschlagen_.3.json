@@ -1,0 +1,72 @@
+{
+ "nr": 172,
+ "slug": "172-einfuegen.verknuepfungen.m.Sprungkarten_Nachschlagen_.3",
+ "datei": "ls208",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Sprungkarten «Nachschlagen» …",
+ "art": "Menüeintrag",
+ "elter": "Nachschlagen (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Sprungkarten «Nachschlagen» eingefügt; 46 Sprungziele (id) gesetzt. Alles ein Schritt.",
+   "art": "ok"
+  },
+  {
+   "text": "Seiten wurden umbrochen: Seitenzahlen in der Lösungsdatei prüfen.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Umbruch angepasst.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": " id=\"lw-ethische-prinzipien\">Ethische Prinzipien</h1>\n<div class=\"sub\">Sich an ethischen Prinzipien orientieren</div>\n<div class=\"dates\"><span class=\"\">TEIL 1</",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 298982,
+  "altLen": 1242901,
+  "neuLen": 1247064,
+  "alt": ">Ethische Prinzipien</h1>\n<div class=\"sub\">Sich an ethischen Prinzipien orientieren</div>\n<div class=\"dates\"><span class=\"\">TEIL 1</span></div></div></section><section class=\"page \" id=\"karte\" data-baustein=\"Landkarte\" data-lz=\"1|Ihr Weg du",
+  "neu": " id=\"lw-ethische-prinzipien\">Ethische Prinzipien</h1>\n<div class=\"sub\">Sich an ethischen Prinzipien orientieren</div>\n<div class=\"dates\"><span class=\"\">TEIL 1</span></div></div></section>\n<section class=\"page cover\" id=\"coverb\" data-baustei",
+  "umfeld": "lass=\"over\">Arbeitsdossier&emsp;Lernsituation 2.08</div>\n<h1 id=\"lw-ethische-prinzipien\">Ethische Prinzipien</h1>\n<div class=\"sub\">Sich an ethischen Prinzipien orientieren</div>\n<div class=\"dates\"><span class=\"\">TEIL 1</span></div></div></section>\n<section class=\"page cover\" id=\"coverb\" data-baustei"
+ },
+ "foto": "172-einfuegen.verknuepfungen.m.Sprungkarten_Nachschlagen_.3.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7201
+}

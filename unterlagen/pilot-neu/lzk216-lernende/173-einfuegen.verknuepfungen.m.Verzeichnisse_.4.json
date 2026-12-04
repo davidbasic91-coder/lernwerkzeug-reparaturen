@@ -1,0 +1,54 @@
+{
+ "nr": 173,
+ "slug": "173-einfuegen.verknuepfungen.m.Verzeichnisse_.4",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Verzeichnisse …",
+ "art": "Menüeintrag",
+ "elter": "Nachschlagen (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Datei hat keine Überschriften (h1–h4) mit Text.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Die Datei hat keine Überschriften (h1–h4) mit Text.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "173-einfuegen.verknuepfungen.m.Verzeichnisse_.4.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6127
+}

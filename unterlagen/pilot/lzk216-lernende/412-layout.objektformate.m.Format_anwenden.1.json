@@ -1,0 +1,54 @@
+{
+ "nr": 412,
+ "slug": "412-layout.objektformate.m.Format_anwenden.1",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "layout",
+ "gruppe": "objektformate",
+ "label": "Format anwenden",
+ "art": "Menüeintrag",
+ "elter": "Tabellenformat (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Es gibt noch kein Objektformat. «Neues Format aus Auswahl» legt eines an.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Es gibt noch kein Objektformat. «Neues Format aus Auswahl» legt eines an.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "412-layout.objektformate.m.Format_anwenden.1.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6228
+}

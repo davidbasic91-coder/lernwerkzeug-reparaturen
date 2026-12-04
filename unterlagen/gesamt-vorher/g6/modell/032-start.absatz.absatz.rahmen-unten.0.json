@@ -1,0 +1,63 @@
+{
+ "nr": 32,
+ "slug": "032-start.absatz.absatz.rahmen-unten.0",
+ "datei": "modell",
+ "id": "absatz.rahmen-unten",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "Rahmenlinien",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": " style=\"border-bottom:1px solid currentColor\"",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Rahmenlinien (Pfeil: untere, obere, beide, kein Rahmen)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9508,
+  "altLen": 0,
+  "neuLen": 45,
+  "alt": "",
+  "neu": " style=\"border-bottom:1px solid currentColor\"",
+  "umfeld": "iv>\n  <div class=\"cover-card\">\n    <div class=\"cover-kicker\" style=\"border-bottom:1px solid currentColor\">Merkmal 9 nach Hilbert Meyer</div>\n    <h1>Modelllektion Tr"
+ },
+ "foto": "032-start.absatz.absatz.rahmen-unten.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8499
+}

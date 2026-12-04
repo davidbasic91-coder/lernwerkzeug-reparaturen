@@ -1,0 +1,26 @@
+{
+ "nr": 504,
+ "slug": "504-start.formatvorlagen.m.AaBbCc.goal.22",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCc.goal",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Eintrag «AaBbCc.goal» nicht an Stelle 22 (Menü ist zustandsabhängig)",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "foto": "504-start.formatvorlagen.m.AaBbCc.goal.22.png"
+}

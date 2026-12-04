@@ -1,0 +1,28 @@
+{
+ "nr": 588,
+ "slug": "588-start.formatvorlagen.m.AaBbCc.jump.19",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCc.jump",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "–",
+ "unterart": "Eintrag «AaBbCc.jump» gibt es in dieser Datei nicht (dateiabhängige Liste)",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1
+}

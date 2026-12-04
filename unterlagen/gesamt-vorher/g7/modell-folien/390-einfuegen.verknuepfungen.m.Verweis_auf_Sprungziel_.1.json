@@ -1,0 +1,78 @@
+{
+ "nr": 390,
+ "slug": "390-einfuegen.verknuepfungen.m.Verweis_auf_Sprungziel_.1",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Verweis auf Sprungziel …",
+ "art": "Menüeintrag",
+ "elter": "Link (Optionen)",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (22 Einträge)",
+ "begruendung": "",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [
+  [
+   "#stage",
+   "#black",
+   "#notes",
+   "#help · ← → blättern · P Referentenansicht · N Hinweise · T Timer ·",
+   "#pres · Uhrzeit-- Lektionsminute-- Dieser Schritt (Plan)-- Stand-- T",
+   "#pClock · --",
+   "#pMin · --",
+   "#pPlan · --",
+   "#pStatBox · Stand--",
+   "#pStat · --",
+   "#pTimer · --",
+   "#bStart · Lektion startet jetzt",
+   "#bPrev · Zurück",
+   "#bNext · Weiter",
+   "#bTimer · Timer",
+   "#bBlack · Schwarz",
+   "#pPhase",
+   "#pCur",
+   "#pNext",
+   "#pNextTxt",
+   "#pList",
+   "#pNotes"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "nfuegen\" data-taste=\"N\" aria-haspopup=\"menu\" aria-expanded=\"true\">Einfügen</button><button type=\"button\" role=\"tab\" id=\"lw-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6700
+}

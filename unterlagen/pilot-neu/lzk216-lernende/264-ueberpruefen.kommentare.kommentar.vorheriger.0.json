@@ -1,0 +1,57 @@
+{
+ "nr": 264,
+ "slug": "264-ueberpruefen.kommentare.kommentar.vorheriger.0",
+ "datei": "lzk216-lernende",
+ "id": "kommentar.vorheriger",
+ "reiter": "ueberpruefen",
+ "gruppe": "kommentare",
+ "label": "Zurück",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Datei hat keine Kommentare (data-lw-kommentar).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Die Datei hat keine Kommentare (data-lw-kommentar). | Die Datei hat keine Kommentare (data-lw-kommentar).",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Die Datei hat keine Kommentare (data-lw-kommentar).",
+ "tipp": "Zurück · Die Datei hat keine Kommentare (data-lw-kommentar).",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "264-ueberpruefen.kommentare.kommentar.vorheriger.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13466
+}

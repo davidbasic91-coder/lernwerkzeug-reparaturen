@@ -1,0 +1,51 @@
+{
+ "nr": 251,
+ "slug": "251-ueberpruefen.dokumentpruefung.W7.0",
+ "datei": "modell",
+ "id": "W7",
+ "reiter": "ueberpruefen",
+ "gruppe": "dokumentpruefung",
+ "label": "Wörter zählen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Wörter: 6777 · Zeichen: 53171 (aus der HTML, ohne Skripttext)",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Wörter: 6777 · Zeichen: 53171 (aus der HTML, ohne Skripttext)",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Wörter zählen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "251-ueberpruefen.dokumentpruefung.W7.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6501
+}

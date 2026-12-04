@@ -1,0 +1,73 @@
+{
+ "nr": 200,
+ "slug": "200-layout.seite.seite.doppelseiten.0",
+ "datei": "ls208",
+ "id": "seite.doppelseiten",
+ "reiter": "layout",
+ "gruppe": "seite",
+ "label": "Doppelseiten",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Doppelseiten (Druckbogen)",
+   "knoepfe": [
+    "Abbrechen",
+    "Übernehmen"
+   ],
+   "felder": 2,
+   "text": "Doppelseiten (Druckbogen) Doppelseiten anzeigen (erste Seite rechts, dann je zwei nebeneinander) Ränder spiegeln (gerade Seiten: links und rechts getauscht, auc"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-stil=\"doppelseiten\">\n@media screen{:has(>:is(section,div,article).page){display:grid!important;grid-template-columns:repeat(2,max-content);justify",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Doppelseiten (Druckbogen) ein- oder ausschalten; Dialog mit Rändern spiegeln",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "200-layout.seite.seite.doppelseiten.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 215316,
+  "altLen": 0,
+  "neuLen": 462,
+  "alt": "",
+  "neu": "style data-lw-stil=\"doppelseiten\">\n@media screen{:has(>:is(section,div,article).page){display:grid!important;grid-template-columns:repeat(2,max-content);justify-content:safe center;align-items:start;column-gap:0!important}:has(>:is(section,",
+  "umfeld": "sdCsHG73E5m6IofpNkIyREEOiDVEQVUgIiow3WW/nZEUH/9k=)}</style><style data-lw-stil=\"doppelseiten\">\n@media screen{:has(>:is(section,div,article).page){display:grid!important;grid-template-columns:repeat(2,max-content);justify-content:safe center;align-items:start;column-gap:0!important}:has(>:is(section,"
+ },
+ "foto": "200-layout.seite.seite.doppelseiten.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9601
+}

@@ -1,0 +1,72 @@
+{
+ "nr": 202,
+ "slug": "202-layout.absatz-layout.Links_cm_.0",
+ "datei": "ls208",
+ "id": "",
+ "reiter": "layout",
+ "gruppe": "absatz-layout",
+ "label": "Links (cm)",
+ "art": "Zahlenfeld",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Keine Änderung nötig.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": " style=\"margin-left:2cm\"",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "h1",
+  "text": "Ethische Prinzipien",
+  "wort": "Ethische"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "h1"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "",
+ "hoGrund": false,
+ "eingabe": {
+  "alt": "0 cm",
+  "neu": "2"
+ },
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 298982,
+  "altLen": 0,
+  "neuLen": 24,
+  "alt": "",
+  "neu": " style=\"margin-left:2cm\"",
+  "umfeld": "lass=\"over\">Arbeitsdossier&emsp;Lernsituation 2.08</div>\n<h1 style=\"margin-left:2cm\">Ethische Prinzipien</h1>\n<div class=\"sub\">Sich an ethischen"
+ },
+ "foto": "202-layout.absatz-layout.Links_cm_.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9334
+}

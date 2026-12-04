@@ -1,0 +1,59 @@
+{
+ "nr": 243,
+ "slug": "243-referenzen.beschriftungen.Beschriftung_Optionen_.0",
+ "datei": "modell",
+ "id": "",
+ "reiter": "referenzen",
+ "gruppe": "beschriftungen",
+ "label": "Beschriftung (Optionen)",
+ "art": "Pfeil (Menü)",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (2 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "",
+ "hoGrund": false,
+ "menue": [
+  [
+   "Bildbeschriftung",
+   "Tabellenbeschriftung"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "erenzen\" data-taste=\"S\" aria-haspopup=\"menu\" aria-expanded=\"true\">Referenzen</button><button type=\"button\" role=\"tab\" id=\"l"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7557
+}

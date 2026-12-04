@@ -1,0 +1,57 @@
+{
+ "nr": 456,
+ "slug": "456-k-ho-element.ho-el-tabelle.tabelle.kopfzeile.0",
+ "datei": "lzk216-lernende",
+ "id": "tabelle.kopfzeile",
+ "reiter": "k-ho-element",
+ "gruppe": "ho-el-tabelle",
+ "label": "Kopfzeile",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst in eine Tabellenzelle klicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Zuerst in eine Tabellenzelle klicken. | Zuerst in eine Tabellenzelle klicken.",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Zuerst in eine Tabellenzelle klicken.",
+ "tipp": "Kopfzeile · Zuerst in eine Tabellenzelle klicken.",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "456-k-ho-element.ho-el-tabelle.tabelle.kopfzeile.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13551
+}

@@ -1,0 +1,58 @@
+{
+ "nr": 74,
+ "slug": "074-start.formatvorlagen.m.AaBbCcÜberschrift_1.1",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCcÜberschrift 1",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "h1><span class='lbl'>Ihr Ziel.</span> <i>Ich kann das Funktionieren sozialer Organisationen anhand der Grundbegriffe der Organisationslehre (Betriebskonzept, Le",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 20521,
+  "altLen": 217,
+  "neuLen": 219,
+  "alt": "p><span class='lbl'>Ihr Ziel.</span> <i>Ich kann das Funktionieren sozialer Organisationen anhand der Grundbegriffe der Organisationslehre (Betriebskonzept, Leitbild, Organigramm und Stellenbeschrieb) erklären.</i></p",
+  "neu": "h1><span class='lbl'>Ihr Ziel.</span> <i>Ich kann das Funktionieren sozialer Organisationen anhand der Grundbegriffe der Organisationslehre (Betriebskonzept, Leitbild, Organigramm und Stellenbeschrieb) erklären.</i></h1",
+  "umfeld": "seine Aufgabe übertragen?</div></div></div><div class=\"bd\"><h1><span class='lbl'>Ihr Ziel.</span> <i>Ich kann das Funktionieren sozialer Organisationen anhand der Grundbegriffe der Organisationslehre (Betriebskonzept, Leitbild, Organigramm und Stellenbeschrieb) erklären.</i></h1><p><span class='lbl'"
+ },
+ "foto": "074-start.formatvorlagen.m.AaBbCcÜberschrift_1.1.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7126
+}

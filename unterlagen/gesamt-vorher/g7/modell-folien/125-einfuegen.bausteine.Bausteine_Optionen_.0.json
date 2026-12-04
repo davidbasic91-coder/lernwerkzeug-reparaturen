@@ -1,0 +1,61 @@
+{
+ "nr": 125,
+ "slug": "125-einfuegen.bausteine.Bausteine_Optionen_.0",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "bausteine",
+ "label": "Bausteine (Optionen)",
+ "art": "Pfeil (Menü)",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Es gibt kein umgebendes Element mehr (die Seite ist schon gewählt).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (3 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 14,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "",
+ "hoGrund": false,
+ "menue": [
+  [
+   "Auswahl als Baustein sichern",
+   "Eigene Bausteine …",
+   "Dossier-Bausteine (Galerie) …"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "nfuegen\" data-taste=\"N\" aria-haspopup=\"menu\" aria-expanded=\"true\">Einfügen</button><button type=\"button\" role=\"tab\" id=\"lw-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7048
+}

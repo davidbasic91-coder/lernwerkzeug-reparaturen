@@ -1,0 +1,75 @@
+{
+ "nr": 190,
+ "slug": "190-entwurf.seitenhintergrund.seite.wasserzeichen.0",
+ "datei": "modell",
+ "id": "seite.wasserzeichen",
+ "reiter": "entwurf",
+ "gruppe": "seitenhintergrund",
+ "label": "Wasserzeichen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Wasserzeichen",
+   "knoepfe": [
+    "Abbrechen",
+    "Setzen"
+   ],
+   "felder": 1,
+   "text": "Wasserzeichen Text (leer = entfernen) Abbrechen Setzen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-stil=\"wasserzeichen\">[data-lw-wasserzeichen]{position:relative}[data-lw-wasserzeichen]::after{content:attr(data-lw-wasserzeichen);position:absolut",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Wasserzeichen hinter den Seitentext legen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "190-entwurf.seitenhintergrund.seite.wasserzeichen.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9249,
+  "altLen": 51,
+  "neuLen": 397,
+  "alt": "/head>\n<body>\n<div id=\"out\">\n<div class=\"page cover",
+  "neu": "style data-lw-stil=\"wasserzeichen\">[data-lw-wasserzeichen]{position:relative}[data-lw-wasserzeichen]::after{content:attr(data-lw-wasserzeichen);position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:-35deg;font-size:72pt;font-weight:",
+  "umfeld": "ly) */\n.page[data-over=\"1\"]{outline:3px solid red}\n</style><style data-lw-stil=\"wasserzeichen\">[data-lw-wasserzeichen]{position:relative}[data-lw-wasserzeichen]::after{content:attr(data-lw-wasserzeichen);position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:-35deg;font-size:72pt;font-weight:"
+ },
+ "foto": "190-entwurf.seitenhintergrund.seite.wasserzeichen.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10059
+}

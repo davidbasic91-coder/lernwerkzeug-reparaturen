@@ -1,0 +1,66 @@
+{
+ "nr": 156,
+ "slug": "156-einfuegen.bausteine.m.Auswahl_als_Baustein_sichern.0",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "bausteine",
+ "label": "Auswahl als Baustein sichern",
+ "art": "Menüeintrag",
+ "elter": "Bausteine (Optionen)",
+ "dialoge": [
+  {
+   "titel": "Auswahl als Baustein sichern",
+   "knoepfe": [
+    "Abbrechen",
+    "Sichern"
+   ],
+   "felder": 1,
+   "text": "Auswahl als Baustein sichern Name des Bausteins Abbrechen Sichern"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Baustein «Baustein div 1» gesichert. «Bausteine» setzt ihn in jedes Original ein.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Auswahl als Baustein sichern",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "156-einfuegen.bausteine.m.Auswahl_als_Baustein_sichern.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "156-einfuegen.bausteine.m.Auswahl_als_Baustein_sichern.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7718
+}

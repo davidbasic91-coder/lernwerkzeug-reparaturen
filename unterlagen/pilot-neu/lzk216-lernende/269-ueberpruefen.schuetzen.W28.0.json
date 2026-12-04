@@ -1,0 +1,51 @@
+{
+ "nr": 269,
+ "slug": "269-ueberpruefen.schuetzen.W28.0",
+ "datei": "lzk216-lernende",
+ "id": "W28",
+ "reiter": "ueberpruefen",
+ "gruppe": "schuetzen",
+ "label": "Fassungen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Nichts einer Fassung zugeordnet (data-lw-fassung).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Nichts einer Fassung zugeordnet (data-lw-fassung).",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 22,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Lehr- und Lernendenfassung",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "269-ueberpruefen.schuetzen.W28.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6500
+}

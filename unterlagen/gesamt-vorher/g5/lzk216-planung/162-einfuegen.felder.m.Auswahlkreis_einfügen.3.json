@@ -1,0 +1,47 @@
+{
+ "nr": 162,
+ "slug": "162-einfuegen.felder.m.Auswahlkreis_einfügen.3",
+ "datei": "lzk216-planung",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "felder",
+ "label": "Auswahlkreis einfügen",
+ "art": "Menüeintrag",
+ "elter": "Ausfüllfelder (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "162-einfuegen.felder.m.Auswahlkreis_einfügen.3.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5136
+}

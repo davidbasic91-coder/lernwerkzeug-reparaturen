@@ -1,0 +1,55 @@
+{
+ "nr": 274,
+ "slug": "274-ansicht.anzeigen.navigation.zeigen.0",
+ "datei": "modell-folien",
+ "id": "navigation.zeigen",
+ "reiter": "ansicht",
+ "gruppe": "anzeigen",
+ "label": "Navigationsbereich",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Navigation rechts: Überschriften und Seiten anklicken springt dorthin.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Navigation rechts: Überschriften und Seiten anklicken springt dorthin.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Navigationsbereich",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "false\" class=\"lw-bo-haken lw-w\" data-befehl=\"navigation.zeigen\" data-funktion=\"W24\" data-taste=\"K\" data-tipp=\"Navigationsbereich\" data-rov=\"\" tabindex=\"-1\"><span class=\"lw-bo-haken-box\" aria-hidden=\"t",
+  "neu": "true\" class=\"lw-bo-haken lw-w\" data-befehl=\"navigation.zeigen\" data-funktion=\"W24\" data-taste=\"K\" data-tipp=\"Navigationsbereich\" data-rov=\"\" tabindex=\"-1\"><span class=\"lw-bo-haken-box\" aria-hidden=\"tr",
+  "umfeld": "/button><button type=\"button\" role=\"checkbox\" aria-checked=\"true\" class=\"lw-bo-haken lw-w\" data-befehl=\"navigation.zeigen\" data-funktion=\"W24\" data-taste=\"K\" data-tipp=\"Navigationsbereich\" data-rov=\"\""
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9222
+}

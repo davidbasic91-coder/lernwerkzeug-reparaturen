@@ -1,0 +1,65 @@
+{
+ "nr": 286,
+ "slug": "286-ansicht.werkzeuge-ansicht.P23.0",
+ "datei": "ls105",
+ "id": "P23",
+ "reiter": "ansicht",
+ "gruppe": "werkzeuge-ansicht",
+ "label": "Aufzeichnen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Sprachaufnahme je Seite",
+   "knoepfe": [
+    "Schliessen",
+    "Ab dieser Seite aufnehmen",
+    "Aufnahme starten"
+   ],
+   "felder": 1,
+   "text": "Sprachaufnahme je Seite Die Vorführung startet. Was du sprichst, gilt für die Seite, die gerade zu sehen ist; beim Blättern beginnt die nächste Aufnahme. Esc be"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Kein Mikrofon: Permission denied. Erlaube dem Browser das Mikrofon.",
+   "art": "fehler"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Sprachaufnahme je Seite",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Aufzeichnen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "286-ansicht.werkzeuge-ansicht.P23.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Unverändert",
+ "jsDialoge": [],
+ "foto": "286-ansicht.werkzeuge-ansicht.P23.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9049
+}

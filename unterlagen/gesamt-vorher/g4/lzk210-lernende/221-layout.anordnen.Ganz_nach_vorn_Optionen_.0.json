@@ -1,0 +1,59 @@
+{
+ "nr": 221,
+ "slug": "221-layout.anordnen.Ganz_nach_vorn_Optionen_.0",
+ "datei": "lzk210-lernende",
+ "id": "",
+ "reiter": "layout",
+ "gruppe": "anordnen",
+ "label": "Ganz nach vorn (Optionen)",
+ "art": "Pfeil (Menü)",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (2 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 22,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "",
+ "hoGrund": false,
+ "menue": [
+  [
+   "Eine Ebene nach vorn",
+   "Ganz nach vorn"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "",
+  "neu": " aria-haspopup=\"menu\" aria-expanded=\"true\"",
+  "umfeld": "d-o-inhalt\" tabindex=\"0\" data-reiter=\"layout\" data-taste=\"P\" aria-haspopup=\"menu\" aria-expanded=\"true\">Layout</button><button type=\"button\" role=\"tab\" id=\"lw-bo-r"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7614
+}

@@ -1,0 +1,63 @@
+{
+ "nr": 257,
+ "slug": "257-ueberpruefen.dokumentpruefung.pruefregeln.lernziele.0",
+ "datei": "lzk210-lernende",
+ "id": "pruefregeln.lernziele",
+ "reiter": "ueberpruefen",
+ "gruppe": "dokumentpruefung",
+ "label": "Lernziele",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Lernziele-Abdeckung",
+   "knoepfe": [
+    "Abbrechen",
+    "Prüfen"
+   ],
+   "felder": 2,
+   "text": "Lernziele-Abdeckung Lernziele, eines pro Zeile (z. B. «1.1 K2 Ich kann …») Lernziele in der Datei merken (meta, ein Schritt) Abbrechen Prüfen"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Bitte mindestens ein Lernziel angeben.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Lernziele-Abdeckung",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 23,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Lernziele",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "257-ueberpruefen.dokumentpruefung.pruefregeln.lernziele.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "257-ueberpruefen.dokumentpruefung.pruefregeln.lernziele.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8129
+}

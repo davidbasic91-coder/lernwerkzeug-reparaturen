@@ -1,0 +1,59 @@
+{
+ "nr": 112,
+ "slug": "112-einfuegen.seiten.seite.neu.0",
+ "datei": "lzk210-lernende",
+ "id": "seite.neu",
+ "reiter": "einfuegen",
+ "gruppe": "seiten",
+ "label": "Neue Seite einfügen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "\n<div class=\"page\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\">\n</div>",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 6,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Neue Seite (Pfeil: aus Vorlage, Titel- und Trennseiten, duplizieren)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 22617,
+  "altLen": 0,
+  "neuLen": 74,
+  "alt": "",
+  "neu": "\n<div class=\"page\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\">\n</div>",
+  "umfeld": " MmB)<span class=\"r\">BFS Basel · FaBe EFZ</span></div></div>\n<div class=\"page\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\">\n</div><div class=\"page\" style=\"--ln:#2E6F9E;--bg:#E6F0F8;--dk:#1C4"
+ },
+ "foto": "112-einfuegen.seiten.seite.neu.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7978
+}

@@ -1,0 +1,50 @@
+{
+ "nr": 164,
+ "slug": "164-einfuegen.felder.m.Zahlenfeld_einfügen.5",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "felder",
+ "label": "Zahlenfeld einfügen",
+ "art": "Menüeintrag",
+ "elter": "Ausfüllfelder (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Dieser Text kommt vom Skript der Datei, nicht aus der HTML. Er lässt sich hier nicht ändern.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Dieser Text kommt vom Skript der Datei, nicht aus der HTML. Er lässt sich hier nicht ändern.",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "164-einfuegen.felder.m.Zahlenfeld_einfügen.5.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5647
+}

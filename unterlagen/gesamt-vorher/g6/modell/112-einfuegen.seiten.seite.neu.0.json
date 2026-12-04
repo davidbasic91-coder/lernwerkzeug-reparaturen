@@ -1,0 +1,61 @@
+{
+ "nr": 112,
+ "slug": "112-einfuegen.seiten.seite.neu.0",
+ "datei": "modell",
+ "id": "seite.neu",
+ "reiter": "einfuegen",
+ "gruppe": "seiten",
+ "label": "Neue Seite einfügen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Das Skript der Datei meldet einen Fehler: Uncaught TypeError: Cannot read properties of null (reading 'textContent') (Zeile 2795). Das Werkzeug läuft weiter; Rückgängig stellt die Datei wieder her.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "C",
+ "unterart": "allgemeine Fehlermeldung statt Grund",
+ "begruendung": "Das Skript der Datei meldet einen Fehler: Uncaught TypeError: Cannot read properties of null (reading 'textContent') (Zeile 2795). Das Werkzeug läuft weiter; Rückgängig stellt die Datei wieder her.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Neue Seite (Pfeil: aus Vorlage, Titel- und Trennseiten, duplizieren)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 12263,
+  "altLen": 0,
+  "neuLen": 51,
+  "alt": "",
+  "neu": "div class=\"page toc-page\" data-kapnum=\"0\">\n</div>\n<",
+  "umfeld": "class=\"toc-p\" data-kap=\"10\"></span></a></div></div>\n</div>\n<div class=\"page toc-page\" data-kapnum=\"0\">\n</div>\n</div>\n<div id=\"src\" hidden>\n<section class=\"kap\" data-num=\"1"
+ },
+ "foto": "112-einfuegen.seiten.seite.neu.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7454
+}

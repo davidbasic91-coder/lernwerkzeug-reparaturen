@@ -1,0 +1,26 @@
+{
+ "nr": 490,
+ "slug": "490-start.formatvorlagen.m.AaBbCc.kopf.8",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCc.kopf",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Eintrag «AaBbCc.kopf» nicht an Stelle 8 (Menü ist zustandsabhängig)",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "foto": "490-start.formatvorlagen.m.AaBbCc.kopf.8.png"
+}

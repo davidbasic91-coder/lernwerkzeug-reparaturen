@@ -1,0 +1,74 @@
+{
+ "nr": 389,
+ "slug": "389-einfuegen.verknuepfungen.m.Link_.0",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Link …",
+ "art": "Menüeintrag",
+ "elter": "Link (Optionen)",
+ "dialoge": [
+  {
+   "titel": "Link",
+   "knoepfe": [
+    "Abbrechen",
+    "Verknüpfen"
+   ],
+   "felder": 1,
+   "text": "Link Adresse (https://… oder #ziel) Abbrechen Verknüpfen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "<a href=\\\"https://\\\">Merkmal<\\/a>",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "389-einfuegen.verknuepfungen.m.Link_.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 11559,
+  "altLen": 7,
+  "neuLen": 33,
+  "alt": "Merkmal",
+  "neu": "<a href=\\\"https://\\\">Merkmal<\\/a>",
+  "umfeld": "\"timer\": 0, \"html\": \"\\n<p class=\\\"eyebrow\\\">Modelllektion · <a href=\\\"https://\\\">Merkmal<\\/a> 9 nach Hilbert Meyer<\\/p>\\n<h1>Transparente Leistungs&shy;e"
+ },
+ "foto": "389-einfuegen.verknuepfungen.m.Link_.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9164
+}

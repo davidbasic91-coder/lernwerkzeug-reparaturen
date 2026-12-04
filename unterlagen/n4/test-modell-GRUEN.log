@@ -1,0 +1,18 @@
+### Bau 1
+ok 10 chapters 13 tables
+exit=0
+sha d93eba2a75e1a8e2 Kopien 0
+### Gegenprobe: Bau ohne Änderung
+sha gleich: ja; Kopien 0
+### bearbeiten + Neubau
+Hinweis: «Modelllektion_Merkmal9_Planung.html» wurde seit dem letzten Bau im Lernwerkzeug bearbeitet. Kopie der bearbeiteten Fassung: /private/tmp/claude-501/s/640766300554/scratchpad/abc/n4/lauf/modell-b/Modelllektion_Merkmal9_Planung.lernwerkzeug-20261204-190150.html
+ok 10 chapters 13 tables
+exit=0
+sha nach Neubau gleich Bau 1: ja; Kopien 1
+Kopie Modelllektion_Merkmal9_Planung.lernwerkzeug-20261204-190150.html byte-gleich mit bearbeiteter Fassung: JA
+### bestehende, schon bearbeitete HTML ohne Kennzeichen (so liegt sie bei David)
+Kopien 1 -> 2; Kopie byte-gleich mit alter Datei: JA
+### bau.sh: Neubau über bearbeitete Datei (set -e, Chrome-Teil im Test ersetzt)
+Hinweis: «Modelllektion_Merkmal9_Planung.html» wurde seit dem letzten Bau im Lernwerkzeug bearbeitet. Kopie liegt schon vor: /private/tmp/claude-501/s/640766300554/scratchpad/abc/n4/lauf/modell-b/Mo
+ok 10 chapters 13 tables
+Kopien 2; neueste Kopie byte-gleich mit bearb3: JA

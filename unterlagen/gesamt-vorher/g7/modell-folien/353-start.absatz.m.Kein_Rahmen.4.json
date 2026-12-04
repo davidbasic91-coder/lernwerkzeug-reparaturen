@@ -1,0 +1,54 @@
+{
+ "nr": 353,
+ "slug": "353-start.absatz.m.Kein_Rahmen.4",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "Kein Rahmen",
+ "art": "Menüeintrag",
+ "elter": "Rahmenlinien (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Keine Änderung nötig.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Keine Änderung nötig.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "353-start.absatz.m.Kein_Rahmen.4.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6156
+}

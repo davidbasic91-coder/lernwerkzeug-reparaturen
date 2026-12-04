@@ -1,0 +1,28 @@
+{
+ "nr": 82,
+ "slug": "082-start.formatvorlagen.m.AaBbCc.foot.9",
+ "datei": "ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCc.foot",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "–",
+ "unterart": "Eintrag «AaBbCc.foot» gibt es in dieser Datei nicht (dateiabhängige Liste)",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 5989,
+  "tag": "svg"
+ },
+ "_fc": 1
+}

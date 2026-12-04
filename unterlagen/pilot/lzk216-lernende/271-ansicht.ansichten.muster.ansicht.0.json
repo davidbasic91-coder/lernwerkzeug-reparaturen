@@ -1,0 +1,55 @@
+{
+ "nr": 271,
+ "slug": "271-ansicht.ansichten.muster.ansicht.0",
+ "datei": "lzk216-lernende",
+ "id": "muster.ansicht",
+ "reiter": "ansicht",
+ "gruppe": "ansichten",
+ "label": "Musteransicht",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Musteransicht (Vorschlag): die erste Seite ist gewählt. Ihre Stilregeln rechts unter «Stil» gelten für alle Seiten mit derselben Klasse.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Anzeige im Dokument ändert sich",
+ "begruendung": "Musteransicht (Vorschlag): die erste Seite ist gewählt. Ihre Stilregeln rechts unter «Stil» gelten für alle Seiten mit derselben Klasse.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 22,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Musteransicht",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": " › div.el.hdr › div.s</div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><button type=\"button\" role=\"tab\" aria-selected=\"false\" data-bereich=\"eigenschaften\">Eigenschaften</button><but",
+  "neu": "</div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><button type=\"button\" role=\"tab\" aria-selected=\"false\" data-bereich=\"eigenschaften\">Eigenschaften</button><button type=\"button\" rol",
+  "umfeld": "=\"status\" aria-live=\"polite\">Gewählt: html › body › div.page</div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><button type=\"button\" role=\"tab\" aria-selected=\"false\" data-bereich=\"ei"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9211
+}

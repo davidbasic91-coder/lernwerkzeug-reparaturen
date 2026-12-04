@@ -1,0 +1,25 @@
+{
+ "nr": 593,
+ "slug": "593-start.formatvorlagen.m.AaBbCc.wbar.24",
+ "datei": "ls208",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCc.wbar",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "–",
+ "unterart": "Eintrag «AaBbCc.wbar» gibt es in dieser Datei nicht (dateiabhängige Liste)",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1
+}

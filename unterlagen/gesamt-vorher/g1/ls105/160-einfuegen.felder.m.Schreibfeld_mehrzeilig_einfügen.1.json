@@ -1,0 +1,51 @@
+{
+ "nr": 160,
+ "slug": "160-einfuegen.felder.m.Schreibfeld_mehrzeilig_einfügen.1",
+ "datei": "ls105",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "felder",
+ "label": "Schreibfeld mehrzeilig einfügen",
+ "art": "Menüeintrag",
+ "elter": "Ausfüllfelder (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "data-tipp=\"Textfeld · Zuerst Text in der Seite markieren oder ein Element anklicken.\" data-rov=\"\" tabindex=\"-1\" aria-disabled=\"true\" aria-description=\"Zuerst Text in der Seite markieren oder ein Eleme",
+  "neu": "aria-disabled=\"true\" aria-description=\"Zuerst Text in der Seite markieren oder ein Element anklicken.\" data-tipp=\"Textfeld · Zuerst Text in der Seite markieren oder ein Element anklicken.\" data-rov=\"\"",
+  "umfeld": "bel=\"Textfeld\" data-befehl=\"textrahmen.neu\" data-taste=\"TX\" aria-disabled=\"true\" aria-description=\"Zuerst Text in der Seite markieren oder ein Element anklicken.\" data-tipp=\"Textfeld · Zuerst Text in "
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6740
+}

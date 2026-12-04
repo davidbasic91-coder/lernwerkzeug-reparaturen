@@ -1,0 +1,13 @@
+### Bau 1
+Seiten: 55 · Teile: 2 · Inhaltsdateien: teil1.py teil2.py wissen_a.py wissen_b.py
+exit=0
+sha de8789f3b7e38b29 Kopien 0
+### Gegenprobe: Bau ohne Änderung
+sha gleich: ja; Kopien 0
+### bearbeiten + Neubau
+Seiten: 55 · Teile: 2 · Inhaltsdateien: teil1.py teil2.py wissen_a.py wissen_b.py
+exit=0
+sha nach Neubau gleich Bau 1: ja; Kopien 0
+Kopie: FEHLT
+### neue Datei
+Kopien 0

@@ -1,0 +1,63 @@
+{
+ "nr": 130,
+ "slug": "130-einfuegen.felder.Ausfüllfelder_Optionen_.0",
+ "datei": "lzk210-lernende",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "felder",
+ "label": "Ausfüllfelder (Optionen)",
+ "art": "Pfeil (Menü)",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (10 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 399,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "",
+ "hoGrund": false,
+ "menue": [
+  [
+   "Schreiblinie einfügen",
+   "Schreibfeld mehrzeilig einfügen",
+   "Ankreuzfeld einfügen",
+   "Auswahlkreis einfügen",
+   "Auswahlliste einfügen",
+   "Zahlenfeld einfügen",
+   "Datumsfeld einfügen",
+   "Lückentext-Feld einfügen",
+   "Lerncheck-Bausteine …",
+   "Alle Ausfüllfelder …"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "nfuegen\" data-taste=\"N\" aria-haspopup=\"menu\" aria-expanded=\"true\">Einfügen</button><button type=\"button\" role=\"tab\" id=\"lw-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7030
+}

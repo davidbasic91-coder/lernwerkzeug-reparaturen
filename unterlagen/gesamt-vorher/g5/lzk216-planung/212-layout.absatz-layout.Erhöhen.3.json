@@ -1,0 +1,63 @@
+{
+ "nr": 212,
+ "slug": "212-layout.absatz-layout.Erhöhen.3",
+ "datei": "lzk216-planung",
+ "id": "",
+ "reiter": "layout",
+ "gruppe": "absatz-layout",
+ "label": "Erhöhen",
+ "art": "Zahlenfeld-Schritt",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": " style=\"margin-bottom:1pt\"",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die Kette auf einen Blick",
+  "wort": "Kette"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 6898,
+  "altLen": 0,
+  "neuLen": 26,
+  "alt": "",
+  "neu": " style=\"margin-bottom:1pt\"",
+  "umfeld": "yle=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><div class=\"t\" style=\"margin-bottom:1pt\">Die Kette auf einen Blick</div><div class=\"s\">Planungsübers"
+ },
+ "foto": "212-layout.absatz-layout.Erhöhen.3.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8515
+}

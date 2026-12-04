@@ -1,0 +1,55 @@
+{
+ "nr": 143,
+ "slug": "143-einfuegen.seiten.m.Titel-_und_Trennseiten_.1",
+ "datei": "ls105",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "seiten",
+ "label": "Titel- und Trennseiten …",
+ "art": "Menüeintrag",
+ "elter": "Neue Seite einfügen (Optionen)",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "\n<section class=\"page \" style=\"--prog:23.8%\">\n</section>",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 4558093,
+  "altLen": 0,
+  "neuLen": 56,
+  "alt": "",
+  "neu": "\n<section class=\"page \" style=\"--prog:23.8%\">\n</section>",
+  "umfeld": "n></a></div><div class=\"pnr2\">55</div></div></div></section>\n<section class=\"page \" style=\"--prog:23.8%\">\n</section><section class=\"page \" id=\"w12b\" style=\"--prog:28.6%\"><div c"
+ },
+ "foto": "143-einfuegen.seiten.m.Titel-_und_Trennseiten_.1.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8346
+}

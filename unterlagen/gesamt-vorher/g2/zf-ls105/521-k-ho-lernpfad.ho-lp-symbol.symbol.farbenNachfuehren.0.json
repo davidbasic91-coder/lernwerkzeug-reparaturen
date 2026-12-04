@@ -1,0 +1,37 @@
+{
+ "nr": 521,
+ "slug": "521-k-ho-lernpfad.ho-lp-symbol.symbol.farbenNachfuehren.0",
+ "datei": "zf-ls105",
+ "id": "symbol.farbenNachfuehren",
+ "reiter": "k-ho-lernpfad",
+ "gruppe": "ho-lp-symbol",
+ "label": "Symbolfarben",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Knopf nicht erreichbar: Reiter «k-ho-lernpfad» nicht da",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins",
+  "wort",
+  "absatz",
+  "liste",
+  "tabelle(nicht gewählt)",
+  "objekt(nicht gewählt)"
+ ],
+ "ziel": "liste",
+ "zielInfo": {
+  "tag": "li",
+  "text": "Worum es geht",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "foto": "521-k-ho-lernpfad.ho-lp-symbol.symbol.farbenNachfuehren.0.png"
+}

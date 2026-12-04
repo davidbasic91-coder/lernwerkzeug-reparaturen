@@ -1,0 +1,59 @@
+{
+ "nr": 425,
+ "slug": "425-referenzen.inhaltsverzeichnis.m.Kürzel_an_Überschrift_.4",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "referenzen",
+ "gruppe": "inhaltsverzeichnis",
+ "label": "Kürzel an Überschrift …",
+ "art": "Menüeintrag",
+ "elter": "Inhaltsverzeichnis (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst eine Überschrift (h1 bis h6) anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Zuerst eine Überschrift (h1 bis h6) anklicken.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"true\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"0\" data-reiter=\"start\" data-taste=\"R\">Start</button><button",
+  "neu": "|k-ho-element:k\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"false\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"-1\" data-reiter=\"start\" data-taste=\"R\">Star",
+  "umfeld": "twurf|layout|referenzen|ueberpruefen|ansicht|k-ho-lernpfad:k|k-ho-element:k\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"false\" aria-controls=\"lw-band-o-i"
+ },
+ "jsDialoge": [],
+ "ansichtNichtZurueck": true,
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6423
+}

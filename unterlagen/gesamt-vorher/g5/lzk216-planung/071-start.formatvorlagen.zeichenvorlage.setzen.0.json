@@ -1,0 +1,81 @@
+{
+ "nr": 71,
+ "slug": "071-start.formatvorlagen.zeichenvorlage.setzen.0",
+ "datei": "lzk216-planung",
+ "id": "zeichenvorlage.setzen",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Zeichenvorlage",
+ "art": "Menü-Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (24 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die Kette auf einen Blick",
+  "wort": "Kette"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Zeichenvorlage auf den markierten Text anwenden",
+ "hoGrund": false,
+ "menue": [
+  [
+   ".page",
+   ".wires (svg)",
+   ".el",
+   ".hdr",
+   ".band",
+   ".foot",
+   ".box",
+   ".gate",
+   ".lbl",
+   ".dia",
+   ".take",
+   ".oval",
+   ".stop",
+   ".tag",
+   ".jump",
+   ".alab",
+   ".strip",
+   ".tbl",
+   ".kachel",
+   ".rowlab",
+   ".wbar",
+   ".u",
+   ".note",
+   "Keine (Format löschen)"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"true\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7599
+}

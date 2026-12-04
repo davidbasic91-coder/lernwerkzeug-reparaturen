@@ -1,0 +1,60 @@
+{
+ "nr": 197,
+ "slug": "197-entwurf.designs.m.TitelAaBbNacht.6",
+ "datei": "modell",
+ "id": "",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "TitelAaBbNacht",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Designs anzeigen",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-master>\n/* lw-design: Nacht */\nhtml:not(#lw-design) { --pt: #F8F5F1; --aa: #DBC9B0; --e: #BA7F62; --wc: #38291C; --w: #BD9C6F; --ol: #2C100E; }\nht",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9249,
+  "altLen": 0,
+  "neuLen": 727,
+  "alt": "",
+  "neu": "style data-lw-master>\n/* lw-design: Nacht */\nhtml:not(#lw-design) { --pt: #F8F5F1; --aa: #DBC9B0; --e: #BA7F62; --wc: #38291C; --w: #BD9C6F; --ol: #2C100E; }\nhtml:not(#lw-design) body { background-color: #2C100E; color: #F8F5F1; }\nhtml:not(",
+  "umfeld": "ly) */\n.page[data-over=\"1\"]{outline:3px solid red}\n</style><style data-lw-master>\n/* lw-design: Nacht */\nhtml:not(#lw-design) { --pt: #F8F5F1; --aa: #DBC9B0; --e: #BA7F62; --wc: #38291C; --w: #BD9C6F; --ol: #2C100E; }\nhtml:not(#lw-design) body { background-color: #2C100E; color: #F8F5F1; }\nhtml:not("
+ },
+ "foto": "197-entwurf.designs.m.TitelAaBbNacht.6.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6603
+}

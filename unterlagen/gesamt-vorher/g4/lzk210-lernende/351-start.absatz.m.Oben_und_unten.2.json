@@ -1,0 +1,62 @@
+{
+ "nr": 351,
+ "slug": "351-start.absatz.m.Oben_und_unten.2",
+ "datei": "lzk210-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "Oben und unten",
+ "art": "Menüeintrag",
+ "elter": "Rahmenlinien (Optionen)",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": " style=\"border-top:1px solid currentColor;border-bottom:1px solid currentColor\"",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 22,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 6592,
+  "altLen": 0,
+  "neuLen": 79,
+  "alt": "",
+  "neu": " style=\"border-top:1px solid currentColor;border-bottom:1px solid currentColor\"",
+  "umfeld": "yle=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><div class=\"t\" style=\"border-top:1px solid currentColor;border-bottom:1px solid currentColor\">Die ganze Kette auf einen Blick</div><div class=\"s\">LS 2.10"
+ },
+ "foto": "351-start.absatz.m.Oben_und_unten.2.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7632
+}

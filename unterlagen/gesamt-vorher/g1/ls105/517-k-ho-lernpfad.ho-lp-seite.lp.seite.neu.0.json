@@ -1,0 +1,68 @@
+{
+ "nr": 517,
+ "slug": "517-k-ho-lernpfad.ho-lp-seite.lp.seite.neu.0",
+ "datei": "ls105",
+ "id": "lp.seite.neu",
+ "reiter": "k-ho-lernpfad",
+ "gruppe": "ho-lp-seite",
+ "label": "Neue Seite",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Neue Seite aus Vorlage (nach der aktuellen Seite)",
+   "knoepfe": [
+    "Abbrechen",
+    "Einfügen"
+   ],
+   "felder": 3,
+   "text": "Neue Seite aus Vorlage (nach der aktuellen Seite) Vorlage (Seitenart der Datei) Seite 1 (wie S. 1) Seite 2 (wie S. 2) Seite 3 (wie S. 3) Seite 4 (wie S. 4) Seit"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "ection id=\"cover-2\" class=\"page cover\"><h2>Neue Seite</h2></section>\n<s",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Neue Lernpfad-Seite aus Vorlage",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "517-k-ho-lernpfad.ho-lp-seite.lp.seite.neu.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"",
+  "neu": "",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckg"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 5177494,
+  "altLen": 0,
+  "neuLen": 71,
+  "alt": "",
+  "neu": "ection id=\"cover-2\" class=\"page cover\"><h2>Neue Seite</h2></section>\n<s",
+  "umfeld": "n></div><div class=\"pnr2\">115</div></div></div></section>\n<section id=\"cover-2\" class=\"page cover\"><h2>Neue Seite</h2></section>\n<script>\n// Textfelder: Schrift verkleinert sich bei langen Ei"
+ },
+ "foto": "517-k-ho-lernpfad.ho-lp-seite.lp.seite.neu.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10991
+}

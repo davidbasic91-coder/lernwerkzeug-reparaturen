@@ -1,0 +1,76 @@
+{
+ "nr": 116,
+ "slug": "116-einfuegen.illustrationen.einfuegen.panel.0",
+ "datei": "ls208",
+ "id": "einfuegen.panel",
+ "reiter": "einfuegen",
+ "gruppe": "illustrationen",
+ "label": "Bilder",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Bild einfügen",
+   "knoepfe": [
+    "Abbrechen",
+    "Bild einfügen"
+   ],
+   "felder": 3,
+   "text": "Bild einfügen Wähle eine Bilddatei (jedes Format, das der Browser anzeigt, ohne Grössengrenze), ziehe sie hierher oder füge ein kopiertes Bild ein (⌘V). Alterna"
+  },
+  {
+   "titel": "Bild einfügen",
+   "knoepfe": [
+    "Abbrechen",
+    "Bild einfügen"
+   ],
+   "felder": 3,
+   "text": "Bild einfügen Bitte zuerst eine Bilddatei wählen. Alternativtext Ort nach dem gewählten Element vor dem gewählten Element am Anfang darin am Ende darin Abbreche"
+  },
+  {
+   "titel": "Bild einfügen",
+   "knoepfe": [
+    "Abbrechen",
+    "Bild einfügen"
+   ],
+   "felder": 3,
+   "text": "Bild einfügen Bitte zuerst eine Bilddatei wählen. Alternativtext Ort nach dem gewählten Element vor dem gewählten Element am Anfang darin am Ende darin Abbreche"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Bild einfügen / Bild einfügen / Bild einfügen",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 8,
+  "tag": "section"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Bilder und Material im Einfüge-Panel",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "116-einfuegen.illustrationen.einfuegen.panel.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "116-einfuegen.illustrationen.einfuegen.panel.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 12151
+}

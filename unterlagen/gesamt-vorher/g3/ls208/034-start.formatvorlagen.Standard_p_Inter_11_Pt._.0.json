@@ -1,0 +1,63 @@
+{
+ "nr": 34,
+ "slug": "034-start.formatvorlagen.Standard_p_Inter_11_Pt._.0",
+ "datei": "ls208",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Standard (p) (Inter, 11 Pt.)",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "p>Ethische Prinzipien</p",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "h1",
+  "text": "Ethische Prinzipien",
+  "wort": "Ethische"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "h1"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Standard (p) (Inter, 11 Pt.)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 298980,
+  "altLen": 26,
+  "neuLen": 24,
+  "alt": "h1>Ethische Prinzipien</h1",
+  "neu": "p>Ethische Prinzipien</p",
+  "umfeld": " class=\"over\">Arbeitsdossier&emsp;Lernsituation 2.08</div>\n<p>Ethische Prinzipien</p>\n<div class=\"sub\">Sich an ethischen Prinzipien orientieren<"
+ },
+ "foto": "034-start.formatvorlagen.Standard_p_Inter_11_Pt._.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9009
+}

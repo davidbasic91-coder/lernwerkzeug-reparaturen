@@ -1,0 +1,84 @@
+{
+ "nr": 2,
+ "slug": "002-start.zwischenablage.bearbeiten.ausschneiden.0",
+ "datei": "modell-folien",
+ "id": "bearbeiten.ausschneiden",
+ "reiter": "start",
+ "gruppe": "zwischenablage",
+ "label": "Ausschneiden",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Achtung: Das Skript der Datei braucht das",
+   "knoepfe": [
+    "Abbrechen",
+    "Trotzdem löschen"
+   ],
+   "felder": 0,
+   "text": "Achtung: Das Skript der Datei braucht das Das Skript dieser Datei braucht dieses Element, die Seite (Teile, die das Skript steuert) kann danach nicht mehr funkt"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Geändert. Das Skript der Datei kann jetzt Fehler melden; Rückgängig stellt die Datei wieder her.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Das Skript der Datei meldet einen Fehler: Uncaught TypeError: Cannot read properties of null (reading 'appendChild') (Zeile 2528). Das Werkzeug läuft weiter; Rückgängig stellt die Datei wieder her.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "C",
+ "unterart": "allgemeine Fehlermeldung statt Grund",
+ "begruendung": "Das Skript der Datei meldet einen Fehler: Uncaught TypeError: Cannot read properties of null (reading 'appendChild') (Zeile 2528). Das Werkzeug läuft weiter; Rückgängig stellt die Datei wieder her.",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Ausschneiden (⌘X)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "002-start.zwischenablage.bearbeiten.ausschneiden.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 10044,
+  "altLen": 22,
+  "neuLen": 0,
+  "alt": "<div id=\"stage\"></div>",
+  "neu": "",
+  "umfeld": "ckground:var(--hell);overflow:auto}\n</style>\n</head>\n<body>\n\n<div id=\"black\"></div>\n<aside id=\"notes\" class=\"nt\" aria-la"
+ },
+ "foto": "002-start.zwischenablage.bearbeiten.ausschneiden.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10046
+}

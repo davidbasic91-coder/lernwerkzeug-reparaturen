@@ -1,0 +1,62 @@
+{
+ "nr": 27,
+ "slug": "027-start.absatz.text.aus-links.0",
+ "datei": "zf-ls105",
+ "id": "text.aus-links",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "Linksbündig",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Quelle geändert, Sollwirkung geprüft",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Linksbündig",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 71193,
+  "altLen": 0,
+  "neuLen": 129,
+  "alt": "",
+  "neu": "style data-lw-erzstil>\nbody > main > header > div > div:nth-of-type(1) > span:nth-of-type(2){text-align:left!important}\n</style><",
+  "umfeld": "l{font-size:calc(100% * var(--schrift-faktor,1))}\n</style>\n<style data-lw-erzstil>\nbody > main > header > div > div:nth-of-type(1) > span:nth-of-type(2){text-align:left!important}\n</style></head>\n<body>\n<main>\n<!-- 1 KOPF -->\n<section class=\"kopf\">\n"
+ },
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8422
+}

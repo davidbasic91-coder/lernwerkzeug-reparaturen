@@ -1,0 +1,55 @@
+{
+ "nr": 75,
+ "slug": "075-start.formatvorlagen.m.AaBbCcÜberschrift_2.2",
+ "datei": "modell",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCcÜberschrift 2",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Zuerst ein Element in der Seite anklicken. | Zuerst Text in der Seite markieren oder ein Element anklicken.",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "|k-ho-element:k\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"true\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"0\" data-reiter=\"start\" data-taste=\"R\">Start<",
+  "neu": "\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"true\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"0\" data-reiter=\"start\" data-taste=\"R\">Start</button><button",
+  "umfeld": "art|einfuegen|entwurf|layout|referenzen|ueberpruefen|ansicht\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"true\" aria-controls=\"lw-band-o-inhalt\" tabindex="
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5348
+}

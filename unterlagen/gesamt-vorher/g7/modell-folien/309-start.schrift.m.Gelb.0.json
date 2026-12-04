@@ -1,0 +1,62 @@
+{
+ "nr": 309,
+ "slug": "309-start.schrift.m.Gelb.0",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Gelb",
+ "art": "Menüeintrag",
+ "elter": "Textmarker",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "<span style=\\\"background-color:#FFF59D\\\">Merkmal<\\/span>",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 11559,
+  "altLen": 7,
+  "neuLen": 56,
+  "alt": "Merkmal",
+  "neu": "<span style=\\\"background-color:#FFF59D\\\">Merkmal<\\/span>",
+  "umfeld": "\"timer\": 0, \"html\": \"\\n<p class=\\\"eyebrow\\\">Modelllektion · <span style=\\\"background-color:#FFF59D\\\">Merkmal<\\/span> 9 nach Hilbert Meyer<\\/p>\\n<h1>Transparente Leistungs&shy;e"
+ },
+ "foto": "309-start.schrift.m.Gelb.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7642
+}

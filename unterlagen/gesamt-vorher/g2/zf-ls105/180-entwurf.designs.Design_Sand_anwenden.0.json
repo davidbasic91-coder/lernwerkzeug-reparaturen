@@ -1,0 +1,64 @@
+{
+ "nr": 180,
+ "slug": "180-entwurf.designs.Design_Sand_anwenden.0",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "Design «Sand» anwenden",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Es gibt kein umgebendes Element mehr (die Seite ist schon gewählt).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "  <style data-lw-master>\n/* lw-design: Sand */\nhtml:not(#lw-design) { --ink: #2C100E; --line: #8C6542; --bg: #F0E9DF; --accent: #8F3E2E; --accent-soft: #E1D2BE;",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Design «Sand» anwenden",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 71192,
+  "altLen": 0,
+  "neuLen": 677,
+  "alt": "",
+  "neu": "  <style data-lw-master>\n/* lw-design: Sand */\nhtml:not(#lw-design) { --ink: #2C100E; --line: #8C6542; --bg: #F0E9DF; --accent: #8F3E2E; --accent-soft: #E1D2BE; --sand: #8C6542; }\nhtml:not(#lw-design) body { background-color: #F0E9DF; color",
+  "umfeld": "ml{font-size:calc(100% * var(--schrift-faktor,1))}\n</style>\n  <style data-lw-master>\n/* lw-design: Sand */\nhtml:not(#lw-design) { --ink: #2C100E; --line: #8C6542; --bg: #F0E9DF; --accent: #8F3E2E; --accent-soft: #E1D2BE; --sand: #8C6542; }\nhtml:not(#lw-design) body { background-color: #F0E9DF; color"
+ },
+ "foto": "180-entwurf.designs.Design_Sand_anwenden.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8019
+}

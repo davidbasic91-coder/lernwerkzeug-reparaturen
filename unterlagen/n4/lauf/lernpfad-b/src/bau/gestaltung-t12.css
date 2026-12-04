@@ -1,0 +1,20 @@
+/* Teil 1 und 2: eigene Regeln */
+.notes.nt{height:var(--nh,30mm)!important}
+
+table.fill.g3 td,table.fill.g4 td{height:var(--rh,15mm)}
+table.fill.g3 td:first-child,table.fill.g4 td:first-child{width:34mm;text-align:left;font-size:11pt;font-weight:700;background:var(--b2)}
+table.fill.g3 td:nth-child(n+2),table.fill.g4 td:nth-child(n+2){width:auto;font-size:11pt;color:var(--t);font-weight:400;background:#fff}
+table.tick.t9 td{padding-top:1.1mm;padding-bottom:1.1mm}
+table.tick.t9 td:first-child{font-size:11pt}
+table.tick.t9 td:not(:first-child),table.tick.t9 th:not(:first-child){width:24mm}
+
+.ev .part{background:var(--l)}
+.ev.c9{gap:1.6mm;margin-top:2mm}
+.ev.c9>div{padding:1.6mm 4mm}
+.tw.ls td,.tw.ls th{font-size:11pt;vertical-align:top}
+.tw.ls td:first-child{width:30mm;font-weight:700}
+.story div p{margin:0 0 2mm}
+table.fill.g4{table-layout:fixed}
+table.fill.g4 td:nth-child(n+2),table.fill.g4 th:nth-child(n+2){width:auto}
+table.fill.g4 th:first-child{width:34mm}
+

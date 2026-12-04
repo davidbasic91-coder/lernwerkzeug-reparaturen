@@ -1,0 +1,51 @@
+{
+ "nr": 281,
+ "slug": "281-ansicht.anzeigen.P19.0",
+ "datei": "lzk216-lernende",
+ "id": "P19",
+ "reiter": "ansicht",
+ "gruppe": "anzeigen",
+ "label": "Notizen",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Keine Notizen (data-lw-notiz). «Notiz» im Reiter Element setzt eine.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Keine Notizen (data-lw-notiz). «Notiz» im Reiter Element setzt eine.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 6,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Notizen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "281-ansicht.anzeigen.P19.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6470
+}

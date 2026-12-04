@@ -1,0 +1,62 @@
+{
+ "nr": 311,
+ "slug": "311-start.schrift.m.Blau.2",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Blau",
+ "art": "Menüeintrag",
+ "elter": "Textmarker",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "<span style=\"background-color:#FFF59D\">Fachliche<\\/span>",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 159887,
+  "altLen": 9,
+  "neuLen": 56,
+  "alt": "Fachliche",
+  "neu": "<span style=\"background-color:#FFF59D\">Fachliche<\\/span>",
+  "umfeld": ";\n  var aug=neu('span','bs-aug',true);aug.innerHTML='<i></i><span style=\"background-color:#FFF59D\">Fachliche<\\/span> Zusammenfassung';\n  htext.appendChild(aug);\n  if(h1){\n    v"
+ },
+ "foto": "311-start.schrift.m.Blau.2.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7747
+}

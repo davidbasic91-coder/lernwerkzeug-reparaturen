@@ -1,0 +1,55 @@
+{
+ "nr": 35,
+ "slug": "035-start.formatvorlagen.Überschrift_1_Inter_11_Pt._.0",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Überschrift 1 (Inter, 11 Pt.)",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Formatvorlage geht an diesem Text nicht: Er wird vom Skript der Datei erzeugt, und dieser Befehl müsste den Aufbau ändern, nicht nur die Darstellung.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Formatvorlage geht an diesem Text nicht: Er wird vom Skript der Datei erzeugt, und dieser Befehl müsste den Aufbau ändern, nicht nur die Darstellung.",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Überschrift 1 (Inter, 11 Pt.)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "035-start.formatvorlagen.Überschrift_1_Inter_11_Pt._.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7165
+}

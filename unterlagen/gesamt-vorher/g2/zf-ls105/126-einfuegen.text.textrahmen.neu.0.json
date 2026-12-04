@@ -1,0 +1,63 @@
+{
+ "nr": 126,
+ "slug": "126-einfuegen.text.textrahmen.neu.0",
+ "datei": "zf-ls105",
+ "id": "textrahmen.neu",
+ "reiter": "einfuegen",
+ "gruppe": "text",
+ "label": "Textfeld",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "div style=\"border:1px solid currentColor;padding:6px 10px\">Text</div>\n<",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Textfeld",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 156533,
+  "altLen": 0,
+  "neuLen": 71,
+  "alt": "",
+  "neu": "div style=\"border:1px solid currentColor;padding:6px 10px\">Text</div>\n<",
+  "umfeld": " 1.05, HK c2, 18 Lektionen).</p>\n\n<!-- 7 OFFEN -->\n</main>\n<div style=\"border:1px solid currentColor;padding:6px 10px\">Text</div>\n<script id=\"ebenen-js\">(function(){var bs=document.querySelec"
+ },
+ "foto": "126-einfuegen.text.textrahmen.neu.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8629
+}

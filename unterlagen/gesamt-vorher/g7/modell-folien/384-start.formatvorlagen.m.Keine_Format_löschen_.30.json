@@ -1,0 +1,56 @@
+{
+ "nr": 384,
+ "slug": "384-start.formatvorlagen.m.Keine_Format_löschen_.30",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Keine (Format löschen)",
+ "art": "Menüeintrag",
+ "elter": "Zeichenvorlage",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "«zeichenvorlage.setzen» ging nicht.",
+   "art": "fehler"
+  }
+ ],
+ "fehler": [
+  "Runtime.consoleAPICalled {\"type\":\"error\",\"args\":[{\"type\":\"string\",\"value\":\"LW hoBand zeichenvorlage.setzen\"},{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"ReferenceError\",\"description\":\"ReferenceError: FORMAT_WEG is not defined\\n    at http://127.0.0.1:9915/neu/index.html:50865:16\\n    at http://1"
+ ],
+ "urteil": "C",
+ "unterart": "Konsolenfehler/Ausnahme",
+ "begruendung": "Runtime.consoleAPICalled {\"type\":\"error\",\"args\":[{\"type\":\"string\",\"value\":\"LW hoBand zeichenvorlage.setzen\"},{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"ReferenceError\",\"description\":\"ReferenceError: FORMAT_WEG is not defined\\n    at http://127.0.0.1:9915/neu/index.html:50865:16\\n    at http://1",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "384-start.formatvorlagen.m.Keine_Format_löschen_.30.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6184
+}

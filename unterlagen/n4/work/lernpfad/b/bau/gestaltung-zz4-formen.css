@@ -1,0 +1,17 @@
+/* Other dossier shapes (more tasks per part than LS 1.05). Only spacing and picture height change, no font size. */
+.agenda.big.dicht{gap:2.8mm}
+.agenda.big.dicht .ag{min-height:21mm}
+.agenda.big.dicht .ag .txt{padding:3mm 6mm}
+.agenda.big.dicht ~ .wwimg.solo{height:52mm}
+.agenda.big.sehr-dicht{gap:2mm;margin-bottom:3mm}
+.agenda.big.sehr-dicht .ag{min-height:15mm}
+.agenda.big.sehr-dicht .ag .num{width:18mm}
+.agenda.big.sehr-dicht .ag .txt{padding:1.4mm 5mm}
+.agenda.big.sehr-dicht ~ .wwimg.solo{height:34mm}
+/* Map: from 8 stations on (5 tasks and more) the row wraps; same font size */
+.map .stations.zweireihig{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);grid-auto-columns:auto;row-gap:3mm}
+.map .stations.zweireihig:before{display:none}
+/* Practice situation without pictures or without writing fields (source used word for word) */
+.story.nur-text{grid-template-columns:1fr}
+.qa.nur-fragen{grid-template-columns:1fr}
+.qa.nur-fragen div{min-height:0}

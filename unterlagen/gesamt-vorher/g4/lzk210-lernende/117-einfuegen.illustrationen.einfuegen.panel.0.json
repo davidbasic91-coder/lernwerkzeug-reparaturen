@@ -1,0 +1,59 @@
+{
+ "nr": 117,
+ "slug": "117-einfuegen.illustrationen.einfuegen.panel.0",
+ "datei": "lzk210-lernende",
+ "id": "einfuegen.panel",
+ "reiter": "einfuegen",
+ "gruppe": "illustrationen",
+ "label": "Formen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "\n<p><svg width=\"160\" height=\"100\" viewBox=\"0 0 160 100\" role=\"img\" aria-label=\"Rechteck\"><rect x=\"1\" y=\"1\" width=\"158\" height=\"98\" fill=\"none\" stroke=\"currentCo",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 6,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Formen und Pfeile (Pfeil: Linie, Pfeil, Rechteck …)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 22617,
+  "altLen": 0,
+  "neuLen": 193,
+  "alt": "",
+  "neu": "\n<p><svg width=\"160\" height=\"100\" viewBox=\"0 0 160 100\" role=\"img\" aria-label=\"Rechteck\"><rect x=\"1\" y=\"1\" width=\"158\" height=\"98\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></p>",
+  "umfeld": " MmB)<span class=\"r\">BFS Basel · FaBe EFZ</span></div></div>\n<p><svg width=\"160\" height=\"100\" viewBox=\"0 0 160 100\" role=\"img\" aria-label=\"Rechteck\"><rect x=\"1\" y=\"1\" width=\"158\" height=\"98\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></p><div class=\"page\" style=\"--ln:#2E6F9E;--bg:#E6F"
+ },
+ "foto": "117-einfuegen.illustrationen.einfuegen.panel.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7985
+}

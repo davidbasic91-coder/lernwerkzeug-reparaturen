@@ -1,0 +1,88 @@
+{
+ "nr": 71,
+ "slug": "071-start.formatvorlagen.zeichenvorlage.setzen.0",
+ "datei": "modell",
+ "id": "zeichenvorlage.setzen",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Zeichenvorlage",
+ "art": "Menü-Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (31 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Zeichenvorlage auf den markierten Text anwenden",
+ "hoGrund": false,
+ "menue": [
+  [
+   ".page",
+   ".band",
+   ".body",
+   ".rail",
+   ".foot",
+   ".blk",
+   ".li",
+   ".sub (ul)",
+   ".cap",
+   ".tab (table)",
+   ".kchip",
+   ".kname",
+   ".t10 (table)",
+   ".aa-band",
+   ".aa-icon",
+   ".aa-title",
+   ".aa-h (h3)",
+   ".aa-p",
+   ".step",
+   ".cover-art",
+   ".cover-nine",
+   ".cover-card",
+   ".cover-kicker",
+   ".cover-sub",
+   ".cover-meta",
+   ".toc",
+   ".toc-row",
+   ".toc-chip",
+   ".toc-dots",
+   ".toc-p",
+   "Keine (Format löschen)"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"true\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7644
+}

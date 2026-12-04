@@ -1,0 +1,65 @@
+{
+ "nr": 69,
+ "slug": "069-start.formatvorlagen.Alle_Formatvorlagen_anzeigen.0",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Alle Formatvorlagen anzeigen",
+ "art": "Galerie-Öffner",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "",
+   "knoepfe": [
+    "Formatvorlagen verwalten …",
+    "Abweichungen löschen",
+    "Neu definieren"
+   ],
+   "felder": 0,
+   "text": "Formatvorlagen AaBbCc Standard (p) AaBbCc Überschrift 1 AaBbCc Überschrift 2 AaBbCc Überschrift 3 AaBbCc Überschrift 4 AaBbCc .slide AaBbCc .eyebrow AaBbCc .fra"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Dialog bestätigt, Anzeige ändert sich",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Alle Formatvorlagen anzeigen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [
+  38
+ ],
+ "popups": 0,
+ "fotoDialog": "069-start.formatvorlagen.Alle_Formatvorlagen_anzeigen.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "eigenschaften\"><div class=\"lw-ho-live\" role=\"status\" aria-live=\"polite\">Gewählt: html › body › div#stage</div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><button type=\"button\" role=",
+  "neu": "formate\"><div class=\"lw-ho-live\" role=\"status\" aria-live=\"polite\">Gewählt: html › body › div#stage</div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><button type=\"button\" role=\"tab\" ",
+  "umfeld": "ho-spalte\" aria-label=\"Element und Werkzeuge\" data-bereich=\"formate\"><div class=\"lw-ho-live\" role=\"status\" aria-live=\"polite\">Gewählt: html › body › div#stage</div><div class=\"lw-ho-reiter\" role=\"tabl"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8278
+}

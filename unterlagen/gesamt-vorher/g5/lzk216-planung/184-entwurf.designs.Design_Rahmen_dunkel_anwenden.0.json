@@ -1,0 +1,61 @@
+{
+ "nr": 184,
+ "slug": "184-entwurf.designs.Design_Rahmen_dunkel_anwenden.0",
+ "datei": "lzk216-planung",
+ "id": "",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "Design «Rahmen dunkel» anwenden",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-master>\n/* lw-design: Rahmen dunkel */\nhtml:not(#lw-design) body { background-color: #38291C; color: #F2EBE2; }\nhtml:not(#lw-design) .page { backg",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Design «Rahmen dunkel» anwenden",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 5292,
+  "altLen": 0,
+  "neuLen": 622,
+  "alt": "",
+  "neu": "style data-lw-master>\n/* lw-design: Rahmen dunkel */\nhtml:not(#lw-design) body { background-color: #38291C; color: #F2EBE2; }\nhtml:not(#lw-design) .page { background-color: #38291C; color: #F2EBE2; }\nhtml:not(#lw-design) h1, html:not(#lw-de",
+  "umfeld": "in-bottom:1.2mm; }\n.note p { margin:0 0 1.3mm 0; }\n</style><style data-lw-master>\n/* lw-design: Rahmen dunkel */\nhtml:not(#lw-design) body { background-color: #38291C; color: #F2EBE2; }\nhtml:not(#lw-design) .page { background-color: #38291C; color: #F2EBE2; }\nhtml:not(#lw-design) h1, html:not(#lw-de"
+ },
+ "foto": "184-entwurf.designs.Design_Rahmen_dunkel_anwenden.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7405
+}

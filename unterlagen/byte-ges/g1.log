@@ -1,0 +1,13 @@
+18:57:43 ls105 4 Knöpfe in der Auswahl, 4 zu messen
+18:58:56 ls105  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (10.3s)
+18:59:06 ls105  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (10.2s)
+18:59:12 ls105 Dateiprüfung zw-11: sha = Original
+18:59:22 ls105  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (10.2s)
+18:59:31 ls105  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (8.5s)
+18:59:35 ls105 Dateiprüfung zw-18: sha = Original
+18:59:49 ls105 Dateiprüfung ende: sha = Original, nach Neuladen sha = Original
+# Zählung
+
+| Datei | A | B | C | ? | – (nicht gemessen / nicht im Band) | Datei beschädigt |
+|---|---|---|---|---|---|---|
+| ls105 | 3 | 0 | 121 | 0 | 617 | nein |

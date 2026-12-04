@@ -1,0 +1,65 @@
+{
+ "nr": 129,
+ "slug": "129-einfuegen.felder.W29.0",
+ "datei": "modell-folien",
+ "id": "W29",
+ "reiter": "einfuegen",
+ "gruppe": "felder",
+ "label": "Ausfüllfelder",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Formularfelder (0)",
+   "knoepfe": [
+    "Textfeld",
+    "Mehrzeilig",
+    "Ankreuzfeld",
+    "Optionsfeld",
+    "Klappliste",
+    "Auswahlliste",
+    "PDF mit Feldern …",
+    "Schliessen",
+    "Beschriftungen übernehmen"
+   ],
+   "felder": 0,
+   "text": "Formularfelder (0) Feld einfügen (an der Schreibmarke) Textfeld Mehrzeilig Ankreuzfeld Optionsfeld Klappliste Auswahlliste PDF mit Feldern … Felder der Datei Di"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Formularfelder (0)",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 14,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Ausfüllfelder",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "129-einfuegen.felder.W29.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "129-einfuegen.felder.W29.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8010
+}

@@ -1,0 +1,63 @@
+{
+ "nr": 32,
+ "slug": "032-start.absatz.absatz.rahmen-unten.0",
+ "datei": "zf-ls105",
+ "id": "absatz.rahmen-unten",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "Rahmenlinien",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-erzstil>\nbody > main > header > div > div:nth-of-type(1) > span:nth-of-type(2){border-bottom:1px solid currentColor!important}\n</style><",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Rahmenlinien (Pfeil: untere, obere, beide, kein Rahmen)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 71193,
+  "altLen": 0,
+  "neuLen": 150,
+  "alt": "",
+  "neu": "style data-lw-erzstil>\nbody > main > header > div > div:nth-of-type(1) > span:nth-of-type(2){border-bottom:1px solid currentColor!important}\n</style><",
+  "umfeld": "l{font-size:calc(100% * var(--schrift-faktor,1))}\n</style>\n<style data-lw-erzstil>\nbody > main > header > div > div:nth-of-type(1) > span:nth-of-type(2){border-bottom:1px solid currentColor!important}\n</style></head>\n<body>\n<main>\n<!-- 1 KOPF -->\n<section class=\"kopf\">\n"
+ },
+ "foto": "032-start.absatz.absatz.rahmen-unten.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8631
+}

@@ -1,0 +1,99 @@
+/* ================= Version 5 (Navigation, Aufträge, Formulare) ================= */
+
+/* --- Seitenfuss: Unterzeile bricht nie um --- */
+.cap2{flex-wrap:nowrap;white-space:nowrap;align-items:baseline}
+.cap2 .hr{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.cap2 .nx{flex:none}
+.sn .nm{overflow-wrap:break-word;hyphens:manual}
+
+/* --- Bänder: Marke und Verweis einzeilig, Titel darf umbrechen --- */
+.band .tag,.band .ref{white-space:nowrap;flex:none}
+.band .ti{flex:1;min-width:0;line-height:1.2}
+.band .ref{margin-left:auto}
+.band.sub{margin:7mm -16mm 4mm}
+
+/* --- Wegweiser: Bild ab dem zweiten Wegweiser kleiner --- */
+.wwimg.small{height:auto;display:flex;flex-direction:column;background:rgba(255,251,247,1)}
+.wwimg.small img{height:38mm;flex:none}
+.wwimg.small .wwway{position:static}
+
+/* --- Inhaltsverzeichnis: ganze Zeile ist ein Link --- */
+a.tr{color:inherit;text-decoration:none;border-radius:5px;padding-left:2mm;padding-right:2mm;margin-left:-2mm;margin-right:-2mm;cursor:pointer}
+a.tr.l2{padding-left:8mm}
+a.tr:hover,a.tr:focus-visible{background:#fbe9df;outline:0}
+a.tr:hover b,a.tr:focus-visible b{color:var(--o2)}
+
+/* --- Formularfelder --- */
+textarea.tf,td.tfc textarea.tf,.cards div textarea.tf,.refl div textarea.tf,.qa div textarea.tf{font-family:"Century Gothic",Questrial,sans-serif;font-size:11pt}
+input.cb{width:6mm;height:6mm;border-radius:4px}
+input.cb:checked:after{left:1.8mm;top:.45mm;width:1.5mm;height:3.1mm}
+input.cb[type=radio]{border-radius:50%}
+input.cb[type=radio]:checked{background:#fff;border-color:var(--o2);border-width:1.6px}
+input.cb[type=radio]:checked:after{left:50%;top:50%;width:3.2mm;height:3.2mm;border:0;border-radius:50%;background:var(--o2);transform:translate(-50%,-50%)}
+input.cb:focus-visible{outline:2px solid var(--d);outline-offset:2px}
+.cbl input.cb{margin-top:0}
+.ampelpick label{gap:2mm}
+
+/* --- Links im Text --- */
+.page a[href^="http"]{color:var(--o2);text-decoration:underline;overflow-wrap:anywhere}
+.slpw{position:relative}
+.slpw img.slp{display:block}
+a.slpl{position:absolute;display:block;border-radius:3px}
+a.slpl:hover{background:rgba(164,80,44,.15)}
+
+/* --- Fortschrittsbalken: mehr Platz für Stationsnamen, Pille bleibt in der Spalte --- */
+.faden2 .row{grid-template-columns:30mm 1fr 8mm;gap:3mm}
+.tab{white-space:nowrap}
+.sn .nm{padding:0}
+.sn .pg{max-width:100%}
+.sn.now .pg,.sn.next .pg{white-space:normal;line-height:1.1;border-radius:7px;padding:.3mm 1.2mm;max-width:19mm}
+.stations .st .mm{line-height:1.2}
+
+/* --- Überlauf: Abstände straffen --- */
+#k1 .intro{padding:3.5mm 5mm 1mm;margin-bottom:3mm}
+#k1 h2{margin:4mm 0 2mm}
+#k1 .introflow{margin-bottom:1mm}
+#k1 .tile{padding:2.5mm 3.5mm}
+#k1b .lzlist .lzbar{margin-bottom:2mm;padding:2mm 4mm}
+#k1b h2{margin:4mm 0 2mm}
+#k1b table.up td{padding-top:1.2mm;padding-bottom:1.2mm}
+/* LS 2.05, entfernt: #t1a1 .fill td{height:12mm} */
+/* LS 2.05, entfernt: #t1a1 .steps{margin-bottom:2mm} */
+/* LS 2.05, entfernt: #t1a1 .end{margin-top:3mm} */
+/* LS 2.05, entfernt: #t1a1 .notes{margin-top:4mm} */
+/* LS 2.05, entfernt: #t1a2 .fill.f4 td{height:21mm} */
+/* LS 2.05, entfernt: #t1a3b .fill.f3 td{height:17mm} */
+/* LS 2.05, entfernt: #t2o .opener img{height:84mm} */
+/* LS 2.05, entfernt: #t2o .rb div{padding:3mm 4mm} */
+/* LS 2.05, entfernt: #t1a1 .notes{height:12mm!important} */
+
+/* --- Lösungen: je zwei pro Seite --- */
+.band.lo + p{margin-bottom:1.5mm}
+.page .ladder{margin:2mm 0 2mm}
+.rung{padding:3mm 3mm}
+.r1{height:40mm}.r2{height:46mm}.r3{height:52mm}.r4{height:58mm}
+.bs{margin-top:2mm}
+.bs>div{min-height:46mm;padding:3mm}
+.page .key{margin-top:3mm;padding:2.5mm}
+.page .back{margin-top:2mm}
+.ev{gap:1.6mm;margin-top:2mm}
+.ev>div{padding:2mm 3.5mm}
+.minikey{margin:2mm 0 2mm}
+.begr{gap:2mm}.begr div{padding:2mm 3mm}
+.take{margin-top:2mm}.take div{padding:3mm}
+.flow4{gap:1.6mm;margin-top:2mm}.flow4 div{padding:2mm 3.5mm}
+/* LS 2.05, entfernt: #l1 .band.sub,#l4 .band.sub,#l6 .band.sub{margin-top:5mm} */
+.r1{min-height:58mm;height:auto}.r2{min-height:60mm;height:auto}.r3{min-height:62mm;height:auto}.r4{min-height:64mm;height:auto}
+.rung{padding:2.5mm 3mm}
+.rung i{margin-bottom:1mm}
+.bs>div{min-height:0;padding:2.5mm 3mm}
+.bs p{margin:1mm 0}
+.band.sub{padding-top:4mm;padding-bottom:4mm;margin-bottom:3mm}
+/* LS 2.05, entfernt: #l1 .band.sub,#l4 .band.sub,#l6 .band.sub{margin-top:4mm} */
+.band.lo + p{margin-bottom:1mm}
+.bs{grid-template-columns:repeat(4,minmax(0,1fr))}.ladder{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bridgepage .notes{margin-top:6mm}
+/* LS 2.05, entfernt: #t1l2 .notes{height:70mm!important} */
+/* LS 2.05, entfernt: #t1l .refl div,#t2l .refl div{height:46mm} */
+.finish a.pl{color:#ffcfae}
+.thumbs a{height:auto;min-height:20mm;padding:2.5mm 0}

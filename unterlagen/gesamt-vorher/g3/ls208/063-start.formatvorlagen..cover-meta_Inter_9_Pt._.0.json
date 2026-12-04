@@ -1,0 +1,35 @@
+{
+ "nr": 63,
+ "slug": "063-start.formatvorlagen..cover-meta_Inter_9_Pt._.0",
+ "datei": "ls208",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": ".cover-meta (Inter, 9 Pt.)",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "–",
+ "unterart": "Eintrag gibt es in dieser Datei nicht (dateiabhängige Galerie)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "liste",
+  "tabelle",
+  "bild"
+ ],
+ "ziel": "bild",
+ "zielInfo": {
+  "tag": "img",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 9,
+  "tag": "img"
+ },
+ "_fc": 1
+}

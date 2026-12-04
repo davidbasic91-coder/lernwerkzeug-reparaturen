@@ -1,0 +1,51 @@
+{
+ "nr": 76,
+ "slug": "076-start.formatvorlagen.m.AaBbCcÜberschrift_3.3",
+ "datei": "modell",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCcÜberschrift 3",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "data-tipp=\"Format übertragen · Zuerst Text in der Seite markieren oder ein Element anklicken.\" aria-pressed=\"false\" data-rov=\"\" tabindex=\"-1\" aria-disabled=\"true\" aria-description=\"Zuerst Text in der ",
+  "neu": "aria-disabled=\"true\" aria-description=\"Zuerst Text in der Seite markieren oder ein Element anklicken.\" data-tipp=\"Format übertragen · Zuerst Text in der Seite markieren oder ein Element anklicken.\" ar",
+  "umfeld": "abel=\"Format übertragen\" data-funktion=\"W18\" data-taste=\"F\" aria-disabled=\"true\" aria-description=\"Zuerst Text in der Seite markieren oder ein Element anklicken.\" data-tipp=\"Format übertragen · Zuerst"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5350
+}

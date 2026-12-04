@@ -1,0 +1,56 @@
+{
+ "nr": 285,
+ "slug": "285-ansicht.werkzeuge-ansicht.P22.0",
+ "datei": "ls208",
+ "id": "P22",
+ "reiter": "ansicht",
+ "gruppe": "werkzeuge-ansicht",
+ "label": "Zeichnen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "",
+   "knoepfe": [],
+   "felder": 0,
+   "text": "Zeiger Stift Leuchtstift Radierer Laserpunkt Farbe Seite leeren"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Dialog zeigt Inhalt",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Zeichnen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "285-ansicht.werkzeuge-ansicht.P22.0-dialog.png",
+ "dialogNurInfo": true,
+ "quelleGeaendert": false,
+ "domGeaendert": true,
+ "uiGeaendert": false,
+ "standNachher": "Unverändert",
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7147
+}

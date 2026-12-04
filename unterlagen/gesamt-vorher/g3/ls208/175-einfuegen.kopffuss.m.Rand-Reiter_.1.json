@@ -1,0 +1,72 @@
+{
+ "nr": 175,
+ "slug": "175-einfuegen.kopffuss.m.Rand-Reiter_.1",
+ "datei": "ls208",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "kopffuss",
+ "label": "Rand-Reiter …",
+ "art": "Menüeintrag",
+ "elter": "Kopf- und Fusszeile (Optionen)",
+ "dialoge": [
+  {
+   "titel": "Rand-Reiter (Kapitel am Seitenrand; Kapitel = oberste Überschriftenebene der Dat",
+   "knoepfe": [
+    "Abbrechen",
+    "Übernehmen"
+   ],
+   "felder": 4,
+   "text": "Rand-Reiter (Kapitel am Seitenrand; Kapitel = oberste Überschriftenebene der Datei) Rand-Reiter zeigen Stil Register, Text gedreht Oben, rund, Kapitelnummer Obe"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-stil=\"randreiter\">:is(section,div,article).page:has(>[data-lw-randreiter]){position:relative}[data-lw-randreiter]{position:absolute;box-sizing:bor",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "175-einfuegen.kopffuss.m.Rand-Reiter_.1-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 215316,
+  "altLen": 1334752,
+  "neuLen": 1519004,
+  "alt": "/head><body>\n<section class=\"page cover\" id=\"cover\" data-baustein=\"Titelseite\" data-lz=\"1|Titelseite\"><img src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwA",
+  "neu": "style data-lw-stil=\"randreiter\">:is(section,div,article).page:has(>[data-lw-randreiter]){position:relative}[data-lw-randreiter]{position:absolute;box-sizing:border-box;pointer-events:none;overflow:visible;z-index:4;-webkit-print-color-adjus",
+  "umfeld": "sdCsHG73E5m6IofpNkIyREEOiDVEQVUgIiow3WW/nZEUH/9k=)}</style><style data-lw-stil=\"randreiter\">:is(section,div,article).page:has(>[data-lw-randreiter]){position:relative}[data-lw-randreiter]{position:absolute;box-sizing:border-box;pointer-events:none;overflow:visible;z-index:4;-webkit-print-color-adjus"
+ },
+ "foto": "175-einfuegen.kopffuss.m.Rand-Reiter_.1.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9808
+}

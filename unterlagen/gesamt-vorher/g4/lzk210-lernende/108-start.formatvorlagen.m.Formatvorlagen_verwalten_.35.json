@@ -1,0 +1,29 @@
+{
+ "nr": 108,
+ "slug": "108-start.formatvorlagen.m.Formatvorlagen_verwalten_.35",
+ "datei": "lzk210-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Formatvorlagen verwalten …",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Eintrag «Formatvorlagen verwalten …» nicht an Stelle 35 (Menü ist zustandsabhängig)",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 6,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "foto": "108-start.formatvorlagen.m.Formatvorlagen_verwalten_.35.png"
+}

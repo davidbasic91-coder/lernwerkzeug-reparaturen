@@ -1,0 +1,16 @@
+### Bau 1
+ok 10 chapters 13 tables
+exit=0
+sha 4db774ab34d75666 Kopien 0
+### Gegenprobe: Bau ohne Änderung
+sha gleich: ja; Kopien 0
+### bearbeiten + Neubau
+ok 10 chapters 13 tables
+exit=0
+sha nach Neubau gleich Bau 1: ja; Kopien 0
+Kopie: FEHLT
+### bestehende, schon bearbeitete HTML ohne Kennzeichen (so liegt sie bei David)
+Kopien 0 -> 0; Kopie byte-gleich mit alter Datei: 
+### bau.sh: Neubau über bearbeitete Datei (set -e, Chrome-Teil im Test ersetzt)
+ok 10 chapters 13 tables
+Kopien 0; neueste Kopie byte-gleich mit bearb3: 

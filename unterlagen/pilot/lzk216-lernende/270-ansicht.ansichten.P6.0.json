@@ -1,0 +1,117 @@
+{
+ "nr": 270,
+ "slug": "270-ansicht.ansichten.P6.0",
+ "datei": "lzk216-lernende",
+ "id": "P6",
+ "reiter": "ansicht",
+ "gruppe": "ansichten",
+ "label": "Seiten sortieren",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Seiten sortieren (6)",
+   "knoepfe": [
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "Abbrechen",
+    "Übernehmen"
+   ],
+   "felder": 0,
+   "text": "Seiten sortieren (6) Ziehen oder mit ↑ ↓ verschieben. Die Reihenfolge wird in die HTML geschrieben. Seitenzahlen, die als Text in der Datei stehen, bleiben, wie"
+  },
+  {
+   "titel": "Seiten sortieren (6)",
+   "knoepfe": [
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "Abbrechen",
+    "Übernehmen"
+   ],
+   "felder": 0,
+   "text": "Seiten sortieren (6) Ziehen oder mit ↑ ↓ verschieben. Die Reihenfolge wird in die HTML geschrieben. Seitenzahlen, die als Text in der Datei stehen, bleiben, wie"
+  },
+  {
+   "titel": "Seiten sortieren (6)",
+   "knoepfe": [
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "↑",
+    "↓",
+    "Abbrechen",
+    "Übernehmen"
+   ],
+   "felder": 0,
+   "text": "Seiten sortieren (6) Ziehen oder mit ↑ ↓ verschieben. Die Reihenfolge wird in die HTML geschrieben. Seitenzahlen, die als Text in der Datei stehen, bleiben, wie"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Keine Änderung nötig.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Seiten sortieren (6) / Seiten sortieren (6) / Seiten sortieren (6)",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 22,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Seiten sortieren",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "270-ansicht.ansichten.P6.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "270-ansicht.ansichten.P6.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 11720
+}

@@ -1,0 +1,59 @@
+{
+ "nr": 272,
+ "slug": "272-ansicht.ansichten.ansicht.lernende.0",
+ "datei": "modell",
+ "id": "ansicht.lernende",
+ "reiter": "ansicht",
+ "gruppe": "ansichten",
+ "label": "Vorschau Lernende",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "",
+   "knoepfe": [],
+   "felder": 0,
+   "text": "Schliessen (Esc)"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Vorschau Lernende: die ganze Datei ohne Lösungen und Lehrteile (data-lw-fassung). Esc schliesst.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Dialog zeigt Inhalt",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 8,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Vorschau Lernende",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "272-ansicht.ansichten.ansicht.lernende.0-dialog.png",
+ "dialogNurInfo": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6879
+}

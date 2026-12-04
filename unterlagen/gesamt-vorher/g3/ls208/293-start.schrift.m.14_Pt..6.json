@@ -1,0 +1,62 @@
+{
+ "nr": 293,
+ "slug": "293-start.schrift.m.14_Pt..6",
+ "datei": "ls208",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "14 Pt.",
+ "art": "Menüeintrag",
+ "elter": "Schriftgrösse aus Liste wählen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "<span style=\"font-size:14pt\">Ethische</span>",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "h1",
+  "text": "Ethische Prinzipien",
+  "wort": "Ethische"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "h1"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 298983,
+  "altLen": 8,
+  "neuLen": 44,
+  "alt": "Ethische",
+  "neu": "<span style=\"font-size:14pt\">Ethische</span>",
+  "umfeld": "ass=\"over\">Arbeitsdossier&emsp;Lernsituation 2.08</div>\n<h1><span style=\"font-size:14pt\">Ethische</span> Prinzipien</h1>\n<div class=\"sub\">Sich an ethischen Prinzipi"
+ },
+ "foto": "293-start.schrift.m.14_Pt..6.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8198
+}

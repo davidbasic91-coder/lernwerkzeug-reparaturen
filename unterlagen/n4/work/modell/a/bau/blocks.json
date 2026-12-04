@@ -1,0 +1,9912 @@
+[
+{
+"t": "p",
+"runs": [
+[
+"Modelllektion Transparente Leistungserwartungen",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Merkmal 9 nach Hilbert Meyer",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Planung: Bedingungsanalyse, Sachanalyse, didaktische Analyse, AVIVA-Verlaufsplan und Arbeitsauftrag (45 Minuten)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"David Basic",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Stand: 01.12.2026",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Inhalt",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"1 Einordnung im EHB-Qualifikationsverfahren",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"2 Bedingungsanalyse (Kriterium 1)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3 Sachanalyse zu Merkmal 9 (Kriterium 1)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"4 Didaktische Analyse und didaktische Reduktion (Kriterium 2)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"5 Verlaufsplanung nach AVIVA (Kriterium 3)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"6 Arbeitsauftrag",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"7 Differenzierung, Scaffolding und Streichkaskade",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"8 Materialliste und Plan B",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"9 Vorbereitung der Reflexion (Kriterium 5)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"10 Stimmigkeitsprüfung",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"1 Einordnung im EHB-Qualifikationsverfahren",
+false,
+false
+]
+],
+"style": "berschrift1",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Modelllektion ist Pflichtwahlthema 1 im didaktischen Basismodul A an der Eidgenössischen Hochschule für Berufsbildung (EHB Region Basel). Gemäss Kapitel 7 der Wegleitung zum Qualifikationsverfahren (QV 2025/26) verfolgt sie das Ziel, die eigenen Vorstellungen über Lehren und Lernen bewusst zu machen, in einem ausgewählten Modulthema zur anerkannten Fachperson zu werden, eigene didaktische Lösungen kollegial zu vertreten sowie die Wahrnehmungs- und Reflexionsfähigkeit durch kriteriengeleitete Fremd- und Selbstbeobachtung zu schärfen. Die Durchführung erfolgt im Rahmen der zweitägigen Seminarveranstaltung in einer Kleingruppe und wird durch eine Dozentin oder einen Dozenten des EHB-Regionalteams supervidiert.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Das Qualifikationsverfahren des Basismoduls A ist in zwei voneinander getrennte Schienen gegliedert: die unbenoteten Leistungsnachweise mit zusammen dreissig Einzelkriterien und den dreiteiligen, gewichteten Kompetenznachweis (schriftliche Vorbereitung 40 %, praktische Lehrprobe 40 %, mündliches Fachgespräch 20 %). Die Modelllektion ist Leistungsnachweis 5 (LN 5). Für das Bestehen müssen alle fünf Kriterien erfüllt sein (5 Punkte). Es gilt ein Kompensationsverbot: Wer ein Kriterium verfehlt oder formale Vorgaben missachtet, hat den Nachweis nicht bestanden und muss nachbessern.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tabelle 1: Bewertungskriterien der Modelllektion gemäss Wegleitung, Kapitel 7",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "tbl",
+"rows": [
+[
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kriterium",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Wortlaut",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Nachzuweisende Indikatoren und Standards",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"In dieser Planung",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kriterium 1 (1 Punkt)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Bedingungs- und Sachanalyse sind beschrieben",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Vollständige Darstellung der Rahmenbedingungen, der Zielgruppe, der Sachstruktur und der Gegenwarts- und Zukunftsbedeutung",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kapitel 2 und 3",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kriterium 2 (1 Punkt)",
+false,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Didaktische Analyse ist erstellt und nachvollziehbar",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Klafki-Prüfung, didaktische Reduktion, operationalisierte Lernziele und theoriebasierte Begründung",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kapitel 4",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kriterium 3 (1 Punkt)",
+false,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Lektionsplanung ist vollständig und basiert auf didaktischem Modell",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Rhythmisierte Verlaufsplanung nach dem AVIVA-Modell gemäss dem vorgegebenen EHB-Kursraster",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kapitel 5 bis 8",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kriterium 4 (1 Punkt)",
+false,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Durchführung (max. 45 Min.) umfasst alle Schritte des didaktischen Modells",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Unterrichtsführung unter Beachtung von Klassenmanagement, Lernförderung, Aktivierung und Ergebnissicherung",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Durchführung; vorbereitet in Kapitel 5",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kriterium 5 (1 Punkt)",
+false,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Reflexion ist schriftlich ausformuliert",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Strukturierte Verschriftlichung der Selbstreflexion, Einarbeitung des Gruppenfeedbacks und Formulierung von Entwicklungsschritten",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"nach der Durchführung",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+]
+]
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Das EHB-Kompetenzprofil beschreibt professionelles Handeln von Lehrpersonen über 33 Bezugssituationen in zehn Kompetenzbereichen. Die Modelllektion verknüpft folgende prioritären Bereiche:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Bereich B (Ausbildung vorbereiten, Bezugssituationen B1 bis B6):",
+true,
+false
+],
+[
+" Durchdringung der Sachstruktur, didaktische Reduktion, Operationalisierung nach Bloom sowie differenzierte Arbeitsaufträge und rhythmisierte Verlaufspläne.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Bereich C (Ausbildung durchführen, Bezugssituationen C1 bis C8):",
+true,
+false
+],
+[
+" zielgruppengerechte Einführung, kognitiv aktivierende Phasengestaltung, Gesprächsführung und ein greifbares, überprüfbares Lernprodukt.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Bereich E (Mit den Lernenden umgehen, Bezugssituationen E1 und E2):",
+true,
+false
+],
+[
+" tragfähiges pädagogisches Arbeitsbündnis, präventive Klassenführung und ein angstfreies, lernförderliches Klima.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Bereich F (Begleiten):",
+true,
+false
+],
+[
+" formatives Feedback geben und differenzierende Lernunterstützung bieten.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Bereich G (Lernergebnisse beurteilen, Bezugssituationen G3 bis G6):",
+true,
+false
+],
+[
+" Trennung zwischen formativen Rückmeldungen und summativen Prüfungen, Transparenz über Bewertungsstandards, Kriteriumsorientierung.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Dazu kommt der komplementäre ",
+false,
+false
+],
+[
+"Bereich H (Ausbildungseinheiten auswerten, Bezugssituationen H1 bis H3):",
+true,
+false
+],
+[
+" kriteriengeleitete Selbstevaluation und kollegiale Reflexion im Anschluss an die Sequenz.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Modelllektion bereitet zugleich auf die qualifizierende Lehrprobe im eigenen Regelunterricht vor. Dort entspricht die transparente Gestaltung der Leistungserwartungen den Lehrprobenindikatoren 05 («Informationen zu Lernzielen und Unterrichtsablauf schaffen Orientierung») und 07 («Bezug der Arbeiten, Übungen und Lernkontrollen auf zu erwerbende Kompetenzen, Lernziele oder Erfolgskriterien»). Für die Höchststufe 4 («Exzellent») verlangt das Auslegungsraster, dass die Lernziele im Unterrichtsverlauf situativ wieder aufgegriffen werden und die Erfolgskriterien den Lernenden vorab bekannt sind.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"2 Bedingungsanalyse (Kriterium 1)",
+false,
+false
+]
+],
+"style": "berschrift1",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Bedingungsanalyse klärt im Sinne des allgemeinen didaktischen Vierschritts nach Zumsteg et al. (Klären, Entscheiden, Gestalten, Evaluieren) die Voraussetzungen vor jeder didaktischen Weichenstellung. Die Lerngruppe der Seminarveranstaltung unterscheidet sich in ihren institutionellen und psychosozialen Merkmalen grundlegend von einer gewöhnlichen Berufsfachschulklasse.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"2.1 Institutionelle, räumliche und zeitliche Rahmenbedingungen",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Lektion findet in den Seminarräumen der EHB Region Basel statt. Es steht ein Zeitfenster von ",
+false,
+false
+],
+[
+"genau 45 Minuten",
+true,
+false
+],
+[
+" zur Verfügung. Die Wegleitung setzt eine strikte Obergrenze: Ein Überziehen ist unzulässig und führt zum Punktabzug bei Kriterium 4. Unmittelbar vor Beginn ist eine Rüstzeit von zehn Minuten zum Einrichten von Raum, Medien und Materialien vorgesehen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Flexible Tische und Stühle werden in einer offenen U-Form mit freiem Blick auf Projektionswand und Wandtafel angeordnet. Zur Verfügung stehen Beamer, Visualizer (Dokumentenkamera), Wandtafel und mobile Flipcharts.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"2.2 Soziografische und personale Voraussetzungen der Seminargruppe",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Kursgruppe Region Basel umfasst 8 Studierende. Die Modelllektion findet in einer Kleingruppe von ",
+false,
+false
+],
+[
+"fünf bis sechs Mitstudierenden",
+true,
+false
+],
+[
+" des Basismoduls A statt, zusammen mit der zuständigen Dozentin oder dem Dozenten des EHB-Regionalteams. Die Mitstudierenden unterrichten an verschiedenen Berufsfachschulen oder Höheren Fachschulen (ZBKU/ZHF) in Fächern wie Gesundheit und Soziales (FaBe), gewerblich-industriellen Berufen, Technik oder Wirtschaft. Die Heterogenitätsforschung an Berufsfachschulen (Berger und Pfiffner 2018) nennt sieben Bereiche in dieser Rangfolge: 1 Lernverhalten und Motivation, 2 Sprachfähigkeit, 3 Sozialverhalten, 4 kognitive Leistungsfähigkeit, 5 Vorwissen, 6 soziokultureller Hintergrund, 7 Migrationshintergrund. Für die Seminargruppe sind die Bereiche 1, 2 und 5 massgebend:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Lernverhalten und Motivation (Rang 1 der Heterogenitätsstudie):",
+true,
+false
+],
+[
+" Die Motivation ist sehr hoch. Die Teilnehmenden investieren erhebliche persönliche Ressourcen in ihre pädagogische Zusatzausbildung und begegnen didaktischen Fragen mit hoher Leistungsbereitschaft.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Sprachfähigkeit (Rang 2):",
+true,
+false
+],
+[
+" Alle Teilnehmenden verfügen über ein muttersprachliches oder verhandlungssicheres Sprachniveau (C1/C2). Die im Regelunterricht verbreiteten Sprachbarrieren entfallen im Seminarsetting.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Fachliches Vorwissen und didaktische Vorerfahrung (Rang 5):",
+true,
+false
+],
+[
+" Das Vorwissen ist asymmetrisch. Alle Teilnehmenden sind ausgewiesene Fachleute in ihren Berufsfeldern, ihre didaktisch-pädagogischen Vorkenntnisse unterscheiden sich aber erheblich: Einige haben mehrjährige Unterrichtspraxis, andere stehen am Beginn ihrer Lehrtätigkeit. Den Zehnerkatalog von Hilbert Meyer haben alle im Modul A einführend kennengelernt; die Tiefenstruktur von Merkmal 9 und seine empirische Fundierung sind jedoch nur bruchstückhaft bekannt und von Alltagstheorien überlagert.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"2.3 Typische Fehlkonzepte und subjektive Theorien zum Prüfen",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Bei vielen Lehrpersonen dominieren vor der Ausbildung und in den ersten Berufsjahren tradierte Alltagsvorstellungen über schulische Leistung, wie sie in den Fallstudien des EHB-Referenzbuchs (Kapitel 11) dokumentiert sind:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Noten als Erziehungs- und Disziplinierungsinstrument:",
+true,
+false
+],
+[
+" die Annahme, unentschuldigte Absenzen, Unaufmerksamkeit oder Störungen könnten über Notenstrafen sanktioniert werden (etwa der Fall der Schülerin, die wegen unentschuldigter Absenz pauschal mit Note 1 bewertet wird).",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Normalverteilungs-Mythos:",
+true,
+false
+],
+[
+" der Glaube, eine seriöse Prüfung müsse eine Gauss’sche Kurve mit mehreren ungenügenden Noten abbilden, da das Fehlen von Misserfolgen für mangelndes Niveau spreche.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Verwechslung von Lern- und Prüfphasen:",
+true,
+false
+],
+[
+" die Praxis, Aufgaben im Unterricht spontan und unangekündigt als Leistungsmessung heranzuziehen, wodurch ein Klima permanenter Bedrohung entsteht.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Pauschalbeurteilungen bei Gruppenarbeiten:",
+true,
+false
+],
+[
+" identische Noten für alle Gruppenmitglieder ohne dokumentierte individuelle Leistungserfassung.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Subjektive Kriterienfestlegung:",
+true,
+false
+],
+[
+" die nachträgliche Verschiebung von Notensockelwerten nach der Korrektur, um unpassende Notendurchschnitte zu glätten.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"2.4 Planungsfolgen für die Modelllektion",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gemäss der Planungslogik der BKU-Unterrichtskonzeption wird aus jedem Befund der Bedingungsanalyse eine konkrete didaktische Massnahme abgeleitet:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tabelle 2: Befunde und Planungsfolgen",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "tbl",
+"rows": [
+[
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Befund zur Seminargruppe",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Methodisch-didaktische Konsequenz in der Modelllektion",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Erwachsene Fachkolleginnen und Fachkollegen auf Augenhöhe",
+true,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Verzicht auf schulmeisterliche Belehrung; dialogische Führung im Modus des kollegialen Austauschs; Ansprache als reflektierende Praktikerinnen und Praktiker.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Heterogene Vorerfahrungen zu Merkmal 9",
+true,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Niedrigschwelliger Einstieg über einen Praxisfall und Think-Pair-Share, damit das Vorwissen angstfrei aktiviert wird.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Verbreitete Fehlkonzepte zu Noten und Druck",
+true,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Ausdrückliche Ansage, dass in der Lektion nichts bewertet wird, und Deklaration einer zensierungsfreien Zone für die Arbeitsphase; Verdeutlichung des Grundsatzes von Richard Ryan: «Control breeds pressure, pressure breeds backfire».",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Bedürfnis nach handlungswirksamem Praxisnutzen",
+true,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Keine reine Theorievorlesung; Erarbeitung eines konkreten, praxistauglichen Lernprodukts (Deskriptoren- und Optimierungsraster), das direkt in den eigenen Unterricht übertragen werden kann.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Strikte 45-Minuten-Zeitgrenze",
+true,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Konsequente didaktische Reduktion; straffe Taktung; vorbereitete, visualisierte Lerngerüste (Scaffolding) gegen Leerlauf; Zeitreserve von 20 % (Kapitel 5.1) und Streichkaskade (Kapitel 7.2).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+]
+]
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3 Sachanalyse zu Merkmal 9 (Kriterium 1)",
+false,
+false
+]
+],
+"style": "berschrift1",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Sachanalyse dient der fachwissenschaftlichen Durchdringung des Lerngegenstands. Sie strukturiert die theoretischen Konzepte, klärt Definitionen und belegt die empirische Befundlage.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3.1 Pädagogischer Leistungsbegriff und Bringschuld der Schule",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Schulische Leistung unterscheidet sich grundsätzlich von Leistungsbilanzen in Wirtschaftsbetrieben. Wie Furck (1971) und Klafki (1985) begründet haben, verlangt professioneller Unterricht einen ",
+false,
+false
+],
+[
+"pädagogischen Leistungsbegriff",
+true,
+false
+],
+[
+". Dieser beurteilt nicht isoliert das Endprodukt, sondern bezieht den individuellen Lern- und Problemlöseprozess mit ein.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Daraus folgt eine ",
+false,
+false
+],
+[
+"Bringschuld der Schule",
+true,
+false
+],
+[
+": Sie hat die Pflicht, Lerngelegenheiten (",
+false,
+false
+],
+[
+"learning opportunities",
+false,
+true
+],
+[
+" nach Seidel und Krapp 2014) so zu arrangieren, dass alle Lernenden eine reale Chance erhalten, die geforderten Kompetenzen aufzubauen. Erst wenn die Schule ihre Bringschuld durch transparente Kriterien, Hilfestellungen und Feedback eingelöst hat, darf sie Leistungen verbindlich einfordern. Im Prüfungsrecht spiegelt sich dies im Gütekriterium der Chancengerechtigkeit: «Geprüft werden darf nur, was zuvor gelernt werden konnte», und es gilt die Maxime «Wer lehrt, der prüft».",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Nach Hilbert Meyer (2024, S. 145–146) müssen realistische Leistungserwartungen vier Ansprüchen genügen, zwischen denen im Unterricht eine Passung (Helmke 2022) hergestellt werden muss:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"1. ",
+false,
+false
+],
+[
+"Curriculare Fundierung:",
+false,
+true
+],
+[
+" Ableitung aus Bildungsplänen, Bildungsverordnungen und Bildungsstandards unter Beachtung der realen Lernausgangslage.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"2. ",
+false,
+false
+],
+[
+"Sachanspruch:",
+false,
+true
+],
+[
+" Wahrung der fachlichen Mindeststandards des Gegenstands (fachliche Richtigkeit).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3. ",
+false,
+false
+],
+[
+"Zone der nächsten Entwicklung (Wygotski):",
+false,
+true
+],
+[
+" offene Zielformulierung mit Spielraum für individuelle Progression statt mechanischer Überreglementierung.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"4. ",
+false,
+false
+],
+[
+"Pädagogische Lerngelegenheiten:",
+false,
+true
+],
+[
+" methodische Arrangements, die Über- und Unterforderung vermeiden.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3.2 Psychologische Funktion: Stärkung der Leistungsbereitschaft",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Funktion von Merkmal 9 im Zehnerkatalog ist die ",
+false,
+false
+],
+[
+"Stärkung der Leistungsbereitschaft",
+true,
+false
+],
+[
+". Leistungsbereitschaft speist sich zu einem grossen Teil aus dem fachbezogenen Selbstkonzept (bei Moschner und Dickhäuser 2018 «akademisches Selbstkonzept»): Traue ich mir zu, in diesem Fach erfolgreich zu handeln? Dieses Selbstkonzept wächst durch wiederholte Selbstwirksamkeitserfahrungen und setzt ein stabiles pädagogisches Arbeitsbündnis sowie gegenseitigen Respekt voraus (Merkmal 3: Lernförderliches Klima).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3.3 Arbeitsdefinition von Merkmal 9",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Hilbert Meyer (2024, S. 146) formuliert die Arbeitsdefinition so:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"«Leistungserwartungen sind transparent, wenn sie im Dialog mit den Lernenden verständlich und nachvollziehbar erläutert werden, wenn dort, wo es möglich ist, vorgemacht wird, welche Leistung zu erbringen ist, wenn die Lerngerüste, Leistungskontrollen und Prüfungsformate offengelegt werden und wenn die Lernenden während der Unterrichtsarbeit Rückmeldungen zum Lernfortschritt erhalten.»",
+false,
+true
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Definition betrifft nur die Frage, wie Transparenz im Unterricht hergestellt und gesichert wird, nicht die planerische Vorfrage, wie die Lehrperson zu realistischen Erwartungen kommt.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3.4 Die vier Teilmerkmale und die Befundlage",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Umsetzung von Merkmal 9 verlangt das Zusammenspiel von vier Handlungsebenen, die den Weg von der Aufgabenstellung bis zur kriteriengeleiteten Rückmeldung abbilden:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tabelle 3: Die vier Teilmerkmale von Merkmal 9",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "tbl",
+"rows": [
+[
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Teilmerkmal nach Meyer (2024)",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Didaktischer Kern und Handlungsform",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Befunde",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Teilmerkmal 1: Erläutern, welche Aufgabe bewältigt werden soll (S. 148)",
+true,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Verständliches Übersetzen curricularer Vorgaben; Erläuterung der Aufgabenstellung im Dialog; gemeinsame Zielvereinbarung.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Herausfordernde Ziele: d = 0,60 (Hattie 2024); Selbsteinschätzung: d = 0,96.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Teilmerkmal 2: Zeigen, wie die Leistung erbracht werden kann (S. 148–149)",
+true,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Vorführen als Ur-Geste der Didaktik (Aebli 1983; Prange 2005); Modelllernen (Bandura 1979); cognitive apprenticeship mit lautem Denken und Scaffolding.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Vormachen kognitiver Strategien entlastet das Arbeitsgedächtnis; Scaffolding sichert Anschlusslernen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Teilmerkmal 3: Offenlegen, welcher Beurteilungsmassstab gilt (S. 149–150)",
+true,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Standards und Beurteilungsmassstäbe vorab bekanntgeben; kriterienbasierte Deskriptorenraster; Bezugsnormen deklarieren.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Bindet Noten an Kriterien statt an den Gesamteindruck; reduziert Beurteilungsfehler nach Ingenkamp und Sacher.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Teilmerkmal 4: Rückmelden während der Unterrichtsarbeit (S. 150)",
+true,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Prozessbegleitendes formatives Assessment; zensierungsfreie Zeiten (Jürgens und Sacher 2008); Fehler als Lernchancen analysieren.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Formative Rückmeldung: d = 0,41 bis 1,01; Vermeidung von Kontrolldruck nach Ryan (2005).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+]
+]
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Wirksamkeit von Leistungserwartungen wird durch klassische Experimente und Metaanalysen belegt:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Pygmalion-Effekt (Rosenthal und Jacobson 1971):",
+true,
+false
+],
+[
+" Die positive Leistungserwartung der Lehrperson führt über unbewusste Verhaltensänderungen zu realem Lernzuwachs bei den Lernenden.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Leistungseinschätzung durch die Lehrperson:",
+true,
+false
+],
+[
+" Nach Hattie erzielt die Einschätzung des Leistungsniveaus durch die Lehrperson die höchste gemessene Effektstärke: bei hoher Erwartung d = 0,50 bis 1,44, bei niedriger Erwartung d = −0,03 bis 0,20 (Hattie 2024, S. 180).",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Selbsteinschätzung der Lernenden:",
+true,
+false
+],
+[
+" Korrektes Einschätzen des eigenen Leistungsniveaus hängt mit d = 0,96 mit dem Lernerfolg zusammen (ebd., S. 68).",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3.5 Die 14 Indikatoren von Merkmal 9 (Meyer 2024, S. 151)",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Indikatoren sind eine Beobachtungs- und Reflexionshilfe für den hermeneutischen Dreischritt, keine Checkliste zum Abhaken:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"1. Die Lehrperson bespricht ihre Leistungserwartungen anhand der real gestellten Aufgaben.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"2. Die Lernenden haben die Aufgabenstellung verstanden und fragen bei Unklarheiten nach.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3. Die Lernenden werden über den Schwierigkeitsgrad der Aufgaben informiert.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"4. Die Lehrperson stellt klar, ob alle dasselbe Lernpensum bearbeiten oder ob differenziert wird.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"5. Die Lehrperson kümmert sich darum, dass auch Leistungsschwächere verstehen, was sie leisten sollen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"6. Die Lernmaterialien enthalten Hinweise auf den Schwierigkeitsgrad.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"7. Die Lehrperson macht deutlich, wann «nur» gelernt wird (Fehler produktiv) und wann eine notenrelevante Überprüfung stattfindet.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"8. Verschiedene Formen der Leistungsüberprüfung werden auf Basis der drei Bezugsnormen eingesetzt.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"9. Die Lehrperson erläutert, welche Prüfungsform für welchen Zweck taugt.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"10. Formative Leistungsrückmeldungen erfolgen zügig, prozessnah und differenziert.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"11. Schülerfeedback zu individuellen Lernschwierigkeiten wird zur Unterrichtssteuerung genutzt.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"12. Die Lernenden können ihr eigenes Leistungsvermögen kriteriengeleitet und realistisch einschätzen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"13. Die Lernenden bringen eigene Vorschläge zur Leistungskontrolle ein (z. B. Planungsgespräche, Lernlandkarten, Portfolios).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"14. Die Lernenden formulieren Erwartungen an sich selbst und an die Gruppe und richten begründete Erwartungen an die Unterrichtsgestaltung der Lehrperson.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3.6 Der Bezugsnormen-Konflikt und seine Schlichtung (E-183 und E-191)",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Zwischen Hilbert Meyers allgemeindidaktischer Position und dem schweizerischen Berufsbildungsrecht besteht ein Spannungsfeld:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Meyers Position (S. 150, 153–154):",
+false,
+true
+],
+[
+" Da sich die drei Bezugsnormen (sozial, kriterial, individuell) strukturell widersprechen, muss die Lehrperson zwischen ihnen abwechseln. Insbesondere die individuelle Norm soll genutzt werden, um Leistungsschwächeren Erfolgserlebnisse zu verschaffen.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Berufsbildungsrechtliche Norm an Berufsfachschulen:",
+false,
+true
+],
+[
+" Erfahrungsnoten und Qualifikationsverfahren sind summativ und berechtigen zu staatlichen Bildungsabschlüssen. Die soziale Bezugsnorm (Vergleich mit dem Klassendurchschnitt) erzeugt Referenzgruppenfehler und beschädigt das Lernklima. Die individuelle Bezugsnorm (Vergleich mit dem früheren Leistungsstand) ist für summative Noten rechtlich unzulässig (Lehren und Lernen, S. 153). Die Notenberechnung folgt der linearen Formel: Note = erreichte Punkte : Maximalpunktzahl × 5 + 1.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [],
+"style": "Aufzhlungszeichen",
+"num": "0",
+"ilvl": "0",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Schlichtung (Entscheid E-191 im Anschluss an E-183):",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"1. ",
+false,
+false
+],
+[
+"Summative Leistungsbeurteilungen und Noten",
+true,
+false
+],
+[
+" erfolgen im Berufskundeunterricht ",
+false,
+false
+],
+[
+"ausnahmslos kriterial",
+true,
+false
+],
+[
+", gebunden an die Leistungsziele des nationalen Bildungsplans. Die Kriterien und der Notensockelwert (in der Regel ca. 60 % für Note 4,0) stehen vorab fest; eine nachträgliche Sockelverschiebung ist unzulässig.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"2. Meyers Forderung nach dem ",
+false,
+false
+],
+[
+"Abwechseln der drei Bezugsnormen gilt für unbenotete, formative Rückmeldungen",
+true,
+false
+],
+[
+" während der Lern- und Übungsphase. Hier spiegelt die Lehrperson den individuellen Lernzuwachs (individuelle Norm), zeigt den Abstand zum Regelstandard (kriteriale Norm) und verortet die Leistung der ganzen Klasse (soziale Norm).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3.7 Gegenwarts- und Zukunftsbedeutung",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gegenwartsbedeutung für die Mitstudierenden:",
+true,
+false
+],
+[
+" Die bewusste Trennung von Lern- und Prüfzeiten und die Vorab-Offenlegung von Kriterien entlasten den eigenen Unterricht sofort von Disziplinierungskonflikten und Prüfungsangst und professionalisieren das eigene Feedbackhandeln.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Zukunftsbedeutung für die Berufslaufbahn:",
+true,
+false
+],
+[
+" Merkmal 9 ist eine Schlüsselkompetenz für die eigene EHB-Lehrprobe (Stufe 4 bei den Indikatoren 05 und 07). Langfristig unterstützt es den Wandel der Prüfungskultur an den Berufsfachschulen hin zu einer 4K-Prüfungskultur (Haverkamp 2023) mit offenen, kompetenzorientierten Aufgabenformaten.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3.8 Bezugsrahmen: Angebot und Nutzung, Sicht- und Tiefenstruktur",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"In Anlehnung an Fend und Helmke wird Unterricht als ein von der Lehrperson professionell arrangiertes ",
+false,
+false
+],
+[
+"didaktisches Angebot",
+true,
+false
+],
+[
+" verstanden. Ob es zu Kompetenzerwerb führt, entscheidet sich in der ",
+false,
+false
+],
+[
+"Nutzung",
+true,
+false
+],
+[
+" durch die Lernenden. Die Unterrichtsforschung beziffert die Anteile am Lernerfolg mit rund 50 % für die individuellen Lernvoraussetzungen, rund 25 % für das Handeln der Lehrperson und rund 25 % für Kontextfaktoren. Merkmal 9 setzt beim Angebot an: Transparente Erwartungen schaffen Lerngelegenheiten, die die Lernenden selbstständig nutzen können.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Für Beobachtung und Reflexion wird zwischen ",
+false,
+false
+],
+[
+"Sichtstrukturen",
+true,
+false
+],
+[
+" (Raumregie, Sozialformen, Medien, Zeitmanagement, Sprechanteile) und ",
+false,
+false
+],
+[
+"Tiefenstrukturen",
+true,
+false
+],
+[
+" (kognitive Aktivierung, Passung, Arbeitsbündnis, inhaltliche Klarheit) unterschieden. Daraus folgt der hermeneutische Dreischritt: phänomenologisch beschreiben, theoriegeleitet interpretieren, kriteriengeleitet beurteilen. Die Indikatoren von Merkmal 9 (Kapitel 3.5) sind Hilfen für diesen Dreischritt.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"4 Didaktische Analyse und didaktische Reduktion (Kriterium 2)",
+false,
+false
+]
+],
+"style": "berschrift1",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die didaktische Analyse übersetzt den Gegenstand in das konkrete Unterrichtssetting. Sie begründet die inhaltlichen Auslassungen, legt die Lernziele fest und begründet die methodischen Entscheidungen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"4.1 Die fünf Grundfragen nach Klafki (1958/1963)",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"In Übereinstimmung mit der BKU-Konzeption (Fassung 4, Schritt 8) folgt die Analyse der Originalreihenfolge von Wolfgang Klafki:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"1. ",
+false,
+false
+],
+[
+"Exemplarische Bedeutung:",
+false,
+true
+],
+[
+" Am Beispiel von Merkmal 9 wird das Grundprinzip aller zehn Qualitätsmerkmale sichtbar: Unterrichtsqualität liegt in der ",
+false,
+false
+],
+[
+"Tiefenstruktur",
+true,
+false
+],
+[
+" (Passung, kognitive Aktivierung, Arbeitsbündnis) und lässt sich nicht durch mechanische Sichtstrukturen ersetzen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"2. ",
+false,
+false
+],
+[
+"Gegenwartsbedeutung:",
+false,
+true
+],
+[
+" Die Mitstudierenden erleben in ihren eigenen Klassen Leistungsdruck, Demotivation und unklare Schülerergebnisse. Die Klärung von Merkmal 9 beantwortet ein drängendes Alltagsproblem.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3. ",
+false,
+false
+],
+[
+"Zukunftsbedeutung:",
+false,
+true
+],
+[
+" Valide Kriterienraster bilden das Fundament für die Diplom- und Zertifikatsqualifikation am EHB und schützen künftige Notenentscheide vor Rekursen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"4. ",
+false,
+false
+],
+[
+"Struktur des Inhalts:",
+false,
+true
+],
+[
+" Die Sachstruktur verbindet die Grundhaltung (pädagogischer Leistungsbegriff) mit vier instrumentellen Teilmerkmalen und löst den Normenkonflikt über die Schlichtung E-191 auf.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"5. ",
+false,
+false
+],
+[
+"Zugänglichkeit:",
+false,
+true
+],
+[
+" Der Zugang erfolgt über den «pädagogischen Doppeldecker»: Die Teilnehmenden analysieren Leistungserwartungen nicht abstrakt, sondern erleben ihre transparente Etablierung unmittelbar in der Lektionsführung (Kapitel 4.4).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"4.2 Didaktische Reduktion auf 45 Minuten",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Merkmal 9 umfasst im Volltext mehrere Fachkapitel, vierzehn Indikatoren und testtheoretische Gütekriterien. Für 45 Minuten ist eine konsequente Reduktion nach Lehner (2020) und den Vier Blickwinkeln nach Meyer nötig.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Horizontale Reduktion (Stoffbreite):",
+true,
+false
+],
+[
+" Das Thema wird auf das Kernprinzip der Transparenz und die zwei wirksamsten Hebel zugeschnitten: das Vormachen (cognitive apprenticeship, Teilmerkmal 2) und die Vorab-Offenlegung von Kriterienrastern (Teilmerkmal 3).",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Vertikale Reduktion (Abstraktionsgrad):",
+true,
+false
+],
+[
+" Auf testtheoretische Formeln zu Trennschärfe oder Reliabilität wird verzichtet. Der Fokus liegt auf der handlungswirksamen Unterscheidung zwischen formativen Rückmeldungen (drei Normen) und summativen Prüfungen (kriteriale Norm nach E-191).",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tabelle 4: Didaktische Reduktion",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "tbl",
+"rows": [
+[
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Was wird behandelt?",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Was entfällt (begründet)?",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Die vier Teilmerkmale nach Meyer (Erläutern, Zeigen, Offenlegen, Rückmelden).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Historische Herleitung von Furck (1971) und Klafki (1985); sie wird nur als Quellenverweis genannt.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Die pädagogische Bringschuld der Schule und zensierungsfreie Zonen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Detaillierte Notenberechnungsformeln und Sockelwertkurven.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Der Bezugsnormen-Konflikt und seine Schlichtung gemäss Entscheid E-191.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Analyse juristischer Rekursverfahren.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Die Arbeit mit einem Deskriptoren- und Optimierungsraster an einem Praxisfall.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Die Textanalyse aller 14 Einzelindikatoren; sie liegen dem Handout bei.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Das Modell der cognitive apprenticeship (Modellieren, Scaffolding, Artikulieren, Fading).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Alternative Prüfungsformen wie Portfolios oder Lerntagebücher.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+]
+]
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gegen Zeitdruck sichern eine unverplante Reserve von 20 % (Kapitel 5.1) und die Streichkaskade in Kapitel 7.2 die Lektion ab. Sie schützt die Auswertung mit der Leitfragen-Klammer in voller Länge.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"4.3 Operationalisierte Lernziele und FERTIG-Kriterien",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Lernziele erfüllen die Qualitätskriterien nach ",
+false,
+false
+],
+[
+"Lehren kompakt 1",
+false,
+true
+],
+[
+" (positiv, konkret, überprüfbar, Endverhalten mit Bedingungen und Massstab). Die Teilnehmenden können ...",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tabelle 5: Feinziele",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "tbl",
+"rows": [
+[
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Feinziel",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Formulierung",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 1",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"K2 Verstehen",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"... die vier Teilmerkmale von Merkmal 9 nach Hilbert Meyer anhand einer grafischen Strukturskizze (Begleitblatt «Merkmal 9 im Überblick») mit eigenen Worten erläutern und begründen, weshalb die Deklaration «zensierungsfreier Zonen» die Leistungsbereitschaft stärkt.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 2",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"K3 Anwenden",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"... für eine vorgegebene Prüfungssituation aus dem Berufskundeunterricht in Partnerarbeit die Defizite bezüglich der vier Teilmerkmale bestimmen und im Deskriptoren- und Optimierungsraster für mindestens zwei Teilmerkmale je eine konkrete, umsetzbare Optimierungsmassnahme festhalten.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 3",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"K4 Analysieren",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"... den Praxisfall hinsichtlich der angewendeten Bezugsnorm analysieren und begründen, ob die Notengebung der Schlichtung nach Entscheid E-191 entspricht (summativ kriterial, formativ alle drei Normen).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+]
+]
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Feinziele werden zu Beginn der Lektion als ",
+false,
+false
+],
+[
+"FERTIG-Kriterien",
+true,
+false
+],
+[
+" auf der Folie gezeigt. Sie beschreiben die gute Lösung, nicht die Tätigkeit, und dienen am Schluss der Selbsteinschätzung:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"FERTIG 1 (zu Feinziel 1): Ich kann die vier Teilmerkmale mit eigenen Worten erläutern und begründen, warum eine zensierungsfreie Zone die Leistungsbereitschaft stärkt.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"FERTIG 2 (zu Feinziel 2): Unser Raster enthält für mindestens zwei Teilmerkmale je eine konkrete Massnahme, die die Lehrperson vor oder während der Aufgabe umsetzen kann.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"FERTIG 3 (zu Feinziel 3): Ich kann am Fall begründen, welche Bezugsnorm für eine Note gilt und welche nur für formative Rückmeldungen.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Jedes Feinziel hat eine eigene Phase der Erarbeitung, der Anwendung und der Überprüfung, dazu einen Indikator für die Zielerreichung und eine Handlungsalternative für den Fall, dass das Ziel verfehlt wird (Schritt 18 der BKU-Konzeption):",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tabelle 6: Feinziele, Phasen, Indikatoren und Handlungsalternativen",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "tbl",
+"rows": [
+[
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Feinziel",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Erarbeitung",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Anwendung",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Überprüfung und Indikator",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Handlungsalternative",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 1 (K2)",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Input mit Begleitblatt als Strukturskizze (Min. 07–11)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Tandemarbeit, Schritt 2: Analyse entlang der vier Teilmerkmale (Min. 16–28)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Runde 2 (Min. 31–33): Die Tandems verwenden die vier Teilmerkmale als Fachbegriffe. Ampel zu FERTIG 1.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Die Lehrperson zieht das Begleitblatt heran und erläutert das fehlende Teilmerkmal am Fall.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 2 (K3)",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Vorführen mit lautem Denken am Raster (Min. 12–15)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Tandemarbeit, Schritte 3 und 4: Massnahmen im Raster (Min. 16–28)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Peer-Check (Min. 28–31) und Runde 2: Das Raster enthält für mindestens zwei Teilmerkmale je eine umsetzbare Massnahme. Ampel zu FERTIG 2.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Während der Tandemarbeit: Hinweis auf die Hilfekarten 1 und 3. In Runde 2: Rückgriff auf den vorgeführten Rastereintrag.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 3 (K4)",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Input Teil 3 (E-191) und Murmelpause zu den Bezugsnormen (Min. 09–12)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Tandemarbeit, Schritt 2 bei Teilmerkmal 3, mit Hilfekarte 2 (Min. 16–28)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Runde 2: Die Tandems benennen die Bezugsnorm im Fall und begründen, welche Norm für eine Note gilt. Ampel zu FERTIG 3.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Die Lehrperson bietet Hilfekarte 2 gezielt an und stellt in Runde 2 die Schlichtung E-191 dem Fall gegenüber.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+]
+]
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Lernzielkette.",
+true,
+false
+],
+[
+" Die drei Feinziele folgen der Taxonomie-Progression der BKU-Konzeption (Schritt 5, Entscheid E-024): K2 vorne, K3 beim Handeln, K4 als Synthese. Feinziel 1 und Feinziel 2 sind als Kette verbunden, denn die Massnahmen im Raster setzen die vier Teilmerkmale voraus. Feinziel 3 schliesst als Kette an Teilmerkmal 3 an und wird in Runde 2 zur Synthese geführt. Die Leitfragen-Klammer verbindet als Klammer den Einstieg mit der Auswertung und hält alle drei Feinziele zusammen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Erwartungshorizont je Feinziel.",
+true,
+false
+],
+[
+" Gegen diesen Erwartungshorizont spiegelt die Lehrperson die Antworten in Runde 2 (Entscheid E-024). Vor der Erarbeitung offengelegt sind die FERTIG-Kriterien; der Erwartungshorizont wird in Runde 2 projiziert.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tabelle 7: Erwartungshorizont für Runde 2",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "tbl",
+"rows": [
+[
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Feinziel",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Erwartete Antworten",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 1",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Die vier Teilmerkmale Erläutern, Zeigen, Offenlegen und Rückmelden werden mit eigenen Worten umschrieben. Begründung der zensierungsfreien Zone: Fehler dürfen produktiv genutzt werden, Kontrolldruck wird vermieden («Control breeds pressure, pressure breeds backfire»), das stärkt die Leistungsbereitschaft.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 2",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Mögliche Massnahmen: Aufgabe und Ziel im Dialog erläutern (Teilmerkmal 1); eine Leistung vorführen und dabei laut denken (Teilmerkmal 2); Kriterien, Raster und Notensockel vorab bekanntgeben (Teilmerkmal 3); Übungsphasen als zensierungsfrei deklarieren und während der Arbeit formativ rückmelden (Teilmerkmal 4).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 3",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Die nachträgliche Sockelverschiebung, um den Klassendurchschnitt zu glätten, richtet die Note am Vergleich mit der Klasse aus (soziale Bezugsnorm). Für Noten gilt nach E-183 und E-191 ausschliesslich die kriteriale Norm; Kriterien und Sockel stehen vorab fest. Das Abwechseln der drei Normen ist nur bei formativen Rückmeldungen vorgesehen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+]
+]
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"4.4 Didaktisches Leitprinzip: Pädagogischer Doppeldecker",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Der ",
+false,
+false
+],
+[
+"pädagogische Doppeldecker",
+false,
+true
+],
+[
+" ist ein zentrales Ausbildungsprinzip der EHB-Professionsdidaktik (vgl. EHB-Referenzbuch Kapitel 1, 3, 5 und Glossar D.1). Ein didaktisches Prinzip wird nicht nur auf der Inhaltsebene besprochen, sondern auf der Prozessebene der eigenen Unterrichtsführung selbst inszeniert und anschliessend reflektiert. In der Modelllektion spiegelt sich Merkmal 9 vierfach:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"1. ",
+false,
+false
+],
+[
+"Teilmerkmal 1 (Erläutern):",
+false,
+true
+],
+[
+" Die Lehrperson zeigt zu Beginn die Lernziele mit K-Stufen, die FERTIG-Kriterien und den Ablauf der 45 Minuten, erläutert den Nutzen für die Mitstudierenden und klärt die Erwartungen im Dialog.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"2. ",
+false,
+false
+],
+[
+"Teilmerkmal 2 (Zeigen):",
+false,
+true
+],
+[
+" Die Lehrperson doziert nicht abstrakt über Kriterienraster, sondern liest den Arbeitsauftrag laut denkend so, wie ihn ein Lernender angeht, und trägt am Visualizer einen ersten Eintrag ins Raster ein (Modelllernen).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3. ",
+false,
+false
+],
+[
+"Teilmerkmal 3 (Offenlegen):",
+false,
+true
+],
+[
+" Die FERTIG-Kriterien der Lektion stehen ab Minute 1 auf der Folie. Das Raster für das Lernprodukt wird beim Vorführen projiziert und vor Beginn der Arbeitsphase ausgeteilt.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"4. ",
+false,
+false
+],
+[
+"Teilmerkmal 4 (Rückmelden):",
+false,
+true
+],
+[
+" Die Lehrperson sagt gleich zu Beginn, dass in der Lektion nichts bewertet wird, und erklärt die Arbeitsphase ausdrücklich zur «zensierungsfreien Zone». Während der Tandemarbeit geht sie herum und gibt formative Rückmeldungen an den FERTIG-Kriterien.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"4.5 Begründung der Methoden-, Sozialformen- und Medienwahl",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"In Übereinstimmung mit der BKU-Konzeption (Schritt 14) wird jede methodische Entscheidung aus der Trias ",
+false,
+false
+],
+[
+"Lerngruppe, Sachstruktur und didaktische Überlegungen",
+true,
+false
+],
+[
+" begründet.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Methoden",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Praxisfall und Think-Pair-Share (Einstieg):",
+false,
+true
+],
+[
+" Der Fall weckt einen kognitiven Konflikt. Der Partnerschritt vor der Plenumsöffnung baut Sprechhemmungen ab und aktiviert alle gleichzeitig.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Vorführen mit lautem Denken (Input):",
+false,
+true
+],
+[
+" Die Lehrperson macht ihren Denkweg sichtbar. Das entlastet das Arbeitsgedächtnis und macht implizites Expertenwissen zugänglich (cognitive apprenticeship).",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Kooperative Fallarbeit in Tandems (Verarbeitung):",
+false,
+true
+],
+[
+" Kooperative Lernformen erzielen nach Hattie hohe Effektstärken (d = 1,20). Die Partnerarbeit zwingt zum verbalen Aushandeln von Qualitätsstandards.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Leitfragen-Klammer in drei Runden (Ergebnissicherung nach Entscheid E-024):",
+false,
+true
+],
+[
+" Runde 1 beantwortet die Leitfrage spontan beim Einstieg, Runde 2 beantwortet dieselbe Leitfrage fachlich strukturiert in der Auswertung, Runde 3 vergleicht die eigene Antwort vom Einstieg mit dem jetzigen Stand.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Sozialformen",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Der Wechsel von Plenum (Orientierung und Vorführen) über Partnerarbeit (kooperative Konstruktion) zurück zum Plenum (Synthese) folgt dem Sandwich-Modell nach Becker und Städeli/Caduff.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Medien und Redundanz",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gedruckte Arbeitsblätter und Karten:",
+false,
+true
+],
+[
+" Gemäss der Stavanger-Erklärung (EHB-Referenzbuch Kapitel 6) fördert die Arbeit mit ausgedrucktem Text und Papierkarten das tiefe Textverstehen und erleichtert das gemeinsame Aushandeln am Tisch.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Visualizer und Beamer:",
+false,
+true
+],
+[
+" für das Vorführen am Raster und die Projektion von Zielen und Erwartungshorizont.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Plan B bei Technikausfall:",
+false,
+true
+],
+[
+" Alle Folieninhalte, das Raster und der Arbeitsauftrag liegen ausgedruckt vor. Bei Beamerausfall wird an der Wandtafel vorgeführt.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both",
+"sectend": "portrait"
+},
+{
+"t": "p",
+"runs": [
+[
+"5 Verlaufsplanung nach AVIVA (Kriterium 3)",
+false,
+false
+]
+],
+"style": "berschrift1",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gemäss Wegleitung (Kapitel 7) bildet die Durchführung alle fünf Phasen des AVIVA-Modells nach Städeli und Pfiffner ab und löst die vier Elemente Klassenmanagement, Lernförderung, kognitive Aktivierung und Ergebnissicherung ein. Die Zeitrechnung folgt der BKU-Unterrichtskonzeption (Schritt 17), den Zeitrichtwerten nach Georg E. Becker (2007) und den BKU-Planungsentscheiden. Damit die beiden A- und V-Phasen unterscheidbar bleiben, heissen sie A1 (Ankommen), V1 (Vorwissen aktivieren), I (Informieren), V2 (Verarbeiten) und A2 (Auswerten).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"5.1 Rechenweg der Zeitökonomie",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Zeit wird nach dem Rechenweg der BKU-Konzeption vorab berechnet:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tabelle 8: Rechenweg der Zeitökonomie",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "tbl",
+"rows": [
+[
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Schritt",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Rechnung",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Ergebnis",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Reine Lernzeit",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"45 Min. Durchführung; die Rüstzeit von 10 Min. liegt vor der Lektion, Pausen gibt es keine",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"45 Min.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Zeitreserve (20 %, zwingend unverplant)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"45 × 0,20",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"9 Min.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Verplante Lernzeit (100 %-Basis für AVIVA)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"45 − 9",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"36 Min.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Auswertung, von hinten gesichert (mind. 10 % der verplanten Zeit)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"36 × 0,10 = 3,6; geplant sind 5 Min.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"5 Min.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Bearbeitungszeit der Lernenden (Lösungszeit der Lehrperson × 1,5 bis 2,0)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Die Tandemarbeit von 12 Min. setzt eine Lösungszeit der Lehrperson von 6 bis 8 Min. voraus",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"12 Min.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+]
+]
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Reserve von 9 Minuten wird nicht verplant. Sie fängt Verzögerungen auf, zum Beispiel durch Rückfragen in A1 oder V1. Die Auswertung A2 beginnt spätestens bei Minute 40 und endet spätestens bei Minute 45. Bleibt die Reserve ungenutzt, endet die Lektion vor Minute 45; keine Phase wird künstlich verlängert. Erst wenn die Reserve aufgebraucht ist, greift die Streichkaskade (Kapitel 7.2).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"5.2 Phasenübersicht",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tabelle 9: Zeitanteile der AVIVA-Phasen",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "tbl",
+"rows": [
+[
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Phase",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Dauer",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Anteil an 36 Min.",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Richtwert",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Funktion und didaktische Leitidee",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"A1 Ankommen und Einstimmen",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"3 Min. (00–03)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"ca. 8 %",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"5–10 %",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Begrüssung; Lernziele mit K-Stufen, FERTIG-Kriterien und Ablauf; Ansage, dass nichts bewertet wird; Praxisnutzen (Lehrprobe 05).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"V1 Vorwissen aktivieren",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"4 Min. (03–07)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"ca. 11 %",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"10–15 %",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Praxisfall «Die intransparente Prüfung»; Leitfragen-Klammer Runde 1 in der deklarierten zensierungsfreien Zone.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"I Informieren",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"8 Min. (07–15)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"ca. 22 %",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"20–25 %",
+false,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kompakter Input (höchstens 4 Sinneinheiten); Murmelpause nach dem Input (Entscheid E-050); Vorführen mit lautem Denken am Raster.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"V2 Verarbeiten",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"16 Min. (15–31)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"ca. 44 %",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"45–50 %",
+false,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Auftragserteilung mit Austeilen des Rasters vor der Arbeitsphase (1 Min.); kooperative Fallarbeit im Tandem (12 Min.); Peer-Check (3 Min.).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"A2 Auswerten",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"5 Min. (31–36)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"ca. 14 %",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"10 %",
+false,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Leitfragen-Klammer Runde 2 und 3; Selbsteinschätzung an den FERTIG-Kriterien; Transfer und Abschluss (Meyer: Einstieg, Erarbeitung, Ergebnissicherung).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Verplant",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"36 Min.",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"100 %",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Reserve",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"9 Min.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"20 % der Lernzeit",
+false,
+false
+]
+],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Unverplant; spätester Beginn von A2 bei Minute 40.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Total",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"45 Min.",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [],
+"style": ""
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kein Überzug.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+]
+]
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"V2 liegt mit 44 % knapp unter dem Richtwert, A2 mit 14 % darüber, weil die Auswertung von hinten gesichert ist. Die Teilnehmenden arbeiten während 17,5 der 36 verplanten Minuten selbst in Einzel-, Partner- oder Gruppenarbeit: Think-Pair-Share 1,5 Min., Murmelpause 1 Min., Tandemarbeit 12 Min. und Peer-Check 3 Min. Das sind rund 49 % der verplanten Zeit. Dazu kommen die Beiträge im Plenum (Zurufe in Runde 1, Präsentationen in Runde 2) und die Einzelreflexion in Runde 3.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"5.3 Minutengenaue Verlaufstabelle",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die Tabelle ist das Drehbuch der 36 verplanten Minuten. Sie verknüpft jede Zeile mit den vier Prüfelementen der Wegleitung und macht die Umsetzung von Merkmal 9 im Doppeldecker sichtbar. ",
+false,
+false
+],
+[
+"Gelenkstellen",
+true,
+false
+],
+[
+" (Übergänge zwischen den Phasen) und ",
+false,
+false
+],
+[
+"zensierungsfreie Zonen",
+true,
+false
+],
+[
+" sind ausdrücklich gekennzeichnet.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tabelle 10: Verlaufsplanung, 36 verplante Minuten und 9 Minuten Reserve (TM = Teilmerkmal)",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "tbl",
+"rows": [
+[
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Zeit und Phase",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Inhalt und Feinziel",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Lehrperson",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Teilnehmende",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Sozialform",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Medien",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Merkmal 9 und EHB-Kriterien",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"00:00–01:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"A1 Ankommen",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Begrüssung und Rollenklärung; Arbeitsbündnis",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Pünktlicher Beginn. Begrüssung der Seminargruppe. Erläuterung des Rahmens: Merkmal 9 wird im Doppeldecker vermittelt, der Inhalt ist zugleich die Methode.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Nehmen die Begrüssung auf; stellen sich auf die doppelte Rolle ein (Lernende und reflektierende Lehrpersonen).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Plenum; U-Form",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Folie 1: Titel",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Klassenmanagement: pünktlicher Start, Ruhe, klare Präsenz. Merkmal 9: Rollenklarheit von Beginn an.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"01:00–03:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"A1 Einstimmen",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Transparenz über Ziele, Kriterien und Ablauf",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Feinziele 1 bis 3",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Zeigt Ablauf (AVIVA), die drei Feinziele mit K-Stufen (K2, K3, K4) und die FERTIG-Kriterien. Erläutert den Nutzen für die eigene Unterrichtspraxis. Ansage: «In dieser Lektion wird nichts bewertet. Fehler sind willkommen.»",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Lesen Ziele und FERTIG-Kriterien; klären den Erwartungshorizont; fragen bei Unklarheiten nach.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Plenum",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Folie 2: Agenda, Zielmatrix mit K-Stufen und FERTIG-Kriterien",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Lehrprobe 05: Orientierung über Ziele und Ablauf. Merkmal 9: TM 1 Erläutern, TM 3 Offenlegen (FERTIG), Indikator 7 (Trennung von Lernen und Prüfen).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"03:00–05:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"V1 Vorwissen",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gelenkstelle A1 zu V1",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Praxisfall «Die intransparente Prüfung»; Konfrontation mit einem Alltagsdilemma",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Präsentiert den Fall aus dem Berufskundeunterricht FaBe, 1. Lehrjahr: Eine Lehrperson kündigt eine Prüfung vage an, verschiebt nach der Korrektur den Notensockel, um den Klassendurchschnitt zu glätten, vergibt so überraschende Noten und reagiert auf die Frustration der Lernenden mit Unverständnis.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Hören zu; knüpfen an eigene Unterrichts- und Prüferfahrungen an; vollziehen den Fall nach.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Plenum",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Fallkarte an der Dokumentenkamera",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kognitive Aktivierung: problemorientierter Einstieg, kognitiver Konflikt. Lernförderung: Alltagserfahrungen nutzen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"05:00–07:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"V1 Vorwissen",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Leitfragen-Klammer Runde 1: spontane Diagnose",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Stellt die Leitfrage: «An welchen didaktischen Hebeln kippt hier die Leistungsbereitschaft der Klasse, und wie reparieren wir dieses Prüfungssetting?» Ansage der zensierungsfreien Zone: Es wird gesammelt, ohne Richtig oder Falsch. Hält die Zurufe am Flipchart fest.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Think-Pair-Share: 45 Sekunden stummes Notieren von zwei Stichworten auf einer Karte, 45 Sekunden Austausch mit der Partnerin oder dem Partner, dann 2 bis 3 Zurufe ins Plenum. Die Karte bleibt bei der Person.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Einzelarbeit, Partnerarbeit, Kurzplenum",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Karten; Flipchart (bleibt bis zur Auswertung hängen)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Zensierungsfreie Zone.",
+true,
+false
+],
+[
+" Merkmal 9: ausdrückliche Deklaration des Schonraums. Aktivierung: Beteiligung aller durch Think-Pair-Share.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"07:00–11:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"I Informieren",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gelenkstelle V1 zu I",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Merkmal 9 im Überblick und Bezugsnormen",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 1 und 3",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Teilt das Begleitblatt aus. Kompakter Input: 1. Bringschuld der Schule (Furck und Klafki nur als Quellenverweis); 2. die vier Teilmerkmale nach Meyer; 3. Schlichtung des Bezugsnormen-Konflikts nach E-191 (formativ alle drei Normen, summativ kriterial nach E-183).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Hören zu; vollziehen die Systematik am Begleitblatt nach (Advance Organizer).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Plenum",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Begleitblatt «Merkmal 9 im Überblick»; Folien 3 und 4",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Klassenmanagement (E-050): kompakter Input, klare Visualisierung, höchstens 4 Sinneinheiten (neuer, abstrakter Stoff). Merkmal 9: Begründung der Bringschuld.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"11:00–12:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"I Zwischenhalt",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Murmelpause zur Reaktivierung",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 3",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Stoppt den Vortrag. Impulsfrage: «Welche der drei Bezugsnormen dominiert aktuell an Ihrer Schule, und wo spüren Sie die Schlichtung nach E-191?»",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"60 Sekunden Zweiergespräch: Abgleich der eigenen Praxis mit dem Input.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Partnerarbeit am Platz",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Stoppuhr, akustisches Signal (Klangschale)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kognitive Aktivierung: Rhythmisierung nach E-050; kein passives Zuhören.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"12:00–15:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"I Vorführen",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Vorführen von TM 2 und TM 3 (cognitive apprenticeship)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 2",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Liest den Arbeitsauftrag laut denkend so, wie ihn ein Lernender angeht: Aufgabenziel, Aufgabenstellung und Lernprodukt, bevor geschrieben wird. Analysiert dann am Fall das Teilmerkmal Erläutern laut denkend und trägt den ersten Eintrag ins projizierte Raster ein.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Beobachten das laute Denken; verstehen die Handhabung des Rasters und den Qualitätsstandard.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Plenum",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Raster und Arbeitsauftrag am Visualizer oder Beamer",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Merkmal 9: TM 2 Zeigen (Modellieren; Modelllernen nach Bandura, Collins et al.); TM 3 Offenlegen des Massstabs vor der Übung.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"15:00–16:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Übergang I zu V2",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gelenkstelle I zu V2",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Auftragserteilung und Offenlegung der Kriterien",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Bezieht sich auf die Zielfolie: «Feinziel 1 haben wir im Input erarbeitet. Jetzt wenden wir es am Fall an und arbeiten an Feinziel 2 und 3.» Teilt Arbeitsauftrag, Fallblatt und Raster aus und erläutert die sechs Bestandteile des Auftrags. Ansage: «Diese Arbeitsphase dient dem Üben; es gibt keine Noten, Fehler sind ausdrücklich erwünscht.»",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Lesen den Auftrag; prüfen Zeitbudget und Hilfsmittel; stellen Rückfragen; finden sich in den eingeteilten Tandems (bei ungerader Zahl ein Dreierteam).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Plenum",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Gedruckter Arbeitsauftrag, Fallblatt, Raster",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Lehrprobe 05: Ziele werden situativ wieder aufgegriffen. Lehrprobe 07: vollständiger Auftrag; Erfolgskriterien vorab bekannt (Bedingung für Stufe 4).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"16:00–28:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"V2 Verarbeiten",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Kooperative Fallarbeit im Tandem",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 1 bis 3",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Begleitet den Arbeitsprozess; geht herum; gibt Rückmeldung an den FERTIG-Kriterien, auf Nachfrage individuell; hilft bei Blockaden, ohne die Lösung vorwegzunehmen (Scaffolding und Fading). Zeitansage nach 6 Min. (Minute 22).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Tandems analysieren den Fall entlang der vier Teilmerkmale, bestimmen bei TM 3 die Bezugsnorm und halten für mindestens zwei Teilmerkmale je eine Massnahme im Raster fest. Schnelle Tandems: Erweiterungsauftrag.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Tandemarbeit; Tische paarweise",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Arbeitsauftrag, Fallblatt, Raster, Hilfekarten 1 bis 3, Erweiterungsauftrag",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Zensierungsfreie Zone.",
+true,
+false
+],
+[
+" Lernförderung und Differenzierung: gestufte Hilfekarten (Scaffolding); formatives Prozessfeedback (TM 4; Hattie d = 0,90). Klassenmanagement: Zeitansage.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"28:00–31:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"V2 Peer-Check",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Formativer Kriterienabgleich; Peer-Feedback «Two Stars and a Wish»",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Leitet den Austausch an: Jedes Tandem gibt sein Raster an das Nachbartandem weiter.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Sichten das Raster des anderen Tandems, gleichen es mit den FERTIG-Kriterien ab und notieren zwei Stärken und einen Wunsch.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Tandem mit Nachbartandem",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Post-it-Notizen, Farbstifte",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Zensierungsfreie Zone.",
+true,
+false
+],
+[
+" Merkmal 9: Peer-Evaluation; Transparenz über Qualitätsstandards; Einüben kriterialen Feedbacks.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"31:00–33:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"A2 Auswerten",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gelenkstelle V2 zu A2",
+true,
+false
+],
+[
+" (spätestens Minute 40)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Leitfragen-Klammer Runde 2: kriteriale Synthese",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Feinziel 1 bis 3",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Holt die Leitfrage von Minute 05:00 zurück. Ruft zwei Tandems auf, je ihre wichtigste Massnahme vorzustellen. Spiegelt die Nennungen am Erwartungshorizont je Feinziel und fragt nach der Bezugsnorm, die für die Note im Fall hätte gelten müssen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Zwei Tandems stellen je eine Massnahme mit Fachbegriffen vor und begründen sie; die anderen gleichen ab und ergänzen ihre Notizen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Plenum",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Flipchart vom Einstieg; projizierter Erwartungshorizont (Tabelle 7)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Ergebnissicherung: Runde 2 (E-024); Artikulation (cognitive apprenticeship); Sicherung der Fachbegriffe; Würdigung ohne Notendruck.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"33:00–35:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"A2 Metakognition",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Leitfragen-Klammer Runde 3 und Selbsteinschätzung",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"«Vergleichen Sie Ihre Antwort vom Einstieg mit Ihren Notizen: Welches Fachwort steht jetzt da, das vorhin fehlte?» Danach Selbsteinschätzung an den drei FERTIG-Kriterien mit Ampelkarten. Hält die Ampelergebnisse je Kriterium fest.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Vergleichen still ihre Karte aus Runde 1 mit den Notizen; zeigen je FERTIG-Kriterium eine Ampelkarte: Grün = erfüllt, Gelb = teilweise, Rot = Unterstützungsbedarf.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Einzelreflexion, Plenum",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Karten aus Runde 1; Folie 2 mit FERTIG-Kriterien; Ampelkarten",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Ergebnissicherung und Merkmal 9: kriteriengeleitete Selbsteinschätzung (Hattie d = 0,96); Runde 3 der Leitfragen-Klammer; Daten für die Reflexion (Kapitel 9).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"35:00–36:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"A2 Abschluss",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Transfer und Verabschiedung",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Brückenschlag: «Wenden Sie das Raster bei Ihrer nächsten regulären Lektionsplanung an.» Verteilt das Handout. Pünktlicher Abschluss.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Nehmen die Unterlagen und den Transferimpuls mit.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Plenum",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Handout (A4 zweiseitig, mit den 14 Indikatoren)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Klassenmanagement: klarer Schluss, spätestens bei Minute 45:00.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"36:00–45:00",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Reserve",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Unverplante Zeitreserve (20 %)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Fängt Verzögerungen auf; A2 beginnt spätestens bei Minute 40.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Schutz der Ergebnissicherung.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+]
+]
+},
+{
+"t": "p",
+"runs": [
+[
+"Kontrolle der Zeit: 1 + 2 + 2 + 2 + 4 + 1 + 3 + 1 + 12 + 3 + 2 + 2 + 1 = 36 verplante Minuten, dazu 9 Minuten Reserve = 45 Minuten.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both",
+"sectend": "landscape"
+},
+{
+"t": "p",
+"runs": [
+[
+"6 Arbeitsauftrag",
+false,
+false
+]
+],
+"style": "berschrift1",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Der Arbeitsauftrag wird bei Minute 15 schriftlich auf einem eigenen Blatt ausgeteilt und mündlich erläutert. Er enthält die sechs Bestandteile nach Peter Gassmann und Rhiner Grassi (2013) und erfüllt den BKU-Entscheid E-120.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Arbeitsauftrag: Didaktische Optimierung einer Leistungssituation nach Merkmal 9",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"1. Aufgabenziel",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Sie analysieren eine intransparente Prüfungssituation aus dem Berufskundeunterricht, bestimmen die Verstösse gegen die vier Teilmerkmale von Merkmal 9 (Hilbert Meyer) und erarbeiten im Tandem konkrete, kriteriengeleitete Optimierungsmassnahmen für die Unterrichtspraxis.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"2. Aufgabenstellung",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gehen Sie im Tandem in vier Schritten vor:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"1. Lesen Sie die Fallbeschreibung «Die intransparente Prüfung» aufmerksam durch.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"2. Bestimmen Sie die didaktischen Defizite der Lehrperson bezüglich der vier Teilmerkmale von Merkmal 9:\n– Teilmerkmal 1: Erläutern der Aufgabenstellung und der Ziele\n– Teilmerkmal 2: Zeigen und Vormachen (cognitive apprenticeship)\n– Teilmerkmal 3: Offenlegen der Beurteilungsmassstäbe und der Bezugsnorm: Welche Bezugsnorm liegt der Notengebung zugrunde, und wäre sie für eine Note zulässig?\n– Teilmerkmal 4: prozessbegleitendes formatives Feedback und Fehlerkultur",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3. Formulieren Sie für mindestens zwei Teilmerkmale eine konkrete, handlungsorientierte Optimierungsmassnahme, die die Lehrperson vor oder während der Aufgabe im Klassenzimmer umsetzen muss.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"4. Dokumentieren Sie Ihre Massnahmen direkt im beiliegenden Raster in der Spalte «Optimiertes Unterrichtshandeln».",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3. Arbeitsmittel und Lerngerüste",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Fallblatt «Die intransparente Prüfung»",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"num": "10",
+"ilvl": "0",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Begleitblatt «Merkmal 9 im Überblick: Teilmerkmale, Bezugsnormen (E-191) und Indikatoren»",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"num": "10",
+"ilvl": "0",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Vorlage «Deskriptoren- und Optimierungsraster» (A4)",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"num": "10",
+"ilvl": "0",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gestufte Hilfekarten 1 bis 3 (liegen am Pult bereit)",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"num": "10",
+"ilvl": "0",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"4. Zeitbudget",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gesamtdauer: 15 Minuten",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"num": "10",
+"ilvl": "0",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"12 Minuten: Analyse und schriftliche Dokumentation im Tandem (Zeitansage nach 6 Minuten)",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"num": "10",
+"ilvl": "0",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"3 Minuten: Peer-Check mit dem Nachbartandem («Two Stars and a Wish»)",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"num": "10",
+"ilvl": "0",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"5. Sozialform und Arbeitsplatz",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tandemarbeit (Zweierteams, wie eingeteilt; bei ungerader Zahl ein Dreierteam). Sie arbeiten an Ihren Plätzen im Seminarraum.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"6. Lernprodukt",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Ein ausgefülltes «Deskriptoren- und Optimierungsraster», das für mindestens zwei Teilmerkmale von Merkmal 9 präzise, umsetzbare Handlungsanweisungen für die Lehrperson enthält. Woran Sie erkennen, dass Sie fertig sind, zeigen die FERTIG-Kriterien auf Folie 2.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"7 Differenzierung, Scaffolding und Streichkaskade",
+false,
+false
+]
+],
+"style": "berschrift1",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gemäss den Befunden zur Heterogenität an Berufsfachschulen (Berger und Pfiffner 2018) und den Vorgaben des Basismoduls A erfolgt die Differenzierung über methodische und mediale Strukturhilfen und Aufgabenvarianten, nicht über getrennte Leistungsgruppen. Alle Tandems bearbeiten denselben Grundauftrag; die Hilfekarten und der Erweiterungsauftrag sind als freiwillige Varianten ausgewiesen (Indikatoren 4 und 6).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"7.1 Gestufte Hilfekarten und Erweiterungsauftrag",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Für Tandems, die bei der Bestimmung der Teilmerkmale stocken, liegen am Pult drei nummerierte Hilfekarten zur freien Entnahme bereit:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Hilfekarte 1 (Teilmerkmal 1 und 2):",
+false,
+true
+],
+[
+" Leitfragen zur Verständlichkeit der Aufgabenstellung und zum Fehlen von Modellbeispielen (cognitive apprenticeship).",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Hilfekarte 2 (Teilmerkmal 3 und Bezugsnormen):",
+false,
+true
+],
+[
+" Gegenüberstellung von sozialer und kriterialer Bezugsnorm gemäss Entscheid E-191.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Hilfekarte 3 (Teilmerkmal 4):",
+false,
+true
+],
+[
+" Leitfragen zur Fehlerkultur und zur Gestaltung zensierungsfreier Zonen.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Erweiterungsauftrag für schnelle Tandems:",
+true,
+false
+],
+[
+" Tandems, die das Basisprodukt vor Ablauf der 12 Minuten fertiggestellt haben, bearbeiten die Zusatzfrage: «Wie lässt sich für dieses Fallbeispiel ein Selbstbeurteilungsbogen mit ‹Ich kann ...›-Deskriptoren für die Lernenden konstruieren?»",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"7.2 Streichkaskade bei Zeitverzug",
+false,
+false
+]
+],
+"style": "berschrift2",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Nach Hilbert Meyers Grundsatz (Einstieg, Erarbeitung, Ergebnissicherung) wird unter Zeitdruck nie die Ergebnissicherung gekürzt. Verzögerungen fängt zuerst die Reserve von 9 Minuten auf. Die Kaskade greift erst, wenn die Reserve aufgebraucht ist und A2 sonst nicht bei Minute 40 beginnen könnte. Sie kürzt in der Verarbeitungsphase:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tabelle 11: Streichkaskade",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "tbl",
+"rows": [
+[
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Stufe",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Verzug über die Reserve hinaus",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Massnahme",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Stufe 1",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"1 bis 2 Minuten",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Die Murmelpause (Min. 11:00–12:00) wird von 60 auf 30 Sekunden gestrafft. Die Lehrperson fasst den Übergang zu V2 kompakter zusammen.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Stufe 2",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"3 Minuten",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Der Peer-Check (Min. 28:00–31:00) entfällt. Die Tandems behalten ihr Raster und gleichen es in Runde 2 direkt mit dem projizierten Erwartungshorizont ab.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Stufe 3",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"mehr als 3 Minuten",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Zusätzlich zu Stufe 1 und 2 endet die Tandemarbeit um den verbleibenden Verzug früher; die Zeitansage wird entsprechend vorgezogen, der Erweiterungsauftrag entfällt.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Geschützter Kern",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"immer",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"A2 Auswerten (5 Minuten) mit Runde 2 und 3 der Leitfragen-Klammer bleibt in voller Länge erhalten und endet spätestens bei Minute 45.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+]
+]
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"8 Materialliste und Plan B",
+false,
+false
+]
+],
+"style": "berschrift1",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tabelle 12: Material",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "tbl",
+"rows": [
+[
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Material",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Einsatz",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Folie 1: Titel",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Min. 00–01",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Folie 2: Agenda, Zielmatrix mit K-Stufen und FERTIG-Kriterien",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Min. 01–03, Rückbezug bei Min. 15 und Min. 33",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Fallkarte «Die intransparente Prüfung» (Dokumentenkamera) und Fallblatt für die Tandems",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Min. 03 und Min. 15",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Karten für Runde 1, Flipchart",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Min. 05 bis 35",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Begleitblatt «Merkmal 9 im Überblick: Teilmerkmale, Bezugsnormen (E-191) und Indikatoren»",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"ab Min. 07",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Folien 3 und 4: Input",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Min. 07–11",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Stoppuhr, Klangschale",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Min. 11 und laufend",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Arbeitsauftrag (Kapitel 6)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Min. 12 (projiziert), Min. 15 (gedruckt)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Vorlage «Deskriptoren- und Optimierungsraster» mit Spalte «Optimiertes Unterrichtshandeln»",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Min. 12 (projiziert), Min. 15 (gedruckt)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Hilfekarten 1 bis 3, Erweiterungsauftrag",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Min. 16–28",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Post-it-Notizen, Farbstifte",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Min. 28–31",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Erwartungshorizont je Feinziel (Tabelle 7, projiziert)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Min. 31–33",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Ampelkarten (Grün, Gelb, Rot)",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Min. 33–35",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Handout A4 zweiseitig mit den 14 Indikatoren",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Min. 35–36",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Plan B: alle Folien, Raster und Arbeitsauftrag ausgedruckt; Vorführen an der Wandtafel",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"bei Technikausfall",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+]
+]
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"9 Vorbereitung der Reflexion (Kriterium 5)",
+false,
+false
+]
+],
+"style": "berschrift1",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Die schriftliche Reflexion entsteht nach der Durchführung. Sie folgt Hilbert Meyers Grundsätzen für jede professionelle Auswertung: kriteriengeleitet, datenbasiert und aufgabenbezogen. Weil die Aufbereitung von Evaluationsdaten ein Vielfaches der Erhebungszeit beanspruchen kann (Aufwands-Paradoxon), werden nur wenige Daten erhoben, und jede hat einen klaren Zweck:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Ampelergebnisse:",
+true,
+false
+],
+[
+" Die Ampelkarten je FERTIG-Kriterium (Min. 33–35) werden notiert. Sie zeigen, welches Feinziel die Gruppe nach eigener Einschätzung erreicht hat.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Lernprodukte und Flipchart:",
+true,
+false
+],
+[
+" Die Raster der Tandems und das Flipchart aus Runde 1 werden fotografiert. Sie belegen den Vorher-Nachher-Vergleich der Leitfragen-Klammer.",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Gruppenfeedback:",
+true,
+false
+],
+[
+" Nach der Lektion holt die Lehrperson das Feedback der Kleingruppe ein, zum Beispiel als Blitzlicht mit Sprechstein nach den vier Spielregeln (nur wer den Stein hält, spricht; danach Weitergabe; kein Sprechzwang; Ich-Botschaften ohne Kommentar zu Vorrednern).",
+false,
+false
+]
+],
+"style": "Aufzhlungszeichen",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Für die schriftliche Reflexion wird die Lektion mit dem hermeneutischen Dreischritt (beschreiben, theoriegeleitet interpretieren, kriteriengeleitet beurteilen) an Merkmal 9 und seinen Indikatoren gespiegelt. Eine SOFT-Analyse (Satisfactions, Opportunities, Faults, Threats) verbindet den Rückblick mit den Entwicklungsschritten, die Kriterium 5 verlangt.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"10 Stimmigkeitsprüfung (Schritt 18)",
+false,
+false
+]
+],
+"style": "berschrift1",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Vor der Durchführung wird die Planung an den sieben Stimmigkeitskriterien der BKU-Konzeption geprüft:",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "p",
+"runs": [
+[
+"Tabelle 13: Stimmigkeitskriterien",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+},
+{
+"t": "tbl",
+"rows": [
+[
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Stimmigkeitskriterium",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": "D9E2F3",
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Umsetzung in dieser Planung",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"1 Lückenlose Zielauswertung",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Jedes Feinziel hat einen eigenen Überprüfungsschritt mit Indikator und Handlungsalternative (Tabelle 6).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"2 Taxonomie-Konformität",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"K2 wird im Input und am Begleitblatt erarbeitet, K3 in der Tandemarbeit angewendet, K4 in Runde 2 als Synthese geführt. Kein Feinziel verlangt ein K6-Werturteil (Entscheid E-090).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"3 Mathematische Konsistenz",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"36 verplante Minuten und 9 Minuten Reserve (20 %). Die Tandemarbeit von 12 Minuten entspricht dem Faktor 1,5 bis 2 bei einer Lösungszeit der Lehrperson von 6 bis 8 Minuten (Tabelle 8).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"4 Infrastrukturelle Absicherung",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Alle Medien sind in der Materialliste erfasst; Plan B liegt ausgedruckt vor (Kapitel 8).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"5 Vollständige Transparenz",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Ziele, FERTIG-Kriterien und die Ansage, dass nichts bewertet wird, stehen ab Minute 1 auf Folie 2; das Raster wird vor der Arbeitsphase projiziert und ausgeteilt; die zensierungsfreien Zonen sind angesagt und im Verlaufsplan gekennzeichnet.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"6 Curriculare Passung (E-107)",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Die Modelllektion enthält keine benotete Kontrolle und kein Leistungsziel aus einem Bildungsplan; das Kriterium betrifft sie deshalb nicht.",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+],
+[
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"7 Kausale Bedingungsfolge",
+true,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+},
+{
+"span": 1,
+"vm": null,
+"shd": null,
+"blocks": [
+{
+"t": "p",
+"runs": [
+[
+"Jeder Befund der Bedingungsanalyse mündet in eine Massnahme der Lektion (Tabelle 2).",
+false,
+false
+]
+],
+"style": "",
+"jc": "both"
+}
+]
+}
+]
+]
+},
+{
+"t": "p",
+"runs": [],
+"style": "",
+"jc": "both"
+}
+]

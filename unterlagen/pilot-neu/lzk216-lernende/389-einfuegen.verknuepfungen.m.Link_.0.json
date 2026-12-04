@@ -1,0 +1,74 @@
+{
+ "nr": 389,
+ "slug": "389-einfuegen.verknuepfungen.m.Link_.0",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Link …",
+ "art": "Menüeintrag",
+ "elter": "Link (Optionen)",
+ "dialoge": [
+  {
+   "titel": "Link",
+   "knoepfe": [
+    "Abbrechen",
+    "Verknüpfen"
+   ],
+   "felder": 1,
+   "text": "Link Adresse (https://… oder #ziel) Abbrechen Verknüpfen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "<a href=\"https://\">ganze</a>",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "389-einfuegen.verknuepfungen.m.Link_.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 6131,
+  "altLen": 5,
+  "neuLen": 28,
+  "alt": "ganze",
+  "neu": "<a href=\"https://\">ganze</a>",
+  "umfeld": "--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><div class=\"t\">Die <a href=\"https://\">ganze</a> Kette auf einen Blick</div><div class=\"s\">LS 2.16 · fünf Sc"
+ },
+ "foto": "389-einfuegen.verknuepfungen.m.Link_.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9228
+}

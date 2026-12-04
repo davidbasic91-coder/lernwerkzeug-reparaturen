@@ -1,0 +1,62 @@
+{
+ "nr": 163,
+ "slug": "163-einfuegen.felder.m.Auswahlliste_einfügen.4",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "felder",
+ "label": "Auswahlliste einfügen",
+ "art": "Menüeintrag",
+ "elter": "Ausfüllfelder (Optionen)",
+ "dialoge": [
+  {
+   "titel": "Klappliste einfügen (wird im PDF ein Auswahlfeld)",
+   "knoepfe": [
+    "Abbrechen",
+    "Einfügen"
+   ],
+   "felder": 2,
+   "text": "Klappliste einfügen (wird im PDF ein Auswahlfeld) Optionen (eine je Zeile) Beschriftung (für Vorlesen und PDF) Abbrechen Einfügen"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Dieser Text kommt vom Skript der Datei, nicht aus der HTML. Er lässt sich hier nicht ändern.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Klappliste einfügen (wird im PDF ein Auswahlfeld)",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "163-einfuegen.felder.m.Auswahlliste_einfügen.4-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "163-einfuegen.felder.m.Auswahlliste_einfügen.4.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7214
+}

@@ -1,0 +1,48 @@
+{
+ "nr": 241,
+ "slug": "241-referenzen.fussnoten.fussnoten.zeigen.0",
+ "datei": "lzk216-lernende",
+ "id": "fussnoten.zeigen",
+ "reiter": "referenzen",
+ "gruppe": "fussnoten",
+ "label": "Fussnoten anzeigen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Datei hat keine Fussnoten (data-lw-fn).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Die Datei hat keine Fussnoten (data-lw-fn).",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Fussnoten anzeigen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "241-referenzen.fussnoten.fussnoten.zeigen.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5980
+}

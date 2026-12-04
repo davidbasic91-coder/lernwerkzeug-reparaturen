@@ -1,0 +1,62 @@
+{
+ "nr": 340,
+ "slug": "340-start.absatz.m.Nummerierung.1",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "Nummerierung",
+ "art": "Menüeintrag",
+ "elter": "Listen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "ol><li><div class=\"t\">Die ganze Kette auf einen Blick</div></li></ol",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 6113,
+  "altLen": 50,
+  "neuLen": 68,
+  "alt": "div class=\"t\">Die ganze Kette auf einen Blick</div",
+  "neu": "ol><li><div class=\"t\">Die ganze Kette auf einen Blick</div></li></ol",
+  "umfeld": "s=\"el hdr\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><ol><li><div class=\"t\">Die ganze Kette auf einen Blick</div></li></ol><div class=\"s\">LS 2.16 · fünf Schritte, eine Weiche, ein Zu"
+ },
+ "foto": "340-start.absatz.m.Nummerierung.1.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7673
+}

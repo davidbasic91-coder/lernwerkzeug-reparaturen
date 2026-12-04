@@ -1,0 +1,13 @@
+/* Teil 2 (agent t2) */
+.fill.t2e td{height:11mm}.fill.t2e td:first-child{width:52mm;text-align:left;font-size:11pt}.fill.t2e td:nth-child(2){width:auto}
+.fill.t2p td{height:25mm;font-size:11pt}.fill.t2p td:first-child{width:22mm;text-align:left;font-size:11pt}
+.fill.t2p td:nth-child(2){width:24mm}.fill.t2p td:nth-child(3){width:auto}.fill.t2p td:nth-child(4){width:30mm}.fill.t2p td:nth-child(5){width:auto}
+.ev.t2m>div{grid-template-columns:1fr 22mm}
+.tw.t2l td{font-size:11pt;vertical-align:top}.tw.t2l td:first-child{width:24mm;font-weight:700}
+.tw.t2l td:nth-child(2){width:26mm}.tw.t2l td:nth-child(4){width:30mm}
+.tw.t2l{table-layout:fixed;width:100%}.tw.t2l th,.tw.t2l td{padding:1.5mm 2mm}.tw.t2l td:first-child{width:22mm}.tw.t2l td:nth-child(2){width:22mm}.tw.t2l td:nth-child(3){width:50mm}.tw.t2l td:nth-child(4){width:28mm}.tw.t2l td:nth-child(5){width:auto}.tw.t2l th{font-size:9.5pt}
+.tw.t2l td,.tw.t2l th{overflow-wrap:anywhere;hyphens:auto;font-size:11pt}.tw.t2l th{font-size:9.5pt}
+
+/* Leiter: t2e sass genau auf der Fusszeile (0 px), etwas Luft schaffen */
+#t2e .steps li{margin-bottom:1mm}
+#t2e .end{margin-top:2mm}

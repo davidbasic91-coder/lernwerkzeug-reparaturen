@@ -1,0 +1,61 @@
+{
+ "nr": 231,
+ "slug": "231-layout.anordnen.Verankern_Optionen_.0",
+ "datei": "ls105",
+ "id": "",
+ "reiter": "layout",
+ "gruppe": "anordnen",
+ "label": "Verankern (Optionen)",
+ "art": "Pfeil (Menü)",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (4 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Selbstbestimmung ermöglichen und Entsche",
+  "wort": "ermöglichen"
+ },
+ "zielWahl": {
+  "q": 13,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "",
+ "hoGrund": false,
+ "menue": [
+  [
+   "Mit Text in Zeile",
+   "Über dem Text",
+   "An Absatz verankert",
+   "Anker lösen"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "\"layout\" data-taste=\"P\" aria-haspopup=\"menu\" aria-expanded=\"true\">Layout</button><button type=\"button\" role=\"tab\" id=\"lw-bo"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9076
+}

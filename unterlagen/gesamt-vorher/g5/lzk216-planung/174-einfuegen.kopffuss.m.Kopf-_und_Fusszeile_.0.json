@@ -1,0 +1,67 @@
+{
+ "nr": 174,
+ "slug": "174-einfuegen.kopffuss.m.Kopf-_und_Fusszeile_.0",
+ "datei": "lzk216-planung",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "kopffuss",
+ "label": "Kopf- und Fusszeile …",
+ "art": "Menüeintrag",
+ "elter": "Kopf- und Fusszeile (Optionen)",
+ "dialoge": [
+  {
+   "titel": "Kopf- und Fusszeile (Platzhalter: {seite} {seiten} {titel} {datum})",
+   "knoepfe": [
+    "Abbrechen",
+    "Übernehmen"
+   ],
+   "felder": 23,
+   "text": "Kopf- und Fusszeile (Platzhalter: {seite} {seiten} {titel} {datum}) Kopfzeile links Kopfzeile Mitte Kopfzeile rechts Fusszeile links Fusszeile Mitte Fusszeile r"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-stil=\"kopffuss\" data-lw-kf-format=\"1\" data-lw-kf-abstand=\"8\">:is(section,div,article).page{counter-increment:lw-seite}[data-lw-kopffuss]{position:",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "174-einfuegen.kopffuss.m.Kopf-_und_Fusszeile_.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 5292,
+  "altLen": 65101,
+  "neuLen": 69332,
+  "alt": "/head><body><div class=\"page\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight",
+  "neu": "style data-lw-stil=\"kopffuss\" data-lw-kf-format=\"1\" data-lw-kf-abstand=\"8\">:is(section,div,article).page{counter-increment:lw-seite}[data-lw-kopffuss]{position:absolute;left:15mm;right:15mm;font-size:9pt;line-height:1.3;pointer-events:none}",
+  "umfeld": "in-bottom:1.2mm; }\n.note p { margin:0 0 1.3mm 0; }\n</style><style data-lw-stil=\"kopffuss\" data-lw-kf-format=\"1\" data-lw-kf-abstand=\"8\">:is(section,div,article).page{counter-increment:lw-seite}[data-lw-kopffuss]{position:absolute;left:15mm;right:15mm;font-size:9pt;line-height:1.3;pointer-events:none}"
+ },
+ "foto": "174-einfuegen.kopffuss.m.Kopf-_und_Fusszeile_.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8142
+}

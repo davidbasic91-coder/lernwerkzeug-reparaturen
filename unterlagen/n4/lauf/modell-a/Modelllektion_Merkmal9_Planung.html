@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<title>Modelllektion Transparente Leistungserwartungen</title>
+<style>/* Lernpfad design LS 1.05 (Regeln.md, Farbkonzept), applied to the planning document */
+:root{
+  --aa:#391809;      /* American Bronze */
+  --w:#8B4303;       /* Dark Bronze */
+  --e:#B99268;       /* Light Taupe */
+  --es:#ECA204;      /* Gamboge */
+  --pt:#2C261E;      /* Pine Tree: text, Nachschlagen */
+  --lz:#70330D;      /* Philippine Bronze */
+  --honey:#FDD194;
+  --ol:#FBF5E9;      /* Old Lace */
+  --wc:#E8DED6;      /* White Coffee */
+  --vd:#5A3D29;      /* Van Dyke */
+}
+@page{size:A4 portrait;margin:0}
+@page quer{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Century Gothic",sans-serif;color:var(--pt);font-size:10pt;line-height:1.42;background:#d9d2ca;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media screen{#out{padding:10mm 0}.page{margin:0 auto 8mm;box-shadow:0 2px 10px rgba(0,0,0,.18)}}
+b{font-weight:bold}
+
+/* ---------- page frame ---------- */
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:#fff;break-after:page;page:auto}
+.page.quer{width:297mm;height:210mm;page:quer}
+.page.r-wissen{background:var(--ol)}
+.band{position:absolute;left:0;top:0;right:11mm;height:17mm;display:flex;align-items:center;gap:3mm;padding:0 12mm;color:#fff}
+.band .band-chip{border:1.2px solid currentColor;border-radius:20px;padding:.6mm 3mm;font-size:9pt;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.band .band-t{font-size:15pt;font-weight:bold;line-height:1.15}
+.band .band-t.lang{font-size:12.5pt}
+.band .band-t.lang:has(+ .band-fs){font-size:11pt}
+.band .band-fs{margin-left:auto;font-size:9pt;opacity:.85;white-space:nowrap}
+.band .prog{position:absolute;left:12mm;right:12mm;bottom:2mm;height:1.2mm;border-radius:1mm;background:rgba(255,255,255,.22)}
+.band .prog i{display:block;height:100%;border-radius:1mm;background:var(--ol)}
+.r-auftrag .band,.band.r-auftrag{background:var(--aa)}
+.r-wissen .band,.band.r-wissen{background:var(--w)}
+.r-einstieg .band,.band.r-einstieg{background:var(--e);color:var(--pt)}
+.r-sicherung .band,.band.r-sicherung{background:var(--es);color:var(--pt)}
+.band.r-nachschlagen{background:var(--pt)}
+.r-einstieg .band .prog,.r-sicherung .band .prog{background:rgba(44,38,30,.15)}
+.r-einstieg .band .prog i,.r-sicherung .band .prog i{background:var(--pt)}
+
+.body{position:absolute;left:12mm;right:23mm;top:23mm;bottom:22mm;overflow:hidden}
+.page.quer .body{bottom:20mm}
+
+/* right rail: clickable chapter tabs */
+.rail{position:absolute;right:0;top:12mm;bottom:22mm;width:9mm;display:flex;flex-direction:column;gap:1.2mm}
+.rail a{flex:1;display:flex;align-items:center;justify-content:center;background:var(--wc);color:var(--vd);text-decoration:none;
+  border-radius:2mm 0 0 2mm;font-size:7pt;font-weight:bold;letter-spacing:.14em;text-transform:uppercase}
+.rail a span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.rail a.on{background:var(--aa);color:#fff}
+
+/* footer */
+.foot{position:absolute;left:12mm;right:12mm;bottom:6mm;height:10mm;display:flex;align-items:center;gap:3mm;font-size:9pt}
+.foot .f-box{background:var(--e);color:var(--pt);border-radius:1.5mm;padding:1mm 3mm;line-height:1.2;font-size:8pt}
+.foot .f-box b{display:block;font-size:8.5pt}
+.foot .f-kap{flex:1;background:#fff;border:1px solid var(--wc);border-radius:2mm;padding:1.6mm 3mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot .f-kap b{color:var(--pt);margin-right:2mm}
+.foot .f-nr{font-size:12.5pt;font-weight:bold;color:var(--pt);min-width:9mm;text-align:right}
+
+/* ---------- text ---------- */
+.blk{margin:0}
+p{margin:0 0 2.4mm}
+h2{font-size:12.5pt;margin:4mm 0 2.4mm;padding-bottom:1.4mm;border-bottom:1px solid var(--w);line-height:1.25}
+.body>.blk:first-child h2{margin-top:0}
+h3{font-size:11pt;margin:3.5mm 0 2mm;padding-left:2.6mm;border-left:1.2mm solid var(--w);line-height:1.2}
+.li{display:flex;gap:2.4mm;margin:0 0 1.8mm 1mm}
+.li .dot{flex:none;width:1.8mm;height:1.8mm;border-radius:50%;background:var(--w);margin-top:1.6mm}
+.li.fertig .dot{width:3.4mm;height:3.4mm;border-radius:.8mm;background:#fff;border:1.2px solid var(--vd);margin-top:.5mm}
+.num,.step{display:flex;gap:2.6mm;margin:0 0 2mm}
+.num .nr,.step .nr,.aa-h .nr{flex:none;width:5mm;height:5mm;border-radius:50%;background:var(--vd);color:#fff;font-size:8.5pt;font-weight:bold;
+  display:flex;align-items:center;justify-content:center;margin-top:.2mm}
+.step .nr{background:var(--w)}
+ul.sub{margin:1.4mm 0 0;padding-left:4.5mm}
+ul.sub li{margin:0 0 .8mm}
+ul.sub li::marker{color:var(--w)}
+blockquote{margin:1mm 0 3mm;padding:3mm 4mm;background:var(--ol);border-left:1.4mm solid var(--es);border-radius:0 2mm 2mm 0;font-size:10.5pt}
+.page.r-wissen blockquote{background:#fff}
+.cap{font-size:9pt;font-weight:bold;color:var(--vd);margin:3.5mm 0 1.4mm}
+.cap b{font-weight:bold}
+
+/* ---------- tables ---------- */
+table.tab{width:100%;border-collapse:separate;border-spacing:0;font-size:9pt;line-height:1.35;margin:0 0 3.5mm;background:#fff;
+  border:1px solid var(--wc);border-radius:2mm;overflow:hidden}
+table.tab th{background:var(--aa);color:#fff;text-align:left;font-weight:bold;padding:1.8mm 2.2mm;vertical-align:bottom}
+table.tab td{padding:1.6mm 2.2mm;vertical-align:top;border-top:1px solid var(--wc)}
+table.tab tbody tr:nth-child(even) td{background:var(--ol)}
+table.tab p{margin:0 0 1mm}
+table.tab p:last-child{margin:0}
+table.tab td:not(:last-child),table.tab th:not(:last-child){border-right:1px solid var(--wc)}
+table.tab th:not(:last-child){border-right-color:rgba(255,255,255,.18)}
+/* table 5: learning goals in the look of the Lernzielbox */
+table.t5 td{background:var(--lz)!important;color:#fff;border-top:2px solid #fff;font-size:10pt}
+table.t5 td:first-child{width:30mm}
+table.t5 td:not(:last-child){border-right-color:rgba(255,255,255,.25)}
+.kchip{display:inline-block;background:var(--honey);color:var(--lz);font-weight:bold;font-size:9pt;border-radius:1mm;padding:0 1.4mm}
+.kname{font-size:9pt}
+/* table 10 (landscape Verlaufstabelle) */
+table.t10{font-size:8.6pt;line-height:1.3}
+table.t10 td:first-child{width:24mm}
+table.t10 td:nth-child(2){width:34mm}
+table.t10 td:nth-child(5){width:20mm}
+table.t10 td:nth-child(6){width:30mm}
+
+/* ---------- Arbeitsauftrag (Kap. 6) in the look of an Auftragsseite ---------- */
+.aa-band{display:flex;align-items:center;gap:3mm;background:var(--aa);color:#fff;border-radius:2mm;padding:2.6mm 4mm;margin:2mm 0 3mm}
+.aa-icon{flex:none;width:7mm;height:7mm;border-radius:50%;background:rgba(255,255,255,.16) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20h9'/><path d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/></svg>") center/4mm no-repeat}
+.aa-title{font-size:12.5pt;font-weight:bold;line-height:1.25}
+h3.aa-h{border:0;padding:0;display:flex;align-items:center;gap:2.4mm;margin:3.6mm 0 1.6mm;font-size:11pt}
+.aa-p{margin-left:7.4mm}
+.kap[data-num="6"] .li{margin-left:7.6mm}
+.step{margin-left:7.4mm}
+
+/* ---------- cover ---------- */
+.page.cover{background:var(--aa);color:#fff}
+.cover-art{position:absolute;inset:0}
+.cover-art .ring{position:absolute;border-radius:50%;border:2px solid rgba(253,209,148,.35)}
+.cover-art .r1{width:150mm;height:150mm;right:-30mm;top:20mm}
+.cover-art .r2{width:110mm;height:110mm;right:-10mm;top:40mm;border-color:rgba(236,162,4,.45)}
+.cover-art .r3{width:70mm;height:70mm;right:10mm;top:60mm;background:rgba(139,67,3,.55);border-color:transparent}
+.cover-nine{position:absolute;right:31mm;top:68mm;font-size:120pt;font-weight:bold;line-height:1;color:var(--honey)}
+.cover-card{position:absolute;left:12mm;right:12mm;bottom:16mm;background:#fff;color:var(--pt);border-radius:3mm;padding:9mm 10mm}
+.cover-kicker{font-size:9pt;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:var(--w);margin-bottom:3mm}
+.cover-card h1{font-size:24pt;line-height:1.15;margin:0 0 3mm}
+.cover-sub{font-size:11pt;margin:0 0 6mm}
+.cover-meta{display:flex;gap:6mm;font-size:9pt;color:var(--vd);border-top:1px solid var(--wc);padding-top:3mm}
+
+/* ---------- table of contents ---------- */
+.toc{display:flex;flex-direction:column;gap:2.4mm;margin-top:2mm}
+.toc-row{display:flex;align-items:center;gap:3mm;text-decoration:none;color:var(--pt);font-size:11pt;padding:2.4mm 3mm;border:1px solid var(--wc);border-radius:2mm;background:#fff}
+.toc-chip{flex:none;width:24mm;text-align:center;font-size:8pt;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;border-radius:20px;padding:.8mm 0;color:#fff}
+.toc-row.r-auftrag .toc-chip{background:var(--aa)}
+.toc-row.r-wissen .toc-chip{background:var(--w)}
+.toc-row.r-einstieg .toc-chip{background:var(--e);color:var(--pt)}
+.toc-row.r-sicherung .toc-chip{background:var(--es);color:var(--pt)}
+.toc-dots{flex:1;border-bottom:1.2px dotted var(--e);margin:0 1mm;transform:translateY(1mm)}
+.toc-p{font-weight:bold;color:var(--w);min-width:8mm;text-align:right}
+
+/* overflow marker (screen check only) */
+.page[data-over="1"]{outline:3px solid red}
+</style></head>
+<body>
+<div id="out">
+<div class="page cover">
+  <div class="cover-art"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div class="cover-nine">9</div></div>
+  <div class="cover-card">
+    <div class="cover-kicker">Merkmal 9 nach Hilbert Meyer</div>
+    <h1>Modelllektion Transparente Leistungserwartungen</h1>
+    <p class="cover-sub">Planung: Bedingungsanalyse, Sachanalyse, didaktische Analyse, AVIVA-Verlaufsplan und Arbeitsauftrag (45 Minuten)</p>
+    <div class="cover-meta"><span>David Basic</span><span>Stand: 01.12.2026</span></div>
+  </div>
+</div>
+<div class="page toc-page" data-kapnum="0">
+  <div class="band r-nachschlagen"><span class="band-chip">Start</span><span class="band-t">Inhalt</span></div>
+  <div class="body"><div class="toc"><a class="toc-row r-einstieg" href="#kap-1"><span class="toc-chip">Kapitel 1</span><span class="toc-t">Einordnung im EHB-Qualifikationsverfahren</span><span class="toc-dots"></span><span class="toc-p" data-kap="1"></span></a>
+<a class="toc-row r-wissen" href="#kap-2"><span class="toc-chip">Kapitel 2</span><span class="toc-t">Bedingungsanalyse (Kriterium 1)</span><span class="toc-dots"></span><span class="toc-p" data-kap="2"></span></a>
+<a class="toc-row r-wissen" href="#kap-3"><span class="toc-chip">Kapitel 3</span><span class="toc-t">Sachanalyse zu Merkmal 9 (Kriterium 1)</span><span class="toc-dots"></span><span class="toc-p" data-kap="3"></span></a>
+<a class="toc-row r-wissen" href="#kap-4"><span class="toc-chip">Kapitel 4</span><span class="toc-t">Didaktische Analyse und didaktische Reduktion (Kriterium 2)</span><span class="toc-dots"></span><span class="toc-p" data-kap="4"></span></a>
+<a class="toc-row r-auftrag" href="#kap-5"><span class="toc-chip">Kapitel 5</span><span class="toc-t">Verlaufsplanung nach AVIVA (Kriterium 3)</span><span class="toc-dots"></span><span class="toc-p" data-kap="5"></span></a>
+<a class="toc-row r-auftrag" href="#kap-6"><span class="toc-chip">Kapitel 6</span><span class="toc-t">Arbeitsauftrag</span><span class="toc-dots"></span><span class="toc-p" data-kap="6"></span></a>
+<a class="toc-row r-auftrag" href="#kap-7"><span class="toc-chip">Kapitel 7</span><span class="toc-t">Differenzierung, Scaffolding und Streichkaskade</span><span class="toc-dots"></span><span class="toc-p" data-kap="7"></span></a>
+<a class="toc-row r-auftrag" href="#kap-8"><span class="toc-chip">Kapitel 8</span><span class="toc-t">Materialliste und Plan B</span><span class="toc-dots"></span><span class="toc-p" data-kap="8"></span></a>
+<a class="toc-row r-sicherung" href="#kap-9"><span class="toc-chip">Kapitel 9</span><span class="toc-t">Vorbereitung der Reflexion (Kriterium 5)</span><span class="toc-dots"></span><span class="toc-p" data-kap="9"></span></a>
+<a class="toc-row r-sicherung" href="#kap-10"><span class="toc-chip">Kapitel 10</span><span class="toc-t">Stimmigkeitsprüfung</span><span class="toc-dots"></span><span class="toc-p" data-kap="10"></span></a></div></div>
+</div>
+</div>
+<div id="src" hidden>
+<section class="kap" data-num="1" data-role="einstieg" data-quer="0" data-title="Einordnung im EHB-Qualifikationsverfahren">
+<div class="blk p"><p>Die Modelllektion ist Pflichtwahlthema 1 im didaktischen Basismodul A an der Eidgenössischen Hochschule für Berufsbildung (EHB Region Basel). Gemäss Kapitel 7 der Wegleitung zum Qualifikationsverfahren (QV 2025/26) verfolgt sie das Ziel, die eigenen Vorstellungen über Lehren und Lernen bewusst zu machen, in einem ausgewählten Modulthema zur anerkannten Fachperson zu werden, eigene didaktische Lösungen kollegial zu vertreten sowie die Wahrnehmungs- und Reflexionsfähigkeit durch kriteriengeleitete Fremd- und Selbstbeobachtung zu schärfen. Die Durchführung erfolgt im Rahmen der zweitägigen Seminarveranstaltung in einer Kleingruppe und wird durch eine Dozentin oder einen Dozenten des EHB-Regionalteams supervidiert.</p></div>
+<div class="blk p"><p>Das Qualifikationsverfahren des Basismoduls A ist in zwei voneinander getrennte Schienen gegliedert: die unbenoteten Leistungsnachweise mit zusammen dreissig Einzelkriterien und den dreiteiligen, gewichteten Kompetenznachweis (schriftliche Vorbereitung 40 %, praktische Lehrprobe 40 %, mündliches Fachgespräch 20 %). Die Modelllektion ist Leistungsnachweis 5 (LN 5). Für das Bestehen müssen alle fünf Kriterien erfüllt sein (5 Punkte). Es gilt ein Kompensationsverbot: Wer ein Kriterium verfehlt oder formale Vorgaben missachtet, hat den Nachweis nicht bestanden und muss nachbessern.</p></div>
+<div class="blk keep"><p class="cap"><b>Tabelle 1: Bewertungskriterien der Modelllektion gemäss Wegleitung, Kapitel 7</b></p></div>
+<div class="blk table"><table class="tab t1"><thead><tr><th><p><b>Kriterium</b></p></th><th><p><b>Wortlaut</b></p></th><th><p><b>Nachzuweisende Indikatoren und Standards</b></p></th><th><p><b>In dieser Planung</b></p></th></tr></thead><tbody><tr><td><p>Kriterium 1 (1 Punkt)</p></td><td><p>Bedingungs- und Sachanalyse sind beschrieben</p></td><td><p>Vollständige Darstellung der Rahmenbedingungen, der Zielgruppe, der Sachstruktur und der Gegenwarts- und Zukunftsbedeutung</p></td><td><p>Kapitel 2 und 3</p></td></tr><tr><td><p>Kriterium 2 (1 Punkt)</p></td><td><p>Didaktische Analyse ist erstellt und nachvollziehbar</p></td><td><p>Klafki-Prüfung, didaktische Reduktion, operationalisierte Lernziele und theoriebasierte Begründung</p></td><td><p>Kapitel 4</p></td></tr><tr><td><p>Kriterium 3 (1 Punkt)</p></td><td><p>Lektionsplanung ist vollständig und basiert auf didaktischem Modell</p></td><td><p>Rhythmisierte Verlaufsplanung nach dem AVIVA-Modell gemäss dem vorgegebenen EHB-Kursraster</p></td><td><p>Kapitel 5 bis 8</p></td></tr><tr><td><p>Kriterium 4 (1 Punkt)</p></td><td><p>Durchführung (max. 45 Min.) umfasst alle Schritte des didaktischen Modells</p></td><td><p>Unterrichtsführung unter Beachtung von Klassenmanagement, Lernförderung, Aktivierung und Ergebnissicherung</p></td><td><p>Durchführung; vorbereitet in Kapitel 5</p></td></tr><tr><td><p>Kriterium 5 (1 Punkt)</p></td><td><p>Reflexion ist schriftlich ausformuliert</p></td><td><p>Strukturierte Verschriftlichung der Selbstreflexion, Einarbeitung des Gruppenfeedbacks und Formulierung von Entwicklungsschritten</p></td><td><p>nach der Durchführung</p></td></tr></tbody></table></div>
+<div class="blk p"><p>Das EHB-Kompetenzprofil beschreibt professionelles Handeln von Lehrpersonen über 33 Bezugssituationen in zehn Kompetenzbereichen. Die Modelllektion verknüpft folgende prioritären Bereiche:</p></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Bereich B (Ausbildung vorbereiten, Bezugssituationen B1 bis B6):</b> Durchdringung der Sachstruktur, didaktische Reduktion, Operationalisierung nach Bloom sowie differenzierte Arbeitsaufträge und rhythmisierte Verlaufspläne.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Bereich C (Ausbildung durchführen, Bezugssituationen C1 bis C8):</b> zielgruppengerechte Einführung, kognitiv aktivierende Phasengestaltung, Gesprächsführung und ein greifbares, überprüfbares Lernprodukt.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Bereich E (Mit den Lernenden umgehen, Bezugssituationen E1 und E2):</b> tragfähiges pädagogisches Arbeitsbündnis, präventive Klassenführung und ein angstfreies, lernförderliches Klima.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Bereich F (Begleiten):</b> formatives Feedback geben und differenzierende Lernunterstützung bieten.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Bereich G (Lernergebnisse beurteilen, Bezugssituationen G3 bis G6):</b> Trennung zwischen formativen Rückmeldungen und summativen Prüfungen, Transparenz über Bewertungsstandards, Kriteriumsorientierung.</div></div></div>
+<div class="blk p"><p>Dazu kommt der komplementäre <b>Bereich H (Ausbildungseinheiten auswerten, Bezugssituationen H1 bis H3):</b> kriteriengeleitete Selbstevaluation und kollegiale Reflexion im Anschluss an die Sequenz.</p></div>
+<div class="blk p"><p>Die Modelllektion bereitet zugleich auf die qualifizierende Lehrprobe im eigenen Regelunterricht vor. Dort entspricht die transparente Gestaltung der Leistungserwartungen den Lehrprobenindikatoren 05 («Informationen zu Lernzielen und Unterrichtsablauf schaffen Orientierung») und 07 («Bezug der Arbeiten, Übungen und Lernkontrollen auf zu erwerbende Kompetenzen, Lernziele oder Erfolgskriterien»). Für die Höchststufe 4 («Exzellent») verlangt das Auslegungsraster, dass die Lernziele im Unterrichtsverlauf situativ wieder aufgegriffen werden und die Erfolgskriterien den Lernenden vorab bekannt sind.</p></div>
+</section><section class="kap" data-num="2" data-role="wissen" data-quer="0" data-title="Bedingungsanalyse (Kriterium 1)">
+<div class="blk p"><p>Die Bedingungsanalyse klärt im Sinne des allgemeinen didaktischen Vierschritts nach Zumsteg et al. (Klären, Entscheiden, Gestalten, Evaluieren) die Voraussetzungen vor jeder didaktischen Weichenstellung. Die Lerngruppe der Seminarveranstaltung unterscheidet sich in ihren institutionellen und psychosozialen Merkmalen grundlegend von einer gewöhnlichen Berufsfachschulklasse.</p></div>
+<div class="blk keep"><h2>2.1 Institutionelle, räumliche und zeitliche Rahmenbedingungen</h2></div>
+<div class="blk p"><p>Die Lektion findet in den Seminarräumen der EHB Region Basel statt. Es steht ein Zeitfenster von <b>genau 45 Minuten</b> zur Verfügung. Die Wegleitung setzt eine strikte Obergrenze: Ein Überziehen ist unzulässig und führt zum Punktabzug bei Kriterium 4. Unmittelbar vor Beginn ist eine Rüstzeit von zehn Minuten zum Einrichten von Raum, Medien und Materialien vorgesehen.</p></div>
+<div class="blk p"><p>Flexible Tische und Stühle werden in einer offenen U-Form mit freiem Blick auf Projektionswand und Wandtafel angeordnet. Zur Verfügung stehen Beamer, Visualizer (Dokumentenkamera), Wandtafel und mobile Flipcharts.</p></div>
+<div class="blk keep"><h2>2.2 Soziografische und personale Voraussetzungen der Seminargruppe</h2></div>
+<div class="blk p"><p>Die Kursgruppe Region Basel umfasst 8 Studierende. Die Modelllektion findet in einer Kleingruppe von <b>fünf bis sechs Mitstudierenden</b> des Basismoduls A statt, zusammen mit der zuständigen Dozentin oder dem Dozenten des EHB-Regionalteams. Die Mitstudierenden unterrichten an verschiedenen Berufsfachschulen oder Höheren Fachschulen (ZBKU/ZHF) in Fächern wie Gesundheit und Soziales (FaBe), gewerblich-industriellen Berufen, Technik oder Wirtschaft. Die Heterogenitätsforschung an Berufsfachschulen (Berger und Pfiffner 2018) nennt sieben Bereiche in dieser Rangfolge: 1 Lernverhalten und Motivation, 2 Sprachfähigkeit, 3 Sozialverhalten, 4 kognitive Leistungsfähigkeit, 5 Vorwissen, 6 soziokultureller Hintergrund, 7 Migrationshintergrund. Für die Seminargruppe sind die Bereiche 1, 2 und 5 massgebend:</p></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Lernverhalten und Motivation (Rang 1 der Heterogenitätsstudie):</b> Die Motivation ist sehr hoch. Die Teilnehmenden investieren erhebliche persönliche Ressourcen in ihre pädagogische Zusatzausbildung und begegnen didaktischen Fragen mit hoher Leistungsbereitschaft.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Sprachfähigkeit (Rang 2):</b> Alle Teilnehmenden verfügen über ein muttersprachliches oder verhandlungssicheres Sprachniveau (C1/C2). Die im Regelunterricht verbreiteten Sprachbarrieren entfallen im Seminarsetting.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Fachliches Vorwissen und didaktische Vorerfahrung (Rang 5):</b> Das Vorwissen ist asymmetrisch. Alle Teilnehmenden sind ausgewiesene Fachleute in ihren Berufsfeldern, ihre didaktisch-pädagogischen Vorkenntnisse unterscheiden sich aber erheblich: Einige haben mehrjährige Unterrichtspraxis, andere stehen am Beginn ihrer Lehrtätigkeit. Den Zehnerkatalog von Hilbert Meyer haben alle im Modul A einführend kennengelernt; die Tiefenstruktur von Merkmal 9 und seine empirische Fundierung sind jedoch nur bruchstückhaft bekannt und von Alltagstheorien überlagert.</div></div></div>
+<div class="blk keep"><h2>2.3 Typische Fehlkonzepte und subjektive Theorien zum Prüfen</h2></div>
+<div class="blk p"><p>Bei vielen Lehrpersonen dominieren vor der Ausbildung und in den ersten Berufsjahren tradierte Alltagsvorstellungen über schulische Leistung, wie sie in den Fallstudien des EHB-Referenzbuchs (Kapitel 11) dokumentiert sind:</p></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Noten als Erziehungs- und Disziplinierungsinstrument:</b> die Annahme, unentschuldigte Absenzen, Unaufmerksamkeit oder Störungen könnten über Notenstrafen sanktioniert werden (etwa der Fall der Schülerin, die wegen unentschuldigter Absenz pauschal mit Note 1 bewertet wird).</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Normalverteilungs-Mythos:</b> der Glaube, eine seriöse Prüfung müsse eine Gauss’sche Kurve mit mehreren ungenügenden Noten abbilden, da das Fehlen von Misserfolgen für mangelndes Niveau spreche.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Verwechslung von Lern- und Prüfphasen:</b> die Praxis, Aufgaben im Unterricht spontan und unangekündigt als Leistungsmessung heranzuziehen, wodurch ein Klima permanenter Bedrohung entsteht.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Pauschalbeurteilungen bei Gruppenarbeiten:</b> identische Noten für alle Gruppenmitglieder ohne dokumentierte individuelle Leistungserfassung.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Subjektive Kriterienfestlegung:</b> die nachträgliche Verschiebung von Notensockelwerten nach der Korrektur, um unpassende Notendurchschnitte zu glätten.</div></div></div>
+<div class="blk keep"><h2>2.4 Planungsfolgen für die Modelllektion</h2></div>
+<div class="blk p"><p>Gemäss der Planungslogik der BKU-Unterrichtskonzeption wird aus jedem Befund der Bedingungsanalyse eine konkrete didaktische Massnahme abgeleitet:</p></div>
+<div class="blk keep"><p class="cap"><b>Tabelle 2: Befunde und Planungsfolgen</b></p></div>
+<div class="blk table"><table class="tab t2"><thead><tr><th><p><b>Befund zur Seminargruppe</b></p></th><th><p><b>Methodisch-didaktische Konsequenz in der Modelllektion</b></p></th></tr></thead><tbody><tr><td><p><b>Erwachsene Fachkolleginnen und Fachkollegen auf Augenhöhe</b></p></td><td><p>Verzicht auf schulmeisterliche Belehrung; dialogische Führung im Modus des kollegialen Austauschs; Ansprache als reflektierende Praktikerinnen und Praktiker.</p></td></tr><tr><td><p><b>Heterogene Vorerfahrungen zu Merkmal 9</b></p></td><td><p>Niedrigschwelliger Einstieg über einen Praxisfall und Think-Pair-Share, damit das Vorwissen angstfrei aktiviert wird.</p></td></tr><tr><td><p><b>Verbreitete Fehlkonzepte zu Noten und Druck</b></p></td><td><p>Ausdrückliche Ansage, dass in der Lektion nichts bewertet wird, und Deklaration einer zensierungsfreien Zone für die Arbeitsphase; Verdeutlichung des Grundsatzes von Richard Ryan: «Control breeds pressure, pressure breeds backfire».</p></td></tr><tr><td><p><b>Bedürfnis nach handlungswirksamem Praxisnutzen</b></p></td><td><p>Keine reine Theorievorlesung; Erarbeitung eines konkreten, praxistauglichen Lernprodukts (Deskriptoren- und Optimierungsraster), das direkt in den eigenen Unterricht übertragen werden kann.</p></td></tr><tr><td><p><b>Strikte 45-Minuten-Zeitgrenze</b></p></td><td><p>Konsequente didaktische Reduktion; straffe Taktung; vorbereitete, visualisierte Lerngerüste (Scaffolding) gegen Leerlauf; Zeitreserve von 20 % (Kapitel 5.1) und Streichkaskade (Kapitel 7.2).</p></td></tr></tbody></table></div>
+</section><section class="kap" data-num="3" data-role="wissen" data-quer="0" data-title="Sachanalyse zu Merkmal 9 (Kriterium 1)">
+<div class="blk p"><p>Die Sachanalyse dient der fachwissenschaftlichen Durchdringung des Lerngegenstands. Sie strukturiert die theoretischen Konzepte, klärt Definitionen und belegt die empirische Befundlage.</p></div>
+<div class="blk keep"><h2>3.1 Pädagogischer Leistungsbegriff und Bringschuld der Schule</h2></div>
+<div class="blk p"><p>Schulische Leistung unterscheidet sich grundsätzlich von Leistungsbilanzen in Wirtschaftsbetrieben. Wie Furck (1971) und Klafki (1985) begründet haben, verlangt professioneller Unterricht einen <b>pädagogischen Leistungsbegriff</b>. Dieser beurteilt nicht isoliert das Endprodukt, sondern bezieht den individuellen Lern- und Problemlöseprozess mit ein.</p></div>
+<div class="blk p"><p>Daraus folgt eine <b>Bringschuld der Schule</b>: Sie hat die Pflicht, Lerngelegenheiten (<i>learning opportunities</i> nach Seidel und Krapp 2014) so zu arrangieren, dass alle Lernenden eine reale Chance erhalten, die geforderten Kompetenzen aufzubauen. Erst wenn die Schule ihre Bringschuld durch transparente Kriterien, Hilfestellungen und Feedback eingelöst hat, darf sie Leistungen verbindlich einfordern. Im Prüfungsrecht spiegelt sich dies im Gütekriterium der Chancengerechtigkeit: «Geprüft werden darf nur, was zuvor gelernt werden konnte», und es gilt die Maxime «Wer lehrt, der prüft».</p></div>
+<div class="blk p"><p>Nach Hilbert Meyer (2024, S. 145–146) müssen realistische Leistungserwartungen vier Ansprüchen genügen, zwischen denen im Unterricht eine Passung (Helmke 2022) hergestellt werden muss:</p></div>
+<div class="blk p"><div class="num"><span class="nr">1</span><div><i>Curriculare Fundierung:</i> Ableitung aus Bildungsplänen, Bildungsverordnungen und Bildungsstandards unter Beachtung der realen Lernausgangslage.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">2</span><div><i>Sachanspruch:</i> Wahrung der fachlichen Mindeststandards des Gegenstands (fachliche Richtigkeit).</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">3</span><div><i>Zone der nächsten Entwicklung (Wygotski):</i> offene Zielformulierung mit Spielraum für individuelle Progression statt mechanischer Überreglementierung.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">4</span><div><i>Pädagogische Lerngelegenheiten:</i> methodische Arrangements, die Über- und Unterforderung vermeiden.</div></div></div>
+<div class="blk keep"><h2>3.2 Psychologische Funktion: Stärkung der Leistungsbereitschaft</h2></div>
+<div class="blk p"><p>Die Funktion von Merkmal 9 im Zehnerkatalog ist die <b>Stärkung der Leistungsbereitschaft</b>. Leistungsbereitschaft speist sich zu einem grossen Teil aus dem fachbezogenen Selbstkonzept (bei Moschner und Dickhäuser 2018 «akademisches Selbstkonzept»): Traue ich mir zu, in diesem Fach erfolgreich zu handeln? Dieses Selbstkonzept wächst durch wiederholte Selbstwirksamkeitserfahrungen und setzt ein stabiles pädagogisches Arbeitsbündnis sowie gegenseitigen Respekt voraus (Merkmal 3: Lernförderliches Klima).</p></div>
+<div class="blk keep"><h2>3.3 Arbeitsdefinition von Merkmal 9</h2></div>
+<div class="blk p"><p>Hilbert Meyer (2024, S. 146) formuliert die Arbeitsdefinition so:</p></div>
+<div class="blk p"><blockquote><i>«Leistungserwartungen sind transparent, wenn sie im Dialog mit den Lernenden verständlich und nachvollziehbar erläutert werden, wenn dort, wo es möglich ist, vorgemacht wird, welche Leistung zu erbringen ist, wenn die Lerngerüste, Leistungskontrollen und Prüfungsformate offengelegt werden und wenn die Lernenden während der Unterrichtsarbeit Rückmeldungen zum Lernfortschritt erhalten.»</i></blockquote></div>
+<div class="blk p"><p>Die Definition betrifft nur die Frage, wie Transparenz im Unterricht hergestellt und gesichert wird, nicht die planerische Vorfrage, wie die Lehrperson zu realistischen Erwartungen kommt.</p></div>
+<div class="blk keep"><h2>3.4 Die vier Teilmerkmale und die Befundlage</h2></div>
+<div class="blk p"><p>Die Umsetzung von Merkmal 9 verlangt das Zusammenspiel von vier Handlungsebenen, die den Weg von der Aufgabenstellung bis zur kriteriengeleiteten Rückmeldung abbilden:</p></div>
+<div class="blk keep"><p class="cap"><b>Tabelle 3: Die vier Teilmerkmale von Merkmal 9</b></p></div>
+<div class="blk table"><table class="tab t3"><thead><tr><th><p><b>Teilmerkmal nach Meyer (2024)</b></p></th><th><p><b>Didaktischer Kern und Handlungsform</b></p></th><th><p><b>Befunde</b></p></th></tr></thead><tbody><tr><td><p><b>Teilmerkmal 1: Erläutern, welche Aufgabe bewältigt werden soll (S. 148)</b></p></td><td><p>Verständliches Übersetzen curricularer Vorgaben; Erläuterung der Aufgabenstellung im Dialog; gemeinsame Zielvereinbarung.</p></td><td><p>Herausfordernde Ziele: d = 0,60 (Hattie 2024); Selbsteinschätzung: d = 0,96.</p></td></tr><tr><td><p><b>Teilmerkmal 2: Zeigen, wie die Leistung erbracht werden kann (S. 148–149)</b></p></td><td><p>Vorführen als Ur-Geste der Didaktik (Aebli 1983; Prange 2005); Modelllernen (Bandura 1979); cognitive apprenticeship mit lautem Denken und Scaffolding.</p></td><td><p>Vormachen kognitiver Strategien entlastet das Arbeitsgedächtnis; Scaffolding sichert Anschlusslernen.</p></td></tr><tr><td><p><b>Teilmerkmal 3: Offenlegen, welcher Beurteilungsmassstab gilt (S. 149–150)</b></p></td><td><p>Standards und Beurteilungsmassstäbe vorab bekanntgeben; kriterienbasierte Deskriptorenraster; Bezugsnormen deklarieren.</p></td><td><p>Bindet Noten an Kriterien statt an den Gesamteindruck; reduziert Beurteilungsfehler nach Ingenkamp und Sacher.</p></td></tr><tr><td><p><b>Teilmerkmal 4: Rückmelden während der Unterrichtsarbeit (S. 150)</b></p></td><td><p>Prozessbegleitendes formatives Assessment; zensierungsfreie Zeiten (Jürgens und Sacher 2008); Fehler als Lernchancen analysieren.</p></td><td><p>Formative Rückmeldung: d = 0,41 bis 1,01; Vermeidung von Kontrolldruck nach Ryan (2005).</p></td></tr></tbody></table></div>
+<div class="blk p"><p>Die Wirksamkeit von Leistungserwartungen wird durch klassische Experimente und Metaanalysen belegt:</p></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Pygmalion-Effekt (Rosenthal und Jacobson 1971):</b> Die positive Leistungserwartung der Lehrperson führt über unbewusste Verhaltensänderungen zu realem Lernzuwachs bei den Lernenden.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Leistungseinschätzung durch die Lehrperson:</b> Nach Hattie erzielt die Einschätzung des Leistungsniveaus durch die Lehrperson die höchste gemessene Effektstärke: bei hoher Erwartung d = 0,50 bis 1,44, bei niedriger Erwartung d = −0,03 bis 0,20 (Hattie 2024, S. 180).</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Selbsteinschätzung der Lernenden:</b> Korrektes Einschätzen des eigenen Leistungsniveaus hängt mit d = 0,96 mit dem Lernerfolg zusammen (ebd., S. 68).</div></div></div>
+<div class="blk keep"><h2>3.5 Die 14 Indikatoren von Merkmal 9 (Meyer 2024, S. 151)</h2></div>
+<div class="blk p"><p>Die Indikatoren sind eine Beobachtungs- und Reflexionshilfe für den hermeneutischen Dreischritt, keine Checkliste zum Abhaken:</p></div>
+<div class="blk p"><div class="num"><span class="nr">1</span><div>Die Lehrperson bespricht ihre Leistungserwartungen anhand der real gestellten Aufgaben.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">2</span><div>Die Lernenden haben die Aufgabenstellung verstanden und fragen bei Unklarheiten nach.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">3</span><div>Die Lernenden werden über den Schwierigkeitsgrad der Aufgaben informiert.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">4</span><div>Die Lehrperson stellt klar, ob alle dasselbe Lernpensum bearbeiten oder ob differenziert wird.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">5</span><div>Die Lehrperson kümmert sich darum, dass auch Leistungsschwächere verstehen, was sie leisten sollen.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">6</span><div>Die Lernmaterialien enthalten Hinweise auf den Schwierigkeitsgrad.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">7</span><div>Die Lehrperson macht deutlich, wann «nur» gelernt wird (Fehler produktiv) und wann eine notenrelevante Überprüfung stattfindet.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">8</span><div>Verschiedene Formen der Leistungsüberprüfung werden auf Basis der drei Bezugsnormen eingesetzt.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">9</span><div>Die Lehrperson erläutert, welche Prüfungsform für welchen Zweck taugt.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">10</span><div>Formative Leistungsrückmeldungen erfolgen zügig, prozessnah und differenziert.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">11</span><div>Schülerfeedback zu individuellen Lernschwierigkeiten wird zur Unterrichtssteuerung genutzt.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">12</span><div>Die Lernenden können ihr eigenes Leistungsvermögen kriteriengeleitet und realistisch einschätzen.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">13</span><div>Die Lernenden bringen eigene Vorschläge zur Leistungskontrolle ein (z. B. Planungsgespräche, Lernlandkarten, Portfolios).</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">14</span><div>Die Lernenden formulieren Erwartungen an sich selbst und an die Gruppe und richten begründete Erwartungen an die Unterrichtsgestaltung der Lehrperson.</div></div></div>
+<div class="blk keep"><h2>3.6 Der Bezugsnormen-Konflikt und seine Schlichtung (E-183 und E-191)</h2></div>
+<div class="blk p"><p>Zwischen Hilbert Meyers allgemeindidaktischer Position und dem schweizerischen Berufsbildungsrecht besteht ein Spannungsfeld:</p></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><i>Meyers Position (S. 150, 153–154):</i> Da sich die drei Bezugsnormen (sozial, kriterial, individuell) strukturell widersprechen, muss die Lehrperson zwischen ihnen abwechseln. Insbesondere die individuelle Norm soll genutzt werden, um Leistungsschwächeren Erfolgserlebnisse zu verschaffen.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><i>Berufsbildungsrechtliche Norm an Berufsfachschulen:</i> Erfahrungsnoten und Qualifikationsverfahren sind summativ und berechtigen zu staatlichen Bildungsabschlüssen. Die soziale Bezugsnorm (Vergleich mit dem Klassendurchschnitt) erzeugt Referenzgruppenfehler und beschädigt das Lernklima. Die individuelle Bezugsnorm (Vergleich mit dem früheren Leistungsstand) ist für summative Noten rechtlich unzulässig (Lehren und Lernen, S. 153). Die Notenberechnung folgt der linearen Formel: Note = erreichte Punkte : Maximalpunktzahl × 5 + 1.</div></div></div>
+<div class="blk keep"><h3><b>Schlichtung (Entscheid E-191 im Anschluss an E-183):</b></h3></div>
+<div class="blk p"><div class="num"><span class="nr">1</span><div><b>Summative Leistungsbeurteilungen und Noten</b> erfolgen im Berufskundeunterricht <b>ausnahmslos kriterial</b>, gebunden an die Leistungsziele des nationalen Bildungsplans. Die Kriterien und der Notensockelwert (in der Regel ca. 60 % für Note 4,0) stehen vorab fest; eine nachträgliche Sockelverschiebung ist unzulässig.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">2</span><div>Meyers Forderung nach dem <b>Abwechseln der drei Bezugsnormen gilt für unbenotete, formative Rückmeldungen</b> während der Lern- und Übungsphase. Hier spiegelt die Lehrperson den individuellen Lernzuwachs (individuelle Norm), zeigt den Abstand zum Regelstandard (kriteriale Norm) und verortet die Leistung der ganzen Klasse (soziale Norm).</div></div></div>
+<div class="blk keep"><h2>3.7 Gegenwarts- und Zukunftsbedeutung</h2></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Gegenwartsbedeutung für die Mitstudierenden:</b> Die bewusste Trennung von Lern- und Prüfzeiten und die Vorab-Offenlegung von Kriterien entlasten den eigenen Unterricht sofort von Disziplinierungskonflikten und Prüfungsangst und professionalisieren das eigene Feedbackhandeln.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Zukunftsbedeutung für die Berufslaufbahn:</b> Merkmal 9 ist eine Schlüsselkompetenz für die eigene EHB-Lehrprobe (Stufe 4 bei den Indikatoren 05 und 07). Langfristig unterstützt es den Wandel der Prüfungskultur an den Berufsfachschulen hin zu einer 4K-Prüfungskultur (Haverkamp 2023) mit offenen, kompetenzorientierten Aufgabenformaten.</div></div></div>
+<div class="blk keep"><h2>3.8 Bezugsrahmen: Angebot und Nutzung, Sicht- und Tiefenstruktur</h2></div>
+<div class="blk p"><p>In Anlehnung an Fend und Helmke wird Unterricht als ein von der Lehrperson professionell arrangiertes <b>didaktisches Angebot</b> verstanden. Ob es zu Kompetenzerwerb führt, entscheidet sich in der <b>Nutzung</b> durch die Lernenden. Die Unterrichtsforschung beziffert die Anteile am Lernerfolg mit rund 50 % für die individuellen Lernvoraussetzungen, rund 25 % für das Handeln der Lehrperson und rund 25 % für Kontextfaktoren. Merkmal 9 setzt beim Angebot an: Transparente Erwartungen schaffen Lerngelegenheiten, die die Lernenden selbstständig nutzen können.</p></div>
+<div class="blk p"><p>Für Beobachtung und Reflexion wird zwischen <b>Sichtstrukturen</b> (Raumregie, Sozialformen, Medien, Zeitmanagement, Sprechanteile) und <b>Tiefenstrukturen</b> (kognitive Aktivierung, Passung, Arbeitsbündnis, inhaltliche Klarheit) unterschieden. Daraus folgt der hermeneutische Dreischritt: phänomenologisch beschreiben, theoriegeleitet interpretieren, kriteriengeleitet beurteilen. Die Indikatoren von Merkmal 9 (Kapitel 3.5) sind Hilfen für diesen Dreischritt.</p></div>
+</section><section class="kap" data-num="4" data-role="wissen" data-quer="0" data-title="Didaktische Analyse und didaktische Reduktion (Kriterium 2)">
+<div class="blk p"><p>Die didaktische Analyse übersetzt den Gegenstand in das konkrete Unterrichtssetting. Sie begründet die inhaltlichen Auslassungen, legt die Lernziele fest und begründet die methodischen Entscheidungen.</p></div>
+<div class="blk keep"><h2>4.1 Die fünf Grundfragen nach Klafki (1958/1963)</h2></div>
+<div class="blk p"><p>In Übereinstimmung mit der BKU-Konzeption (Fassung 4, Schritt 8) folgt die Analyse der Originalreihenfolge von Wolfgang Klafki:</p></div>
+<div class="blk p"><div class="num"><span class="nr">1</span><div><i>Exemplarische Bedeutung:</i> Am Beispiel von Merkmal 9 wird das Grundprinzip aller zehn Qualitätsmerkmale sichtbar: Unterrichtsqualität liegt in der <b>Tiefenstruktur</b> (Passung, kognitive Aktivierung, Arbeitsbündnis) und lässt sich nicht durch mechanische Sichtstrukturen ersetzen.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">2</span><div><i>Gegenwartsbedeutung:</i> Die Mitstudierenden erleben in ihren eigenen Klassen Leistungsdruck, Demotivation und unklare Schülerergebnisse. Die Klärung von Merkmal 9 beantwortet ein drängendes Alltagsproblem.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">3</span><div><i>Zukunftsbedeutung:</i> Valide Kriterienraster bilden das Fundament für die Diplom- und Zertifikatsqualifikation am EHB und schützen künftige Notenentscheide vor Rekursen.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">4</span><div><i>Struktur des Inhalts:</i> Die Sachstruktur verbindet die Grundhaltung (pädagogischer Leistungsbegriff) mit vier instrumentellen Teilmerkmalen und löst den Normenkonflikt über die Schlichtung E-191 auf.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">5</span><div><i>Zugänglichkeit:</i> Der Zugang erfolgt über den «pädagogischen Doppeldecker»: Die Teilnehmenden analysieren Leistungserwartungen nicht abstrakt, sondern erleben ihre transparente Etablierung unmittelbar in der Lektionsführung (Kapitel 4.4).</div></div></div>
+<div class="blk keep"><h2>4.2 Didaktische Reduktion auf 45 Minuten</h2></div>
+<div class="blk p"><p>Merkmal 9 umfasst im Volltext mehrere Fachkapitel, vierzehn Indikatoren und testtheoretische Gütekriterien. Für 45 Minuten ist eine konsequente Reduktion nach Lehner (2020) und den Vier Blickwinkeln nach Meyer nötig.</p></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Horizontale Reduktion (Stoffbreite):</b> Das Thema wird auf das Kernprinzip der Transparenz und die zwei wirksamsten Hebel zugeschnitten: das Vormachen (cognitive apprenticeship, Teilmerkmal 2) und die Vorab-Offenlegung von Kriterienrastern (Teilmerkmal 3).</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Vertikale Reduktion (Abstraktionsgrad):</b> Auf testtheoretische Formeln zu Trennschärfe oder Reliabilität wird verzichtet. Der Fokus liegt auf der handlungswirksamen Unterscheidung zwischen formativen Rückmeldungen (drei Normen) und summativen Prüfungen (kriteriale Norm nach E-191).</div></div></div>
+<div class="blk keep"><p class="cap"><b>Tabelle 4: Didaktische Reduktion</b></p></div>
+<div class="blk table"><table class="tab t4"><thead><tr><th><p><b>Was wird behandelt?</b></p></th><th><p><b>Was entfällt (begründet)?</b></p></th></tr></thead><tbody><tr><td><p>Die vier Teilmerkmale nach Meyer (Erläutern, Zeigen, Offenlegen, Rückmelden).</p></td><td><p>Historische Herleitung von Furck (1971) und Klafki (1985); sie wird nur als Quellenverweis genannt.</p></td></tr><tr><td><p>Die pädagogische Bringschuld der Schule und zensierungsfreie Zonen.</p></td><td><p>Detaillierte Notenberechnungsformeln und Sockelwertkurven.</p></td></tr><tr><td><p>Der Bezugsnormen-Konflikt und seine Schlichtung gemäss Entscheid E-191.</p></td><td><p>Analyse juristischer Rekursverfahren.</p></td></tr><tr><td><p>Die Arbeit mit einem Deskriptoren- und Optimierungsraster an einem Praxisfall.</p></td><td><p>Die Textanalyse aller 14 Einzelindikatoren; sie liegen dem Handout bei.</p></td></tr><tr><td><p>Das Modell der cognitive apprenticeship (Modellieren, Scaffolding, Artikulieren, Fading).</p></td><td><p>Alternative Prüfungsformen wie Portfolios oder Lerntagebücher.</p></td></tr></tbody></table></div>
+<div class="blk p"><p>Gegen Zeitdruck sichern eine unverplante Reserve von 20 % (Kapitel 5.1) und die Streichkaskade in Kapitel 7.2 die Lektion ab. Sie schützt die Auswertung mit der Leitfragen-Klammer in voller Länge.</p></div>
+<div class="blk keep"><h2>4.3 Operationalisierte Lernziele und FERTIG-Kriterien</h2></div>
+<div class="blk p"><p>Die Lernziele erfüllen die Qualitätskriterien nach <i>Lehren kompakt 1</i> (positiv, konkret, überprüfbar, Endverhalten mit Bedingungen und Massstab). Die Teilnehmenden können ...</p></div>
+<div class="blk keep"><p class="cap"><b>Tabelle 5: Feinziele</b></p></div>
+<div class="blk table"><table class="tab t5"><thead><tr><th><p><b>Feinziel</b></p></th><th><p><b>Formulierung</b></p></th></tr></thead><tbody><tr><td><p><b>Feinziel 1</b></p><p><span class="kchip">K2</span> <span class="kname">Verstehen</span></p></td><td><p>... die vier Teilmerkmale von Merkmal 9 nach Hilbert Meyer anhand einer grafischen Strukturskizze (Begleitblatt «Merkmal 9 im Überblick») mit eigenen Worten erläutern und begründen, weshalb die Deklaration «zensierungsfreier Zonen» die Leistungsbereitschaft stärkt.</p></td></tr><tr><td><p><b>Feinziel 2</b></p><p><span class="kchip">K3</span> <span class="kname">Anwenden</span></p></td><td><p>... für eine vorgegebene Prüfungssituation aus dem Berufskundeunterricht in Partnerarbeit die Defizite bezüglich der vier Teilmerkmale bestimmen und im Deskriptoren- und Optimierungsraster für mindestens zwei Teilmerkmale je eine konkrete, umsetzbare Optimierungsmassnahme festhalten.</p></td></tr><tr><td><p><b>Feinziel 3</b></p><p><span class="kchip">K4</span> <span class="kname">Analysieren</span></p></td><td><p>... den Praxisfall hinsichtlich der angewendeten Bezugsnorm analysieren und begründen, ob die Notengebung der Schlichtung nach Entscheid E-191 entspricht (summativ kriterial, formativ alle drei Normen).</p></td></tr></tbody></table></div>
+<div class="blk p"><p>Die Feinziele werden zu Beginn der Lektion als <b>FERTIG-Kriterien</b> auf der Folie gezeigt. Sie beschreiben die gute Lösung, nicht die Tätigkeit, und dienen am Schluss der Selbsteinschätzung:</p></div>
+<div class="blk p"><div class="li fertig"><span class="dot"></span><div>FERTIG 1 (zu Feinziel 1): Ich kann die vier Teilmerkmale mit eigenen Worten erläutern und begründen, warum eine zensierungsfreie Zone die Leistungsbereitschaft stärkt.</div></div></div>
+<div class="blk p"><div class="li fertig"><span class="dot"></span><div>FERTIG 2 (zu Feinziel 2): Unser Raster enthält für mindestens zwei Teilmerkmale je eine konkrete Massnahme, die die Lehrperson vor oder während der Aufgabe umsetzen kann.</div></div></div>
+<div class="blk p"><div class="li fertig"><span class="dot"></span><div>FERTIG 3 (zu Feinziel 3): Ich kann am Fall begründen, welche Bezugsnorm für eine Note gilt und welche nur für formative Rückmeldungen.</div></div></div>
+<div class="blk p"><p>Jedes Feinziel hat eine eigene Phase der Erarbeitung, der Anwendung und der Überprüfung, dazu einen Indikator für die Zielerreichung und eine Handlungsalternative für den Fall, dass das Ziel verfehlt wird (Schritt 18 der BKU-Konzeption):</p></div>
+<div class="blk keep"><p class="cap"><b>Tabelle 6: Feinziele, Phasen, Indikatoren und Handlungsalternativen</b></p></div>
+<div class="blk table"><table class="tab t6"><thead><tr><th><p><b>Feinziel</b></p></th><th><p><b>Erarbeitung</b></p></th><th><p><b>Anwendung</b></p></th><th><p><b>Überprüfung und Indikator</b></p></th><th><p><b>Handlungsalternative</b></p></th></tr></thead><tbody><tr><td><p><b>Feinziel 1 (K2)</b></p></td><td><p>Input mit Begleitblatt als Strukturskizze (Min. 07–11)</p></td><td><p>Tandemarbeit, Schritt 2: Analyse entlang der vier Teilmerkmale (Min. 16–28)</p></td><td><p>Runde 2 (Min. 31–33): Die Tandems verwenden die vier Teilmerkmale als Fachbegriffe. Ampel zu FERTIG 1.</p></td><td><p>Die Lehrperson zieht das Begleitblatt heran und erläutert das fehlende Teilmerkmal am Fall.</p></td></tr><tr><td><p><b>Feinziel 2 (K3)</b></p></td><td><p>Vorführen mit lautem Denken am Raster (Min. 12–15)</p></td><td><p>Tandemarbeit, Schritte 3 und 4: Massnahmen im Raster (Min. 16–28)</p></td><td><p>Peer-Check (Min. 28–31) und Runde 2: Das Raster enthält für mindestens zwei Teilmerkmale je eine umsetzbare Massnahme. Ampel zu FERTIG 2.</p></td><td><p>Während der Tandemarbeit: Hinweis auf die Hilfekarten 1 und 3. In Runde 2: Rückgriff auf den vorgeführten Rastereintrag.</p></td></tr><tr><td><p><b>Feinziel 3 (K4)</b></p></td><td><p>Input Teil 3 (E-191) und Murmelpause zu den Bezugsnormen (Min. 09–12)</p></td><td><p>Tandemarbeit, Schritt 2 bei Teilmerkmal 3, mit Hilfekarte 2 (Min. 16–28)</p></td><td><p>Runde 2: Die Tandems benennen die Bezugsnorm im Fall und begründen, welche Norm für eine Note gilt. Ampel zu FERTIG 3.</p></td><td><p>Die Lehrperson bietet Hilfekarte 2 gezielt an und stellt in Runde 2 die Schlichtung E-191 dem Fall gegenüber.</p></td></tr></tbody></table></div>
+<div class="blk p"><p><b>Lernzielkette.</b> Die drei Feinziele folgen der Taxonomie-Progression der BKU-Konzeption (Schritt 5, Entscheid E-024): K2 vorne, K3 beim Handeln, K4 als Synthese. Feinziel 1 und Feinziel 2 sind als Kette verbunden, denn die Massnahmen im Raster setzen die vier Teilmerkmale voraus. Feinziel 3 schliesst als Kette an Teilmerkmal 3 an und wird in Runde 2 zur Synthese geführt. Die Leitfragen-Klammer verbindet als Klammer den Einstieg mit der Auswertung und hält alle drei Feinziele zusammen.</p></div>
+<div class="blk p"><p><b>Erwartungshorizont je Feinziel.</b> Gegen diesen Erwartungshorizont spiegelt die Lehrperson die Antworten in Runde 2 (Entscheid E-024). Vor der Erarbeitung offengelegt sind die FERTIG-Kriterien; der Erwartungshorizont wird in Runde 2 projiziert.</p></div>
+<div class="blk keep"><p class="cap"><b>Tabelle 7: Erwartungshorizont für Runde 2</b></p></div>
+<div class="blk table"><table class="tab t7"><thead><tr><th><p><b>Feinziel</b></p></th><th><p><b>Erwartete Antworten</b></p></th></tr></thead><tbody><tr><td><p><b>Feinziel 1</b></p></td><td><p>Die vier Teilmerkmale Erläutern, Zeigen, Offenlegen und Rückmelden werden mit eigenen Worten umschrieben. Begründung der zensierungsfreien Zone: Fehler dürfen produktiv genutzt werden, Kontrolldruck wird vermieden («Control breeds pressure, pressure breeds backfire»), das stärkt die Leistungsbereitschaft.</p></td></tr><tr><td><p><b>Feinziel 2</b></p></td><td><p>Mögliche Massnahmen: Aufgabe und Ziel im Dialog erläutern (Teilmerkmal 1); eine Leistung vorführen und dabei laut denken (Teilmerkmal 2); Kriterien, Raster und Notensockel vorab bekanntgeben (Teilmerkmal 3); Übungsphasen als zensierungsfrei deklarieren und während der Arbeit formativ rückmelden (Teilmerkmal 4).</p></td></tr><tr><td><p><b>Feinziel 3</b></p></td><td><p>Die nachträgliche Sockelverschiebung, um den Klassendurchschnitt zu glätten, richtet die Note am Vergleich mit der Klasse aus (soziale Bezugsnorm). Für Noten gilt nach E-183 und E-191 ausschliesslich die kriteriale Norm; Kriterien und Sockel stehen vorab fest. Das Abwechseln der drei Normen ist nur bei formativen Rückmeldungen vorgesehen.</p></td></tr></tbody></table></div>
+<div class="blk keep"><h2>4.4 Didaktisches Leitprinzip: Pädagogischer Doppeldecker</h2></div>
+<div class="blk p"><p>Der <i>pädagogische Doppeldecker</i> ist ein zentrales Ausbildungsprinzip der EHB-Professionsdidaktik (vgl. EHB-Referenzbuch Kapitel 1, 3, 5 und Glossar D.1). Ein didaktisches Prinzip wird nicht nur auf der Inhaltsebene besprochen, sondern auf der Prozessebene der eigenen Unterrichtsführung selbst inszeniert und anschliessend reflektiert. In der Modelllektion spiegelt sich Merkmal 9 vierfach:</p></div>
+<div class="blk p"><div class="num"><span class="nr">1</span><div><i>Teilmerkmal 1 (Erläutern):</i> Die Lehrperson zeigt zu Beginn die Lernziele mit K-Stufen, die FERTIG-Kriterien und den Ablauf der 45 Minuten, erläutert den Nutzen für die Mitstudierenden und klärt die Erwartungen im Dialog.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">2</span><div><i>Teilmerkmal 2 (Zeigen):</i> Die Lehrperson doziert nicht abstrakt über Kriterienraster, sondern liest den Arbeitsauftrag laut denkend so, wie ihn ein Lernender angeht, und trägt am Visualizer einen ersten Eintrag ins Raster ein (Modelllernen).</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">3</span><div><i>Teilmerkmal 3 (Offenlegen):</i> Die FERTIG-Kriterien der Lektion stehen ab Minute 1 auf der Folie. Das Raster für das Lernprodukt wird beim Vorführen projiziert und vor Beginn der Arbeitsphase ausgeteilt.</div></div></div>
+<div class="blk p"><div class="num"><span class="nr">4</span><div><i>Teilmerkmal 4 (Rückmelden):</i> Die Lehrperson sagt gleich zu Beginn, dass in der Lektion nichts bewertet wird, und erklärt die Arbeitsphase ausdrücklich zur «zensierungsfreien Zone». Während der Tandemarbeit geht sie herum und gibt formative Rückmeldungen an den FERTIG-Kriterien.</div></div></div>
+<div class="blk keep"><h2>4.5 Begründung der Methoden-, Sozialformen- und Medienwahl</h2></div>
+<div class="blk p"><p>In Übereinstimmung mit der BKU-Konzeption (Schritt 14) wird jede methodische Entscheidung aus der Trias <b>Lerngruppe, Sachstruktur und didaktische Überlegungen</b> begründet.</p></div>
+<div class="blk keep"><h3><b>Methoden</b></h3></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><i>Praxisfall und Think-Pair-Share (Einstieg):</i> Der Fall weckt einen kognitiven Konflikt. Der Partnerschritt vor der Plenumsöffnung baut Sprechhemmungen ab und aktiviert alle gleichzeitig.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><i>Vorführen mit lautem Denken (Input):</i> Die Lehrperson macht ihren Denkweg sichtbar. Das entlastet das Arbeitsgedächtnis und macht implizites Expertenwissen zugänglich (cognitive apprenticeship).</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><i>Kooperative Fallarbeit in Tandems (Verarbeitung):</i> Kooperative Lernformen erzielen nach Hattie hohe Effektstärken (d = 1,20). Die Partnerarbeit zwingt zum verbalen Aushandeln von Qualitätsstandards.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><i>Leitfragen-Klammer in drei Runden (Ergebnissicherung nach Entscheid E-024):</i> Runde 1 beantwortet die Leitfrage spontan beim Einstieg, Runde 2 beantwortet dieselbe Leitfrage fachlich strukturiert in der Auswertung, Runde 3 vergleicht die eigene Antwort vom Einstieg mit dem jetzigen Stand.</div></div></div>
+<div class="blk keep"><h3><b>Sozialformen</b></h3></div>
+<div class="blk p"><p>Der Wechsel von Plenum (Orientierung und Vorführen) über Partnerarbeit (kooperative Konstruktion) zurück zum Plenum (Synthese) folgt dem Sandwich-Modell nach Becker und Städeli/Caduff.</p></div>
+<div class="blk keep"><h3><b>Medien und Redundanz</b></h3></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><i>Gedruckte Arbeitsblätter und Karten:</i> Gemäss der Stavanger-Erklärung (EHB-Referenzbuch Kapitel 6) fördert die Arbeit mit ausgedrucktem Text und Papierkarten das tiefe Textverstehen und erleichtert das gemeinsame Aushandeln am Tisch.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><i>Visualizer und Beamer:</i> für das Vorführen am Raster und die Projektion von Zielen und Erwartungshorizont.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><i>Plan B bei Technikausfall:</i> Alle Folieninhalte, das Raster und der Arbeitsauftrag liegen ausgedruckt vor. Bei Beamerausfall wird an der Wandtafel vorgeführt.</div></div></div>
+</section><section class="kap" data-num="5" data-role="auftrag" data-quer="1" data-title="Verlaufsplanung nach AVIVA (Kriterium 3)">
+<div class="blk p"><p>Gemäss Wegleitung (Kapitel 7) bildet die Durchführung alle fünf Phasen des AVIVA-Modells nach Städeli und Pfiffner ab und löst die vier Elemente Klassenmanagement, Lernförderung, kognitive Aktivierung und Ergebnissicherung ein. Die Zeitrechnung folgt der BKU-Unterrichtskonzeption (Schritt 17), den Zeitrichtwerten nach Georg E. Becker (2007) und den BKU-Planungsentscheiden. Damit die beiden A- und V-Phasen unterscheidbar bleiben, heissen sie A1 (Ankommen), V1 (Vorwissen aktivieren), I (Informieren), V2 (Verarbeiten) und A2 (Auswerten).</p></div>
+<div class="blk keep"><h2>5.1 Rechenweg der Zeitökonomie</h2></div>
+<div class="blk p"><p>Die Zeit wird nach dem Rechenweg der BKU-Konzeption vorab berechnet:</p></div>
+<div class="blk keep"><p class="cap"><b>Tabelle 8: Rechenweg der Zeitökonomie</b></p></div>
+<div class="blk table"><table class="tab t8"><thead><tr><th><p><b>Schritt</b></p></th><th><p><b>Rechnung</b></p></th><th><p><b>Ergebnis</b></p></th></tr></thead><tbody><tr><td><p>Reine Lernzeit</p></td><td><p>45 Min. Durchführung; die Rüstzeit von 10 Min. liegt vor der Lektion, Pausen gibt es keine</p></td><td><p>45 Min.</p></td></tr><tr><td><p>Zeitreserve (20 %, zwingend unverplant)</p></td><td><p>45 × 0,20</p></td><td><p>9 Min.</p></td></tr><tr><td><p>Verplante Lernzeit (100 %-Basis für AVIVA)</p></td><td><p>45 − 9</p></td><td><p>36 Min.</p></td></tr><tr><td><p>Auswertung, von hinten gesichert (mind. 10 % der verplanten Zeit)</p></td><td><p>36 × 0,10 = 3,6; geplant sind 5 Min.</p></td><td><p>5 Min.</p></td></tr><tr><td><p>Bearbeitungszeit der Lernenden (Lösungszeit der Lehrperson × 1,5 bis 2,0)</p></td><td><p>Die Tandemarbeit von 12 Min. setzt eine Lösungszeit der Lehrperson von 6 bis 8 Min. voraus</p></td><td><p>12 Min.</p></td></tr></tbody></table></div>
+<div class="blk p"><p>Die Reserve von 9 Minuten wird nicht verplant. Sie fängt Verzögerungen auf, zum Beispiel durch Rückfragen in A1 oder V1. Die Auswertung A2 beginnt spätestens bei Minute 40 und endet spätestens bei Minute 45. Bleibt die Reserve ungenutzt, endet die Lektion vor Minute 45; keine Phase wird künstlich verlängert. Erst wenn die Reserve aufgebraucht ist, greift die Streichkaskade (Kapitel 7.2).</p></div>
+<div class="blk keep"><h2>5.2 Phasenübersicht</h2></div>
+<div class="blk keep"><p class="cap"><b>Tabelle 9: Zeitanteile der AVIVA-Phasen</b></p></div>
+<div class="blk table"><table class="tab t9"><thead><tr><th><p><b>Phase</b></p></th><th><p><b>Dauer</b></p></th><th><p><b>Anteil an 36 Min.</b></p></th><th><p><b>Richtwert</b></p></th><th><p><b>Funktion und didaktische Leitidee</b></p></th></tr></thead><tbody><tr><td><p>A1 Ankommen und Einstimmen</p></td><td><p>3 Min. (00–03)</p></td><td><p>ca. 8 %</p></td><td><p>5–10 %</p></td><td><p>Begrüssung; Lernziele mit K-Stufen, FERTIG-Kriterien und Ablauf; Ansage, dass nichts bewertet wird; Praxisnutzen (Lehrprobe 05).</p></td></tr><tr><td><p>V1 Vorwissen aktivieren</p></td><td><p>4 Min. (03–07)</p></td><td><p>ca. 11 %</p></td><td><p>10–15 %</p></td><td><p>Praxisfall «Die intransparente Prüfung»; Leitfragen-Klammer Runde 1 in der deklarierten zensierungsfreien Zone.</p></td></tr><tr><td><p>I Informieren</p></td><td><p>8 Min. (07–15)</p></td><td><p>ca. 22 %</p></td><td><p>20–25 %</p></td><td><p>Kompakter Input (höchstens 4 Sinneinheiten); Murmelpause nach dem Input (Entscheid E-050); Vorführen mit lautem Denken am Raster.</p></td></tr><tr><td><p>V2 Verarbeiten</p></td><td><p>16 Min. (15–31)</p></td><td><p>ca. 44 %</p></td><td><p>45–50 %</p></td><td><p>Auftragserteilung mit Austeilen des Rasters vor der Arbeitsphase (1 Min.); kooperative Fallarbeit im Tandem (12 Min.); Peer-Check (3 Min.).</p></td></tr><tr><td><p>A2 Auswerten</p></td><td><p>5 Min. (31–36)</p></td><td><p>ca. 14 %</p></td><td><p>10 %</p></td><td><p>Leitfragen-Klammer Runde 2 und 3; Selbsteinschätzung an den FERTIG-Kriterien; Transfer und Abschluss (Meyer: Einstieg, Erarbeitung, Ergebnissicherung).</p></td></tr><tr><td><p><b>Verplant</b></p></td><td><p><b>36 Min.</b></p></td><td><p><b>100 %</b></p></td><td></td><td></td></tr><tr><td><p>Reserve</p></td><td><p>9 Min.</p></td><td></td><td><p>20 % der Lernzeit</p></td><td><p>Unverplant; spätester Beginn von A2 bei Minute 40.</p></td></tr><tr><td><p><b>Total</b></p></td><td><p><b>45 Min.</b></p></td><td></td><td></td><td><p>Kein Überzug.</p></td></tr></tbody></table></div>
+<div class="blk p"><p>V2 liegt mit 44 % knapp unter dem Richtwert, A2 mit 14 % darüber, weil die Auswertung von hinten gesichert ist. Die Teilnehmenden arbeiten während 17,5 der 36 verplanten Minuten selbst in Einzel-, Partner- oder Gruppenarbeit: Think-Pair-Share 1,5 Min., Murmelpause 1 Min., Tandemarbeit 12 Min. und Peer-Check 3 Min. Das sind rund 49 % der verplanten Zeit. Dazu kommen die Beiträge im Plenum (Zurufe in Runde 1, Präsentationen in Runde 2) und die Einzelreflexion in Runde 3.</p></div>
+<div class="blk keep"><h2>5.3 Minutengenaue Verlaufstabelle</h2></div>
+<div class="blk p"><p>Die Tabelle ist das Drehbuch der 36 verplanten Minuten. Sie verknüpft jede Zeile mit den vier Prüfelementen der Wegleitung und macht die Umsetzung von Merkmal 9 im Doppeldecker sichtbar. <b>Gelenkstellen</b> (Übergänge zwischen den Phasen) und <b>zensierungsfreie Zonen</b> sind ausdrücklich gekennzeichnet.</p></div>
+<div class="blk keep"><p class="cap"><b>Tabelle 10: Verlaufsplanung, 36 verplante Minuten und 9 Minuten Reserve (TM = Teilmerkmal)</b></p></div>
+<div class="blk table"><table class="tab t10"><thead><tr><th><p><b>Zeit und Phase</b></p></th><th><p><b>Inhalt und Feinziel</b></p></th><th><p><b>Lehrperson</b></p></th><th><p><b>Teilnehmende</b></p></th><th><p><b>Sozialform</b></p></th><th><p><b>Medien</b></p></th><th><p><b>Merkmal 9 und EHB-Kriterien</b></p></th></tr></thead><tbody><tr><td><p><b>00:00–01:00</b></p><p><b>A1 Ankommen</b></p></td><td><p>Begrüssung und Rollenklärung; Arbeitsbündnis</p></td><td><p>Pünktlicher Beginn. Begrüssung der Seminargruppe. Erläuterung des Rahmens: Merkmal 9 wird im Doppeldecker vermittelt, der Inhalt ist zugleich die Methode.</p></td><td><p>Nehmen die Begrüssung auf; stellen sich auf die doppelte Rolle ein (Lernende und reflektierende Lehrpersonen).</p></td><td><p>Plenum; U-Form</p></td><td><p>Folie 1: Titel</p></td><td><p>Klassenmanagement: pünktlicher Start, Ruhe, klare Präsenz. Merkmal 9: Rollenklarheit von Beginn an.</p></td></tr><tr><td><p><b>01:00–03:00</b></p><p><b>A1 Einstimmen</b></p></td><td><p>Transparenz über Ziele, Kriterien und Ablauf</p><p>Feinziele 1 bis 3</p></td><td><p>Zeigt Ablauf (AVIVA), die drei Feinziele mit K-Stufen (K2, K3, K4) und die FERTIG-Kriterien. Erläutert den Nutzen für die eigene Unterrichtspraxis. Ansage: «In dieser Lektion wird nichts bewertet. Fehler sind willkommen.»</p></td><td><p>Lesen Ziele und FERTIG-Kriterien; klären den Erwartungshorizont; fragen bei Unklarheiten nach.</p></td><td><p>Plenum</p></td><td><p>Folie 2: Agenda, Zielmatrix mit K-Stufen und FERTIG-Kriterien</p></td><td><p>Lehrprobe 05: Orientierung über Ziele und Ablauf. Merkmal 9: TM 1 Erläutern, TM 3 Offenlegen (FERTIG), Indikator 7 (Trennung von Lernen und Prüfen).</p></td></tr><tr><td><p><b>03:00–05:00</b></p><p><b>V1 Vorwissen</b></p><p><b>Gelenkstelle A1 zu V1</b></p></td><td><p>Praxisfall «Die intransparente Prüfung»; Konfrontation mit einem Alltagsdilemma</p></td><td><p>Präsentiert den Fall aus dem Berufskundeunterricht FaBe, 1. Lehrjahr: Eine Lehrperson kündigt eine Prüfung vage an, verschiebt nach der Korrektur den Notensockel, um den Klassendurchschnitt zu glätten, vergibt so überraschende Noten und reagiert auf die Frustration der Lernenden mit Unverständnis.</p></td><td><p>Hören zu; knüpfen an eigene Unterrichts- und Prüferfahrungen an; vollziehen den Fall nach.</p></td><td><p>Plenum</p></td><td><p>Fallkarte an der Dokumentenkamera</p></td><td><p>Kognitive Aktivierung: problemorientierter Einstieg, kognitiver Konflikt. Lernförderung: Alltagserfahrungen nutzen.</p></td></tr><tr><td><p><b>05:00–07:00</b></p><p><b>V1 Vorwissen</b></p></td><td><p>Leitfragen-Klammer Runde 1: spontane Diagnose</p></td><td><p>Stellt die Leitfrage: «An welchen didaktischen Hebeln kippt hier die Leistungsbereitschaft der Klasse, und wie reparieren wir dieses Prüfungssetting?» Ansage der zensierungsfreien Zone: Es wird gesammelt, ohne Richtig oder Falsch. Hält die Zurufe am Flipchart fest.</p></td><td><p>Think-Pair-Share: 45 Sekunden stummes Notieren von zwei Stichworten auf einer Karte, 45 Sekunden Austausch mit der Partnerin oder dem Partner, dann 2 bis 3 Zurufe ins Plenum. Die Karte bleibt bei der Person.</p></td><td><p>Einzelarbeit, Partnerarbeit, Kurzplenum</p></td><td><p>Karten; Flipchart (bleibt bis zur Auswertung hängen)</p></td><td><p><b>Zensierungsfreie Zone.</b> Merkmal 9: ausdrückliche Deklaration des Schonraums. Aktivierung: Beteiligung aller durch Think-Pair-Share.</p></td></tr><tr><td><p><b>07:00–11:00</b></p><p><b>I Informieren</b></p><p><b>Gelenkstelle V1 zu I</b></p></td><td><p>Merkmal 9 im Überblick und Bezugsnormen</p><p>Feinziel 1 und 3</p></td><td><p>Teilt das Begleitblatt aus. Kompakter Input: 1. Bringschuld der Schule (Furck und Klafki nur als Quellenverweis); 2. die vier Teilmerkmale nach Meyer; 3. Schlichtung des Bezugsnormen-Konflikts nach E-191 (formativ alle drei Normen, summativ kriterial nach E-183).</p></td><td><p>Hören zu; vollziehen die Systematik am Begleitblatt nach (Advance Organizer).</p></td><td><p>Plenum</p></td><td><p>Begleitblatt «Merkmal 9 im Überblick»; Folien 3 und 4</p></td><td><p>Klassenmanagement (E-050): kompakter Input, klare Visualisierung, höchstens 4 Sinneinheiten (neuer, abstrakter Stoff). Merkmal 9: Begründung der Bringschuld.</p></td></tr><tr><td><p><b>11:00–12:00</b></p><p><b>I Zwischenhalt</b></p></td><td><p>Murmelpause zur Reaktivierung</p><p>Feinziel 3</p></td><td><p>Stoppt den Vortrag. Impulsfrage: «Welche der drei Bezugsnormen dominiert aktuell an Ihrer Schule, und wo spüren Sie die Schlichtung nach E-191?»</p></td><td><p>60 Sekunden Zweiergespräch: Abgleich der eigenen Praxis mit dem Input.</p></td><td><p>Partnerarbeit am Platz</p></td><td><p>Stoppuhr, akustisches Signal (Klangschale)</p></td><td><p>Kognitive Aktivierung: Rhythmisierung nach E-050; kein passives Zuhören.</p></td></tr><tr><td><p><b>12:00–15:00</b></p><p><b>I Vorführen</b></p></td><td><p>Vorführen von TM 2 und TM 3 (cognitive apprenticeship)</p><p>Feinziel 2</p></td><td><p>Liest den Arbeitsauftrag laut denkend so, wie ihn ein Lernender angeht: Aufgabenziel, Aufgabenstellung und Lernprodukt, bevor geschrieben wird. Analysiert dann am Fall das Teilmerkmal Erläutern laut denkend und trägt den ersten Eintrag ins projizierte Raster ein.</p></td><td><p>Beobachten das laute Denken; verstehen die Handhabung des Rasters und den Qualitätsstandard.</p></td><td><p>Plenum</p></td><td><p>Raster und Arbeitsauftrag am Visualizer oder Beamer</p></td><td><p>Merkmal 9: TM 2 Zeigen (Modellieren; Modelllernen nach Bandura, Collins et al.); TM 3 Offenlegen des Massstabs vor der Übung.</p></td></tr><tr><td><p><b>15:00–16:00</b></p><p><b>Übergang I zu V2</b></p><p><b>Gelenkstelle I zu V2</b></p></td><td><p>Auftragserteilung und Offenlegung der Kriterien</p></td><td><p>Bezieht sich auf die Zielfolie: «Feinziel 1 haben wir im Input erarbeitet. Jetzt wenden wir es am Fall an und arbeiten an Feinziel 2 und 3.» Teilt Arbeitsauftrag, Fallblatt und Raster aus und erläutert die sechs Bestandteile des Auftrags. Ansage: «Diese Arbeitsphase dient dem Üben; es gibt keine Noten, Fehler sind ausdrücklich erwünscht.»</p></td><td><p>Lesen den Auftrag; prüfen Zeitbudget und Hilfsmittel; stellen Rückfragen; finden sich in den eingeteilten Tandems (bei ungerader Zahl ein Dreierteam).</p></td><td><p>Plenum</p></td><td><p>Gedruckter Arbeitsauftrag, Fallblatt, Raster</p></td><td><p>Lehrprobe 05: Ziele werden situativ wieder aufgegriffen. Lehrprobe 07: vollständiger Auftrag; Erfolgskriterien vorab bekannt (Bedingung für Stufe 4).</p></td></tr><tr><td><p><b>16:00–28:00</b></p><p><b>V2 Verarbeiten</b></p></td><td><p>Kooperative Fallarbeit im Tandem</p><p>Feinziel 1 bis 3</p></td><td><p>Begleitet den Arbeitsprozess; geht herum; gibt Rückmeldung an den FERTIG-Kriterien, auf Nachfrage individuell; hilft bei Blockaden, ohne die Lösung vorwegzunehmen (Scaffolding und Fading). Zeitansage nach 6 Min. (Minute 22).</p></td><td><p>Tandems analysieren den Fall entlang der vier Teilmerkmale, bestimmen bei TM 3 die Bezugsnorm und halten für mindestens zwei Teilmerkmale je eine Massnahme im Raster fest. Schnelle Tandems: Erweiterungsauftrag.</p></td><td><p>Tandemarbeit; Tische paarweise</p></td><td><p>Arbeitsauftrag, Fallblatt, Raster, Hilfekarten 1 bis 3, Erweiterungsauftrag</p></td><td><p><b>Zensierungsfreie Zone.</b> Lernförderung und Differenzierung: gestufte Hilfekarten (Scaffolding); formatives Prozessfeedback (TM 4; Hattie d = 0,90). Klassenmanagement: Zeitansage.</p></td></tr><tr><td><p><b>28:00–31:00</b></p><p><b>V2 Peer-Check</b></p></td><td><p>Formativer Kriterienabgleich; Peer-Feedback «Two Stars and a Wish»</p></td><td><p>Leitet den Austausch an: Jedes Tandem gibt sein Raster an das Nachbartandem weiter.</p></td><td><p>Sichten das Raster des anderen Tandems, gleichen es mit den FERTIG-Kriterien ab und notieren zwei Stärken und einen Wunsch.</p></td><td><p>Tandem mit Nachbartandem</p></td><td><p>Post-it-Notizen, Farbstifte</p></td><td><p><b>Zensierungsfreie Zone.</b> Merkmal 9: Peer-Evaluation; Transparenz über Qualitätsstandards; Einüben kriterialen Feedbacks.</p></td></tr><tr><td><p><b>31:00–33:00</b></p><p><b>A2 Auswerten</b></p><p><b>Gelenkstelle V2 zu A2</b> (spätestens Minute 40)</p></td><td><p>Leitfragen-Klammer Runde 2: kriteriale Synthese</p><p>Feinziel 1 bis 3</p></td><td><p>Holt die Leitfrage von Minute 05:00 zurück. Ruft zwei Tandems auf, je ihre wichtigste Massnahme vorzustellen. Spiegelt die Nennungen am Erwartungshorizont je Feinziel und fragt nach der Bezugsnorm, die für die Note im Fall hätte gelten müssen.</p></td><td><p>Zwei Tandems stellen je eine Massnahme mit Fachbegriffen vor und begründen sie; die anderen gleichen ab und ergänzen ihre Notizen.</p></td><td><p>Plenum</p></td><td><p>Flipchart vom Einstieg; projizierter Erwartungshorizont (Tabelle 7)</p></td><td><p>Ergebnissicherung: Runde 2 (E-024); Artikulation (cognitive apprenticeship); Sicherung der Fachbegriffe; Würdigung ohne Notendruck.</p></td></tr><tr><td><p><b>33:00–35:00</b></p><p><b>A2 Metakognition</b></p></td><td><p>Leitfragen-Klammer Runde 3 und Selbsteinschätzung</p></td><td><p>«Vergleichen Sie Ihre Antwort vom Einstieg mit Ihren Notizen: Welches Fachwort steht jetzt da, das vorhin fehlte?» Danach Selbsteinschätzung an den drei FERTIG-Kriterien mit Ampelkarten. Hält die Ampelergebnisse je Kriterium fest.</p></td><td><p>Vergleichen still ihre Karte aus Runde 1 mit den Notizen; zeigen je FERTIG-Kriterium eine Ampelkarte: Grün = erfüllt, Gelb = teilweise, Rot = Unterstützungsbedarf.</p></td><td><p>Einzelreflexion, Plenum</p></td><td><p>Karten aus Runde 1; Folie 2 mit FERTIG-Kriterien; Ampelkarten</p></td><td><p>Ergebnissicherung und Merkmal 9: kriteriengeleitete Selbsteinschätzung (Hattie d = 0,96); Runde 3 der Leitfragen-Klammer; Daten für die Reflexion (Kapitel 9).</p></td></tr><tr><td><p><b>35:00–36:00</b></p><p><b>A2 Abschluss</b></p></td><td><p>Transfer und Verabschiedung</p></td><td><p>Brückenschlag: «Wenden Sie das Raster bei Ihrer nächsten regulären Lektionsplanung an.» Verteilt das Handout. Pünktlicher Abschluss.</p></td><td><p>Nehmen die Unterlagen und den Transferimpuls mit.</p></td><td><p>Plenum</p></td><td><p>Handout (A4 zweiseitig, mit den 14 Indikatoren)</p></td><td><p>Klassenmanagement: klarer Schluss, spätestens bei Minute 45:00.</p></td></tr><tr><td><p><b>36:00–45:00</b></p><p><b>Reserve</b></p></td><td><p>Unverplante Zeitreserve (20 %)</p></td><td><p>Fängt Verzögerungen auf; A2 beginnt spätestens bei Minute 40.</p></td><td></td><td></td><td></td><td><p>Schutz der Ergebnissicherung.</p></td></tr></tbody></table></div>
+<div class="blk p"><p>Kontrolle der Zeit: 1 + 2 + 2 + 2 + 4 + 1 + 3 + 1 + 12 + 3 + 2 + 2 + 1 = 36 verplante Minuten, dazu 9 Minuten Reserve = 45 Minuten.</p></div>
+</section><section class="kap" data-num="6" data-role="auftrag" data-quer="0" data-title="Arbeitsauftrag">
+<div class="blk p"><p>Der Arbeitsauftrag wird bei Minute 15 schriftlich auf einem eigenen Blatt ausgeteilt und mündlich erläutert. Er enthält die sechs Bestandteile nach Peter Gassmann und Rhiner Grassi (2013) und erfüllt den BKU-Entscheid E-120.</p></div>
+<div class="blk keep"><div class="aa-band"><span class="aa-icon"></span><span class="aa-title">Arbeitsauftrag: Didaktische Optimierung einer Leistungssituation nach Merkmal 9</span></div></div>
+<div class="blk keep"><h3 class="aa-h"><span class="nr">1</span>Aufgabenziel</h3></div>
+<div class="blk p"><p class="aa-p">Sie analysieren eine intransparente Prüfungssituation aus dem Berufskundeunterricht, bestimmen die Verstösse gegen die vier Teilmerkmale von Merkmal 9 (Hilbert Meyer) und erarbeiten im Tandem konkrete, kriteriengeleitete Optimierungsmassnahmen für die Unterrichtspraxis.</p></div>
+<div class="blk keep"><h3 class="aa-h"><span class="nr">2</span>Aufgabenstellung</h3></div>
+<div class="blk p"><p class="aa-p">Gehen Sie im Tandem in vier Schritten vor:</p></div>
+<div class="blk p"><div class="step"><span class="nr">1</span><div><b>Lesen</b> Sie die Fallbeschreibung «Die intransparente Prüfung» aufmerksam durch.</div></div></div>
+<div class="blk p"><div class="step"><span class="nr">2</span><div><b>Bestimmen</b> Sie die didaktischen Defizite der Lehrperson bezüglich der vier Teilmerkmale von Merkmal 9:<ul class="sub"><li>Teilmerkmal 1: Erläutern der Aufgabenstellung und der Ziele</li><li>Teilmerkmal 2: Zeigen und Vormachen (cognitive apprenticeship)</li><li>Teilmerkmal 3: Offenlegen der Beurteilungsmassstäbe und der Bezugsnorm: Welche Bezugsnorm liegt der Notengebung zugrunde, und wäre sie für eine Note zulässig?</li><li>Teilmerkmal 4: prozessbegleitendes formatives Feedback und Fehlerkultur</li></ul></div></div></div>
+<div class="blk p"><div class="step"><span class="nr">3</span><div><b>Formulieren</b> Sie für mindestens zwei Teilmerkmale eine konkrete, handlungsorientierte Optimierungsmassnahme, die die Lehrperson vor oder während der Aufgabe im Klassenzimmer umsetzen muss.</div></div></div>
+<div class="blk p"><div class="step"><span class="nr">4</span><div><b>Dokumentieren</b> Sie Ihre Massnahmen direkt im beiliegenden Raster in der Spalte «Optimiertes Unterrichtshandeln».</div></div></div>
+<div class="blk keep"><h3 class="aa-h"><span class="nr">3</span>Arbeitsmittel und Lerngerüste</h3></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div>Fallblatt «Die intransparente Prüfung»</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div>Begleitblatt «Merkmal 9 im Überblick: Teilmerkmale, Bezugsnormen (E-191) und Indikatoren»</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div>Vorlage «Deskriptoren- und Optimierungsraster» (A4)</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div>Gestufte Hilfekarten 1 bis 3 (liegen am Pult bereit)</div></div></div>
+<div class="blk keep"><h3 class="aa-h"><span class="nr">4</span>Zeitbudget</h3></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div>Gesamtdauer: 15 Minuten</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div>12 Minuten: Analyse und schriftliche Dokumentation im Tandem (Zeitansage nach 6 Minuten)</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div>3 Minuten: Peer-Check mit dem Nachbartandem («Two Stars and a Wish»)</div></div></div>
+<div class="blk keep"><h3 class="aa-h"><span class="nr">5</span>Sozialform und Arbeitsplatz</h3></div>
+<div class="blk p"><p class="aa-p">Tandemarbeit (Zweierteams, wie eingeteilt; bei ungerader Zahl ein Dreierteam). Sie arbeiten an Ihren Plätzen im Seminarraum.</p></div>
+<div class="blk keep"><h3 class="aa-h"><span class="nr">6</span>Lernprodukt</h3></div>
+<div class="blk p"><p class="aa-p">Ein ausgefülltes «Deskriptoren- und Optimierungsraster», das für mindestens zwei Teilmerkmale von Merkmal 9 präzise, umsetzbare Handlungsanweisungen für die Lehrperson enthält. Woran Sie erkennen, dass Sie fertig sind, zeigen die FERTIG-Kriterien auf Folie 2.</p></div>
+</section><section class="kap" data-num="7" data-role="auftrag" data-quer="0" data-title="Differenzierung, Scaffolding und Streichkaskade">
+<div class="blk p"><p>Gemäss den Befunden zur Heterogenität an Berufsfachschulen (Berger und Pfiffner 2018) und den Vorgaben des Basismoduls A erfolgt die Differenzierung über methodische und mediale Strukturhilfen und Aufgabenvarianten, nicht über getrennte Leistungsgruppen. Alle Tandems bearbeiten denselben Grundauftrag; die Hilfekarten und der Erweiterungsauftrag sind als freiwillige Varianten ausgewiesen (Indikatoren 4 und 6).</p></div>
+<div class="blk keep"><h2>7.1 Gestufte Hilfekarten und Erweiterungsauftrag</h2></div>
+<div class="blk p"><p>Für Tandems, die bei der Bestimmung der Teilmerkmale stocken, liegen am Pult drei nummerierte Hilfekarten zur freien Entnahme bereit:</p></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><i>Hilfekarte 1 (Teilmerkmal 1 und 2):</i> Leitfragen zur Verständlichkeit der Aufgabenstellung und zum Fehlen von Modellbeispielen (cognitive apprenticeship).</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><i>Hilfekarte 2 (Teilmerkmal 3 und Bezugsnormen):</i> Gegenüberstellung von sozialer und kriterialer Bezugsnorm gemäss Entscheid E-191.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><i>Hilfekarte 3 (Teilmerkmal 4):</i> Leitfragen zur Fehlerkultur und zur Gestaltung zensierungsfreier Zonen.</div></div></div>
+<div class="blk p"><p><b>Erweiterungsauftrag für schnelle Tandems:</b> Tandems, die das Basisprodukt vor Ablauf der 12 Minuten fertiggestellt haben, bearbeiten die Zusatzfrage: «Wie lässt sich für dieses Fallbeispiel ein Selbstbeurteilungsbogen mit ‹Ich kann ...›-Deskriptoren für die Lernenden konstruieren?»</p></div>
+<div class="blk keep"><h2>7.2 Streichkaskade bei Zeitverzug</h2></div>
+<div class="blk p"><p>Nach Hilbert Meyers Grundsatz (Einstieg, Erarbeitung, Ergebnissicherung) wird unter Zeitdruck nie die Ergebnissicherung gekürzt. Verzögerungen fängt zuerst die Reserve von 9 Minuten auf. Die Kaskade greift erst, wenn die Reserve aufgebraucht ist und A2 sonst nicht bei Minute 40 beginnen könnte. Sie kürzt in der Verarbeitungsphase:</p></div>
+<div class="blk keep"><p class="cap"><b>Tabelle 11: Streichkaskade</b></p></div>
+<div class="blk table"><table class="tab t11"><thead><tr><th><p><b>Stufe</b></p></th><th><p><b>Verzug über die Reserve hinaus</b></p></th><th><p><b>Massnahme</b></p></th></tr></thead><tbody><tr><td><p><b>Stufe 1</b></p></td><td><p>1 bis 2 Minuten</p></td><td><p>Die Murmelpause (Min. 11:00–12:00) wird von 60 auf 30 Sekunden gestrafft. Die Lehrperson fasst den Übergang zu V2 kompakter zusammen.</p></td></tr><tr><td><p><b>Stufe 2</b></p></td><td><p>3 Minuten</p></td><td><p>Der Peer-Check (Min. 28:00–31:00) entfällt. Die Tandems behalten ihr Raster und gleichen es in Runde 2 direkt mit dem projizierten Erwartungshorizont ab.</p></td></tr><tr><td><p><b>Stufe 3</b></p></td><td><p>mehr als 3 Minuten</p></td><td><p>Zusätzlich zu Stufe 1 und 2 endet die Tandemarbeit um den verbleibenden Verzug früher; die Zeitansage wird entsprechend vorgezogen, der Erweiterungsauftrag entfällt.</p></td></tr><tr><td><p><b>Geschützter Kern</b></p></td><td><p>immer</p></td><td><p>A2 Auswerten (5 Minuten) mit Runde 2 und 3 der Leitfragen-Klammer bleibt in voller Länge erhalten und endet spätestens bei Minute 45.</p></td></tr></tbody></table></div>
+</section><section class="kap" data-num="8" data-role="auftrag" data-quer="0" data-title="Materialliste und Plan B">
+<div class="blk keep"><p class="cap"><b>Tabelle 12: Material</b></p></div>
+<div class="blk table"><table class="tab t12"><thead><tr><th><p><b>Material</b></p></th><th><p><b>Einsatz</b></p></th></tr></thead><tbody><tr><td><p>Folie 1: Titel</p></td><td><p>Min. 00–01</p></td></tr><tr><td><p>Folie 2: Agenda, Zielmatrix mit K-Stufen und FERTIG-Kriterien</p></td><td><p>Min. 01–03, Rückbezug bei Min. 15 und Min. 33</p></td></tr><tr><td><p>Fallkarte «Die intransparente Prüfung» (Dokumentenkamera) und Fallblatt für die Tandems</p></td><td><p>Min. 03 und Min. 15</p></td></tr><tr><td><p>Karten für Runde 1, Flipchart</p></td><td><p>Min. 05 bis 35</p></td></tr><tr><td><p>Begleitblatt «Merkmal 9 im Überblick: Teilmerkmale, Bezugsnormen (E-191) und Indikatoren»</p></td><td><p>ab Min. 07</p></td></tr><tr><td><p>Folien 3 und 4: Input</p></td><td><p>Min. 07–11</p></td></tr><tr><td><p>Stoppuhr, Klangschale</p></td><td><p>Min. 11 und laufend</p></td></tr><tr><td><p>Arbeitsauftrag (Kapitel 6)</p></td><td><p>Min. 12 (projiziert), Min. 15 (gedruckt)</p></td></tr><tr><td><p>Vorlage «Deskriptoren- und Optimierungsraster» mit Spalte «Optimiertes Unterrichtshandeln»</p></td><td><p>Min. 12 (projiziert), Min. 15 (gedruckt)</p></td></tr><tr><td><p>Hilfekarten 1 bis 3, Erweiterungsauftrag</p></td><td><p>Min. 16–28</p></td></tr><tr><td><p>Post-it-Notizen, Farbstifte</p></td><td><p>Min. 28–31</p></td></tr><tr><td><p>Erwartungshorizont je Feinziel (Tabelle 7, projiziert)</p></td><td><p>Min. 31–33</p></td></tr><tr><td><p>Ampelkarten (Grün, Gelb, Rot)</p></td><td><p>Min. 33–35</p></td></tr><tr><td><p>Handout A4 zweiseitig mit den 14 Indikatoren</p></td><td><p>Min. 35–36</p></td></tr><tr><td><p>Plan B: alle Folien, Raster und Arbeitsauftrag ausgedruckt; Vorführen an der Wandtafel</p></td><td><p>bei Technikausfall</p></td></tr></tbody></table></div>
+</section><section class="kap" data-num="9" data-role="sicherung" data-quer="0" data-title="Vorbereitung der Reflexion (Kriterium 5)">
+<div class="blk p"><p>Die schriftliche Reflexion entsteht nach der Durchführung. Sie folgt Hilbert Meyers Grundsätzen für jede professionelle Auswertung: kriteriengeleitet, datenbasiert und aufgabenbezogen. Weil die Aufbereitung von Evaluationsdaten ein Vielfaches der Erhebungszeit beanspruchen kann (Aufwands-Paradoxon), werden nur wenige Daten erhoben, und jede hat einen klaren Zweck:</p></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Ampelergebnisse:</b> Die Ampelkarten je FERTIG-Kriterium (Min. 33–35) werden notiert. Sie zeigen, welches Feinziel die Gruppe nach eigener Einschätzung erreicht hat.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Lernprodukte und Flipchart:</b> Die Raster der Tandems und das Flipchart aus Runde 1 werden fotografiert. Sie belegen den Vorher-Nachher-Vergleich der Leitfragen-Klammer.</div></div></div>
+<div class="blk p"><div class="li"><span class="dot"></span><div><b>Gruppenfeedback:</b> Nach der Lektion holt die Lehrperson das Feedback der Kleingruppe ein, zum Beispiel als Blitzlicht mit Sprechstein nach den vier Spielregeln (nur wer den Stein hält, spricht; danach Weitergabe; kein Sprechzwang; Ich-Botschaften ohne Kommentar zu Vorrednern).</div></div></div>
+<div class="blk p"><p>Für die schriftliche Reflexion wird die Lektion mit dem hermeneutischen Dreischritt (beschreiben, theoriegeleitet interpretieren, kriteriengeleitet beurteilen) an Merkmal 9 und seinen Indikatoren gespiegelt. Eine SOFT-Analyse (Satisfactions, Opportunities, Faults, Threats) verbindet den Rückblick mit den Entwicklungsschritten, die Kriterium 5 verlangt.</p></div>
+</section><section class="kap" data-num="10" data-role="sicherung" data-quer="0" data-title="Stimmigkeitsprüfung (Schritt 18)">
+<div class="blk p"><p>Vor der Durchführung wird die Planung an den sieben Stimmigkeitskriterien der BKU-Konzeption geprüft:</p></div>
+<div class="blk keep"><p class="cap"><b>Tabelle 13: Stimmigkeitskriterien</b></p></div>
+<div class="blk table"><table class="tab t13"><thead><tr><th><p><b>Stimmigkeitskriterium</b></p></th><th><p><b>Umsetzung in dieser Planung</b></p></th></tr></thead><tbody><tr><td><p><b>1 Lückenlose Zielauswertung</b></p></td><td><p>Jedes Feinziel hat einen eigenen Überprüfungsschritt mit Indikator und Handlungsalternative (Tabelle 6).</p></td></tr><tr><td><p><b>2 Taxonomie-Konformität</b></p></td><td><p>K2 wird im Input und am Begleitblatt erarbeitet, K3 in der Tandemarbeit angewendet, K4 in Runde 2 als Synthese geführt. Kein Feinziel verlangt ein K6-Werturteil (Entscheid E-090).</p></td></tr><tr><td><p><b>3 Mathematische Konsistenz</b></p></td><td><p>36 verplante Minuten und 9 Minuten Reserve (20 %). Die Tandemarbeit von 12 Minuten entspricht dem Faktor 1,5 bis 2 bei einer Lösungszeit der Lehrperson von 6 bis 8 Minuten (Tabelle 8).</p></td></tr><tr><td><p><b>4 Infrastrukturelle Absicherung</b></p></td><td><p>Alle Medien sind in der Materialliste erfasst; Plan B liegt ausgedruckt vor (Kapitel 8).</p></td></tr><tr><td><p><b>5 Vollständige Transparenz</b></p></td><td><p>Ziele, FERTIG-Kriterien und die Ansage, dass nichts bewertet wird, stehen ab Minute 1 auf Folie 2; das Raster wird vor der Arbeitsphase projiziert und ausgeteilt; die zensierungsfreien Zonen sind angesagt und im Verlaufsplan gekennzeichnet.</p></td></tr><tr><td><p><b>6 Curriculare Passung (E-107)</b></p></td><td><p>Die Modelllektion enthält keine benotete Kontrolle und kein Leistungsziel aus einem Bildungsplan; das Kriterium betrifft sie deshalb nicht.</p></td></tr><tr><td><p><b>7 Kausale Bedingungsfolge</b></p></td><td><p>Jeder Befund der Bedingungsanalyse mündet in eine Massnahme der Lektion (Tabelle 2).</p></td></tr></tbody></table></div>
+</section>
+</div>
+<script>// Paginate the hidden source chapters into fixed A4 pages, then fill page numbers, TOC, rail and progress.
+(function () {
+  const out = document.getElementById('out');
+  const src = document.getElementById('src');
+  const RAIL = ['Start', 'Kap. 1', 'Kap. 2', 'Kap. 3', 'Kap. 4', 'Kap. 5', 'Kap. 6', 'Kap. 7', 'Kap. 8', 'Kap. 9', 'Kap. 10'];
+
+  function newPage(kap, cont) {
+    const p = document.createElement('div');
+    const role = kap.dataset.role;
+    p.className = 'page r-' + role + (kap.dataset.quer === '1' ? ' quer' : '');
+    p.dataset.kapnum = kap.dataset.num;
+    p.innerHTML =
+      '<div class="band"><span class="band-chip">Kapitel ' + kap.dataset.num + '</span>' +
+      '<span class="band-t"></span>' + (cont ? '<span class="band-fs">Fortsetzung</span>' : '') +
+      '<span class="prog"><i></i></span></div><div class="body"></div>';
+    p.querySelector('.band-t').textContent = kap.dataset.title;
+    if (kap.dataset.title.length > 45) p.querySelector('.band-t').classList.add('lang');
+    if (!cont) p.id = 'kap-' + kap.dataset.num;
+    out.appendChild(p);
+    return p.querySelector('.body');
+  }
+  const over = b => b.scrollHeight > b.clientHeight + 1;
+
+  function placeTable(blk, kap, state) {
+    const tbl = blk.querySelector('table');
+    const rows = Array.from(tbl.tBodies[0].rows);
+    let i = 0;
+    while (i < rows.length) {
+      const piece = document.createElement('div');
+      piece.className = 'blk table';
+      const t = tbl.cloneNode(false);
+      t.appendChild(tbl.tHead.cloneNode(true));
+      const tb = document.createElement('tbody');
+      t.appendChild(tb);
+      piece.appendChild(t);
+      state.body.appendChild(piece);
+      let n = 0;
+      while (i < rows.length) {
+        tb.appendChild(rows[i].cloneNode(true));
+        if (over(state.body)) { tb.lastChild.remove(); break; }
+        i++; n++;
+      }
+      if (n === 0) {
+        piece.remove();
+        if (state.body.children.length === 0) { // a single row taller than a page: place it anyway, flag it
+          tb.appendChild(rows[i].cloneNode(true)); state.body.appendChild(piece); i++;
+          state.body.closest('.page').dataset.over = '1';
+        }
+      }
+      if (i < rows.length) {
+        // keep a caption that ended up alone at the bottom together with the table
+        state.body = newPage(kap, true);
+      }
+    }
+  }
+
+  src.querySelectorAll('section.kap').forEach(kap => {
+    const state = { body: newPage(kap, false) };
+    const blks = Array.from(kap.children);
+    for (let k = 0; k < blks.length; k++) {
+      const blk = blks[k];
+      if (blk.classList.contains('table')) { placeTable(blk, kap, state); continue; }
+      const node = blk.cloneNode(true);
+      state.body.appendChild(node);
+      if (over(state.body)) {
+        node.remove();
+        // move trailing keep-with-next blocks (headings, captions) along
+        const carry = [];
+        while (state.body.lastChild && state.body.lastChild.classList.contains('keep')) carry.unshift(state.body.removeChild(state.body.lastChild));
+        state.body = newPage(kap, true);
+        carry.forEach(c => state.body.appendChild(c));
+        state.body.appendChild(node);
+        if (over(state.body) && !blk.classList.contains('table')) state.body.closest('.page').dataset.over = '1';
+      } else if (blk.classList.contains('keep') && blks[k + 1] && blks[k + 1].classList.contains('table')) {
+        // caption/heading directly before a table: needs room for header + first row
+        const t = blks[k + 1].querySelector('table');
+        const probe = document.createElement('div');
+        probe.className = 'blk table';
+        const tt = t.cloneNode(false);
+        tt.appendChild(t.tHead.cloneNode(true));
+        const tb = document.createElement('tbody'); tb.appendChild(t.tBodies[0].rows[0].cloneNode(true)); tt.appendChild(tb);
+        probe.appendChild(tt);
+        state.body.appendChild(probe);
+        const tooTight = over(state.body);
+        probe.remove();
+        if (tooTight) {
+          const carry = [];
+          while (state.body.lastChild && state.body.lastChild.classList.contains('keep')) carry.unshift(state.body.removeChild(state.body.lastChild));
+          state.body = newPage(kap, true);
+          carry.forEach(c => state.body.appendChild(c));
+        }
+      }
+    }
+  });
+  src.remove();
+
+  // page furniture
+  const pages = Array.from(out.querySelectorAll('.page'));
+  const firstPage = {};
+  pages.forEach((p, idx) => {
+    const nr = idx + 1;
+    const kn = p.dataset.kapnum;
+    if (kn && !(kn in firstPage)) firstPage[kn] = nr;
+    if (p.classList.contains('cover')) return;
+    const rail = document.createElement('nav');
+    rail.className = 'rail';
+    RAIL.forEach((r, i) => {
+      const a = document.createElement('a');
+      a.href = i === 0 ? '#inhalt' : '#kap-' + i;
+      a.innerHTML = '<span>' + r + '</span>';
+      if (String(i) === kn) a.className = 'on';
+      rail.appendChild(a);
+    });
+    p.appendChild(rail);
+    const f = document.createElement('div');
+    f.className = 'foot';
+    const t = p.querySelector('.band-t').textContent;
+    f.innerHTML = '<div class="f-box"><b>Modelllektion</b>Merkmal 9</div><div class="f-kap"><b></b><span></span></div><div class="f-nr">' + nr + '</div>';
+    f.querySelector('.f-kap b').textContent = kn === '0' ? 'Start' : 'Kapitel ' + kn;
+    f.querySelector('.f-kap span').textContent = t;
+    p.appendChild(f);
+  });
+  out.querySelector('.toc-page').id = 'inhalt';
+  // progress bar per chapter
+  const byKap = {};
+  pages.forEach(p => { const k = p.dataset.kapnum; if (k && k !== '0') (byKap[k] = byKap[k] || []).push(p); });
+  Object.values(byKap).forEach(list => list.forEach((p, i) => {
+    p.querySelector('.prog i').style.width = ((i + 1) / list.length * 100) + '%';
+  }));
+  document.querySelectorAll('.toc-p').forEach(s => { s.textContent = firstPage[s.dataset.kap]; });
+  document.body.dataset.pages = pages.length;
+  document.body.dataset.over = pages.filter(p => p.dataset.over === '1').length;
+  document.body.dataset.done = '1';
+})();
+</script>
+</body></html>

@@ -1,0 +1,58 @@
+{
+ "nr": 390,
+ "slug": "390-einfuegen.verknuepfungen.m.Verweis_auf_Sprungziel_.1",
+ "datei": "modell",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Verweis auf Sprungziel …",
+ "art": "Menüeintrag",
+ "elter": "Link (Optionen)",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (2 Einträge)",
+ "begruendung": "",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [
+  [
+   "#out · 9 Merkmal 9 nach Hilbert Meyer Modelllektion Transparente Le",
+   "#src · Die Modelllektion ist Pflichtwahlthema 1 im didaktischen Bas"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "nfuegen\" data-taste=\"N\" aria-haspopup=\"menu\" aria-expanded=\"true\">Einfügen</button><button type=\"button\" role=\"tab\" id=\"lw-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6706
+}

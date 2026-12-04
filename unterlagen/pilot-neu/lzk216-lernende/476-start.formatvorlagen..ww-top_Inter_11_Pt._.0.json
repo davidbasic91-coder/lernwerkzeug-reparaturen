@@ -1,0 +1,34 @@
+{
+ "nr": 476,
+ "slug": "476-start.formatvorlagen..ww-top_Inter_11_Pt._.0",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": ".ww-top (Inter, 11 Pt.)",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Knopf nicht erreichbar: Knopf nicht im Reiter «start» (Ziel/Datei)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "foto": "476-start.formatvorlagen..ww-top_Inter_11_Pt._.0.png"
+}

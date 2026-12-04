@@ -1,0 +1,76 @@
+{
+ "nr": 254,
+ "slug": "254-ueberpruefen.dokumentpruefung.pruefregeln.zeit.0",
+ "datei": "zf-ls105",
+ "id": "pruefregeln.zeit",
+ "reiter": "ueberpruefen",
+ "gruppe": "dokumentpruefung",
+ "label": "Zeitbilanz",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Zeitbilanz",
+   "knoepfe": [
+    "Abbrechen",
+    "Sollzeit setzen"
+   ],
+   "felder": 1,
+   "text": "Zeitbilanz In der Datei steht keine Zeitangabe («n Min.» direkt unter einer Überschrift). Sollzeit in Minuten (leer lassen = keine): Abbrechen Sollzeit setzen"
+  },
+  {
+   "titel": "Zeitbilanz",
+   "knoepfe": [
+    "Abbrechen",
+    "Sollzeit setzen"
+   ],
+   "felder": 1,
+   "text": "Zeitbilanz In der Datei steht keine Zeitangabe («n Min.» direkt unter einer Überschrift). Sollzeit in Minuten (leer lassen = keine): Abbrechen Sollzeit setzen"
+  },
+  {
+   "titel": "Zeitbilanz",
+   "knoepfe": [
+    "Abbrechen",
+    "Sollzeit setzen"
+   ],
+   "felder": 1,
+   "text": "Zeitbilanz In der Datei steht keine Zeitangabe («n Min.» direkt unter einer Überschrift). Sollzeit in Minuten (leer lassen = keine): Abbrechen Sollzeit setzen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Zeitbilanz / Zeitbilanz / Zeitbilanz",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 15,
+  "tag": "h1"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Zeitbilanz",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "254-ueberpruefen.dokumentpruefung.pruefregeln.zeit.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "254-ueberpruefen.dokumentpruefung.pruefregeln.zeit.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 11852
+}

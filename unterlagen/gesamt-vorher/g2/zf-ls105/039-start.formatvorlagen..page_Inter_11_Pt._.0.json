@@ -1,0 +1,35 @@
+{
+ "nr": 39,
+ "slug": "039-start.formatvorlagen..page_Inter_11_Pt._.0",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": ".page (Inter, 11 Pt.)",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "–",
+ "unterart": "Eintrag gibt es in dieser Datei nicht (dateiabhängige Galerie)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "liste",
+  "tabelle(nicht gewählt)",
+  "objekt(nicht gewählt)"
+ ],
+ "ziel": "liste",
+ "zielInfo": {
+  "tag": "li",
+  "text": "Worum es geht",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1
+}

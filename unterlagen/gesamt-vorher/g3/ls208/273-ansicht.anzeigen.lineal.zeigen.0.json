@@ -1,0 +1,59 @@
+{
+ "nr": 273,
+ "slug": "273-ansicht.anzeigen.lineal.zeigen.0",
+ "datei": "ls208",
+ "id": "lineal.zeigen",
+ "reiter": "ansicht",
+ "gruppe": "anzeigen",
+ "label": "Lineal",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Es gibt kein umgebendes Element mehr (die Seite ist schon gewählt).",
+   "art": "hinweis"
+  },
+  {
+   "text": "Lineal eingeblendet. Ziehe die Marken für die Einzüge des gewählten Absatzes; aus dem Lineal ziehst du Hilfslinien.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Anzeige im Dokument ändert sich",
+ "begruendung": "Es gibt kein umgebendes Element mehr (die Seite ist schon gewählt). | Lineal eingeblendet. Ziehe die Marken für die Einzüge des gewählten Absatzes; aus dem Lineal ziehst du Hilfslinien.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 8,
+  "tag": "section"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Lineal",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "pel--3\"><button type=\"button\" role=\"checkbox\" aria-checked=\"true\" class=\"lw-bo-haken lw-w\" data-befehl=\"lineal.zeigen\" data"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9632
+}

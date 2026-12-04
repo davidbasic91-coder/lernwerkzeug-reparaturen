@@ -1,0 +1,82 @@
+{
+ "nr": 244,
+ "slug": "244-referenzen.beschriftungen.verweis.einfuegen.0",
+ "datei": "zf-ls105",
+ "id": "verweis.einfuegen",
+ "reiter": "referenzen",
+ "gruppe": "beschriftungen",
+ "label": "Querverweis",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (25 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Querverweis",
+ "hoGrund": false,
+ "menue": [
+  [
+   "#worum · Worum es geht",
+   "#t1 · 1 · Möglichkeiten der Entscheidungsfindung",
+   "#t2 · 2 · Moderation des Entscheidungsprozesses",
+   "#t3 · 3 · Adressatengerechte Moderationsmethoden",
+   "#t4 · 4 · Dreischritt der Selbstbestimmung (H. Walther)",
+   "#t5 · 5 · Rechtliche Grenzen der Kompetenzen einer Fachperson Betr",
+   "#begriffe · Fachbegriffe auf einen Blick",
+   "#lernziele · Lernziele und wo sie stehen",
+   "#quellen · Quellenverzeichnis",
+   "#ar",
+   "#bs-sprite",
+   "#bsi-buch",
+   "#bsi-dokument",
+   "#bsi-gesetz",
+   "#bsi-gluehbirne",
+   "#bsi-haken",
+   "#bsi-info",
+   "#bsi-kalender",
+   "#bsi-kompass",
+   "#bsi-lesezeichen",
+   "#bsi-person",
+   "#bsi-uhr",
+   "#bsi-warnung",
+   "#bsi-weggabel",
+   "#bsi-ziel"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "erenzen\" data-taste=\"S\" aria-haspopup=\"menu\" aria-expanded=\"true\">Referenzen</button><button type=\"button\" role=\"tab\" id=\"l"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7631
+}

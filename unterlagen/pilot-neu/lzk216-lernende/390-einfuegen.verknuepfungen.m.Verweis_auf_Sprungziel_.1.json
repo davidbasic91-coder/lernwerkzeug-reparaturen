@@ -1,0 +1,74 @@
+{
+ "nr": 390,
+ "slug": "390-einfuegen.verknuepfungen.m.Verweis_auf_Sprungziel_.1",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Verweis auf Sprungziel …",
+ "art": "Menüeintrag",
+ "elter": "Link (Optionen)",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (18 Einträge)",
+ "begruendung": "",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [
+  [
+   "#ah",
+   "#ahg",
+   "#ahs",
+   "#ah",
+   "#ahg",
+   "#ahs",
+   "#ah",
+   "#ahg",
+   "#ahs",
+   "#ah",
+   "#ahg",
+   "#ahs",
+   "#ah",
+   "#ahg",
+   "#ahs",
+   "#ah",
+   "#ahg",
+   "#ahs"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "nfuegen\" data-taste=\"N\" aria-haspopup=\"menu\" aria-expanded=\"true\">Einfügen</button><button type=\"button\" role=\"tab\" id=\"lw-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6748
+}

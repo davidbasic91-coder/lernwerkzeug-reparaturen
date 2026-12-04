@@ -1,0 +1,54 @@
+{
+ "nr": 3,
+ "slug": "003-start.zwischenablage.bearbeiten.kopieren.0",
+ "datei": "modell-folien",
+ "id": "bearbeiten.kopieren",
+ "reiter": "start",
+ "gruppe": "zwischenablage",
+ "label": "Kopieren",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Kopiert.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Anzeige im Dokument ändert sich",
+ "begruendung": "Kopiert.",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Kopieren (⌘C)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": true,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6983
+}

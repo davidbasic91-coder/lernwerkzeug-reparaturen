@@ -1,0 +1,62 @@
+{
+ "nr": 315,
+ "slug": "315-start.schrift.m.Akzent.0",
+ "datei": "ls208",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Akzent",
+ "art": "Menüeintrag",
+ "elter": "Schriftfarbe",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "<span style=\"color:#9A4A22\">Ethische</span>",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "h1",
+  "text": "Ethische Prinzipien",
+  "wort": "Ethische"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "h1"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 298983,
+  "altLen": 8,
+  "neuLen": 43,
+  "alt": "Ethische",
+  "neu": "<span style=\"color:#9A4A22\">Ethische</span>",
+  "umfeld": "ass=\"over\">Arbeitsdossier&emsp;Lernsituation 2.08</div>\n<h1><span style=\"color:#9A4A22\">Ethische</span> Prinzipien</h1>\n<div class=\"sub\">Sich an ethischen Prinzipi"
+ },
+ "foto": "315-start.schrift.m.Akzent.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8161
+}

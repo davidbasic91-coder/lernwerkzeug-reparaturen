@@ -1,0 +1,57 @@
+{
+ "nr": 519,
+ "slug": "519-k-ho-lernpfad.ho-lp-seite.lp.zonen.0",
+ "datei": "lzk216-lernende",
+ "id": "lp.zonen",
+ "reiter": "k-ho-lernpfad",
+ "gruppe": "ho-lp-seite",
+ "label": "Teile und Zonen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Datei ist kein Lernpfad (keine Seiten mit data-baustein oder Zonenleiste .thumbs).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Die Datei ist kein Lernpfad (keine Seiten mit data-baustein oder Zonenleiste .thumbs). | Die Datei ist kein Lernpfad (keine Seiten mit data-baustein oder Zonenleiste .thumbs).",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Die Datei ist kein Lernpfad (keine Seiten mit data-baustein oder Zonenleiste .thumbs).",
+ "tipp": "Teile und Zonen bearbeiten · Die Datei ist kein Lernpfad (keine Seiten mit data-baustein oder Zonenleiste .thumbs).",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "519-k-ho-lernpfad.ho-lp-seite.lp.zonen.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13450
+}

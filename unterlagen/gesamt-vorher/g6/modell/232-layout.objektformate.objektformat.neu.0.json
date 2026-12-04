@@ -1,0 +1,75 @@
+{
+ "nr": 232,
+ "slug": "232-layout.objektformate.objektformat.neu.0",
+ "datei": "modell",
+ "id": "objektformat.neu",
+ "reiter": "layout",
+ "gruppe": "objektformate",
+ "label": "Objektformat",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Neues Objektformat",
+   "knoepfe": [
+    "Abbrechen",
+    "Anlegen"
+   ],
+   "felder": 1,
+   "text": "Neues Objektformat Name (die Gestaltung des Elements wird zum Format) Abbrechen Anlegen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-stil=\"objektformate\">[data-lw-objektformat=\"Format 1\"]:not(#lw-0):not(#lw-1){}</style></head>\n<body>\n<div id=\"out\">\n<div class=\"page cover\">\n  <di",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Objektformat: neu aus Auswahl, anwenden, bearbeiten, lösen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "232-layout.objektformate.objektformat.neu.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9249,
+  "altLen": 258,
+  "neuLen": 391,
+  "alt": "/head>\n<body>\n<div id=\"out\">\n<div class=\"page cover\">\n  <div class=\"cover-art\"><div class=\"ring r1\"></div><div class=\"ring r2\"></div><div class=\"ring r3\"></div>\n    <div class=\"cover-nine\">9</div></div>\n  <div class=\"cover-card\">\n    <div c",
+  "neu": "style data-lw-stil=\"objektformate\">[data-lw-objektformat=\"Format 1\"]:not(#lw-0):not(#lw-1){}</style></head>\n<body>\n<div id=\"out\">\n<div class=\"page cover\">\n  <div class=\"cover-art\"><div class=\"ring r1\"></div><div class=\"ring r2\"></div><div c",
+  "umfeld": "ly) */\n.page[data-over=\"1\"]{outline:3px solid red}\n</style><style data-lw-stil=\"objektformate\">[data-lw-objektformat=\"Format 1\"]:not(#lw-0):not(#lw-1){}</style></head>\n<body>\n<div id=\"out\">\n<div class=\"page cover\">\n  <div class=\"cover-art\"><div class=\"ring r1\"></div><div class=\"ring r2\"></div><div c"
+ },
+ "foto": "232-layout.objektformate.objektformat.neu.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10103
+}

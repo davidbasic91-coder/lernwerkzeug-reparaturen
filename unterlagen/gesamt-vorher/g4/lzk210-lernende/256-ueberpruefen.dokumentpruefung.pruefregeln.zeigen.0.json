@@ -1,0 +1,56 @@
+{
+ "nr": 256,
+ "slug": "256-ueberpruefen.dokumentpruefung.pruefregeln.zeigen.0",
+ "datei": "lzk210-lernende",
+ "id": "pruefregeln.zeigen",
+ "reiter": "ueberpruefen",
+ "gruppe": "dokumentpruefung",
+ "label": "Prüfregeln",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Prüfregeln",
+   "knoepfe": [
+    "Schliessen"
+   ],
+   "felder": 0,
+   "text": "Prüfregeln Geprüft wurde eine Kopie der Datei (nur lesen, nichts geändert). «Seite n» zählt die Seiten der Datei. Hinweis: Seite 1: Dieser Satz hat 23 Wörter: «"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Dialog zeigt Inhalt",
+ "begruendung": "Prüfregeln",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 23,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Prüfregeln",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "256-ueberpruefen.dokumentpruefung.pruefregeln.zeigen.0-dialog.png",
+ "dialogNurInfo": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6953
+}

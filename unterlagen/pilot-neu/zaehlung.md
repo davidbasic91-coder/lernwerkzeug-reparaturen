@@ -1,0 +1,210 @@
+# Zählung
+
+| Datei | A | B | C | ? | – (nicht gemessen / nicht im Band) | Datei beschädigt |
+|---|---|---|---|---|---|---|
+| lzk216-lernende | 272 | 113 | 128 | 48 | 180 | nein |
+
+## lzk216-lernende: C-Liste (128)
+- [start/schrift] fuellung.setzen «Füllfarbe»: keine Wirkung ohne Meldung
+- [start/formatvorlagen] Alle Formatvorlagen anzeigen >  «AaBbCc.page»: falsche Wirkung (nachträglich) – Sollwirkung für «Alle Formatvorlagen anzeigen > AaBbCc.page» nicht erfüllt: 
+- [layout/umbruch] absatz.zusammenhalten «Nicht vom nächsten Absatz trennen»: falsche Wirkung (nachträglich) – Sollwirkung für «absatz.zusammenhalten» nicht erfüllt:  style="break-inside:avoid"
+- [start/schrift] Textmarker >  «Grün»: falsche Wirkung (nachträglich) – Sollwirkung für «Textmarker > Grün» nicht erfüllt: <span style="background-color:#FFF59D">ganze</span>
+- [start/schrift] Textmarker >  «Blau»: falsche Wirkung (nachträglich) – Sollwirkung für «Textmarker > Blau» nicht erfüllt: <span style="background-color:#FFF59D">ganze</span>
+- [start/schrift] Textmarker >  «Rosa»: falsche Wirkung (nachträglich) – Sollwirkung für «Textmarker > Rosa» nicht erfüllt: <span style="background-color:#FFF59D">ganze</span>
+- [start/schrift] Textmarker >  «Orange»: falsche Wirkung (nachträglich) – Sollwirkung für «Textmarker > Orange» nicht erfüllt: <span style="background-color:#FFF59D">ganze</span>
+- [k-ho-lernpfad/ho-lp-symbol] symbol.aendern «Symbol ändern»: falsche Wirkung (nachträglich) – Sollwirkung für «symbol.aendern» nicht erfüllt: 4 24" preserveAspectRatio="none">< data-lw-symbol="person" fill="none" stroke="currentColor" stroke-linecap="rou
+- [ansicht/anzeigen] W24 «Navigationsbereich»: nicht erreichbar – im Original-Modus nicht gezeigt (nicht in den geprüften Zielen/Dateien aufgetaucht) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpru
+- [start/folien] P3 «Layout»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [start/folien] folien.layout-zuruecksetzen «Zurücksetzen»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [start/folien] seite.duplizieren «Duplizieren»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [start/zeichnen-anordnen] rahmen.gestalten «Rahmenstil»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [einfuegen/verknuepfungen-pr] sprungknopf.einfuegen «Sprungknopf»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [einfuegen/kopffuss-pr] P5 «Foliennummer»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [entwurf/designs-pr] designs «»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [entwurf/varianten-pr] formatvorlagen.bereich «Stilbereich»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [entwurf/anpassen-pr] P3 «Layout»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [entwurf/anpassen-pr] P1 «Folien-grösse»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-vorschau] uebergang.vorschau «Vorschau»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-effekte] uebergang.art.keiner «Ohne»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-effekte] uebergang.art.ueberblenden «Überblenden»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-effekte] uebergang.art.schieben «Schieben»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-effekte] uebergang.art.wischen «Wischen»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-effekte] uebergang.art.aufdecken «Aufdecken»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-effekte] uebergang.art.teilen «Teilen»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-effekte] uebergang.art.zoomen «Zoomen»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-effekte] uebergang.art.schwarzblende «Schwarzblende»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-effekte] uebergang.richtung «Effekt-Optionen»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-effekte] P20 «Alle Optionen»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-dauer] uebergang.dauer «Dauer»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-dauer] uebergang.auto-an «Automatisch weiter»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-dauer] uebergang.auto-an «Zeit wählen»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [uebergaenge/ueb-dauer] uebergang.alle «Auf alle anwenden»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [animationen/anim-vorschau] animation.vorschau «Vorschau»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [animationen/anim-effekte] animation.effekt.erscheinen «Erscheinen»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [animationen/anim-effekte] animation.effekt.einblenden «Einblenden»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [animationen/anim-effekte] animation.effekt.einfliegen «Einfliegen»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [animationen/anim-effekte] animation.effekt.zoomen «Zoomen»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [animationen/anim-effekte] animation.effekt.pulsieren «Pulsieren»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [animationen/anim-effekte] animation.effekt.vergroessern «Vergrössern»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [animationen/anim-effekte] animation.effekt.ausblenden «Ausblenden»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [animationen/anim-effekte] animation.effekt.hinausfliegen «Hinausfliegen»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [animationen/anim-effekte] P21 «Alle Effekte»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [animationen/anim-erweitert] animation.zeigen «Ablauf zeigen»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [animationen/anim-erweitert] animation.start-wahl «Start»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [animationen/anim-erweitert] animation.entfernen «Entfernen»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [schau/schau-starten] schau.start «Vom Anfang»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [schau/schau-starten] schau.start-aktuell «Ab dieser Folie»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [schau/schau-starten] P18 «Referenten-Ansicht»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [schau/schau-einrichten] P17 «Einrichten …»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [ansicht/ansichten-pr] pdfwerkstatt.zeigen «PDF-Werkstatt»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [ansicht/master-pr] P2 «Folienmaster»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [ansicht/master-pr] P24 «Handzettel»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [ansicht/anzeigen-pr] lineal.zeigen «Lineal»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [ansicht/anzeigen-pr] W24 «Gliederung»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [ansicht/anzeigen-pr] objekt.einrasten «Intelligente Führungslinien»: nicht erreichbar – Reiter nur für Präsentationen (im Original-Modus nie gezeigt) | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenzen,ueberpruefen,ansicht,k-ho-lern
+- [k-objekt/k-obj-form] form.eigenschaften «Form bearbeiten»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-form] rahmen.gestalten «Rahmen»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-form] rahmen.stil-kopieren «Stil kopieren»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-form] rahmen.stil-einfuegen «Stil einfügen»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-form] rahmen.stil-entfernen «Stil entfernen»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-verknuepfen] kette.verknuepfen «Verknüpfung erstellen»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-verknuepfen] kette.trennen «Verknüpfung aufheben»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-verknuepfen] kette.zeigen «Verkettungen zeigen»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-anordnen] objekt.vor «Eine Ebene nach vorn»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-anordnen] objekt.zurueck «Eine Ebene nach hinten»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-umbruch] umfluss.zeigen «Textumbruch»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-autofit] rahmen.autofit-text «Textanpassung»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-gruppe] objekt.entsperren «Entsperren»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-lage] objekt.lage «Lage und Grösse»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-lage] ausrichten.drehung-null «Drehung 0°»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-weiter] objekt.link «Link / Sprung»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-objekt/k-obj-weiter] objekt.fassung-alle «Fassung»: nicht erreichbar – Kontextreiter «Objekt» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refere
+- [k-bild/k-bild-kern] bild.ersetzen «Ersetzen»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-bild/k-bild-kern] bild.zuschneiden «Zuschneiden»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-bild/k-bild-kern] bild.zuschneiden-prozent «Prozentwerte»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-bild/k-bild-kern] bild.drehen «Links drehen»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-bild/k-bild-kern] bild.verhaeltnis «Originalmass»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-bild/k-bild-beschreiben] bild.alttext «Alternativtext»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-bild/k-bild-beschreiben] bild.beschriftung «Beschriftung»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-bild/k-bild-platz] bild.loesen «Vom Text lösen»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-bild/k-bild-platz] bild.einsetzen «In den Text»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-bild/k-bild-umbruch] umfluss.zeigen «Textumbruch»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-bild/k-bild-anordnen] objekt.lage «Lage und Grösse»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-bild/k-bild-anordnen] rahmen.gestalten «Rahmen»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-bild/k-bild-anordnen] objekt.link «Link»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-bild/k-bild-anordnen] bild.werkzeug «Bildwerkzeuge»: nicht erreichbar – Kontextreiter «Bild» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,referenz
+- [k-tabellenentwurf/k-tab-opt] tabelle.kopfzeile «Überschriftenzeile»: nicht erreichbar – Kontextreiter «Tabellenentwurf» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layo
+- [k-tabellenentwurf/k-tab-stil] tabelle.stil «Tabellenstil»: nicht erreichbar – Kontextreiter «Tabellenentwurf» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layo
+- [k-tabellenentwurf/k-tab-stil] tabelle.ampel «Ampel»: nicht erreichbar – Kontextreiter «Tabellenentwurf» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layo
+- [k-tabellenlayout/k-tab-zellen] tabelle.zellen-verbinden «Zellen verbinden»: nicht erreichbar – Kontextreiter «Tabellenlayout» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layou
+- [k-tabellenlayout/k-tab-zellen] tabelle.zelle-teilen «Zelle teilen»: nicht erreichbar – Kontextreiter «Tabellenlayout» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layou
+- [k-tabellenlayout/k-tab-loeschen] tabelle.zeile-loeschen «Zeile löschen»: nicht erreichbar – Kontextreiter «Tabellenlayout» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layou
+- [k-tabellenlayout/k-tab-loeschen] tabelle.spalte-loeschen «Spalte löschen»: nicht erreichbar – Kontextreiter «Tabellenlayout» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layou
+- [k-tabellenlayout/k-tab-loeschen] tabelle.loeschen «Tabelle löschen»: nicht erreichbar – Kontextreiter «Tabellenlayout» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layou
+- [k-tabellenlayout/k-tab-groesse] tabelle.breiten «Spalten gleich»: nicht erreichbar – Kontextreiter «Tabellenlayout» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layou
+- [k-tabellenlayout/k-tab-groesse] tabelle.teilen «Tabelle teilen»: nicht erreichbar – Kontextreiter «Tabellenlayout» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layou
+- [k-tabellenlayout/k-tab-daten] tabelle.sortieren-auf «Aufsteigend»: nicht erreichbar – Kontextreiter «Tabellenlayout» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layou
+- [k-tabellenlayout/k-tab-daten] tabelle.sortieren-ab «Absteigend»: nicht erreichbar – Kontextreiter «Tabellenlayout» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layou
+- [k-lernpfad/k-lp-baustein] lp.baustein.einfuegen «Baustein einfügen»: nicht erreichbar – Kontextreiter «Lernpfad» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refe
+- [k-lernpfad/k-lp-baustein] lp.baustein.duplizieren «Duplizieren»: nicht erreichbar – Kontextreiter «Lernpfad» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refe
+- [k-lernpfad/k-lp-baustein] lp.baustein.hoch «Nach oben»: nicht erreichbar – Kontextreiter «Lernpfad» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refe
+- [k-lernpfad/k-lp-baustein] lp.baustein.runter «Nach unten»: nicht erreichbar – Kontextreiter «Lernpfad» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refe
+- [k-lernpfad/k-lp-baustein] lp.baustein.loeschen «Löschen»: nicht erreichbar – Kontextreiter «Lernpfad» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refe
+- [k-ho-kopffuss/ho-kf-bearb] kopffuss.bearbeiten «Kopfzeile»: nicht erreichbar – Kontextreiter «Kopf- und Fusszeile» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,
+- [k-ho-kopffuss/ho-kf-bearb] fusszeile.bearbeiten «Fusszeile»: nicht erreichbar – Kontextreiter «Kopf- und Fusszeile» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,
+- [k-ho-kopffuss/ho-kf-bearb] kopffuss.seitenzahl «Seitenzahl»: nicht erreichbar – Kontextreiter «Kopf- und Fusszeile» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,
+- [k-ho-kopffuss/ho-kf-zu] kopffuss.schliessen «Schliessen»: nicht erreichbar – Kontextreiter «Kopf- und Fusszeile» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,
+- [k-kopffuss/k-kf-zahl] kopffuss.seitenzahl «Seitenzahl»: nicht erreichbar – Kontextreiter «Kopf- und Fusszeile» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,
+- [k-kopffuss/k-kf-zahl] kopffuss.zahlformat «Format»: nicht erreichbar – Kontextreiter «Kopf- und Fusszeile» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,
+- [k-kopffuss/k-kf-zahl] kopffuss.feld «Feld»: nicht erreichbar – Kontextreiter «Kopf- und Fusszeile» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,
+- [k-kopffuss/k-kf-optionen] kopffuss.erste-anders «Erste Seite anders»: nicht erreichbar – Kontextreiter «Kopf- und Fusszeile» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,
+- [k-kopffuss/k-kf-optionen] kopffuss.gerade-anders «Gerade und ungerade Seiten anders»: nicht erreichbar – Kontextreiter «Kopf- und Fusszeile» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,
+- [k-kopffuss/k-kf-lage] kf-abstand-kopf «Kopfzeile oben:»: nicht erreichbar – Kontextreiter «Kopf- und Fusszeile» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,
+- [k-kopffuss/k-kf-lage] kf-abstand-fuss «Fusszeile unten:»: nicht erreichbar – Kontextreiter «Kopf- und Fusszeile» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,
+- [k-kopffuss/k-kf-mehr] kopffuss.zeigen «Alle Einstellungen …»: nicht erreichbar – Kontextreiter «Kopf- und Fusszeile» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,
+- [k-kopffuss/k-kf-schliessen] kopffuss.schliessen «Schliessen»: nicht erreichbar – Kontextreiter «Kopf- und Fusszeile» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,
+- [k-ho-element/ho-el-bearb] objekt.frei «Frei verschieben»: nicht erreichbar – Kontextreiter «Element» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refer
+- [k-ho-element/ho-el-bearb] objekt.hoch «Nach oben»: nicht erreichbar – Kontextreiter «Element» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refer
+- [k-ho-element/ho-el-bearb] objekt.runter «Nach unten»: nicht erreichbar – Kontextreiter «Element» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refer
+- [k-ho-element/ho-el-format] objekt.hintergrund «Hintergrund»: nicht erreichbar – Kontextreiter «Element» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refer
+- [k-ho-element/ho-el-format] objekt.rahmen «Rahmen»: nicht erreichbar – Kontextreiter «Element» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refer
+- [k-ho-element/ho-el-kennz] objekt.nicht-drucken «Nicht drucken»: nicht erreichbar – Kontextreiter «Element» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refer
+- [k-ho-element/ho-el-kennz] objekt.ebene «Ebene»: nicht erreichbar – Kontextreiter «Element» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refer
+- [k-ho-element/ho-el-kennz] notiz.setzen «Notiz»: nicht erreichbar – Kontextreiter «Element» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refer
+- [k-ho-element/ho-el-tabelle] tabelle.zeile-weg «Zeile löschen»: nicht erreichbar – Kontextreiter «Element» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refer
+- [k-ho-element/ho-el-tabelle] tabelle.spalte-weg «Spalte löschen»: nicht erreichbar – Kontextreiter «Element» des Werkzeug-Modells, im Original-Modus nicht gezeigt oder nicht erreicht | Reiter in dieser Datei: start,einfuegen,entwurf,layout,refer
+
+## lzk216-lernende: ?-Liste (48)
+- [start/zwischenablage] bearbeiten.kopieren «Kopieren»: Erfolgsmeldung ohne erkennbare Änderung
+- [einfuegen/einfuegepanel] einfuegen.panel «Einfüge-Panel öffnen»: Dialog bestätigt, aber keine Änderung
+- [einfuegen/illustrationen] einfuegen.panel «Bilder»: Dialog bestätigt, aber keine Änderung
+- [einfuegen/illustrationen] einfuegen.panel «Diagramm»: Dialog bestätigt, aber keine Änderung
+- [einfuegen/felder] W29 «Ausfüllfelder»: Dialog bestätigt, aber keine Änderung
+- [einfuegen/felder] W31 «Seriendruck»: Dialog bestätigt, aber keine Änderung
+- [einfuegen/verknuepfungen] kommentar.neu «Kommentar»: Dialog bestätigt, aber keine Änderung
+- [einfuegen/symbole] P14 «Video und Ton»: Dialog bestätigt, aber keine Änderung
+- [einfuegen/symbole] W34 «Formel»: Dialog bestätigt, aber keine Änderung
+- [einfuegen/illustrationen] Diagramm (Optionen) >  «Diagramm aus Zahlen …»: Dialog bestätigt, aber keine Änderung
+- [einfuegen/bausteine] Bausteine (Optionen) >  «Auswahl als Baustein sichern»: Dialog bestätigt, aber keine Änderung
+- [einfuegen/felder] Ausfüllfelder (Optionen) >  «Lerncheck-Bausteine …»: Dialog bestätigt, aber keine Änderung
+- [einfuegen/felder] Ausfüllfelder (Optionen) >  «Alle Ausfüllfelder …»: Dialog bestätigt, aber keine Änderung
+- [layout/objektformate] objektformat.neu «Tabellenformat»: Änderung erfolgt, Sollwirkung nicht automatisch prüfbar
+- [layout/objektformate] objektformat.neu «Zellenformat»: Änderung erfolgt, Sollwirkung nicht automatisch prüfbar
+- [referenzen/index] stichwort.setzen «Eintrag markieren»: Dialog bestätigt, aber keine Änderung
+- [ueberpruefen/dokumentpruefung] pruefregeln.zeit «Zeitbilanz»: Dialog bestätigt, aber keine Änderung
+- [ueberpruefen/dokumentpruefung] pruefregeln.lernziele «Lernziele»: Dialog bestätigt, aber keine Änderung
+- [ueberpruefen/kommentare] kommentar.neu «Neuer Kommentar»: Dialog bestätigt, aber keine Änderung
+- [ansicht/ansichten] P6 «Seiten sortieren»: Dialog bestätigt, aber keine Änderung
+- [ansicht/werkzeuge-ansicht] P23 «Aufzeichnen»: Dialog bestätigt, aber keine Änderung
+- [start/schrift] Schriftfarbe >  «Andere Farbe …»: Änderung erfolgt, Sollwirkung nicht automatisch prüfbar
+- [start/schrift] Füllfarbe (Optionen) >  «Eigene Farbe …»: Dialog bestätigt, aber keine Änderung
+- [einfuegen/verknuepfungen] Link (Optionen) >  «Link …»: Änderung erfolgt, Sollwirkung nicht automatisch prüfbar
+- [layout/objektformate] Tabellenformat (Optionen) >  «Neues Format aus Auswahl»: Änderung erfolgt, Sollwirkung nicht automatisch prüfbar
+- [layout/objektformate] Zellenformat (Optionen) >  «Neues Format aus Auswahl»: Änderung erfolgt, Sollwirkung nicht automatisch prüfbar
+- [k-ho-element/ho-el-kennz] kommentar.neu «Kommentar»: Dialog bestätigt, aber keine Änderung
+- [k-ho-element/ho-el-kennz] fassung.setzen «Fassung»: Dialog bestätigt, aber keine Änderung
+- [start/formatvorlagen]  «.el (Inter, 11 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.hdr (Inter, 11 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.band (Inter, 8,4 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.foot (Inter, 6,8 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.box (Inter, 11 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.gate (Inter, 11 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.lbl (Inter, 11 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.dia (Inter, 11 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.take (Inter, 9,4 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.oval (Inter, 11,5 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.stop (Inter, 9,4 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.tag (Inter, 9 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.jump (Inter, 9,2 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.alab (Inter, 8,6 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.strip (Inter, 9,4 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.tbl (Inter, 7,4 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.rowlab (Inter, 8,6 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.wbar (Inter, 9,6 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.fn (Inter, 8,2 Pt.)»: Knopf im Band nicht sichtbar
+- [start/formatvorlagen]  «.gap (Inter, 11 Pt.)»: Knopf im Band nicht sichtbar
+
+## lzk216-lernende: Dateiprüfungen
+- zw-93: sha = Original
+- zw-122: sha = Original
+- zw-170: sha = Original
+- zw-197: sha = Original
+- zw-273: sha = Original
+- zw-509: sha = Original
+- zw-5: sha = Original
+- zw-31: sha = Original
+- zw-56: sha = Original
+- zw-201: sha = Original
+- zw-231: sha = Original
+- zw-297: sha = Original
+- zw-322: sha = Original
+- zw-351: sha = Original
+- zw-376: sha = Original
+- zw-402: sha = Original
+- zw-459: sha = Original
+- zw-484: sha = Original
+- zw-545: sha = Original
+- zw-570: sha = Original
+- zw-619: sha = Original
+- zw-152: sha = Original
+- ende: sha = Original; nach Neuladen sha = Original

@@ -1,0 +1,55 @@
+{
+ "nr": 191,
+ "slug": "191-entwurf.designs.m.TitelAaBbKupfer_hell.0",
+ "datei": "ls208",
+ "id": "",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "TitelAaBbKupfer hell",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Designs anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-master>\n/* lw-design: Kupfer hell */\nhtml:not(#lw-design) { --t: #2C100E; --d: #2C100E; --l: #8C6542; --b: #EBE1D4; --o: #8F3E2E; --b2: #F8F5F1; }",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 215316,
+  "altLen": 0,
+  "neuLen": 730,
+  "alt": "",
+  "neu": "style data-lw-master>\n/* lw-design: Kupfer hell */\nhtml:not(#lw-design) { --t: #2C100E; --d: #2C100E; --l: #8C6542; --b: #EBE1D4; --o: #8F3E2E; --b2: #F8F5F1; }\nhtml:not(#lw-design) body { background-color: #F8F5F1; color: #2C100E; }\nhtml:n",
+  "umfeld": "sdCsHG73E5m6IofpNkIyREEOiDVEQVUgIiow3WW/nZEUH/9k=)}</style><style data-lw-master>\n/* lw-design: Kupfer hell */\nhtml:not(#lw-design) { --t: #2C100E; --d: #2C100E; --l: #8C6542; --b: #EBE1D4; --o: #8F3E2E; --b2: #F8F5F1; }\nhtml:not(#lw-design) body { background-color: #F8F5F1; color: #2C100E; }\nhtml:n"
+ },
+ "foto": "191-entwurf.designs.m.TitelAaBbKupfer_hell.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7173
+}

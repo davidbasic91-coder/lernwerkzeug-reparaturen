@@ -1,0 +1,70 @@
+{
+ "nr": 139,
+ "slug": "139-einfuegen.symbole.P14.0",
+ "datei": "ls105",
+ "id": "P14",
+ "reiter": "einfuegen",
+ "gruppe": "symbole",
+ "label": "Video und Ton",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Video oder Ton einfügen",
+   "knoepfe": [
+    "Abbrechen",
+    "Adresse …",
+    "Datei einbetten …"
+   ],
+   "felder": 0,
+   "text": "Video oder Ton einfügen Die Datei in die HTML einbetten (wie Word: die HTML wird um die Grösse der Datei grösser) oder über eine Adresse verknüpfen? Abbrechen A"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Bitte eine Video- oder Tondatei wählen oder eine Adresse angeben: eine Datei neben der HTML (z. B. film.mp4) oder https://…",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Video oder Ton einfügen",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Selbstbestimmung ermöglichen und Entsche",
+  "wort": "ermöglichen"
+ },
+ "zielWahl": {
+  "q": 13,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Video oder Ton einfügen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "139-einfuegen.symbole.P14.0-dialog.png",
+ "dialogBestaetigt": true,
+ "dateidialog": true,
+ "dateiGewaehlt": "lzk216-lernende.html",
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "139-einfuegen.symbole.P14.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 12226
+}

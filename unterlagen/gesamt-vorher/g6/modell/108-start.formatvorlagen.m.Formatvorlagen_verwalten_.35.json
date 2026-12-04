@@ -1,0 +1,46 @@
+{
+ "nr": 108,
+ "slug": "108-start.formatvorlagen.m.Formatvorlagen_verwalten_.35",
+ "datei": "modell",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Formatvorlagen verwalten …",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "rtdx1w8dcf\">Suchen</label><input id=\"hos_mx9artdx1w8dcf\" type=\"search\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\"><label for=\"hos_mx9artdx1xr6ly\">Ersetzen durch</label><input",
+  "neu": "vpky21a02a\">Suchen</label><input id=\"hos_mx9avpky21a02a\" type=\"search\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\"><label for=\"hos_mx9avpky22ehoy\">Ersetzen durch</label><input",
+  "umfeld": "d ersetzen</h3><div class=\"lw-ho-zeile\"><label for=\"hos_mx9avpky21a02a\">Suchen</label><input id=\"hos_mx9avpky21a02a\" type=\"search\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\">"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5341
+}

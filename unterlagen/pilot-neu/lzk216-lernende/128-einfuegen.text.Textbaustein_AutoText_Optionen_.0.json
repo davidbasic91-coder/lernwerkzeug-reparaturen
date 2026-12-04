@@ -1,0 +1,57 @@
+{
+ "nr": 128,
+ "slug": "128-einfuegen.text.Textbaustein_AutoText_Optionen_.0",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "text",
+ "label": "Textbaustein (AutoText) (Optionen)",
+ "art": "Pfeil (Menü)",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Es gibt noch keine AutoText-Einträge. «AutoText verwalten» legt welche an.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Es gibt noch keine AutoText-Einträge. «AutoText verwalten» legt welche an. | Es gibt noch keine AutoText-Einträge. «AutoText verwalten» legt welche an.",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Es gibt noch keine AutoText-Einträge. «AutoText verwalten» legt welche an.",
+ "tipp": "",
+ "hoGrund": true,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "128-einfuegen.text.Textbaustein_AutoText_Optionen_.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13551
+}

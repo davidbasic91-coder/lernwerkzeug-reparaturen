@@ -1,0 +1,29 @@
+{
+ "nr": 578,
+ "slug": "578-start.formatvorlagen.m.AaBbCc.band.9",
+ "datei": "modell",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCc.band",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Eintrag «AaBbCc.band» nicht an Stelle 9 (Menü ist zustandsabhängig)",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 92,
+  "tag": "b"
+ },
+ "_fc": 1,
+ "foto": "578-start.formatvorlagen.m.AaBbCc.band.9.png"
+}

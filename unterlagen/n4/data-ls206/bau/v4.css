@@ -1,0 +1,30 @@
+/* ================= Version 4 (v2-Fassung): Schrift, Kontrast ================= */
+:root{--o2:#a4502c;--lo:#94643f}
+/* Hierarchie nach Anhebung des Grundtexts auf 11 pt */
+h1{font-size:24pt} h2{font-size:15pt} h3{font-size:12.5pt}
+.band .ti{font-size:16pt} .kq b{font-size:15pt}
+/* Titelseite: Box deckend, damit das alte Bild-Wording nicht durchscheint */
+.cover .box{background:#fffaf6}
+/* Orange als Textfarbe und als Fläche hinter Text: dunkleres Orange (5,6:1 auf Weiss) */
+a.pl,.goto,.bridgebox b,.ww-top .over,.op-txt .over,.cover .over,.kq-l,.cards span,.bp-h,.st .pg,.st.a .n,.sn.now .nm,.sn.next .pg,.cap2 .nx b,
+.wl b,.introflow>div b,.thfoot .more-z span,.nachgrid a span,.tl>div.hi b,.ps-m em,.ba .arr,.eq2 i,.flowh i,.integ .plus,.kx-arr,.vs i,.introflow i,
+.check2 .ct b,.ca .no,.bv .b2 b,.bv2 .b2 .bh,table.up td:last-child,.meta .ic,.ag.now .state{color:var(--o2)}
+.ag.now .state{color:#fff}
+.steps li:before,.ag.now .num,.ag.now .state,.inpart i.on,.sn.now .pg,.thfoot .next-a,.story-h,.ev .no,.ba .arr span,.flow4 span,.six2>div span,
+.qa span,.introflow .tn,.lzbar .k,.lz .k,.dm .muss,.four-c span,.faden .bridge.now{background:var(--o2)}
+.dm .muss span{color:var(--o2)}
+/* Aktive Wegweiser-Pille: Seitenzahl sichtbar */
+.inpart i.on a.pl{color:#fff;border-bottom:1px dotted #fff}
+/* Lerncheck- und Lösungsband, Register «Start»: dunkleres Hellbraun (5,1:1) */
+.band.lo{background:var(--lo)}
+.thumbs .k0.on{background:var(--lo)}
+/* Seitenfuss und Register: lesbare Grautöne */
+.sn .nm{color:var(--m)} .sn .pg{color:var(--m)} .sn.done .nm{color:var(--d)}
+.tab{color:var(--m)} .tab.done{color:var(--m)}
+.thumbs a{color:var(--m)} .thumbs span{color:var(--m)}
+.track2.zone span,.thsrc,.gl-src,.src,.st .mm,.key .ks,.minikey small,.cmp2 small,.fm-r span{color:#6b5b51}
+/* Helle Stufen in Treppen: dunkle Schrift statt Weiss */
+.r1,.bs .s1,.stair .s1{color:var(--d);text-shadow:none}
+.r2,.bs .s2,.stair .s2{background:#946446}
+.cmpx .cx-h.n{background:#7a6a60}
+.spec-c em.h1{background:#6e7347}

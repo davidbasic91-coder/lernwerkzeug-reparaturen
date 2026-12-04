@@ -1,0 +1,67 @@
+{
+ "nr": 320,
+ "slug": "320-start.schrift.m.Andere_Farbe_.5",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Andere Farbe …",
+ "art": "Menüeintrag",
+ "elter": "Schriftfarbe",
+ "dialoge": [
+  {
+   "titel": "Schriftfarbe wählen",
+   "knoepfe": [
+    "Pipette",
+    "Abbrechen",
+    "Übernehmen"
+   ],
+   "felder": 7,
+   "text": "Schriftfarbe wählen × Neu Bisher # R G B H° S % B % Pipette Abbrechen Übernehmen"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Dieser Text kommt vom Skript der Datei, nicht aus der HTML. Er lässt sich hier nicht ändern.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Schriftfarbe wählen",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "320-start.schrift.m.Andere_Farbe_.5-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "320-start.schrift.m.Andere_Farbe_.5.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7766
+}

@@ -1,0 +1,54 @@
+{
+ "nr": 308,
+ "slug": "308-start.schrift.m.gROSS-_kLEINSCHREIBUNG_umkehren.4",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "gROSS-/kLEINSCHREIBUNG umkehren",
+ "art": "Menüeintrag",
+ "elter": "Gross-/Kleinschreibung",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Dieser Text kommt vom Skript der Datei, nicht aus der HTML. Er lässt sich hier nicht ändern.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Dieser Text kommt vom Skript der Datei, nicht aus der HTML. Er lässt sich hier nicht ändern.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Unverändert",
+ "jsDialoge": [],
+ "foto": "308-start.schrift.m.gROSS-_kLEINSCHREIBUNG_umkehren.4.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6178
+}

@@ -1,0 +1,50 @@
+{
+ "nr": 70,
+ "slug": "070-start.formatvorlagen.W17.0",
+ "datei": "zf-ls105",
+ "id": "W17",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Formatvorlagen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Formatvorlagen verwalten",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "3tqn0nfo\">id</label><input id=\"hof_mx9ar3tqn0nfo\" type=\"text\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\"><label for=\"hof_mx9ar3tqookh4\">Klassen</label><input id=\"hof_mx9ar3tq",
+  "neu": "969s845y\">id</label><input id=\"hof_mx9ar969s845y\" type=\"text\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\"><label for=\"hof_mx9ar969t73xh\">Klassen</label><input id=\"hof_mx9ar969",
+  "umfeld": "leer\">main</p><div class=\"lw-ho-zeile\"><label for=\"hof_mx9ar969s845y\">id</label><input id=\"hof_mx9ar969s845y\" type=\"text\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\"><label fo"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6768
+}

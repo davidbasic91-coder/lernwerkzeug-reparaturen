@@ -1,0 +1,61 @@
+{
+ "nr": 185,
+ "slug": "185-entwurf.designs.Design_Nacht_anwenden.0",
+ "datei": "lzk216-planung",
+ "id": "",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "Design «Nacht» anwenden",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-master>\n/* lw-design: Nacht */\nhtml:not(#lw-design) body { background-color: #2C100E; color: #F8F5F1; }\nhtml:not(#lw-design) .page { background-co",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Design «Nacht» anwenden",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 5292,
+  "altLen": 0,
+  "neuLen": 614,
+  "alt": "",
+  "neu": "style data-lw-master>\n/* lw-design: Nacht */\nhtml:not(#lw-design) body { background-color: #2C100E; color: #F8F5F1; }\nhtml:not(#lw-design) .page { background-color: #2C100E; color: #F8F5F1; }\nhtml:not(#lw-design) h1, html:not(#lw-design) h2",
+  "umfeld": "in-bottom:1.2mm; }\n.note p { margin:0 0 1.3mm 0; }\n</style><style data-lw-master>\n/* lw-design: Nacht */\nhtml:not(#lw-design) body { background-color: #2C100E; color: #F8F5F1; }\nhtml:not(#lw-design) .page { background-color: #2C100E; color: #F8F5F1; }\nhtml:not(#lw-design) h1, html:not(#lw-design) h2"
+ },
+ "foto": "185-entwurf.designs.Design_Nacht_anwenden.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7402
+}

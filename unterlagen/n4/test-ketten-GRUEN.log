@@ -1,0 +1,28 @@
+######## ls216_planung
+# Bau 1
+Blaetter: 10
+sha 8c4a6ca1750a7b35; Kopien 0
+# Gegenprobe: Bau ohne Änderung
+sha gleich: ja; Kopien 0
+# bearbeiten
+# Neubau über bearbeitete Datei
+Hinweis: «ls216_planung.html» wurde seit dem letzten Bau im Lernwerkzeug bearbeitet. Kopie der bearbeiteten Fassung: ls216_planung.lernwerkzeug-20261204-190201.html
+Blaetter: 10
+sha gleich Bau 1: ja; Kopien 1
+Kopie ls216_planung.lernwerkzeug-20261204-190201.html byte-gleich mit bearbeiteter Fassung: JA
+# neue Datei
+Kopien 1 -> 1
+######## ls216_lernende
+# Bau 1
+Blaetter: 6
+sha cd943d3ccdaeb501; Kopien 1
+# Gegenprobe: Bau ohne Änderung
+sha gleich: ja; Kopien 1
+# bearbeiten
+# Neubau über bearbeitete Datei
+Hinweis: «ls216_lernende.html» wurde seit dem letzten Bau im Lernwerkzeug bearbeitet. Kopie der bearbeiteten Fassung: ls216_lernende.lernwerkzeug-20261204-190201.html
+Blaetter: 6
+sha gleich Bau 1: ja; Kopien 2
+Kopie ls216_lernende.lernwerkzeug-20261204-190201.html byte-gleich mit bearbeiteter Fassung: JA
+# neue Datei
+Kopien 2 -> 2

@@ -1,0 +1,75 @@
+{
+ "nr": 234,
+ "slug": "234-layout.objektformate.objektformat.neu.0",
+ "datei": "ls208",
+ "id": "objektformat.neu",
+ "reiter": "layout",
+ "gruppe": "objektformate",
+ "label": "Tabellenformat",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Neues Objektformat",
+   "knoepfe": [
+    "Abbrechen",
+    "Anlegen"
+   ],
+   "felder": 1,
+   "text": "Neues Objektformat Name (die Gestaltung des Elements wird zum Format) Abbrechen Anlegen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-stil=\"objektformate\">[data-lw-objektformat=\"Format 1\"]:not(#lw-0):not(#lw-1){}</style></head><body>\n<section class=\"page cover\" id=\"cover\" data-ba",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "h1",
+  "text": "Ethische Prinzipien",
+  "wort": "Ethische"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "h1"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Tabellenformat: neu aus der Tabelle, anwenden, bearbeiten, lösen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "234-layout.objektformate.objektformat.neu.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 215316,
+  "altLen": 83666,
+  "neuLen": 83799,
+  "alt": "/head><body>\n<section class=\"page cover\" id=\"cover\" data-baustein=\"Titelseite\" data-lz=\"1|Titelseite\"><img src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwA",
+  "neu": "style data-lw-stil=\"objektformate\">[data-lw-objektformat=\"Format 1\"]:not(#lw-0):not(#lw-1){}</style></head><body>\n<section class=\"page cover\" id=\"cover\" data-baustein=\"Titelseite\" data-lz=\"1|Titelseite\"><img src=\"data:image/jpeg;base64,/9j/",
+  "umfeld": "sdCsHG73E5m6IofpNkIyREEOiDVEQVUgIiow3WW/nZEUH/9k=)}</style><style data-lw-stil=\"objektformate\">[data-lw-objektformat=\"Format 1\"]:not(#lw-0):not(#lw-1){}</style></head><body>\n<section class=\"page cover\" id=\"cover\" data-baustein=\"Titelseite\" data-lz=\"1|Titelseite\"><img src=\"data:image/jpeg;base64,/9j/"
+ },
+ "foto": "234-layout.objektformate.objektformat.neu.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10645
+}

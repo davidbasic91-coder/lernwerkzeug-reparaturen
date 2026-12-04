@@ -1,0 +1,36 @@
+{
+ "nr": 521,
+ "slug": "521-k-ho-lernpfad.ho-lp-symbol.symbol.farbenNachfuehren.0",
+ "datei": "modell",
+ "id": "symbol.farbenNachfuehren",
+ "reiter": "k-ho-lernpfad",
+ "gruppe": "ho-lp-symbol",
+ "label": "Symbolfarben",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Knopf nicht erreichbar: Reiter «k-ho-lernpfad» nicht da",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins",
+  "wort",
+  "absatz",
+  "liste",
+  "tabelle"
+ ],
+ "ziel": "tabelle",
+ "zielInfo": {
+  "tag": "th",
+  "text": "Kriterium",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 92,
+  "tag": "b"
+ },
+ "_fc": 1,
+ "foto": "521-k-ho-lernpfad.ho-lp-symbol.symbol.farbenNachfuehren.0.png"
+}

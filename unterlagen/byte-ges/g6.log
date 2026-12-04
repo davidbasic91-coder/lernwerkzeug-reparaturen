@@ -1,0 +1,22 @@
+18:57:43 modell 4 Knöpfe in der Auswahl, 4 zu messen
+18:58:34 modell  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+18:58:43 modell  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+18:58:48 modell Dateiprüfung zw-11: sha = Original
+18:58:57 modell  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+18:59:04 modell  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (7.1s)
+18:59:08 modell Dateiprüfung zw-18: sha = Original
+18:59:21 modell Dateiprüfung ende: sha = Original, nach Neuladen sha = Original
+18:59:21 modell-original 4 Knöpfe in der Auswahl, 4 zu messen
+19:00:11 modell-original  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:20 modell-original  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:25 modell-original Dateiprüfung zw-11: sha = Original
+19:00:34 modell-original  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:41 modell-original  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (7s)
+19:00:45 modell-original Dateiprüfung zw-18: sha = Original
+19:00:58 modell-original Dateiprüfung ende: sha = Original, nach Neuladen sha = Original
+# Zählung
+
+| Datei | A | B | C | ? | – (nicht gemessen / nicht im Band) | Datei beschädigt |
+|---|---|---|---|---|---|---|
+| modell-original | 3 | 0 | 121 | 0 | 617 | nein |
+| modell | 3 | 0 | 121 | 0 | 617 | nein |

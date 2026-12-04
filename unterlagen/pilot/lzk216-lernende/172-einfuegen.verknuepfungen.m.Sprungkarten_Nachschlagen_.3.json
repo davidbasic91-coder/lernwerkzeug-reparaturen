@@ -1,0 +1,51 @@
+{
+ "nr": 172,
+ "slug": "172-einfuegen.verknuepfungen.m.Sprungkarten_Nachschlagen_.3",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Sprungkarten «Nachschlagen» …",
+ "art": "Menüeintrag",
+ "elter": "Nachschlagen (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Die Datei hat keine Überschriften (h1–h4) mit Text.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Zuerst ein Element in der Seite anklicken. | Die Datei hat keine Überschriften (h1–h4) mit Text.",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "172-einfuegen.verknuepfungen.m.Sprungkarten_Nachschlagen_.3.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5113
+}

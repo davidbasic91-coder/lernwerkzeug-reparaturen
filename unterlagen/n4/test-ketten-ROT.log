@@ -1,0 +1,26 @@
+######## ls216_planung
+# Bau 1
+Blaetter: 10
+sha f747b28afce7e97c; Kopien 0
+# Gegenprobe: Bau ohne Änderung
+sha gleich: ja; Kopien 0
+# bearbeiten
+# Neubau über bearbeitete Datei
+Blaetter: 10
+sha gleich Bau 1: ja; Kopien 0
+Kopie: FEHLT
+# neue Datei
+Kopien 0 -> 0
+######## ls216_lernende
+# Bau 1
+Blaetter: 6
+sha b6e8ceef07d3445c; Kopien 0
+# Gegenprobe: Bau ohne Änderung
+sha gleich: ja; Kopien 0
+# bearbeiten
+# Neubau über bearbeitete Datei
+Blaetter: 6
+sha gleich Bau 1: ja; Kopien 0
+Kopie: FEHLT
+# neue Datei
+Kopien 0 -> 0

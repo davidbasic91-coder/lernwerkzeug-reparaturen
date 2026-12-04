@@ -1,0 +1,75 @@
+{
+ "nr": 260,
+ "slug": "260-ueberpruefen.sprache.W2.0",
+ "datei": "zf-ls105",
+ "id": "W2",
+ "reiter": "ueberpruefen",
+ "gruppe": "sprache",
+ "label": "Sprache",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Sprache",
+   "knoepfe": [
+    "Abbrechen",
+    "Setzen"
+   ],
+   "felder": 1,
+   "text": "Sprache Sprachcode (z. B. de-CH, fr, en) Abbrechen Setzen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "<span lang=\"de-CH\">Fachliche<\\/span>",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Sprache",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "260-ueberpruefen.sprache.W2.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 159887,
+  "altLen": 9,
+  "neuLen": 36,
+  "alt": "Fachliche",
+  "neu": "<span lang=\"de-CH\">Fachliche<\\/span>",
+  "umfeld": ";\n  var aug=neu('span','bs-aug',true);aug.innerHTML='<i></i><span lang=\"de-CH\">Fachliche<\\/span> Zusammenfassung';\n  htext.appendChild(aug);\n  if(h1){\n    v"
+ },
+ "foto": "260-ueberpruefen.sprache.W2.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10197
+}

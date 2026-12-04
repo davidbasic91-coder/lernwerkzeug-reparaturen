@@ -1,0 +1,88 @@
+{
+ "nr": 121,
+ "slug": "121-einfuegen.illustrationen.einfuegen.panel.0",
+ "datei": "modell-folien",
+ "id": "einfuegen.panel",
+ "reiter": "einfuegen",
+ "gruppe": "illustrationen",
+ "label": "Diagramm",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Diagramm einfügen",
+   "knoepfe": [
+    "Zeile dazu",
+    "Letzte Zeile weg",
+    "Zahlenspalte dazu",
+    "Letzte Spalte weg",
+    "Abbrechen",
+    "Einfügen"
+   ],
+   "felder": 17,
+   "text": "Diagramm einfügen Art Säulen Säulen gestapelt Balken (liegend) Balken gestapelt Linien Fläche Säulen und Linie Kreis Ring Polarfläche Netz Punkte (Streuung) Bla"
+  },
+  {
+   "titel": "Diagramm einfügen",
+   "knoepfe": [
+    "Zeile dazu",
+    "Letzte Zeile weg",
+    "Zahlenspalte dazu",
+    "Letzte Spalte weg",
+    "Abbrechen",
+    "Einfügen"
+   ],
+   "felder": 17,
+   "text": "Diagramm einfügen Art Säulen Säulen gestapelt Balken (liegend) Balken gestapelt Linien Fläche Säulen und Linie Kreis Ring Polarfläche Netz Punkte (Streuung) Bla"
+  },
+  {
+   "titel": "Diagramm einfügen",
+   "knoepfe": [
+    "Zeile dazu",
+    "Letzte Zeile weg",
+    "Zahlenspalte dazu",
+    "Letzte Spalte weg",
+    "Abbrechen",
+    "Einfügen"
+   ],
+   "felder": 17,
+   "text": "Diagramm einfügen Art Säulen Säulen gestapelt Balken (liegend) Balken gestapelt Linien Fläche Säulen und Linie Kreis Ring Polarfläche Netz Punkte (Streuung) Bla"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Diagramm einfügen / Diagramm einfügen / Diagramm einfügen",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 13,
+  "tag": "aside"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Diagramme im Einfüge-Panel (Pfeil: aus Zahlen oder aus Text)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "121-einfuegen.illustrationen.einfuegen.panel.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "121-einfuegen.illustrationen.einfuegen.panel.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 11700
+}

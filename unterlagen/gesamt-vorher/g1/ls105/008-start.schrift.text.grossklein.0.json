@@ -1,0 +1,62 @@
+{
+ "nr": 8,
+ "slug": "008-start.schrift.text.grossklein.0",
+ "datei": "ls105",
+ "id": "text.grossklein",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Gross-/Kleinschreibung",
+ "art": "Menü-Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (5 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Selbstbestimmung ermöglichen und Entsche",
+  "wort": "ermöglichen"
+ },
+ "zielWahl": {
+  "q": 13,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Gross-/Kleinschreibung",
+ "hoGrund": false,
+ "menue": [
+  [
+   "Satzanfang gross",
+   "kleinbuchstaben",
+   "GROSSBUCHSTABEN",
+   "Jedes Wort Gross",
+   "gROSS-/kLEINSCHREIBUNG umkehren"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"true\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9085
+}

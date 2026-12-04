@@ -1,0 +1,52 @@
+{
+ "nr": 487,
+ "slug": "487-start.formatvorlagen.m.AaBbCc.hint.5",
+ "datei": "ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCc.hint",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "false\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"-1\" data-reiter=\"start\" data-taste=\"R\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-einfuegen\" class=\"lw-bo-tab\" aria-selected=\"fal",
+  "neu": "true\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"0\" data-reiter=\"start\" data-taste=\"R\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-einfuegen\" class=\"lw-bo-tab\" aria-selected=\"false",
+  "umfeld": "b\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"true\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"0\" data-reiter=\"start\" data-taste=\"R\">Start</button><button type=\"button\" role=\"tab\" id=\"lw"
+ },
+ "jsDialoge": [],
+ "ansichtNichtZurueck": true,
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6653
+}

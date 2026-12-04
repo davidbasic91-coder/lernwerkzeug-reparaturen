@@ -1,0 +1,74 @@
+{
+ "nr": 132,
+ "slug": "132-einfuegen.verknuepfungen.link.einfuegen.0",
+ "datei": "lzk210-lernende",
+ "id": "link.einfuegen",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Link",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Link",
+   "knoepfe": [
+    "Abbrechen",
+    "Verknüpfen"
+   ],
+   "felder": 1,
+   "text": "Link Adresse (https://… oder #ziel) Abbrechen Verknüpfen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Quelle geändert, Sollwirkung geprüft",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 22,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Link einfügen (Pfeil: Querverweis, Sprungknopf, Links, Sprünge und Verweise)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "132-einfuegen.verknuepfungen.link.einfuegen.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 6597,
+  "altLen": 5,
+  "neuLen": 28,
+  "alt": "ganze",
+  "neu": "<a href=\"https://\">ganze</a>",
+  "umfeld": "--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><div class=\"t\">Die <a href=\"https://\">ganze</a> Kette auf einen Blick</div><div class=\"s\">LS 2.10 · sechs S"
+ },
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9929
+}

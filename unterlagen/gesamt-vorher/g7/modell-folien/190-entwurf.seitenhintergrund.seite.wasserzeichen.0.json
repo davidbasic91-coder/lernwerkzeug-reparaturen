@@ -1,0 +1,57 @@
+{
+ "nr": 190,
+ "slug": "190-entwurf.seitenhintergrund.seite.wasserzeichen.0",
+ "datei": "modell-folien",
+ "id": "seite.wasserzeichen",
+ "reiter": "entwurf",
+ "gruppe": "seitenhintergrund",
+ "label": "Wasserzeichen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst etwas auf der Seite anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Zuerst etwas auf der Seite anklicken. | Zuerst etwas auf der Seite anklicken.",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "liste(nicht gewählt)"
+ ],
+ "ziel": "absatz",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": true,
+ "grundAttr": "Zuerst etwas auf der Seite anklicken.",
+ "tipp": "Wasserzeichen hinter den Seitentext legen · Zuerst etwas auf der Seite anklicken.",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "190-entwurf.seitenhintergrund.seite.wasserzeichen.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 11082
+}

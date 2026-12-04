@@ -1,0 +1,62 @@
+{
+ "nr": 329,
+ "slug": "329-start.schrift.m.Grau_7F7F7F.8",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Grau #7F7F7F",
+ "art": "Menüeintrag",
+ "elter": "Füllfarbe (Optionen)",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-erzstil>\n#stage > section:nth-of-type(1) > p:nth-of-type(1){background-color:#7F7F7F!important}\n</style><",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 10030,
+  "altLen": 0,
+  "neuLen": 119,
+  "alt": "",
+  "neu": "style data-lw-erzstil>\n#stage > section:nth-of-type(1) > p:nth-of-type(1){background-color:#7F7F7F!important}\n</style><",
+  "umfeld": "s)}\n.pnotes{background:var(--hell);overflow:auto}\n</style>\n<style data-lw-erzstil>\n#stage > section:nth-of-type(1) > p:nth-of-type(1){background-color:#7F7F7F!important}\n</style></head>\n<body>\n<div id=\"stage\"></div>\n<div id=\"black\"></div>\n"
+ },
+ "foto": "329-start.schrift.m.Grau_7F7F7F.8.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7625
+}

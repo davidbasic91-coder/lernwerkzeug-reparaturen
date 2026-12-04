@@ -1,0 +1,57 @@
+{
+ "nr": 1,
+ "slug": "001-start.zwischenablage.Einfügen_aus_der_Zwischenablage_Optionen_.0",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "zwischenablage",
+ "label": "Einfügen aus der Zwischenablage (Optionen)",
+ "art": "Pfeil (Menü)",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element kopieren oder ausschneiden (Text fügt der Browser mit ⌘V selbst ein).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Zuerst ein Element kopieren oder ausschneiden (Text fügt der Browser mit ⌘V selbst ein). | Zuerst ein Element kopieren oder ausschneiden (Text fügt der Browser mit ⌘V selbst ein).",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Zuerst ein Element kopieren oder ausschneiden (Text fügt der Browser mit ⌘V selbst ein).",
+ "tipp": "",
+ "hoGrund": true,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "001-start.zwischenablage.Einfügen_aus_der_Zwischenablage_Optionen_.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13582
+}

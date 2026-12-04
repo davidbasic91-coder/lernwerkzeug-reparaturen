@@ -1,0 +1,88 @@
+{
+ "nr": 71,
+ "slug": "071-start.formatvorlagen.zeichenvorlage.setzen.0",
+ "datei": "zf-ls105",
+ "id": "zeichenvorlage.setzen",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Zeichenvorlage",
+ "art": "Menü-Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (31 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Zeichenvorlage auf den markierten Text anwenden",
+ "hoGrund": false,
+ "menue": [
+  [
+   ".kopf",
+   ".beleg",
+   ".def",
+   ".merk",
+   ".hinweis",
+   ".fr",
+   ".tabwrap",
+   ".kette",
+   ".zwei",
+   ".klein",
+   ".abb",
+   ".k",
+   ".pill",
+   ".schalter",
+   ".seg",
+   ".ebenen",
+   ".ebenen-titel",
+   ".ebenen-raster",
+   ".spalte",
+   ".fr-kopf",
+   ".ansicht-box",
+   ".stimme",
+   ".aviva",
+   ".bs-hero",
+   ".bs-hero-text",
+   ".bs-aug",
+   ".bs-chips",
+   ".bs-chip",
+   ".bs-chip-l",
+   ".bs-chip-w",
+   "Keine (Format löschen)"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"true\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7668
+}

@@ -1,0 +1,58 @@
+{
+ "nr": 288,
+ "slug": "288-start.schrift.m.9_Pt..1",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "9 Pt.",
+ "art": "Menüeintrag",
+ "elter": "Schriftgrösse aus Liste wählen",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Dieser Text kommt vom Skript der Datei, nicht aus der HTML. Er lässt sich hier nicht ändern.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Dieser Text kommt vom Skript der Datei, nicht aus der HTML. Er lässt sich hier nicht ändern.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"true\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"0\" data-reiter=\"start\" data-taste=\"R\">Start</button><button",
+  "neu": "|k-ho-element:k\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"true\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"0\" data-reiter=\"start\" data-taste=\"R\" aria-h",
+  "umfeld": "art|einfuegen|entwurf|layout|referenzen|ueberpruefen|ansicht|k-ho-element:k\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"true\" aria-controls=\"lw-band-o-in"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6457
+}

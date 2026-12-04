@@ -1,0 +1,61 @@
+{
+ "nr": 115,
+ "slug": "115-einfuegen.tabelle.Tabelle_Optionen_.0",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "tabelle",
+ "label": "Tabelle (Optionen)",
+ "art": "Pfeil (Menü)",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (4 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "",
+ "hoGrund": false,
+ "menue": [
+  [
+   "Tabelle einfügen …",
+   "Tabellenbeschriftung",
+   "Tabellenverzeichnis",
+   "Fertige Tabellen …"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "",
+  "neu": " aria-haspopup=\"menu\" aria-expanded=\"true\"",
+  "umfeld": "-inhalt\" tabindex=\"0\" data-reiter=\"einfuegen\" data-taste=\"N\" aria-haspopup=\"menu\" aria-expanded=\"true\">Einfügen</button><button type=\"button\" role=\"tab\" id=\"lw-bo"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7666
+}

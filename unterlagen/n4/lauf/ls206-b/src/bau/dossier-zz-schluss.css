@@ -1,0 +1,9 @@
+/* Wird als letzte Datei geladen: Mindestgrössen laut Gestaltungsregeln */
+.sn .d{font-size:9pt}
+input.cb{width:6mm!important;height:6mm!important;min-width:6mm;min-height:6mm}
+/* Lernzielkästen: einheitlich 10pt. .map .lz in v3.css (11pt, höhere Spezifität) wird übersteuert. */
+.lzbar,.lzbar .lzt{font-size:10pt}
+.lz{font-size:10pt}
+.map .lz{font-size:10pt}
+/* Glossar auf einer Seite (Davids Entscheid 19.11.2026) */
+table.gl td{font-size:10pt;padding:1.1mm 2.5mm;line-height:1.25}

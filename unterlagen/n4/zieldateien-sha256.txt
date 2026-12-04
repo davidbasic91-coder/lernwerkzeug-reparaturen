@@ -1,0 +1,84 @@
+## lernpfad.diff (patch -p1 im Ordner /Users/davidbasic/Desktop/BFS/C Material nach LS/Lernpfad Dossier/_vorlage/geruest-v2; gleiche Dateien in jedem LS-Ordner mit Gerüstkopie)
+e4c46a0d7284af2a537348e18469cd60bd49e53582abded2a8825689599bb775  /Users/davidbasic/Desktop/BFS/C Material nach LS/Lernpfad Dossier/_vorlage/geruest-v2/build_lernpfad.py  [Testbasis gleich: ja]
+2495aed2ce393ea4711759e07175e5929d56044bda4cc2d2d059322c3ffe18bd  /Users/davidbasic/Desktop/BFS/C Material nach LS/Lernpfad Dossier/_vorlage/geruest-v2/check.py  [Testbasis gleich: ja]
+53848fac16ed017dd62d090170b70dd9d235346b703b44c4fadd5a7ad10a8a4a  /Users/davidbasic/Desktop/BFS/C Material nach LS/Lernpfad Dossier/_vorlage/geruest-v2/fuellen.py  [Testbasis gleich: ja]
+f7bee5d6802838478b95683c87665c6f4880074ccc194f22692e38b08a7cf2a0  /Users/davidbasic/Desktop/BFS/C Material nach LS/Lernpfad Dossier/_vorlage/geruest-v2/studio_fassung.py  [Testbasis gleich: ja]
+neu: /Users/davidbasic/Desktop/BFS/C Material nach LS/Lernpfad Dossier/_vorlage/geruest-v2/lw_gebaut.py
+## modell.diff (patch -p1 im Ordner dessen Unterordner bau ist: /Users/davidbasic/Desktop/BFS/C Material nach LS/Lernpfad Dossier/Modelllektion Merkmal 9)
+9b24b14bf09ee93ab090e6094a46d7731a41cf546b21fbbd014b462ba9fd26e3  /Users/davidbasic/Desktop/BFS/C Material nach LS/Lernpfad Dossier/Modelllektion Merkmal 9/bau/bau.sh  [Testbasis gleich: ja]
+214afbcddac12e1cbd4d069544264ec63bd8539dfed97bf198f4836e3f37007e  /Users/davidbasic/Desktop/BFS/C Material nach LS/Lernpfad Dossier/Modelllektion Merkmal 9/bau/bauen.py  [Testbasis gleich: ja]
+neu: /Users/davidbasic/Desktop/BFS/C Material nach LS/Lernpfad Dossier/Modelllektion Merkmal 9/bau/lw_gebaut.py
+## ketten.diff (patch -p1 im Ordner /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten)
+01ed5d2bb16d7940d7c3260c1fae88d03e752b80f0258b833d1a59cbb7285926  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.06/werkstatt/beispiel_ls201_lernende.py  [Testbasis gleich: ja]
+8ddc90cdc69f94c7b1f6fadbd9662c3ffd2ff4c18abadb4c0ceeb88c8f93610a  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.06/werkstatt/beispiel_ls201_planung.py  [Testbasis gleich: ja]
+084daf9bd7c3df7f453fb3690ade0f39b68626761068da1c7ded4d931e2be150  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.06/werkstatt/inhaltsdatei-geruest.py  [Testbasis gleich: ja]
+fab09dd8d0a43b468b99571bf68215d639e98f748977bc125e8caee52cd8d3b3  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.06/werkstatt/kette_layout.py  [Testbasis gleich: ja]
+e427993abd14b58444c7ecb5db5dc1213e82bfb6cc08219eef55a5f7acb303cc  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.06/werkstatt/ls206_lernende.py  [Testbasis gleich: ja]
+683222ddd7b0934657a7be5470b0779246273282f5daa231a93c925cd54f6001  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.06/werkstatt/ls206_planung.py  [Testbasis gleich: ja]
+neu: /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.06/werkstatt/lw_gebaut.py
+01ed5d2bb16d7940d7c3260c1fae88d03e752b80f0258b833d1a59cbb7285926  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.08/werkstatt/beispiel_ls201_lernende.py  [Testbasis gleich: ja]
+8ddc90cdc69f94c7b1f6fadbd9662c3ffd2ff4c18abadb4c0ceeb88c8f93610a  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.08/werkstatt/beispiel_ls201_planung.py  [Testbasis gleich: ja]
+084daf9bd7c3df7f453fb3690ade0f39b68626761068da1c7ded4d931e2be150  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.08/werkstatt/inhaltsdatei-geruest.py  [Testbasis gleich: ja]
+77391279261418fb0da0bce92bbe75ce89b1b30aae75d031d6ebee462f49b602  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.08/werkstatt/kette_layout.py  [Testbasis gleich: ja]
+8d7c66b0f7438405949ed747e70f1be4eb8099d3fbbaaf58d0347128b317680c  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.08/werkstatt/ls208_lernende.py  [Testbasis gleich: ja]
+ce2c8a7af10932922d4220950a542e080762eb4dfa5b2db045d7b9c8665af544  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.08/werkstatt/ls208_planung.py  [Testbasis gleich: ja]
+neu: /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.08/werkstatt/lw_gebaut.py
+01ed5d2bb16d7940d7c3260c1fae88d03e752b80f0258b833d1a59cbb7285926  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.10/werkstatt/beispiel_ls201_lernende.py  [Testbasis gleich: ja]
+8ddc90cdc69f94c7b1f6fadbd9662c3ffd2ff4c18abadb4c0ceeb88c8f93610a  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.10/werkstatt/beispiel_ls201_planung.py  [Testbasis gleich: ja]
+084daf9bd7c3df7f453fb3690ade0f39b68626761068da1c7ded4d931e2be150  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.10/werkstatt/inhaltsdatei-geruest.py  [Testbasis gleich: ja]
+77391279261418fb0da0bce92bbe75ce89b1b30aae75d031d6ebee462f49b602  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.10/werkstatt/kette_layout.py  [Testbasis gleich: ja]
+41879ef7d56c881a2aacf5b72be0256b96c67c75f7232d07c96800fa37bc1da2  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.10/werkstatt/ls210_lernende.py  [Testbasis gleich: ja]
+4ecacfcb3069220db15372f9a712d812cca0e1b7bb8966655bd4b5ddc578b09c  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.10/werkstatt/ls210_planung.py  [Testbasis gleich: ja]
+neu: /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.10/werkstatt/lw_gebaut.py
+01ed5d2bb16d7940d7c3260c1fae88d03e752b80f0258b833d1a59cbb7285926  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.11/werkstatt/beispiel_ls201_lernende.py  [Testbasis gleich: ja]
+8ddc90cdc69f94c7b1f6fadbd9662c3ffd2ff4c18abadb4c0ceeb88c8f93610a  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.11/werkstatt/beispiel_ls201_planung.py  [Testbasis gleich: ja]
+084daf9bd7c3df7f453fb3690ade0f39b68626761068da1c7ded4d931e2be150  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.11/werkstatt/inhaltsdatei-geruest.py  [Testbasis gleich: ja]
+77391279261418fb0da0bce92bbe75ce89b1b30aae75d031d6ebee462f49b602  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.11/werkstatt/kette_layout.py  [Testbasis gleich: ja]
+eb1154c0fa114b2f294f8017ac4a61bc6258706b4f34e5c3a0f1da54ed43863f  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.11/werkstatt/ls211_lernende.py  [Testbasis gleich: ja]
+c87d022b323863ce69dad43a2197ae8fee67ea753e8c2e71ed165ef310e0a0b9  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.11/werkstatt/ls211_planung.py  [Testbasis gleich: ja]
+neu: /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.11/werkstatt/lw_gebaut.py
+01ed5d2bb16d7940d7c3260c1fae88d03e752b80f0258b833d1a59cbb7285926  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.12/werkstatt/beispiel_ls201_lernende.py  [Testbasis gleich: ja]
+8ddc90cdc69f94c7b1f6fadbd9662c3ffd2ff4c18abadb4c0ceeb88c8f93610a  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.12/werkstatt/beispiel_ls201_planung.py  [Testbasis gleich: ja]
+084daf9bd7c3df7f453fb3690ade0f39b68626761068da1c7ded4d931e2be150  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.12/werkstatt/inhaltsdatei-geruest.py  [Testbasis gleich: ja]
+77391279261418fb0da0bce92bbe75ce89b1b30aae75d031d6ebee462f49b602  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.12/werkstatt/kette_layout.py  [Testbasis gleich: ja]
+e5cc6e8172e5c56fe54bddf43b94e4280fb8f71d8113ae2bf72e3a2466ae8ef0  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.12/werkstatt/ls212_lernende.py  [Testbasis gleich: ja]
+3c36132346eb8eaff4618b0cb8cf7b4dbaea4a54c05665e641a22abf5a500476  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.12/werkstatt/ls212_planung.py  [Testbasis gleich: ja]
+neu: /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.12/werkstatt/lw_gebaut.py
+01ed5d2bb16d7940d7c3260c1fae88d03e752b80f0258b833d1a59cbb7285926  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.13/werkstatt/beispiel_ls201_lernende.py  [Testbasis gleich: ja]
+8ddc90cdc69f94c7b1f6fadbd9662c3ffd2ff4c18abadb4c0ceeb88c8f93610a  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.13/werkstatt/beispiel_ls201_planung.py  [Testbasis gleich: ja]
+084daf9bd7c3df7f453fb3690ade0f39b68626761068da1c7ded4d931e2be150  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.13/werkstatt/inhaltsdatei-geruest.py  [Testbasis gleich: ja]
+c7b939b43d17023292e2886710f1f81bbd87e86755f1323fb992e41a6e18a6e0  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.13/werkstatt/kette_layout.py  [Testbasis gleich: ja]
+c9554c24f1d228d75cfafe5ed7bbed4c4a4802572ea69b5995155c0aba600f3d  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.13/werkstatt/ls213_lernende.py  [Testbasis gleich: ja]
+3aa123c792b2f0a05e7f8782d06661b3be9e81f7ce305a8541e7a8c7de89f782  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.13/werkstatt/ls213_planung.py  [Testbasis gleich: ja]
+neu: /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.13/werkstatt/lw_gebaut.py
+01ed5d2bb16d7940d7c3260c1fae88d03e752b80f0258b833d1a59cbb7285926  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.14/werkstatt/beispiel_ls201_lernende.py  [Testbasis gleich: ja]
+8ddc90cdc69f94c7b1f6fadbd9662c3ffd2ff4c18abadb4c0ceeb88c8f93610a  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.14/werkstatt/beispiel_ls201_planung.py  [Testbasis gleich: ja]
+084daf9bd7c3df7f453fb3690ade0f39b68626761068da1c7ded4d931e2be150  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.14/werkstatt/inhaltsdatei-geruest.py  [Testbasis gleich: ja]
+77391279261418fb0da0bce92bbe75ce89b1b30aae75d031d6ebee462f49b602  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.14/werkstatt/kette_layout.py  [Testbasis gleich: ja]
+ad756d6b99d5426134ea1aeb4ffff226c2c12c61c92b6bc743175fd58629c843  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.14/werkstatt/ls214_lernende.py  [Testbasis gleich: ja]
+9ff941902ab09fbe05b416ee0f5a89d2ddb8e8c1feb2e1381823bdfab5b6df32  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.14/werkstatt/ls214_planung.py  [Testbasis gleich: ja]
+neu: /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.14/werkstatt/lw_gebaut.py
+01ed5d2bb16d7940d7c3260c1fae88d03e752b80f0258b833d1a59cbb7285926  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.16/werkstatt/beispiel_ls201_lernende.py  [Testbasis gleich: ja]
+8ddc90cdc69f94c7b1f6fadbd9662c3ffd2ff4c18abadb4c0ceeb88c8f93610a  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.16/werkstatt/beispiel_ls201_planung.py  [Testbasis gleich: ja]
+084daf9bd7c3df7f453fb3690ade0f39b68626761068da1c7ded4d931e2be150  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.16/werkstatt/inhaltsdatei-geruest.py  [Testbasis gleich: ja]
+77391279261418fb0da0bce92bbe75ce89b1b30aae75d031d6ebee462f49b602  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.16/werkstatt/kette_layout.py  [Testbasis gleich: ja]
+94f89331231b8532899eee1a0c70315869a20d50f5df5b4ae61e27c733752b38  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.16/werkstatt/ls216_lernende.py  [Testbasis gleich: ja]
+d1bc4362d5610b51d9199499f15dd2d643475bac2a34f7af2eff239c6e267189  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.16/werkstatt/ls216_planung.py  [Testbasis gleich: ja]
+neu: /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.16/werkstatt/lw_gebaut.py
+01ed5d2bb16d7940d7c3260c1fae88d03e752b80f0258b833d1a59cbb7285926  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.17/werkstatt/beispiel_ls201_lernende.py  [Testbasis gleich: ja]
+8ddc90cdc69f94c7b1f6fadbd9662c3ffd2ff4c18abadb4c0ceeb88c8f93610a  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.17/werkstatt/beispiel_ls201_planung.py  [Testbasis gleich: ja]
+084daf9bd7c3df7f453fb3690ade0f39b68626761068da1c7ded4d931e2be150  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.17/werkstatt/inhaltsdatei-geruest.py  [Testbasis gleich: ja]
+77391279261418fb0da0bce92bbe75ce89b1b30aae75d031d6ebee462f49b602  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.17/werkstatt/kette_layout.py  [Testbasis gleich: ja]
+c08936ef2de558e396bfb8f19c478bbc9e1b25a2b2b0fd010a5d1d1a59af200f  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.17/werkstatt/ls217_lernende.py  [Testbasis gleich: ja]
+86d89b0fa47d924e749bc53194f8fce3eab8517ea1100fcd3086b1e34066bc32  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.17/werkstatt/ls217_planung.py  [Testbasis gleich: ja]
+neu: /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.17/werkstatt/lw_gebaut.py
+01ed5d2bb16d7940d7c3260c1fae88d03e752b80f0258b833d1a59cbb7285926  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.18/werkstatt/beispiel_ls201_lernende.py  [Testbasis gleich: ja]
+8ddc90cdc69f94c7b1f6fadbd9662c3ffd2ff4c18abadb4c0ceeb88c8f93610a  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.18/werkstatt/beispiel_ls201_planung.py  [Testbasis gleich: ja]
+084daf9bd7c3df7f453fb3690ade0f39b68626761068da1c7ded4d931e2be150  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.18/werkstatt/inhaltsdatei-geruest.py  [Testbasis gleich: ja]
+77391279261418fb0da0bce92bbe75ce89b1b30aae75d031d6ebee462f49b602  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.18/werkstatt/kette_layout.py  [Testbasis gleich: ja]
+08b57732ccbd445f47ecb3459621f714c43e7f5220ddad1de966875cae29c737  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.18/werkstatt/ls218_lernende.py  [Testbasis gleich: ja]
+aa53864f84775bf61458cb468b623a91ead5e4bf3bd741930ab3b4172ce47cd9  /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.18/werkstatt/ls218_planung.py  [Testbasis gleich: ja]
+neu: /Users/davidbasic/Desktop/BFS/B Unterricht SJ 2026-27/Lernzielketten/LS 2.18/werkstatt/lw_gebaut.py
+9db013ea3ba1527921cdf775294d54ee9d8f09b1aa4579b83b08f5f264eeb92f  [Testbasis LS 2.06, Originalpfad im Bericht nicht genannt] build_lernpfad.py
+7c35ba8aca6274c269c6a566524ea9d068a04671f654102895b3bd49f01d75d1  [Testbasis LS 2.06, Originalpfad im Bericht nicht genannt] check.py
+## lernpfad-ls206.diff (patch -p1 im LS-2.06-Ordner mit dem älteren Gerüst; Pfad nennt der Bericht nicht -> Leitung nennt ihn, sha dort mit den zwei Zeilen oben vergleichen)

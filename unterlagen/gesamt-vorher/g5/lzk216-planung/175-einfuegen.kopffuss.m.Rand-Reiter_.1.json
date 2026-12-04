@@ -1,0 +1,51 @@
+{
+ "nr": 175,
+ "slug": "175-einfuegen.kopffuss.m.Rand-Reiter_.1",
+ "datei": "lzk216-planung",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "kopffuss",
+ "label": "Rand-Reiter …",
+ "art": "Menüeintrag",
+ "elter": "Kopf- und Fusszeile (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Die Seiten haben keine Überschriften. Die Rand-Reiter zeigen die Kapitel, also die Überschriften der Datei.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Zuerst ein Element in der Seite anklicken. | Die Seiten haben keine Überschriften. Die Rand-Reiter zeigen die Kapitel, also die Überschriften der Datei.",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "175-einfuegen.kopffuss.m.Rand-Reiter_.1.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5106
+}

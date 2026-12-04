@@ -1,0 +1,51 @@
+{
+ "nr": 134,
+ "slug": "134-einfuegen.verknuepfungen.einfuegen.panel.0",
+ "datei": "lzk216-lernende",
+ "id": "einfuegen.panel",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Nachschlagen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Datei hat keine Überschriften (h1–h4) mit Text.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Die Datei hat keine Überschriften (h1–h4) mit Text.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 366,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Glossar, Literatur, Sprungkarten, Verzeichnisse (Pfeil: einzeln einfügen)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "134-einfuegen.verknuepfungen.einfuegen.panel.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6432
+}

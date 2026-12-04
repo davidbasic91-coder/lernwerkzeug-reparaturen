@@ -1,0 +1,59 @@
+{
+ "nr": 421,
+ "slug": "421-referenzen.inhaltsverzeichnis.m.Inhaltsverzeichnis_öffnen_.0",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "referenzen",
+ "gruppe": "inhaltsverzeichnis",
+ "label": "Inhaltsverzeichnis öffnen …",
+ "art": "Menüeintrag",
+ "elter": "Inhaltsverzeichnis (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Datei hat keine Überschriften (h1–h4) mit Text.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Die Datei hat keine Überschriften (h1–h4) mit Text.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "true\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"0\" data-reiter=\"layout\" data-taste=\"P\" aria-haspopup=\"menu\" aria-expanded=\"false\">Layout</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-refe",
+  "neu": "false\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"-1\" data-reiter=\"layout\" data-taste=\"P\" aria-haspopup=\"menu\" aria-expanded=\"false\">Layout</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-re",
+  "umfeld": "\" id=\"lw-bo-reiter-layout\" class=\"lw-bo-tab\" aria-selected=\"false\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"-1\" data-reiter=\"layout\" data-taste=\"P\" aria-haspopup=\"menu\" aria-expanded=\"false\">Layout<"
+ },
+ "jsDialoge": [],
+ "ansichtNichtZurueck": true,
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6379
+}

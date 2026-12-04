@@ -1,0 +1,62 @@
+{
+ "nr": 237,
+ "slug": "237-layout.objektformate.Zellenformat_Optionen_.0",
+ "datei": "ls208",
+ "id": "",
+ "reiter": "layout",
+ "gruppe": "objektformate",
+ "label": "Zellenformat (Optionen)",
+ "art": "Pfeil (Menü)",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (5 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "h1",
+  "text": "Ethische Prinzipien",
+  "wort": "Ethische"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "h1"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "",
+ "hoGrund": false,
+ "menue": [
+  [
+   "Neues Format aus Auswahl",
+   "Format anwenden",
+   "Format bearbeiten …",
+   "Format lösen",
+   "Abweichungen löschen"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "\"layout\" data-taste=\"P\" aria-haspopup=\"menu\" aria-expanded=\"true\">Layout</button><button type=\"button\" role=\"tab\" id=\"lw-bo"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8002
+}

@@ -1,0 +1,80 @@
+{
+ "nr": 140,
+ "slug": "140-einfuegen.symbole.W34.0",
+ "datei": "lzk210-lernende",
+ "id": "W34",
+ "reiter": "einfuegen",
+ "gruppe": "symbole",
+ "label": "Formel",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Formel einfügen",
+   "knoepfe": [
+    "Abbrechen",
+    "Übernehmen"
+   ],
+   "felder": 1,
+   "text": "Formel einfügen Formel in LaTeX-Schreibweise, z. B. a^2 + b^2 = c^2 oder \\frac{1}{2} Abbrechen Übernehmen"
+  },
+  {
+   "titel": "Formel einfügen",
+   "knoepfe": [
+    "Abbrechen",
+    "Übernehmen"
+   ],
+   "felder": 1,
+   "text": "Formel einfügen Formel in LaTeX-Schreibweise, z. B. a^2 + b^2 = c^2 oder \\frac{1}{2} Abbrechen Übernehmen"
+  },
+  {
+   "titel": "Formel einfügen",
+   "knoepfe": [
+    "Abbrechen",
+    "Übernehmen"
+   ],
+   "felder": 1,
+   "text": "Formel einfügen Formel in LaTeX-Schreibweise, z. B. a^2 + b^2 = c^2 oder \\frac{1}{2} Abbrechen Übernehmen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Formel einfügen / Formel einfügen / Formel einfügen",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 22,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Formel",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "140-einfuegen.symbole.W34.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "140-einfuegen.symbole.W34.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 12211
+}

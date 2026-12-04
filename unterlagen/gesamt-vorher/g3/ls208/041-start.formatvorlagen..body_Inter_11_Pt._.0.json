@@ -1,0 +1,35 @@
+{
+ "nr": 41,
+ "slug": "041-start.formatvorlagen..body_Inter_11_Pt._.0",
+ "datei": "ls208",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": ".body (Inter, 11 Pt.)",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "–",
+ "unterart": "Eintrag gibt es in dieser Datei nicht (dateiabhängige Galerie)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "liste",
+  "tabelle",
+  "bild"
+ ],
+ "ziel": "bild",
+ "zielInfo": {
+  "tag": "img",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 9,
+  "tag": "img"
+ },
+ "_fc": 1
+}

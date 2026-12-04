@@ -1,0 +1,55 @@
+{
+ "nr": 275,
+ "slug": "275-ansicht.anzeigen.objekt.einrasten.0",
+ "datei": "modell",
+ "id": "objekt.einrasten",
+ "reiter": "ansicht",
+ "gruppe": "anzeigen",
+ "label": "Intelligente Führungslinien",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Einrasten ist aus.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Einrasten ist aus.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 7,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Intelligente Führungslinien",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "tru",
+  "neu": "fals",
+  "umfeld": "/button><button type=\"button\" role=\"checkbox\" aria-checked=\"false\" class=\"lw-bo-haken lw-w\" data-befehl=\"objekt.einrasten\" d"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9180
+}

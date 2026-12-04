@@ -1,0 +1,59 @@
+{
+ "nr": 423,
+ "slug": "423-referenzen.inhaltsverzeichnis.m.Abbildungsverzeichnis_einfügen.2",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "referenzen",
+ "gruppe": "inhaltsverzeichnis",
+ "label": "Abbildungsverzeichnis einfügen",
+ "art": "Menüeintrag",
+ "elter": "Inhaltsverzeichnis (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Datei hat keine Bildbeschriftungen (figcaption oder Absatz mit Klasse «beschriftung»). «Beschriftung» im Reiter Bild setzt eine.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Die Datei hat keine Bildbeschriftungen (figcaption oder Absatz mit Klasse «beschriftung»). «Beschriftung» im Reiter Bild setzt eine.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"true\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"0\" data-reiter=\"start\" data-taste=\"R\">Start</button><button",
+  "neu": "|k-ho-element:k\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"false\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"-1\" data-reiter=\"start\" data-taste=\"R\">Star",
+  "umfeld": "twurf|layout|referenzen|ueberpruefen|ansicht|k-ho-lernpfad:k|k-ho-element:k\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"false\" aria-controls=\"lw-band-o-i"
+ },
+ "jsDialoge": [],
+ "ansichtNichtZurueck": true,
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6429
+}

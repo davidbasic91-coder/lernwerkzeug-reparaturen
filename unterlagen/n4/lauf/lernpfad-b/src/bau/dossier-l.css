@@ -1,0 +1,6 @@
+/* t1w4: 1 px over, slightly smaller spacing (Halt rule: 1 to 3 px) */
+#t1w4 .ww-top{margin-bottom:-1mm}
+/* Cover (David, 01.12.2026): show the whole landscape picture above the title box instead of cropping it.
+   #fef2dc is the colour of the picture's top edge. */
+#cover.cover{background:#fef2dc}
+#cover.cover img{object-fit:contain;object-position:center;height:205mm}

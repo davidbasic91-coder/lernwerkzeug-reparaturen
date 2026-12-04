@@ -1,0 +1,55 @@
+{
+ "nr": 276,
+ "slug": "276-ansicht.anzeigen.hilfslinien.zeigen.0",
+ "datei": "zf-ls105",
+ "id": "hilfslinien.zeigen",
+ "reiter": "ansicht",
+ "gruppe": "anzeigen",
+ "label": "Hilfslinien",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Hilfslinien ausgeblendet. Sie rasten jetzt auch nichts ein.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Hilfslinien ausgeblendet. Sie rasten jetzt auch nichts ein.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Hilfslinien",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "tru",
+  "neu": "fals",
+  "umfeld": "pel--2\"><button type=\"button\" role=\"checkbox\" aria-checked=\"false\" class=\"lw-bo-haken lw-w\" data-befehl=\"hilfslinien.zeigen\""
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9180
+}

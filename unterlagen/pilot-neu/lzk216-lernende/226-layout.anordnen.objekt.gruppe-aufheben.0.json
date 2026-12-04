@@ -1,0 +1,57 @@
+{
+ "nr": 226,
+ "slug": "226-layout.anordnen.objekt.gruppe-aufheben.0",
+ "datei": "lzk216-lernende",
+ "id": "objekt.gruppe-aufheben",
+ "reiter": "layout",
+ "gruppe": "anordnen",
+ "label": "Aufheben",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Das gewählte Element ist keine Gruppe.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Das gewählte Element ist keine Gruppe. | Das gewählte Element ist keine Gruppe.",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Das gewählte Element ist keine Gruppe.",
+ "tipp": "Aufheben (⇧⌘G) · Das gewählte Element ist keine Gruppe.",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "226-layout.anordnen.objekt.gruppe-aufheben.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13499
+}

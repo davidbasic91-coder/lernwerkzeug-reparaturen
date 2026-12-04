@@ -1,0 +1,67 @@
+{
+ "nr": 386,
+ "slug": "386-einfuegen.tabelle.m.Tabellenbeschriftung.1",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "tabelle",
+ "label": "Tabellenbeschriftung",
+ "art": "Menüeintrag",
+ "elter": "Tabelle (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst in eine Tabellenzelle klicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Zuerst in eine Tabellenzelle klicken. | Zuerst in eine Tabellenzelle klicken.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Zuerst in eine Tabellenzelle klicken.",
+ "menue": [
+  [
+   "Tabelle einfügen …",
+   "Tabellenbeschriftung",
+   "Tabellenverzeichnis",
+   "Fertige Tabellen …"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "true\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"0\" data-reiter=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"false\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-einfue",
+  "neu": "false\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"-1\" data-reiter=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"false\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-einf",
+  "umfeld": "b\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"false\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"-1\" data-reiter=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"false\">Start</b"
+ },
+ "jsDialoge": [],
+ "foto": "386-einfuegen.tabelle.m.Tabellenbeschriftung.1.png",
+ "ansichtNichtZurueck": true,
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6808
+}

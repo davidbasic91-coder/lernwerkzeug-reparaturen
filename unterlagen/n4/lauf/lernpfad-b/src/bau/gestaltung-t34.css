@@ -1,0 +1,143 @@
+/* Teil 3 und 4 */
+/* Praxisseiten: Absätze mit Abstand, Fragen nebeneinander */
+
+/* Stimmen-Grafik (Einstieg Teil 3) */
+.zvotes{display:grid;grid-template-columns:1.7fr 1fr .8fr .8fr;gap:2mm;margin:1mm 0 3mm}
+.zvotes>div{display:flex;flex-direction:column;gap:1.2mm;background:var(--b2);border:1px solid #e3d3c4;border-radius:8px;padding:1.8mm 3mm}
+.zvotes b{font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);font-size:11pt}
+.zvotes span{display:flex;gap:1.5mm}
+.zvotes i{display:flex;align-items:center;justify-content:center;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--m);color:#fff;font-style:normal;font-weight:800;font-size:11pt}
+.zvotes i.dm{background:var(--o)}
+.zvotes i.fe{background:#fff;border:1.5px dashed var(--o);color:var(--o)}
+.zvotes em{font-style:normal;font-size:11pt;color:#5d4f46}
+/* Tabellen mit Textspalte vorn */
+.fill.zf2 td:first-child{width:46mm;text-align:left;font-size:11pt}
+.fill.zf2 td:nth-child(2){width:auto}
+.fill.zf2 td{height:11mm}
+.fill.zf2 small{font-weight:400;font-size:9pt}
+.fill.zf3 td:first-child{width:36mm;text-align:left;font-size:11pt;hyphens:auto}
+.fill.zf3 td:nth-child(2){width:62mm}
+.fill.zf3 td{height:10.5mm}
+.fill.zf5 td:first-child{width:28mm;text-align:left;font-size:10pt;hyphens:auto}
+.fill.zf5 td:nth-child(n+2){width:auto}
+.fill.zf5 td{height:21mm}
+.fill.zf5 th{font-size:10pt}
+/* Ankreuztabelle Fälle */
+.tick.zfx td:first-child{font-size:11pt;line-height:1.25;padding-top:.6mm;padding-bottom:.6mm}
+.tick.zfx td:not(:first-child),table.tick.zfx th:not(:first-child){width:19mm}
+.tick.zfx th{font-size:9pt;hyphens:auto;word-break:normal;padding-left:1mm;padding-right:1mm}
+/* Konsens und Kompromiss */
+.zvs{display:grid;grid-template-columns:1fr 12mm 1fr;align-items:center;gap:2mm;margin:2mm 0 3mm}
+.zvs>div{background:var(--b);border-radius:9px;padding:3mm 4mm;font-size:11pt;border-top:5px solid var(--l)}
+.zvs>div:last-child{border-top-color:var(--o)}
+.zvs b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);margin-bottom:1mm}
+.zvs i{font-style:normal;text-align:center;font-weight:800;font-size:20pt;color:var(--o)}
+/* Aussage einer Figur */
+.zsag{background:var(--b2);border-left:5px solid var(--o);border-radius:0 8px 8px 0;padding:3mm 4.5mm;margin:2mm 0 3mm;font-size:12pt;color:var(--t)}
+.zsag b{display:block;font-family:"Century Gothic",Questrial,sans-serif;font-size:9pt;letter-spacing:.08em;text-transform:uppercase;color:var(--o);margin-bottom:.8mm}
+/* Auswahl einer Form */
+.zpick{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin:1mm 0 3mm}
+.zpick label{display:flex;align-items:center;gap:2mm;border:1.5px solid #e3d3c4;border-radius:8px;padding:2mm 2.5mm;background:var(--b2);font-size:11pt;line-height:1.15;hyphens:auto}
+.zpick input{flex:none;width:5mm;height:5mm;accent-color:var(--m)}
+/* Beschriftetes Textfeld */
+.ztfl{font-family:"Century Gothic",Questrial,sans-serif;font-weight:700;color:var(--d);font-size:11pt;margin-top:2mm}
+.ztfl .tf{display:block;width:100%;margin-top:1.2mm;height:52mm;border:1.5px solid #e3d3c4;border-radius:8px;background:#fff;padding:2.5mm;box-sizing:border-box;font-family:inherit;font-weight:400;font-size:11pt}
+.ztfl.s .tf{height:24mm}
+/* Lösung: fünf Formen */
+.zff{display:flex;flex-direction:column;gap:2mm;margin-top:2mm}
+.zffh,.zffr{display:grid;grid-template-columns:27mm 1.35fr 1fr 1fr;gap:2.5mm}
+.zffh{font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:9pt;letter-spacing:.08em;text-transform:uppercase;color:var(--m);padding:0 3mm}
+.zffr{border-radius:9px;padding:2.5mm 3mm;color:#fff;align-items:start}
+.zffr>b{font-family:"Century Gothic",Questrial,sans-serif;font-size:11pt;hyphens:auto;align-self:center}
+.zffr p{margin:0;font-size:11pt;line-height:1.3}
+.zffr p small{display:block;font-size:11pt;opacity:.92;margin-top:1mm;font-style:italic}
+.zffr>span{background:rgba(255,255,255,.17);border-radius:6px;padding:1.5mm 2mm;font-size:11pt;line-height:1.3;align-self:stretch}
+.zffr>span i{display:none}
+.zffr.f1{background:#b48a62}.zffr.f2{background:#a07048}.zffr.f3{background:#8a5c3e}.zffr.f4{background:#76492f}.zffr.f5{background:#5b3726}
+/* Lösung: Wahl mit Formnamen */
+.ev.zwide>div{grid-template-columns:1fr 46mm}
+.ev.zwide span{hyphens:auto;line-height:1.15}
+.zmod{background:var(--b2);border:1px solid #e3d3c4;border-radius:9px;padding:3mm 4.5mm;margin-top:2mm}
+.zmod b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);margin-bottom:1mm}
+.zmod p{margin:0;font-size:11pt;font-style:italic}
+
+/* ---- Teil 4 ---- */
+.fill.zg3 td:first-child{width:14mm}
+.fill.zg3 td:nth-child(2){width:auto}
+.fill.zg3 td:nth-child(3){width:48mm}
+.fill.zg3 td{height:13mm}
+.zkart{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm;margin:1mm 0 3mm}
+.zkart div{display:grid;grid-template-columns:5mm 1fr;gap:1mm;background:var(--b);border-radius:7px;border-top:4px solid var(--l);padding:1.5mm 2.5mm;font-size:11pt;line-height:1.2}
+.zkart b{font-family:"Century Gothic",Questrial,sans-serif;color:var(--o);font-size:12pt}
+.fill.zg2 td:first-child{width:16mm}
+.fill.zg2 td:nth-child(2){width:15mm;font-weight:400}
+.fill.zg2 td:nth-child(3){width:auto}
+.fill.zg2 td{height:8.8mm}
+.fill.zg2 th{font-size:10pt}
+.tick.zfy td:first-child{font-size:11pt;line-height:1.2;padding-top:.8mm;padding-bottom:.8mm}
+.tick.zfy td:not(:first-child),table.tick.zfy th:not(:first-child){width:21mm}
+.tick.zfy th{font-size:9pt;hyphens:auto;word-break:normal;padding-left:1mm;padding-right:1mm}
+/* A2: Optionsfelder und Textfeld je Zeile */
+.fill.zg td:first-child{width:56mm;text-align:left;font-size:11pt;line-height:1.2}
+.fill.zg td.cbc{width:15mm;background:#fff;text-align:center;font-weight:400}
+.fill.zg td:last-child{width:auto}
+.fill.zg th{font-size:10pt;padding-left:1.5mm;padding-right:1.5mm}
+.fill.zg td{height:12mm}
+.fill.zg td.cbc .cb{width:5.2mm;height:5.2mm}
+.fill.zf4 td:first-child{width:24mm;text-align:left;font-size:11pt}
+.fill.zf4 td:nth-child(2),.fill.zf4 td:nth-child(3){width:38%}
+.fill.zf4 td{height:30mm}
+.zpick.z2{grid-template-columns:repeat(2,1fr);max-width:120mm}
+/* A3 */
+.zfrage{background:linear-gradient(100deg,#fbf0e8,#fff);border:1px solid #f0dccd;border-left:5px solid var(--o);border-radius:0 9px 9px 0;padding:2.5mm 4.5mm;margin:1mm 0 3mm}
+.zfrage small{display:block;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:9pt;letter-spacing:.1em;text-transform:uppercase;color:var(--o)}
+.zfrage b{display:block;font-family:"Century Gothic",Questrial,sans-serif;font-size:14pt;color:var(--d);line-height:1.2;margin:.6mm 0 1mm}
+.zfrage span{display:block;font-size:11pt;color:#5d4f46;line-height:1.3}
+.fill.zr td:first-child{width:25mm;text-align:left;font-size:11pt;background:var(--b2)}
+.fill.zr td:nth-child(2){width:70mm;text-align:left;font-weight:400;font-size:11pt;line-height:1.25;background:#fff;color:var(--t)}
+.fill.zr td:nth-child(3){width:auto}
+.fill.zr td{height:19mm}
+.fill.zr th{font-size:10pt}
+.fill.zp td:first-child{width:56mm;text-align:left;font-size:11pt;line-height:1.2}
+.fill.zp td:nth-child(3){width:32mm}
+.fill.zp td:nth-child(4){width:14mm}
+.fill.zp td{height:15.5mm}
+.fill.zp th{font-size:10pt;padding-left:1.5mm;padding-right:1.5mm}
+.fill.zg5 td:first-child{width:62mm;text-align:left;font-size:11pt;line-height:1.2}
+.fill.zg5 td:nth-child(2){width:auto}
+.fill.zg5 td{height:9.5mm}
+
+/* Lösung 4.1: acht Schritte */
+.zstl{display:flex;flex-direction:column;gap:1.4mm;margin-top:2mm}
+.zst{display:grid;grid-template-columns:6mm 7mm 1fr 38mm;align-items:center;gap:2.5mm;border-radius:8px;padding:1.6mm 3mm;color:#fff}
+.zst .n{font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:13pt;text-align:center}
+.zst .bu{width:7mm;height:7mm;border-radius:50%;background:rgba(255,255,255,.9);color:var(--d);font-weight:800;font-size:11pt;display:flex;align-items:center;justify-content:center}
+.zst p{margin:0;font-size:11pt;line-height:1.25}
+.zst p b{font-family:"Century Gothic",Questrial,sans-serif}
+.zst em{font-style:normal;font-size:11pt;font-weight:700;text-align:center;background:rgba(255,255,255,.17);border-radius:6px;padding:1mm 1.5mm;line-height:1.2}
+.zst.g1{background:#c4a07a}.zst.g2{background:#a97f57}.zst.g3{background:#8a5c3e}.zst.g4{background:#76492f}.zst.g5{background:#5b3726}
+.zcap{font-size:11pt;color:#5d4f46;margin:2mm 0 0}
+/* Lösung 4.2 */
+.ev .tw{background:var(--l)}
+.ev.zwide>div{padding:1.4mm 3.5mm}
+/* Lösung 4.3 */
+.zrol{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm;margin-bottom:3mm}
+.zrol div{background:var(--b);border-radius:7px;padding:1.6mm 3mm;font-size:11pt;line-height:1.25}
+.zrol b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d)}
+.zplan{display:flex;flex-direction:column;gap:1.3mm}
+.zplan>div{display:grid;grid-template-columns:8mm 1fr 30mm;align-items:center;gap:2.5mm;background:var(--b2);border:1px solid #e3d3c4;border-radius:8px;padding:1.4mm 3mm}
+.zplan span{width:7mm;height:7mm;border-radius:50%;background:var(--o);color:#fff;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:11pt;display:flex;align-items:center;justify-content:center}
+.zplan p{margin:0;font-size:11pt;line-height:1.25}
+.zplan p b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d)}
+.zplan em{font-style:normal;font-size:11pt;text-align:right;color:#5d4f46;line-height:1.25}
+.zpick.z2{margin-top:2mm}
+.zev{display:flex;flex-direction:column;gap:1.4mm;margin-top:2mm}
+.zev>div{display:grid;grid-template-columns:1fr 27mm;align-items:center;gap:3mm;border:1px solid #e3d3c4;border-radius:8px;padding:1.4mm 3.5mm;background:var(--b2)}
+.zev p{margin:0;font-size:11pt;line-height:1.25}
+.zev p b{font-family:"Century Gothic",Questrial,sans-serif;color:var(--d)}
+.zev span{text-align:center;border-radius:20px;padding:1.2mm 2mm;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:11pt;color:#fff}
+.zev .yes{background:var(--g)}.zev .tw{background:var(--l)}.zev .no{background:var(--o)}
+.zev+.begr{margin-top:3mm}
+.zplan{gap:1.1mm}
+.zrol{margin-bottom:2.5mm}
+

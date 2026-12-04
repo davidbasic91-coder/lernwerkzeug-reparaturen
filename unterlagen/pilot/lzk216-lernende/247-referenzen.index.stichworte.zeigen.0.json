@@ -1,0 +1,57 @@
+{
+ "nr": 247,
+ "slug": "247-referenzen.index.stichworte.zeigen.0",
+ "datei": "lzk216-lernende",
+ "id": "stichworte.zeigen",
+ "reiter": "referenzen",
+ "gruppe": "index",
+ "label": "Stichworte",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Keine Stichworte (data-lw-stichwort) in der Datei.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Keine Stichworte (data-lw-stichwort) in der Datei. | Keine Stichworte (data-lw-stichwort) in der Datei.",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Keine Stichworte (data-lw-stichwort) in der Datei.",
+ "tipp": "Stichworte · Keine Stichworte (data-lw-stichwort) in der Datei.",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "247-referenzen.index.stichworte.zeigen.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13448
+}

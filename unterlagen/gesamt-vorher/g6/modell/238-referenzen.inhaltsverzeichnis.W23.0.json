@@ -1,0 +1,68 @@
+{
+ "nr": 238,
+ "slug": "238-referenzen.inhaltsverzeichnis.W23.0",
+ "datei": "modell",
+ "id": "W23",
+ "reiter": "referenzen",
+ "gruppe": "inhaltsverzeichnis",
+ "label": "Inhaltsverzeichnis",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "33 Sprungziele (id) gesetzt. Alles ein Schritt.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "nav data-lw-verzeichnis=\"inhalt\"><ul><li><a href=\"#lw-modelllektion-transparente-leistungserwa\">Modelllektion Transparente Leistungserwartungen</a></li><li styl",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Inhalts­verzeichnis",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9484,
+  "altLen": 68249,
+  "neuLen": 73798,
+  "alt": "div class=\"cover-kicker\">Merkmal 9 nach Hilbert Meyer</div>\n    <h1>Modelllektion Transparente Leistungserwartungen</h1>\n    <p class=\"cover-sub\">Planung: Bedingungsanalyse, Sachanalyse, didaktische Analyse, AVIVA-Verlaufsplan und Arbeitsau",
+  "neu": "nav data-lw-verzeichnis=\"inhalt\"><ul><li><a href=\"#lw-modelllektion-transparente-leistungserwa\">Modelllektion Transparente Leistungserwartungen</a></li><li style=\"margin-left:1.2em\"><a href=\"#lw-2-1-institutionelle-raeumliche-und-zeitl\">2.1",
+  "umfeld": "=\"cover-nine\">9</div></div>\n  <div class=\"cover-card\">\n    <nav data-lw-verzeichnis=\"inhalt\"><ul><li><a href=\"#lw-modelllektion-transparente-leistungserwa\">Modelllektion Transparente Leistungserwartungen</a></li><li style=\"margin-left:1.2em\"><a href=\"#lw-2-1-institutionelle-raeumliche-und-zeitl\">2.1"
+ },
+ "foto": "238-referenzen.inhaltsverzeichnis.W23.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8470
+}

@@ -1,0 +1,63 @@
+{
+ "nr": 194,
+ "slug": "194-entwurf.designs.m.TitelAaBbLehmbraun.3",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "TitelAaBbLehmbraun",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Designs anzeigen",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Es gibt kein umgebendes Element mehr (die Seite ist schon gewählt).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "  <style data-lw-master>\n/* lw-design: Lehmbraun */\nhtml:not(#lw-design) { --ink: #2C100E; --line: #8C6542; --bg: #F0E7E0; --accent: #764A21; --accent-soft: #EB",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 71192,
+  "altLen": 0,
+  "neuLen": 682,
+  "alt": "",
+  "neu": "  <style data-lw-master>\n/* lw-design: Lehmbraun */\nhtml:not(#lw-design) { --ink: #2C100E; --line: #8C6542; --bg: #F0E7E0; --accent: #764A21; --accent-soft: #EBE1D4; --sand: #8C6542; }\nhtml:not(#lw-design) body { background-color: #F0E7E0; ",
+  "umfeld": "ml{font-size:calc(100% * var(--schrift-faktor,1))}\n</style>\n  <style data-lw-master>\n/* lw-design: Lehmbraun */\nhtml:not(#lw-design) { --ink: #2C100E; --line: #8C6542; --bg: #F0E7E0; --accent: #764A21; --accent-soft: #EBE1D4; --sand: #8C6542; }\nhtml:not(#lw-design) body { background-color: #F0E7E0; "
+ },
+ "foto": "194-entwurf.designs.m.TitelAaBbLehmbraun.3.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7212
+}

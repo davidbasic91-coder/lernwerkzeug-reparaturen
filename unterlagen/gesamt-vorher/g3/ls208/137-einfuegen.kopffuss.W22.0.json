@@ -1,0 +1,71 @@
+{
+ "nr": 137,
+ "slug": "137-einfuegen.kopffuss.W22.0",
+ "datei": "ls208",
+ "id": "W22",
+ "reiter": "einfuegen",
+ "gruppe": "kopffuss",
+ "label": "Kopf- und Fusszeile",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Kopf- und Fusszeile (Platzhalter: {seite} {seiten} {titel} {datum})",
+   "knoepfe": [
+    "Abbrechen",
+    "Übernehmen"
+   ],
+   "felder": 23,
+   "text": "Kopf- und Fusszeile (Platzhalter: {seite} {seiten} {titel} {datum}) Kopfzeile links Kopfzeile Mitte Kopfzeile rechts Fusszeile links Fusszeile Mitte Fusszeile r"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-stil=\"kopffuss\" data-lw-kf-format=\"1\" data-lw-kf-abstand=\"8\">:is(section,div,article).page{counter-increment:lw-seite}[data-lw-kopffuss]{position:",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 254,
+  "tag": "section"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Kopf- und Fusszeile",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "137-einfuegen.kopffuss.W22.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 215316,
+  "altLen": 1334746,
+  "neuLen": 1348751,
+  "alt": "/head><body>\n<section class=\"page cover\" id=\"cover\" data-baustein=\"Titelseite\" data-lz=\"1|Titelseite\"><img src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwA",
+  "neu": "style data-lw-stil=\"kopffuss\" data-lw-kf-format=\"1\" data-lw-kf-abstand=\"8\">:is(section,div,article).page{counter-increment:lw-seite}[data-lw-kopffuss]{position:absolute;left:15mm;right:15mm;font-size:9pt;line-height:1.3;pointer-events:none}",
+  "umfeld": "sdCsHG73E5m6IofpNkIyREEOiDVEQVUgIiow3WW/nZEUH/9k=)}</style><style data-lw-stil=\"kopffuss\" data-lw-kf-format=\"1\" data-lw-kf-abstand=\"8\">:is(section,div,article).page{counter-increment:lw-seite}[data-lw-kopffuss]{position:absolute;left:15mm;right:15mm;font-size:9pt;line-height:1.3;pointer-events:none}"
+ },
+ "foto": "137-einfuegen.kopffuss.W22.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10180
+}

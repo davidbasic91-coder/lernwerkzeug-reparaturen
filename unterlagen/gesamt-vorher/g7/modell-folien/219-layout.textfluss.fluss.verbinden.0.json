@@ -1,0 +1,58 @@
+{
+ "nr": 219,
+ "slug": "219-layout.textfluss.fluss.verbinden.0",
+ "datei": "modell-folien",
+ "id": "fluss.verbinden",
+ "reiter": "layout",
+ "gruppe": "textfluss",
+ "label": "Seiten verbinden",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Die Datei hat keine zwei Seiten (section/div mit Klasse «page»). | Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).",
+ "zielVersuche": [
+  "keins",
+  "wort",
+  "absatz",
+  "liste(nicht gewählt)"
+ ],
+ "ziel": "absatz",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).",
+ "tipp": "Seiten zu einem Textstrom verbinden (mit Vorschau) · Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "219-layout.textfluss.fluss.verbinden.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13731
+}

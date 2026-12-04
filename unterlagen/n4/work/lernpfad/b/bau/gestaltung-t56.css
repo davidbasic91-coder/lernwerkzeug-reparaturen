@@ -1,0 +1,31 @@
+/* Teil 5 und 6 */
+.m8{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm;margin:2mm 0 2mm}
+.m8>div{background:var(--b2);border:1px solid #e3d3c4;border-radius:8px;padding:1.6mm 3mm 1.6mm 12mm;font-size:11pt;line-height:1.25;position:relative}
+.m8 span{position:absolute;left:2.5mm;top:2mm;display:flex;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--o);color:#fff;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:11pt;align-items:center;justify-content:center}
+.m8 b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);font-size:11pt;line-height:1.2}
+.fill.f4.t56 td{height:13mm}
+table.tick.bvt.t56 th:not(:first-child),table.tick.bvt.t56 td:not(:first-child){width:19mm}
+table.tick.bvt.t56 td{padding-top:1.2mm;padding-bottom:1.2mm}
+.qa.t56 div{min-height:19mm}
+.qa.t56b div{min-height:60mm}
+.tile.t56{margin:3mm 0 2mm}
+.cmp2.t56{margin:2mm 0 2mm}
+.cmp2.t56 p{margin:0 0 1.6mm}
+.cmp2.t56 i{display:block;font-style:normal;font-weight:700;color:var(--m);margin:1mm 0 0}
+.grid3c.t56{margin:2mm 0}
+table.tick.t56r th:not(:first-child),table.tick.t56r td:not(:first-child){width:21mm}
+.cmp2.t56 .ic{width:20px;height:20px}
+.story.fl{display:block;overflow:hidden}
+.story.fl img{float:left;width:66mm;height:48mm;margin:0 5mm 1.5mm 0}
+.story.fl p{margin:0 0 1.6mm}
+.qa i.qt{font-style:normal;display:block}
+.qa.q3{grid-template-columns:1fr 1fr 1fr}
+.qa.q3 div{min-height:58mm}
+.fill.f4.t56 td:first-child{width:42mm}
+.fill.f4.t56.big td{height:27mm}
+.tile.t56{padding:2.5mm 4mm;margin:2mm 0}
+.tile.t56 b{margin-bottom:.6mm}
+.cmp2.t56>div{padding:2.5mm 4mm}
+.qa.t56c{grid-template-columns:1fr}
+.qa.t56c div{min-height:62mm}
+.qa.q2 div{min-height:58mm}

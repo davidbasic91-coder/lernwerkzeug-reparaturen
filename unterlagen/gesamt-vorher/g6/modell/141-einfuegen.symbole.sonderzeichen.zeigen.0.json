@@ -1,0 +1,87 @@
+{
+ "nr": 141,
+ "slug": "141-einfuegen.symbole.sonderzeichen.zeigen.0",
+ "datei": "modell",
+ "id": "sonderzeichen.zeigen",
+ "reiter": "einfuegen",
+ "gruppe": "symbole",
+ "label": "Sonderzeichen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (30 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Sonderzeichen einfügen",
+ "hoGrund": false,
+ "menue": [
+  [
+   "–",
+   "—",
+   "«",
+   "»",
+   "‹",
+   "›",
+   "„",
+   "“",
+   "…",
+   "•",
+   "·",
+   "→",
+   "←",
+   "↑",
+   "↓",
+   "✓",
+   "✗",
+   "§",
+   "©",
+   "°",
+   "±",
+   "×",
+   "÷",
+   "≈",
+   "≠",
+   "≤",
+   "≥",
+   "€",
+   "Geschütztes Leerzeichen",
+   "Bedingter Trennstrich"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "nfuegen\" data-taste=\"N\" aria-haspopup=\"menu\" aria-expanded=\"true\">Einfügen</button><button type=\"button\" role=\"tab\" id=\"lw-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7591
+}

@@ -1,0 +1,87 @@
+{
+ "nr": 255,
+ "slug": "255-ueberpruefen.dokumentpruefung.W35.0",
+ "datei": "ls105",
+ "id": "W35",
+ "reiter": "ueberpruefen",
+ "gruppe": "dokumentpruefung",
+ "label": "Barrierefreiheit",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Barrierefreiheit (nur lesen)",
+   "knoepfe": [
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Zeigen",
+    "Schliessen"
+   ],
+   "felder": 0,
+   "text": "Barrierefreiheit (nur lesen) 26 Stellen aus den HTML-Regeln (mit «Zeigen»), 62 aus den Regeln des Werkzeugs (auf einer Kopie gemessen, ohne Sprung). Hinweis: Üb"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Dialog bestätigt, Anzeige ändert sich",
+ "begruendung": "Barrierefreiheit (nur lesen)",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Barrierefreiheit",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "255-ueberpruefen.dokumentpruefung.W35.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "div.thumbs</div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><button type=\"button\" role=\"tab\" aria-selected=\"false\" data-bereich=\"eigenschaften\">Eigenschaften</button><button type=\"b",
+  "neu": "h3</div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><button type=\"button\" role=\"tab\" aria-selected=\"false\" data-bereich=\"eigenschaften\">Eigenschaften</button><button type=\"button\" r",
+  "umfeld": "a-live=\"polite\">Gewählt: html › body › section#karte.page › h3</div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><button type=\"button\" role=\"tab\" aria-selected=\"false\" data-bereich=\""
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9724
+}

@@ -1,0 +1,187 @@
+
+/* ===== Ergänzungen Gesamtdossier ===== */
+.small{font-size:9pt;color:#5d4f46}
+h1{margin-bottom:2mm}
+.lzbar .k{margin-top:1px}
+.lzbar{align-items:flex-start}
+.lzbar.muted{opacity:.7;background:#f4f1ee}
+.lzlist .lzbar{margin-bottom:2.5mm}
+.steps li span{padding-top:.3mm}
+
+.two,.three{display:grid;gap:3.5mm;margin:2mm 0 1mm}
+.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
+.tile{background:var(--b2);border:1px solid #eadccf;border-radius:8px;padding:3.5mm 4mm;font-size:11pt;line-height:1.35;position:relative}
+.tile b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);margin-bottom:1mm;font-size:11pt}
+.tile .tn{position:absolute;right:3mm;top:2mm;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:16pt;color:var(--l);opacity:.6}
+.qbox{display:flex;border:1px solid #e3d3c4;border-radius:4px;min-height:27mm;margin-bottom:4mm;overflow:hidden}
+.qbox span{width:9mm;background:var(--d);color:#fff;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;display:flex;justify-content:center;padding-top:2mm;flex:none}
+.qbox div{padding:2mm 3.5mm;font-size:11pt}
+
+.lit{display:grid;grid-template-columns:1fr 1fr;gap:5mm;font-size:11pt;line-height:1.35}
+.lit ul{margin:1mm 0 3mm;padding-left:4.5mm}.lit li{margin-bottom:.6mm}
+.lit b{font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);font-size:11pt}
+
+table.gl td:first-child{background:var(--m);color:#fff;width:30%}
+table.gl td{font-size:11pt;padding:1.6mm 3mm}
+table.up td{vertical-align:top;font-size:11pt}
+table.up td.tn{background:var(--m);color:#fff;text-align:center;font-family:"Century Gothic",Questrial,sans-serif;font-size:14pt;width:12mm}
+table.up td:nth-child(2){width:38mm;background:var(--b2)}
+table.up td:last-child{width:14mm;text-align:center;font-weight:700;color:var(--o)}
+img.slp{width:100%;border:1px solid #e3d3c4;margin-top:2mm}
+
+/* Teil-Auftakt */
+.opener{position:relative;border-radius:10px;overflow:hidden;margin:2mm 0 5mm}
+.opener img{width:100%;height:92mm;object-fit:cover;display:block}
+.op-txt{position:absolute;left:0;right:0;bottom:0;padding:6mm 7mm 5mm;background:linear-gradient(transparent,rgba(255,252,248,.96) 38%)}
+.op-txt .over{font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:9pt;letter-spacing:.12em;color:var(--o)}
+.op-txt h1{font-size:23pt}
+ul.mini{margin:2mm 0 0;padding-left:4mm;font-size:11pt}ul.mini li{margin-bottom:.8mm}
+
+/* Auf einen Blick (aus den Folien) */
+.glance{border:1.5px solid var(--g);border-radius:10px;padding:3.5mm 4mm 3mm;margin:1mm 0 4mm;background:#fafbf6}
+.gl-h{font-family:"Century Gothic",Questrial,sans-serif;font-size:9pt;font-weight:800;letter-spacing:.12em;color:var(--g);margin-bottom:2.5mm}
+.gl-src{text-align:right;font-size:9pt;color:#7a6a60;margin-top:1.5mm}
+.flow3{display:flex;align-items:stretch;gap:2mm}
+.flow3>div{flex:1;background:#fff;border:1px solid #dcdfcc;border-radius:7px;padding:2.5mm 3mm;font-size:11pt;line-height:1.3;position:relative}
+.flow3>div b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d)}
+.flow3>div span{float:right;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;color:var(--g);opacity:.6}
+.flow3>div.hi{border-color:var(--d);background:#f7efe8}
+.flow3 i{font-style:normal;align-self:center;color:var(--g);font-weight:800}
+.glrow{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin-top:2mm}
+.glrow.three{grid-template-columns:repeat(3,1fr)}
+.glrow:has(> div:only-child){grid-template-columns:1fr}
+.glrow>div{background:#fff;border:1px solid #dcdfcc;border-radius:7px;padding:2.3mm 3mm;font-size:11pt;line-height:1.3}
+.glrow>div b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);font-size:11pt}
+.glrow>div.hi{background:#f7efe8;border-color:var(--l)}
+.glkey{margin-top:2.5mm;font-family:"Century Gothic",Questrial,sans-serif;font-weight:700;font-size:11pt;color:var(--g);text-align:center}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}
+.four div{background:var(--g);color:#fff;border-radius:6px;text-align:center;padding:2mm;font-family:"Century Gothic",Questrial,sans-serif;font-weight:700;font-size:11pt}
+.eq{display:flex;align-items:stretch;gap:2mm}
+.eq>div{flex:1;background:#fff;border:1px solid #dcdfcc;border-radius:7px;padding:2.5mm 3mm;font-size:11pt}
+.eq>div b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d)}
+.eq>div.hi{background:#f7efe8;border-color:var(--d)}
+.eq i{font-style:normal;align-self:center;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:14pt;color:var(--g)}
+.vs{display:flex;gap:2mm;align-items:stretch}
+.vs>div{flex:1;background:#fff;border:1px solid #dcdfcc;border-radius:7px;padding:2.5mm 3mm;font-size:11pt}
+.vs>div b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);font-size:11pt}
+.vs q{display:block;font-style:italic;color:var(--m);margin:.8mm 0}
+.vs q:before,.vs q:after{content:""}
+.vs i{font-style:normal;align-self:center;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:16pt;color:var(--o)}
+.example{background:var(--b2);border:1px dashed var(--l);border-radius:8px;padding:3mm 4mm;font-size:11pt;margin-top:3mm}
+.example b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);margin-bottom:1mm}
+
+/* Auftragstabellen */
+.fill td{height:14mm}
+.fill small{font-weight:400;font-size:9pt}
+.fill.f4 td{height:17mm}.fill.f4 td:first-child{width:32mm;text-align:left;font-size:11pt}
+.fill.f4 td:nth-child(2),.fill.f4 td:nth-child(3){width:auto}
+.fill.f3 td{height:11mm}.fill.f3 td:first-child{width:42mm;text-align:left;font-size:11pt}
+.fill.f3 td:nth-child(2){width:auto}.fill.f3 td:nth-child(3){width:28mm;font-size:11pt;color:var(--m);font-weight:400;background:var(--b2)}
+.fill.nr td:first-child{width:auto}.fill.nr td:nth-child(2){width:22mm}
+table.tick{margin:2mm 0 3mm}
+table.tick td{font-weight:400;color:var(--t);width:auto}
+table.tick td:not(:first-child),table.tick th:not(:first-child){text-align:center;width:19mm}
+table.tick td:not(:first-child){font-size:13pt;color:var(--m)}
+table.tick.bvt th:not(:first-child),table.tick.bvt td:not(:first-child){width:28mm}
+table.lc td:first-child{font-size:11pt}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:2mm 0}
+.cards div{height:34mm;border:1.5px dashed var(--l);border-radius:6px;padding:2.5mm 3mm;font-size:11pt;color:#6b5e55;background:repeating-linear-gradient(#fff,#fff 6.8mm,#f2e8df 6.8mm,#f2e8df 7mm)}
+.cards span{display:block;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:9pt;color:var(--o);letter-spacing:.06em;background:#fff;width:max-content;padding-right:2mm}
+.cards.three-steps div{height:40mm}
+
+/* Lerncheck */
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin:2mm 0 3mm}
+.scale div{border-radius:6px;padding:2.5mm;font-size:11pt;line-height:1.3;background:var(--b2);border-top:4px solid var(--l)}
+.scale div:nth-child(1){border-color:#6e7347}.scale div:nth-child(2){border-color:#b98a5e}.scale div:nth-child(3){border-color:#c8673f}.scale div:nth-child(4){border-color:#5b3726}
+.scale b{display:block;font-family:"Century Gothic",Questrial,sans-serif;font-size:11pt;color:var(--d)}
+.refl{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:3mm}
+.refl div{height:30mm;border:1px solid #e3d3c4;border-radius:6px;padding:2mm 3mm;font-family:"Century Gothic",Questrial,sans-serif;font-weight:700;font-size:9pt;color:var(--d);background:var(--b2)}
+.bridgepage{margin-top:5mm;border:2px dashed var(--o);border-radius:10px;padding:3.5mm 4mm}
+.bp-h{font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:9pt;letter-spacing:.1em;color:var(--o);margin-bottom:2.5mm}
+.bridgepage .notes{margin-top:3mm}
+.finish{margin-top:6mm;background:var(--d);color:#fff;border-radius:10px;padding:5mm 6mm;font-size:11pt}
+.finish b{font-family:"Century Gothic",Questrial,sans-serif;font-size:12pt}
+
+/* Praxissituation */
+.story-h{font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;color:#fff;background:var(--o);display:inline-block;padding:1.5mm 4mm;border-radius:5px;font-size:9.5pt;letter-spacing:.06em;margin-bottom:3mm}
+.story{display:grid;grid-template-columns:72mm 1fr;gap:5mm;align-items:center;margin-bottom:3mm}
+.story.rev{grid-template-columns:1fr 72mm}.story.rev img{order:2}
+.story img{width:100%;height:46mm;object-fit:cover;border-radius:8px}
+.story p{font-size:11pt;margin:0}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.qa div{min-height:31mm;border:1px solid #e3d3c4;border-radius:6px;padding:2mm 3mm;font-size:11pt;font-weight:700;color:var(--d);font-family:"Century Gothic",Questrial,sans-serif}
+.qa span{display:inline-flex;width:5.5mm;height:5.5mm;border-radius:50%;background:var(--o);color:#fff;font-size:11pt;align-items:center;justify-content:center;margin-right:2mm}
+
+/* Beobachtung / Vermutung */
+.bv{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.bv>div{border-radius:9px;padding:4mm 5mm;font-size:11pt}
+.bv b{font-family:"Century Gothic",Questrial,sans-serif;font-size:13pt;display:block;margin-bottom:1mm}
+.bv small{font-family:"Century Gothic",Questrial,sans-serif;font-size:9pt;font-weight:800;letter-spacing:.1em}
+.bv ul{margin:1mm 0 0;padding-left:4.5mm}
+.bv .b1{background:#eef0e3;border-top:5px solid var(--g)}.bv .b1 b{color:var(--g)}
+.bv .b2{background:#f9ebe3;border-top:5px solid var(--o)}.bv .b2 b{color:var(--o)}
+.check{margin:5mm 0 3mm;border:1.5px solid var(--l);border-radius:9px;overflow:hidden}
+.cq{background:var(--b);font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;color:var(--d);padding:3mm 4mm;font-size:11pt}
+.ca{display:grid;grid-template-columns:1fr 1fr}
+.ca div{padding:3mm 4mm;font-size:11pt}
+.ca .yes{color:var(--g)}.ca .no{color:var(--o);border-left:1px solid #e3d3c4}
+.ca b{font-family:"Century Gothic",Questrial,sans-serif}
+
+/* Ablauf */
+ol.six{margin:1mm 0 3mm;padding-left:6mm;columns:2;column-gap:8mm;font-size:11pt}
+ol.six li{margin-bottom:1mm;break-inside:avoid}
+table.ampel td:first-child{width:24mm;font-family:"Century Gothic",Questrial,sans-serif}
+table.ampel td:first-child span{display:inline-block;width:3.2mm;height:3.2mm;border-radius:50%;margin-right:2mm;vertical-align:-.3mm}
+table.ampel td:nth-child(2){width:42mm;font-weight:700}
+tr.gr td:first-child span{background:#5e9c4b}tr.ge td:first-child span{background:#e3c241}tr.or td:first-child span{background:#e08a2e}tr.ro td:first-child span{background:#c5402f}
+tr.gr td:first-child{background:#eef5ea}tr.ge td:first-child{background:#fbf6e2}tr.or td:first-child{background:#fcefe2}tr.ro td:first-child{background:#f8e4e1}
+.ampelpick{display:flex;gap:3mm;align-items:center;margin:2mm 0 3mm;font-family:"Century Gothic",Questrial,sans-serif;font-size:11pt;font-weight:700;color:var(--d)}
+.ampelpick i{font-style:normal;border-radius:20px;padding:1.5mm 4mm;font-weight:700}
+.ampelpick .gr{background:#e3efdd}.ampelpick .ge{background:#f8efc8}.ampelpick .or{background:#f9dfc4}.ampelpick .ro{background:#f3d0ca}
+
+/* Lösungen */
+.arrow.top{border-top:0;border-bottom:2px solid var(--m);padding:0 0 1.5mm;margin-top:3mm}
+.bs{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:3mm}
+.bs>div{border-radius:8px;padding:4mm 3.5mm;color:#fff;font-size:11pt;min-height:62mm;display:flex;flex-direction:column;text-shadow:0 1px 1px rgba(0,0,0,.2)}
+.bs b{font-family:"Century Gothic",Questrial,sans-serif;font-size:11pt}.bs i{font-style:normal;font-size:11pt;opacity:.85}
+.bs p{margin:2mm 0;flex:1}.bs em{font-style:normal;font-weight:700;border-top:1px solid rgba(255,255,255,.4);padding-top:1.5mm;font-size:11pt}
+.bs .s1{background:#c9a684}.bs .s2{background:#a87754}.bs .s3{background:#86553a}.bs .s4{background:var(--d)}
+.ev{display:flex;flex-direction:column;gap:2.5mm;margin-top:3mm}
+.ev>div{display:grid;grid-template-columns:1fr 32mm;grid-template-rows:auto auto;column-gap:4mm;border:1px solid #e3d3c4;border-radius:8px;padding:3mm 4mm;background:var(--b2)}
+.ev p{margin:0;font-weight:700;color:var(--d)}.ev small{grid-column:1;font-size:11pt;color:#5d4f46}
+.ev span{grid-column:2;grid-row:1/3;align-self:center;text-align:center;border-radius:20px;padding:1.5mm 2mm;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:11pt;color:#fff}
+.ev .yes{background:var(--g)}.ev .no{background:var(--o)}
+.minikey{margin:3mm 0 4mm;text-align:center;font-family:"Century Gothic",Questrial,sans-serif;font-weight:700;color:var(--d)}
+.minikey small{font-weight:400;color:#7a6a60;font-size:9pt}
+.begr{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.begr div{border-radius:8px;padding:3mm 4mm;background:var(--b);font-size:11pt;position:relative}
+.begr b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);font-size:11pt;margin-bottom:1mm}
+.begr span{position:absolute;right:3mm;top:3mm;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:11pt;color:#fff;background:var(--m);border-radius:20px;padding:.5mm 2.5mm}
+.take{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:4mm}
+.take div{border-radius:9px;padding:4mm;background:var(--b);font-size:11pt;border-top:5px solid var(--l)}
+.take b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);font-size:11pt;margin-bottom:1.5mm}
+.flow4{display:flex;flex-direction:column;gap:2.5mm;margin-top:3mm}
+.flow4 div{display:grid;grid-template-columns:11mm 1fr;grid-template-rows:auto auto;column-gap:3mm;background:var(--b2);border:1px solid #e3d3c4;border-radius:8px;padding:3mm 4mm;font-size:11pt}
+.flow4 span{grid-row:1/3;width:10mm;height:10mm;border-radius:50%;background:var(--o);color:#fff;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:13pt;display:flex;align-items:center;justify-content:center}
+.flow4 b{font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);font-size:11pt}
+.key .ks{font-weight:400;font-size:9pt;color:#7a6a60;margin-top:1mm}
+
+/* Landkarte Seitenzahlen */
+.st .pg{font-family:"Century Gothic",Questrial,sans-serif;font-size:9pt;font-weight:800;color:var(--o);margin-top:.6mm}
+.bridgebox span{flex:1}
+
+/* Inhaltsverzeichnis */
+.toc{margin-top:6mm}
+.tr{display:flex;align-items:baseline;gap:2mm;padding:1.4mm 0}
+.tr i{flex:1;border-bottom:1px dotted var(--l)}
+.tr b{font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);min-width:7mm;text-align:right}
+.tr.l1{margin-top:3.5mm;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;color:var(--d);text-transform:uppercase;font-size:10pt;letter-spacing:.03em}
+.tr.l2{padding-left:6mm;font-size:11pt}
+
+/* Prüfmarkierung beim Bauen */
+.page[data-overflow]{outline:4px solid red}
+@media print{.page-label,.open{display:none}}
+
+.more{margin-top:3mm;border:1.5px dashed var(--g);border-radius:9px;padding:2.5mm 4mm;font-size:11pt;background:#fafbf6}.more b{font-family:"Century Gothic",Questrial,sans-serif;color:var(--g)}
+
+.faden .bridge.now{background:var(--o);color:#fff;border:1px solid var(--o);font-weight:700}

@@ -1,0 +1,51 @@
+{
+ "nr": 284,
+ "slug": "284-ansicht.zoom.zoom.einpassen.0",
+ "datei": "modell-folien",
+ "id": "zoom.einpassen",
+ "reiter": "ansicht",
+ "gruppe": "zoom",
+ "label": "Einpassen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Auf die Breite eingepasst: Zoom 98 %",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Anzeige im Dokument ändert sich",
+ "begruendung": "Auf die Breite eingepasst: Zoom 98 %",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Einpassen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "ansichtNichtZurueck": true,
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9137
+}

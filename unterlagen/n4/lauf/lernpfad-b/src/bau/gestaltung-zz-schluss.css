@@ -1,0 +1,3 @@
+/* Wird als letzte Datei geladen: Mindestgrössen laut Gestaltungsregeln */
+.sn .d{font-size:9pt}
+input.cb{width:6mm!important;height:6mm!important;min-width:6mm;min-height:6mm}

@@ -1,0 +1,62 @@
+{
+ "nr": 77,
+ "slug": "077-start.formatvorlagen.m.AaBbCcÜberschrift_4.4",
+ "datei": "lzk210-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "AaBbCcÜberschrift 4",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Es gibt kein umgebendes Element mehr (die Seite ist schon gewählt).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Quelle geändert, Sollwirkung geprüft",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 6,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 4917,
+  "altLen": 17699,
+  "neuLen": 17697,
+  "alt": "div class=\"page\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n      ",
+  "neu": "h4 class=\"page\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n       ",
+  "umfeld": "ex; gap:3mm; }\n.cols > .l { flex:1; }\n</style></head><body><h4 class=\"page\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n       "
+ },
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6989
+}

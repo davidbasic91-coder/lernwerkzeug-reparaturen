@@ -1,0 +1,64 @@
+{
+ "nr": 172,
+ "slug": "172-einfuegen.verknuepfungen.m.Sprungkarten_Nachschlagen_.3",
+ "datei": "modell",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Sprungkarten «Nachschlagen» …",
+ "art": "Menüeintrag",
+ "elter": "Nachschlagen (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Sprungkarten «Nachschlagen» eingefügt; 33 Sprungziele (id) gesetzt. Alles ein Schritt.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": " id=\"lw-modelllektion-transparente-leistungserwa\">Modelllektion Transparente Leistungserwartungen</h1>\n    <p class=\"cover-sub\">Planung: Bedingungsanalyse, Sach",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9551,
+  "altLen": 68182,
+  "neuLen": 72640,
+  "alt": ">Modelllektion Transparente Leistungserwartungen</h1>\n    <p class=\"cover-sub\">Planung: Bedingungsanalyse, Sachanalyse, didaktische Analyse, AVIVA-Verlaufsplan und Arbeitsauftrag (45 Minuten)</p>\n    <div class=\"cover-meta\"><span>David Basi",
+  "neu": " id=\"lw-modelllektion-transparente-leistungserwa\">Modelllektion Transparente Leistungserwartungen</h1>\n    <p class=\"cover-sub\">Planung: Bedingungsanalyse, Sachanalyse, didaktische Analyse, AVIVA-Verlaufsplan und Arbeitsauftrag (45 Minuten)",
+  "umfeld": "ss=\"cover-kicker\">Merkmal 9 nach Hilbert Meyer</div>\n    <h1 id=\"lw-modelllektion-transparente-leistungserwa\">Modelllektion Transparente Leistungserwartungen</h1>\n    <p class=\"cover-sub\">Planung: Bedingungsanalyse, Sachanalyse, didaktische Analyse, AVIVA-Verlaufsplan und Arbeitsauftrag (45 Minuten)"
+ },
+ "foto": "172-einfuegen.verknuepfungen.m.Sprungkarten_Nachschlagen_.3.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6580
+}

@@ -1,0 +1,57 @@
+{
+ "nr": 446,
+ "slug": "446-k-ho-element.ho-el-anordnen.objekt.gruppieren.0",
+ "datei": "lzk216-lernende",
+ "id": "objekt.gruppieren",
+ "reiter": "k-ho-element",
+ "gruppe": "ho-el-anordnen",
+ "label": "Gruppieren",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst mehrere Elemente mit Shift-Klick wählen.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Zuerst mehrere Elemente mit Shift-Klick wählen. | Zuerst mehrere Elemente mit Shift-Klick wählen.",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Zuerst mehrere Elemente mit Shift-Klick wählen.",
+ "tipp": "Gruppieren (⌘G) · Zuerst mehrere Elemente mit Shift-Klick wählen.",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Unverändert",
+ "jsDialoge": [],
+ "foto": "446-k-ho-element.ho-el-anordnen.objekt.gruppieren.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13502
+}

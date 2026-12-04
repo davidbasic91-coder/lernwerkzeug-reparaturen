@@ -1,0 +1,63 @@
+{
+ "nr": 20,
+ "slug": "020-start.absatz.liste.punkt.0",
+ "datei": "lzk216-lernende",
+ "id": "liste.punkt",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "Aufzählung",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "C",
+ "unterart": "falsche Wirkung",
+ "begruendung": "Sollwirkung für «liste.punkt» nicht im geänderten Stück: ul><li><div class=\"t\">Die ganze Kette auf einen Blick</div></li></ul",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Aufzählung",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 6113,
+  "altLen": 50,
+  "neuLen": 68,
+  "alt": "div class=\"t\">Die ganze Kette auf einen Blick</div",
+  "neu": "ul><li><div class=\"t\">Die ganze Kette auf einen Blick</div></li></ul",
+  "umfeld": "s=\"el hdr\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><ul><li><div class=\"t\">Die ganze Kette auf einen Blick</div></li></ul><div class=\"s\">LS 2.16 · fünf Schritte, eine Weiche, ein Zu"
+ },
+ "foto": "020-start.absatz.liste.punkt.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8480
+}

@@ -1,0 +1,54 @@
+{
+ "nr": 401,
+ "slug": "401-layout.anordnen.m.Mit_Text_in_Zeile.0",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "layout",
+ "gruppe": "anordnen",
+ "label": "Mit Text in Zeile",
+ "art": "Menüeintrag",
+ "elter": "Verankern (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Keine Änderung nötig.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Keine Änderung nötig.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "401-layout.anordnen.m.Mit_Text_in_Zeile.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6206
+}

@@ -1,0 +1,63 @@
+{
+ "nr": 189,
+ "slug": "189-entwurf.seitenhintergrund.seite.farbe.0",
+ "datei": "lzk216-planung",
+ "id": "seite.farbe",
+ "reiter": "entwurf",
+ "gruppe": "seitenhintergrund",
+ "label": "Seitenfarbe",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (13 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Hintergrundfarbe aller Seiten wählen",
+ "hoGrund": false,
+ "menue": [
+  [
+   "Dunkelbraun #2C100E",
+   "Braun #8B5E3C",
+   "Rot #C00000",
+   "Orange #E36C09",
+   "Gelb #F2C200",
+   "Grün #3A7D44",
+   "Blau #1F5FAD",
+   "Violett #6B3FA0",
+   "Grau #7F7F7F",
+   "Weiss #FFFFFF",
+   "Schwarz #000000",
+   "Eigene Farbe …",
+   "Keine Farbe"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "",
+  "neu": " aria-haspopup=\"menu\" aria-expanded=\"true\"",
+  "umfeld": "-o-inhalt\" tabindex=\"0\" data-reiter=\"entwurf\" data-taste=\"G\" aria-haspopup=\"menu\" aria-expanded=\"true\">Entwurf</button><button type=\"button\" role=\"tab\" id=\"lw-bo-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6525
+}

@@ -1,0 +1,47 @@
+{
+ "nr": 163,
+ "slug": "163-einfuegen.felder.m.Auswahlliste_einfügen.4",
+ "datei": "ls105",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "felder",
+ "label": "Auswahlliste einfügen",
+ "art": "Menüeintrag",
+ "elter": "Ausfüllfelder (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst in die Seite klicken (Schreibmarke an die Stelle, an der das Feld stehen soll).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Zuerst in die Seite klicken (Schreibmarke an die Stelle, an der das Feld stehen soll).",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "163-einfuegen.felder.m.Auswahlliste_einfügen.4.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6565
+}

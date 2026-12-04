@@ -1,0 +1,51 @@
+{
+ "nr": 258,
+ "slug": "258-ueberpruefen.sprache.W9.0",
+ "datei": "ls208",
+ "id": "W9",
+ "reiter": "ueberpruefen",
+ "gruppe": "sprache",
+ "label": "Laut vorlesen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Vorlesen läuft («Vorlesen beenden» hält an).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Vorlesen läuft («Vorlesen beenden» hält an).",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 29,
+  "tag": "h3"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Laut vorlesen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "258-ueberpruefen.sprache.W9.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6962
+}

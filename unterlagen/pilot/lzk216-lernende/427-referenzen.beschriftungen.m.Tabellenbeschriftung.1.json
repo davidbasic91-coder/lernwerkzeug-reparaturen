@@ -1,0 +1,65 @@
+{
+ "nr": 427,
+ "slug": "427-referenzen.beschriftungen.m.Tabellenbeschriftung.1",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "referenzen",
+ "gruppe": "beschriftungen",
+ "label": "Tabellenbeschriftung",
+ "art": "Menüeintrag",
+ "elter": "Beschriftung (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst in eine Tabellenzelle klicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Zuerst in eine Tabellenzelle klicken. | Zuerst in eine Tabellenzelle klicken.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Zuerst in eine Tabellenzelle klicken.",
+ "menue": [
+  [
+   "Bildbeschriftung",
+   "Tabellenbeschriftung"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"true\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"0\" data-reiter=\"start\" data-taste=\"R\">Start</button><button",
+  "neu": "|k-ho-element:k\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"false\" aria-controls=\"lw-band-o-inhalt\" tabindex=\"-1\" data-reiter=\"start\" data-taste=\"R\">Star",
+  "umfeld": "twurf|layout|referenzen|ueberpruefen|ansicht|k-ho-lernpfad:k|k-ho-element:k\"><button type=\"button\" role=\"tab\" id=\"lw-bo-reiter-start\" class=\"lw-bo-tab\" aria-selected=\"false\" aria-controls=\"lw-band-o-i"
+ },
+ "jsDialoge": [],
+ "foto": "427-referenzen.beschriftungen.m.Tabellenbeschriftung.1.png",
+ "ansichtNichtZurueck": true,
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6827
+}

@@ -1,0 +1,54 @@
+{
+ "nr": 419,
+ "slug": "419-layout.objektformate.m.Format_lösen.3",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "layout",
+ "gruppe": "objektformate",
+ "label": "Format lösen",
+ "art": "Menüeintrag",
+ "elter": "Zellenformat (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Das gewählte Element hat kein Objektformat.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Das gewählte Element hat kein Objektformat.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "419-layout.objektformate.m.Format_lösen.3.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6198
+}

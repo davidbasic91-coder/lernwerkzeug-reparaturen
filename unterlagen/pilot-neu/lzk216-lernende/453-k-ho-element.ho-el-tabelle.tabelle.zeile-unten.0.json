@@ -1,0 +1,57 @@
+{
+ "nr": 453,
+ "slug": "453-k-ho-element.ho-el-tabelle.tabelle.zeile-unten.0",
+ "datei": "lzk216-lernende",
+ "id": "tabelle.zeile-unten",
+ "reiter": "k-ho-element",
+ "gruppe": "ho-el-tabelle",
+ "label": "Zeile unten",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst in eine Tabellenzelle klicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Zuerst in eine Tabellenzelle klicken. | Zuerst in eine Tabellenzelle klicken.",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Zuerst in eine Tabellenzelle klicken.",
+ "tipp": "Zeile unten · Zuerst in eine Tabellenzelle klicken.",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "453-k-ho-element.ho-el-tabelle.tabelle.zeile-unten.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13495
+}

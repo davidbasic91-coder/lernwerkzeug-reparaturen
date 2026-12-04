@@ -1,0 +1,48 @@
+{
+ "nr": 134,
+ "slug": "134-einfuegen.verknuepfungen.einfuegen.panel.0",
+ "datei": "modell",
+ "id": "einfuegen.panel",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Nachschlagen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Glossar, Literatur, Sprungkarten, Verzeichnisse (Pfeil: einzeln einfügen)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "134-einfuegen.verknuepfungen.einfuegen.panel.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5966
+}

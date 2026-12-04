@@ -1,0 +1,52 @@
+### 1 Bau 1
+Seiten: 37
+Lösungsseiten: 4
+exit=0
+sha d.html 6d72a491961cdf54; Kopien: 0
+### 2 Gegenprobe: Bau ohne Änderung (unbearbeitet -> keine Kopie)
+Seiten: 37
+Lösungsseiten: 4
+exit=0
+sha d.html 6d72a491961cdf54 (gleich Bau 1: ja); Kopien: 0
+### 3 im «Lernwerkzeug» bearbeiten (Wort ändern)
+sha bearbeitet baa547087f70904e
+### 4 Neubau über bearbeitete Datei
+Hinweis: «d.html» wurde seit dem letzten Bau im Lernwerkzeug bearbeitet. Kopie der bearbeiteten Fassung: /private/tmp/claude-501/s/640766300554/scratchpad/abc/n4/lauf/lernpfad-b/out/d.lernwerkzeug-20261204-190125.html
+Hinweis: «d-loesungen.html» wurde seit dem letzten Bau im Lernwerkzeug bearbeitet. Kopie der bearbeiteten Fassung: /private/tmp/claude-501/s/640766300554/scratchpad/abc/n4/lauf/lernpfad-b/out/d-loesungen.lernwerkzeug-20261204-190125.html
+Seiten: 37
+Lösungsseiten: 4
+exit=0
+d-loesungen.html
+d-loesungen.lernwerkzeug-20261204-190125.html
+d.html
+d.lernwerkzeug-20261204-190125.html
+sha d.html nach Neubau 6d72a491961cdf54 (gleich Bau 1: ja); Kopien: 2
+Kopie d.lernwerkzeug-20261204-190125.html byte-gleich mit bearbeiteter Fassung: JA
+Kopie d-loesungen.lernwerkzeug-20261204-190125.html byte-gleich mit bearbeiteter Lösungsdatei: JA
+grep SEITEX in d.html neu: 0
+### 5 nochmals bauen, ohne Änderung: keine weitere Kopie
+Kopien: 2
+### 6 neue Datei (Zieldatei fehlt) = Neubau, keine Kopie
+Kopien: 2 (vorher gleich); d.html vorhanden: ja
+### 7 Datei ohne Kennzeichen (alter Bau)
+Kopien: 2 -> 3; Kopie der alten Datei byte-gleich: JA
+### 8 Studio-Fassung: bearbeitet, neu erzeugen
+footer bars: 36, page styles: 23, InDesign marks: 59, band numbers: 13, field heights: 11
+Hinweis: «d-studio.html» wurde seit dem letzten Bau im Lernwerkzeug bearbeitet. Kopie der bearbeiteten Fassung: /private/tmp/claude-501/s/640766300554/scratchpad/abc/n4/lauf/lernpfad-b/out/d-studio.lernwerkzeug-20261204-190125.html
+footer bars: 36, page styles: 23, InDesign marks: 59, band numbers: 13, field heights: 11
+exit=0
+Studio-Kopie d-studio.lernwerkzeug-20261204-190125.html byte-gleich mit bearbeiteter Studio-Datei: JA
+### 9 check.py (Chrome-Pfad im Testexemplar ersetzt): erst bauen, dann Haupt-, Lösungs- und Studio-Datei bearbeiten, dann check.py nochmals
+Dateien nach check 1: 3
+Hinweis: «lernpfad-ls208-dossier.html» wurde seit dem letzten Bau im Lernwerkzeug bearbeitet. Kopie der bearbeiteten Fassung: /private/tmp/claude-501/s/640766300554/scratchpad/abc/n4/lauf/lernpfad-b/src/lernpfad-ls208-dossier.le
+Hinweis: «lernpfad-ls208-dossier-studio.html» wurde seit dem letzten Bau im Lernwerkzeug bearbeitet. Kopie der bearbeiteten Fassung: /private/tmp/claude-501/s/640766300554/scratchpad/abc/n4/lauf/lernpfad-b/src/lernpfad-ls208-dos
+Hinweis: «lernpfad-ls208-dossier-loesungen.html» wurde seit dem letzten Bau im Lernwerkzeug bearbeitet. Kopie der bearbeiteten Fassung: /private/tmp/claude-501/s/640766300554/scratchpad/abc/n4/lauf/lernpfad-b/src/lernpfad-ls208-
+Hinweis: «lernpfad-ls208-dossier-studio.html» wurde seit dem letzten Bau im Lernwerkzeug bearbeitet. Kopie liegt schon vor: /private/tmp/claude-501/s/640766300554/scratchpad/abc/n4/lauf/lernpfad-b/src/lernpfad-ls208-dossier-stud
+Lösungsseiten: 4 Hinweis: «lernpfad-ls208-dossier.html» wurde seit dem letzten Bau im Lernwerkzeug bearbeitet. Kopie liegt schon vor: /private/tmp/claude-501/s/640766300554/scratchpad/abc/n4/lauf/lernpfad-b/src/lernpfad-ls208-d
+Hinweis: «lernpfad-ls208-dossier-loesungen.html» wurde seit dem letzten Bau im Lernwerkzeug bearbeitet. Kopie liegt schon vor: /private/tmp/claude-501/s/640766300554/scratchpad/abc/n4/lauf/lernpfad-b/src/lernpfad-ls208-dossier-l
+FileNotFoundError: [Errno 2] No such file or directory: '/nicht/vorhanden'
+Kopien im Gerüstordner: 3
+Haupt-Kopie byte-gleich: JA
+Lösungs-Kopie byte-gleich: JA
+Studio-Kopie byte-gleich: JA
+Haupt-Datei nach check ohne SEITEQ: 0

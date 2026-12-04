@@ -1,0 +1,34 @@
+{
+ "nr": 54,
+ "slug": "054-start.formatvorlagen..aa-title_Inter_12_5_Pt._.0",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": ".aa-title (Inter, 12,5 Pt.)",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Knopf nicht erreichbar: Knopf nicht im Reiter «start» (Ziel/Datei)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "foto": "054-start.formatvorlagen..aa-title_Inter_12_5_Pt._.0.png"
+}

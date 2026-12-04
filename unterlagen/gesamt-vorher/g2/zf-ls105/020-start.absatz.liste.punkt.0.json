@@ -1,0 +1,63 @@
+{
+ "nr": 20,
+ "slug": "020-start.absatz.liste.punkt.0",
+ "datei": "zf-ls105",
+ "id": "liste.punkt",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "Aufzählung",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "C",
+ "unterart": "falsche Wirkung",
+ "begruendung": "Sollwirkung für «liste.punkt» nicht im geänderten Stück: style data-lw-erzstil>\nbody > main > header > div > div:nth-of-type(1) > span:nth-of-type(2){display:list-item!important;list-style-type:disc!important;list-sty",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Aufzählung",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 71193,
+  "altLen": 0,
+  "neuLen": 226,
+  "alt": "",
+  "neu": "style data-lw-erzstil>\nbody > main > header > div > div:nth-of-type(1) > span:nth-of-type(2){display:list-item!important;list-style-type:disc!important;list-style-position:outside!important;margin-left:1cm!important}\n</style><",
+  "umfeld": "l{font-size:calc(100% * var(--schrift-faktor,1))}\n</style>\n<style data-lw-erzstil>\nbody > main > header > div > div:nth-of-type(1) > span:nth-of-type(2){display:list-item!important;list-style-type:disc!important;list-style-position:outside!important;margin-left:1cm!important}\n</style></head>\n<body>\n"
+ },
+ "foto": "020-start.absatz.liste.punkt.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8646
+}

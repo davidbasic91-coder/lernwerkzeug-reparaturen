@@ -1,0 +1,55 @@
+{
+ "nr": 188,
+ "slug": "188-entwurf.farben.W17.0",
+ "datei": "modell-folien",
+ "id": "W17",
+ "reiter": "entwurf",
+ "gruppe": "farben",
+ "label": "Formatvorlagen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Es gibt kein umgebendes Element mehr (die Seite ist schon gewählt).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Es gibt kein umgebendes Element mehr (die Seite ist schon gewählt).",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 15,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Formatvorlagen und Schriften verwalten",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "9dawyb55c\">Suchen</label><input id=\"hos_mx9b39dawyb55c\" type=\"search\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\"><label for=\"hos_mx9b39dawzykie\">Ersetzen durch</label><input ",
+  "neu": "cnux82obv\">Suchen</label><input id=\"hos_mx9b3cnux82obv\" type=\"search\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\"><label for=\"hos_mx9b3cnux94wy0\">Ersetzen durch</label><input ",
+  "umfeld": " ersetzen</h3><div class=\"lw-ho-zeile\"><label for=\"hos_mx9b3cnux82obv\">Suchen</label><input id=\"hos_mx9b3cnux82obv\" type=\"search\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\"><"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6678
+}

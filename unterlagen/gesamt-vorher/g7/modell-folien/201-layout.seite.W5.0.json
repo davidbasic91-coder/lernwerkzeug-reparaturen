@@ -1,0 +1,63 @@
+{
+ "nr": 201,
+ "slug": "201-layout.seite.W5.0",
+ "datei": "modell-folien",
+ "id": "W5",
+ "reiter": "layout",
+ "gruppe": "seite",
+ "label": "Silbentrennung",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-erzstil>\n#stage > section:nth-of-type(1) > p:nth-of-type(1){hyphens:auto!important}\n</style><",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Silbentrennung",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 10030,
+  "altLen": 0,
+  "neuLen": 107,
+  "alt": "",
+  "neu": "style data-lw-erzstil>\n#stage > section:nth-of-type(1) > p:nth-of-type(1){hyphens:auto!important}\n</style><",
+  "umfeld": "s)}\n.pnotes{background:var(--hell);overflow:auto}\n</style>\n<style data-lw-erzstil>\n#stage > section:nth-of-type(1) > p:nth-of-type(1){hyphens:auto!important}\n</style></head>\n<body>\n<div id=\"stage\"></div>\n<div id=\"black\"></div>\n"
+ },
+ "foto": "201-layout.seite.W5.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8440
+}

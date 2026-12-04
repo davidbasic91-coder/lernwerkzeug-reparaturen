@@ -1,0 +1,37 @@
+{
+ "nr": 517,
+ "slug": "517-k-ho-lernpfad.ho-lp-seite.lp.seite.neu.0",
+ "datei": "zf-ls105",
+ "id": "lp.seite.neu",
+ "reiter": "k-ho-lernpfad",
+ "gruppe": "ho-lp-seite",
+ "label": "Neue Seite",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Knopf nicht erreichbar: Reiter «k-ho-lernpfad» nicht da",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins",
+  "wort",
+  "absatz",
+  "liste",
+  "tabelle(nicht gewählt)",
+  "objekt(nicht gewählt)"
+ ],
+ "ziel": "liste",
+ "zielInfo": {
+  "tag": "li",
+  "text": "Worum es geht",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "foto": "517-k-ho-lernpfad.ho-lp-seite.lp.seite.neu.0.png"
+}

@@ -1,0 +1,75 @@
+{
+ "nr": 214,
+ "slug": "214-layout.absatz-layout.tabs.dialog.0",
+ "datei": "modell",
+ "id": "tabs.dialog",
+ "reiter": "layout",
+ "gruppe": "absatz-layout",
+ "label": "Tabstopps",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Tabstopp an der Schreibmarke",
+   "knoepfe": [
+    "Abbrechen",
+    "Setzen"
+   ],
+   "felder": 3,
+   "text": "Tabstopp an der Schreibmarke Stelle in cm vom linken Rand des Absatzes Ausrichtung Links Rechts Zentriert Dezimal (Komma) Füllzeichen Keine Punkte …… Striche --"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": " style=\"display:grid;grid-template-columns:4cm minmax(0,1fr);align-items:baseline\" data-lw-tabs=\"4:l:\"><span data-lw-tabzelle=\"\" style=\"display:flex;align-items",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Tabstopps: Position, Ausrichtung, Füllzeichen, Standardabstand",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "214-layout.absatz-layout.tabs.dialog.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9508,
+  "altLen": 29,
+  "neuLen": 472,
+  "alt": ">Merkmal 9 nach Hilbert Meyer",
+  "neu": " style=\"display:grid;grid-template-columns:4cm minmax(0,1fr);align-items:baseline\" data-lw-tabs=\"4:l:\"><span data-lw-tabzelle=\"\" style=\"display:flex;align-items:baseline;min-width:0\"><span data-lw-tabteil=\"\"></span><span data-lw-tabfuell=\"\"",
+  "umfeld": "iv>\n  <div class=\"cover-card\">\n    <div class=\"cover-kicker\" style=\"display:grid;grid-template-columns:4cm minmax(0,1fr);align-items:baseline\" data-lw-tabs=\"4:l:\"><span data-lw-tabzelle=\"\" style=\"display:flex;align-items:baseline;min-width:0\"><span data-lw-tabteil=\"\"></span><span data-lw-tabfuell=\"\""
+ },
+ "foto": "214-layout.absatz-layout.tabs.dialog.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10056
+}

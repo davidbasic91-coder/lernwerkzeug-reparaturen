@@ -1,0 +1,55 @@
+{
+ "nr": 277,
+ "slug": "277-ansicht.anzeigen.hilfslinien.sperren.0",
+ "datei": "modell-folien",
+ "id": "hilfslinien.sperren",
+ "reiter": "ansicht",
+ "gruppe": "anzeigen",
+ "label": "Hilfslinien sperren",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Hilfslinien gesperrt: Sie lassen sich nicht mehr anfassen, rasten aber weiter ein.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Hilfslinien gesperrt: Sie lassen sich nicht mehr anfassen, rasten aber weiter ein.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Hilfslinien sperren",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "/button><button type=\"button\" role=\"checkbox\" aria-checked=\"true\" class=\"lw-bo-haken lw-w\" data-befehl=\"hilfslinien.sperren"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9160
+}

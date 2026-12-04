@@ -1,0 +1,29 @@
+{
+ "nr": 176,
+ "slug": "176-einfuegen.kopffuss.m.Rand-Reiter_ein_aus.2",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "kopffuss",
+ "label": "Rand-Reiter ein/aus",
+ "art": "Menüeintrag",
+ "elter": "Kopf- und Fusszeile (Optionen)",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Elternknopf: Elternknopf gesperrt",
+ "begruendung": "Die Datei hat keine Seiten (section/div mit Klasse «page»).",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "foto": "176-einfuegen.kopffuss.m.Rand-Reiter_ein_aus.2.png"
+}

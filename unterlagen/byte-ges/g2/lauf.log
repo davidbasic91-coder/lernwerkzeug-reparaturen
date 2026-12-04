@@ -1,0 +1,16 @@
+18:57:43 zf-ls105 4 Knöpfe in der Auswahl, 4 zu messen
+18:58:29 zf-ls105  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (8.5s)
+18:58:37 zf-ls105  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (8.5s)
+18:58:43 zf-ls105 Dateiprüfung zw-11: sha = Original
+18:58:51 zf-ls105  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (8.5s)
+18:58:58 zf-ls105  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (7.2s)
+18:59:02 zf-ls105 Dateiprüfung zw-18: sha = Original
+18:59:15 zf-ls105 Dateiprüfung ende: sha = Original, nach Neuladen sha = Original
+18:59:15 lernbegleiter-ls107 4 Knöpfe in der Auswahl, 4 zu messen
+19:00:07 lernbegleiter-ls107  10 B text.fett «Fett» [wort] Meldung mit Grund (7.1s)
+19:00:14 lernbegleiter-ls107  11 B text.kursiv «Kursiv» [wort] Meldung mit Grund (7.1s)
+19:00:20 lernbegleiter-ls107 Dateiprüfung zw-11: sha = Original
+19:00:27 lernbegleiter-ls107  12 B text.unterstrichen «Unterstrichen» [wort] Meldung mit Grund (7.1s)
+19:00:34 lernbegleiter-ls107  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (7.1s)
+19:00:38 lernbegleiter-ls107 Dateiprüfung zw-18: sha = Original
+19:00:51 lernbegleiter-ls107 Dateiprüfung ende: sha = Original, nach Neuladen sha = Original

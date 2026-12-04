@@ -1,0 +1,56 @@
+{
+ "nr": 252,
+ "slug": "252-ueberpruefen.dokumentpruefung.W8.0",
+ "datei": "lzk216-planung",
+ "id": "W8",
+ "reiter": "ueberpruefen",
+ "gruppe": "dokumentpruefung",
+ "label": "Lesbarkeit",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Lesbarkeit (ganze Datei)",
+   "knoepfe": [
+    "Schliessen"
+   ],
+   "felder": 0,
+   "text": "Lesbarkeit (ganze Datei) Gezählt wird der sichtbare Text der HTML-Datei (ohne Skript und Stil). Richtwerte für Sachtexte, keine Noten. Sätze: 715 Wörter: 4939 M"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Dialog zeigt Inhalt",
+ "begruendung": "Lesbarkeit (ganze Datei)",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 22,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Lesbarkeit",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "252-ueberpruefen.dokumentpruefung.W8.0-dialog.png",
+ "dialogNurInfo": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6969
+}

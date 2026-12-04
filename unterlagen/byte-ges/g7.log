@@ -1,0 +1,40 @@
+18:57:43 modell-folien 4 Knöpfe in der Auswahl, 4 zu messen
+18:58:21 modell-folien  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+18:58:30 modell-folien  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+18:58:35 modell-folien Dateiprüfung zw-11: sha = Original
+18:58:44 modell-folien  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+18:58:51 modell-folien  18 A fuellung.setzen «Füllfarbe» [wort] Anzeige im Dokument ändert sich (6.9s)
+18:58:55 modell-folien Dateiprüfung zw-18: sha = Original
+18:59:08 modell-folien Dateiprüfung ende: sha = Original, nach Neuladen sha = Original
+18:59:08 zf-ls204-lp 4 Knöpfe in der Auswahl, 4 zu messen
+19:00:05 zf-ls204-lp  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:14 zf-ls204-lp  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:19 zf-ls204-lp Dateiprüfung zw-11: sha = Original
+19:00:28 zf-ls204-lp  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:35 zf-ls204-lp  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (7.2s)
+19:00:39 zf-ls204-lp Dateiprüfung zw-18: sha = Original
+19:00:52 zf-ls204-lp Dateiprüfung ende: sha = Original, nach Neuladen sha = Original
+19:00:52 lzk216-lernende 4 Knöpfe in der Auswahl, 4 zu messen
+19:01:37 lzk216-lernende  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:01:46 lzk216-lernende  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (8.3s)
+19:01:51 lzk216-lernende Dateiprüfung zw-11: sha = Original
+19:01:59 lzk216-lernende  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:02:06 lzk216-lernende  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (7s)
+19:02:10 lzk216-lernende Dateiprüfung zw-18: sha = Original
+19:02:23 lzk216-lernende Dateiprüfung ende: sha = Original, nach Neuladen sha = Original
+19:02:23 zf-ls105-downloads 4 Knöpfe in der Auswahl, 4 zu messen
+19:03:08 zf-ls105-downloads  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:03:16 zf-ls105-downloads  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:03:22 zf-ls105-downloads Dateiprüfung zw-11: sha = Original
+19:03:30 zf-ls105-downloads  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (8.5s)
+19:03:38 zf-ls105-downloads  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (7.1s)
+19:03:42 zf-ls105-downloads Dateiprüfung zw-18: sha = Original
+19:03:54 zf-ls105-downloads Dateiprüfung ende: sha = Original, nach Neuladen sha = Original
+# Zählung
+
+| Datei | A | B | C | ? | – (nicht gemessen / nicht im Band) | Datei beschädigt |
+|---|---|---|---|---|---|---|
+| lzk216-lernende | 3 | 0 | 121 | 0 | 617 | nein |
+| modell-folien | 4 | 0 | 120 | 0 | 617 | nein |
+| zf-ls105-downloads | 3 | 0 | 121 | 0 | 617 | nein |
+| zf-ls204-lp | 3 | 0 | 121 | 0 | 617 | nein |

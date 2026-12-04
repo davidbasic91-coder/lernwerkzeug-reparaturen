@@ -1,0 +1,51 @@
+{
+ "nr": 268,
+ "slug": "268-ueberpruefen.schuetzen.W16.0",
+ "datei": "zf-ls105",
+ "id": "W16",
+ "reiter": "ueberpruefen",
+ "gruppe": "schuetzen",
+ "label": "Schutz",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Nichts gesperrt (data-lw-gesperrt).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Nichts gesperrt (data-lw-gesperrt).",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 738,
+  "tag": "h4"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Schutz",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "268-ueberpruefen.schuetzen.W16.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6684
+}

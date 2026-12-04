@@ -1,0 +1,57 @@
+{
+ "nr": 523,
+ "slug": "523-k-ho-lernpfad.ho-lp-schaubild.schaubild.farbenNachfuehren.0",
+ "datei": "lzk216-lernende",
+ "id": "schaubild.farbenNachfuehren",
+ "reiter": "k-ho-lernpfad",
+ "gruppe": "ho-lp-schaubild",
+ "label": "Schaubildfarben",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Datei hat keine Schaubilder (Einfügen › Schaubild).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Die Datei hat keine Schaubilder (Einfügen › Schaubild). | Die Datei hat keine Schaubilder (Einfügen › Schaubild).",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Die Datei hat keine Schaubilder (Einfügen › Schaubild).",
+ "tipp": "Schaubilder in den Farben der Datei neu zeichnen · Die Datei hat keine Schaubilder (Einfügen › Schaubild).",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Unverändert",
+ "jsDialoge": [],
+ "foto": "523-k-ho-lernpfad.ho-lp-schaubild.schaubild.farbenNachfuehren.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13424
+}

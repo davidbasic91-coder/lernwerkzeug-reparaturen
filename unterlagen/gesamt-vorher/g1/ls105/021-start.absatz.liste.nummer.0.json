@@ -1,0 +1,62 @@
+{
+ "nr": 21,
+ "slug": "021-start.absatz.liste.nummer.0",
+ "datei": "ls105",
+ "id": "liste.nummer",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "Nummerierung",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Quelle geändert, Sollwirkung geprüft",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Selbstbestimmung ermöglichen und Entsche",
+  "wort": "ermöglichen"
+ },
+ "zielWahl": {
+  "q": 13,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Nummerierung (Pfeil: Zahlenformat, Neu beginnen, Liste bearbeiten)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 2746262,
+  "altLen": 87,
+  "neuLen": 105,
+  "alt": "div class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div",
+  "neu": "ol><li><div class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div></li></ol",
+  "umfeld": "5</div>\n<h1>Selbstbestimmung und Entscheidungsfindung</h1>\n<ol><li><div class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div></li></ol>\n<div class=\"dates\"><span class=\"\">TEIL 1</span><span class"
+ },
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10110
+}

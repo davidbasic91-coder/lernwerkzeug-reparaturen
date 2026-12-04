@@ -1,0 +1,27 @@
+/* Teil 1 (LS 2.06): Einstieg, Aufträge, Lösungen */
+.wichtig{margin:0 0 3mm;padding:2mm 3.5mm;border-left:4px solid var(--o);background:var(--b2);font-size:11pt}
+.wichtig b{font-family:"Century Gothic",Questrial,sans-serif;color:var(--o)}
+.t1cards div{height:24mm}
+.ent{display:flex;flex-wrap:wrap;gap:1.6mm;margin:1mm 0}
+.ent span{background:#fff;border:1.3px solid var(--l);border-radius:16px;padding:1mm 3mm;font-size:11pt;color:var(--d)}
+.entplus{margin:1.5mm 0 3mm;font-size:11pt}
+.t1z td{height:40mm}.t1z td:first-child{width:46mm;text-align:left;font-size:11pt}.t1z td:nth-child(2){width:auto}
+.pmat{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:2mm 0 3mm}
+.pmat>div{border:1.5px solid var(--l);border-radius:8px;padding:2.5mm 3mm;display:flex;flex-direction:column;gap:2mm}
+.pmat>.pm-mid{background:var(--b)}
+.pmat>div>b{font-family:"Century Gothic",Questrial,sans-serif;font-size:9pt;letter-spacing:.06em;color:var(--m)}
+.pmat>div>div{position:relative;height:27mm;border:1px solid #e3d3c4;border-radius:5px;background:#fff}
+.pmat>div>div span{position:absolute;top:-2.4mm;left:3mm;background:#fff;padding:0 1.5mm;font-family:"Century Gothic",Questrial,sans-serif;font-size:9pt;font-weight:700;color:var(--m)}
+.pmat textarea.tf{width:100%;height:100%;box-sizing:border-box;border:0;background:transparent;padding:2.5mm 2mm 1mm;resize:none}
+.sp3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:2mm 0}
+.sp3>div{border-radius:9px;padding:3mm 3.5mm;background:var(--b);font-size:11pt;border-top:5px solid var(--l)}
+.sp3>.in{border-top-color:var(--o)}.sp3>.mi{border-top-color:var(--l)}.sp3>.au{border-top-color:var(--g)}
+.sp3 b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);font-size:11pt}
+.sp3 i{display:block;font-style:normal;font-size:11pt;color:var(--m);margin-bottom:1mm}
+.sp3 p{margin:1mm 0 2mm;font-size:11pt}
+.sp3 ul{margin:0;padding-left:4.5mm}.sp3 li{margin-bottom:.8mm}
+.sp3.tri{margin-bottom:3mm}
+.zwei{margin:3mm 0 0;font-family:"Century Gothic",Questrial,sans-serif;font-weight:700;color:var(--d);font-size:11pt}
+.t1u td:first-child{width:34mm;font-weight:700}
+.pmat.one{grid-template-columns:1fr}
+.pm-mid>div{height:34mm!important}

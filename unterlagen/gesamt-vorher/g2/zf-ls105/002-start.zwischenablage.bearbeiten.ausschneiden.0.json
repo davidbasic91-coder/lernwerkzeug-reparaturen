@@ -1,0 +1,80 @@
+{
+ "nr": 2,
+ "slug": "002-start.zwischenablage.bearbeiten.ausschneiden.0",
+ "datei": "zf-ls105",
+ "id": "bearbeiten.ausschneiden",
+ "reiter": "start",
+ "gruppe": "zwischenablage",
+ "label": "Ausschneiden",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Achtung: Das Skript der Datei braucht das",
+   "knoepfe": [
+    "Abbrechen",
+    "Trotzdem löschen"
+   ],
+   "felder": 0,
+   "text": "Achtung: Das Skript der Datei braucht das Das Skript dieser Datei braucht dieses Element, die Seite (Teile, die das Skript steuert) kann danach nicht mehr funkt"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Geändert. Das Skript der Datei kann jetzt Fehler melden; Rückgängig stellt die Datei wieder her.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Ausschneiden (⌘X)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "002-start.zwischenablage.bearbeiten.ausschneiden.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 71207,
+  "altLen": 85324,
+  "neuLen": 0,
+  "alt": "<main>\n<!-- 1 KOPF -->\n<section class=\"kopf\">\n  <div class=\"klein\" style=\"font-family:Helvetica,Arial,sans-serif\">BKU1, Fachliche Zusammenfassung</div>\n  <h1>LS 1.05: Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</h1>\n ",
+  "neu": "",
+  "umfeld": "lc(100% * var(--schrift-faktor,1))}\n</style>\n</head>\n<body>\n\n<script id=\"ebenen-js\">(function(){var bs=document.querySel"
+ },
+ "foto": "002-start.zwischenablage.bearbeiten.ausschneiden.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10274
+}

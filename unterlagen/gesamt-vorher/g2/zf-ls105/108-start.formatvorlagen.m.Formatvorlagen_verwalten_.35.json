@@ -1,0 +1,49 @@
+{
+ "nr": 108,
+ "slug": "108-start.formatvorlagen.m.Formatvorlagen_verwalten_.35",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Formatvorlagen verwalten …",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "-1\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-klemmbrett\"></use></svg><span class=\"lw-bo-wort\">Einfügen</span></button><button type=\"button\" class=\"lw-bo-teil-pfeil lw-bo-teil-pfeil--g lw-w",
+  "neu": "0\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-klemmbrett\"></use></svg><span class=\"lw-bo-wort\">Einfügen</span></button><button type=\"button\" class=\"lw-bo-teil-pfeil lw-bo-teil-pfeil--g lw-w\"",
+  "umfeld": "fügt der Browser mit ⌘V selbst ein).\" data-rov=\"\" tabindex=\"0\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-klemmbrett\"></use></svg><span class=\"lw-bo-wort\">Einfügen</span></button><button typ"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5896
+}

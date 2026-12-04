@@ -1,0 +1,35 @@
+{
+ "nr": 521,
+ "slug": "521-k-ho-lernpfad.ho-lp-symbol.symbol.farbenNachfuehren.0",
+ "datei": "modell-folien",
+ "id": "symbol.farbenNachfuehren",
+ "reiter": "k-ho-lernpfad",
+ "gruppe": "ho-lp-symbol",
+ "label": "Symbolfarben",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Knopf nicht erreichbar: Reiter «k-ho-lernpfad» nicht da",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins",
+  "wort",
+  "absatz",
+  "liste(nicht gewählt)"
+ ],
+ "ziel": "absatz",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "foto": "521-k-ho-lernpfad.ho-lp-symbol.symbol.farbenNachfuehren.0.png"
+}

@@ -1,0 +1,76 @@
+{
+ "nr": 111,
+ "slug": "111-einfuegen.einfuegepanel.einfuegen.panel.0",
+ "datei": "modell-folien",
+ "id": "einfuegen.panel",
+ "reiter": "einfuegen",
+ "gruppe": "einfuegepanel",
+ "label": "Einfüge-Panel öffnen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "HTML einfügen",
+   "knoepfe": [
+    "Abbrechen",
+    "Prüfen und einfügen"
+   ],
+   "felder": 1,
+   "text": "HTML einfügen Füge den HTML-Text hier ein (⌘V). Er wird geprüft und dann nach dem gewählten Element eingefügt. Abbrechen Prüfen und einfügen"
+  },
+  {
+   "titel": "HTML einfügen",
+   "knoepfe": [
+    "Abbrechen",
+    "Prüfen und einfügen"
+   ],
+   "felder": 1,
+   "text": "HTML einfügen Füge den HTML-Text hier ein (⌘V). Er wird geprüft und dann nach dem gewählten Element eingefügt. Der Text ist leer. Abbrechen Prüfen und einfügen"
+  },
+  {
+   "titel": "HTML einfügen",
+   "knoepfe": [
+    "Abbrechen",
+    "Prüfen und einfügen"
+   ],
+   "felder": 1,
+   "text": "HTML einfügen Füge den HTML-Text hier ein (⌘V). Er wird geprüft und dann nach dem gewählten Element eingefügt. Der Text ist leer. Abbrechen Prüfen und einfügen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "HTML einfügen / HTML einfügen / HTML einfügen",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Alles Einfügbare an einem Ort: Häufig genutzt und alle Kategorien",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "111-einfuegen.einfuegepanel.einfuegen.panel.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "111-einfuegen.einfuegepanel.einfuegen.panel.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 11673
+}

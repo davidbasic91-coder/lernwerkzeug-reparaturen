@@ -1,0 +1,60 @@
+{
+ "nr": 195,
+ "slug": "195-entwurf.designs.m.TitelAaBbWalnuss.4",
+ "datei": "modell",
+ "id": "",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "TitelAaBbWalnuss",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Designs anzeigen",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-master>\n/* lw-design: Walnuss */\nhtml:not(#lw-design) { --pt: #2C100E; --aa: #4C3826; --e: #8C6542; --wc: #EBE1D4; --w: #8F3E2E; --ol: #EEE6DB; }\n",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9249,
+  "altLen": 0,
+  "neuLen": 729,
+  "alt": "",
+  "neu": "style data-lw-master>\n/* lw-design: Walnuss */\nhtml:not(#lw-design) { --pt: #2C100E; --aa: #4C3826; --e: #8C6542; --wc: #EBE1D4; --w: #8F3E2E; --ol: #EEE6DB; }\nhtml:not(#lw-design) body { background-color: #EEE6DB; color: #2C100E; }\nhtml:no",
+  "umfeld": "ly) */\n.page[data-over=\"1\"]{outline:3px solid red}\n</style><style data-lw-master>\n/* lw-design: Walnuss */\nhtml:not(#lw-design) { --pt: #2C100E; --aa: #4C3826; --e: #8C6542; --wc: #EBE1D4; --w: #8F3E2E; --ol: #EEE6DB; }\nhtml:not(#lw-design) body { background-color: #EEE6DB; color: #2C100E; }\nhtml:no"
+ },
+ "foto": "195-entwurf.designs.m.TitelAaBbWalnuss.4.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6583
+}

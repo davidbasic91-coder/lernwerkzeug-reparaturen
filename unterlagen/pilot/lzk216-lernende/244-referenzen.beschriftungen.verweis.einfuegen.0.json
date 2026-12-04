@@ -1,0 +1,75 @@
+{
+ "nr": 244,
+ "slug": "244-referenzen.beschriftungen.verweis.einfuegen.0",
+ "datei": "lzk216-lernende",
+ "id": "verweis.einfuegen",
+ "reiter": "referenzen",
+ "gruppe": "beschriftungen",
+ "label": "Querverweis",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (18 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Querverweis",
+ "hoGrund": false,
+ "menue": [
+  [
+   "#ah",
+   "#ahg",
+   "#ahs",
+   "#ah",
+   "#ahg",
+   "#ahs",
+   "#ah",
+   "#ahg",
+   "#ahs",
+   "#ah",
+   "#ahg",
+   "#ahs",
+   "#ah",
+   "#ahg",
+   "#ahs",
+   "#ah",
+   "#ahg",
+   "#ahs"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "erenzen\" data-taste=\"S\" aria-haspopup=\"menu\" aria-expanded=\"true\">Referenzen</button><button type=\"button\" role=\"tab\" id=\"l"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7569
+}

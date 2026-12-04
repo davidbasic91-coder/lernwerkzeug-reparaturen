@@ -1,0 +1,66 @@
+{
+ "nr": 332,
+ "slug": "332-start.schrift.m.Eigene_Farbe_.11",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Eigene Farbe …",
+ "art": "Menüeintrag",
+ "elter": "Füllfarbe (Optionen)",
+ "dialoge": [
+  {
+   "titel": "Füllfarbe (Absatz oder Element)",
+   "knoepfe": [
+    "Abbrechen",
+    "Übernehmen"
+   ],
+   "felder": 1,
+   "text": "Füllfarbe (Absatz oder Element) Farbe (#RRGGBB) Abbrechen Übernehmen"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Bitte als #RRGGBB angeben.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Füllfarbe (Absatz oder Element)",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "332-start.schrift.m.Eigene_Farbe_.11-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "332-start.schrift.m.Eigene_Farbe_.11.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7932
+}

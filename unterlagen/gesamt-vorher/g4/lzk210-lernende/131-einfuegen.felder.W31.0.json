@@ -1,0 +1,90 @@
+{
+ "nr": 131,
+ "slug": "131-einfuegen.felder.W31.0",
+ "datei": "lzk210-lernende",
+ "id": "W31",
+ "reiter": "einfuegen",
+ "gruppe": "felder",
+ "label": "Seriendruck",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Seriendruck (Original)",
+   "knoepfe": [
+    "Liste aus Datei …",
+    "Platzhalter an der Schreibmark",
+    "Schliessen",
+    "Als neues Dokument",
+    "Serie herunterladen"
+   ],
+   "felder": 1,
+   "text": "Seriendruck (Original) Platzhalter in der HTML: «Spass», «Bereitschaft der Eltern» Liste (erste Zeile = Spaltennamen; Trennzeichen Tabulator, Semikolon oder Kom"
+  },
+  {
+   "titel": "Seriendruck (Original)",
+   "knoepfe": [
+    "Liste aus Datei …",
+    "Platzhalter an der Schreibmark",
+    "Schliessen",
+    "Als neues Dokument",
+    "Serie herunterladen"
+   ],
+   "felder": 1,
+   "text": "Seriendruck (Original) Platzhalter in der HTML: «Spass», «Bereitschaft der Eltern» Liste (erste Zeile = Spaltennamen; Trennzeichen Tabulator, Semikolon oder Kom"
+  },
+  {
+   "titel": "Seriendruck (Original)",
+   "knoepfe": [
+    "Liste aus Datei …",
+    "Platzhalter an der Schreibmark",
+    "Schliessen",
+    "Als neues Dokument",
+    "Serie herunterladen"
+   ],
+   "felder": 1,
+   "text": "Seriendruck (Original) Platzhalter in der HTML: «Spass», «Bereitschaft der Eltern» Liste (erste Zeile = Spaltennamen; Trennzeichen Tabulator, Semikolon oder Kom"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Die Liste geht nicht: Die Liste ist leer. Füge Zeilen ein oder wähle eine Datei.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Seriendruck (Original) / Seriendruck (Original) / Seriendruck (Original)",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 399,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Seriendruck",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "131-einfuegen.felder.W31.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "131-einfuegen.felder.W31.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 11723
+}

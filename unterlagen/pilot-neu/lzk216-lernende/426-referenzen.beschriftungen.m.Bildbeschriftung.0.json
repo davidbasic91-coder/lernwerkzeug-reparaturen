@@ -1,0 +1,74 @@
+{
+ "nr": 426,
+ "slug": "426-referenzen.beschriftungen.m.Bildbeschriftung.0",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "referenzen",
+ "gruppe": "beschriftungen",
+ "label": "Bildbeschriftung",
+ "art": "Menüeintrag",
+ "elter": "Beschriftung (Optionen)",
+ "dialoge": [
+  {
+   "titel": "Beschriftung",
+   "knoepfe": [
+    "Abbrechen",
+    "Einfügen"
+   ],
+   "felder": 1,
+   "text": "Beschriftung Text Abbrechen Einfügen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "\n<p class=\"beschriftung\">Abbildung 1</p>",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "426-referenzen.beschriftungen.m.Bildbeschriftung.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 6164,
+  "altLen": 0,
+  "neuLen": 40,
+  "alt": "",
+  "neu": "\n<p class=\"beschriftung\">Abbildung 1</p>",
+  "umfeld": "A4A4A;\"><div class=\"t\">Die ganze Kette auf einen Blick</div>\n<p class=\"beschriftung\">Abbildung 1</p><div class=\"s\">LS 2.16 · fünf Schritte, eine Weiche, ein Zus"
+ },
+ "foto": "426-referenzen.beschriftungen.m.Bildbeschriftung.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9244
+}

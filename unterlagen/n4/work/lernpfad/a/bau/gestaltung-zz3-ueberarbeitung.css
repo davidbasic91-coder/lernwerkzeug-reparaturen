@@ -1,0 +1,297 @@
+/* ================= Überarbeitung 23.11.2026 (Rückmeldung David) ================= */
+
+/* --- Lernzielbox: nur K-Stufe, mittig am linken Rand; schmaler --- */
+.lzbar{display:flex;align-items:center;gap:3mm;padding:2mm 3.5mm;margin-bottom:2.5mm;box-shadow:0 2px 6px rgba(74,44,30,.2)}
+.lzbar .k{align-self:center;flex:none;margin:0}
+.lzbar .lzt{flex:1;min-width:0}
+.map .lz{display:flex;align-items:center;gap:2.5mm}
+.map .lz .k{align-self:center;flex:none;margin:0}
+
+/* --- Zeit, Sozialform, Material auf einer Linie --- */
+.meta.m1{display:flex;align-items:center;margin-bottom:3mm}
+.meta.m1>div{display:flex;align-items:center;gap:2mm;padding:1.4mm 3mm}
+.meta.m1 .mtz,.meta.m1 .mts{flex:none;white-space:nowrap}
+.meta.m1 .mtm{flex:1;min-width:0;line-height:1.25}
+.meta.m1 .sym{width:6.5mm;height:6.5mm;flex:none}
+.meta.m1 .syms{display:flex;gap:1mm}
+
+/* --- Auftrag: Einleitung kompakter --- */
+.aintro{margin:1.5mm 0 2mm;padding:1.5mm 4mm}
+
+/* --- Fussleiste: schmaler, näher am unteren Rand, ohne Textzeile --- */
+.page{padding-bottom:25mm}
+.faden2.slim{padding:1.6mm 16mm 1.8mm}
+.faden2.slim .row{align-items:center}
+.faden2.slim .tab{padding:.6mm 2.4mm}
+.faden2.slim .sn .d{width:12px;height:12px;border-width:1.5px;font-size:7px}
+.faden2.slim .sn:not(:first-child):before{top:6px;height:2px}
+.faden2.slim .sn.now .d{width:16px;height:16px;margin-top:-2px;border-width:2px;box-shadow:0 0 0 2px var(--o)}
+.faden2.slim .sn .nm{margin-top:.6mm;line-height:1.1}
+.faden2.slim .sn .pg{margin-top:.2mm}
+.faden2.slim .sn.now .pg,.faden2.slim .sn.next .pg{padding:0 1.2mm}
+.faden2.slim .track2.zone{padding:1.2mm 3mm}
+.faden2.slim .pnr2{padding-top:0}
+
+/* --- Wegweiser: grössere Agenda, ein Bild, kein zweiter Ablauf --- */
+.ww-top{margin-bottom:5mm}
+.agenda.big{gap:3.5mm;margin:1mm 0 5mm}
+.agenda.big .ag{min-height:24mm}
+.agenda.big .ag .num{width:24mm;font-size:26pt}
+.agenda.big .ag .txt{padding:4mm 6mm;align-self:center}
+.agenda.big .ag .txt b{font-size:14pt}
+.agenda.big .ag .txt span{font-size:12pt}
+.agenda.big .ag .state{font-size:10pt}
+.agenda.big .inpart i{font-size:10pt;padding:2px 9px}
+.wwimg.solo{height:62mm}
+.wwimg.solo .bimg{height:100%}
+
+/* --- Unterrichtsplanung: Zeile Lernkontrolle --- */
+table.up tr.lk td{background:var(--b2,#fbf3ec)}
+
+/* --- Schullehrplan: ein ganzes Bild --- */
+:is(#k1d,#k1d2,#k1d3) img.slp{width:100%;margin-top:3mm}
+
+/* --- Landkarte: drei Teile auf Seite 2, Stationen in einer Reihe --- */
+.map .stations{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+.map .part{padding:2.5mm 3.5mm 3mm;margin-bottom:2mm}
+.map .part-head{margin-bottom:1.5mm}
+.map .st .n{width:22px;height:22px;margin-bottom:1mm}
+.map .st .mm{margin-top:.4mm}
+:is(#karte2,#karte3,#karte4,#karte5) h2{margin-bottom:2mm}
+:is(#karte2,#karte3,#karte4,#karte5) .goal{margin-top:2mm}
+:is(#karte2,#karte3,#karte4,#karte5) .more{margin-top:2mm}
+
+/* --- Aufträge: Abstände straffen, damit ein Auftrag auf einer Seite bleibt --- */
+.steps li{margin-bottom:1.4mm}
+.steps{margin-bottom:3mm}
+.end{margin-top:3mm;gap:3mm}
+.end>div{padding:2.5mm 3.5mm}
+.end b{margin-bottom:1mm}
+.end .help{margin-top:1.8mm;padding-top:1.5mm}
+
+/* --- Kopfband etwas flacher (mehr Platz für den Auftrag) --- */
+.band{padding:4.5mm 16mm 4mm;margin-bottom:5mm}
+
+/* --- Teil 1, A2: Szenenspalte breiter, Ankreuzspalten schmaler --- */
+
+/* --- Wegweiser Teil 4 hat fünf Abschnitte --- */
+
+:is(#karte2,#karte3,#karte4,#karte5) .part{margin-bottom:1.5mm}
+:is(#karte2,#karte3,#karte4,#karte5) .map{margin-top:1mm}
+
+.end{margin-top:2.5mm}
+.end>div{padding:2.2mm 3.2mm}
+
+.lzbar,.aintro,.steps li,.end>div,.meta.m1{line-height:1.32}
+/* Merkmal-Tabelle: jede Zeile ein eigenes, sichtbares Feld */
+table.fill.mk td{border-bottom:1px solid #e3d3c4}
+table.fill.mk td.tfc textarea.tf{min-height:0}
+
+/* Schreibfelder in Tabellen: Feld deckt die Zeilenlinie nicht mehr zu */
+td.tfc textarea.tf{background:transparent}
+table.up tr.lk td.tn{background:var(--d);color:#fff}
+
+/* ================= Runde 2, 23.11.2026 ================= */
+/* Lernzielboxen: schmaler, Schrift 1 pt kleiner (10 pt) */
+.lzbar{font-size:10pt;padding:1.3mm 3mm;gap:2.5mm;margin-bottom:2mm;line-height:1.3}
+.lzbar .k{font-size:9pt;padding:1px 6px}
+
+/* Landkarte: Teile und Lernziele schmaler, mehr Luft */
+.map .part{padding:2.2mm 3.5mm 2.5mm;margin-bottom:4mm}
+.map .lz{font-size:10pt;padding:1mm 2.5mm;margin-bottom:1.2mm;line-height:1.3}
+.map .lz .k{font-size:9pt}
+.map .part-head{margin-bottom:1.2mm}
+:is(#karte2,#karte3,#karte4,#karte5) .part{margin-bottom:5mm}
+/* Einstieg Teil 1 auf einer Seite */
+
+table.fill td{border-bottom:1px solid #e3d3c4}
+
+/* ================= Runde 3, 23.11.2026 ================= */
+/* Seitenränder links/rechts 12 mm */
+.page{padding-left:12mm;padding-right:12mm}
+.band{margin-left:-12mm;margin-right:-12mm;padding-left:12mm;padding-right:12mm}
+.band.sub{margin-left:-12mm;margin-right:-12mm}
+.faden2,.faden2.slim{padding-left:12mm;padding-right:12mm}
+.page-label{right:12mm}
+/* Fortschrittsstrich unter dem Kopfband: wächst über den Teil */
+.page[style*="--prog"] .band:after{height:4px;bottom:-4px;background:linear-gradient(90deg,var(--o) 0 var(--prog),#eadccf var(--prog) 100%)}
+/* Kategorien: Farben und Kürzel */
+.ke{--kc:var(--o)}.kw{--kc:var(--g)}.ka{--kc:var(--d)}.ks{--kc:var(--lo)}.kl{--kc:var(--l)}
+em.kp{display:inline-block;min-width:9.5mm;text-align:center;font-style:normal;font-family:"Century Gothic",Questrial,sans-serif;font-size:7.5pt;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--kc);border-radius:3px;padding:.4mm 1.2mm;margin-right:2.5mm;flex:none}
+a.tr.l2.ke,a.tr.l2.kw,a.tr.l2.ka,a.tr.l2.ks,a.tr.l2.kl{display:flex;align-items:baseline;padding-left:6mm}
+a.tr.l2 span{flex:none}
+.tocleg{display:flex;flex-wrap:wrap;gap:2mm 5mm;margin:1mm 0 3mm;font-size:9pt;color:var(--d)}
+.tocleg span{display:flex;align-items:center}
+.tocleg em.kp{min-width:7mm;margin-right:1.5mm}
+/* Unterreiter rechts für den aktiven Teil */
+.thumbs .subs{display:flex;flex-direction:column;gap:.8mm;margin:.6mm 0 .8mm;align-items:flex-end}
+.thumbs .subs a{writing-mode:horizontal-tb;transform:none;width:8.5mm;height:auto;min-height:0;padding:1mm 0;display:block;text-align:center;font-family:"Century Gothic",Questrial,sans-serif;font-size:7pt;font-weight:800;letter-spacing:0;text-transform:none;border-radius:3px 0 0 3px;background:#f6ede5;color:var(--kc);box-shadow:inset 2px 0 0 var(--kc);text-decoration:none}
+.thumbs .subs a.here{background:var(--kc);color:#fff;box-shadow:none;width:10mm}
+/* Auftakt: Rückblick dunkel, Heute hell */
+.rb>div{border-radius:10px;padding:5mm 6mm}
+.rb b.rbh{font-size:15pt;letter-spacing:.06em;margin-bottom:2.5mm}
+.rb .rbk{background:var(--d);color:#fff}
+.rb .rbk b.rbh{color:#fff}
+.rb .rbk ul.mini b{color:#f2d3bd}
+.rb .hte{background:var(--b2);border:1.5px solid var(--l);color:var(--t)}
+.rb .hte b.rbh{color:var(--d)}
+
+/* Metaleiste überall schmaler */
+.meta.m1{font-size:10pt;margin-bottom:2.5mm}
+.meta.m1>div{padding:.9mm 2.6mm;gap:1.6mm}
+.meta.m1 .sym{width:5.6mm;height:5.6mm}
+.meta.m1 .mtm{line-height:1.2}
+/* Einstieg Teil 1: Luft über der Fussleiste */
+
+/* Fussleiste: Stationen sind Links */
+a.sn{text-decoration:none;color:inherit;cursor:pointer}
+a.sn:hover .nm,a.sn:focus-visible .nm{color:var(--o2);text-decoration:underline}
+a.sn .pg b{font-weight:800;color:var(--o2)}
+/* Runde 4: Wegweiser Teil 4 passt wieder */
+
+/* Lernziele-Seite: mehr Luft */
+
+/* Runde 4: Antwortflächen der Kurzchecks sichtbar */
+.kfrage textarea.tf{border:1px solid #e3d3c4;border-radius:6px;background:#fff;margin-top:1.5mm}
+/* Schneller fertig: Operator fett im Satz, kein Umbruch nach jedem fetten Wort */
+.end .sf > b ~ b{display:inline;margin:0}
+/* Metaleiste: lange Zeitangaben dürfen umbrechen, Material bekommt Platz */
+.meta.m1 .mtz,.meta.m1 .mts{white-space:normal;flex:0 1 auto;max-width:34%}
+.meta.m1 .mtm{flex:1 1 42%}
+
+/* Runde 5: Zusatzfarben */
+.band.lc{background:#8c6748}
+.kl{--kc:#8c6748}
+.page[style*="--prog"] .band:after{height:5px;bottom:0;background:linear-gradient(90deg,#f8df9c 0 var(--prog),rgba(255,255,255,.14) var(--prog) 100%)}
+/* Seite 2: drei Boxen bündig */
+.legend{grid-template-columns:repeat(3,1fr)}
+/* Kernfrage kleiner */
+.kq b{font-size:12.5pt!important;line-height:1.25}
+.kq{padding:2.5mm 4mm}
+
+/* ================= Runde 6: Farbkonzept «Ein Grund, vier Seitenarten, ein Licht» ================= */
+/* Kopfbänder je Seitenart, etwas höher, grösseres Icon */
+.band{padding-top:6mm;padding-bottom:5.5mm}
+.band .bico{width:11.5mm;height:11.5mm}
+.band .bico .ic{width:22px;height:22px}
+.band.a{background:#391809}
+.band.wi{background:#8B4303}
+.band.ei{background:#B99268;color:#2C261E}
+.band.ei .tag{border-color:rgba(44,38,30,.55)}
+.band.ei .bico{background:rgba(44,38,30,.12)}
+.band.es,.band.lc{background:#9A8670}
+/* Fortschrittslinie: helles Licht an der Unterkante des Bands */
+.page[style*="--prog"] .band:after{height:4px;bottom:0;background:linear-gradient(90deg,#FBF5E9 0 var(--prog),rgba(255,255,255,.16) var(--prog) 100%)}
+.page[style*="--prog"] .band.ei:after{background:linear-gradient(90deg,#391809 0 var(--prog),rgba(44,38,30,.12) var(--prog) 100%)}
+/* Lernzielbox in der Farbe der Seite */
+.lzbar{background:#391809;border-left:0;box-shadow:none}
+.page:has(.band.wi) .lzbar{background:#8B4303}
+.page:has(.band.ei) .lzbar{background:#B99268;color:#2C261E}
+.page:has(.band.es) .lzbar,.page:has(.band.lc) .lzbar{background:#9A8670}
+.lzbar .k,.lzbar .k{background:rgba(255,255,255,.2);color:#fff}
+.page:has(.band.ei) .lzbar .k{background:rgba(44,38,30,.15);color:#2C261E}
+.page:has(.band.ei) .lzbar b{color:#2C261E}
+/* Inhaltsverzeichnis: Kürzel in den vier Farben */
+.ke{--kc:#B99268}.kw{--kc:#8B4303}.ka{--kc:#391809}.ks,.kl{--kc:#9A8670}
+.ke em.kp{color:#2C261E}
+/* Lesen oder schreiben: Wissensseiten leicht getönt */
+.page:has(> .band.wi){background:#FBF5E9}
+.page:has(> .band.wi) .faden2{background:#FBF5E9}
+/* Weniger Rahmen, mehr Fläche */
+.kq{border:0;background:#fff}
+/* Akzent auf hellem Grund: Van Dyke; Links: Dark Bronze */
+:root{--o:#5A3D29;--o2:#8B4303}
+.ag .num{background:#B99268}
+.ag.done .num{background:#9A8670}
+.ag.now .num,.ag.now .state{background:#5A3D29}
+.ag.now{border-color:#5A3D29}
+/* Fortschrittslinie innerhalb des Bands, damit sie sich vom Blatt abhebt */
+.page[style*="--prog"] .band:after{bottom:5px;height:4px;left:12mm;right:12mm;border-radius:2px}
+/* Nachschlagen (Glossar, Quellen): eigene Farbe Pine Tree, Seite weiss */
+.band.wi.na{background:#2C261E!important}
+.page:has(> .band.na),.page:has(> .band.na) .faden2{background:#fff}
+/* Lernzielboxen überall einheitlich: Milk Chocolate (David, 23.11.2026) */
+.lzbar,.page .lzbar,.map .lz{background:#89572D!important;color:#fff!important}
+.lzbar b,.map .lz b{color:#fff!important}
+.lzbar .k,.map .lz .k{background:rgba(255,255,255,.22)!important;color:#fff!important}
+div.lz{background:#89572D!important;color:#fff!important}
+div.lz b{color:#fff!important}
+div.lz .k{background:rgba(255,255,255,.22)!important;color:#fff!important}
+/* Operatoren in den Lernzielboxen: Caramel, klar abgehoben */
+.lzbar b,.map .lz b,div.lz b{color:#F8DF9C!important}
+/* Lernzielboxen: Philippine Bronze, Schrift weiss, Operatoren Honey (David, 23.11.2026) */
+.lzbar,.page .lzbar,.map .lz,div.lz{background:#70330D!important;color:#fff!important}
+.lzbar b,.map .lz b,div.lz b{color:#FDD194!important}
+/* K-Stufe in Honey, Text weiss (David, 23.11.2026) */
+.lzbar .k,.map .lz .k,div.lz .k{background:#FDD194!important;color:#fff!important}
+.lzbar .k,.map .lz .k,div.lz .k{color:#70330D!important}
+/* Ergebnissicherung und Lerncheck: Gamboge, dunkle Schrift (David, 23.11.2026) */
+.band.es,.band.lc{background:#ECA204!important;color:#2C261E}
+.band.es .tag,.band.lc .tag{border-color:rgba(44,38,30,.55)}
+.band.es .bico,.band.lc .bico{background:rgba(44,38,30,.12)}
+.page[style*="--prog"] .band.es:after,.page[style*="--prog"] .band.lc:after{background:linear-gradient(90deg,#2C261E 0 var(--prog),rgba(44,38,30,.15) var(--prog) 100%)}
+.ks,.kl{--kc:#ECA204}
+.ks em.kp,.kl em.kp{color:#2C261E}
+
+/* ===== Runde 7 (23.11.2026): Box unten neu gegliedert ===== */
+.end{grid-template-columns:1fr 1fr;align-items:stretch}
+.end .fw,.end .sf{display:flex;flex-direction:column}
+.end .sft{margin:0 0 1.5mm}
+.end .sft b,.end .help .hs b{display:inline;margin:0}
+.end .offen{margin-top:auto;padding-top:1.5mm}
+.end .offen span{display:block;font-family:"Century Gothic",Questrial,sans-serif;font-weight:700;font-size:9pt;letter-spacing:.04em;text-transform:uppercase;color:var(--d);margin-bottom:.6mm}
+.end textarea.tf{height:9mm;background:#fff;border:1px solid #E8DED6;border-radius:5px;padding:1.2mm 2mm;font-size:10pt}
+.end .sf textarea.tf{flex:1;min-height:12mm;margin-top:auto}
+.end .help{grid-column:1/-1;margin:0;padding:2mm 3.2mm;border:1px solid #E8DED6;border-radius:8px;background:#fff;font-size:10pt;display:flex;flex-wrap:wrap;gap:1mm 4mm;align-items:baseline}
+.end .help>b{display:inline-flex;align-items:center;margin:0}
+.end .help .hs{flex:1 1 40%}
+.end .help .hs i{display:inline-block;font-style:normal;font-weight:700;font-size:9pt;width:4.2mm;height:4.2mm;line-height:4.2mm;text-align:center;border-radius:50%;background:#E8DED6;color:#2C261E;margin-right:1.2mm}
+.lcs{margin:1mm 0 2mm 5mm;padding:0;font-size:10pt}
+.lcs li{margin:.4mm 0}
+.end textarea.tf{height:8mm}
+.end .sf textarea.tf{min-height:10mm}
+
+/* Runde 9 (David, 23.11.2026): Schritte kleiner, Sozialform auf einer Linie, Hilfe-Titel über dem Text, Fusszeile schmaler */
+.steps li{font-size:10pt;line-height:1.3}
+.steps li:before{width:6mm;height:6mm;font-size:10pt}
+.meta.m1 .mts{white-space:nowrap!important;max-width:none!important;flex:none!important}
+.meta.m1 .mtz{flex:none!important;max-width:none!important}
+.meta.m1 .mtm{flex:1 1 0!important;min-width:0}
+.end .help{display:block!important}
+.end .help>b{display:flex!important;align-items:center;margin:0 0 1mm!important}
+.end .help .hs{display:block}
+.end .help .hs+.hs{margin-top:.8mm}
+.faden2,.faden2.slim{padding-top:1mm!important;padding-bottom:1mm!important}
+.faden2.slim .tab{padding:.3mm 2mm;font-size:9pt}
+.faden2 .sn .nm{font-size:8pt;line-height:1.05;margin-top:.3mm!important}
+.faden2 .sn .pg{font-size:8pt;line-height:1.1;margin-top:0!important}
+.faden2.slim .sn.now .pg,.faden2.slim .sn.next .pg{padding:0 1mm;line-height:1.05}
+.faden2 .pnr2{font-size:12pt}
+/* Einstieg Teil 1: Zeilen 1–4 klar getrennt (Linie war zu hell und verschwand im Druck) */
+
+/* Teil 4 A3: Eintragstabelle grösser, Beschriftung schmal und links */
+
+/* Runde 10 (David, 23.11.2026): Ergebnissicherungen mit eigener Form je Teil */
+.pruef{margin:2mm 0;padding:2mm 3mm;border:1px solid #E8DED6;border-radius:8px;background:#FBF5E9;font-size:10.5pt}
+.pruef>b{display:block;margin-bottom:1mm;font-size:11pt}
+.pruef>b span{display:inline-block;min-width:6mm;color:var(--o)}
+.pruef .cbl{display:flex;align-items:flex-start;gap:2mm;margin:.8mm 0}
+table.fill.ek td:first-child{width:26mm}
+table.fill.ek tr:nth-child(2) td{height:9mm}
+table.fill.ek tr:nth-child(3) td{height:26mm}
+.rk3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm;margin:1mm 0 2mm}
+.rk3>div{border:1px solid #E8DED6;border-radius:8px;padding:2mm 2.5mm;background:#fff;display:flex;flex-direction:column}
+.rk3 b{font-size:10.5pt;color:var(--o)}
+.rk3 q{font-size:10pt;font-style:italic;quotes:none}
+.rk3 small{font-size:8.5pt;color:var(--m)}
+.rk3 textarea.tf{flex:1;min-height:16mm;margin-top:1mm;border:1px solid #e3d3c4;border-radius:6px}
+.postkarte{display:grid;grid-template-columns:1fr 52mm;margin:2mm 0;border:1.5px solid #C9B8A8;border-radius:6px;background:#fff;min-height:34mm}
+.postkarte .pk-l{display:flex;flex-direction:column;padding:2mm 3mm;border-right:1.5px dashed #C9B8A8}
+.postkarte .pk-l b{font-size:10.5pt}
+.postkarte .pk-l textarea.tf{flex:1;min-height:24mm}
+.postkarte .pk-r{position:relative;padding:3mm;display:flex;flex-direction:column;justify-content:flex-end;gap:4mm}
+.postkarte .marke{position:absolute;top:3mm;right:3mm;width:12mm;height:14mm;border:1.5px dashed #C9B8A8;border-radius:2px}
+.postkarte .pk-r span:not(.marke){font-weight:700;border-bottom:1px solid #C9B8A8}
+.postkarte .pk-r i{display:block;border-bottom:1px solid #C9B8A8;height:5mm}
+table.fill.ek tr:nth-child(3) td{height:21mm}
+

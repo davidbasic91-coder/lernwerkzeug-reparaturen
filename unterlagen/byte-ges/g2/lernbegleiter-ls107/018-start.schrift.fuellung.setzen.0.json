@@ -1,0 +1,52 @@
+{
+ "nr": 18,
+ "slug": "018-start.schrift.fuellung.setzen.0",
+ "datei": "lernbegleiter-ls107",
+ "id": "fuellung.setzen",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Füllfarbe",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "C",
+ "unterart": "keine Wirkung ohne Meldung",
+ "begruendung": "",
+ "vorfeld": null,
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Entwurf zur Durchsicht. Die Inhalte sind",
+  "wort": "Entwurf"
+ },
+ "zielWahl": {
+  "q": 33,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Füllfarbe",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "zaehl": {},
+ "foto": "018-start.schrift.fuellung.setzen.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7076
+}

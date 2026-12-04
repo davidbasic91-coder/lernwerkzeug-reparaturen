@@ -1,0 +1,48 @@
+{
+ "nr": 121,
+ "slug": "121-einfuegen.illustrationen.einfuegen.panel.0",
+ "datei": "modell",
+ "id": "einfuegen.panel",
+ "reiter": "einfuegen",
+ "gruppe": "illustrationen",
+ "label": "Diagramm",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Zuerst Text in der Seite markieren oder ein Element anklicken.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Diagramme im Einfüge-Panel (Pfeil: aus Zahlen oder aus Text)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "121-einfuegen.illustrationen.einfuegen.panel.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5996
+}

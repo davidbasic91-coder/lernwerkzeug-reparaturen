@@ -1,0 +1,91 @@
+{
+ "nr": 154,
+ "slug": "154-einfuegen.illustrationen.m.Diagramm_aus_Zahlen_.0",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "illustrationen",
+ "label": "Diagramm aus Zahlen …",
+ "art": "Menüeintrag",
+ "elter": "Diagramm (Optionen)",
+ "dialoge": [
+  {
+   "titel": "Diagramm einfügen",
+   "knoepfe": [
+    "Zeile dazu",
+    "Letzte Zeile weg",
+    "Zahlenspalte dazu",
+    "Letzte Spalte weg",
+    "Abbrechen",
+    "Einfügen"
+   ],
+   "felder": 17,
+   "text": "Diagramm einfügen Art Säulen Säulen gestapelt Balken (liegend) Balken gestapelt Linien Fläche Säulen und Linie Kreis Ring Polarfläche Netz Punkte (Streuung) Bla"
+  },
+  {
+   "titel": "Diagramm einfügen",
+   "knoepfe": [
+    "Zeile dazu",
+    "Letzte Zeile weg",
+    "Zahlenspalte dazu",
+    "Letzte Spalte weg",
+    "Abbrechen",
+    "Einfügen"
+   ],
+   "felder": 17,
+   "text": "Diagramm einfügen Art Säulen Säulen gestapelt Balken (liegend) Balken gestapelt Linien Fläche Säulen und Linie Kreis Ring Polarfläche Netz Punkte (Streuung) Bla"
+  },
+  {
+   "titel": "Diagramm einfügen",
+   "knoepfe": [
+    "Zeile dazu",
+    "Letzte Zeile weg",
+    "Zahlenspalte dazu",
+    "Letzte Spalte weg",
+    "Abbrechen",
+    "Einfügen"
+   ],
+   "felder": 17,
+   "text": "Diagramm einfügen Art Säulen Säulen gestapelt Balken (liegend) Balken gestapelt Linien Fläche Säulen und Linie Kreis Ring Polarfläche Netz Punkte (Streuung) Bla"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Diagramm einfügen / Diagramm einfügen / Diagramm einfügen",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "154-einfuegen.illustrationen.m.Diagramm_aus_Zahlen_.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "154-einfuegen.illustrationen.m.Diagramm_aus_Zahlen_.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 11316
+}

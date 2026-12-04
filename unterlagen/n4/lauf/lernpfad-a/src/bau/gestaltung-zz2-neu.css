@@ -1,0 +1,40 @@
+/* Überarbeitung 20.11.2026: Bausteine der neuen Teile */
+.aintro{border-left:4px solid var(--o);background:var(--b2,#fbf3ec);padding:2mm 4mm;margin:2mm 0 2.5mm;font-size:11pt}
+.aintro p{margin:0 0 1mm}
+.aintro p.nb{margin:0;font-size:10pt;font-weight:700;color:var(--m)}
+.fall{border:1.5px solid var(--l);border-radius:6px;padding:2.5mm 4mm;margin:2mm 0;background:#fff}
+.fall b{display:flex;align-items:center;gap:2mm;color:var(--m)}
+.fall b .ic{width:5mm;height:5mm}
+.fall p{margin:1mm 0 0;font-size:11pt}
+.kfrage{margin:2mm 0}
+.kfrage>b{display:block;font-size:11pt;margin-bottom:1mm}
+.kfrage>b span{display:inline-block;min-width:6mm;color:var(--o)}
+.kfrage .tf{width:100%;display:block}
+.bsp3{margin:2mm 0}
+.bsp3 .bh{display:flex;justify-content:space-between;font-size:11pt;margin-bottom:1mm}
+.bsp3 .bh span{font-size:9.5pt;color:var(--m)}
+table.tick.t5f td:first-child{font-size:10.5pt;text-align:left}
+table.tick.t5f th:not(:first-child),table.tick.t5f td:not(:first-child){width:15mm;font-size:9pt}
+table.fill.mk td:first-child{width:18mm}
+table.fill.g5 td{height:var(--rh,14mm)}
+table.fill.g5 td:first-child{width:30mm;font-weight:700;font-size:10.5pt;background:var(--b2)}
+table.tw.ls td,table.tw.ls th{font-size:10.5pt}
+.sit{border:1.5px dashed var(--l);border-radius:6px;padding:2mm 4mm;margin:2mm 0;font-size:11pt;background:#fff}
+.sit b{color:var(--m)}
+.lv{display:flex;flex-direction:column;gap:2mm;margin-top:2.5mm}
+.lv>div{border:1px solid #e3d3c4;border-radius:8px;padding:2.2mm 4mm;background:var(--b2);font-size:11pt}
+.lv>div>b{display:block;font-family:"Century Gothic",Questrial,sans-serif;color:var(--d);margin-bottom:.8mm}
+.chips.k8{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5mm;margin:2mm 0}
+.chips.k8 span{font-size:11pt;border:1.5px dashed var(--l);border-radius:6px;padding:1.5mm 3mm;background:#fff}
+.chips.k8 b{color:var(--o);margin-right:1.5mm}
+table.fill.beob td:first-child{width:62mm;font-size:10pt}
+.opener img{height:78mm}
+
+#karte h3{margin-top:1mm}#karte .legend{margin-bottom:1mm}
+
+/* W12 bis W14 sind jetzt Teil-Seiten mit höherer Fussleiste */
+
+#karte .legend{margin-top:1mm}
+#karte p{margin-bottom:1mm}
+
+.aintro .ka{display:inline-block;margin-left:2mm;font-size:9.5pt;font-weight:700;color:#fff;background:var(--o);border-radius:10px;padding:0 2.5mm}

@@ -1,0 +1,79 @@
+{
+ "nr": 155,
+ "slug": "155-einfuegen.illustrationen.m.Diagramm_aus_Text_.1",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "illustrationen",
+ "label": "Diagramm aus Text …",
+ "art": "Menüeintrag",
+ "elter": "Diagramm (Optionen)",
+ "dialoge": [
+  {
+   "titel": "Diagramm aus Text einfügen",
+   "knoepfe": [
+    "Abbrechen",
+    "Einfügen"
+   ],
+   "felder": 3,
+   "text": "Diagramm aus Text einfügen Vorlage Flussdiagramm Ablauf mit Entscheidung Mindmap Zeitstrahl Ablauf zwischen Personen Zustände Zeitplan Organigramm Kreis aus Tex"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Das Diagramm ist breiter als der Platz und wurde verkleinert.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "\n<img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACZYAAADYCAYAAAByHiR7AAAQAElEQVR4AezdCfwX0/7H8c+vVLJzLffa/e17IqFCoahki6whsu9ElEpUEsqanUoSadGmUJaylSTb5dr",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "155-einfuegen.illustrationen.m.Diagramm_aus_Text_.1-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 6164,
+  "altLen": 0,
+  "neuLen": 50437,
+  "alt": "",
+  "neu": "\n<img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACZYAAADYCAYAAAByHiR7AAAQAElEQVR4AezdCfwX0/7H8c+vVLJzLffa/e17IqFCoahki6whsu9ElEpUEsqanUoSadGmUJaylSTb5dr3fSeR/L/v0fzM9t1+v+8635eH6TtzZubMOc+Z38yZM2fO1PmL/xBAAAEEEEAAAQQQQAABBBBAIO4C5A8",
+  "umfeld": "A4A4A;\"><div class=\"t\">Die ganze Kette auf einen Blick</div>\n<img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACZYAAADYCAYAAAByHiR7AAAQAElEQVR4AezdCfwX0/7H8c+vVLJzLffa/e17IqFCoahki6whsu9ElEpUEsqanUoSadGmUJaylSTb5dr3fSeR/L/v0fzM9t1+v+8635eH6TtzZubMOc+Z38yZM2fO1PmL/xBAAAEEEEAAAQQQQAABBBBAIO4C5A8"
+ },
+ "foto": "155-einfuegen.illustrationen.m.Diagramm_aus_Text_.1.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9200
+}

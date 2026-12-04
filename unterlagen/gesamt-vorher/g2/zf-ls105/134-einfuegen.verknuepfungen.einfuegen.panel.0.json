@@ -1,0 +1,64 @@
+{
+ "nr": 134,
+ "slug": "134-einfuegen.verknuepfungen.einfuegen.panel.0",
+ "datei": "zf-ls105",
+ "id": "einfuegen.panel",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Nachschlagen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "29 Sprungziele (id) gesetzt. Alles ein Schritt.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "nav data-lw-verzeichnis=\"inhalt\"><ul><li><a href=\"#lw-ls-1-05-selbstbestimmung-ermoeglichen-un\">LS 1.05: Selbstbestimmung ermöglichen und Entscheidungsfindung u",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Glossar, Literatur, Sprungkarten, Verzeichnisse (Pfeil: einzeln einfügen)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 71208,
+  "altLen": 72420,
+  "neuLen": 78592,
+  "alt": "main>\n<!-- 1 KOPF -->\n<section class=\"kopf\">\n  <div class=\"klein\" style=\"font-family:Helvetica,Arial,sans-serif\">BKU1, Fachliche Zusammenfassung</div>\n  <h1>LS 1.05: Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</h1>\n  ",
+  "neu": "nav data-lw-verzeichnis=\"inhalt\"><ul><li><a href=\"#lw-ls-1-05-selbstbestimmung-ermoeglichen-un\">LS 1.05: Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</a></li><li style=\"margin-left:1.2em\"><a href=\"#worum\">Worum es geht",
+  "umfeld": "c(100% * var(--schrift-faktor,1))}\n</style>\n</head>\n<body>\n<nav data-lw-verzeichnis=\"inhalt\"><ul><li><a href=\"#lw-ls-1-05-selbstbestimmung-ermoeglichen-un\">LS 1.05: Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</a></li><li style=\"margin-left:1.2em\"><a href=\"#worum\">Worum es geht"
+ },
+ "foto": "134-einfuegen.verknuepfungen.einfuegen.panel.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8102
+}

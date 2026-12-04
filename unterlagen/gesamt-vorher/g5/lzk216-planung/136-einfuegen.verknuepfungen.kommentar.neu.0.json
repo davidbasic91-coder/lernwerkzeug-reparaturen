@@ -1,0 +1,80 @@
+{
+ "nr": 136,
+ "slug": "136-einfuegen.verknuepfungen.kommentar.neu.0",
+ "datei": "lzk216-planung",
+ "id": "kommentar.neu",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Kommentar",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Kommentar",
+   "knoepfe": [
+    "Abbrechen",
+    "Speichern"
+   ],
+   "felder": 1,
+   "text": "Kommentar Text (bleibt unsichtbar in der Datei) Abbrechen Speichern"
+  },
+  {
+   "titel": "Kommentar",
+   "knoepfe": [
+    "Abbrechen",
+    "Speichern"
+   ],
+   "felder": 1,
+   "text": "Kommentar Text (bleibt unsichtbar in der Datei) Abbrechen Speichern"
+  },
+  {
+   "titel": "Kommentar",
+   "knoepfe": [
+    "Abbrechen",
+    "Speichern"
+   ],
+   "felder": 1,
+   "text": "Kommentar Text (bleibt unsichtbar in der Datei) Abbrechen Speichern"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Kommentar / Kommentar / Kommentar",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die Kette auf einen Blick",
+  "wort": "Kette"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Kommentar (⌥⌘A)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "136-einfuegen.verknuepfungen.kommentar.neu.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "136-einfuegen.verknuepfungen.kommentar.neu.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 12211
+}

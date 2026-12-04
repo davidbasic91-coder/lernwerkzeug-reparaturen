@@ -1,0 +1,55 @@
+{
+ "nr": 261,
+ "slug": "261-ueberpruefen.sprache.sprache.wellen.0",
+ "datei": "ls105",
+ "id": "sprache.wellen",
+ "reiter": "ueberpruefen",
+ "gruppe": "sprache",
+ "label": "Wellenlinien",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Wellenlinien sind ein: Unbekannte Wörter bekommen eine Linie. Rechtsklick auf das Wort zeigt Vorschläge.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Wellenlinien sind ein: Unbekannte Wörter bekommen eine Linie. Rechtsklick auf das Wort zeigt Vorschläge.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 37,
+  "tag": "h3"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Wellenlinien",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "pel--1\"><button type=\"button\" role=\"checkbox\" aria-checked=\"true\" class=\"lw-bo-haken lw-w\" data-befehl=\"sprache.wellen\" dat"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 10590
+}

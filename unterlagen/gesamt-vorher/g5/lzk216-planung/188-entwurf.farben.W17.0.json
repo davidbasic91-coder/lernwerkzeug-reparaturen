@@ -1,0 +1,52 @@
+{
+ "nr": 188,
+ "slug": "188-entwurf.farben.W17.0",
+ "datei": "lzk216-planung",
+ "id": "W17",
+ "reiter": "entwurf",
+ "gruppe": "farben",
+ "label": "Formatvorlagen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Zuerst ein Element in der Seite anklicken.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Formatvorlagen und Schriften verwalten",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "3uxclp86u\">Suchen</label><input id=\"hos_mx9b33uxclp86u\" type=\"search\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\"><label for=\"hos_mx9b33uxcmg94c\">Ersetzen durch</label><input ",
+  "neu": "7vocqy3hx\">Suchen</label><input id=\"hos_mx9b37vocqy3hx\" type=\"search\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\"><label for=\"hos_mx9b37vocraf3i\">Ersetzen durch</label><input ",
+  "umfeld": " ersetzen</h3><div class=\"lw-ho-zeile\"><label for=\"hos_mx9b37vocqy3hx\">Suchen</label><input id=\"hos_mx9b37vocqy3hx\" type=\"search\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\"><"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6141
+}

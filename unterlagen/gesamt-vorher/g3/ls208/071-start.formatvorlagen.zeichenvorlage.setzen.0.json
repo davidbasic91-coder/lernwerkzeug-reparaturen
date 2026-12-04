@@ -1,0 +1,88 @@
+{
+ "nr": 71,
+ "slug": "071-start.formatvorlagen.zeichenvorlage.setzen.0",
+ "datei": "ls208",
+ "id": "zeichenvorlage.setzen",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Zeichenvorlage",
+ "art": "Menü-Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (31 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "h1",
+  "text": "Ethische Prinzipien",
+  "wort": "Ethische"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "h1"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Zeichenvorlage auf den markierten Text anwenden",
+ "hoGrund": false,
+ "menue": [
+  [
+   ".hint",
+   ".page",
+   ".page-label",
+   ".kopf",
+   ".src",
+   ".faden",
+   ".cover",
+   ".legend",
+   ".ico",
+   ".map",
+   ".part",
+   ".part-head",
+   ".lz",
+   ".k",
+   ".stations",
+   ".st",
+   ".bridgebox",
+   ".goal",
+   ".open",
+   ".ww-top",
+   ".agenda",
+   ".ag",
+   ".inpart",
+   ".rb",
+   ".band",
+   ".lzbar",
+   ".merken",
+   ".goto",
+   ".meta",
+   ".steps",
+   "Keine (Format löschen)"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"true\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8037
+}

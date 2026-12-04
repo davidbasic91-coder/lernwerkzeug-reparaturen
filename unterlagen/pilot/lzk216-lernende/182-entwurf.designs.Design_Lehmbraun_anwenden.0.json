@@ -1,0 +1,61 @@
+{
+ "nr": 182,
+ "slug": "182-entwurf.designs.Design_Lehmbraun_anwenden.0",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "Design «Lehmbraun» anwenden",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-master>\n/* lw-design: Lehmbraun */\nhtml:not(#lw-design) body { background-color: #F0E7E0; color: #2C100E; }\nhtml:not(#lw-design) .page { backgroun",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Design «Lehmbraun» anwenden",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 4520,
+  "altLen": 0,
+  "neuLen": 618,
+  "alt": "",
+  "neu": "style data-lw-master>\n/* lw-design: Lehmbraun */\nhtml:not(#lw-design) body { background-color: #F0E7E0; color: #2C100E; }\nhtml:not(#lw-design) .page { background-color: #F0E7E0; color: #2C100E; }\nhtml:not(#lw-design) h1, html:not(#lw-design",
+  "umfeld": "r:#444; }\n.gap { font-weight:700; color:#8A5312; }\n</style><style data-lw-master>\n/* lw-design: Lehmbraun */\nhtml:not(#lw-design) body { background-color: #F0E7E0; color: #2C100E; }\nhtml:not(#lw-design) .page { background-color: #F0E7E0; color: #2C100E; }\nhtml:not(#lw-design) h1, html:not(#lw-design"
+ },
+ "foto": "182-entwurf.designs.Design_Lehmbraun_anwenden.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7414
+}

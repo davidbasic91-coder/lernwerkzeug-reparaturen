@@ -1,0 +1,59 @@
+{
+ "nr": 124,
+ "slug": "124-einfuegen.bausteine.einfuegen.panel.0",
+ "datei": "lzk216-lernende",
+ "id": "einfuegen.panel",
+ "reiter": "einfuegen",
+ "gruppe": "bausteine",
+ "label": "Bausteine",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "\n<div style=\"border:1px solid currentColor;padding:6px 10px\">Text</div>",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 272,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Bausteine im Einfüge-Panel (Pfeil: Auswahl sichern, eigene Bausteine, Dossier-Bausteine)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 39424,
+  "altLen": 0,
+  "neuLen": 71,
+  "alt": "",
+  "neu": "\n<div style=\"border:1px solid currentColor;padding:6px 10px\">Text</div>",
+  "umfeld": "HK d4<span class=\"r\">BFS Basel · FaBe EFZ</span></div></div>\n<div style=\"border:1px solid currentColor;padding:6px 10px\">Text</div><div class=\"page\" style=\"--ln:#4C8B3F;--bg:#E9F3E5;--dk:#2F5"
+ },
+ "foto": "124-einfuegen.bausteine.einfuegen.panel.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7942
+}

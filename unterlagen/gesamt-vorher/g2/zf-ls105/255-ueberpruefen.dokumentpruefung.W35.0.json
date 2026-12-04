@@ -1,0 +1,62 @@
+{
+ "nr": 255,
+ "slug": "255-ueberpruefen.dokumentpruefung.W35.0",
+ "datei": "zf-ls105",
+ "id": "W35",
+ "reiter": "ueberpruefen",
+ "gruppe": "dokumentpruefung",
+ "label": "Barrierefreiheit",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Barrierefreiheit (nur lesen)",
+   "knoepfe": [
+    "Zeigen",
+    "Schliessen"
+   ],
+   "felder": 0,
+   "text": "Barrierefreiheit (nur lesen) 1 Stellen aus den HTML-Regeln (mit «Zeigen»), 1 aus den Regeln des Werkzeugs (auf einer Kopie gemessen, ohne Sprung). Hinweis: Über"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Dialog bestätigt, Anzeige ändert sich",
+ "begruendung": "Barrierefreiheit (nur lesen)",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 15,
+  "tag": "h1"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Barrierefreiheit",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "255-ueberpruefen.dokumentpruefung.W35.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "section.kopf › h1</div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><button type=\"button\" role=\"tab\" aria-selected=\"false\" data-bereich=\"eigenschaften\">Eigenschaften</button><button ",
+  "neu": "div.fr.kind › h4</div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><button type=\"button\" role=\"tab\" aria-selected=\"false\" data-bereich=\"eigenschaften\">Eigenschaften</button><button t",
+  "umfeld": "e=\"status\" aria-live=\"polite\">Gewählt: html › body › main › div.fr.kind › h4</div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><button type=\"button\" role=\"tab\" aria-selected=\"false\" "
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8348
+}

@@ -1,0 +1,81 @@
+{
+ "nr": 219,
+ "slug": "219-layout.textfluss.fluss.verbinden.0",
+ "datei": "modell",
+ "id": "fluss.verbinden",
+ "reiter": "layout",
+ "gruppe": "textfluss",
+ "label": "Seiten verbinden",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Seiten zu einem Textstrom verbinden",
+   "knoepfe": [
+    "Abbrechen",
+    "Verbinden"
+   ],
+   "felder": 0,
+   "text": "Seiten zu einem Textstrom verbinden Seiten: 2. Die Blöcke dieser Seiten haben eine feste Lage (absolut, left/top). Dort fliesst kein Text; die Verbindung wird g"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Die Blöcke dieser Seiten haben eine feste Lage (absolut, left/top). Dort fliesst kein Text; die Verbindung wird geschrieben, die Aufteilung bleibt wie sie ist.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Textfluss ist an: Der Text läuft über die Seiten weiter. Die Aufteilung steht in der HTML.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": " data-lw-kette=\"haupt:1\">\n  <div class=\"cover-art\"><div class=\"ring r1\"></div><div class=\"ring r2\"></div><div class=\"ring r3\"></div>\n    <div class=\"cover-nine\"",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Seiten zu einem Textstrom verbinden (mit Vorschau)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "219-layout.textfluss.fluss.verbinden.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9301,
+  "altLen": 592,
+  "neuLen": 640,
+  "alt": ">\n  <div class=\"cover-art\"><div class=\"ring r1\"></div><div class=\"ring r2\"></div><div class=\"ring r3\"></div>\n    <div class=\"cover-nine\">9</div></div>\n  <div class=\"cover-card\">\n    <div class=\"cover-kicker\">Merkmal 9 nach Hilbert Meyer</di",
+  "neu": " data-lw-kette=\"haupt:1\">\n  <div class=\"cover-art\"><div class=\"ring r1\"></div><div class=\"ring r2\"></div><div class=\"ring r3\"></div>\n    <div class=\"cover-nine\">9</div></div>\n  <div class=\"cover-card\">\n    <div class=\"cover-kicker\">Merkmal ",
+  "umfeld": "/style></head>\n<body>\n<div id=\"out\">\n<div class=\"page cover\" data-lw-kette=\"haupt:1\">\n  <div class=\"cover-art\"><div class=\"ring r1\"></div><div class=\"ring r2\"></div><div class=\"ring r3\"></div>\n    <div class=\"cover-nine\">9</div></div>\n  <div class=\"cover-card\">\n    <div class=\"cover-kicker\">Merkmal "
+ },
+ "foto": "219-layout.textfluss.fluss.verbinden.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8993
+}

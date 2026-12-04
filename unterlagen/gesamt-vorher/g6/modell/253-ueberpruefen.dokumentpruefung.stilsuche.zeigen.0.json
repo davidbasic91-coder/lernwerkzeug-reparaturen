@@ -1,0 +1,57 @@
+{
+ "nr": 253,
+ "slug": "253-ueberpruefen.dokumentpruefung.stilsuche.zeigen.0",
+ "datei": "modell",
+ "id": "stilsuche.zeigen",
+ "reiter": "ueberpruefen",
+ "gruppe": "dokumentpruefung",
+ "label": "Stilsuche",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Stilsuche (nur lesen)",
+   "knoepfe": [
+    "Schliessen"
+   ],
+   "felder": 0,
+   "text": "Stilsuche (nur lesen) 0 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist hier nicht gebaut. E"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Dialog mit Grund",
+ "begruendung": "Stilsuche (nur lesen) 0 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist hier nicht gebaut. E",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Stilsuche",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "253-ueberpruefen.dokumentpruefung.stilsuche.zeigen.0-dialog.png",
+ "dialogGrund": "Stilsuche (nur lesen) 0 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist hier nicht gebaut. E",
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "253-ueberpruefen.dokumentpruefung.stilsuche.zeigen.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7042
+}

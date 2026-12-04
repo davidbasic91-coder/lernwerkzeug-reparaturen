@@ -1,0 +1,55 @@
+{
+ "nr": 26,
+ "slug": "026-start.absatz.ansicht.absatzmarken.0",
+ "datei": "modell",
+ "id": "ansicht.absatzmarken",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "Absatzmarken",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Absatzmarken eingeblendet: ¶ Absatz, ↵ Zeilenumbruch, · Leerzeichen, ° geschütztes Leerzeichen, → Tab. Sie stehen nur auf dem Bildschirm.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Anzeige im Dokument ändert sich",
+ "begruendung": "Absatzmarken eingeblendet: ¶ Absatz, ↵ Zeilenumbruch, · Leerzeichen, ° geschütztes Leerzeichen, → Tab. Sie stehen nur auf dem Bildschirm.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 92,
+  "tag": "b"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Absatzmarken ein- oder ausblenden (⌘8) (⌘8)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "\"Absatzmarken ein- oder ausblenden (⌘8) (⌘8)\" aria-pressed=\"true\" data-rov=\"\" tabindex=\"-1\"><svg class=\"lw-sym\" aria-hidden"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9259
+}

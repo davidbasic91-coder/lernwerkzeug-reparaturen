@@ -1,0 +1,58 @@
+{
+ "nr": 171,
+ "slug": "171-einfuegen.verknuepfungen.m.Literaturliste_.2",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Literaturliste …",
+ "art": "Menüeintrag",
+ "elter": "Nachschlagen (Optionen)",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "ection data-lw-baustein=\"literatur\"><h2>Literatur</h2><ul><li>Name, Vorname (Jahr). Titel. Ort: Verlag.</li><li>Name, Vorname (Jahr). Titel. Ort: Verlag.</li></",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 156534,
+  "altLen": 0,
+  "neuLen": 176,
+  "alt": "",
+  "neu": "ection data-lw-baustein=\"literatur\"><h2>Literatur</h2><ul><li>Name, Vorname (Jahr). Titel. Ort: Verlag.</li><li>Name, Vorname (Jahr). Titel. Ort: Verlag.</li></ul></section>\n<s",
+  "umfeld": "1.05, HK c2, 18 Lektionen).</p>\n\n<!-- 7 OFFEN -->\n</main>\n<section data-lw-baustein=\"literatur\"><h2>Literatur</h2><ul><li>Name, Vorname (Jahr). Titel. Ort: Verlag.</li><li>Name, Vorname (Jahr). Titel. Ort: Verlag.</li></ul></section>\n<script id=\"ebenen-js\">(function(){var bs=document.querySelect"
+ },
+ "foto": "171-einfuegen.verknuepfungen.m.Literaturliste_.2.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7181
+}

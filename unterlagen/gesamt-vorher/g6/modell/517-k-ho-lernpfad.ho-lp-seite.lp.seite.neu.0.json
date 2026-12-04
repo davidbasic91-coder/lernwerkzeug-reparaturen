@@ -1,0 +1,36 @@
+{
+ "nr": 517,
+ "slug": "517-k-ho-lernpfad.ho-lp-seite.lp.seite.neu.0",
+ "datei": "modell",
+ "id": "lp.seite.neu",
+ "reiter": "k-ho-lernpfad",
+ "gruppe": "ho-lp-seite",
+ "label": "Neue Seite",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Knopf nicht erreichbar: Reiter «k-ho-lernpfad» nicht da",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins",
+  "wort",
+  "absatz",
+  "liste",
+  "tabelle"
+ ],
+ "ziel": "tabelle",
+ "zielInfo": {
+  "tag": "th",
+  "text": "Kriterium",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 92,
+  "tag": "b"
+ },
+ "_fc": 1,
+ "foto": "517-k-ho-lernpfad.ho-lp-seite.lp.seite.neu.0.png"
+}

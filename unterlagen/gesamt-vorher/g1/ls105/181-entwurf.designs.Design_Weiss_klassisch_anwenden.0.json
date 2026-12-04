@@ -1,0 +1,61 @@
+{
+ "nr": 181,
+ "slug": "181-entwurf.designs.Design_Weiss_klassisch_anwenden.0",
+ "datei": "ls105",
+ "id": "",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "Design «Weiss klassisch» anwenden",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-master>\n/* lw-design: Weiss klassisch */\nhtml:not(#lw-design) { --t: #2C100E; --d: #38291C; --l: #8C6542; --b: #F8F5F1; --o: #8F3E2E; --b2: #FFFFF",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Design «Weiss klassisch» anwenden",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 2530335,
+  "altLen": 0,
+  "neuLen": 734,
+  "alt": "",
+  "neu": "style data-lw-master>\n/* lw-design: Weiss klassisch */\nhtml:not(#lw-design) { --t: #2C100E; --d: #38291C; --l: #8C6542; --b: #F8F5F1; --o: #8F3E2E; --b2: #FFFFFF; }\nhtml:not(#lw-design) body { background-color: #FFFFFF; color: #2C100E; }\nht",
+  "umfeld": "YA4wKwZPvVvt/qPwFYEn3qiBBWfoaqnoKtP0NVT0FdECpH//Z)}</style><style data-lw-master>\n/* lw-design: Weiss klassisch */\nhtml:not(#lw-design) { --t: #2C100E; --d: #38291C; --l: #8C6542; --b: #F8F5F1; --o: #8F3E2E; --b2: #FFFFFF; }\nhtml:not(#lw-design) body { background-color: #FFFFFF; color: #2C100E; }\nht"
+ },
+ "foto": "181-entwurf.designs.Design_Weiss_klassisch_anwenden.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9303
+}

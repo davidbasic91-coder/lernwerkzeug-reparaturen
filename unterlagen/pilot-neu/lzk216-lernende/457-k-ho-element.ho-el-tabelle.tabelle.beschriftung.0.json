@@ -1,0 +1,57 @@
+{
+ "nr": 457,
+ "slug": "457-k-ho-element.ho-el-tabelle.tabelle.beschriftung.0",
+ "datei": "lzk216-lernende",
+ "id": "tabelle.beschriftung",
+ "reiter": "k-ho-element",
+ "gruppe": "ho-el-tabelle",
+ "label": "Beschriftung",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst in eine Tabellenzelle klicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Zuerst in eine Tabellenzelle klicken. | Zuerst in eine Tabellenzelle klicken.",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "objekt"
+ ],
+ "ziel": "objekt",
+ "zielInfo": {
+  "tag": "svg",
+  "text": "",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Zuerst in eine Tabellenzelle klicken.",
+ "tipp": "Beschriftung · Zuerst in eine Tabellenzelle klicken.",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "457-k-ho-element.ho-el-tabelle.tabelle.beschriftung.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 13548
+}

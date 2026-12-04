@@ -1,0 +1,22 @@
+18:57:43 lzk210-lernende 4 Knöpfe in der Auswahl, 4 zu messen
+18:58:30 lzk210-lernende  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+18:58:38 lzk210-lernende  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+18:58:44 lzk210-lernende Dateiprüfung zw-11: sha = Original
+18:58:52 lzk210-lernende  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+18:58:59 lzk210-lernende  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (7.1s)
+18:59:03 lzk210-lernende Dateiprüfung zw-18: sha = Original
+18:59:16 lzk210-lernende Dateiprüfung ende: sha = Original, nach Neuladen sha = Original
+18:59:16 lzk210-planung 4 Knöpfe in der Auswahl, 4 zu messen
+19:00:02 lzk210-planung  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:10 lzk210-planung  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:15 lzk210-planung Dateiprüfung zw-11: sha = Original
+19:00:24 lzk210-planung  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:31 lzk210-planung  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (7.1s)
+19:00:35 lzk210-planung Dateiprüfung zw-18: sha = Original
+19:00:48 lzk210-planung Dateiprüfung ende: sha = Original, nach Neuladen sha = Original
+# Zählung
+
+| Datei | A | B | C | ? | – (nicht gemessen / nicht im Band) | Datei beschädigt |
+|---|---|---|---|---|---|---|
+| lzk210-lernende | 3 | 0 | 121 | 0 | 617 | nein |
+| lzk210-planung | 3 | 0 | 121 | 0 | 617 | nein |

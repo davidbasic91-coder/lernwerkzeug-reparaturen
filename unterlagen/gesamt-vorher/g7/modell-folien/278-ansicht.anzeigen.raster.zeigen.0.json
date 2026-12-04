@@ -1,0 +1,55 @@
+{
+ "nr": 278,
+ "slug": "278-ansicht.anzeigen.raster.zeigen.0",
+ "datei": "modell-folien",
+ "id": "raster.zeigen",
+ "reiter": "ansicht",
+ "gruppe": "anzeigen",
+ "label": "Raster anzeigen",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Raster eingeblendet (10 mm). Eingerastet wird nur mit «Am Raster ausrichten».",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Raster eingeblendet (10 mm). Eingerastet wird nur mit «Am Raster ausrichten».",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Raster anzeigen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "pel--3\"><button type=\"button\" role=\"checkbox\" aria-checked=\"true\" class=\"lw-bo-haken lw-w\" data-befehl=\"raster.zeigen\" data"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9151
+}

@@ -1,0 +1,63 @@
+{
+ "nr": 193,
+ "slug": "193-entwurf.designs.m.TitelAaBbWeiss.2",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "TitelAaBbWeiss",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Designs anzeigen",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Es gibt kein umgebendes Element mehr (die Seite ist schon gewählt).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "  <style data-lw-master>\n/* lw-design: Weiss klassisch */\nhtml:not(#lw-design) { --dunkelbraun: #2C100E; --braun: #38291C; --gold: #8F3E2E; --sand: #8C6542; --h",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 13,
+  "tag": "aside"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 10029,
+  "altLen": 0,
+  "neuLen": 673,
+  "alt": "",
+  "neu": "  <style data-lw-master>\n/* lw-design: Weiss klassisch */\nhtml:not(#lw-design) { --dunkelbraun: #2C100E; --braun: #38291C; --gold: #8F3E2E; --sand: #8C6542; --hell: #F8F5F1; }\nhtml:not(#lw-design) body { background-color: #FFFFFF; color: #2",
+  "umfeld": "ss)}\n.pnotes{background:var(--hell);overflow:auto}\n</style>\n  <style data-lw-master>\n/* lw-design: Weiss klassisch */\nhtml:not(#lw-design) { --dunkelbraun: #2C100E; --braun: #38291C; --gold: #8F3E2E; --sand: #8C6542; --hell: #F8F5F1; }\nhtml:not(#lw-design) body { background-color: #FFFFFF; color: #2"
+ },
+ "foto": "193-entwurf.designs.m.TitelAaBbWeiss.2.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7096
+}

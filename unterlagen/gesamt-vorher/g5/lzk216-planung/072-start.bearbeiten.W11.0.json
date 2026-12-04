@@ -1,0 +1,50 @@
+{
+ "nr": 72,
+ "slug": "072-start.bearbeiten.W11.0",
+ "datei": "lzk216-planung",
+ "id": "W11",
+ "reiter": "start",
+ "gruppe": "bearbeiten",
+ "label": "Suchen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 7,
+  "tag": "svg"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Suchen und Ersetzen (⌘F) (⌘F)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "Gewähltes Element\"><h3>Element</h3><ol class=\"lw-ho-pfad\" tabindex=\"0\" role=\"group\" aria-label=\"Elementpfad. Pfeil hoch: übergeordnetes Element, Pfeil runter: erstes Kind, links und rechts: Nachbarn, ",
+  "neu": "Suchen und ersetzen\"><h3>Suchen und ersetzen</h3><div class=\"lw-ho-zeile\"><label for=\"hos_mx9arl141hcmer\">Suchen</label><input id=\"hos_mx9arl141hcmer\" type=\"search\" spellcheck=\"false\" autocomplete=\"of",
+  "umfeld": "</button></div><section class=\"lw-ho-abschnitt\" aria-label=\"Suchen und ersetzen\"><h3>Suchen und ersetzen</h3><div class=\"lw-ho-zeile\"><label for=\"hos_mx9arl141hcmer\">Suchen</label><input id=\"hos_mx9ar"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6742
+}

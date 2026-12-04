@@ -1,0 +1,111 @@
+
+/* ================= Version 2: Aufwertung ================= */
+body{line-height:1.47}
+.page{padding-bottom:36mm}
+.ic{width:1.15em;height:1.15em;vertical-align:-.22em;flex:none}
+
+/* --- Typografie --- */
+h1{letter-spacing:-.01em}
+h2{border-bottom-width:1.5px;padding-bottom:1.5mm}
+h3{display:flex;align-items:center;gap:2.2mm;font-size:11.2pt;margin:5mm 0 1.8mm}
+h3:before{content:"";width:3px;height:1.05em;background:var(--o);border-radius:2px;flex:none}
+.part-head h3:before,.lit h3:before{display:none}
+p{margin-bottom:2.6mm}
+.merken{border-radius:0 9px 9px 0;background:#f1f3e9;padding:3.5mm 4.5mm}
+.merken b{display:flex;align-items:flex-start;gap:1.5mm;font-size:9pt;letter-spacing:.04em;text-transform:uppercase;padding-top:.4mm}
+.glance{box-shadow:0 2px 10px rgba(110,115,71,.10);border-width:1.2px}
+.gl-h{display:inline-block;background:var(--g);color:#fff;padding:.8mm 3mm;border-radius:20px;font-size:9pt}
+table{box-shadow:0 1px 0 #e3d3c4}
+th{padding:2.3mm 3mm}
+.src{font-style:italic}
+.goto{background:#fbf3ec;border-radius:20px;padding:1.6mm 4mm;width:max-content;max-width:100%}
+
+/* --- Kopfbänder mit Symbol --- */
+.band{padding:6mm 16mm 5.5mm;gap:3.5mm;position:relative}
+.band:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,var(--o) 0 28mm,transparent 28mm)}
+.band .bico{display:flex;align-items:center;justify-content:center;width:10mm;height:10mm;border-radius:50%;background:rgba(255,255,255,.18);flex:none}
+.band .bico .ic{width:19px;height:19px}
+.band .ti{font-size:15pt}
+.legend .ico{width:22px;height:22px;vertical-align:-6px}
+.legend .ico .ic{width:13px;height:13px;vertical-align:0}
+.ww-top .over{display:flex;align-items:center;gap:1.5mm}
+.ww-top .over .ic{width:15px;height:15px}
+
+/* --- Auftragskopf mit Symbolen --- */
+.meta{background:#fff}
+.meta>div{display:flex;align-items:center;gap:2.5mm;padding:2.3mm 4mm}
+.meta .ic{width:19px;height:19px;color:var(--o)}
+.steps li:before{width:7mm;height:7mm;font-size:11pt;box-shadow:0 1px 3px rgba(200,103,63,.35)}
+
+/* --- Titelseite und Auftakte --- */
+.cover .box{padding:10mm 11mm;box-shadow:0 8px 30px rgba(60,40,30,.25)}
+.cover h1{font-size:30pt;letter-spacing:-.015em}
+.cover .over{font-size:9.5pt}
+.opener{box-shadow:0 4px 18px rgba(60,40,30,.15)}
+.opener img{height:108mm}
+.op-txt h1{font-size:27pt}
+
+/* --- Wegweiser: Bild und «Ihr Weg heute» --- */
+.agenda{margin-bottom:5mm}
+.wwimg{position:relative;height:72mm;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(60,40,30,.15)}
+.wwimg img{width:100%;height:100%;object-fit:cover;display:block}
+.wwway{position:absolute;left:0;right:0;bottom:0;background:rgba(255,251,247,.95);padding:3mm 4mm 3.5mm}
+.wh{display:flex;align-items:center;gap:1.5mm;font-family:"Century Gothic",Questrial,sans-serif;font-weight:800;font-size:11pt;color:var(--d);margin-bottom:2mm}
+.wl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1.8mm}
+.wl div{background:#fff;border:1px solid #ead9c9;border-radius:6px;padding:1.6mm 2mm;font-size:11pt;line-height:1.2;font-family:"Century Gothic",Questrial,sans-serif;font-weight:700;color:var(--d)}
+.wl b{display:block;color:var(--o);font-size:9pt;margin-top:.6mm}
+
+/* --- Daumenregister --- */
+.thumbs{position:absolute;right:0;top:34mm;display:flex;flex-direction:column;gap:1.6mm;z-index:2}
+.thumbs span{writing-mode:vertical-rl;transform:rotate(180deg);height:24mm;width:5mm;display:flex;align-items:center;justify-content:center;font-family:"Century Gothic",Questrial,sans-serif;font-size:9pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#f1e9e1;color:#b6a293;border-radius:0 5px 5px 0;margin-left:auto}
+.thumbs span.on{width:8.5mm;color:#fff;font-size:9pt}
+.thumbs .k0.on{background:var(--l)}.thumbs .k1.on{background:var(--d)}.thumbs .k2.on{background:var(--m)}.thumbs .k3.on{background:var(--g)}.thumbs .k4.on{background:#a87754}
+
+/* --- Neuer Verlauf unten --- */
+.faden{display:none}
+.faden2{position:absolute;left:0;right:0;bottom:0;padding:3.2mm 16mm 3mm;background:linear-gradient(#fbf6f1,#f6ece3);border-top:1px solid #ead9c9;font-family:"Century Gothic",Questrial,sans-serif}
+.faden2 .row{display:grid;grid-template-columns:31mm 1fr 9mm;gap:4mm;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:1.2mm}
+.tab{border-radius:6px;padding:1mm 2.6mm;background:#fff;border:1px solid #e3d3c4;color:#b2a194;display:flex;justify-content:space-between;align-items:baseline}
+.tab b{font-size:9pt}.tab small{font-size:9pt}
+.tab.on{background:var(--d);border-color:var(--d);color:#fff;box-shadow:0 2px 6px rgba(91,55,38,.3)}
+.tab.done{background:#efe6dc;border-color:#e3d3c4;color:var(--m)}
+.track2{display:flex;align-items:flex-start}
+.sn{flex:1;text-align:center;position:relative;min-width:0}
+.sn:not(:first-child):before{content:"";position:absolute;top:9px;right:50%;width:100%;height:3px;background:#e2d2c3;z-index:0}
+.sn.done:before,.sn.now:before{background:var(--m)}
+.sn .d{position:relative;z-index:1;width:18px;height:18px;margin:0 auto;border-radius:50%;background:#fff;border:2px solid #d3bfad;display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:800}
+.sn.done .d{background:var(--m);border-color:var(--m)}
+.sn.now .d{width:26px;height:26px;margin-top:-4px;background:var(--o);border:3px solid #fff;box-shadow:0 0 0 2.5px var(--o),0 2px 8px rgba(200,103,63,.5)}
+.sn.next .d{border:2.5px solid var(--o)}
+.sn.br .d{border-style:dashed}
+.sn.br.done .d{border-style:solid}
+.sn .nm{display:block;font-size:9pt;font-weight:700;line-height:1.15;color:#a5948a;margin-top:1.3mm;padding:0 .6mm}
+.sn.done .nm{color:var(--m)}
+.sn.now .nm{color:var(--o);font-size:9pt;font-weight:800;margin-top:.6mm}
+.sn.next .nm{color:var(--d)}
+.sn .pg{display:inline-block;font-size:9pt;color:#ad9c90;margin-top:.6mm;white-space:nowrap}
+.sn.now .pg{background:var(--o);color:#fff;border-radius:10px;padding:.2mm 2mm;font-weight:800}
+.sn.next .pg{color:var(--o);font-weight:800}
+.track2.zone{align-items:center;gap:2.5mm;padding:2mm 4mm;background:#fff;border:1px solid #e3d3c4;border-radius:8px;color:var(--m)}
+.track2.zone .ic{width:20px;height:20px;color:var(--o)}
+.track2.zone b{font-size:10pt;color:var(--d)}
+.track2.zone span{font-size:9pt;color:#7a6a60}
+.pnr2{font-weight:800;font-size:14pt;color:var(--d);text-align:right;padding-top:1mm}
+.cap2{display:flex;justify-content:space-between;gap:4mm;margin-top:2mm;padding-top:1.5mm;border-top:1px dotted #d9c6b4;font-size:9pt;color:var(--m)}
+.cap2 b{color:var(--d)}
+.cap2 .nx b{color:var(--o)}
+@media print{.thumbs span{-webkit-print-color-adjust:exact;print-color-adjust:exact}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.page{height:297mm}
+.rb ul.mini b{display:inline;letter-spacing:0;font-size:inherit;margin:0;color:var(--d)}
+.fill.f3 td{height:9mm}
+table.tick td{padding-top:1.3mm;padding-bottom:1.3mm}
+.end{margin-top:4mm}
+h3{margin-top:4.5mm}
+.example{margin-top:2mm;padding:2.5mm 4mm}
+.qbox{min-height:24mm}
+/* LS 2.05, entfernt: #t1a3 .steps li{margin-bottom:1.4mm} */
+/* LS 2.05, entfernt: #t1a3 table.tick,#t1a3 table.fill{margin-bottom:2mm} */
+/* LS 2.05, entfernt: #t1a3 .fill.f3 td{height:8.5mm} */
+/* LS 2.05, entfernt: #t1a3 .goto{margin-top:3mm} */

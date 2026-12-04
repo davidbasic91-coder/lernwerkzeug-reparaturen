@@ -1,0 +1,59 @@
+{
+ "nr": 112,
+ "slug": "112-einfuegen.seiten.seite.neu.0",
+ "datei": "ls208",
+ "id": "seite.neu",
+ "reiter": "einfuegen",
+ "gruppe": "seiten",
+ "label": "Neue Seite einfügen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "\n<section class=\"page cover\" data-baustein=\"Titelseite\" data-lz=\"1|Titelseite\">\n</section>",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 9,
+  "tag": "img"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Neue Seite (Pfeil: aus Vorlage, Titel- und Trennseiten, duplizieren)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 299141,
+  "altLen": 0,
+  "neuLen": 90,
+  "alt": "",
+  "neu": "\n<section class=\"page cover\" data-baustein=\"Titelseite\" data-lz=\"1|Titelseite\">\n</section>",
+  "umfeld": "s=\"dates\"><span class=\"\">TEIL 1</span></div></div></section>\n<section class=\"page cover\" data-baustein=\"Titelseite\" data-lz=\"1|Titelseite\">\n</section><section class=\"page \" id=\"karte\" data-baustein=\"Landkarte\" "
+ },
+ "foto": "112-einfuegen.seiten.seite.neu.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8631
+}

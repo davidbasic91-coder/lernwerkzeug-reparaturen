@@ -1,0 +1,55 @@
+{
+ "nr": 280,
+ "slug": "280-ansicht.anzeigen.grundlinie.zeigen.0",
+ "datei": "lzk210-lernende",
+ "id": "grundlinie.zeigen",
+ "reiter": "ansicht",
+ "gruppe": "anzeigen",
+ "label": "Grundlinienraster",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Grundlinienraster eingeblendet (12 pt), ab dem Inhalt jeder Seite.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Grundlinienraster eingeblendet (12 pt), ab dem Inhalt jeder Seite.",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 6,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Grundlinienraster",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "/button><button type=\"button\" role=\"checkbox\" aria-checked=\"true\" class=\"lw-bo-haken lw-w\" data-befehl=\"grundlinie.zeigen\" "
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9264
+}

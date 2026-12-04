@@ -1,0 +1,26 @@
+{
+ "nr": 596,
+ "slug": "596-start.formatvorlagen.m.Formatvorlagen_verwalten_.27",
+ "datei": "ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Formatvorlagen verwalten …",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Eintrag «Formatvorlagen verwalten …» nicht an Stelle 27 (Menü ist zustandsabhängig)",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "foto": "596-start.formatvorlagen.m.Formatvorlagen_verwalten_.27.png"
+}

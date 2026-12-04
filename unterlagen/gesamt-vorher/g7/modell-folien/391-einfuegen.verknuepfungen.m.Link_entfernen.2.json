@@ -1,0 +1,54 @@
+{
+ "nr": 391,
+ "slug": "391-einfuegen.verknuepfungen.m.Link_entfernen.2",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Link entfernen",
+ "art": "Menüeintrag",
+ "elter": "Link (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Link entfernen: Im Skript steht kein Link (<a>) um diesen Text. Der Text ist kein Link.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Link entfernen: Im Skript steht kein Link (<a>) um diesen Text. Der Text ist kein Link.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "391-einfuegen.verknuepfungen.m.Link_entfernen.2.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6168
+}

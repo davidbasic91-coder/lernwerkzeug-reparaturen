@@ -1,0 +1,16 @@
+18:57:43 lzk216-planung 4 Knöpfe in der Auswahl, 4 zu messen
+18:58:37 lzk216-planung  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+18:58:46 lzk216-planung  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+18:58:51 lzk216-planung Dateiprüfung zw-11: sha = Original
+18:59:00 lzk216-planung  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+18:59:07 lzk216-planung  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (7s)
+18:59:11 lzk216-planung Dateiprüfung zw-18: sha = Original
+18:59:23 lzk216-planung Dateiprüfung ende: sha = Original, nach Neuladen sha = Original
+18:59:23 wissen-ls206 4 Knöpfe in der Auswahl, 4 zu messen
+19:00:24 wissen-ls206  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:32 wissen-ls206  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:38 wissen-ls206 Dateiprüfung zw-11: sha = Original
+19:00:46 wissen-ls206  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:54 wissen-ls206  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (7.1s)
+19:00:58 wissen-ls206 Dateiprüfung zw-18: sha = Original
+19:01:10 wissen-ls206 Dateiprüfung ende: sha = Original, nach Neuladen sha = Original

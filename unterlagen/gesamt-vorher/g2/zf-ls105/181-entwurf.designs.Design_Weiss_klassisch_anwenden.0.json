@@ -1,0 +1,64 @@
+{
+ "nr": 181,
+ "slug": "181-entwurf.designs.Design_Weiss_klassisch_anwenden.0",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "Design «Weiss klassisch» anwenden",
+ "art": "Galerie-Eintrag",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Es gibt kein umgebendes Element mehr (die Seite ist schon gewählt).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "  <style data-lw-master>\n/* lw-design: Weiss klassisch */\nhtml:not(#lw-design) { --ink: #2C100E; --line: #8C6542; --bg: #FFFFFF; --accent: #8F3E2E; --accent-sof",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Design «Weiss klassisch» anwenden",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 71192,
+  "altLen": 0,
+  "neuLen": 688,
+  "alt": "",
+  "neu": "  <style data-lw-master>\n/* lw-design: Weiss klassisch */\nhtml:not(#lw-design) { --ink: #2C100E; --line: #8C6542; --bg: #FFFFFF; --accent: #8F3E2E; --accent-soft: #F8F5F1; --sand: #8C6542; }\nhtml:not(#lw-design) body { background-color: #FF",
+  "umfeld": "ml{font-size:calc(100% * var(--schrift-faktor,1))}\n</style>\n  <style data-lw-master>\n/* lw-design: Weiss klassisch */\nhtml:not(#lw-design) { --ink: #2C100E; --line: #8C6542; --bg: #FFFFFF; --accent: #8F3E2E; --accent-soft: #F8F5F1; --sand: #8C6542; }\nhtml:not(#lw-design) body { background-color: #FF"
+ },
+ "foto": "181-entwurf.designs.Design_Weiss_klassisch_anwenden.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8015
+}

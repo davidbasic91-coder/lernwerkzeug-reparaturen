@@ -1,0 +1,63 @@
+{
+ "nr": 199,
+ "slug": "199-layout.seite.seite.quer.0",
+ "datei": "modell",
+ "id": "seite.quer",
+ "reiter": "layout",
+ "gruppe": "seite",
+ "label": "Ausrichtung",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-stil=\"quer\">:is(section,div,article).page[data-lw-seite=\"quer\"]{width:297mm!important;height:210mm!important;min-height:210mm!important;page:lw-qu",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Merkmal 9 nach Hilbert Meyer",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 15,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Querformat und Hochformat umschalten",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 9249,
+  "altLen": 49,
+  "neuLen": 274,
+  "alt": "/head>\n<body>\n<div id=\"out\">\n<div class=\"page cov",
+  "neu": "style data-lw-stil=\"quer\">:is(section,div,article).page[data-lw-seite=\"quer\"]{width:297mm!important;height:210mm!important;min-height:210mm!important;page:lw-quer}@page lw-quer{size:A4 landscape}</style></head>\n<body>\n<div id=\"out\">\n<div cl",
+  "umfeld": "ly) */\n.page[data-over=\"1\"]{outline:3px solid red}\n</style><style data-lw-stil=\"quer\">:is(section,div,article).page[data-lw-seite=\"quer\"]{width:297mm!important;height:210mm!important;min-height:210mm!important;page:lw-quer}@page lw-quer{size:A4 landscape}</style></head>\n<body>\n<div id=\"out\">\n<div cl"
+ },
+ "foto": "199-layout.seite.seite.quer.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8480
+}

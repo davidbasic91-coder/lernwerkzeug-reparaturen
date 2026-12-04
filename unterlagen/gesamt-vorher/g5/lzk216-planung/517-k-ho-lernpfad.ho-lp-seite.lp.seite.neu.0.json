@@ -1,0 +1,68 @@
+{
+ "nr": 517,
+ "slug": "517-k-ho-lernpfad.ho-lp-seite.lp.seite.neu.0",
+ "datei": "lzk216-planung",
+ "id": "lp.seite.neu",
+ "reiter": "k-ho-lernpfad",
+ "gruppe": "ho-lp-seite",
+ "label": "Neue Seite",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Neue Seite aus Vorlage (nach der aktuellen Seite)",
+   "knoepfe": [
+    "Abbrechen",
+    "Einfügen"
+   ],
+   "felder": 2,
+   "text": "Neue Seite aus Vorlage (nach der aktuellen Seite) Vorlage (Seitenart der Datei) Seite 1 (wie S. 1) Seite 2 (wie S. 2) Seite 3 (wie S. 3) Seite 4 (wie S. 4) Seit"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "\n<div id=\"seite\" class=\"page\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><h2>Neue Seite</h2></div>",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Neue Lernpfad-Seite aus Vorlage",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "517-k-ho-lernpfad.ho-lp-seite.lp.seite.neu.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"",
+  "neu": "",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckg"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 70406,
+  "altLen": 0,
+  "neuLen": 103,
+  "alt": "",
+  "neu": "\n<div id=\"seite\" class=\"page\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><h2>Neue Seite</h2></div>",
+  "umfeld": "eich)<span class=\"r\">BFS Basel · FaBe EFZ</span></div></div>\n<div id=\"seite\" class=\"page\" style=\"--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\"><h2>Neue Seite</h2></div></body></html>"
+ },
+ "foto": "517-k-ho-lernpfad.ho-lp-seite.lp.seite.neu.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8978
+}

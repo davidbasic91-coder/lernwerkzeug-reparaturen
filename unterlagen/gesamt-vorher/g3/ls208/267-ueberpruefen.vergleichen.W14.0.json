@@ -1,0 +1,67 @@
+{
+ "nr": 267,
+ "slug": "267-ueberpruefen.vergleichen.W14.0",
+ "datei": "ls208",
+ "id": "W14",
+ "reiter": "ueberpruefen",
+ "gruppe": "vergleichen",
+ "label": "Vergleichen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Vergleichen",
+   "knoepfe": [
+    "Mit der Fassung beim Öffnen ve",
+    "Schliessen"
+   ],
+   "felder": 1,
+   "text": "Vergleichen Vergleicht das offene Original mit einer zweiten Fassung: Text, neue und gelöschte Elemente, Gestaltung (Tags, Klassen, Stile, CSS-Regeln) und Text "
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Kein Unterschied mit der Fassung beim Öffnen (Text, Gestaltung, Skript-Text).",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Dialog bestätigt, Anzeige ändert sich",
+ "begruendung": "Vergleichen",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 29,
+  "tag": "h3"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Vergleichen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "267-ueberpruefen.vergleichen.W14.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "8ble1tic8ug\">Suchen</label><input id=\"hos_mx9b8ble1tic8ug\" type=\"search\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\"><label for=\"hos_mx9b8ble1tjtpci\">Ersetzen durch</label><in",
+  "neu": "97fe28nh6e4\">Suchen</label><input id=\"hos_mx9b97fe28nh6e4\" type=\"search\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile\"><label for=\"hos_mx9b97fe28o3pb1\">Ersetzen durch</label><in",
+  "umfeld": "d ersetzen</h3><div class=\"lw-ho-zeile\"><label for=\"hos_mx9b97fe28nh6e4\">Suchen</label><input id=\"hos_mx9b97fe28nh6e4\" type=\"search\" spellcheck=\"false\" autocomplete=\"off\"></div><div class=\"lw-ho-zeile"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8841
+}

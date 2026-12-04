@@ -1,0 +1,89 @@
+{
+ "nr": 178,
+ "slug": "178-entwurf.designs.blattdesign.zeigen.0",
+ "datei": "modell-folien",
+ "id": "blattdesign.zeigen",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "Blatt-Design",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Blatt-Design (Original)",
+   "knoepfe": [
+    "Vektor",
+    "Bauhaus",
+    "Retro",
+    "Liquid",
+    "Mandala",
+    "Neo-Deco",
+    "Sunburst",
+    "80er",
+    "90er",
+    "3D",
+    "Schliessen"
+   ],
+   "felder": 1,
+   "text": "Blatt-Design (Original) Vektor Bauhaus Retro Liquid Mandala Neo-Deco Sunburst 80er 90er 3D Seitenränder der Vorlage übernehmen (Innenabstand der Seiten) Schlies"
+  }
+ ],
+ "toasts": [
+  {
+   "text": "Es gibt kein umgebendes Element mehr (die Seite ist schon gewählt).",
+   "art": "hinweis"
+  },
+  {
+   "text": "Blatt-Design «Vektor»: Farben und 5 Formatvorlagen als Stilregeln geschrieben; ohne Gegenstück in der HTML: hinweis, kopf-blatt, auftrag, selbsteinschaetzung, zeitangabe; Kästen: .pbox; ohne Gegenstück: Nummer; 7 Schmuckformen als Zeichnung hinter jeder Seite; Kasten-Spalten: kein Kasten der Datei enthält eine Liste; ohne Gegenstück: Kopf-/Fusszeile: die Datei hat weder header/footer noch Klassen wie foot, fuss, kopf.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "  <style data-lw-master>\n/* lw-blatt: blatt-vektor */\nhtml:not(#lw-blatt) { --dunkelbraun: #1B232B; --braun: #0F3D5E; --gold: #E8A317; --sand: #5C6F80; --hell: ",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 12,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Blatt-Design für Arbeitsblätter wählen",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "178-entwurf.designs.blattdesign.zeigen.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 10029,
+  "altLen": 0,
+  "neuLen": 3310,
+  "alt": "",
+  "neu": "  <style data-lw-master>\n/* lw-blatt: blatt-vektor */\nhtml:not(#lw-blatt) { --dunkelbraun: #1B232B; --braun: #0F3D5E; --gold: #E8A317; --sand: #5C6F80; --hell: #F2F5F8; }\nhtml:not(#lw-blatt) body { background-color: #FFFFFF; color: #1B232B;",
+  "umfeld": "ss)}\n.pnotes{background:var(--hell);overflow:auto}\n</style>\n  <style data-lw-master>\n/* lw-blatt: blatt-vektor */\nhtml:not(#lw-blatt) { --dunkelbraun: #1B232B; --braun: #0F3D5E; --gold: #E8A317; --sand: #5C6F80; --hell: #F2F5F8; }\nhtml:not(#lw-blatt) body { background-color: #FFFFFF; color: #1B232B;"
+ },
+ "foto": "178-entwurf.designs.blattdesign.zeigen.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9481
+}

@@ -1,0 +1,80 @@
+{
+ "nr": 451,
+ "slug": "451-k-ho-element.ho-el-kennz.fassung.setzen.0",
+ "datei": "lzk216-lernende",
+ "id": "fassung.setzen",
+ "reiter": "k-ho-element",
+ "gruppe": "ho-el-kennz",
+ "label": "Fassung",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Fassung",
+   "knoepfe": [
+    "Abbrechen",
+    "Setzen"
+   ],
+   "felder": 1,
+   "text": "Fassung Fassung (lehrperson oder lernende) Abbrechen Setzen"
+  },
+  {
+   "titel": "Fassung",
+   "knoepfe": [
+    "Abbrechen",
+    "Setzen"
+   ],
+   "felder": 1,
+   "text": "Fassung Fassung (lehrperson oder lernende) Abbrechen Setzen"
+  },
+  {
+   "titel": "Fassung",
+   "knoepfe": [
+    "Abbrechen",
+    "Setzen"
+   ],
+   "felder": 1,
+   "text": "Fassung Fassung (lehrperson oder lernende) Abbrechen Setzen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Fassung / Fassung / Fassung",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Fassung",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "451-k-ho-element.ho-el-kennz.fassung.setzen.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Unverändert",
+ "jsDialoge": [],
+ "foto": "451-k-ho-element.ho-el-kennz.fassung.setzen.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 12266
+}

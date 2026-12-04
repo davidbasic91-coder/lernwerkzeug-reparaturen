@@ -1,0 +1,56 @@
+{
+ "nr": 255,
+ "slug": "255-ueberpruefen.dokumentpruefung.W35.0",
+ "datei": "lzk210-lernende",
+ "id": "W35",
+ "reiter": "ueberpruefen",
+ "gruppe": "dokumentpruefung",
+ "label": "Barrierefreiheit",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Barrierefreiheit (nur lesen)",
+   "knoepfe": [
+    "Schliessen"
+   ],
+   "felder": 0,
+   "text": "Barrierefreiheit (nur lesen) 1 Stellen aus den HTML-Regeln (mit «Zeigen»), 0 aus den Regeln des Werkzeugs (auf einer Kopie gemessen, ohne Sprung). Fehler: Der T"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Dialog zeigt Inhalt",
+ "begruendung": "Barrierefreiheit (nur lesen)",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 23,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Barrierefreiheit",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "255-ueberpruefen.dokumentpruefung.W35.0-dialog.png",
+ "dialogNurInfo": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6968
+}

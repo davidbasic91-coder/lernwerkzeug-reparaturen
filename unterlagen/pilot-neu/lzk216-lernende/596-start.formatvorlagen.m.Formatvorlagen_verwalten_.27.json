@@ -1,0 +1,46 @@
+{
+ "nr": 596,
+ "slug": "596-start.formatvorlagen.m.Formatvorlagen_verwalten_.27",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Formatvorlagen verwalten …",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Formatvorlagen anzeigen",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "eigenschaften\"><div class=\"lw-ho-live\" role=\"status\" aria-live=\"polite\"></div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" data-",
+  "neu": "formate\"><div class=\"lw-ho-live\" role=\"status\" aria-live=\"polite\"></div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><button type=\"button\" role=\"tab\" aria-selected=\"false\" data-berei",
+  "umfeld": "ho-spalte\" aria-label=\"Element und Werkzeuge\" data-bereich=\"formate\"><div class=\"lw-ho-live\" role=\"status\" aria-live=\"polite\"></div><div class=\"lw-ho-reiter\" role=\"tablist\" aria-label=\"Bereiche\"><butt"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 5313
+}

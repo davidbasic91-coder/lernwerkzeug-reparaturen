@@ -1,0 +1,67 @@
+{
+ "nr": 337,
+ "slug": "337-start.absatz.m.Nummerierung_neu_beginnen.3",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "absatz",
+ "label": "Nummerierung neu beginnen",
+ "art": "Menüeintrag",
+ "elter": "Nummerierung (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst in eine nummerierte Liste klicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Zuerst in eine nummerierte Liste klicken. | Zuerst in eine nummerierte Liste klicken.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": true,
+ "grundAttr": "Zuerst in eine nummerierte Liste klicken.",
+ "menue": [
+  [
+   "Nummerierung",
+   "Neue Liste aus dieser Liste",
+   "Liste anwenden",
+   "Nummerierung neu beginnen",
+   "Liste bearbeiten"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Unverändert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "=\"start\" data-taste=\"R\" aria-haspopup=\"menu\" aria-expanded=\"true\">Start</button><button type=\"button\" role=\"tab\" id=\"lw-bo-"
+ },
+ "jsDialoge": [],
+ "foto": "337-start.absatz.m.Nummerierung_neu_beginnen.3.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6833
+}

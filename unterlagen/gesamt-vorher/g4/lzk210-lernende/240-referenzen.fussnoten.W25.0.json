@@ -1,0 +1,52 @@
+{
+ "nr": 240,
+ "slug": "240-referenzen.fussnoten.W25.0",
+ "datei": "lzk210-lernende",
+ "id": "W25",
+ "reiter": "referenzen",
+ "gruppe": "fussnoten",
+ "label": "Fussnote einfügen",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (2 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Fussnote einfügen",
+ "hoGrund": false,
+ "menue": [
+  [
+   "Fussnote an der Schreibmarke einfügen …",
+   "Alle Fussnoten zeigen"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "",
+  "neu": " aria-haspopup=\"menu\" aria-expanded=\"true\"",
+  "umfeld": "inhalt\" tabindex=\"0\" data-reiter=\"referenzen\" data-taste=\"S\" aria-haspopup=\"menu\" aria-expanded=\"true\">Referenzen</button><button type=\"button\" role=\"tab\" id=\"lw-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6474
+}

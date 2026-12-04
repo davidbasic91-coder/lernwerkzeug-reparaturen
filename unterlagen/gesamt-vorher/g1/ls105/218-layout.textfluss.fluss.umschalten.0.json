@@ -1,0 +1,65 @@
+{
+ "nr": 218,
+ "slug": "218-layout.textfluss.fluss.umschalten.0",
+ "datei": "ls105",
+ "id": "fluss.umschalten",
+ "reiter": "layout",
+ "gruppe": "textfluss",
+ "label": "Textfluss",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst ein Element in der Seite anklicken.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Textfluss ist an: Die Seiten sind verbunden (data-lw-kette). Im Lernpfad verteilt der Umbruch die Blöcke über die Seiten.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": " data-lw-kette=\"haupt:1\"><img src=\"data:image/jpeg;base64,/9j/60IpSlACEQAAAAEAAEIfanVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAQflqdW1iAAAAR2p1bWRjMm1hABEAEI",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Textfluss ein- oder ausschalten: Text läuft über die Seiten weiter (gedrückt = ein)",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 2530386,
+  "altLen": 2643073,
+  "neuLen": 2645955,
+  "alt": "><img src=\"data:image/jpeg;base64,/9j/60IpSlACEQAAAAEAAEIfanVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAQflqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjg1MTIxNTgxLWY2MTYtNGM2Zi1hZTg3LWM1NTg4ZTEyYTU4YgAAAAHianVtYgAAAClqdW1kYzJhcwARAB",
+  "neu": " data-lw-kette=\"haupt:1\"><img src=\"data:image/jpeg;base64,/9j/60IpSlACEQAAAAEAAEIfanVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAQflqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjg1MTIxNTgxLWY2MTYtNGM2Zi1hZTg3LWM1NTg4ZTEyYTU4YgAAAAHian",
+  "umfeld": "</style></head><body>\n<section class=\"page cover\" id=\"cover\" data-lw-kette=\"haupt:1\"><img src=\"data:image/jpeg;base64,/9j/60IpSlACEQAAAAEAAEIfanVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAQflqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjg1MTIxNTgxLWY2MTYtNGM2Zi1hZTg3LWM1NTg4ZTEyYTU4YgAAAAHian"
+ },
+ "foto": "218-layout.textfluss.fluss.umschalten.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9717
+}

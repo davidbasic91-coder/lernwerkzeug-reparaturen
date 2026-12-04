@@ -1,0 +1,83 @@
+{
+ "nr": 123,
+ "slug": "123-einfuegen.illustrationen.einfuegen.panel.0",
+ "datei": "modell-folien",
+ "id": "einfuegen.panel",
+ "reiter": "einfuegen",
+ "gruppe": "illustrationen",
+ "label": "Piktogramm",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (30 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 13,
+  "tag": "aside"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Piktogramme und Symbole im Einfüge-Panel",
+ "hoGrund": false,
+ "menue": [
+  [
+   "–",
+   "—",
+   "«",
+   "»",
+   "‹",
+   "›",
+   "„",
+   "“",
+   "…",
+   "•",
+   "·",
+   "→",
+   "←",
+   "↑",
+   "↓",
+   "✓",
+   "✗",
+   "§",
+   "©",
+   "°",
+   "±",
+   "×",
+   "÷",
+   "≈",
+   "≠",
+   "≤",
+   "≥",
+   "€",
+   "Geschütztes Leerzeichen",
+   "Bedingter Trennstrich"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "nfuegen\" data-taste=\"N\" aria-haspopup=\"menu\" aria-expanded=\"true\">Einfügen</button><button type=\"button\" role=\"tab\" id=\"lw-"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7018
+}

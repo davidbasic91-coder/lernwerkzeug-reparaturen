@@ -1,0 +1,64 @@
+{
+ "nr": 170,
+ "slug": "170-einfuegen.verknuepfungen.m.Glossar-Tabelle_.1",
+ "datei": "ls105",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "verknuepfungen",
+ "label": "Glossar-Tabelle …",
+ "art": "Menüeintrag",
+ "elter": "Nachschlagen (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Seiten wurden umbrochen: Seitenzahlen in der Lösungsdatei prüfen.",
+   "art": "hinweis"
+  },
+  {
+   "text": "Umbruch angepasst.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "/section>\n<section class=\"page cover\" id=\"coverb\" data-lw-auto=\"1\">\n<div class=\"box\"><div class=\"over\">Arbeitsdossier&emsp;Lernsituation 1.05</div>\n<h1>Selbstbe",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": null,
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 2746131,
+  "altLen": 2416337,
+  "neuLen": 2416654,
+  "alt": "div class=\"box\"><div class=\"over\">Arbeitsdossier&emsp;Lernsituation 1.05</div>\n<h1>Selbstbestimmung und Entscheidungsfindung</h1>\n<div class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>\n<div class=\"dates\"><",
+  "neu": "/section>\n<section class=\"page cover\" id=\"coverb\" data-lw-auto=\"1\">\n<div class=\"box\"><div class=\"over\">Arbeitsdossier&emsp;Lernsituation 1.05</div>\n<h1>Selbstbestimmung und Entscheidungsfindung</h1>\n<div class=\"sub\">Selbstbestimmung ermögli",
+  "umfeld": "n steht an einer Weggabelung auf einem sonnigen Feldweg.\">\n</section>\n<section class=\"page cover\" id=\"coverb\" data-lw-auto=\"1\">\n<div class=\"box\"><div class=\"over\">Arbeitsdossier&emsp;Lernsituation 1.05</div>\n<h1>Selbstbestimmung und Entscheidungsfindung</h1>\n<div class=\"sub\">Selbstbestimmung ermögli"
+ },
+ "foto": "170-einfuegen.verknuepfungen.m.Glossar-Tabelle_.1.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 8464
+}

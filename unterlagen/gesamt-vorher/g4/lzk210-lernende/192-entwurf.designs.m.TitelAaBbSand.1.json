@@ -1,0 +1,63 @@
+{
+ "nr": 192,
+ "slug": "192-entwurf.designs.m.TitelAaBbSand.1",
+ "datei": "lzk210-lernende",
+ "id": "",
+ "reiter": "entwurf",
+ "gruppe": "designs",
+ "label": "TitelAaBbSand",
+ "art": "Galerie-Eintrag (geöffnet)",
+ "elter": "Alle Designs anzeigen",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Es gibt kein umgebendes Element mehr (die Seite ist schon gewählt).",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "style data-lw-master>\n/* lw-design: Sand */\nhtml:not(#lw-design) body { background-color: #F0E9DF; color: #2C100E; }\nhtml:not(#lw-design) .page { background-col",
+ "elterZiel": "keins",
+ "zielVersuche": [
+  "keins"
+ ],
+ "ziel": "keins",
+ "zielInfo": null,
+ "zielWahl": {
+  "q": 399,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 4904,
+  "altLen": 0,
+  "neuLen": 613,
+  "alt": "",
+  "neu": "style data-lw-master>\n/* lw-design: Sand */\nhtml:not(#lw-design) body { background-color: #F0E9DF; color: #2C100E; }\nhtml:not(#lw-design) .page { background-color: #F0E9DF; color: #2C100E; }\nhtml:not(#lw-design) h1, html:not(#lw-design) h2,",
+  "umfeld": " { display:flex; gap:3mm; }\n.cols > .l { flex:1; }\n</style><style data-lw-master>\n/* lw-design: Sand */\nhtml:not(#lw-design) body { background-color: #F0E9DF; color: #2C100E; }\nhtml:not(#lw-design) .page { background-color: #F0E9DF; color: #2C100E; }\nhtml:not(#lw-design) h1, html:not(#lw-design) h2,"
+ },
+ "foto": "192-entwurf.designs.m.TitelAaBbSand.1.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7118
+}

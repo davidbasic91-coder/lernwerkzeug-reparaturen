@@ -1,0 +1,68 @@
+{
+ "nr": 238,
+ "slug": "238-referenzen.inhaltsverzeichnis.W23.0",
+ "datei": "ls208",
+ "id": "W23",
+ "reiter": "referenzen",
+ "gruppe": "inhaltsverzeichnis",
+ "label": "Inhaltsverzeichnis",
+ "art": "Knopf",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "46 Sprungziele (id) gesetzt. Alles ein Schritt.",
+   "art": "ok"
+  }
+ ],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "nav data-lw-verzeichnis=\"inhalt\"><ul><li><a href=\"#lw-ethische-prinzipien\">Ethische Prinzipien</a></li><li><a href=\"#lw-ihr-weg-durch-die-lernsituation\">Ihr Weg",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "h1",
+  "text": "Ethische Prinzipien",
+  "wort": "Ethische"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "h1"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Inhalts­verzeichnis",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 298980,
+  "altLen": 1242153,
+  "neuLen": 1248403,
+  "alt": "h1>Ethische Prinzipien</h1>\n<div class=\"sub\">Sich an ethischen Prinzipien orientieren</div>\n<div class=\"dates\"><span class=\"\">TEIL 1</span></div></div></section><section class=\"page \" id=\"karte\" data-baustein=\"Landkarte\" data-lz=\"1|Ihr Weg ",
+  "neu": "nav data-lw-verzeichnis=\"inhalt\"><ul><li><a href=\"#lw-ethische-prinzipien\">Ethische Prinzipien</a></li><li><a href=\"#lw-ihr-weg-durch-die-lernsituation\">Ihr Weg durch die Lernsituation</a></li><li style=\"margin-left:2.4em\"><a href=\"#lw-so-i",
+  "umfeld": " class=\"over\">Arbeitsdossier&emsp;Lernsituation 2.08</div>\n<nav data-lw-verzeichnis=\"inhalt\"><ul><li><a href=\"#lw-ethische-prinzipien\">Ethische Prinzipien</a></li><li><a href=\"#lw-ihr-weg-durch-die-lernsituation\">Ihr Weg durch die Lernsituation</a></li><li style=\"margin-left:2.4em\"><a href=\"#lw-so-i"
+ },
+ "foto": "238-referenzen.inhaltsverzeichnis.W23.0.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 9011
+}

@@ -1,0 +1,80 @@
+{
+ "nr": 246,
+ "slug": "246-referenzen.index.stichwort.setzen.0",
+ "datei": "lzk210-lernende",
+ "id": "stichwort.setzen",
+ "reiter": "referenzen",
+ "gruppe": "index",
+ "label": "Eintrag markieren",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [
+  {
+   "titel": "Stichwort",
+   "knoepfe": [
+    "Abbrechen",
+    "Setzen"
+   ],
+   "felder": 1,
+   "text": "Stichwort Stichwort Abbrechen Setzen"
+  },
+  {
+   "titel": "Stichwort",
+   "knoepfe": [
+    "Abbrechen",
+    "Setzen"
+   ],
+   "felder": 1,
+   "text": "Stichwort Stichwort Abbrechen Setzen"
+  },
+  {
+   "titel": "Stichwort",
+   "knoepfe": [
+    "Abbrechen",
+    "Setzen"
+   ],
+   "felder": 1,
+   "text": "Stichwort Stichwort Abbrechen Setzen"
+  }
+ ],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Dialog bestätigt, aber keine Änderung",
+ "begruendung": "Stichwort / Stichwort / Stichwort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 22,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "Eintrag markieren",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "fotoDialog": "246-referenzen.index.stichwort.setzen.0-dialog.png",
+ "dialogBestaetigt": true,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "246-referenzen.index.stichwort.setzen.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 12183
+}

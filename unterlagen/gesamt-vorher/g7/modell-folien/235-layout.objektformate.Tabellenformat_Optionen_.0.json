@@ -1,0 +1,62 @@
+{
+ "nr": 235,
+ "slug": "235-layout.objektformate.Tabellenformat_Optionen_.0",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "layout",
+ "gruppe": "objektformate",
+ "label": "Tabellenformat (Optionen)",
+ "art": "Pfeil (Menü)",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "öffnet Menü (5 Einträge)",
+ "begruendung": "",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "",
+ "hoGrund": false,
+ "menue": [
+  [
+   "Neues Format aus Auswahl",
+   "Format anwenden",
+   "Format bearbeiten …",
+   "Format lösen",
+   "Abweichungen löschen"
+  ]
+ ],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "fals",
+  "neu": "tru",
+  "umfeld": "\"layout\" data-taste=\"P\" aria-haspopup=\"menu\" aria-expanded=\"true\">Layout</button><button type=\"button\" role=\"tab\" id=\"lw-bo"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7545
+}

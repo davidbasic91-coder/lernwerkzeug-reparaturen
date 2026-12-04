@@ -1,0 +1,63 @@
+{
+ "nr": 6,
+ "slug": "006-start.schrift.Schriftgrösse_in_Punkt_eintippen.0",
+ "datei": "zf-ls105",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "schrift",
+ "label": "Schriftgrösse in Punkt eintippen",
+ "art": "Zahlenfeld",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Dieser Text kommt vom Skript der Datei, nicht aus der HTML. Er lässt sich hier nicht ändern.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "A",
+ "unterart": "Oberfläche/Panel ändert sich",
+ "begruendung": "Dieser Text kommt vom Skript der Datei, nicht aus der HTML. Er lässt sich hier nicht ändern.",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "span",
+  "text": "Fachliche Zusammenfassung",
+  "wort": "Fachliche"
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "tipp": "",
+ "hoGrund": false,
+ "eingabe": {
+  "alt": "10",
+  "neu": "12"
+ },
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": true,
+ "standNachher": "Gespeichert",
+ "uiDiff": {
+  "alt": "0\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-klemmbrett\"></use></svg><span class=\"lw-bo-wort\">Einfügen</span></button><button type=\"button\" class=\"lw-bo-teil-pfeil lw-bo-teil-pfeil--g lw-w\"",
+  "neu": "-1\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-klemmbrett\"></use></svg><span class=\"lw-bo-wort\">Einfügen</span></button><button type=\"button\" class=\"lw-bo-teil-pfeil lw-bo-teil-pfeil--g lw-w",
+  "umfeld": "\" data-taste=\"V\" data-tipp=\"Einfügen\" data-rov=\"\" tabindex=\"-1\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-klemmbrett\"></use></svg><span class=\"lw-bo-wort\">Einfügen</span></button><button ty"
+ },
+ "jsDialoge": [],
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7715
+}

@@ -1,0 +1,54 @@
+{
+ "nr": 387,
+ "slug": "387-einfuegen.tabelle.m.Tabellenverzeichnis.2",
+ "datei": "modell-folien",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "tabelle",
+ "label": "Tabellenverzeichnis",
+ "art": "Menüeintrag",
+ "elter": "Tabelle (Optionen)",
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Die Datei hat keine Tabellenbeschriftungen (caption). «Tabellenbeschriftung» setzt eine.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "Meldung mit Grund",
+ "begruendung": "Die Datei hat keine Tabellenbeschriftungen (caption). «Tabellenbeschriftung» setzt eine.",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "p",
+  "text": "Modelllektion · Merkmal 9 nach Hilbert M",
+  "wort": "Merkmal"
+ },
+ "zielWahl": {
+  "q": 11,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "387-einfuegen.tabelle.m.Tabellenverzeichnis.2.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 6177
+}

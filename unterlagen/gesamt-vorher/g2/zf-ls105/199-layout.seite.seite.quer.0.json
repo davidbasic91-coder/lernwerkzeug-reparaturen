@@ -1,0 +1,59 @@
+{
+ "nr": 199,
+ "slug": "199-layout.seite.seite.quer.0",
+ "datei": "zf-ls105",
+ "id": "seite.quer",
+ "reiter": "layout",
+ "gruppe": "seite",
+ "label": "Ausrichtung",
+ "art": "Umschalter",
+ "elter": null,
+ "dialoge": [],
+ "toasts": [
+  {
+   "text": "Zuerst etwas auf der Seite anklicken.",
+   "art": "hinweis"
+  }
+ ],
+ "fehler": [],
+ "urteil": "B",
+ "unterart": "gesperrt mit Grund + Meldung",
+ "begruendung": "Zuerst etwas auf der Seite anklicken. | Zuerst etwas auf der Seite anklicken.",
+ "zielVersuche": [
+  "wort",
+  "absatz",
+  "liste",
+  "tabelle(nicht gewählt)",
+  "objekt(nicht gewählt)"
+ ],
+ "ziel": "liste",
+ "zielInfo": {
+  "tag": "li",
+  "text": "Worum es geht",
+  "wort": null
+ },
+ "zielWahl": {
+  "q": 12,
+  "tag": "main"
+ },
+ "_fc": 2,
+ "gesperrtVorher": true,
+ "grundAttr": "Zuerst etwas auf der Seite anklicken.",
+ "tipp": "Querformat und Hochformat umschalten · Zuerst etwas auf der Seite anklicken.",
+ "hoGrund": false,
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": false,
+ "domGeaendert": false,
+ "uiGeaendert": false,
+ "standNachher": "Gespeichert",
+ "jsDialoge": [],
+ "foto": "199-layout.seite.seite.quer.0.png",
+ "rueckgaengig": {
+  "klicks": 0,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 14701
+}

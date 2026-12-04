@@ -1,0 +1,41 @@
+/* ================= v5 Wissensseiten (theorie.py) ================= */
+/* Band: Marke und Verweis nie umbrechen */
+.band .tag,.band .ref{white-space:nowrap;flex:none}
+.band .ref{margin-left:auto}
+.band .ti{flex:1 1 auto;min-width:0}
+
+/* Nachschlagen: Mittelbraun statt Olivgrün (weisse Schrift 7,6:1) */
+#glossar .band,#glossar2 .band,#lit .band{background:#7d4b33}
+#nach .nachhead{background:linear-gradient(120deg,#f6ece3,#fbf6f1)}
+#nach .nachhead .over{color:#7d4b33}
+#nach .nachgrid a b,#nach .nachgrid a.alt b{background:#7d4b33}
+.lit a{color:#7d4b33;text-decoration:underline;overflow-wrap:anywhere}
+
+/* Kachelreihen: weniger Spalten bei 11 pt */
+.laws{grid-template-columns:repeat(6,1fr)}
+.laws>div{grid-column:span 2}
+.laws>div:nth-child(n+4){grid-column:span 3}
+.grid4{grid-template-columns:1fr 1fr}
+.kx{grid-template-columns:repeat(6,1fr)}
+.kx>div{grid-column:span 2}
+.kx>div:nth-child(n+4){grid-column:span 3}
+.six2{grid-template-columns:1fr 1fr}
+.six2>div:nth-child(even):after{content:none}
+.six2>div:nth-child(odd):after{content:"➜";position:absolute;right:-2.4mm;top:50%;transform:translateY(-50%);color:var(--o2);font-size:11pt;z-index:2;background:#fff;line-height:1}
+
+/* Melde-/Pflicht-Tabelle: Beschriftungsspalte breit genug für «Erwachsene» */
+.dm{grid-template-columns:28mm 1fr 1fr}
+.dm>div{padding:2mm 3mm}
+
+/* Chips «Beim Aufschreiben trennen»: weisse Schrift auf Orange */
+.chips.four-c span,.chips.four-c span .ic{color:#fff}
+
+/* Grafiken: dargestellte Breite so, dass Beschriftungen >= 9 pt, Aussagen >= 11 pt ergeben */
+.ringrow{grid-template-columns:80mm 1fr}
+.rings{width:80mm}
+.wheelrow{grid-template-columns:70mm 1fr}
+.wheel{width:70mm}
+.wrow{grid-template-columns:76mm 1fr}
+.waage{width:76mm}
+/* LS 2.05, entfernt: #t1w3a .thfoot{margin-top:1mm} */
+/* LS 2.05, entfernt: #t1w3a .thfoot{margin-top:0}#t1w3a .thsrc{margin-top:1.5mm} */

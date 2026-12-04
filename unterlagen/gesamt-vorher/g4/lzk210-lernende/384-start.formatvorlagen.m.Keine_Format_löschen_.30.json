@@ -1,0 +1,33 @@
+{
+ "nr": 384,
+ "slug": "384-start.formatvorlagen.m.Keine_Format_löschen_.30",
+ "datei": "lzk210-lernende",
+ "id": "",
+ "reiter": "start",
+ "gruppe": "formatvorlagen",
+ "label": "Keine (Format löschen)",
+ "art": "Menüeintrag",
+ "elter": "Zeichenvorlage",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Eintrag «Keine (Format löschen)» nicht an Stelle 30 (Menü ist zustandsabhängig)",
+ "begruendung": "",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 22,
+  "tag": "div"
+ },
+ "_fc": 2,
+ "foto": "384-start.formatvorlagen.m.Keine_Format_löschen_.30.png"
+}

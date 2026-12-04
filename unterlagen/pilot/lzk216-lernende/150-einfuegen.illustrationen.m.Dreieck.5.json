@@ -1,0 +1,62 @@
+{
+ "nr": 150,
+ "slug": "150-einfuegen.illustrationen.m.Dreieck.5",
+ "datei": "lzk216-lernende",
+ "id": "",
+ "reiter": "einfuegen",
+ "gruppe": "illustrationen",
+ "label": "Dreieck",
+ "art": "Menüeintrag",
+ "elter": "Formen (Optionen)",
+ "dialoge": [],
+ "toasts": [],
+ "fehler": [],
+ "urteil": "?",
+ "unterart": "Änderung erfolgt, Sollwirkung nicht automatisch prüfbar",
+ "begruendung": "\n<p><svg width=\"140\" height=\"120\" viewBox=\"0 0 140 120\" role=\"img\" aria-label=\"Dreieck\"><path d=\"M70 2 L138 118 L2 118 Z\" fill=\"none\" stroke=\"currentColor\" stro",
+ "elterZiel": "wort",
+ "zielVersuche": [
+  "wort"
+ ],
+ "ziel": "wort",
+ "zielInfo": {
+  "tag": "div",
+  "text": "Die ganze Kette auf einen Blick",
+  "wort": "ganze"
+ },
+ "zielWahl": {
+  "q": 21,
+  "tag": "div"
+ },
+ "_fc": 1,
+ "gesperrtVorher": false,
+ "grundAttr": "",
+ "menue": [],
+ "galerie": [],
+ "popups": 0,
+ "quelleGeaendert": true,
+ "domGeaendert": true,
+ "uiGeaendert": true,
+ "standNachher": "Ungespeicherte Änderungen",
+ "uiDiff": {
+  "alt": " disabled=\"\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen ",
+  "neu": "><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-tipp=\"Wiederholen (⌘⇧Z)\" aria-label=\"Wiederholen (⌘⇧Z)\" data-",
+  "umfeld": "kgängig (⌘Z)\" aria-label=\"Rückgängig (⌘Z)\" data-ho=\"zurueck\"><svg class=\"lw-sym\" aria-hidden=\"true\"><use href=\"#s-rueckgaengig\"></use></svg></button><button type=\"button\" class=\"lw-symbolknopf\" data-t"
+ },
+ "jsDialoge": [],
+ "diff": {
+  "ab": 6164,
+  "altLen": 0,
+  "neuLen": 184,
+  "alt": "",
+  "neu": "\n<p><svg width=\"140\" height=\"120\" viewBox=\"0 0 140 120\" role=\"img\" aria-label=\"Dreieck\"><path d=\"M70 2 L138 118 L2 118 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></p>",
+  "umfeld": "A4A4A;\"><div class=\"t\">Die ganze Kette auf einen Blick</div>\n<p><svg width=\"140\" height=\"120\" viewBox=\"0 0 140 120\" role=\"img\" aria-label=\"Dreieck\"><path d=\"M70 2 L138 118 L2 118 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></p><div class=\"s\">LS 2.16 · fünf Schritte, eine Weiche, ein"
+ },
+ "foto": "150-einfuegen.illustrationen.m.Dreieck.5.png",
+ "rueckgaengig": {
+  "klicks": 1,
+  "amAnfang": true,
+  "shaOk": true
+ },
+ "ms": 7635
+}

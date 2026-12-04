@@ -1,0 +1,16 @@
+18:57:43 ls208 4 Knöpfe in der Auswahl, 4 zu messen
+18:58:46 ls208  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (9s)
+18:58:54 ls208  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (8.9s)
+18:59:00 ls208 Dateiprüfung zw-11: sha = Original
+18:59:09 ls208  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (8.9s)
+18:59:17 ls208  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (7.6s)
+18:59:21 ls208 Dateiprüfung zw-18: sha = Original
+18:59:34 ls208 Dateiprüfung ende: sha = Original, nach Neuladen sha = Original
+18:59:34 ls208-loesungen 4 Knöpfe in der Auswahl, 4 zu messen
+19:00:20 ls208-loesungen  10 A text.fett «Fett» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:28 ls208-loesungen  11 A text.kursiv «Kursiv» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:34 ls208-loesungen Dateiprüfung zw-11: sha = Original
+19:00:42 ls208-loesungen  12 A text.unterstrichen «Unterstrichen» [wort] Quelle geändert, Sollwirkung geprüft (8.4s)
+19:00:49 ls208-loesungen  18 C fuellung.setzen «Füllfarbe» [wort] keine Wirkung ohne Meldung (7.1s)
+19:00:53 ls208-loesungen Dateiprüfung zw-18: sha = Original
+19:01:06 ls208-loesungen Dateiprüfung ende: sha = Original, nach Neuladen sha = Original
