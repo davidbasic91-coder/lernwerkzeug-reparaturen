@@ -350,7 +350,8 @@
     function los(r) {
       if (!r) return false;
       var v = vl.filter(function (x) { return String(x.q) === String(r.vorlage) || x.name === r.vorlage; })[0] || vl[0];
-      var e = E.seiteNeu(O().analyse(), v.q, nach, { titel: r.titel, zone: r.zone || null }); if (R.istFehler(e)) return schreibe('Neue Seite', e);
+      var vs = lp && lp.seiten.filter(function (s) { return s.q === v.q; })[0];   // Vorlage ohne Zonenleiste (Titelseite): keine Zone setzen, statt Fehler
+      var e = E.seiteNeu(O().analyse(), v.q, nach, { titel: r.titel, zone: vs && !vs.thumbs ? null : (r.zone || null) }); if (R.istFehler(e)) return schreibe('Neue Seite', e);
       return O().aendere('Neue Seite (' + v.name + ')', e.src, { umbruch: true });
     }
     if (arg && typeof arg === 'object') return los(arg);
