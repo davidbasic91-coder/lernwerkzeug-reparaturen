@@ -1,0 +1,131 @@
+{
+ "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/modell.html",
+ "shaOriginal": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+ "start": "2026-12-04T13:09:35.866Z",
+ "tests": {
+  "T1a Seitenleiste: «Kap. 1» bearbeitbar (setzt die Auswahl für T1b)": {
+   "ok": true,
+   "info": {
+    "ok": true,
+    "ce": "Kap. 1",
+    "toasts": []
+   }
+  },
+  "T1b Seitenleiste: danach ist «Kap. 2» bearbeitbar (nicht die alte Auswahl)": {
+   "ok": true,
+   "info": {
+    "ok": true,
+    "ce": "Kap. 2",
+    "toasts": []
+   }
+  },
+  "T2 Fusszeile: «Inhalt» wird bearbeitet, nicht «Start»": {
+   "ok": true,
+   "info": {
+    "ok": true,
+    "ce": "Inhalt",
+    "toasts": []
+   }
+  },
+  "T1/T2 ohne Änderung der Quelle": {
+   "ok": true,
+   "info": {}
+  },
+  "B1 Download A: sha ≠ Original, nur «Kap» -> «Abschn» in der Zeichenkette": {
+   "ok": true,
+   "info": {
+    "ab": 86218,
+    "alt": "Kap",
+    "neu": "Abschn",
+    "umfeld": "');\n  const RAIL = ['Start', 'Kap. 1', 'Abschn. 2', 'Kap. 3', 'Kap. 4', 'Kap. 5'"
+   }
+  },
+  "B2 Rückgängig (Knopf): Download B sha = Original": {
+   "ok": true,
+   "info": {
+    "rueckgaengig": {
+     "klicks": 1,
+     "knopfGesperrt": false,
+     "quelleGleichZiel": true
+    },
+    "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18"
+   }
+  },
+  "B3 Wiederholen (Knopf): Download C sha = Download A": {
+   "ok": true,
+   "info": {
+    "wiederholen": {
+     "klicks": 1,
+     "knopfGesperrt": false,
+     "quelleGleichZiel": true
+    },
+    "sha": "be0358328aff931be9d5ed13220397c2de4c1b345bfaf41deffcb02bdc2dd373"
+   }
+  },
+  "B4 neu geöffnet: «Abschn. 2» in jeder Seitenleiste sichtbar, Quelle = Download A": {
+   "ok": true,
+   "info": {
+    "abschn2": 26,
+    "kap2": 0,
+    "seitenleisten": 26
+   }
+  }
+ },
+ "beleg": {
+  "doppelklick": {
+   "ok": true,
+   "ce": "Kap. 2",
+   "toasts": []
+  },
+  "markiert": "KAP",
+  "toastsNachEsc": [
+   "Geändert: Das Skript der Datei erzeugt den neuen Text."
+  ],
+  "quelleGeaendert": true,
+  "rail": "const RAIL = ['Start', 'Kap. 1', 'Abschn. 2', 'Kap. 3', 'Kap. 4', 'Kap. 5', 'Kap. 6', 'Kap. 7', 'Kap. 8', 'Kap. 9', 'Kap. 10']",
+  "downloadA": {
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/ms8/test-final/dl/A-geaendert/modell.html",
+   "sha": "be0358328aff931be9d5ed13220397c2de4c1b345bfaf41deffcb02bdc2dd373",
+   "ungleichOriginal": true,
+   "unterschied": {
+    "ab": 86218,
+    "alt": "Kap",
+    "neu": "Abschn",
+    "umfeld": "');\n  const RAIL = ['Start', 'Kap. 1', 'Abschn. 2', 'Kap. 3', 'Kap. 4', 'Kap. 5'"
+   }
+  },
+  "rueckgaengig": {
+   "klicks": 1,
+   "knopfGesperrt": false,
+   "quelleGleichZiel": true
+  },
+  "downloadB": {
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/ms8/test-final/dl/B-rueckgaengig/modell.html",
+   "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+   "gleichOriginal": true
+  },
+  "wiederholen": {
+   "klicks": 1,
+   "knopfGesperrt": false,
+   "quelleGleichZiel": true
+  },
+  "downloadC": {
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/ms8/test-final/dl/C-wiederholt/modell.html",
+   "sha": "be0358328aff931be9d5ed13220397c2de4c1b345bfaf41deffcb02bdc2dd373",
+   "gleichA": true
+  },
+  "bibliothek": [
+   "Modelllektion Transparente Leistungserwartungen"
+  ],
+  "wiederGeoeffnet": true,
+  "sichtbar": {
+   "abschn2": 26,
+   "kap2": 0,
+   "seitenleisten": 26
+  },
+  "quelleNachOeffnenGleichA": true
+ },
+ "ende": "2026-12-04T13:10:46.866Z",
+ "konsolenFehler": 0,
+ "fehlerZahl": 0
+}

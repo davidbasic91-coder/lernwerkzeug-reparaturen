@@ -439,6 +439,24 @@
     function auswahlAmPunkt(r, x, y) {
       try { var l = r.getClientRects(); if (!l.length) return true; for (var i = 0; i < l.length; i++) if (x >= l[i].left - 3 && x <= l[i].right + 3 && y >= l[i].top - 3 && y <= l[i].bottom + 3) return true; return false; } catch (e) { return true; }
     }
+    /* mac-modell-skript (auf nacht-ls107b: nach auswahlAmPunkt): Das Wort des Doppelklicks gilt nur, wenn es unter dem Mauszeiger liegt. In einem Link wählt der Browser beim Doppelklick kein
+       neues Wort; dann stand noch die Auswahl der letzten Bearbeitung da, und das Werkzeug nahm deren Knoten (gemessen modell.html, Seitenleiste:
+       Doppelklick auf «Kap. 3» nach «Kap. 2» -> Meldung «kommt vom Skript», oder stumm). Geht das Wort über zwei Textknoten
+       (z. B. <b>Start</b><span>Inhalt</span> ohne Leerraum), gilt nur das Stück im Knoten unter dem Zeiger (gemessen: sonst wurde «Start» bearbeitet). */
+    function wortAmPunkt(wort, x, y) {
+      if (!wort || !D.caretRangeFromPoint) return wort;
+      var c = null; try { c = D.caretRangeFromPoint(x, y); } catch (e) { return wort; }
+      if (!c || !c.startContainer || c.startContainer.nodeType !== 3) return wort;
+      var t = c.startContainer, r;
+      try {
+        if (!wort.intersectsNode(t)) return null;   // alte Auswahl an anderer Stelle: zählt nicht
+        if (wort.startContainer === t && wort.endContainer === t) return wort;
+        r = D.createRange();
+        r.setStart(t, wort.startContainer === t ? wort.startOffset : 0);
+        r.setEnd(t, wort.endContainer === t ? wort.endOffset : t.data.length);
+      } catch (e2) { return wort; }
+      return r.collapsed ? null : r;
+    }
     function klickKnoten(w) {
       var r = w && w.wort && w.wort.startContainer && w.wort.startContainer.nodeType === 3 ? w.wort : (punkt && D.caretRangeFromPoint ? D.caretRangeFromPoint(punkt.x, punkt.y) : null);
       return r && r.startContainer.nodeType === 3 ? r.startContainer : textAmPunkt();
@@ -817,6 +835,7 @@
       gewaehlt = n; punkt = { x: e.clientX, y: e.clientY };
       var wort = null;
       try { var sl = W.getSelection(); if (sl.rangeCount && !sl.isCollapsed) { var r0 = sl.getRangeAt(0); if (n.contains(r0.startContainer) && n.contains(r0.endContainer) && auswahlAmPunkt(r0, e.clientX, e.clientY)) wort = r0.cloneRange(); } } catch (x) { /* ohne Wort */ }   // nacht-ls107b: nur eine Auswahl unter dem Mauszeiger (bei Knöpfen mit user-select:none blieb die alte Auswahl eines anderen Textes stehen)
+      wort = wortAmPunkt(wort, e.clientX, e.clientY);   // mac-modell-skript: Wort über zwei Knoten -> nur das Stück im Knoten unter dem Zeiger
       tastenWeg(warteEnde(), true);
       var svgK = svgKnoten(e.target); if (svgK && herkunft.get(svgK)) svgK = null;   // nacht-artb: Text in einer SVG-Grafik, den das Skript erzeugt hat
       if (!svgK) warte = { q: qVon(n), wort: wort, tasten: [], zu: false, weg: 0, zeit: setTimeout(function () { var w = warte; warte = null; tastenWeg(w, true); }, 3000) };   // lehnt das Werkzeug ab, kommt kein Start: nach 3 s nichts mehr aufhalten
