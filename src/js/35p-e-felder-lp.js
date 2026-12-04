@@ -305,7 +305,7 @@
   B.def('felder.zeigen', function () { return true; }, function (arg) {
     if (arg && arg.beschriftungen) return schreibe('Feldbeschriftungen', E.beschriftungen(O().analyse(), arg.beschriftungen));
     var a = O().analyse(), l = E.felder(a), werte = {}, dlg;
-    var tab = el('table', { class: 'lw-tabelle lw-pe-felder' }, [el('tr', {}, ['Seite', 'Art', 'Name', 'Beschriftung', ''].map(function (t) { return el('th', { text: t }); }))].concat(l.map(function (f) {
+    var tab = el('table', { class: 'lw-pe-felder' }, [el('tr', {}, ['Seite', 'Art', 'Name', 'Beschriftung', ''].map(function (t) { return el('th', { text: t }); }))].concat(l.map(function (f) {
       return el('tr', {}, [el('td', { text: f.seite ? String(f.seite) : '–' }), el('td', { text: f.art + (f.optionen ? ' (' + f.optionen.length + ')' : '') }), el('td', { text: f.name }),
         el('td', {}, [eingabe(f.beschriftung, 'Beschriftung von ' + (f.name || f.art), function (v) { werte[f.q] = v; })]),
         el('td', {}, [ui.knopf('Zeigen', 'ghost', function () { O().waehle(f.q); dlg.schliessen(); })])]);
@@ -313,7 +313,7 @@
     var neu = el('div', { class: 'lw-pe-felder-neu' }, [['text', 'Textfeld'], ['mehrzeilig', 'Mehrzeilig'], ['ankreuz', 'Ankreuzfeld'], ['radio', 'Optionsfeld'], ['auswahl', 'Klappliste'], ['liste', 'Auswahlliste']].map(function (x) {
       return ui.knopf(x[1], 'ghost', function () { dlg.schliessen(); B.fuehre('felder.einfuegen.' + x[0]); });
     }).concat([ui.knopf('PDF mit Feldern …', 'ghost', function () { dlg.schliessen(); if (LW.fuehreAus) LW.fuehreAus('ho.pdf-felder'); })]));
-    dlg = ui.dialog({ titel: 'Formularfelder (' + l.length + ')', breite: 760, eingabe: true, inhalt: el('div', {}, [l.length ? tab : el('p', { text: 'Die Datei hat noch keine Formularfelder.' }), el('h4', { text: 'Feld einfügen (an der Schreibmarke)' }), neu]),
+    dlg = ui.dialog({ titel: 'Formularfelder (' + l.length + ')', breite: 760, eingabe: true, inhalt: el('div', {}, [el('h4', { text: 'Feld einfügen (an der Schreibmarke)' }), neu, el('h4', { text: 'Felder der Datei' }), l.length ? tab : el('p', { text: 'Die Datei hat noch keine Formularfelder.' })]),
       knoepfe: [{ text: 'Schliessen', art: 'ghost' }, { text: 'Beschriftungen übernehmen', art: 'haupt', aktion: function () { if (!Object.keys(werte).length) return true; return schreibe('Feldbeschriftungen', E.beschriftungen(O().analyse(), werte)); } }] });
     return true;
   });
