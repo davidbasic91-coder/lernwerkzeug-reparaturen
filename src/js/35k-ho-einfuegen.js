@@ -141,16 +141,53 @@
     var titel = 'Einfügen: ' + (ARTEN.filter(function (x) { return x.art === art; })[0] || {}).titel;
     O().aendere(titel, r.src, { waehle: r.stelle, umbruch: true });
   }
+  /* nacht-cknoepfe: «Bilder» (Band, Panel) öffnet einen sichtbaren Dialog statt nur den Dateidialog des Geräts: Bilddatei wählen (sichtbares Dateifeld),
+     per Ziehen oder aus der Zwischenablage, Vorschau, Alternativtext, Ort. Ohne gewähltes Element kommt das Bild ans Ende der letzten Seite. */
+  var BILD_MAX = 8 * 1024 * 1024, BILD_ART = /^image\/(png|jpeg|gif|webp|svg\+xml)$/;
+  K.bildOrt = function (a, q, wo) {   // -> { q, wo } oder null; ohne Wahl: Ende der letzten Seite, sonst Ende des body
+    if (q) return { q: q, wo: wo };
+    var R = LW.hoBand && LW.hoBand.rein, s = R && R.seiten ? R.seiten(a) : [];
+    if (s.length) return { q: s[s.length - 1], wo: 'ende' };
+    for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'body') return { q: i + 1, wo: 'ende' };
+    return null;
+  };
+  K.bildEinsetzen = function (src, alt, wo, klasse) {   // schreibt; true, wenn die Quelle geändert wurde
+    var a = O().analyse(), w = O().wahl(), o = K.bildOrt(a, w && w.q, wo);
+    if (!o) { ui.toast('In dieser Datei gibt es keine Stelle für ein Bild.', 'hinweis'); return false; }
+    var r = K.setze(a, o.q, K.html('img', { klasse: klasse, src: src, alt: alt }), o.wo);
+    if (r.fehler) { ui.toast(r.fehler === 'rohtext' ? 'In diesem Element (Skript, Stil, Textfeld, Auswahl) steht kein HTML. Wähle «vor» oder «nach dem Element».' : r.fehler === 'auswahl' ? 'Neben einer Option einer Auswahlliste stehen nur weitere Optionen.' : O().fehlerText(r), 'hinweis'); return false; }
+    return O().aendere('Einfügen: Bild', r.src, { waehle: r.stelle, umbruch: true });
+  };
   function bild(wo, klasse) {
-    var e = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/gif,image/webp,image/svg+xml' });
-    e.addEventListener('change', function () {
-      var f = e.files && e.files[0]; if (!f) return;
-      if (f.size > 8 * 1024 * 1024) { ui.toast('Das Bild ist zu gross (über 8 MB).', 'hinweis'); return; }
+    var a0 = O().analyse(), w0 = O().wahl(), hatWahl = !!(w0 && w0.q), gewaehlt = null;
+    var datei = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/gif,image/webp,image/svg+xml', 'data-ho': 'bild-datei', 'aria-label': 'Bilddatei wählen' });
+    var alt = el('input', { type: 'text', 'aria-label': 'Alternativtext', autocomplete: 'off', placeholder: 'Beschreibung für Screenreader' });
+    var ort = el('select', { 'aria-label': 'Ort' }, (hatWahl ? [['nach', 'nach dem gewählten Element'], ['vor', 'vor dem gewählten Element'], ['anfang', 'am Anfang darin'], ['ende', 'am Ende darin']] : [['ende', 'am Ende der letzten Seite']]).map(function (x) { return el('option', { value: x[0], text: x[1] }); }));
+    if (hatWahl) ort.value = wo || 'nach';
+    var vorschau = el('img', { alt: '', style: 'max-width:100%;max-height:180px;display:none;margin-top:8px' });
+    var meldung = el('p', { class: 'lw-text-leise', role: 'status', text: 'Wähle eine Bilddatei (PNG, JPEG, GIF, WebP oder SVG, bis 8 MB), ziehe sie hierher oder füge ein kopiertes Bild ein (⌘V).' });
+    var zone = el('div', { class: 'lw-ho-bildzone', 'data-ho': 'bild-zone', style: 'border:2px dashed currentColor;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px' }, [datei, vorschau]);
+    function nimm(f) {
+      if (!f) return;
+      if (!BILD_ART.test(f.type || '')) { meldung.textContent = 'Diese Datei ist kein Bild, das hier geht (PNG, JPEG, GIF, WebP, SVG).'; return; }
+      if (f.size > BILD_MAX) { meldung.textContent = 'Das Bild ist zu gross (über 8 MB).'; return; }
       var r = new FileReader();
-      r.onload = function () { einfuegen('img', wo, klasse, { src: String(r.result), alt: f.name.replace(/\.[^.]*$/, '') }); };
+      r.onload = function () { gewaehlt = { src: String(r.result), name: f.name || 'Bild' }; vorschau.src = gewaehlt.src; vorschau.style.display = 'block'; if (!alt.value) alt.value = gewaehlt.name.replace(/\.[^.]*$/, ''); meldung.textContent = '«' + gewaehlt.name + '» ist bereit (' + Math.max(1, Math.round(f.size / 1024)) + ' KB).'; };
+      r.onerror = function () { meldung.textContent = 'Die Datei liess sich nicht lesen.'; };
       r.readAsDataURL(f);
-    });
-    e.click();
+    }
+    datei.addEventListener('change', function () { nimm(datei.files && datei.files[0]); });
+    zone.addEventListener('dragover', function (e) { e.preventDefault(); });
+    zone.addEventListener('drop', function (e) { e.preventDefault(); nimm(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
+    function einfuegenAus(e) { var l = (e.clipboardData && e.clipboardData.files) || []; if (l.length) { e.preventDefault(); nimm(l[0]); } }
+    zone.addEventListener('paste', einfuegenAus);
+    var feld = el('div', { class: 'lw-feldgruppe' }, [meldung, zone, el('label', null, ['Alternativtext ', alt]), el('label', null, ['Ort ', ort])]);
+    feld.addEventListener('paste', einfuegenAus);
+    ui.dialog({ titel: 'Bild einfügen', breite: 520, inhalt: feld, knoepfe: [{ text: 'Abbrechen', art: 'ghost' }, { text: 'Bild einfügen', art: 'haupt', aktion: function () {
+      if (!gewaehlt) { meldung.textContent = 'Bitte zuerst eine Bilddatei wählen.'; return false; }
+      return K.bildEinsetzen(gewaehlt.src, alt.value.trim() || gewaehlt.name.replace(/\.[^.]*$/, ''), ort.value, klasse) ? true : false;
+    } }] });
+    setTimeout(function () { datei.focus(); }, 50);
   }
   function ausZwischenablage(wo) {
     var feld = el('textarea', { class: 'lw-ho-code', rows: '8', spellcheck: 'false', 'aria-label': 'HTML zum Einfügen' });

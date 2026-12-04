@@ -181,7 +181,7 @@
     var W = X.W, D = X.D, MM = 96 / 25.4, PT = 96 / 72, LIN = 18, FANG = 6;
     var Z = { hl: {}, hlZeigen: true, gesperrt: false, raster: 10, rasterAn: false, fang: false, grund: 12, grundAn: false, lineal: false, marken: false, wellen: false, wahl: 0 };
     var host = null, sr = null, ebSeiten = null, ebMarken = null, ebLineal = null, cO = null, cL = null, plan = 0, planM = 0, planW = 0, planS = 0, letzteSicht = -1;
-    var zug = null, maus = { bis: 0, alt: false }, wNr = 0, wEinheiten = [], wFunde = [], wBlatt = null;
+    var zug = null, maus = { bis: 0, alt: false }, wNr = 0, wEinheiten = [], wFunde = [], wBlatt = null, sBlatt = null;  // nacht-cknoepfe: sBlatt = Treffer von «Suchen»
     function jetzt() { return Date.now(); }
     function neu(tag, cls, st) { var e = D.createElement(tag); if (cls) e.className = cls; if (st) e.setAttribute('style', st); return e; }
     function leere(e) { while (e && e.firstChild) e.removeChild(e.firstChild); }
@@ -370,6 +370,27 @@
       if (!wBlatt && W.CSSStyleSheet) { try { wBlatt = new W.CSSStyleSheet(); wBlatt.replaceSync('::highlight(lw-wellen-ho){text-decoration:underline wavy #d32f2f;text-decoration-skip-ink:none}'); D.adoptedStyleSheets = D.adoptedStyleSheets.concat([wBlatt]); } catch (e) { wBlatt = null; } }
       if (wFunde.length) W.CSS.highlights.set('lw-wellen-ho', h); else W.CSS.highlights.delete('lw-wellen-ho');
     }
+    /* nacht-cknoepfe: Treffer von «Suchen und ersetzen»: je Treffer [q, i, o0, o1]; i = Nr. des Textknotens im Element q (wie bei «wort»), o0/o1 = Zeichen im Knotentext.
+       Alle Treffer gelb, der aktive orange und im Bild. Nur Ansicht (CSS Custom Highlight), nichts in der Datei. */
+    function sucheZeigen(m) {
+      if (!hlApi()) return;
+      W.CSS.highlights.delete('lw-suche-ho'); W.CSS.highlights.delete('lw-suche-aktiv-ho');
+      var l = Array.isArray(m.treffer) ? m.treffer : [];
+      if (!l.length) return;
+      if (!sBlatt && W.CSSStyleSheet) { try { sBlatt = new W.CSSStyleSheet(); sBlatt.replaceSync('::highlight(lw-suche-ho){background-color:#ffe066;color:#000}::highlight(lw-suche-aktiv-ho){background-color:#ff9f1c;color:#000}'); D.adoptedStyleSheets = D.adoptedStyleSheets.concat([sBlatt]); } catch (e) { sBlatt = null; } }
+      var alle = new W.Highlight(), aktiv = new W.Highlight(), ersterAktiv = null, cache = {};
+      for (var k = 0; k < l.length && k < 2000; k++) {
+        var t = l[k], q = t[0], el = cache[q];
+        if (el === undefined) { var ns = X.alle(q); el = cache[q] = ns.length === 1 ? { n: ns[0], tx: X.texte(ns[0], []) } : null; }
+        if (!el) continue;
+        var tn = el.tx[t[1]]; if (!tn || t[2] < 0 || t[3] > tn.data.length || t[3] <= t[2]) continue;
+        var r = D.createRange(); try { r.setStart(tn, t[2]); r.setEnd(tn, t[3]); } catch (e2) { continue; }
+        if (m.aktiv === k) { aktiv.add(r); ersterAktiv = r; } else alle.add(r);
+      }
+      if (alle.size) W.CSS.highlights.set('lw-suche-ho', alle);
+      if (aktiv.size) W.CSS.highlights.set('lw-suche-aktiv-ho', aktiv);
+      if (ersterAktiv && m.rolle) { var rc = ersterAktiv.getBoundingClientRect(); if (rc.top < 40 || rc.bottom > W.innerHeight - 40) { var pe = ersterAktiv.startContainer.parentNode; if (pe && pe.scrollIntoView) pe.scrollIntoView({ block: 'center' }); } }
+    }
     function fundBei(x, y) {
       for (var i = 0; i < wFunde.length; i++) { var rs; try { rs = wFunde[i].r.getClientRects(); } catch (e) { continue; } for (var j = 0; j < rs.length; j++) if (x >= rs[j].left - 1 && x <= rs[j].right + 1 && y >= rs[j].top - 1 && y <= rs[j].bottom + 1) return wFunde[i]; }
       return null;
@@ -499,6 +520,7 @@
           plane();
           if (letzteSicht < 0) meldeSicht();
         } else if (m.was === 'funde') wellenFunde(m);
+        else if (m.was === 'suche') sucheZeigen(m);   // nacht-cknoepfe
         else if (m.was === 'neu-pruefen') planeWellen(0);
         else if (m.was === 'sicht') { letzteSicht = -1; meldeSicht(); }
         else if (m.was === 'zeige') {   // Navigation: zugeklappte <details> um das Ziel öffnen (nur Ansicht, nicht die Quelle), dann hinrollen

@@ -128,12 +128,38 @@
     if (k !== Z.schluessel || Z.aktiv >= Z.liste.length) Z.aktiv = -1;
     Z.schluessel = k;
   }
-  function zeichne() { if (LW.hoPanel && LW.hoPanel.abschnitt) LW.hoPanel.abschnitt('suchen', abschnitt, true); }
+  /* nacht-cknoepfe: Treffer im Text der Ansicht markieren (gelb, aktiver orange): je Treffer [q, i, o0, o1] im Knotentext, über die Anzeige-Botschaft an den Rahmen (35p-g).
+     Reine Hilfe für Tests: F.markierung(a, liste, muster, o) -> [[q, i, o0, o1], ...] und Index des aktiven in dieser Liste. */
+  F.markierung = function (a, liste, muster, o, aktiv) {
+    var re = regel(muster, o || {}), aus = [], akt = -1, proKnoten = {};
+    liste.forEach(function (h, idx) {
+      if (h.art !== 'text' || !h.q) return;
+      var tk = Q().textknoten(a, h.q), i;
+      for (i = 0; i < tk.length; i++) if (tk[i].s != null && tk[i].s <= h.s && h.s < tk[i].e) break;
+      if (i >= tk.length) return;
+      var k = h.q + ':' + i; (proKnoten[k] = proKnoten[k] || { q: h.q, i: i, wert: tk[i].wert, hits: [] }).hits.push({ idx: idx, h: h });
+    });
+    Object.keys(proKnoten).forEach(function (k) {
+      var x = proKnoten[k], tr = treffer(x.wert, re, o || {});
+      if (tr.length !== x.hits.length) return;
+      x.hits.forEach(function (e, j) { if (e.h.skript) return; if (e.idx === aktiv) akt = aus.length; aus.push([x.q, x.i, tr[j][0], tr[j][1]]); });
+    });
+    return { liste: aus, aktiv: akt };
+  };
+  function markiere(rolle) {
+    var l = [], akt = -1;
+    try {
+      if (Z.offen && Z.liste && Z.liste.length && Z.a) { var m = F.markierung(Z.a, Z.liste.slice(0, 2000), Z.muster, Z, Z.aktiv); l = m.liste; akt = m.aktiv; }
+    } catch (e) { l = []; }
+    if (O() && O().offen && O().offen() && O().sende) O().sende({ art: 'anzeige', was: 'suche', treffer: l, aktiv: akt, rolle: !!rolle });
+  }
+  F.markiere = markiere;
+  function zeichne(rolle) { if (LW.hoPanel && LW.hoPanel.abschnitt) LW.hoPanel.abschnitt('suchen', abschnitt, true); markiere(rolle); }
   function geheZu(i) {
     var h = Z.liste[i]; if (!h) return;
     Z.aktiv = i;
     if (h.q) O().waehle(h.q, true);
-    zeichne();
+    zeichne(true);
   }
   function ersetzen(alle) {
     var a = O().analyse();
@@ -198,7 +224,8 @@
     if (vor) x.kopf.insertBefore(k, vor); else x.kopf.appendChild(k);
     zeichne();
   });
-  LW.an('ho-quelle', function () { if (Z.offen && Z.liste) Z.a = null; });
+  LW.an('ho-quelle', function () { if (Z.offen && Z.liste) { Z.a = null; setTimeout(function () { if (Z.offen && Z.muster) { suche(); markiere(false); } }, 200); } });
+  LW.an('ho-bereit', function () { if (Z.offen && Z.muster) { suche(); markiere(false); } });   // nacht-cknoepfe: nach dem Neuaufbau der Ansicht
   document.addEventListener('keydown', function (e) {
     if (!O() || !O().offen() || !(e.metaKey || e.ctrlKey) || e.altKey || String(e.key).toLowerCase() !== 'f') return;
     if (ui.dialogOffen && ui.dialogOffen()) return;
