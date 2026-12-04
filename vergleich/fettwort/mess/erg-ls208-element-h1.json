@@ -1,0 +1,79 @@
+{
+ "dn": "ls208",
+ "fall": "element",
+ "arg": "h1",
+ "shaOrig": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+ "ziel": {
+  "x": 439.5625,
+  "y": 391.046875,
+  "innerW": 1508,
+  "sy": 575,
+  "e": "H1."
+ },
+ "vorKlick": {
+  "sy": 575,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": null,
+  "ansicht": "cover,karte,toc,k1,k1b,k1c",
+  "aktiv": "Start,Start,Start,Start,Start,Start,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Vertiefung,Vertiefung,Vertiefung,Nachschlagen,Nachschlagen,Nachschlagen,Nachschlagen"
+ },
+ "nachKlick": {
+  "sy": 575,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": "Ethische Prinzipien",
+  "ansicht": "cover,karte,toc,k1,k1b,k1c",
+  "aktiv": "Start,Start,Start,Start,Start,Start,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Vertiefung,Vertiefung,Vertiefung,Nachschlagen,Nachschlagen,Nachschlagen,Nachschlagen"
+ },
+ "wahl": {
+  "q": 12,
+  "tag": "h1",
+  "text": "Ethische Prinzipien"
+ },
+ "toastsVor": [
+  "HTML-Original geöffnet: ls208.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+ ],
+ "toasts": [
+  "HTML-Original geöffnet: ls208.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+ ],
+ "stand": {
+  "sy": 0,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": null,
+  "ansicht": "cover,karte,toc,k1,k1b,k1c",
+  "aktiv": "Start,Start,Start,Start,Start,Start,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1"
+ },
+ "geaendert": true,
+ "diff": {
+  "byteAlt": 1553210,
+  "byteNeu": 1553217,
+  "alt": "Ethische",
+  "neu": "<b>Ethische</b>",
+  "neuLaenge": 15,
+  "anzahlB": 1
+ },
+ "shaDl": "84a17ff4904da44a3f73d0f13fe73c7925e2f31186d01221aded22f1ca6f78cb",
+ "dl": "/tmp/claude-0/s/114070685768/scratchpad/arbeit/fettwort/dl/ls208-element-h1/nach/ls208.html",
+ "dlGeoeffnet": {
+  "anzahlB": 447,
+  "beispiele": [
+   "Ethische",
+   "BKU1 | LS 2.08:",
+   "HK a1:",
+   "Lernsituation",
+   "Wegweiser",
+   "Wissen",
+   "Auftrag",
+   "erklären."
+  ]
+ },
+ "klicksZurueck": 1,
+ "shaZurueck": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+ "rueckGleichOriginal": true,
+ "konsole": []
+}

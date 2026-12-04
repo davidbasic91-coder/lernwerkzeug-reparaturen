@@ -1,0 +1,79 @@
+{
+ "dn": "ls105",
+ "fall": "zwischen",
+ "arg": "|",
+ "shaOrig": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "ziel": {
+  "x": 432.6875,
+  "y": 390.984375,
+  "innerW": 1508,
+  "sy": 850,
+  "knoten": "BKU1 | LS 1.05:"
+ },
+ "vorKlick": {
+  "sy": 850,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": null,
+  "ansicht": "cover,karte,karte2,toc,tocb,k1",
+  "aktiv": "Start,Start,Start,Start,Start,Start,Start,Start,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Vertiefung,Vertiefung,Vertiefung,Nachschlagen,Nachschlagen,Nachschlagen,Nachschlagen,Nachschlagen"
+ },
+ "nachKlick": {
+  "sy": 850,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": "BKU1 | LS 1.05:",
+  "ansicht": "cover,karte,karte2,toc,tocb,k1",
+  "aktiv": "Start,Start,Start,Start,Start,Start,Start,Start,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Vertiefung,Vertiefung,Vertiefung,Nachschlagen,Nachschlagen,Nachschlagen,Nachschlagen,Nachschlagen"
+ },
+ "wahl": {
+  "q": 31,
+  "tag": "b",
+  "text": "BKU1 | LS 1.05:"
+ },
+ "toastsVor": [
+  "HTML-Original geöffnet: ls105.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+ ],
+ "toasts": [
+  "Die Schreibmarke steht zwischen Wörtern, nicht in einem Wort. Ein Wort anklicken (oder Text markieren, oder das ganze Element wählen); ein Format «für das nächste Getippte» kennt das Werkzeug nicht."
+ ],
+ "stand": {
+  "sy": 850,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": "BKU1 | LS 1.05:",
+  "ansicht": "cover,karte,karte2,toc,tocb,k1",
+  "aktiv": "Start,Start,Start,Start,Start,Start,Start,Start,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Vertiefung,Vertiefung,Vertiefung,Nachschlagen,Nachschlagen,Nachschlagen,Nachschlagen,Nachschlagen"
+ },
+ "geaendert": false,
+ "diff": {
+  "byteAlt": 5182637,
+  "byteNeu": 5182637,
+  "alt": "",
+  "neu": "",
+  "neuLaenge": 0,
+  "anzahlB": 0
+ },
+ "shaDl": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "dl": "/tmp/claude-0/s/114070685768/scratchpad/arbeit/fettwort/dl/ls105-zwischen-_/nach/ls105.html",
+ "dlGeoeffnet": {
+  "anzahlB": 1545,
+  "beispiele": [
+   "BKU1 | LS 1.05:",
+   "HK c2:",
+   "Lernsituation",
+   "Wegweiser",
+   "Wissen",
+   "Auftrag",
+   "wählen",
+   "begründen"
+  ]
+ },
+ "klicksZurueck": 0,
+ "shaZurueck": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "rueckGleichOriginal": true,
+ "konsole": []
+}

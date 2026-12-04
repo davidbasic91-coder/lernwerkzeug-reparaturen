@@ -1,0 +1,81 @@
+{
+ "dn": "lernbegleiter-ls107",
+ "fall": "wort",
+ "arg": "Verstehen",
+ "shaOrig": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "ziel": {
+  "x": 877.0625,
+  "y": 21.5,
+  "innerW": 1508,
+  "sy": 0,
+  "wort": "Verstehen",
+  "elem": "a[#verstehen]",
+  "knoten": "Verstehen"
+ },
+ "vorKlick": {
+  "sy": 0,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": null,
+  "ansicht": "start-standort,start-wege",
+  "aktiv": "Übersicht"
+ },
+ "nachKlick": {
+  "sy": 0,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": null,
+  "ansicht": "start-standort,start-wege",
+  "aktiv": "Übersicht"
+ },
+ "wahl": {
+  "q": 22,
+  "tag": "a",
+  "text": "Verstehen"
+ },
+ "toastsVor": [
+  "HTML-Original geöffnet: lernbegleiter-ls107.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+ ],
+ "toasts": [
+  "HTML-Original geöffnet: lernbegleiter-ls107.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+ ],
+ "stand": {
+  "sy": 0,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": null,
+  "ansicht": "start-standort,start-wege",
+  "aktiv": "Übersicht"
+ },
+ "geaendert": true,
+ "diff": {
+  "byteAlt": 243291,
+  "byteNeu": 243298,
+  "alt": "Verstehen",
+  "neu": "<b>Verstehen</b>",
+  "neuLaenge": 16,
+  "anzahlB": 1
+ },
+ "shaDl": "02034bbb151da906fdb079294945c86180e672a7e16705158a559c5ec6b9b1de",
+ "dl": "/tmp/claude-0/s/114070685768/scratchpad/arbeit/fettwort/dl/lernbegleiter-ls107-wort-Verstehen/nach/lernbegleiter-ls107.html",
+ "dlGeoeffnet": {
+  "anzahlB": 122,
+  "beispiele": [
+   "Verstehen",
+   "Verstehen",
+   "Abrufen",
+   "Üben",
+   "Am Fall",
+   "Prüfungsnah",
+   "Mein Stand",
+   "47"
+  ]
+ },
+ "klicksZurueck": 1,
+ "shaZurueck": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "rueckGleichOriginal": true,
+ "konsole": []
+}

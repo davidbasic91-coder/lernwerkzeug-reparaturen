@@ -1,0 +1,69 @@
+{
+ "dn": "ls105",
+ "fall": "waehle",
+ "arg": "section.page",
+ "shaOrig": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "vorWort": {
+  "x": 452.84375,
+  "y": 368.171875,
+  "innerW": 1508,
+  "sy": 992,
+  "wort": "Gruppe",
+  "elem": "P",
+  "knoten": "Eine Gruppe soll etwas gemeinsam entscheiden. Welche Form pa"
+ },
+ "vorStand": {
+  "sy": 992,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": "Eine Gruppe soll etwas gemeinsam entsche",
+  "ansicht": "cover,karte,karte2,toc,tocb,k1",
+  "aktiv": "Start,Start,Start,Start,Start,Start,Start,Start,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 1,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 2,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 3,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 4,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Teil 5,Vertiefung,Vertiefung,Vertiefung,Nachschlagen,Nachschlagen,Nachschlagen,Nachschlagen,Nachschlagen"
+ },
+ "q": 8,
+ "wahl": {
+  "q": 8,
+  "tag": "section",
+  "text": "Arbeitsdossier Lernsituation 1.05 Selbstbestimmung"
+ },
+ "toastsVor": [],
+ "toasts": [],
+ "stand": {
+  "sy": 0,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": null,
+  "ansicht": "",
+  "aktiv": ""
+ },
+ "geaendert": true,
+ "diff": {
+  "byteAlt": 5182637,
+  "byteNeu": 5182693,
+  "alt": "Arbeitsdossier&emsp;Lernsituation 1.05</div>\n<h1>Selbstbestimmung und Entscheidungsfindung</h1>\n<div class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>\n<div class=\"dates\"><span class=\"\">TEIL 1</span><span class=\"t2\">TEIL 2</span><span class=\"\">TEIL 3</span><span cla",
+  "neu": "<b>Arbeitsdossier&emsp;Lernsituation 1.05</b></div>\n<h1><b>Selbstbestimmung und Entscheidungsfindung</b></h1>\n<div class=\"sub\"><b>Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</b></div>\n<div class=\"dates\"><span class=\"\"><b>TEIL 1</b></span><span class=\"t2\"><b>TEIL 2</b></span><s",
+  "neuLaenge": 398,
+  "anzahlB": 8
+ },
+ "shaDl": "95edcd26797b4f80643437af27ceb18d39eb3ca28c473d0b71490338a1cecea9",
+ "dl": "/tmp/claude-0/s/114070685768/scratchpad/arbeit/fettwort/dl/ls105-waehle-section_page/nach/ls105.html",
+ "dlGeoeffnet": {
+  "anzahlB": 1553,
+  "beispiele": [
+   "Arbeitsdossier Lernsituation 1.05",
+   "Selbstbestimmung und Entscheidungsfindun",
+   "Selbstbestimmung ermöglichen und Entsche",
+   "TEIL 1",
+   "TEIL 2",
+   "TEIL 3",
+   "TEIL 4",
+   "TEIL 5"
+  ]
+ },
+ "klicksZurueck": 1,
+ "shaZurueck": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "rueckGleichOriginal": true,
+ "konsole": []
+}
