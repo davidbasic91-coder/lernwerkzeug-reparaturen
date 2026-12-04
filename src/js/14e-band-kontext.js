@@ -83,29 +83,29 @@
       wennDa: function (s) { return s.ids.indexOf('k-objekt') >= 0; },
       gruppen: [
         G('k-obj-form', [
-          T({ b: 'form.eigenschaften', gr: 'g', kurz: 'Form bearbeiten', sym: 'formen', tipp: 'Form bearbeiten (Text, Farben, Linie)', wenn: formGewaehlt, taste: 'FB' }),
-          T({ b: 'rahmen.gestalten', gr: 'g', kurz: 'Rahmen', sym: 'k-rahmen', tipp: 'Rahmen gestalten', wenn: rahmenDabei, taste: 'RG' }),
+          T({ b: 'form.eigenschaften', gr: 'g', kurz: 'Form bearbeiten', sperrbar: 'geändert', sym: 'formen', tipp: 'Form bearbeiten (Text, Farben, Linie)', wenn: formGewaehlt, taste: 'FB' }),
+          T({ b: 'rahmen.gestalten', gr: 'g', kurz: 'Rahmen', sperrbar: 'geändert', sym: 'k-rahmen', tipp: 'Rahmen gestalten', wenn: rahmenDabei, taste: 'RG' }),
           {
             stapel: [
               T({ b: 'rahmen.stil-kopieren', gr: 'k', kurz: 'Stil kopieren', sym: 'k-pipette', wenn: rahmenDabei, taste: 'SK' }),
-              T({ b: 'rahmen.stil-einfuegen', gr: 'k', kurz: 'Stil einfügen', sym: 'pinsel', wenn: rahmenDabei, taste: 'SE' }),
-              T({ b: 'rahmen.stil-entfernen', gr: 'k', kurz: 'Stil entfernen', sym: 'format-weg', wenn: rahmenDabei, taste: 'SR' })
+              T({ b: 'rahmen.stil-einfuegen', gr: 'k', kurz: 'Stil einfügen', sperrbar: 'geändert', sym: 'pinsel', wenn: rahmenDabei, taste: 'SE' }),
+              T({ b: 'rahmen.stil-entfernen', gr: 'k', kurz: 'Stil entfernen', sperrbar: 'geändert', sym: 'format-weg', wenn: rahmenDabei, taste: 'SR' })
             ]
           }
         ], { name: 'Gestaltung', sym: 'k-rahmen', prio: 3 }),
 
         G('k-obj-verknuepfen', [
-          T({ b: 'kette.verknuepfen', gr: 'g', kurz: 'Verknüpfung erstellen', sym: 'k-rahmen-verkettet', wenn: textrahmenDabei, taste: 'KV' }),
+          T({ b: 'kette.verknuepfen', gr: 'g', kurz: 'Verknüpfung erstellen', sperrbar: 'verknüpft', sym: 'k-rahmen-verkettet', wenn: textrahmenDabei, taste: 'KV' }),
           {
             stapel: [
-              T({ b: 'kette.trennen', gr: 'k', kurz: 'Verknüpfung aufheben', sym: 'k-rahmen-getrennt', wenn: textrahmenDabei, taste: 'KA' }),
+              T({ b: 'kette.trennen', gr: 'k', kurz: 'Verknüpfung aufheben', sperrbar: 'getrennt', sym: 'k-rahmen-getrennt', wenn: textrahmenDabei, taste: 'KA' }),
               T({ b: 'kette.zeigen', gr: 'k', kurz: 'Verkettungen zeigen', sym: 'auge', wenn: textrahmenDabei, taste: 'KZ' })
             ]
           }
         ], { name: 'Verknüpfen', sym: 'k-rahmen-verkettet', prio: 3 }),
 
         G('k-obj-anordnen', [
-          T({ b: 'ausrichten.zeigen', gr: 'g', kurz: 'Ausrichten', sym: 'ausrichten', tipp: 'Ausrichten, verteilen, anordnen', taste: 'AU' }),
+          T({ b: 'ausrichten.zeigen', gr: 'g', kurz: 'Ausrichten', sperrbar: 'ausgerichtet', sym: 'ausrichten', tipp: 'Ausrichten, verteilen, anordnen', taste: 'AU' }),
           {
             stapel: [
               T({ b: 'objekt.vorn', gr: 'k', kurz: 'Ganz nach vorn', sym: 'k-ganz-vorn', sperrbar: 'umgeordnet', taste: 'VV' }),
@@ -121,11 +121,11 @@
         ], { name: 'Anordnen', sym: 'ausrichten', prio: 2, fest: true }),
 
         G('k-obj-umbruch', [
-          T({ b: 'umfluss.zeigen', gr: 'g', kurz: 'Textumbruch', sym: 'k-textumbruch', pfeil: true, oeffne: menuUmbruch, tipp: 'Textumbruch: Quadrat, passend, oben und unten, kein Umfluss, Abstand', taste: 'TU' })
+          T({ b: 'umfluss.zeigen', gr: 'g', kurz: 'Textumbruch', sperrbar: 'geändert', sym: 'k-textumbruch', pfeil: true, oeffne: menuUmbruch, tipp: 'Textumbruch: Quadrat, passend, oben und unten, kein Umfluss, Abstand', taste: 'TU' })
         ], { name: 'Textumbruch', sym: 'k-textumbruch', prio: 3 }),
 
         G('k-obj-autofit', [
-          T({ b: 'rahmen.autofit-text', gr: 'g', kurz: 'Textanpassung', sym: 'k-rahmen', pfeil: true, tipp: 'Textanpassung: nicht anpassen, Text bei Überlauf verkleinern, Form an Text anpassen',
+          T({ b: 'rahmen.autofit-text', gr: 'g', kurz: 'Textanpassung', sperrbar: 'geändert', sym: 'k-rahmen', pfeil: true, tipp: 'Textanpassung: nicht anpassen, Text bei Überlauf verkleinern, Form an Text anpassen',
             oeffne: function (anker) { var A = LW.autofit; if (A && A.menuEintraege && H.wahlMenu) H.wahlMenu(anker, A.menuEintraege()); },
             wenn: function () { return !!(LW.autofit && LW.autofit.imBand && LW.autofit.imBand()); }, taste: 'TA' })
         ], { name: 'Textanpassung', sym: 'k-rahmen', prio: 4 }),
@@ -133,8 +133,8 @@
         G('k-obj-gruppe', [
           {
             stapel: [
-              T({ b: 'objekt.gruppieren', gr: 'k', kurz: 'Gruppieren', sym: 'k-gruppieren', taste: 'GR' }),
-              T({ b: 'objekt.gruppe-aufheben', gr: 'k', kurz: 'Aufheben', sym: 'k-gruppe-auf', taste: 'GA' })
+              T({ b: 'objekt.gruppieren', gr: 'k', kurz: 'Gruppieren', sperrbar: 'gruppiert', sym: 'k-gruppieren', taste: 'GR' }),
+              T({ b: 'objekt.gruppe-aufheben', gr: 'k', kurz: 'Aufheben', sperrbar: 'getrennt', sym: 'k-gruppe-auf', taste: 'GA' })
             ]
           },
           {
@@ -156,8 +156,8 @@
         ], { name: 'Lage und Drehung', sym: 'k-lage', prio: 5 }),
 
         G('k-obj-weiter', [
-          T({ b: 'objekt.link', gr: 'g', kurz: 'Link / Sprung', sym: 'verbindung', taste: 'LK' }),
-          T({ b: 'objekt.fassung-alle', gr: 'g', kurz: 'Fassung', sym: 'abschluss', pfeil: true, oeffne: H.menuFassung, tipp: 'Fassung: Lehrperson, Lernende oder beide', taste: 'FA' }),
+          T({ b: 'objekt.link', gr: 'g', kurz: 'Link / Sprung', sperrbar: 'geändert', sym: 'verbindung', taste: 'LK' }),
+          T({ b: 'objekt.fassung-alle', gr: 'g', kurz: 'Fassung', sperrbar: 'geändert', sym: 'abschluss', pfeil: true, oeffne: H.menuFassung, tipp: 'Fassung: Lehrperson, Lernende oder beide', taste: 'FA' }),
           {
             stapel: [
               T({ b: 'objekt.duplizieren', gr: 'k', kurz: 'Duplizieren', sym: 'kopie', taste: 'DU' }),
@@ -174,30 +174,30 @@
       wennDa: function (s) { return s.ids.indexOf('k-bild') >= 0; },
       gruppen: [
         G('k-bild-kern', [
-          T({ b: 'bild.ersetzen', gr: 'g', kurz: 'Ersetzen', sym: 'k-ersetzen', tipp: 'Bild ersetzen', taste: 'ER' }),
-          T({ b: 'bild.zuschneiden', gr: 'g', kurz: 'Zuschneiden', sym: 'k-zuschneiden', tipp: 'Zuschneiden mit der Maus', taste: 'ZU' }),
+          T({ b: 'bild.ersetzen', gr: 'g', kurz: 'Ersetzen', sperrbar: 'ersetzt', sym: 'k-ersetzen', tipp: 'Bild ersetzen', taste: 'ER' }),
+          T({ b: 'bild.zuschneiden', gr: 'g', kurz: 'Zuschneiden', sperrbar: 'zugeschnitten', sym: 'k-zuschneiden', tipp: 'Zuschneiden mit der Maus', taste: 'ZU' }),
           {
             stapel: [
-              T({ b: 'bild.zuschneiden-prozent', gr: 'k', kurz: 'Prozentwerte', sym: 'k-prozent', tipp: 'Zuschneiden mit Prozentwerten', taste: 'ZP' }),
-              T({ b: 'bild.drehen', gr: 'k', kurz: 'Links drehen', sym: 'k-dreh-links', arg: { richtung: 'links' }, taste: 'DL' }),
-              T({ b: 'bild.drehen', gr: 'k', kurz: 'Rechts drehen', sym: 'k-dreh-rechts', arg: { richtung: 'rechts' }, taste: 'DR' })
+              T({ b: 'bild.zuschneiden-prozent', gr: 'k', kurz: 'Prozentwerte', sperrbar: 'zugeschnitten', sym: 'k-prozent', tipp: 'Zuschneiden mit Prozentwerten', taste: 'ZP' }),
+              T({ b: 'bild.drehen', gr: 'k', kurz: 'Links drehen', sperrbar: 'gedreht', sym: 'k-dreh-links', arg: { richtung: 'links' }, taste: 'DL' }),
+              T({ b: 'bild.drehen', gr: 'k', kurz: 'Rechts drehen', sperrbar: 'gedreht', sym: 'k-dreh-rechts', arg: { richtung: 'rechts' }, taste: 'DR' })
             ]
           },
-          T({ b: 'bild.verhaeltnis', gr: 'g', kurz: 'Originalmass', sym: 'k-verhaeltnis', tipp: 'Originalverhältnis wiederherstellen', wenn: bildFrei, taste: 'OV' })
+          T({ b: 'bild.verhaeltnis', gr: 'g', kurz: 'Originalmass', sperrbar: 'geändert', sym: 'k-verhaeltnis', tipp: 'Originalverhältnis wiederherstellen', wenn: bildFrei, taste: 'OV' })
         ], { name: 'Bild', sym: 'bild', prio: 2, fest: true }),
 
         G('k-bild-beschreiben', [
-          T({ b: 'bild.alttext', gr: 'g', kurz: 'Alternativtext', sym: 'k-alttext', taste: 'AT' }),
-          T({ b: 'bild.beschriftung', gr: 'g', kurz: 'Beschriftung', sym: 'beschriftung', wenn: bildImText, taste: 'BE' })
+          T({ b: 'bild.alttext', gr: 'g', kurz: 'Alternativtext', sperrbar: 'geändert', sym: 'k-alttext', taste: 'AT' }),
+          T({ b: 'bild.beschriftung', gr: 'g', kurz: 'Beschriftung', sperrbar: 'geändert', sym: 'beschriftung', wenn: bildImText, taste: 'BE' })
         ], { name: 'Beschreiben', sym: 'k-alttext', prio: 4 }),
 
         G('k-bild-platz', [
-          T({ b: 'bild.loesen', gr: 'g', kurz: 'Vom Text lösen', sym: 'k-loesen', tipp: 'Bild vom Text lösen (frei platzieren)', wenn: bildImText, taste: 'LO' }),
-          T({ b: 'bild.einsetzen', gr: 'g', kurz: 'In den Text', sym: 'k-in-text', tipp: 'Bild in den Text setzen', wenn: bildFrei, taste: 'IT' })
+          T({ b: 'bild.loesen', gr: 'g', kurz: 'Vom Text lösen', sperrbar: 'gelöst', sym: 'k-loesen', tipp: 'Bild vom Text lösen (frei platzieren)', wenn: bildImText, taste: 'LO' }),
+          T({ b: 'bild.einsetzen', gr: 'g', kurz: 'In den Text', sperrbar: 'geändert', sym: 'k-in-text', tipp: 'Bild in den Text setzen', wenn: bildFrei, taste: 'IT' })
         ], { name: 'Platzierung', sym: 'k-loesen', prio: 3 }),
 
         G('k-bild-umbruch', [
-          T({ b: 'umfluss.zeigen', gr: 'g', kurz: 'Textumbruch', sym: 'k-textumbruch', pfeil: true, oeffne: menuUmbruch, wenn: bildFrei, tipp: 'Textumbruch: Mit Text in Zeile, Quadrat, passend, oben und unten, kein Umfluss, Abstand', taste: 'TU' })
+          T({ b: 'umfluss.zeigen', gr: 'g', kurz: 'Textumbruch', sperrbar: 'geändert', sym: 'k-textumbruch', pfeil: true, oeffne: menuUmbruch, wenn: bildFrei, tipp: 'Textumbruch: Mit Text in Zeile, Quadrat, passend, oben und unten, kein Umfluss, Abstand', taste: 'TU' })
         ], { name: 'Textumbruch', sym: 'k-textumbruch', prio: 3 }),
 
         G('k-bild-anordnen', [
@@ -205,23 +205,23 @@
             stapel: [
               T({ b: 'objekt.vorn', gr: 'k', kurz: 'Ganz nach vorn', sym: 'k-ganz-vorn', sperrbar: 'umgeordnet', wenn: bildFrei, taste: 'VV' }),
               T({ b: 'objekt.hinten', gr: 'k', kurz: 'Ganz nach hinten', sym: 'k-ganz-hinten', sperrbar: 'umgeordnet', wenn: bildFrei, taste: 'HH' }),
-              T({ b: 'ausrichten.zeigen', gr: 'k', kurz: 'Ausrichten', sym: 'ausrichten', wenn: bildFrei, taste: 'AU' })
+              T({ b: 'ausrichten.zeigen', gr: 'k', kurz: 'Ausrichten', sperrbar: 'ausgerichtet', sym: 'ausrichten', wenn: bildFrei, taste: 'AU' })
             ]
           },
           {
             stapel: [
-              T({ b: 'objekt.lage', gr: 'k', kurz: 'Lage und Grösse', sym: 'k-lage', wenn: bildFrei, taste: 'LG' }),
-              T({ b: 'rahmen.gestalten', gr: 'k', kurz: 'Rahmen', sym: 'k-rahmen', wenn: bildFrei, taste: 'RG' }),
-              T({ b: 'objekt.link', gr: 'k', kurz: 'Link', sym: 'verbindung', wenn: bildFrei, taste: 'LK' })
+              T({ b: 'objekt.lage', gr: 'k', kurz: 'Lage und Grösse', sperrbar: 'geändert', sym: 'k-lage', wenn: bildFrei, taste: 'LG' }),
+              T({ b: 'rahmen.gestalten', gr: 'k', kurz: 'Rahmen', sperrbar: 'geändert', sym: 'k-rahmen', wenn: bildFrei, taste: 'RG' }),
+              T({ b: 'objekt.link', gr: 'k', kurz: 'Link', sperrbar: 'geändert', sym: 'verbindung', wenn: bildFrei, taste: 'LK' })
             ]
           },
           {
             stapel: [
               T({ b: 'objekt.duplizieren', gr: 'k', kurz: 'Duplizieren', sym: 'kopie', wenn: bildFrei, taste: 'DU' }),
-              T({ b: 'objekt.loeschen', gr: 'k', kurz: 'Bild löschen', sym: 'k-papierkorb', wenn: bildFrei, taste: 'BL' })
+              T({ b: 'objekt.loeschen', gr: 'k', kurz: 'Bild löschen', sperrbar: 'gelöscht', sym: 'k-papierkorb', wenn: bildFrei, taste: 'BL' })
             ]
           },
-          T({ b: 'bild.werkzeug', gr: 'g', kurz: 'Bildwerkzeuge', sym: 'bild', tipp: 'Bilder: einfügen, ersetzen, zuschneiden, drehen', taste: 'BW' })
+          T({ b: 'bild.werkzeug', gr: 'g', kurz: 'Bildwerkzeuge', sperrbar: 'geändert', sym: 'bild', tipp: 'Bilder: einfügen, ersetzen, zuschneiden, drehen', taste: 'BW' })
         ], { name: 'Anordnen', sym: 'ausrichten', prio: 6 })
       ]
     },
