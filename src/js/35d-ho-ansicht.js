@@ -509,6 +509,36 @@
       O.rueckgaengig();
     });
   }
+  /* nacht-artb: Text in einer SVG-Grafik, den das Skript der Datei erzeugt (z. B. Beschriftung eines Rings). SVG-Elemente sind nicht contenteditable: das Werkzeug fragt nach dem
+     neuen Text und schreibt ihn in die Zeichenkette des Skripts (gleiche Zuordnung und gleiche Regeln wie beim Schreiben im Text: die Änderung muss ganz in einem Stück der
+     Zeichenkette liegen). Danach prüft erzeugtPruefen wie bei jedem Art-b-Text, ob die Ansicht den neuen Text zeigt (sonst Rückgängig). */
+  O.svgBearbeite = function (m) {
+    var E = LW.hoErzeugt, T = Array.isArray(m.erz) ? m.erz[m.ek] : null;
+    if (!S || !E || typeof T !== 'string') return;
+    var kl = E.klassifiziere(S.a, [T], { eltern: m.eltern, ziel: m.ziel, nachbarn: m.nachbarn && m.nachbarn[m.ek] ? [m.nachbarn[m.ek]] : undefined, umfeld: m.umfeld })[0];
+    if (kl.art === 'x') { ui.toast(kl.satz, 'hinweis'); return; }
+    if (kl.art !== 'l') { ui.toast(kl.art === 'k' ? 'Dieser Text in der Grafik ist eine Kopie von Text im Körper der Datei. Ändere ihn dort.' : 'Dieser Text in der Grafik lässt sich hier nicht ändern.', 'hinweis'); return; }
+    var q = m.q, sS = S;
+    ui.eingabe('Text in der Grafik ändern', 'Text', T, 'Übernehmen').then(function (v) {
+      if (S !== sS || v == null) return;
+      v = String(v).replace(/[\r\n]+/g, ' ');
+      if (v === T) return;
+      if (v === '') { ui.toast('Der Text darf nicht leer sein.', 'hinweis'); return; }
+      var vv = 0, h = 0, mm = Math.min(T.length, v.length);
+      while (vv < mm && T.charCodeAt(vv) === v.charCodeAt(vv)) vv++;
+      while (h < mm - vv && T.charCodeAt(T.length - 1 - h) === v.charCodeAt(v.length - 1 - h)) h++;
+      var a0 = vv, a1 = T.length - h, ins = v.slice(vv, v.length - h);
+      var c = kl.segs.filter(function (sg) { return sg.s <= a0 && a1 <= sg.e; });
+      if (c.length !== 1) { ui.toast('Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern.', 'hinweis'); return; }
+      var sg = c[0], o = sg.off + (a0 - sg.s), lv = sg.wert, neuW = lv.slice(0, o) + ins + lv.slice(o + (a1 - a0));
+      var rs = literaleAnwenden(S.a, [{ lit: sg.lit, vorher: lv, nachher: neuW }]);
+      if (typeof rs !== 'string') { ui.toast(rs && rs.fehler === 'skript' ? 'Dieser Text kommt vom Skript der Datei. Die Änderung wird nicht gespeichert.' : O.fehlerText(rs), 'hinweis'); return; }
+      if (rs === S.src) return;
+      O.aendere('Text ändern', rs, { ansicht: { was: 'text', q: q } });
+      var pr = { texte: [v], q: q, eintrag: S.anhang };
+      setTimeout(function () { erzeugtPruefen(pr); }, 0);
+    });
+  };
   function empfange(m) {
     if (!S) return;
     switch (m.art) {
@@ -527,7 +557,7 @@
         if (m.q && !m.von && S.bearbeitet) S.bearbeitet = false;
         LW.melde('ho-wahl', S.wahl);
         break;
-      case 'wunsch': O.bearbeite(m.q, m.gs, m.erz, m.ek, { eltern: m.eltern, ziel: m.ziel, nachbarn: m.nachbarn }); break;
+      case 'wunsch': if (m.svg && Array.isArray(m.erz)) O.svgBearbeite(m); else O.bearbeite(m.q, m.gs, m.erz, m.ek, { eltern: m.eltern, ziel: m.ziel, nachbarn: m.nachbarn, umfeld: m.umfeld }); break;   // nacht-artb: umfeld, SVG-Text
       case 'inventarListe': break;   // nacht-artb: Antwort auf O.artbInventar (erfuelle unten)
       case 'bearbeitet': S.bearbeitet = true; S.anhang = null; S.bearbQ = m.q; break;
       case 'abgelehnt': S.bearbeitet = false; ui.toast(m.grund === 'erz' && m.satz ? m.satz : GRUND_TEXT[m.grund] || 'Das lässt sich hier nicht ändern.', 'hinweis'); break;

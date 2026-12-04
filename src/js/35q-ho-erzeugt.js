@@ -183,12 +183,41 @@
     }
     return '';
   }
+  /* nacht-artb: Text je Literal ohne Tags (Verweise aufgelöst) und alle bekannten Texte der Datei in einer Zeichenkette (für «bekannt»); je Analyse einmal */
+  var cacheP = new WeakMap();
+  function planWerte(a) {
+    if (!cacheP.has(a)) {
+      var pl = E.literale(a).map(function (l) { return glatt(l.wert.replace(/<[^<>]*>/g, '\u0001')); });
+      cacheP.set(a, { plain: pl, alle: pl.join('\u0002') + '\u0002' + poolText(a).map(function (t) { return glatt(t.wert); }).join('\u0002') });
+    }
+    return cacheP.get(a);
+  }
+  /* Ein Nachbartext der Ansicht, der nirgends in der Datei steht (Zeitanzeige, Zähler), sagt nichts über die Stelle: er wird beim Vergleich übergangen. */
+  function bekannt(a, t) { var g = glatt(String(t)); return g.length > 0 && planWerte(a).alle.indexOf(g) >= 0; }
   /* Der Treffer passt zu den Nachbarn des Knotens in der Ansicht (nb = { vor, nach }): was die Zeichenkette davor/dahinter hat, muss gleich sein. */
-  function nachbarnPassen(h, nb) {
+  function nachbarnPassen(h, nb, a) {
     var w = h.lit.wert, v = laufVor(w, h.off), n = laufNach(w, h.ende);
-    if (v && nb.vor != null && glatt(nb.vor) !== v) return false;
-    if (n && nb.nach != null && glatt(nb.nach) !== n) return false;
+    if (v && nb.vor != null && glatt(nb.vor) !== v && (!a || bekannt(a, nb.vor))) return false;   // nacht-artb: unbekannte Nachbartexte (berechnet) zählen nicht
+    if (n && nb.nach != null && glatt(nb.nach) !== n && (!a || bekannt(a, nb.nach))) return false;
     return true;
+  }
+  /* nacht-artb: Umfeld. Die Texte um den Knoten in der Ansicht (hinweis.umfeld) kommen in der Datei bei der gemeinten Stelle vor: jeder Umfeld-Text stimmt für den Treffer,
+     dessen Zeichenkette ihm am nächsten steht (Abstand in Zeichenketten, höchstens UMKREIS; bei Gleichstand keine Stimme). Entschieden ist es nur bei klarem Abstand:
+     mindestens 2 Stimmen und mehr als der zweite. */
+  var UMKREIS = 40;
+  function abstimmung(a, la, umfeld, T) {
+    var P = planWerte(a).plain, ws = [], seen = Object.create(null), tg = glatt(T), stimmen = la.map(function () { return 0; });
+    umfeld.forEach(function (w) { var g = glatt(String(w)); if (g.length >= 3 && g !== tg && !seen[g]) { seen[g] = 1; ws.push(g); } });
+    if (ws.length < 2) return null;
+    ws.forEach(function (g) {
+      var d = la.map(function (h) { var best = Infinity; for (var k = Math.max(0, h.lit.i - UMKREIS); k <= Math.min(P.length - 1, h.lit.i + UMKREIS); k++) if (P[k].indexOf(g) >= 0) best = Math.min(best, Math.abs(k - h.lit.i)); return best; });
+      var m = Math.min.apply(null, d); if (m === Infinity) return;
+      var w = d.reduce(function (r, x, i) { if (x === m) r.push(i); return r; }, []);
+      if (w.length === 1) stimmen[w[0]]++;
+    });
+    var best = -1, bn = 0, zweit = 0;
+    stimmen.forEach(function (n, i) { if (n > bn) { zweit = bn; bn = n; best = i; } else if (n > zweit) zweit = n; });
+    return best >= 0 && bn >= 2 && bn > zweit ? la[best] : null;
   }
   /* nacht-artb: Steht der Wortlaut in mehreren Zeichenketten mit HTML, entscheidet das Tag direkt davor: Name und Klassen müssen zum Elternelement
      des Knotens in der Ansicht passen (eltern = { tag, cls }). */
@@ -206,10 +235,11 @@
     var lang = T.trim().length >= MIN_KOPIE;   // kurzer Wortlaut zählt nur, wenn er einen ganzen Textknoten der Datei ergibt (sonst Zufallstreffer in Wörtern)
     pool.forEach(function (t) { if (lang) vorkommen(t.wert, T).forEach(function (off) { k.push({ g: t.g, off: off }); }); else if (t.wert === T) k.push({ g: t.g, off: 0 }); });
     /* a) das Literal enthält den ganzen Wortlaut (z. B. «<i></i>Text» oder die ganze Zeichenkette) */
-    var la = [];
+    var la = [], lvor = null;
     lits.forEach(function (l) { trefferIn(l, T).forEach(function (h) { la.push(h); }); });
-    if (la.length > 1 && hinweis.eltern) { var lk = la.filter(function (x) { return kontextPasst(x.lit.wert, x.off, hinweis.eltern); }); if (lk.length === 1) la = lk; }   // nacht-artb
-    if (la.length > 1 && hinweis.nachbar) { var ln = la.filter(function (x) { return nachbarnPassen(x, hinweis.nachbar); }); if (ln.length === 1) la = ln; }   // nacht-artb: gleiche Nachbartexte
+    if (la.length > 1 && hinweis.eltern) { var lk = la.filter(function (x) { return kontextPasst(x.lit.wert, x.off, hinweis.eltern); }); if (lk.length >= 1) la = lk; }   // nacht-artb: Treffer mit passendem Tag davor gehen vor (auch mehrere), bei einem ist es entschieden
+    if (la.length > 1 && hinweis.nachbar) { var ln = la.filter(function (x) { return nachbarnPassen(x, hinweis.nachbar, a); }); if (ln.length === 1) la = ln; else if (ln.length > 1) lvor = ln; }   // nacht-artb: gleiche Nachbartexte
+    if (la.length > 1 && Array.isArray(hinweis.umfeld) && hinweis.umfeld.length) { var lu = abstimmung(a, lvor || la, hinweis.umfeld, T); if (lu) la = [lu]; }   // nacht-artb: Umfeld entscheidet
     /* nacht-artb: Text in einem Sprung-Link: der Ursprung ist im Ziel des Links, wenn der Wortlaut dort genau einmal steht (z. B. Inhaltsspur -> Titel) */
     var kZiel = null;
     if (Array.isArray(hinweis.ziel) && hinweis.ziel.length) {
@@ -277,6 +307,75 @@
     var roh = src.slice(l.s, l.e + (src.length - a.src.length)), pr = skanne(l.teil ? '`' + roh + '`' : roh);   // die geänderte Zeichenkette muss wieder genau den neuen Wortlaut ergeben
     var soll = vorher.slice(0, d0) + (html ? htmlText(neu) : neu) + vorher.slice(d1);   // in einer HTML-Zeichenkette steht der neue Teil mit Verweisen
     if (pr.length !== 1 || pr[0].wert !== soll || pr[0].quote !== l.quote) return { fehler: 'aufbau' };
+    return src;
+  };
+  /* ---------- nacht-artb: Hülle (Fett, Kursiv, Marker, …) um Text in einer HTML-Zeichenkette des Skripts ----------
+     Ein Textknoten, den das Skript aus einer Zeichenkette mit HTML erzeugt (z. B. innerHTML), lässt sich formatieren, indem die Tags in die Zeichenkette geschrieben werden:
+     <b>…</b> um den markierten Teil, maskiert für die Anführungszeichen der Zeichenkette. Steht der Text als reiner Text im Skript, wäre das Tag sichtbar: das lehnt der
+     Aufrufer (35o) vorher ab. Jeder Eintrag: { k (Ergebnis von klassifiziere, art l), o0, o1 (Stück des Wortlauts T), text (der Wortlaut T) }.
+     opt: { varianten: [[offen, zu], …] (gleichwertige Hüllen zum Erkennen, z. B. <b> und <strong>), namen: ['b','strong'] (Tag-Namen für «schon drin») }
+     Ergebnis: neue Quelle | { fehler: 'erz', satz } | { fehler }. Gibt es die Hülle schon genau um den Text, wird sie entfernt (wie ein Schalter). */
+  function rohZuDec(d, r) { for (var i = 0; i < d.teile.length; i++) { var t = d.teile[i]; if (t.rs <= r && r < t.re) return t.ent ? t.ds : t.ds + (r - t.rs); } return -1; }
+  function decZuRoh(d, x, anfang) {
+    for (var i = 0; i < d.teile.length; i++) {
+      var t = d.teile[i];
+      if (anfang ? (t.ds <= x && x < t.de) : (t.ds < x && x <= t.de)) return t.ent ? (anfang ? t.rs : t.re) : t.rs + (x - t.ds);
+    }
+    return -1;
+  }
+  function jsStelle(l, o) { return o === 0 ? l.s + (l.teil ? 0 : 1) : l.re[o - 1]; }
+  function tagTiefe(w, bis, namen) {   // Zahl der offenen Tags mit diesen Namen vor der Stelle (grob)
+    var re = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)\b[^<>]*>/g, m, t = 0, n = w.slice(0, bis);
+    while ((m = re.exec(n))) if (namen.indexOf(m[2].toLowerCase()) >= 0) t += m[1] ? -1 : 1;
+    return t;
+  }
+  E.huelleErz = function (a, liste, offen, zu, opt) {
+    opt = opt || {};
+    var ls = E.literale(a), eint = [], i, x, kl, hit, lit, l, d, sg0, D0, von, bis, st;
+    var VAR = (opt.varianten && opt.varianten.length ? opt.varianten : [[offen, zu]]);
+    for (i = 0; i < liste.length; i++) {
+      x = liste[i]; kl = x.k;
+      if (!kl || kl.art !== 'l' || !kl.segs || !kl.segs.length) return { fehler: 'skript' };
+      hit = kl.segs.filter(function (sg) { return sg.s < x.o1 && sg.e > x.o0; });
+      lit = (hit[0] || kl.segs[0]).lit;
+      if (hit.some(function (sg) { return sg.lit !== lit; }) || (kl.zusammengesetzt && hit.length > 1)) return { fehler: 'erz', satz: 'Dieser Text ist im Skript aus mehreren Stücken zusammengesetzt, und die Markierung geht über mehrere Stücke. Das Werkzeug setzt hier keine Hülle ein.' };
+      l = ls[lit]; if (!l) return { fehler: 'skript' };
+      d = dekodiere(l.wert); sg0 = kl.segs.filter(function (sg) { return sg.lit === lit; })[0];
+      D0 = rohZuDec(d, sg0.off); if (D0 < 0) return { fehler: 'aufbau' }; D0 -= sg0.s;
+      von = decZuRoh(d, D0 + x.o0, true); bis = decZuRoh(d, D0 + x.o1, false);
+      if (von < 0 || bis <= von) return { fehler: 'aufbau' };
+      if (x.text != null && dekodiere(l.wert.slice(von, bis)).dec !== String(x.text).slice(x.o0, x.o1)) return { fehler: 'aufbau' };   // der Ausschnitt muss genau der markierte Text sein
+      st = { l: l, lit: lit, von: von, bis: bis, exakt: null, innen: tagTiefe(l.wert, von, opt.namen || []) > 0 };
+      VAR.forEach(function (v) { if (!st.exakt && l.wert.slice(von - v[0].length, von) === v[0] && l.wert.slice(bis, bis + v[1].length) === v[1]) st.exakt = v; });
+      eint.push(st);
+    }
+    var alleExakt = eint.length > 0 && eint.every(function (e) { return e.exakt; }), edits = [];
+    if (!alleExakt && eint.some(function (e) { return e.innen && !e.exakt; })) return { fehler: 'erz', satz: 'Dieser Text ist im Skript schon so formatiert, aber nicht genau der markierte Abschnitt. Zum Entfernen den ganzen formatierten Abschnitt markieren.' };
+    eint.forEach(function (e) {
+      var q = e.l.quote, x0, x1;
+      if (alleExakt) {
+        x0 = e.von - e.exakt[0].length; x1 = e.bis + e.exakt[1].length;
+        edits.push({ pos: jsStelle(e.l, x0), del: jsStelle(e.l, e.von) - jsStelle(e.l, x0), ins: '', art: 0, lit: e.lit, rohPos: x0, rohDel: e.exakt[0].length, rohIns: '' });
+        edits.push({ pos: jsStelle(e.l, e.bis), del: jsStelle(e.l, x1) - jsStelle(e.l, e.bis), ins: '', art: 1, lit: e.lit, rohPos: e.bis, rohDel: e.exakt[1].length, rohIns: '' });
+      } else if (!e.exakt) {
+        edits.push({ pos: jsStelle(e.l, e.von), del: 0, ins: jsText(offen, q, false), art: 0, lit: e.lit, rohPos: e.von, rohDel: 0, rohIns: offen });
+        edits.push({ pos: jsStelle(e.l, e.bis), del: 0, ins: jsText(zu, q, false), art: 1, lit: e.lit, rohPos: e.bis, rohDel: 0, rohIns: zu });
+      }
+    });
+    if (!edits.length) return a.src;
+    edits.sort(function (p, q2) { return q2.pos - p.pos || p.art - q2.art; });   // von hinten nach vorn; an gleicher Stelle zuerst das Öffnen (steht danach hinter dem Schliessen)
+    var src = a.src, erw = Object.create(null);
+    edits.forEach(function (e) { src = src.slice(0, e.pos) + e.ins + src.slice(e.pos + e.del); });
+    edits.slice().sort(function (p, q2) { return q2.rohPos - p.rohPos || p.art - q2.art; }).forEach(function (e) {
+      var w = erw[e.lit] !== undefined ? erw[e.lit] : ls[e.lit].wert;
+      erw[e.lit] = w.slice(0, e.rohPos) + e.rohIns + w.slice(e.rohPos + e.rohDel);
+    });
+    var l2 = E.literale(LW.hoQuelle.analysiere(src));   // Gegenprobe: jede Zeichenkette liest sich wieder genau wie geplant
+    if (l2.length !== ls.length) return { fehler: 'aufbau' };
+    for (i = 0; i < ls.length; i++) {
+      var soll = erw[i] !== undefined ? erw[i] : ls[i].wert;
+      if (l2[i].wert !== soll || l2[i].quote !== ls[i].quote) return { fehler: 'aufbau' };
+    }
     return src;
   };
 })();

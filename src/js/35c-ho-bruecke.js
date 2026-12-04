@@ -156,6 +156,10 @@
        Danach (zu) entstehen keine neuen Einträge mehr; nur splitText vererbt g und Offset an das abgespaltene Stück.
        u = Ordnungszahl beim Erfassen (bleibt, auch wenn g nachrückt); urEl: je Element beim Einfrieren der Bereich [a, b) seiner u (n1-b). */
     var herkunft = new WeakMap(), stuecke = Object.create(null), urwert = Object.create(null), zu = false, mo0 = null, urEl = new WeakMap(), geleert = Object.create(null), urPar = [];   // urPar[u]: Elternelement beim Einfrieren (Art b, nacht-artb)
+    /* nacht-artb: Zeichenketten, die das Skript als HTML einsetzt (innerHTML, outerHTML, insertAdjacentHTML, setHTMLUnsafe): { el, s }. Damit weiss das Werkzeug, ob ein Textknoten aus HTML stammt (dann darf ein Tag wie <b> in die Zeichenkette). */
+    var htmlWege = [], HTML_NAMEN = { innerHTML: 1, outerHTML: 1, insertAdjacentHTML: 1, setHTMLUnsafe: 1 };
+    function htmlMerke(el, v) { if (el && typeof v === 'string' && v.length <= 400000) { htmlWege.push({ el: el, s: v }); if (htmlWege.length > 600) htmlWege.shift(); } }
+    function viaHtml(t) { var s = t.data; if (!s) return false; for (var i = htmlWege.length - 1; i >= 0; i--) { var w = htmlWege[i]; try { if (w.el.contains(t) && w.s.indexOf(s) >= 0) return true; } catch (e) { /* weiter */ } } return false; }   // nacht-artb
     function erfasse() {   // vor dem ersten Eingriff: ganz neu aufbauen (der Parser kann einen Knoten noch verlängern)
       if (zu) return;
       var l = texte(D, []); herkunft = new WeakMap(); stuecke = Object.create(null); urwert = Object.create(null);
@@ -185,8 +189,8 @@
         var P = W[k] && W[k].prototype; if (!P) return;
         schreibt[k].forEach(function (nm) {
           var d = Object.getOwnPropertyDescriptor(P, nm); if (!d || !d.configurable) return;
-          if (typeof d.value === 'function') { var f = d.value; d.value = function () { vorEingriff(); return f.apply(this, arguments); }; }
-          else if (d.set) { var s0 = d.set; d.set = function (v) { vorEingriff(); return s0.call(this, v); }; }
+          if (typeof d.value === 'function') { var f = d.value, hn = HTML_NAMEN[nm] === 1, ia = nm === 'insertAdjacentHTML'; d.value = function () { vorEingriff(); if (hn) { var pz = ia ? String(arguments[0]).toLowerCase() : ''; htmlMerke(ia && (pz === 'beforebegin' || pz === 'afterend') ? this.parentNode : this, ia ? arguments[1] : arguments[0]); } return f.apply(this, arguments); }; }   // nacht-artb: htmlMerke
+          else if (d.set) { var s0 = d.set, hs = HTML_NAMEN[nm] === 1, ho = nm === 'outerHTML'; d.set = function (v) { vorEingriff(); if (hs) htmlMerke(ho ? this.parentNode : this, v); return s0.call(this, v); }; }
           else return;
           Object.defineProperty(P, nm, d);
         });
@@ -391,8 +395,27 @@
       return r && r.startContainer.nodeType === 3 ? r.startContainer : null;
     }
     function ohneHerkunft(el) { return texte(el, []).filter(function (x) { return !herkunft.get(x) && !erzL.get(x); }); }
-    function erzFelder(wm, n, wort) {
-      var t = klickKnoten({ wort: wort });
+    /* nacht-artb: Texte um den Knoten in der Reihenfolge der Seite (bis 12 davor und danach, ohne Leerraum): das Werkzeug sucht die Stelle, in deren Umgebung in der Datei dieselben Texte stehen */
+    function umfeldVon(alleT, t) {
+      var i = alleT.indexOf(t), aus = [], seen = Object.create(null);
+      if (i < 0) return aus;
+      for (var k = Math.max(0, i - 12); k <= Math.min(alleT.length - 1, i + 12); k++) {
+        if (k === i) continue;
+        var w = alleT[k].data.replace(/\s+/g, ' ').trim().slice(0, 160);
+        if (w.length >= 3 && !seen[w]) { seen[w] = 1; aus.push(w); }
+      }
+      return aus;
+    }
+    function nachbarVon(alleT, x) { var i = alleT.indexOf(x), a = i > 0 ? alleT[i - 1].data : null, b = i >= 0 && i + 1 < alleT.length ? alleT[i + 1].data : null; return { vor: a == null ? null : a.slice(-300), nach: b == null ? null : b.slice(0, 300) }; }
+    /* nacht-artb: Text in SVG */
+    function imSvg(t) { try { return !!(t.parentNode && t.parentNode.closest && t.parentNode.closest('svg') && W.SVGElement && t.parentNode instanceof W.SVGElement); } catch (e) { return false; } }
+    function svgKnoten(el) {   // Text in einer SVG-Grafik: der Textknoten unter dem Mauszeiger (SVG-Text hat keine Wortauswahl wie HTML)
+      if (!el || el.nodeType !== 1 || !imSvg({ parentNode: el })) return null;
+      var tx = el.closest ? el.closest('text,tspan,textPath') : null, l = tx ? texte(tx, []).filter(function (x) { return /\S/.test(x.data); }) : [];
+      return l.length ? l[0] : null;
+    }
+    function erzFelder(wm, n, wort, svgK) {
+      var t = svgK || klickKnoten({ wort: wort });
       if (!t || !n.contains(t) || !t.parentNode || t.parentNode.nodeType !== 1) return;
       var l = ohneHerkunft(t.parentNode);
       if (!l.length || l.length > 40) return;
@@ -400,7 +423,9 @@
       wm.ek = l.indexOf(t);
       wm.eltern = elternVon(t); var z = linkZiel(t); if (z) wm.ziel = z;   // nacht-artb
       var alleT = texte(D, []).filter(function (x) { return /\S/.test(x.data); });   // nacht-artb: Text davor und danach in der Reihenfolge der Seite (für die Zuordnung bei mehrfachem Wortlaut)
-      wm.nachbarn = l.map(function (x) { var i = alleT.indexOf(x), a = i > 0 ? alleT[i - 1].data : null, b = i >= 0 && i + 1 < alleT.length ? alleT[i + 1].data : null; return { vor: a == null ? null : a.slice(-300), nach: b == null ? null : b.slice(0, 300) }; });
+      wm.nachbarn = l.map(function (x) { return nachbarVon(alleT, x); });
+      wm.umfeld = umfeldVon(alleT, t);   // nacht-artb
+      if (svgK) wm.svg = true;   // nacht-artb: SVG-Text lässt sich nicht an Ort und Stelle schreiben (contenteditable gilt nicht für SVG), das Werkzeug fragt nach dem neuen Text
     }
     function erzeugtAblehnen(m) {   // ein Knoten ohne Zuordnung (art x): die Meldung des Werkzeugs zeigen (der angeklickte zuerst)
       if (!Array.isArray(m.erzeugt)) return false;
@@ -713,9 +738,10 @@
       var wort = null;
       try { var sl = W.getSelection(); if (sl.rangeCount && !sl.isCollapsed) { var r0 = sl.getRangeAt(0); if (n.contains(r0.startContainer) && n.contains(r0.endContainer)) wort = r0.cloneRange(); } } catch (x) { /* ohne Wort */ }
       tastenWeg(warteEnde(), true);
-      warte = { q: qVon(n), wort: wort, tasten: [], zu: false, weg: 0, zeit: setTimeout(function () { var w = warte; warte = null; tastenWeg(w, true); }, 3000) };   // lehnt das Werkzeug ab, kommt kein Start: nach 3 s nichts mehr aufhalten
-      waisenFuer(klickKnoten({ wort: wort }));   // nacht-artb: S1
-      var wm = { art: 'wunsch', q: qVon(n), gs: gsVon(n) }; erzFelder(wm, n, wort);
+      var svgK = svgKnoten(e.target); if (svgK && herkunft.get(svgK)) svgK = null;   // nacht-artb: Text in einer SVG-Grafik, den das Skript erzeugt hat
+      if (!svgK) warte = { q: qVon(n), wort: wort, tasten: [], zu: false, weg: 0, zeit: setTimeout(function () { var w = warte; warte = null; tastenWeg(w, true); }, 3000) };   // lehnt das Werkzeug ab, kommt kein Start: nach 3 s nichts mehr aufhalten
+      waisenFuer(svgK || klickKnoten({ wort: wort }));   // nacht-artb: S1
+      var wm = { art: 'wunsch', q: qVon(n), gs: gsVon(n) }; erzFelder(wm, n, wort, svgK);
       sende(wm);
     }, true);
     /* Eingabefelder und bearbeitbare Bereiche der Datei selbst (nicht unser Bearbeiten-Modus): nur ⌘Z/Y bleiben dem Browser, sonst ginge das native Rückgängig verloren; ⌘S/⌘P gehen weiter ans Werkzeug */
@@ -942,6 +968,26 @@
        ausrichtung = berechnetes text-align am Start. Kopie (Kennung mehrfach): grund kopie. Gesendet bei selectionchange (entprellt, nur bei
        Änderung) und als Antwort auf frageauswahl (dann zuerst flush). */
     var auswahlZeit = 0, auswahlLetzt = '';
+    /* nacht-artb: Woher stammen die Textknoten der Auswahl? herk[k] = Quellknoten g (-1: keiner), hoff[k] = Offset im Quellknoten (nur wenn der Text seit dem Erfassen gleich blieb).
+       erz: Knoten ohne Quelle (Text vom Skript) mit den Angaben für die Zuordnung in 35q (wie beim Doppelklick) und html (setzt das Skript den Text als HTML ein?).
+       umfeld: Texte um den ersten solchen Knoten. Damit kann das Werkzeug Text, den das Skript verschoben oder erzeugt hat, trotzdem der Quelle zuordnen. */
+    function herkunftVon(tk, i0, i1) {
+      var herk = [], hoff = [], erz = [], umfeld = null, alleT = null;
+      for (var k = i0; k <= i1; k++) {
+        var t = tk[k], e = herkunft.get(t);
+        if (e && e.soll === t.data) { herk.push(e.g); hoff.push(e.off); continue; }
+        herk.push(-1); hoff.push(0);
+        if (!/\S/.test(t.data) || t.data.length > 20000 || erz.length >= 12) continue;
+        if (!alleT) { alleT = texte(D, []).filter(function (x) { return /\S/.test(x.data); }); umfeld = umfeldVon(alleT, t); }
+        var en = { k: k - i0, wert: t.data, nachbar: nachbarVon(alleT, t), html: viaHtml(t), svg: imSvg(t) };
+        if (t.parentNode && t.parentNode.nodeType === 1) en.eltern = elternVon(t);
+        try { var z = linkZiel(t); if (z) en.ziel = z; } catch (e2) { /* ohne Ziel */ }
+        erz.push(en);
+      }
+      var o = { herk: herk, hoff: hoff };
+      if (erz.length) { o.erz = erz; o.umfeld = umfeld || []; }
+      return o;
+    }
     function auswahlInfo() {
       var sl = W.getSelection();
       if (!sl || !sl.rangeCount) return { art: 'auswahl', q: 0 };
@@ -952,7 +998,8 @@
         var qs = qVon(n); if (alle(qs).length !== 1) return { art: 'auswahl', q: 0 };
         var tks = texte(n, []), ks = tks.indexOf(sc);
         if (ks < 0) return { art: 'auswahl', q: 0 };
-        return { art: 'auswahl', q: qs, i0: ks, o0: r.startOffset, i1: ks, o1: r.startOffset, anzahl: tks.length, texte: [sc.data], stelle: true };
+        var hs = herkunftVon(tks, ks, ks);   // nacht-artb
+        return { art: 'auswahl', q: qs, i0: ks, o0: r.startOffset, i1: ks, o1: r.startOffset, anzahl: tks.length, texte: [sc.data], stelle: true, herk: hs.herk, hoff: hs.hoff, erz: hs.erz, umfeld: hs.umfeld };
       }
       if (!n || !D.documentElement.contains(n)) return { art: 'auswahl', q: 0 };
       var q = qVon(n);
@@ -974,8 +1021,9 @@
         for (var pf = p0; pf && pf !== n.parentNode && pf.nodeType === 1; pf = pf.parentNode) fm[name(pf)] = 1;   // Formate am Anfang der Auswahl (für «gedrückt»)
       } catch (x) { aus = ''; }
       var formate = ['b', 'strong', 'i', 'em', 'u', 's', 'del', 'strike', 'sub', 'sup', 'mark', 'a'].filter(function (x) { return fm[x]; }).join(',');
+      var hh = i1 - i0 < 200 ? herkunftVon(tk, i0, i1) : {};   // nacht-artb
       return { art: 'auswahl', q: q, i0: i0, o0: o0, i1: i1, o1: o1, anzahl: tk.length, texte: tk.slice(i0, i1 + 1).map(function (x) { return x.data; }), ausrichtung: aus,
-        schrift: schrift.slice(0, 60), groesse: groesse, formate: formate };
+        schrift: schrift.slice(0, 60), groesse: groesse, formate: formate, herk: hh.herk, hoff: hh.hoff, erz: hh.erz, umfeld: hh.umfeld };
     }
     function meldeAuswahl(antwort) {
       var m = auswahlInfo(), z = JSON.stringify(m);
@@ -1198,6 +1246,8 @@
         if (w0 && Array.isArray(m.erz) && m.erz.length <= 40 && m.erz.every(function (t) { return typeof t === 'string'; }) && ganz(m.ek, -1, 40)) { w0.erz = m.erz.slice(); w0.ek = m.ek; }   // Art b
         if (w0 && w0.erz && m.eltern && typeof m.eltern === 'object' && TAG.test(String(m.eltern.tag || ''))) w0.eltern = { tag: String(m.eltern.tag), cls: kurz(m.eltern.cls, 300) };   // nacht-artb
         if (w0 && w0.erz && Array.isArray(m.nachbarn) && m.nachbarn.length === w0.erz.length && m.nachbarn.every(function (x) { return x && typeof x === 'object' && (x.vor == null || typeof x.vor === 'string') && (x.nach == null || typeof x.nach === 'string'); })) w0.nachbarn = m.nachbarn.map(function (x) { return { vor: x.vor == null ? null : kurz(x.vor, 300), nach: x.nach == null ? null : kurz(x.nach, 300) }; });   // nacht-artb
+        if (w0 && w0.erz && Array.isArray(m.umfeld) && m.umfeld.length <= 30 && m.umfeld.every(function (x) { return typeof x === 'string'; })) w0.umfeld = m.umfeld.map(function (x) { return kurz(x, 200); });   // nacht-artb
+        if (w0 && w0.erz && wahr(m.svg)) w0.svg = true;   // nacht-artb: SVG-Text
         if (w0 && w0.erz && Array.isArray(m.ziel) && m.ziel.length <= 2000 && m.ziel.every(function (x) { return ganz(x, 0, 1e6); })) w0.ziel = m.ziel.slice();
         if (w0 && Array.isArray(m.gs) && m.gs.length <= MAX_KNOTEN) { var gsl = m.gs.filter(function (x) { return ganz(x, 0, 1e6); }); if (gsl.length === m.gs.length) w0.gs = gsl; }
         return w0;
@@ -1261,10 +1311,29 @@
         if (!Array.isArray(m.texte) || m.texte.length !== m.i1 - m.i0 + 1) return null;
         var at = [], as = 0;
         for (var ja = 0; ja < m.texte.length; ja++) { if (typeof m.texte[ja] !== 'string' || m.texte[ja].length > MAX_TEXT) return null; as += m.texte[ja].length; if (as > MAX_SUMME) return null; at.push(m.texte[ja]); }
-        return { art: 'auswahl', q: q, i0: m.i0, o0: m.o0, i1: m.i1, o1: m.o1, anzahl: m.anzahl, texte: at,
+        var au = { art: 'auswahl', q: q, i0: m.i0, o0: m.o0, i1: m.i1, o1: m.o1, anzahl: m.anzahl, texte: at,
           ausrichtung: /^[a-z-]{0,20}$/.test(String(m.ausrichtung || '')) ? String(m.ausrichtung || '') : '', antwort: wahr(m.antwort),
           schrift: /^[^<>"';{}]{0,60}$/.test(String(m.schrift || '')) ? String(m.schrift || '') : '', groesse: zahl(m.groesse) && m.groesse >= 0 && m.groesse <= 1000 ? m.groesse : 0,
           formate: /^[a-z,]{0,80}$/.test(String(m.formate || '')) ? String(m.formate || '') : '', stelle: m.stelle === true && m.i0 === m.i1 && m.o0 === m.o1 };
+        /* nacht-artb: Herkunft der Knoten (herk, hoff), Knoten vom Skript (erz) und Umfeld; ungültige Angaben fallen weg, die Auswahl bleibt */
+        if (Array.isArray(m.herk) && Array.isArray(m.hoff) && m.herk.length === at.length && m.hoff.length === at.length && m.herk.every(function (x) { return ganz(x, -1, 1e6); }) && m.hoff.every(function (x) { return ganz(x, 0, 1e7); })) { au.herk = m.herk.slice(); au.hoff = m.hoff.slice(); }
+        if (au.herk && Array.isArray(m.erz) && m.erz.length <= 12) {
+          var ez = [];
+          for (var je = 0; je < m.erz.length; je++) {
+            var x = m.erz[je];
+            if (!x || typeof x !== 'object' || !ganz(x.k, 0, at.length - 1) || typeof x.wert !== 'string' || x.wert.length > 20000) { ez = null; break; }
+            var o = { k: x.k, wert: x.wert, html: wahr(x.html), svg: wahr(x.svg) };
+            if (x.eltern && typeof x.eltern === 'object' && TAG.test(String(x.eltern.tag || ''))) o.eltern = { tag: String(x.eltern.tag), cls: kurz(x.eltern.cls, 300) };
+            if (x.nachbar && typeof x.nachbar === 'object') o.nachbar = { vor: typeof x.nachbar.vor === 'string' ? kurz(x.nachbar.vor, 300) : null, nach: typeof x.nachbar.nach === 'string' ? kurz(x.nachbar.nach, 300) : null };
+            if (Array.isArray(x.ziel) && x.ziel.length <= 2000 && x.ziel.every(function (g) { return ganz(g, 0, 1e6); })) o.ziel = x.ziel.slice();
+            ez.push(o);
+          }
+          if (ez && ez.length) {
+            au.erz = ez;
+            au.umfeld = Array.isArray(m.umfeld) && m.umfeld.length <= 30 && m.umfeld.every(function (x) { return typeof x === 'string'; }) ? m.umfeld.map(function (x) { return kurz(x, 200); }) : [];
+          }
+        }
+        return au;
       }
       case 'anzeige': return typeof B.pruefeAnzeige === 'function' ? B.pruefeAnzeige(m, n) : null;   // nacht-band-g (35p-g)
       case 'drucke': return { art: 'drucke' };
