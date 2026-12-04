@@ -10,6 +10,7 @@ run(async(W,FILE)=>{
  const info=await W.fev(SUCHE);console.log(JSON.stringify(info));
  const POSI=i=>`(()=>{if(!window.__emStellen)return null;const t=window.__emStellen[${i}];if(!t||!t.isConnected)return null;t.parentElement.scrollIntoView({block:'center'});const m=/\\p{L}{2,}/u.exec(t.data);const r=document.createRange();r.setStart(t,m.index);r.setEnd(t,m.index+m[0].length);const b=r.getBoundingClientRect();const el=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return {x:b.x+b.width/2,y:b.y+b.height/2,innerW:innerWidth,innerH:innerHeight,trifft:!!el&&(el===t.parentElement||t.parentElement.contains(el)),wort:m[0]}})()`;
  const ceDa=()=>W.fev(`!!document.querySelector('[contenteditable]:not([contenteditable=false])')`);
+ await W.evalJs(`window.__log=[];(function(){const o=LW.hoOriginal.sende;LW.hoOriginal.sende=function(m){if(m&&m.art==='bearbeite')window.__log.push({art:m.art,erz:(m.erzeugt||[]).map(e=>({a:e.art,w:String(e.wert).slice(0,30),segs:e.segs&&e.segs.length,satz:e.satz&&e.satz.slice(0,40)})),ek:m.ek});return o.apply(this,arguments)}})()`);
  const res=[];
  for(let i=0;i<info.stellen;i++){ if(nur&&!nur.includes(i))continue;
   if(!(await W.fev(`!!window.__emStellen&&window.__emStellen[${i}]&&window.__emStellen[${i}].isConnected`)))await W.fev(SUCHE);
@@ -20,7 +21,7 @@ run(async(W,FILE)=>{
   const txt=await W.fev(`window.__emStellen[${i}].data.trim().slice(0,50)`);
   await W.mouse(fr.x+p2.x*k,fr.y+p2.y*k,2);
   let ce=false,nt=[];for(let w=0;w<(+process.env.WARTE||12);w++){await sleep(300);ce=await ceDa();nt=(await W.toasts()).filter(t=>!tv.includes(t));if(ce||nt.length)break;}
-  res.push({i,txt,ce,nt});console.log(i,ce?'BEARB':'ABGEL',JSON.stringify(txt),nt.join(' | ').slice(0,100));
+  const lg=await W.evalJs('JSON.stringify(window.__log.splice(0))');res.push({i,txt,ce,nt,lg});console.log(i,ce?'BEARB':'ABGEL',JSON.stringify(txt),nt.join(' | ').slice(0,60),lg.slice(0,300));
   await W.key('Escape');await sleep(400);
  }
  const ok=res.filter(r=>r.ce).length,still=res.filter(r=>!r.ce&&!(r.nt||[]).length&&r.s!=='nichtErreichbar').length;

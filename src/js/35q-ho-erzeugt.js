@@ -251,10 +251,10 @@
     /* a) das Literal enthält den ganzen Wortlaut (z. B. «<i></i>Text» oder die ganze Zeichenkette) */
     var la = [], lvor = null;
     lits.forEach(function (l) { if (!l.json) trefferIn(l, T).forEach(function (h) { la.push(h); }); });
+    if (la.length > 1) { var lg = la.filter(function (x) { return x.segs || x.lit.wert === T || /<[a-zA-Z\/!][^>]*>/.test(x.lit.wert); }); if (lg.length >= 1 && lg.length < la.length) la = lg; }   // nacht-ls107b: der Text füllt eine Zeichenkette ganz (ein Knopf «Sitzt»): solche gehen vor Sätzen, die das Wort nur enthalten
     if (la.length > 1 && hinweis.eltern) { var lk = la.filter(function (x) { return kontextPasst(x.lit.wert, x.off, hinweis.eltern); }); if (lk.length >= 1) la = lk; }   // nacht-artb: Treffer mit passendem Tag davor gehen vor (auch mehrere), bei einem ist es entschieden
     if (la.length > 1 && hinweis.nachbar) { var ln = la.filter(function (x) { return nachbarnPassen(x, hinweis.nachbar, a); }); if (ln.length === 1) la = ln; else if (ln.length > 1) lvor = ln; }   // nacht-artb: gleiche Nachbartexte
     if (la.length > 1 && Array.isArray(hinweis.umfeld) && hinweis.umfeld.length) { var lu = abstimmung(a, lvor || la, hinweis.umfeld, T); if (lu) la = [lu]; }   // nacht-artb: Umfeld entscheidet
-    if (la.length > 1) { var lg = la.filter(function (x) { return x.segs || x.lit.wert === T || /<[a-zA-Z\/!][^>]*>/.test(x.lit.wert); }); if (lg.length >= 1 && lg.length < la.length) la = lg; }   // nacht-ls107b: der Text füllt eine Zeichenkette ganz (ein Knopf «Sitzt»): solche gehen vor Sätzen, die das Wort nur enthalten
     /* nacht-artb: Text in einem Sprung-Link: der Ursprung ist im Ziel des Links, wenn der Wortlaut dort genau einmal steht (z. B. Inhaltsspur -> Titel) */
     var kZiel = null;
     if (Array.isArray(hinweis.ziel) && hinweis.ziel.length) {
@@ -280,8 +280,21 @@
     }
     if (!la.length) {
       var z0 = zerlege(false);
-      if (!z0.teile.length) { var z1 = zerlege(true); if (z1.teile.length) z0 = z1; }
+      var jGanz = lits.some(function (l) { return l.json && trefferIn(l, T).length; });   // der ganze Text steht in den Daten: das geht vor Teilen
+      if (!z0.teile.length && !jGanz) { var z1 = zerlege(true); if (z1.teile.length) z0 = z1; }
       teile = z0.teile; mehrfachTeil = z0.mehrfach;
+    }
+    /* nacht-ls107b: Wortlaut = Ende eines Vorlagen-Stücks + berechneter Wert (z. B. «LS » + ${D.meta.ls}): das Stück davor ist der änderbare Teil, der Wert bleibt berechnet */
+    if (!la.length && !teile.length) {
+      var rd = [];
+      lits.forEach(function (l) {
+        if (!l.teil || l.json) return;
+        var tail = /([^<>]*)$/.exec(l.wert)[1];
+        if (tail.trim().length >= 2 && T.length > tail.length && T.indexOf(tail) === 0 && l.wert.length >= tail.length) rd.push({ l: l, tail: tail });
+      });
+      if (rd.length > 1 && hinweis.eltern) { var rk = rd.filter(function (x) { return kontextPasst(x.l.wert, x.l.wert.length - x.tail.length, hinweis.eltern); }); if (rk.length >= 1) rd = rk; }
+      if (rd.length > 1 && Array.isArray(hinweis.umfeld) && hinweis.umfeld.length) { var pr = abstimmung(a, rd.map(function (x) { return { lit: x.l, x: x }; }), hinweis.umfeld, T); if (pr) rd = [pr.x]; }
+      if (rd.length === 1) teile = [{ s: 0, e: rd[0].tail.length, lit: rd[0].l.i, off: rd[0].l.wert.length - rd[0].tail.length, wert: rd[0].l.wert }];
     }
     var kEin = k.length === 1 ? k[0] : null;
     /* nacht-artb: eine einzige Zeichenkette im Skript geht vor (vorher «mehrdeutig», wenn der Wortlaut auch einmal im Körper stand). Ist die Wahl falsch,
@@ -310,7 +323,8 @@
   E.klassifiziere = function (a, werte, hinweis) {
     return (Array.isArray(werte) ? werte : []).map(function (T, k) {
       var h = hinweis;
-      if (hinweis && Array.isArray(hinweis.nachbarn)) { h = Object.assign({}, hinweis); h.nachbar = hinweis.nachbarn[k] || null; }   // nacht-artb: Nachbartexte je Knoten
+      if (hinweis && Array.isArray(hinweis.nachbarn)) { h = Object.assign({}, hinweis); h.nachbar = hinweis.nachbarn[k] || null; }
+      if (hinweis && Array.isArray(hinweis.elternN) && hinweis.elternN[k]) { if (h === hinweis) h = Object.assign({}, hinweis); h.eltern = hinweis.elternN[k]; }   // nacht-ls107b: Elternelement des jeweiligen Knotens   // nacht-artb: Nachbartexte je Knoten
       return eins(a, String(T), h);
     });
   };

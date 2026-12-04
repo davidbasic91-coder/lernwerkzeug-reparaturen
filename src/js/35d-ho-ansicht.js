@@ -557,7 +557,7 @@
         if (m.q && !m.von && S.bearbeitet) S.bearbeitet = false;
         LW.melde('ho-wahl', S.wahl);
         break;
-      case 'wunsch': if (m.svg && Array.isArray(m.erz)) O.svgBearbeite(m); else O.bearbeite(m.q, m.gs, m.erz, m.ek, { eltern: m.eltern, ziel: m.ziel, nachbarn: m.nachbarn, umfeld: m.umfeld }); break;   // nacht-artb: umfeld, SVG-Text
+      case 'wunsch': if (m.svg && Array.isArray(m.erz)) O.svgBearbeite(m); else O.bearbeite(m.q, m.gs, m.erz, m.ek, { eltern: m.eltern, elternN: m.elternN, ziel: m.ziel, nachbarn: m.nachbarn, umfeld: m.umfeld }); break;   // nacht-artb: umfeld, SVG-Text
       case 'inventarListe': break;   // nacht-artb: Antwort auf O.artbInventar (erfuelle unten)
       case 'bearbeitet': S.bearbeitet = true; S.anhang = null; S.bearbQ = m.q; break;
       case 'abgelehnt': S.bearbeitet = false; ui.toast(m.grund === 'erz' && m.satz ? m.satz : GRUND_TEXT[m.grund] || 'Das lässt sich hier nicht ändern.', 'hinweis'); break;

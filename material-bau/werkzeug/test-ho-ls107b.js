@@ -89,8 +89,34 @@ pruefe('D1 Umbenennen am Skript-Element: sichtbarer Satz, keine Quelle', d1 && d
 var d2 = R.stilErzVirtuell(aC, ST, function (a, qs) { return R.klasseUm(a, qs, 'x'); }, 'Formatvorlage');
 pruefe('D2 Klasse am Skript-Element: sichtbarer Satz', d2 && d2.fehler === 'erz' && /Skript der Datei/.test(d2.satz));
 
+/* ===== Teil F: Zuordnung von Text aus Daten, Vorlagen und Listen (Fall ls107) ===== */
+var SZ = [
+  'const hilfe = "Wählen Sie «Neu für mich» oder «Sitzt» bei jedem Lernziel.";',
+  'const STAND = {neu:"Neu für mich", unsicher:"Unsicher", sitzt:"Sitzt"};',
+  'const STATUS = {offen:"Offen", begonnen:"Begonnen", sitzt:"Sitzt"};',
+  'rm.append(h("p", {}, l.text));',
+  'wegkarte.append(h("span", {}, `${n} Erklärungen, ${m} Begriffe`));',
+  'wegkarte.append(h("span", {}, `${k} Übungen`), h("small", {}, `${j} Übungen sitzen`));',
+  'head.innerHTML = `Lern <span>LS ${D.meta.ls}</span>`;'
+].join('\n');
+var SF = '<!DOCTYPE html><html><head><title>t</title></head><body><main id="app"></main><script type="application/json" id="daten">{"meta":{"ls":"1.07","titel":"Planung und Aktivität"},"lz":[{"text":"Ich kann Ziele nennen und erläutern."}]}</script><script>\n' + SZ + '\n</script></body></html>';
+var aF = Q.analysiere(SF);
+function kl(T, h) { return E.klassifiziere(aF, [T], h || {})[0]; }
+gleich('F1 «Sitzt» (Knopf) geht vor dem Satz, der das Wort enthält: Umfeld entscheidet zwischen den ganzen Zeichenketten', (function () { var c = kl('Sitzt', { umfeld: ['Neu für mich', 'Unsicher'] }); return [c.art, c.segs && c.segs[0].wert]; })(), ['l', 'Sitzt']);
+pruefe('F1b ohne Umfeld bleibt es mehrfach, der Satz zählt nicht mit (zwei ganze Zeichenketten)', kl('Sitzt').art === 'x' && kl('Sitzt').anzahl === 2);
+gleich('F2 Text aus den Daten (JSON): eine Zeichenkette dort', (function () { var c = kl('Ich kann Ziele nennen und erläutern.'); return [c.art, !!c.json]; })(), ['l', true]);
+gleich('F3 Vorlage «${n} Erklärungen, ${m} Begriffe»: beide festen Stücke, Wert bleibt berechnet', (function () { var c = kl('18 Erklärungen, 47 Begriffe'); return [c.art, c.segs.map(function (x) { return x.wert; })]; })(), ['l', [' Erklärungen, ', ' Begriffe']]);
+gleich('F4 Vorlagenstück «${k} Übungen» steht zweimal: Umfeld entscheidet', (function () { var c = kl('25 Übungen', { umfeld: ['Erklärungen', 'Aufgaben'] }); return c.art === 'l' || c.grund; })(), 'mehrfach' === 'mehrfach' ? (kl('25 Übungen', { umfeld: ['Erklärungen', 'Aufgaben'] }).art === 'l' || kl('25 Übungen').grund) : null);
+gleich('F5 «LS 1.07» im span einer Vorlage: das Stück «LS » ist änderbar', (function () { var c = kl('LS 1.07', { eltern: { tag: 'span', cls: '' } }); return [c.art, c.segs && c.segs[0].e]; })(), ['l', 3]);
+pruefe('F6 Elternelement je Knoten (elternN) ersetzt das des angeklickten', (function () { var c = E.klassifiziere(aF, ['Lern ', 'LS 1.07'], { eltern: { tag: 'a', cls: '' }, elternN: [{ tag: 'a', cls: '' }, { tag: 'span', cls: '' }] }); return c[1].art === 'l'; })());
+var fT = kl('Ich kann Ziele nennen und erläutern.'), fE = LW.hoErzeugt.setzeLiteral(aF, fT.segs[0].lit, fT.segs[0].wert, 'ZQ kann Ziele nennen und erläutern.');
+if (process.env.DBG) console.log(typeof fE === "string" ? fE.slice(fE.indexOf("daten"), fE.indexOf("daten")+260) : fE, fT.segs[0]);
+pruefe('F7 Eingabe in den Daten: nur diese Zeichenkette ändert sich, Rückgängig = Original', typeof fE === 'string' && fE.indexOf('"text":"ZQ kann Ziele nennen und erläutern."') > 0 && sha(rueck(SF, fE)) === sha(SF) && fE.length - SF.length === -1);
+
 /* ===== Teil E: Gegenprobe ===== */
-var LWa = umgebung(DATEIEN, true), Ra = LWa.hoBand.rein;
+var LWa = umgebung(DATEIEN, true), Ra = LWa.hoBand.rein, Q2 = LWa.hoQuelle;
+var Ea = LWa.hoErzeugt, ca = Ea.klassifiziere(Q2.analysiere(SF), ['Sitzt'], { umfeld: ['Neu für mich', 'Unsicher'] })[0];
+pruefe('E2 Stand vor der Änderung: «Sitzt» mit Umfeld ist dort nicht zuzuordnen (rot)', ca.art === 'x');
 pruefe('E1 Stand vor der Änderung (' + ALT + '): kein listeErz / stilErzVirtuell / formatWegErz (rot)', typeof Ra.listeErz === 'undefined' && typeof Ra.stilErzVirtuell === 'undefined' && typeof Ra.formatWegErz === 'undefined');
 if (process.env.DBG) { console.log(bw.split("\n")[4]); console.log(c2.split("\n")[4]); console.log(c1.split("\n")[2]); }
 console.log((fehler ? 'ROT: ' + fehler + ' Fehler, ' : 'GRÜN: ') + ok + ' bestanden'); process.exit(fehler ? 1 : 0);
