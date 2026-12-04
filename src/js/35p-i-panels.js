@@ -93,9 +93,18 @@
   function escT(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   /* -> { html, titel } | { fehler } */
   P.ablageHtml = function (a, q, m) {
-    if (!m || !m.daten) return { fehler: 'Diese Datei lässt sich nicht einfügen. Möglich sind Bilder (PNG, JPEG, GIF, WebP, SVG bis 8 MB) sowie HTML- und Textdateien bis 2 MB.' };
+    if (!m || !m.daten) return { fehler: m && m.fehler ? 'Die Datei lässt sich nicht einfügen: ' + m.fehler + '.' : 'Die Datei ist leer.' };   // nacht/ablehnungen: keine Typ- und Grössengrenze mehr
     var tag = m.typ === 'bild' ? 'img' : 'p', klasse = K() && q ? K().vorschlag(a, q, tag, m.vor ? 'vor' : 'nach') : '';
     if (m.typ === 'bild') return { titel: 'Bild einfügen (hineingezogen)', html: K().html('img', { klasse: klasse, src: m.daten, alt: String(m.name || '').replace(/\.[^.]*$/, '') }) };
+    var nameOhne = String(m.name || '').replace(/\.[^.]*$/, ''), escA = function (t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+    if (m.typ === 'video' || m.typ === 'ton') {   // nacht/ablehnungen: eingebettet (data:), wie Word ein Video einbettet
+      var mt = m.typ === 'video' ? 'video' : 'audio';
+      return { titel: (mt === 'video' ? 'Video' : 'Ton') + ' einfügen (hineingezogen)', html: '<' + mt + ' controls preload="metadata"' + (klasse ? ' class="' + escA(klasse) + '"' : '') + ' src="' + escA(m.daten) + '" title="' + escA(nameOhne) + '"></' + mt + '>' };
+    }
+    if (m.typ === 'datei') {   // nacht/ablehnungen: jede andere Datei eingebettet als Link zum Herunterladen (Word: Objekt als Symbol)
+      var du = String(m.daten).replace(/^data:(?:text\/html|application\/xhtml\+xml|image\/svg\+xml|text\/xml|application\/xml)?(;|,)/i, 'data:application/octet-stream$1');   // nie als Seite öffnen
+      return { titel: 'Datei einfügen (hineingezogen)', html: '<p' + (klasse ? ' class="' + escA(klasse) + '"' : '') + '><a href="' + escA(du) + '" download="' + escA(m.name || 'Datei') + '">' + escT(m.name || 'Datei') + '</a></p>' };
+    }
     if (m.typ === 'html') {
       var t = m.daten;
       var bm = /<body[^>]*>([\s\S]*?)(?:<\/body>|$)/i.exec(t); if (bm) t = bm[1].replace(/<script[\s\S]*?<\/script>/gi, '');   // ganze Seite: nur der Inhalt von body, ohne Skripte

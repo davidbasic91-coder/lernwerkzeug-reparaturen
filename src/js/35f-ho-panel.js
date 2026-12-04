@@ -214,14 +214,30 @@
     return abschnitt('Element', teile, { 'aria-label': 'Gewähltes Element' });
   }
 
+  /* nacht/ablehnungen: Bild aus Datei lesen, ohne Grössen- und Formatgrenze (wie Word: jedes Bild). Was der Browser nicht anzeigen kann
+     (z. B. TIFF, HEIC in Chrome), wird mit Grund gemeldet: Versuch über new Image(). -> Promise<{ url } | { fehler }> */
+  LW.hoBildLesen = function (f) {
+    return new Promise(function (ok) {
+      var r = new FileReader();
+      r.onerror = function () { ok({ fehler: 'Die Datei liess sich nicht lesen.' }); };
+      r.onload = function () {
+        var url = String(r.result || ''), im = new Image(), fertig = false;
+        im.onload = function () { if (!fertig) { fertig = true; ok({ url: url, b: im.naturalWidth, h: im.naturalHeight }); } };
+        im.onerror = function () { if (!fertig) { fertig = true; ok({ fehler: 'Dieses Bildformat (' + (f.type || String(f.name || '').replace(/^.*\./, '.') || 'unbekannt') + ') kann der Browser nicht anzeigen, darum auch die HTML-Datei nicht. Bitte das Bild als PNG oder JPEG speichern und erneut wählen.' }); } };
+        im.src = url;
+      };
+      r.readAsDataURL(f);
+    });
+  };
   function bildErsetzen(q, tag, merk) {
-    var e = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/gif,image/webp,image/svg+xml' });
+    var e = el('input', { type: 'file', accept: 'image/*' });
     e.addEventListener('change', function () {
       var f = e.files && e.files[0]; if (!f) return;
-      if (f.size > 8 * 1024 * 1024) { ui.toast('Das Bild ist zu gross (über 8 MB).', 'hinweis'); return; }
-      var r = new FileReader();
-      r.onload = function () { var a2 = frisch(q, tag, merk); if (!a2) return; if (aendere('Bild ersetzen', Q().setzeAttribut(a2, q, 'src', String(r.result)), { ansicht: { was: 'attr', q: q, name: 'src', wert: String(r.result) } })) nachfuehren(merk, q, tag); };
-      r.readAsDataURL(f);
+      LW.hoBildLesen(f).then(function (rb) {
+      if (rb.fehler) { ui.toast(rb.fehler, 'hinweis'); return; }
+      var r = { result: rb.url };
+      (function () { var a2 = frisch(q, tag, merk); if (!a2) return; if (aendere('Bild ersetzen', Q().setzeAttribut(a2, q, 'src', String(r.result)), { ansicht: { was: 'attr', q: q, name: 'src', wert: String(r.result) } })) nachfuehren(merk, q, tag); })();
+      });
     });
     e.click();
   }

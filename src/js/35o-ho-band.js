@@ -2633,7 +2633,7 @@
       var e = document.createElement('input'); e.type = 'file'; e.accept = accept;
       e.addEventListener('change', function () {
         var f = e.files && e.files[0]; if (!f) return ok(null);
-        if (f.size > 8 * 1024 * 1024) { toast('Das Bild ist zu gross (über 8 MB).'); return ok(null); }
+        if (/image/.test(accept) && LW.hoBildLesen) { LW.hoBildLesen(f).then(function (rb) { if (rb.fehler) toast(rb.fehler); ok(rb.fehler ? null : rb.url); }); return; }   // nacht/ablehnungen: ohne 8-MB-Grenze, jedes Format, das der Browser zeigt
         var r = new FileReader(); r.onload = function () { ok(String(r.result)); }; r.onerror = function () { ok(null); }; r.readAsDataURL(f);
       });
       e.click();
@@ -2642,7 +2642,7 @@
   function bildGrund() { return bildQ() ? true : TEXTE.bild; }
   def('bild.ersetzen', bildGrund, function () {
     var q = bildQ();
-    return B.dateiWaehlen('image/png,image/jpeg,image/gif,image/webp,image/svg+xml').then(function (d) { return d ? schreibe('Bild ersetzen', R.bildErsetzen(O().analyse(), q, d), { umbruch: true }) : false; });
+    return B.dateiWaehlen('image/*').then(function (d) { return d ? schreibe('Bild ersetzen', R.bildErsetzen(O().analyse(), q, d), { umbruch: true }) : false; });
   });
   def('bild.verhaeltnis', bildGrund, function () { return schreibe('Originalverhältnis', R.verhaeltnis(O().analyse(), bildQ()), { umbruch: true }); });
   def('bild.zuschneiden-prozent', bildGrund, function () {
@@ -2963,7 +2963,7 @@
   });
   def('bild.frei', seiteGrund, function () {
     var p = aktSeite();
-    return B.dateiWaehlen('image/png,image/jpeg,image/gif,image/webp,image/svg+xml').then(function (d) { return d ? schreibe('Bild frei einfügen', R.bildFrei(O().analyse(), p, d, ''), { umbruch: true }) : false; });
+    return B.dateiWaehlen('image/*').then(function (d) { return d ? schreibe('Bild frei einfügen', R.bildFrei(O().analyse(), p, d, ''), { umbruch: true }) : false; });
   });
 
   /* ---------- Block 6 (nacht-band): AutoText, Formel, Video/Ton einfügen, eigene HTML-Bausteine, Vorlesen, Vergleichen ---------- */
@@ -3019,7 +3019,7 @@
   def('baustein.speichern', function () { return LW.ablage && LW.ablage.wertSetzen ? wahlGrund() : 'Die Ablage fehlt.'; }, function (arg) {
     var a = O().analyse(), q = wq(), html = R.bausteinVon(a, q);
     if (R.istFehler(html)) return schreibe('Baustein sichern', html);
-    if (html.length > 2 * 1024 * 1024) { toast('Der Baustein ist zu gross (über 2 MB, meist wegen eingebetteter Bilder).'); return false; }
+    // nacht/ablehnungen: keine 2-MB-Grenze mehr (die Ablage ist IndexedDB; Word kennt bei Bausteinen keine Grenze)
     var go = function (name) {
       name = String(name || '').trim().slice(0, 80); if (!name) return false;
       return hbLaden().then(function () { hbListe = hbListe.filter(function (e) { return e.name !== name; }).concat([{ name: name, html: html }]); return hbSichern(); }).then(function () { toast('Baustein «' + name + '» gesichert. «Bausteine» setzt ihn in jedes Original ein.', 'ok'); return true; });

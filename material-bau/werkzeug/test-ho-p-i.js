@@ -105,7 +105,7 @@ var g4 = ablegen({ typ: 'html', name: 'a.html', daten: '<p>zu <b>offen</p></div>
 var g5 = ablegen({ typ: 'text', name: 'a.txt', daten: 'Erster Absatz\nzweite Zeile\n\nZweiter <Absatz> & mehr' }, pq);
 pruefe('D3 Textdatei: je Absatz ein <p>, maskiert', g5 && /<p>Erster Absatz zweite Zeile<\/p>\s*<p>Zweiter &lt;Absatz&gt; &amp; mehr<\/p>/.test(g5[1]));
 pruefe('D3 Rückgängig = Original', g5 && sha(Q.wendePatch(g5[1], Q.patch(H, g5[1]), true)) === sha0);
-var g6 = ablegen({ typ: 'text', name: 'x.exe', daten: '' }, pq); pruefe('D4 nicht unterstützt/zu gross: Hinweis, nichts geschrieben', !g6 && toasts.length === 1 && /Bilder/.test(toasts[0]));
+var g6 = ablegen({ typ: 'text', name: 'x.exe', daten: '' }, pq); pruefe('D4 leere Datei: Hinweis, nichts geschrieben (nacht/ablehnungen: keine Typ-/Grössengrenze mehr)', !g6 && toasts.length === 1 && /leer/.test(toasts[0]));
 Bd.q0 = 0;
 var g7 = ablegen({ typ: 'text', name: 'a.txt', daten: 'ohne Ziel' }, 0); pruefe('D5 ohne Ablagestelle und ohne Wahl: am Ende der ersten Seite', g7 && /ohne Ziel<\/p>\s*<\/section>/.test(g7[1]));
 
@@ -124,4 +124,19 @@ pruefe('F4 35o: taste:text-bearbeiten über bearbeiteVon', /bearbeiteVon \? O\(\
 pruefe('F5 35f: Reiterkopf-Haken und P.neu', /P\.kopf/.test(lies('35f-ho-panel.js')) && /P\.neu = /.test(lies('35f-ho-panel.js')));
 pruefe('F6 REIHENFOLGE enthält 35p-i-panels.js', /35p-i-panels\.js/.test(fs.readFileSync(path.join(P, 'src', 'REIHENFOLGE.json'), 'utf8')));
 
+/* nacht/ablehnungen: Ziehen und Ablegen ohne Typ- und Grössengrenze (vorher «Diese Datei lässt sich nicht einfügen … bis 8 MB … bis 2 MB») */
+(function () {
+  var a0 = { el: [] };
+  var v = PI.ablageHtml(a0, 0, { typ: 'video', name: 'film.mp4', daten: 'data:video/mp4;base64,AAAA' });
+  pruefe('AB-D1 Video eingebettet', v.html === '<video controls preload="metadata" src="data:video/mp4;base64,AAAA" title="film"></video>');
+  var t = PI.ablageHtml(a0, 0, { typ: 'ton', name: 'ton.mp3', daten: 'data:audio/mpeg;base64,AAAA' });
+  pruefe('AB-D2 Ton eingebettet', /^<audio controls/.test(t.html));
+  var d = PI.ablageHtml(a0, 0, { typ: 'datei', name: 'Plan "A".pdf', daten: 'data:application/pdf;base64,JVBERi0=' });
+  pruefe('AB-D3 andere Datei als Download-Link', d.html === '<p><a href="data:application/pdf;base64,JVBERi0=" download="Plan &quot;A&quot;.pdf">Plan "A".pdf</a></p>');
+  var x = PI.ablageHtml(a0, 0, { typ: 'datei', name: 'x.xml', daten: 'data:text/xml;base64,PHg+' });
+  pruefe('AB-D4 XML/HTML nie als Seite: octet-stream', /href="data:application\/octet-stream;base64,PHg\+"/.test(x.html));
+  var g = PI.ablageHtml(a0, 0, { typ: 'bild', name: 'gross.png', daten: '', fehler: 'Bildformat image/tiff kann der Browser nicht anzeigen; bitte als PNG oder JPEG speichern' });
+  pruefe('AB-D5 nicht anzeigbares Bild: Meldung mit Grund', /image\/tiff/.test(g.fehler));
+  pruefe('AB-D6 keine Grössengrenze mehr im Rahmen (35c)', !/8 \* 1024 \* 1024/.test(lies('35c-ho-bruecke.js')) && !/8 \* 1024 \* 1024/.test(lies('35f-ho-panel.js')) && !/8 \* 1024 \* 1024/.test(lies('35k-ho-einfuegen.js')) && !/[28] \* 1024 \* 1024/.test(lies('35o-ho-band.js')));
+})();
 console.log('test-ho-p-i: ' + ok + ' ok, ' + fehler + ' Fehler'); process.exit(fehler ? 1 : 0);

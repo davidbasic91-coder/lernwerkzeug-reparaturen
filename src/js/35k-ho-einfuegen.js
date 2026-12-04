@@ -142,12 +142,10 @@
     O().aendere(titel, r.src, { waehle: r.stelle, umbruch: true });
   }
   function bild(wo, klasse) {
-    var e = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/gif,image/webp,image/svg+xml' });
+    var e = el('input', { type: 'file', accept: 'image/*' });   // nacht/ablehnungen: jedes Bild, ohne 8-MB-Grenze
     e.addEventListener('change', function () {
       var f = e.files && e.files[0]; if (!f) return;
-      if (f.size > 8 * 1024 * 1024) { ui.toast('Das Bild ist zu gross (über 8 MB).', 'hinweis'); return; }
-      var r = new FileReader();
-      r.onload = function () { einfuegen('img', wo, klasse, { src: String(r.result), alt: f.name.replace(/\.[^.]*$/, '') }); };
+      var r = { readAsDataURL: function () { LW.hoBildLesen(f).then(function (rb) { if (rb.fehler) ui.toast(rb.fehler, 'hinweis'); else einfuegen('img', wo, klasse, { src: rb.url, alt: f.name.replace(/\.[^.]*$/, '') }); }); } };
       r.readAsDataURL(f);
     });
     e.click();

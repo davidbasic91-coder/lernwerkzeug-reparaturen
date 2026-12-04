@@ -624,11 +624,19 @@
       var n = gestempelt(e.target), q = n ? qVon(n) : 0, vor = false;
       try { if (n) { var rg = n.getBoundingClientRect(); vor = e.clientY < rg.top + rg.height / 2; } } catch (x) { /* nach */ }
       var nm = String(f.name || ''), ty = String(f.type || '').toLowerCase(), typ = /^image\/(png|jpe?g|gif|webp|svg\+xml|bmp)$/.test(ty) ? 'bild' : (/\.html?$/i.test(nm) || ty === 'text/html') ? 'html' : (/\.(txt|md|csv)$/i.test(nm) || ty === 'text/plain') ? 'text' : '';
-      if (!typ) { sende({ art: 'ablage', q: q, typ: 'text', name: nm, daten: '', vor: vor }); return; }
-      if (f.size > (typ === 'bild' ? 8 * 1024 * 1024 : 2 * 1024 * 1024)) { sende({ art: 'ablage', q: q, typ: 'text', name: nm, daten: '', vor: vor }); return; }
+      // nacht/ablehnungen: ohne Grössengrenze; Video/Ton eingebettet, jede andere Datei als eingebettete Datei (Link zum Herunterladen), wie Word «Objekt einfügen»
+      if (!typ) typ = /^video\//.test(ty) ? 'video' : /^audio\//.test(ty) ? 'ton' : /^image\//.test(ty) ? 'bild' : 'datei';
       var r = new FileReader();
-      r.onload = function () { sende({ art: 'ablage', q: q, typ: typ, name: nm, daten: String(r.result || ''), vor: vor }); };
-      if (typ === 'bild') r.readAsDataURL(f); else r.readAsText(f);
+      r.onload = function () {
+        var daten = String(r.result || '');
+        if (typ !== 'bild') { sende({ art: 'ablage', q: q, typ: typ, name: nm, mime: ty, daten: daten, vor: vor }); return; }
+        var im = new Image();   // Versuch: zeigt der Browser das Bild? (TIFF/HEIC nein) -> sonst Meldung mit Grund
+        im.onload = function () { sende({ art: 'ablage', q: q, typ: typ, name: nm, mime: ty, daten: daten, vor: vor }); };
+        im.onerror = function () { sende({ art: 'ablage', q: q, typ: typ, name: nm, daten: '', fehler: 'Bildformat ' + (ty || nm.replace(/^.*\./, '.')) + ' kann der Browser nicht anzeigen; bitte als PNG oder JPEG speichern', vor: vor }); };
+        im.src = daten;
+      };
+      r.onerror = function () { sende({ art: 'ablage', q: q, typ: typ, name: nm, daten: '', fehler: String(r.error && r.error.message || 'Lesefehler'), vor: vor }); };
+      if (typ === 'html' || typ === 'text') r.readAsText(f); else r.readAsDataURL(f);
     }, true);
     /* Unsichtbare Zeichen (n1-a): Hat das bearbeitete Element Text, der nicht zu sehen ist (z. B. Klammern, die das Skript der Datei in ein
        verstecktes Element legt), löscht der Browser ihn beim Löschen nebenan mit (gemessen). Dann löschen wir selbst und nur sichtbare Zeichen. */
