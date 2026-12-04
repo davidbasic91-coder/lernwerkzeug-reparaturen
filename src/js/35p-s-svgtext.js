@@ -224,4 +224,23 @@
       return { titel: d.titel, l: l };
     };
   }
+  /* ---------- nacht-timer: Tooltip einer Grafik bearbeiten ----------
+     Ein Tooltip (<title> in der Grafik) ist unsichtbar; das Skript der Datei setzt ihn oft aus Daten zusammen (Lernziel, Titel, Status). Ein Rechtsklick auf die Grafik meldet ihn
+     (Brücke: kontext.tip); «Tooltip bearbeiten …» fragt nach dem Text und ändert, was dahintersteht: das feste Stück der Vorlage oder den Wert in den Daten (Meldung nennt, wo sonst noch gelesen wird). */
+  if (LW.an) LW.an('ho-kontext', function (m) { B.tipp = m && m.tip && Array.isArray(m.tip.erz) ? Object.assign({}, m.tip, { q: m.q }) : null; });
+  if (B.def) B.def('svg.tooltip', function () { return B.tipp ? true : 'Hier gibt es keinen Tooltip: Rechtsklick auf eine Grafik mit Tooltip (Text beim Darüberfahren).'; }, function () {
+    var t = B.tipp; if (!t || !LW.hoOriginal || !LW.hoOriginal.svgBearbeite) return false;
+    LW.hoOriginal.svgBearbeite(Object.assign({}, t, { svg: true, tip: true })); return true;
+  });
+  if (PI && PI.kontextListe) {
+    var alteListe2 = PI.kontextListe;
+    PI.kontextListe = function (art) {
+      var d = alteListe2.apply(this, arguments);
+      if (!B.tipp || !d || !d.l || d.l.some(function (e) { return e && e[1] === 'svg.tooltip'; })) return d;
+      var l = d.l.slice(), i = -1; l.forEach(function (e, k) { if (e && e[1] === 'svg.beschreibung') i = k; });
+      if (i < 0) l.forEach(function (e, k) { if (e && e[1] === 'kommentar.neu') i = k; });
+      l.splice(i >= 0 ? i + 1 : l.length, 0, ['Tooltip bearbeiten …', 'svg.tooltip']);
+      return { titel: d.titel, l: l };
+    };
+  }
 })();

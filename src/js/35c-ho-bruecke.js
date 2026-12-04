@@ -473,6 +473,22 @@
       wm.umfeld = umfeldVon(alleT, t);   // nacht-artb
       if (svgK) wm.svg = true;   // nacht-artb: SVG-Text lässt sich nicht an Ort und Stelle schreiben (contenteditable gilt nicht für SVG), das Werkzeug fragt nach dem neuen Text
     }
+    /* nacht-timer: Tooltip einer Grafik (<title> als Kind eines SVG-Elements, vom Zeiger aus nach oben gesucht), den das Skript der Datei erzeugt hat: Felder zur Zuordnung wie bei «wunsch» */
+    function tooltipVon(t, n) {
+      try {
+        var el = t && t.nodeType === 1 ? t : t && t.parentNode;
+        for (; el && el.nodeType === 1 && imSvg({ parentNode: el }); el = el.parentNode) {
+          for (var c = el.firstChild; c; c = c.nextSibling) {
+            if (c.nodeType !== 1 || name(c) !== 'title') continue;
+            var tk = null; for (var k = c.firstChild; k; k = k.nextSibling) if (k.nodeType === 3 && /\S/.test(k.data)) { tk = k; break; }
+            if (!tk || herkunft.get(tk) || erzL.get(tk)) continue;
+            var wm = {}; erzFelder(wm, n, null, tk);
+            if (Array.isArray(wm.erz)) return wm;
+          }
+        }
+      } catch (x) { /* ohne Tooltip */ }
+      return null;
+    }
     function erzeugtAblehnen(m) {   // ein Knoten ohne Zuordnung (art x): die Meldung des Werkzeugs zeigen (der angeklickte zuerst)
       if (!Array.isArray(m.erzeugt)) return false;
       var x = m.erzeugt[m.ek] && m.erzeugt[m.ek].art === 'x' ? m.erzeugt[m.ek] : m.erzeugt.filter(function (z) { return z && z.art === 'x'; })[0];
@@ -491,7 +507,7 @@
         if (z.art === 'k' && typeof qu[z.g] === 'string' && urwert[z.g] === qu[z.g] && qu[z.g].substr(z.off, x.data.length) === x.data && stuecke[z.g]) {
           var e0 = herkunft.get(stuecke[z.g][0]); herkunft.set(x, { g: z.g, u: e0 ? e0.u : -1, off: z.off, soll: x.data }); stuecke[z.g].push(x); erzK.add(x);
         } else if (z.art === 'l' && Array.isArray(z.segs)) {
-          erzL.set(x, { soll: x.data, segs: z.segs.map(function (sg) { litw[sg.lit] = sg.wert; return { s: sg.s, e: sg.e, lit: sg.lit, off: sg.off }; }) });
+          erzL.set(x, { soll: x.data, segs: z.segs.map(function (sg) { litw[sg.lit] = sg.wert; return { s: sg.s, e: sg.e, lit: sg.lit, off: sg.off, d: sg.daten ? 1 : 0 }; }) });
         } else if (z.art === 'w') erzL.set(x, { soll: x.data, segs: [] });
       });
     }
@@ -528,6 +544,7 @@
         while (h < mm - v && x.vorher.charCodeAt(x.vorher.length - 1 - h) === x.nachher.charCodeAt(x.nachher.length - 1 - h)) h++;
         a0 = v; a1 = x.vorher.length - h;
         c = en.segs.filter(function (s0) { return s0.s <= a0 && a1 <= s0.e; });
+        if (c.length > 1) { var cd = c.filter(function (s0) { return s0.d; }); if (cd.length === 1) c = cd; }   // nacht-timer: an der Grenze zwischen festem Stück und Wert aus den Daten gehört die Änderung dem Wert
         if (c.length !== 1) { aufbau('Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern.'); return false; }   // liegt nicht ganz in einer Zeichenkette des Skripts (berechneter Teil)
         sg = c[0]; lv = neu[sg.lit] !== undefined ? neu[sg.lit] : litw[sg.lit];
         var adj = 0; (versch[sg.lit] || []).forEach(function (z) { if (z.pos <= sg.off) adj += z.delta; });   // nacht-artb: frühere Änderungen in derselben Zeichenkette verschieben die Stelle
@@ -779,7 +796,9 @@
       var n = gestempelt(e.target); if (!n) return;
       e.preventDefault(); e.stopPropagation();
       if (n !== gewaehlt) { dazuWeg(); waehle(n); }
-      sende({ art: 'kontext', q: qVon(n), x: Math.round(e.clientX), y: Math.round(e.clientY) });
+      var km = { art: 'kontext', q: qVon(n), x: Math.round(e.clientX), y: Math.round(e.clientY) }, tt = tooltipVon(e.target, n);
+      if (tt) km.tip = tt;   // nacht-timer: Tooltip der Grafik unter dem Zeiger
+      sende(km);
     }, true);
     D.addEventListener('dblclick', function (e) {
       if (!e.isTrusted || bearb) return;
@@ -1358,6 +1377,16 @@
   function zahl(x) { return typeof x === 'number' && isFinite(x); }
   function kurz(x, n) { return typeof x === 'string' ? x.slice(0, n) : ''; }
   function wahr(x) { return x === true; }
+  /* nacht-timer: die Felder zur Zuordnung von erzeugtem Text (erz, ek, eltern, nachbarn, umfeld, svg, ziel) prüfen und nach w0 übernehmen; gemeinsam für «wunsch» und den Tooltip im «kontext» */
+  function erzAus(m, w0) {
+        if (w0 && Array.isArray(m.erz) && m.erz.length <= 40 && m.erz.every(function (t) { return typeof t === 'string'; }) && ganz(m.ek, -1, 40)) { w0.erz = m.erz.slice(); w0.ek = m.ek; }   // Art b
+        if (w0 && w0.erz && m.eltern && typeof m.eltern === 'object' && TAG.test(String(m.eltern.tag || ''))) w0.eltern = { tag: String(m.eltern.tag), cls: kurz(m.eltern.cls, 300) };   // nacht-artb
+        if (w0 && w0.erz && Array.isArray(m.elternN) && m.elternN.length === w0.erz.length && m.elternN.every(function (x) { return x && typeof x === 'object' && TAG.test(String(x.tag || '')); })) w0.elternN = m.elternN.map(function (x) { return { tag: String(x.tag), cls: kurz(x.cls, 300) }; });   // nacht-ls107b
+        if (w0 && w0.erz && Array.isArray(m.nachbarn) && m.nachbarn.length === w0.erz.length && m.nachbarn.every(function (x) { return x && typeof x === 'object' && (x.vor == null || typeof x.vor === 'string') && (x.nach == null || typeof x.nach === 'string'); })) w0.nachbarn = m.nachbarn.map(function (x) { return { vor: x.vor == null ? null : kurz(x.vor, 300), nach: x.nach == null ? null : kurz(x.nach, 300) }; });   // nacht-artb
+        if (w0 && w0.erz && Array.isArray(m.umfeld) && m.umfeld.length <= 30 && m.umfeld.every(function (x) { return typeof x === 'string'; })) w0.umfeld = m.umfeld.map(function (x) { return kurz(x, 200); });   // nacht-artb
+        if (w0 && w0.erz && wahr(m.svg)) w0.svg = true;   // nacht-artb: SVG-Text
+        if (w0 && w0.erz && Array.isArray(m.ziel) && m.ziel.length <= 2000 && m.ziel.every(function (x) { return ganz(x, 0, 1e6); })) w0.ziel = m.ziel.slice();
+  }
   B.pruefe = function (m, anzahl) {
     if (!m || typeof m !== 'object' || typeof m.art !== 'string') return null;
     var n = +anzahl || 0, q = m.q;
@@ -1380,7 +1409,12 @@
       }
       case 'gezogen': return zahl(m.dx) && zahl(m.dy) && Math.abs(m.dx) <= 20000 && Math.abs(m.dy) <= 20000 ? mitQ({ art: 'gezogen', dx: Math.round(m.dx), dy: Math.round(m.dy) }) : null;   // nacht-band
       case 'gross': return ganz(m.b, 1, 20000) && ganz(m.h, 1, 20000) ? mitQ({ art: 'gross', b: m.b, h: m.h }) : null;   // nacht-band: Grösse per Alt+Pfeil
-      case 'kontext': return ganz(m.x, -1e5, 1e5) && ganz(m.y, -1e5, 1e5) ? mitQ({ art: 'kontext', x: m.x, y: m.y }) : null;   // nacht-band: Rechtsklick
+      case 'kontext': {   // nacht-band: Rechtsklick; nacht-timer: tip = Tooltip (<title>) einer Grafik unter dem Zeiger, mit den Feldern zur Zuordnung
+        if (!ganz(m.x, -1e5, 1e5) || !ganz(m.y, -1e5, 1e5)) return null;
+        var kx = mitQ({ art: 'kontext', x: m.x, y: m.y });
+        if (kx && m.tip && typeof m.tip === 'object') { var tp = {}; tp.erz = null; erzAus(m.tip, tp); if (Array.isArray(tp.erz) && tp.erz.length === 1) kx.tip = tp; }
+        return kx;
+      }
       case 'tastenweg': return ganz(m.anzahl, 1, 1e4) ? mitQ({ art: 'tastenweg', anzahl: m.anzahl }) : null;   // A5-3
       case 'erwartet': return Array.isArray(m.texte) && m.texte.length <= 200 && m.texte.every(function (t) { return typeof t === 'string' && t.length <= MAX_TEXT; }) ? mitQ({ art: 'erwartet', texte: m.texte.slice() }) : null;   // Art b
       case 'dump': return Array.isArray(m.da) && m.da.length <= 200 ? { art: 'dump', da: m.da.map(wahr) } : null;
@@ -1397,13 +1431,7 @@
       }
       case 'wunsch': {   // Probe m9: gs = erfasste Quellknoten im Element (für die Werte der Quelle)
         var w0 = mitQ({ art: 'wunsch' });
-        if (w0 && Array.isArray(m.erz) && m.erz.length <= 40 && m.erz.every(function (t) { return typeof t === 'string'; }) && ganz(m.ek, -1, 40)) { w0.erz = m.erz.slice(); w0.ek = m.ek; }   // Art b
-        if (w0 && w0.erz && m.eltern && typeof m.eltern === 'object' && TAG.test(String(m.eltern.tag || ''))) w0.eltern = { tag: String(m.eltern.tag), cls: kurz(m.eltern.cls, 300) };   // nacht-artb
-        if (w0 && w0.erz && Array.isArray(m.elternN) && m.elternN.length === w0.erz.length && m.elternN.every(function (x) { return x && typeof x === 'object' && TAG.test(String(x.tag || '')); })) w0.elternN = m.elternN.map(function (x) { return { tag: String(x.tag), cls: kurz(x.cls, 300) }; });   // nacht-ls107b
-        if (w0 && w0.erz && Array.isArray(m.nachbarn) && m.nachbarn.length === w0.erz.length && m.nachbarn.every(function (x) { return x && typeof x === 'object' && (x.vor == null || typeof x.vor === 'string') && (x.nach == null || typeof x.nach === 'string'); })) w0.nachbarn = m.nachbarn.map(function (x) { return { vor: x.vor == null ? null : kurz(x.vor, 300), nach: x.nach == null ? null : kurz(x.nach, 300) }; });   // nacht-artb
-        if (w0 && w0.erz && Array.isArray(m.umfeld) && m.umfeld.length <= 30 && m.umfeld.every(function (x) { return typeof x === 'string'; })) w0.umfeld = m.umfeld.map(function (x) { return kurz(x, 200); });   // nacht-artb
-        if (w0 && w0.erz && wahr(m.svg)) w0.svg = true;   // nacht-artb: SVG-Text
-        if (w0 && w0.erz && Array.isArray(m.ziel) && m.ziel.length <= 2000 && m.ziel.every(function (x) { return ganz(x, 0, 1e6); })) w0.ziel = m.ziel.slice();
+        erzAus(m, w0);
         if (w0 && Array.isArray(m.gs) && m.gs.length <= MAX_KNOTEN) { var gsl = m.gs.filter(function (x) { return ganz(x, 0, 1e6); }); if (gsl.length === m.gs.length) w0.gs = gsl; }
         return w0;
       }

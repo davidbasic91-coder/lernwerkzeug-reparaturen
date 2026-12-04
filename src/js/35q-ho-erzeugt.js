@@ -22,19 +22,22 @@
   var ESC = { n: '\n', t: '\t', r: '\r', b: '\b', f: '\f', v: '\v', '0': '\0' };
   function skanne(text, basis) {
     text = String(text); basis = basis || 0;
-    var aus = [], n = text.length;
+    var aus = [], n = text.length, vorl = [], bereiche = [];   // nacht-timer: vorl = Vorlagen mit ${…} (feste Stücke und Ausdrücke in Reihenfolge), bereiche = Kommentare und Regex-Literale
     function zeichenkette(i, q) {   // i zeigt auf das Anführungszeichen; gibt { ende, lit } zurück (lit null bei Unsicherem)
-      var j = i + 1, wert = '', rs = [], re = [], sicher = true, vorlage = q === '`', teile = [], start = j, hatAusdruck = false, vl = vorlage ? { s: basis + i, e: basis + i, ausdr: [] } : null;   // nacht-skriptfett: vl = ganze Vorlage (Anfang, Ende, Ausdrücke)
-      function teil(ende) { if (sicher && wert.length) teile.push({ s: basis + start, e: basis + ende, quote: q, wert: wert, rs: rs, re: re, teil: true, vl: vl }); }   // nacht-artb: festes Stück einer Vorlage zwischen den Ausdrücken
+      var j = i + 1, wert = '', rs = [], re = [], sicher = true, vorlage = q === '`', teile = [], start = j, hatAusdruck = false, folge = [], vl = vorlage ? { s: basis + i, e: basis + i, ausdr: [] } : null;   // nacht-skriptfett: vl = ganze Vorlage (Anfang, Ende, Ausdrücke)
+      function teil(ende) {   // nacht-artb: festes Stück einer Vorlage zwischen den Ausdrücken
+        var o = null;
+        if (sicher && wert.length) { o = { s: basis + start, e: basis + ende, quote: q, wert: wert, rs: rs, re: re, teil: true, vl: vl }; teile.push(o); }
+        folge.push({ t: 'f', lit: o, leer: sicher && !wert.length });   // nacht-timer: Reihenfolge der Stücke und Ausdrücke
+      }
       while (j < n) {
         var c = text.charAt(j);
         if (c === q) {
-          if (hatAusdruck) { teil(j); vl.e = basis + j + 1; return { ende: j + 1, lits: teile, vl: vl }; }
+          if (hatAusdruck) { teil(j); vl.e = basis + j + 1; vorl.push({ s: basis + i, e: basis + j + 1, teile: folge }); return { ende: j + 1, lits: teile, vl: vl }; }
           return { ende: j + 1, lit: sicher ? { s: basis + i, e: basis + j + 1, quote: q, wert: wert, rs: rs, re: re } : null };
         }
         if (c === '\n' && !vorlage) return { ende: j, lit: null };
-        if (vorlage && c === '$' && text.charAt(j + 1) === '{') { teil(j); hatAusdruck = true; wert = ''; rs = []; re = []; sicher = true; var ex0 = j + 2; j = ausdruck(j + 2); vl.ausdr.push([basis + ex0, basis + j - 1]); start = j; continue; }   // nacht-skriptfett: Ausdruck zwischen ${ und }
-
+        if (vorlage && c === '$' && text.charAt(j + 1) === '{') { teil(j); hatAusdruck = true; wert = ''; rs = []; re = []; sicher = true; var ex0 = j + 2; j = ausdruck(ex0); vl.ausdr.push([basis + ex0, basis + j - 1]); folge.push({ t: 'e', src: text.slice(ex0, j - 1) }); start = j; continue; }   // nacht-skriptfett: Ausdruck zwischen ${ und }
         if (c === '\\') {
           var d = text.charAt(j + 1), len = 2, v;
           if (d === 'u') {
@@ -70,8 +73,8 @@
       while (i < n) {
         var c = text.charAt(i);
         if (/\s/.test(c)) { i++; continue; }
-        if (c === '/' && text.charAt(i + 1) === '/') { var z = text.indexOf('\n', i); i = z < 0 ? n : z + 1; continue; }
-        if (c === '/' && text.charAt(i + 1) === '*') { var z2 = text.indexOf('*/', i + 2); i = z2 < 0 ? n : z2 + 2; continue; }
+        if (c === '/' && text.charAt(i + 1) === '/') { var z = text.indexOf('\n', i); bereiche.push([basis + i, basis + (z < 0 ? n : z)]); i = z < 0 ? n : z + 1; continue; }
+        if (c === '/' && text.charAt(i + 1) === '*') { var z2 = text.indexOf('*/', i + 2); bereiche.push([basis + i, basis + (z2 < 0 ? n : z2 + 2)]); i = z2 < 0 ? n : z2 + 2; continue; }
         if (c === '"' || c === "'" || c === '`') {
           var vv = vor, r = zeichenkette(i, c), cx = r.lit || r.lits ? ctxVon(vv, r.ende) : null;
           if (r.lit) { r.lit.ctx = cx; aus.push(r.lit); }
@@ -86,9 +89,10 @@
         if (c === ',') { if (stk.length && stk[stk.length - 1].t === '(') stk[stk.length - 1].arg++; vor = c; i++; continue; }
         if (c === '/') {
           if (regexErlaubt()) {
-            var j = i + 1, kl = false;
+            var j = i + 1, kl = false, i0r = i;
             while (j < n) { var d = text.charAt(j); if (d === '\\') j++; else if (d === '\n') break; else if (kl) { if (d === ']') kl = false; } else if (d === '[') kl = true; else if (d === '/') break; j++; }
             i = j + 1; while (i < n && /[a-z]/i.test(text.charAt(i))) i++;
+            bereiche.push([basis + i0r, basis + i]);
             vor = 's'; continue;
           }
           vor = c; i++; continue;
@@ -100,6 +104,7 @@
     }
     lauf(0, false);
     aus.sort(function (x, y) { return x.s - y.s; });   // nacht-artb: nach Stelle, auch bei Stücken von Vorlagen (Ausdrücke sind verschachtelt)
+    aus.vorlagen = vorl; aus.bereiche = bereiche;   // nacht-timer
     return aus;
   }
   E.skanne = skanne;
@@ -107,22 +112,153 @@
   /* ---------- Literale der Datei ---------- */
   var JSON_ART = /^application\/json$/i;
   var JS_ART = /^(|text\/javascript|application\/javascript|text\/ecmascript|application\/ecmascript|module)$/i;
-  var cacheL = new WeakMap();
-  E.literale = function (a) {
-    if (cacheL.has(a)) return cacheL.get(a);
-    var Q = LW.hoQuelle, aus = [];
-    a.el.forEach(function (n, k) {
+  var JSON_ART = /^application\/(json|[a-z0-9.+-]+\+json)$/i;   // nacht-timer: Daten der Datei im JSON-Block (z. B. <script type="application/json" id="daten">)
+  var cacheL = new WeakMap(), cacheV = new WeakMap(), cacheDat = new WeakMap();
+
+  /* ---------- nacht-timer: Daten im Skript ----------
+     Objekt- und Feldliterale (const DATA = {…}, const STATUS_WORT = {…}, JSON-Block) werden gelesen; jeder Wert, der eine Zeichenkette oder Zahl ist, wird ein Eintrag
+     { art: 'text' | 'zahl', wert, key (Name des Feldes), pfad (z. B. uebungen[3].titel), objekt (Name der Variablen oder 'json:<id>'), skalar (const NAME = Wert), s, e (Stelle in der Datei) }.
+     Eine Zeichenkette ist dasselbe wie ein Literal in E.literale (Feld d zeigt auf den Eintrag); eine Zahl wird ein Pseudo-Literal (zahl: true, wert = Text der Zahl). */
+  function datenParse(text, i0, basis, objekt, aus, skalar) {
+    var n = text.length, i = i0, SZ = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/;
+    function ws() {
+      for (;;) {
+        while (i < n && /\s/.test(text.charAt(i))) i++;
+        if (text.charAt(i) === '/' && text.charAt(i + 1) === '/') { var z = text.indexOf('\n', i); i = z < 0 ? n : z + 1; }
+        else if (text.charAt(i) === '/' && text.charAt(i + 1) === '*') { var z2 = text.indexOf('*/', i + 2); i = z2 < 0 ? n : z2 + 2; }
+        else return;
+      }
+    }
+    function zk() {   // Zeichenkette ab i (Anführungszeichen): { s, e, wert } oder null
+      var q = text.charAt(i), j = i + 1;
+      while (j < n) { var c = text.charAt(j); if (c === '\\') { j += 2; continue; } if (c === q) break; if (c === '\n' && q !== '`') return null; j++; }
+      if (j >= n) return null;
+      var l = skanne(text.slice(i, j + 1))[0], r = { s: basis + i, e: basis + j + 1, wert: l ? l.wert : null };
+      i = j + 1; return r;
+    }
+    function ueberspringe() {   // Ausdruck bis zum nächsten , ] } auf gleicher Tiefe
+      var tief = 0;
+      while (i < n) {
+        var c = text.charAt(i);
+        if (c === '"' || c === "'" || c === '`') { if (!zk()) return false; continue; }
+        if (c === '(' || c === '[' || c === '{') tief++;
+        else if (c === ')' || c === ']' || c === '}') { if (tief === 0) return true; tief--; }
+        else if (c === ',' && tief === 0) return true;
+        i++;
+      }
+      return false;
+    }
+    function ende(vor) {   // steht hinter dem Wert ein Ende (, } ] ; oder, bei Skalaren, eine neue Zeile)?
+      ws();
+      return i >= n || ',}];'.indexOf(text.charAt(i)) >= 0 || (skalar && /\n/.test(text.slice(vor, i)));
+    }
+    function wert(pfad, key) {
+      ws(); var c = text.charAt(i), m, v0 = i;
+      if (c === '"' || c === "'") {
+        var z = zk(); if (!z) return false;
+        if (!ende(i)) return ueberspringe();
+        if (z.wert !== null) aus.push({ art: 'text', wert: z.wert, key: key, pfad: pfad, objekt: objekt, skalar: !!skalar, s: z.s, e: z.e });
+        return true;
+      }
+      if (c === '{') return objekt_(pfad);
+      if (c === '[') return feld(pfad, key);
+      if ((m = SZ.exec(text.slice(i, i + 40)))) {
+        i += m[0].length;
+        if (!ende(i)) return ueberspringe();
+        aus.push({ art: 'zahl', wert: m[0], key: key, pfad: pfad, objekt: objekt, skalar: !!skalar, s: basis + v0, e: basis + v0 + m[0].length });
+        return true;
+      }
+      return ueberspringe();
+    }
+    function objekt_(pfad) {
+      i++;
+      for (;;) {
+        ws(); if (i >= n) return false;
+        if (text.charAt(i) === '}') { i++; return true; }
+        var k, c = text.charAt(i), m;
+        if (c === '"' || c === "'") { var z = zk(); if (!z) return false; k = z.wert; }
+        else if ((m = /^[A-Za-z_$][\w$]*|^\d+/.exec(text.slice(i, i + 80)))) { k = m[0]; i += k.length; }
+        else return false;
+        ws();
+        if (text.charAt(i) === ':') { i++; if (!wert(pfad ? pfad + '.' + k : k, k)) return false; }
+        else if (!ueberspringe()) return false;
+        ws();
+        if (text.charAt(i) === ',') { i++; continue; }
+        if (text.charAt(i) === '}') { i++; return true; }
+        return false;
+      }
+    }
+    function feld(pfad, key) {
+      i++; var nr = 0;
+      for (;;) {
+        ws(); if (i >= n) return false;
+        if (text.charAt(i) === ']') { i++; return true; }
+        if (!wert(pfad + '[' + nr + ']', key)) return false;
+        nr++; ws();
+        if (text.charAt(i) === ',') { i++; continue; }
+        if (text.charAt(i) === ']') { i++; return true; }
+        return false;
+      }
+    }
+    var c0 = text.charAt(i);
+    var wurzel = objekt.indexOf('json:') === 0 ? '' : objekt;
+    return c0 === '{' ? objekt_(wurzel) : c0 === '[' ? feld(wurzel, objekt) : wert(objekt, objekt);
+  }
+  /* Einträge eines Skriptes: JSON-Block (ganzer Inhalt) oder JS (Zuweisungen NAME = {…} | […] | Zeichenkette | Zahl) */
+  function datenScan(text, basis, json, id, sk) {
+    var aus = [], i, m;
+    if (json) { i = 0; while (i < text.length && /\s/.test(text.charAt(i))) i++; datenParse(text, i, basis, 'json:' + (id || ''), aus, false); return aus; }
+    var innen = function (p) {
+      for (var k = 0; k < sk.bereiche.length; k++) if (p >= sk.bereiche[k][0] && p < sk.bereiche[k][1]) return true;
+      for (var k2 = 0; k2 < sk.length; k2++) { if (sk[k2].s >= p + basis) break; if (p + basis < sk[k2].e && p + basis > sk[k2].s) return true; }
+      return false;
+    };
+    var re = /(?:\b(const|let|var)\s+)?([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\s*=(?![=>])\s*(?=[{\["'\d-])/g;
+    while ((m = re.exec(text))) {
+      var vor = text.charAt(m.index - 1);
+      if (!m[1] && /[\w$.]/.test(vor)) continue;   // mitten in einem Namen
+      if (!m[1] && /[!<>=+\-*\/%&|^]/.test(vor)) continue;   // +=, <= usw.
+      if (innen(m.index)) continue;
+      var kopf = m.index + m[0].length, c = text.charAt(kopf);
+      if ((c === '"' || c === "'" || /[\d-]/.test(c)) && !m[1]) continue;   // Skalare nur bei const/let/var
+      var vorher = aus.length;
+      datenParse(text, kopf, basis, m[2], aus, c !== '{' && c !== '[');
+      if (aus.length > vorher) { var ende = aus[aus.length - 1].e - basis; if (ende > re.lastIndex) re.lastIndex = ende; }
+    }
+    return aus;
+  }
+  function skripte(a) {   // Skripte der Datei: [{ k (Knoten-Nr), art: 'js' | 'json', text, s, id }]
+    var aus = [];
+    a.el.forEach(function (n, kk) {
       if (n.tagName !== 'script') return;
       var typ = (n.attrs || []).filter(function (x) { return x.name === 'type'; })[0], hat = (n.attrs || []).some(function (x) { return x.name === 'src'; });
-      var tv = typ ? typ.value.trim() : '', json = JSON_ART.test(tv);   // nacht-skriptfett: Daten der Datei (<script type="application/json">) sind Zeichenketten wie im Skript, aber nur Fallback der Zuordnung
-      if (hat || (!JS_ART.test(tv) && !json)) return;
-      var r = Q.rohtext(a, k + 1); if (r.fehler) return;
-      skanne(r.text, r.s).forEach(function (l) { l.q = k + 1; if (json) l.json = true; aus.push(l); });
+      var id = (n.attrs || []).filter(function (x) { return x.name === 'id'; })[0], t = typ ? typ.value.trim() : '', art = hat ? null : JS_ART.test(t) ? 'js' : JSON_ART.test(t) ? 'json' : null;
+      if (!art) return;
+      var r = LW.hoQuelle.rohtext(a, kk + 1); if (r.fehler) return;
+      aus.push({ k: kk + 1, art: art, text: r.text, s: r.s, id: id ? id.value : '' });
     });
+    return aus;
+  }
+  E.literale = function (a) {
+    if (cacheL.has(a)) return cacheL.get(a);
+    var aus = [], vorl = [], dat = [];
+    skripte(a).forEach(function (sc) {
+      var sk = skanne(sc.text, sc.s), d = datenScan(sc.text, sc.s, sc.art === 'json', sc.id, sk), nachS = Object.create(null), ls;
+      d.forEach(function (e) { e.q = sc.k; if (e.art === 'text') nachS[e.s] = e; dat.push(e); });
+      if (sc.art === 'json') ls = sk.filter(function (l) { return nachS[l.s]; });   // nur Werte, keine Feldnamen
+      else ls = sk;
+      ls.forEach(function (l) { l.q = sc.k; if (sc.art === 'json') l.json = true; if (nachS[l.s]) { l.d = nachS[l.s]; nachS[l.s].lit = l; } aus.push(l); });
+      d.forEach(function (e) { if (e.art === 'zahl') { var z = { s: e.s, e: e.e, quote: '', wert: e.wert, rs: [], re: [], zahl: true, d: e, q: sc.k }; e.lit = z; aus.push(z); } });
+      (sk.vorlagen || []).forEach(function (v) { v.q = sc.k; vorl.push(v); });
+    });
+    aus.sort(function (x, y) { return x.s - y.s; });
     aus.forEach(function (l, i) { l.i = i; });
-    cacheL.set(a, aus);
+    cacheL.set(a, aus); cacheV.set(a, vorl); cacheDat.set(a, dat);
     return aus;
   };
+  E.vorlagen = function (a) { E.literale(a); return cacheV.get(a) || []; };
+  E.daten = function (a) { E.literale(a); return cacheDat.get(a) || []; };
+  E.datenScan = datenScan;
 
   /* ---------- nacht-artb: HTML-Verweise in Zeichenketten (z. B. &shy;, &amp;) ----------
      Der Textknoten der Ansicht hat sie schon aufgelöst. dekodiere(wert) -> { dec, teile: [{ ds, de, rs, re, ent }] }: dec ist der Text, wie ihn der Browser sieht;
@@ -201,7 +337,7 @@
   var cacheP = new WeakMap();
   function planWerte(a) {
     if (!cacheP.has(a)) {
-      var pl = E.literale(a).map(function (l) { return glatt(l.wert.replace(/<[^<>]*>/g, '\u0001')); });
+      var pl = E.literale(a).map(function (l) { return l.zahl ? '' : glatt(l.wert.replace(/<[^<>]*>/g, '\u0001')); });
       cacheP.set(a, { plain: pl, alle: pl.join('\u0002') + '\u0002' + poolText(a).map(function (t) { return glatt(t.wert); }).join('\u0002') });
     }
     return cacheP.get(a);
@@ -242,10 +378,133 @@
     var c = /(?:^|\s)class\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/.exec(m[2]), soll = c ? (c[1] || c[2] || c[3] || '').split(/\s+/).filter(Boolean) : [], ist = String(el.cls || '').split(/\s+/);
     return soll.every(function (x) { return ist.indexOf(x) >= 0; });
   }
+  /* ---------- nacht-timer: berechneter Text aus Werten der Daten ----------
+     1. Vorlage: `Lernziel ${nr(u.lz)}, ${u.titel…}: ${STATUS_WORT[st]}` steht im Skript, der Wortlaut ergibt sich daraus, und die Werte der Ausdrücke sind Werte in den Daten
+        (Feld u.titel im JSON-Block, STATUS_WORT[…] in einem Objekt im Skript). Die festen Stücke und die Datenwerte werden Stücke (segs) des Wortlauts; ein berechneter Teil (nr(u.lz)) bleibt ohne Stück.
+     2. Zeit «m:ss»: kommt in den Daten eine Zahl vor, die das Skript mit 60 malnimmt (Minuten → Sekunden), und ergibt sie in m:ss genau den Wortlaut, ist es diese Zahl.
+     Ein Stück mit fmt (Zahl) lässt sich nur über die Eingabe des Werkzeugs ändern (dialog: true), nicht im Text selbst. */
+  function esc(t) { return String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  var FMT = {
+    minss: {
+      zeigen: function (tok) { var sek = Math.max(0, Math.round(+tok * 60)); return Math.floor(sek / 60) + ':' + ('0' + (sek % 60)).slice(-2); },
+      hilfe: 'Zeit in Minuten (z. B. 15) oder Minuten:Sekunden (z. B. 2:30). Sekunden von 00 bis 59, höchstens 999 Minuten, nicht 0.',
+      lesen: function (t) {
+        var m = /^\s*(\d{1,3})(?:\s*:\s*([0-5]\d))?\s*$/.exec(String(t));
+        if (!m) return { fehler: 'Das ist keine gültige Zeit. Erlaubt: Minuten (z. B. 15) oder Minuten:Sekunden (z. B. 2:30), Sekunden 00 bis 59, höchstens 999 Minuten.' };
+        var sek = (+m[1]) * 60 + (m[2] ? +m[2] : 0);
+        if (!sek) return { fehler: 'Die Zeit darf nicht 0 sein: Mit 0 Minuten hat die Folie keine Uhr.' };
+        if (sek % 60 === 0) return { token: String(sek / 60) };
+        for (var d = 1; d <= 4; d++) { var tk = (sek / 60).toFixed(d).replace(/0+$/, ''); if (Math.round(parseFloat(tk) * 60) === sek) return { token: tk }; }
+        return { fehler: 'Diese Zeit lässt sich in den Daten nicht genau schreiben.' };
+      }
+    },
+    zahl: {
+      zeigen: function (tok) { return String(+tok); },
+      hilfe: 'Eine Zahl (z. B. 5 oder 2.5).',
+      lesen: function (t) { var x = String(t).trim(); return /^-?(?:0|[1-9]\d{0,14})(?:\.\d{1,6})?$/.test(x) ? { token: x } : { fehler: 'Das ist keine gültige Zahl. Erlaubt: Ziffern, bei Dezimalzahlen ein Punkt (z. B. 5 oder 2.5).' }; }
+    },
+    zahlk: {
+      zeigen: function (tok) { return String(+tok).replace('.', ','); },
+      hilfe: 'Eine Zahl (z. B. 5 oder 2,5).',
+      lesen: function (t) { var x = String(t).trim().replace(',', '.'); return /^-?(?:0|[1-9]\d{0,14})(?:\.\d{1,6})?$/.test(x) ? { token: x } : { fehler: 'Das ist keine gültige Zahl. Erlaubt: Ziffern, bei Dezimalzahlen ein Komma (z. B. 5 oder 2,5).' }; }
+    }
+  };
+  E.fmt = FMT;
+  function eintragGleich(e, w) {
+    if (e.art === 'text') return e.wert === w ? 'text' : null;
+    if (String(+e.wert) === w) return 'zahl';
+    return String(+e.wert).replace('.', ',') === w ? 'zahlk' : null;
+  }
+  function refsFuer(a, expr, w) {
+    if (!w) return [];
+    var props = Object.create(null), idx = Object.create(null), bare = Object.create(null), m;
+    var r1 = /[A-Za-z_$][\w$]*\s*\??\.\s*([A-Za-z_$][\w$]*)/g, r2 = /([A-Za-z_$][\w$]*)\s*\??\.?\s*\[/g, r3 = /[A-Za-z_$][\w$]*/g;
+    while ((m = r1.exec(expr))) props[m[1]] = 1;
+    while ((m = r2.exec(expr))) idx[m[1]] = 1;
+    while ((m = r3.exec(expr))) bare[m[0]] = 1;
+    return E.daten(a).filter(function (e) {
+      if (!((props[e.key] && !e.skalar) || (idx[e.objekt]) || (e.skalar && bare[e.objekt]))) return false;
+      return !!eintragGleich(e, w) && e.lit;
+    });
+  }
+  function vorlageDaten(a, T) {
+    var vs = E.vorlagen(a), kand = [], zaehler = 0;
+    vs.forEach(function (v) {
+      var teile = v.teile, fix = 0, loecher = 0, ok = true;
+      teile.forEach(function (t) { if (t.t === 'f') { if (t.lit) fix += t.lit.wert.length; else if (!t.leer) ok = false; } else loecher++; });
+      if (!ok || !loecher || fix < 2) return;
+      var zu = [];
+      (function rec(k, pos, acc) {
+        if (zu.length > 60 || ++zaehler > 20000) return;
+        if (k === teile.length) { if (pos === T.length) zu.push(acc.slice()); return; }
+        var t = teile[k];
+        if (t.t === 'f') { var w = t.lit ? t.lit.wert : ''; if (T.substr(pos, w.length) !== w) return; acc.push({ f: t, s: pos, e: pos + w.length }); rec(k + 1, pos + w.length, acc); acc.pop(); return; }
+        for (var p = pos; p <= T.length; p++) { acc.push({ h: t, s: pos, e: p }); rec(k + 1, p, acc); acc.pop(); }
+      })(0, 0, []);
+      zu.forEach(function (acc) {
+        var segs = [], score = 0, ref = [];
+        acc.forEach(function (x) {
+          if (x.f) { if (x.f.lit) segs.push({ s: x.s, e: x.e, lit: x.f.lit.i, off: 0, wert: x.f.lit.wert, vorlage: true }); return; }
+          var rs = refsFuer(a, x.h.src, T.slice(x.s, x.e));
+          if (rs.length === 1) {
+            var r = rs[0], art = eintragGleich(r, T.slice(x.s, x.e)), sg = { s: x.s, e: x.e, lit: r.lit.i, off: 0, wert: r.lit.wert, daten: true };
+            if (r.art === 'zahl') sg.fmt = art;
+            segs.push(sg); score++; ref.push(r);
+          }
+        });
+        if (score) kand.push({ segs: segs, score: score });
+      });
+    });
+    if (!kand.length) return null;
+    kand.sort(function (x, y) { return y.score - x.score; });
+    if (kand.length > 1 && kand[1].score === kand[0].score) {
+      var g0 = JSON.stringify(kand[0].segs.map(function (x) { return [x.s, x.e, x.lit]; }));
+      if (kand.some(function (x) { return JSON.stringify(x.segs.map(function (y) { return [y.s, y.e, y.lit]; })) !== g0; })) return null;
+    }
+    var segs0 = kand[0].segs;
+    return { art: 'l', segs: segs0, html: false, zusammengesetzt: true, daten: true, vorlage: true, dialog: segs0.some(function (x) { return !!x.fmt; }) };
+  }
+  function minutenBeleg(a, key) {
+    var re = new RegExp('(?:\\.\\s*|\\[\\s*[\'"]|\\b)' + esc(key) + '\\b[^;\\n]{0,30}\\*\\s*60\\b');
+    return skripte(a).some(function (sc) { return sc.art === 'js' && re.test(sc.text); });
+  }
+  function zeitDaten(a, T, hinweis) {
+    if (!/^\d{1,3}:[0-5]\d$/.test(T)) return null;
+    var cand = E.daten(a).filter(function (e) { return e.art === 'zahl' && e.lit && FMT.minss.zeigen(e.wert) === T && minutenBeleg(a, e.key); });
+    if (!cand.length) return null;
+    if (cand.length > 1 && hinweis && Array.isArray(hinweis.umfeld) && hinweis.umfeld.length) {
+      var w = abstimmung(a, cand.map(function (e) { return { lit: e.lit }; }), hinweis.umfeld, T);
+      if (w) cand = [w.lit.d];
+    }
+    if (cand.length > 1) return { art: 'x', grund: 'mehrfach', anzahl: cand.length, satz: 'Diese Zeit kommt aus ' + cand.length + ' Einträgen «' + cand[0].key + '» in den Daten der Datei. Das Werkzeug kann nicht sagen, welcher gemeint ist, und ändert nichts.' };
+    var e = cand[0];
+    return { art: 'l', segs: [{ s: 0, e: T.length, lit: e.lit.i, off: 0, wert: e.wert, daten: true, fmt: 'minss' }], html: false, daten: true, dialog: true };
+  }
+  /* Hinweis zu einer Zeichenkette oder Zahl in den Daten: wo das Skript sie liest (die Änderung wirkt überall dort). null, wenn es kein Datenwert ist. */
+  E.hinweisLit = function (a, i) {
+    var l = E.literale(a)[i]; if (!l || !l.d) return null;
+    var e = l.d, js = skripte(a).filter(function (sc) { return sc.art === 'js'; }), json = e.objekt.indexOf('json:') === 0 || /\[|\..*\./.test(e.pfad), zeilen = [], dieselben = E.daten(a).filter(function (x) { return x.objekt === e.objekt; }), von = Infinity, bis = -1;
+    dieselben.forEach(function (x) { if (x.s < von) von = x.s; if (x.e > bis) bis = x.e; });
+    var re = json ? new RegExp('\\.\\s*' + esc(e.key) + '\\b|\\[\\s*["\']' + esc(e.key) + '["\']\\s*\\]', 'g') : new RegExp('\\b' + esc(e.objekt.split('.')[0]) + '\\b', 'g'), m;
+    js.forEach(function (sc) {
+      re.lastIndex = 0;
+      while ((m = re.exec(sc.text))) {
+        var abs = sc.s + m.index; if (!json && abs >= von - 40 && abs < bis) continue;
+        var z = a.src.slice(0, abs).split('\n').length; if (zeilen.indexOf(z) < 0) zeilen.push(z);
+      }
+    });
+    var name = json ? e.key : e.objekt.split('.')[0], imJson = e.objekt.indexOf('json:') === 0;
+    var wo = zeilen.length ? ' wird im Skript an ' + zeilen.length + (zeilen.length === 1 ? ' Stelle' : ' Stellen') + ' gelesen (Zeile' + (zeilen.length === 1 ? ' ' : 'n ') + zeilen.slice(0, 8).join(', ') + (zeilen.length > 8 ? ' …' : '') + ')' : ' wird im Skript nirgends gefunden';
+    return 'Der Wert steht in den Daten der Datei («' + e.pfad + '»' + (imJson ? ', JSON-Block' + (e.objekt.length > 5 ? ' «' + e.objekt.slice(5) + '»' : '') : '') + '). «' + name + '»' + wo + ': die Änderung erscheint überall dort, nicht nur hier.';
+  };
+  /* Eingabe in m:ss usw. lesen: -> { token } | { fehler } */
+  E.lesen = function (fmt, text) { return FMT[fmt] ? FMT[fmt].lesen(text) : { fehler: 'Dieses Format kennt das Werkzeug nicht.' }; };
+  E.zeigen = function (fmt, tok) { return FMT[fmt] ? FMT[fmt].zeigen(tok) : String(tok); };
+
   function eins(a, T, hinweis) {
     hinweis = hinweis || {};
     if (!/\S/.test(T)) return { art: 'w' };
-    var pool = poolText(a), lits = E.literale(a), k = [], k2 = 0;
+    var pool = poolText(a), lits = E.literale(a).filter(function (l) { return !l.zahl; }), k = [], k2 = 0;   // nacht-timer: Zahlen der Daten sind keine Wortlaute
     var lang = T.trim().length >= MIN_KOPIE;   // kurzer Wortlaut zählt nur, wenn er einen ganzen Textknoten der Datei ergibt (sonst Zufallstreffer in Wörtern)
     pool.forEach(function (t) { if (lang) vorkommen(t.wert, T).forEach(function (off) { k.push({ g: t.g, off: off }); }); else if (t.wert === T) k.push({ g: t.g, off: 0 }); });
     /* a) das Literal enthält den ganzen Wortlaut (z. B. «<i></i>Text» oder die ganze Zeichenkette) */
@@ -304,6 +563,8 @@
     if (kZiel) return { art: 'k', g: kZiel.g, off: kZiel.off, ziel: true };
     if (la.length > 1) return { art: 'x', grund: 'mehrfach', anzahl: la.length, satz: 'Dieser Text steht ' + mal(la.length) + ' im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts.' };
     if (kEin) return { art: 'k', g: kEin.g, off: kEin.off };
+    var dv = vorlageDaten(a, T) || zeitDaten(a, T, hinweis);   // nacht-timer: Text aus einer Vorlage mit Werten aus den Daten, Zeit aus «Minuten × 60»
+    if (dv) return dv;
     if (teile.length) return { art: 'l', segs: teile, html: false, zusammengesetzt: true };
     if (!la.length && !k.length) {   // nacht-skriptfett: Text aus den Daten der Datei (JSON): genau eine Zeichenkette dort
       var jh = [];
@@ -333,7 +594,7 @@
   function htmlText(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function jsText(t, quote, html) {
     if (html) t = htmlText(t);
-    t = t.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029').replace(/<\//g, '<\\/');
+    t = t.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/[\u0000-\u001f]/g, function (c) { return '\\u' + ('000' + c.charCodeAt(0).toString(16)).slice(-4); }).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029').replace(/<\//g, '<\\/');
     return quote === '"' ? t.replace(/"/g, '\\"') : quote === "'" ? t.replace(/'/g, "\\'") : t.replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
   }
   E.setzeLiteral = function (a, i, vorher, nachher) {
@@ -342,10 +603,15 @@
     if (l.wert !== String(vorher)) return { fehler: 'skript' };
     vorher = String(vorher); nachher = String(nachher);
     if (vorher === nachher) return a.src;
+    if (l.zahl) {   // nacht-timer: Zahl in den Daten
+      if (!/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(nachher)) return { fehler: 'aufbau' };
+      return a.src.slice(0, l.s) + nachher + a.src.slice(l.e);
+    }
     var v = 0, h = 0, m = Math.min(vorher.length, nachher.length);
     while (v < m && vorher.charCodeAt(v) === nachher.charCodeAt(v)) v++;
     while (h < m - v && vorher.charCodeAt(vorher.length - 1 - h) === nachher.charCodeAt(nachher.length - 1 - h)) h++;
     var d0 = v, d1 = vorher.length - h, neu = nachher.slice(v, nachher.length - h), html = /<[a-zA-Z\/!][^>]*>/.test(vorher);
+    if (l.d && l.d.objekt.indexOf('json:') === 0 && !html && /[<>]/.test(neu)) return { fehler: 'erz', satz: 'Dieser Text steht in den Daten der Datei. Das Werkzeug schreibt dort kein «<» oder «>» hinein, weil die Datei den Text an anderen Stellen als HTML lesen könnte.' };   // nacht-timer
     var von = d0 === 0 ? l.s + (l.teil ? 0 : 1) : l.re[d0 - 1], bis = d1 > d0 ? l.re[d1 - 1] : von;
     if (d1 > d0) von = l.rs[d0];
     if (!l.rs.length && d1 > d0) return { fehler: 'ort' };

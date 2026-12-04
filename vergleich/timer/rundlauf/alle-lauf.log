@@ -1,0 +1,32 @@
+=== timer 12:40:56 load 3.44
+SETUP-VERSUCH 1 {"code":-32000,"message":"No node found for given backend id"}
+timer folie {"label":"Tandemarbeit"}
+timer ziel {"text":"12:00","x":754,"y":310.0289306640625,"w":1176,"h":157.5}
+timer dialog {"dlg":{"wert":"12:00","label":"Neuer Wert. Zeit in Minuten (z. B. 15) oder Minuten:Sekunden (z. B. 2:30). Sekunden von 00 bis 59, höchstens 999 Minuten, nicht 0. Er steht in den Daten der Datei.","titel":"Wert aus den Daten ändern"},"toasts":[]}
+timer eingegeben {"eingabe":"15:00"}
+timer nach-enter {"toasts":["Geändert. Der Wert steht in den Daten der Datei («DATA.slides[10].timer»). «timer» wird im Skript an 7 Stellen gelesen (Zeilen 215, 217, 218, 266, 267, 302, 315): die Änderung erscheint überall dort, nicht nur hier."]}
+timer download1 {"bytes":66109,"sha":"e4663eb0200cba96057fb64218b4094b816e4252091ab7e86b011fa2fa96a443","vergleich":"Kopie 66109 Bytes, sha 899e8849a939fa17\nDownload 66109 Bytes, sha e4663eb0200cba96\nerste Abweichung Byte 18324 | gemeinsames Ende ab Byte (Kopie) 18325 (Download) 18325\nalt-Bytes 1 '2' | neu-Bytes 1 '5'\nZusammenhang Kopie   : ', \"title\": \"Auftrag\"}, {\"step\": 9, \"cls\": \"hell\", \"timer\
+timer neu-geoeffnet {"folie":"Tandemarbeit","uhren":["15:00","15:00"],"hash":"#11"}
+timer rueckgaengig {"quelleGleichOriginal":true}
+timer download2 {"sha":"899e8849a939fa17e8a45fbe9951c405e09a72519f7012f90bd9dccb5845d607","gleichKopie":true}
+=== tooltip-titel 12:45:55 load 3.89
+tooltip-titel ziel {"text":"Lernziel 1, Was passt nicht? Argumente zur Planung: Offen","x":760.7689819335938,"y":253.57907104492188,"anz":42,"alle":42}
+tooltip-titel menue {"items":["Ausschneiden","Kopieren","Einfügen","Text bearbeiten","In den Vordergrund","Eine Ebene nach vorn","Eine Ebene nach hinten","In den Hintergrund","Gruppieren","Gruppierung aufheben","Sperren","Entsperren","Rechts drehen","Ausrichten …","Link am Objekt …","Kommentar …","Tooltip bearbeiten …","Duplizieren","Löschen","Nicht drucken","Umgebendes Element wählen","Auswahlbereich …"]}
+tooltip-titel dialog {"dlg":{"wert":"Lernziel 1, Was passt nicht? Argumente zur Planung: Offen","label":"Tooltip (erscheint, wenn man mit der Maus über der Grafik verweilt)","titel":"Tooltip bearbeiten"},"toasts":[]}
+tooltip-titel eingegeben {"eingabe":"Lernziel 1, ZQb Was passt nicht? Argumente zur Planung: Offen"}
+tooltip-titel nach-enter {"toasts":["Dieser Text ist aus mehreren Teilen zusammengesetzt. Ändere einen Teil nach dem anderen; Teile, die das Skript berechnet (z. B. eine Nummer), lassen sich hier nicht ändern."]}
+tooltip-titel download1 {"bytes":243291,"sha":"0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f","vergleich":"Kopie 243291 Bytes, sha 0405c26f7b4e12de\nDownload 243291 Bytes, sha 0405c26f7b4e12de\nbyte-gleich\n"}
+tooltip-titel neu-geoeffnet {"zq":[],"anz":42,"titelImDom":0,"jsonTitel":[],"kopfH":0,"statusSitzt":0}
+tooltip-titel rueckgaengig {"quelleGleichOriginal":true}
+tooltip-titel download2 {"sha":"0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f","gleichKopie":true}
+=== tooltip-status 12:49:21 load 3.86
+tooltip-status ziel {"text":"Lernziel 1, Was passt nicht? Argumente zur Planung: Offen","x":760.7689819335938,"y":253.57907104492188,"anz":42,"alle":42}
+tooltip-status menue {"items":["Ausschneiden","Kopieren","Einfügen","Text bearbeiten","In den Vordergrund","Eine Ebene nach vorn","Eine Ebene nach hinten","In den Hintergrund","Gruppieren","Gruppierung aufheben","Sperren","Entsperren","Rechts drehen","Ausrichten …","Link am Objekt …","Kommentar …","Tooltip bearbeiten …","Duplizieren","Löschen","Nicht drucken","Umgebendes Element wählen","Auswahlbereich …"]}
+tooltip-status dialog {"dlg":{"wert":"Lernziel 1, Was passt nicht? Argumente zur Planung: Offen","label":"Tooltip (erscheint, wenn man mit der Maus über der Grafik verweilt)","titel":"Tooltip bearbeiten"},"toasts":[]}
+tooltip-status eingegeben {"eingabe":"Lernziel 1, Was passt nicht? Argumente zur Planung: Frei"}
+tooltip-status nach-enter {"toasts":["Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («STATUS_WORT.offen»). «STATUS_WORT» wird im Skript an 4 Stellen gelesen (Zeilen 474, 526, 927, 1146): die Änderung erscheint überall dort, nicht nur hier."]}
+tooltip-status download1 {"bytes":243290,"sha":"083b4249a0d24bc873606b8fa4273e6c28d2abe34b7f923f252eff9cb8340b6d","vergleich":"Kopie 243291 Bytes, sha 0405c26f7b4e12de\nDownload 243290 Bytes, sha 083b4249a0d24bc8\nerste Abweichung Byte 175081 | gemeinsames Ende ab Byte (Kopie) 175086 (Download) 175085\nalt-Bytes 5 'Offen' | neu-Bytes 4 'Frei'\nZusammenhang Kopie   : 'her:\"Unsicher\", sitzt:\"Sitzt\"};\\nconst STATUS_WORT
+tooltip-status neu-geoeffnet {"zq":["Lernziel 1, Was passt nicht? Argumente zur Planung: Frei","Lernziel 1, Für oder gegen eine Planung?: Frei","Lernziel 1, Was hätte ein Plan geklärt?: Frei","Lernziel 1, Meine Haltung zur Planung: Frei","Lernziel 1, Stimmt das? Planung und Haltung: Frei","Lernziel 2, Memory: Planung und Planungsinstrumente: Frei","Lernziel 2, Planung definieren: Frei","Lernziel 2, Planungsinstrumente erkenne
+tooltip-status rueckgaengig {"quelleGleichOriginal":true}
+tooltip-status download2 {"sha":"0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f","gleichKopie":true}
+FERTIG

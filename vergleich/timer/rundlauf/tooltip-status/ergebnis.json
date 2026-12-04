@@ -1,0 +1,186 @@
+{
+ "mode": "tooltip-status",
+ "datei": "/tmp/claude-0/s/114070685768/scratchpad/arbeit-timer/lernbegleiter-ls107.html",
+ "shaKopie": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "start": "2026-12-04T12:49:21.548Z",
+ "schritte": [
+  {
+   "s": "ziel",
+   "text": "Lernziel 1, Was passt nicht? Argumente zur Planung: Offen",
+   "x": 760.7689819335938,
+   "y": 253.57907104492188,
+   "anz": 42,
+   "alle": 42
+  },
+  {
+   "s": "menue",
+   "items": [
+    "Ausschneiden",
+    "Kopieren",
+    "Einfügen",
+    "Text bearbeiten",
+    "In den Vordergrund",
+    "Eine Ebene nach vorn",
+    "Eine Ebene nach hinten",
+    "In den Hintergrund",
+    "Gruppieren",
+    "Gruppierung aufheben",
+    "Sperren",
+    "Entsperren",
+    "Rechts drehen",
+    "Ausrichten …",
+    "Link am Objekt …",
+    "Kommentar …",
+    "Tooltip bearbeiten …",
+    "Duplizieren",
+    "Löschen",
+    "Nicht drucken",
+    "Umgebendes Element wählen",
+    "Auswahlbereich …"
+   ]
+  },
+  {
+   "s": "dialog",
+   "dlg": {
+    "wert": "Lernziel 1, Was passt nicht? Argumente zur Planung: Offen",
+    "label": "Tooltip (erscheint, wenn man mit der Maus über der Grafik verweilt)",
+    "titel": "Tooltip bearbeiten"
+   },
+   "toasts": []
+  },
+  {
+   "s": "eingegeben",
+   "eingabe": "Lernziel 1, Was passt nicht? Argumente zur Planung: Frei"
+  },
+  {
+   "s": "nach-enter",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («STATUS_WORT.offen»). «STATUS_WORT» wird im Skript an 4 Stellen gelesen (Zeilen 474, 526, 927, 1146): die Änderung erscheint überall dort, nicht nur hier."
+   ]
+  },
+  {
+   "s": "download1",
+   "bytes": 243290,
+   "sha": "083b4249a0d24bc873606b8fa4273e6c28d2abe34b7f923f252eff9cb8340b6d",
+   "vergleich": "Kopie 243291 Bytes, sha 0405c26f7b4e12de\nDownload 243290 Bytes, sha 083b4249a0d24bc8\nerste Abweichung Byte 175081 | gemeinsames Ende ab Byte (Kopie) 175086 (Download) 175085\nalt-Bytes 5 'Offen' | neu-Bytes 4 'Frei'\nZusammenhang Kopie   : 'her:\"Unsicher\", sitzt:\"Sitzt\"};\\nconst STATUS_WORT = {offen:\"Offen\", begonnen:\"Begonnen\", sitzt:\"Sitzt\"};\\n'\nZusammenhang Download: 'her:\"Unsicher\", sitzt:\"Sitzt\"};\\nconst STATUS_WORT = {offen:\"Frei\", begonnen:\"Begonnen\", sitzt:\"Sitzt\"};\\n'\nausserhalb [p, Ende) verschieden: 0 (Präfix 175081 + Suffix 68205 = 243286 gleiche Bytes von 243291 bzw. 243290 )\n"
+  },
+  {
+   "s": "neu-geoeffnet",
+   "zq": [
+    "Lernziel 1, Was passt nicht? Argumente zur Planung: Frei",
+    "Lernziel 1, Für oder gegen eine Planung?: Frei",
+    "Lernziel 1, Was hätte ein Plan geklärt?: Frei",
+    "Lernziel 1, Meine Haltung zur Planung: Frei",
+    "Lernziel 1, Stimmt das? Planung und Haltung: Frei",
+    "Lernziel 2, Memory: Planung und Planungsinstrumente: Frei",
+    "Lernziel 2, Planung definieren: Frei",
+    "Lernziel 2, Planungsinstrumente erkennen: Frei",
+    "Lernziel 2, Was Planung bedeutet: Frei",
+    "Lernziel 3, Kreuzworträtsel: Aktivität: Frei",
+    "Lernziel 3, Einzelaktivität oder Gruppenaktivität?: Frei",
+    "Lernziel 3, Grundsätze einer erfolgreichen Aktivität: Frei",
+    "Lernziel 3, Stimmt das? Aktivität und Gruppe: Frei",
+    "Lernziel 4, Quiz: Tagesplanung: Frei",
+    "Lernziel 4, Welcher Vorteil der Tagesplanung?: Frei",
+    "Lernziel 4, Wozu braucht Damian seinen Tagesplan?: Frei",
+    "Lernziel 4, Vorteile an einem Praxisbeispiel: Frei",
+    "Lernziel 5, Wo steht Alois auf der Treppe?: Frei",
+    "Lernziel 5, Memory: Die sechs Schritte der Treppe: Frei",
+    "Lernziel 5, Quizrunde: Die Treppe: Frei",
+    "Lernziel 5, Fragen und Punkte den Schritten der Treppe zuordnen: Frei",
+    "Lernziel 5, Die Schritte der Treppe ordnen: Frei",
+    "Lernziel 5, Eine Aktivität mit der Treppe beschreiben: Frei",
+    "Lernziel 6, Kreuzworträtsel: IPERKA und Treppe: Frei",
+    "Lernziel 6, Fragen den Schritten von IPERKA zuordnen: Frei",
+    "Lernziel 6, Was passt nicht? IPERKA: Frei",
+    "Lernziel 6, IPERKA: Stimmt das?: Frei",
+    "Lernziel 6, Eine Tagesplanung mit IPERKA beschreiben: Frei",
+    "Lernziel 7, Kreuzworträtsel: Ziele und ihre Bedeutung: Frei",
+    "Lernziel 7, Lücken: Wozu Ziele?: Frei",
+    "Lernziel 7, Wer hat das Ziel formuliert?: Frei",
+    "Lernziel 7, Sortieren: für wen sind Ziele wichtig?: Frei",
+    "Lernziel 8, Memory: Fragen und Begriffe: Frei",
+    "Lernziel 8, Markieren: die fünf W im Zielsatz: Frei",
+    "Lernziel 8, Quizrunde: fünf W und SMART: Frei",
+    "Lernziel 8, Auswahl: das richtig formulierte Ziel: Frei",
+    "Lernziel 8, Offen: ein Ziel formulieren: Frei",
+    "Lernziel 9, Was passt nicht? Ziele prüfen: Frei",
+    "Lernziel 9, Stimmt es? Ziele prüfen: Frei",
+    "Lernziel 9, Pierres erstes Ziel prüfen: Frei",
+    "Lernziel 9, Auswahl: ein fremdes Ziel prüfen: Frei",
+    "Lernziel 9, Offen: ein fremdes Ziel verbessern: Frei"
+   ],
+   "anz": 42,
+   "titelImDom": 0,
+   "jsonTitel": [],
+   "kopfH": 0,
+   "statusSitzt": 42
+  },
+  {
+   "s": "rueckgaengig",
+   "quelleGleichOriginal": true
+  },
+  {
+   "s": "download2",
+   "sha": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+   "gleichKopie": true
+  }
+ ],
+ "ergebnis": {
+  "sha1": "083b4249a0d24bc873606b8fa4273e6c28d2abe34b7f923f252eff9cb8340b6d",
+  "sha2": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+  "sha2GleichKopie": true,
+  "neu": {
+   "zq": [
+    "Lernziel 1, Was passt nicht? Argumente zur Planung: Frei",
+    "Lernziel 1, Für oder gegen eine Planung?: Frei",
+    "Lernziel 1, Was hätte ein Plan geklärt?: Frei",
+    "Lernziel 1, Meine Haltung zur Planung: Frei",
+    "Lernziel 1, Stimmt das? Planung und Haltung: Frei",
+    "Lernziel 2, Memory: Planung und Planungsinstrumente: Frei",
+    "Lernziel 2, Planung definieren: Frei",
+    "Lernziel 2, Planungsinstrumente erkennen: Frei",
+    "Lernziel 2, Was Planung bedeutet: Frei",
+    "Lernziel 3, Kreuzworträtsel: Aktivität: Frei",
+    "Lernziel 3, Einzelaktivität oder Gruppenaktivität?: Frei",
+    "Lernziel 3, Grundsätze einer erfolgreichen Aktivität: Frei",
+    "Lernziel 3, Stimmt das? Aktivität und Gruppe: Frei",
+    "Lernziel 4, Quiz: Tagesplanung: Frei",
+    "Lernziel 4, Welcher Vorteil der Tagesplanung?: Frei",
+    "Lernziel 4, Wozu braucht Damian seinen Tagesplan?: Frei",
+    "Lernziel 4, Vorteile an einem Praxisbeispiel: Frei",
+    "Lernziel 5, Wo steht Alois auf der Treppe?: Frei",
+    "Lernziel 5, Memory: Die sechs Schritte der Treppe: Frei",
+    "Lernziel 5, Quizrunde: Die Treppe: Frei",
+    "Lernziel 5, Fragen und Punkte den Schritten der Treppe zuordnen: Frei",
+    "Lernziel 5, Die Schritte der Treppe ordnen: Frei",
+    "Lernziel 5, Eine Aktivität mit der Treppe beschreiben: Frei",
+    "Lernziel 6, Kreuzworträtsel: IPERKA und Treppe: Frei",
+    "Lernziel 6, Fragen den Schritten von IPERKA zuordnen: Frei",
+    "Lernziel 6, Was passt nicht? IPERKA: Frei",
+    "Lernziel 6, IPERKA: Stimmt das?: Frei",
+    "Lernziel 6, Eine Tagesplanung mit IPERKA beschreiben: Frei",
+    "Lernziel 7, Kreuzworträtsel: Ziele und ihre Bedeutung: Frei",
+    "Lernziel 7, Lücken: Wozu Ziele?: Frei",
+    "Lernziel 7, Wer hat das Ziel formuliert?: Frei",
+    "Lernziel 7, Sortieren: für wen sind Ziele wichtig?: Frei",
+    "Lernziel 8, Memory: Fragen und Begriffe: Frei",
+    "Lernziel 8, Markieren: die fünf W im Zielsatz: Frei",
+    "Lernziel 8, Quizrunde: fünf W und SMART: Frei",
+    "Lernziel 8, Auswahl: das richtig formulierte Ziel: Frei",
+    "Lernziel 8, Offen: ein Ziel formulieren: Frei",
+    "Lernziel 9, Was passt nicht? Ziele prüfen: Frei",
+    "Lernziel 9, Stimmt es? Ziele prüfen: Frei",
+    "Lernziel 9, Pierres erstes Ziel prüfen: Frei",
+    "Lernziel 9, Auswahl: ein fremdes Ziel prüfen: Frei",
+    "Lernziel 9, Offen: ein fremdes Ziel verbessern: Frei"
+   ],
+   "anz": 42,
+   "titelImDom": 0,
+   "jsonTitel": [],
+   "kopfH": 0,
+   "statusSitzt": 42
+  }
+ },
+ "ende": "2026-12-04T12:50:17.317Z"
+}
