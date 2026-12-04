@@ -113,6 +113,46 @@ var fT = kl('Ich kann Ziele nennen und erläutern.'), fE = LW.hoErzeugt.setzeLit
 if (process.env.DBG) console.log(typeof fE === "string" ? fE.slice(fE.indexOf("daten"), fE.indexOf("daten")+260) : fE, fT.segs[0]);
 pruefe('F7 Eingabe in den Daten: nur diese Zeichenkette ändert sich, Rückgängig = Original', typeof fE === 'string' && fE.indexOf('"text":"ZQ kann Ziele nennen und erläutern."') > 0 && sha(rueck(SF, fE)) === sha(SF) && fE.length - SF.length === -1);
 
+/* ===== Teil G: Sonderzeichen, Zeichenvorlage, Sprache, Link entfernen, Fussnote auf Text vom Skript ===== */
+var SKG = [
+  'const D = {};',
+  'rm.append(h("p", {}, "Rot und grün"));',
+  'rm.innerHTML = "Ein <a href=\\"https://x.ch/a?b=1\\">Linktext</a> hier";',
+  'rm.innerHTML = "Weiter <span class=\\"hl\\">Marke</span> fertig";',
+  'rm.innerHTML = "Nur <b>fett</b> Text";'
+].join('\n');
+var SG = '<!DOCTYPE html><html><head><title>t</title><style>p{margin:0}.hl{color:red}.zz{color:blue}</style></head><body><main id="app"><p id="s">Statisch</p></main><script>\n' + SKG + '\n</script></body></html>';
+var aG = Q.analysiere(SG);
+function mG(wert, o0, o1, html, stelle) { var m = mErz(wert, o0, o1, html); if (stelle) m.stelle = true; return m; }
+/* G1 Sonderzeichen an der Schreibmarke in reinem Text */
+var g1z = R.erzAuswahl(aG, mG('Rot und grün', 3, 3, false, true), { punkt: true }), g1 = g1z && g1z.erz ? R.setzeZeichenErz(aG, g1z.erz, '€') : g1z;
+pruefe('G1 Sonderzeichen an der Schreibmarke: nur diese Zeichenkette ändert sich', typeof g1 === 'string' && g1.indexOf('h("p", {}, "Rot€ und grün")') > 0);
+pruefe('G1 Rückgängig = Original (sha256)', typeof g1 === 'string' && sha(rueck(SG, g1)) === sha(SG));
+/* G1b am Ende und anstelle einer Markierung */
+var g1bz = R.erzAuswahl(aG, mG('Rot und grün', 12, 12, false, true), { punkt: true }), g1b = g1bz && g1bz.erz ? R.setzeZeichenErz(aG, g1bz.erz, '→') : g1bz;
+pruefe('G1b Sonderzeichen am Textende', typeof g1b === 'string' && g1b.indexOf('"Rot und grün→")') > 0);
+var g1cz = R.erzAuswahl(aG, mG('Rot und grün', 4, 7, false), { punkt: true }), g1c = g1cz && g1cz.erz ? R.setzeZeichenErz(aG, g1cz.erz, '·') : g1cz;
+pruefe('G1c Sonderzeichen anstelle der Markierung', typeof g1c === 'string' && g1c.indexOf('"Rot · grün")') > 0 && sha(rueck(SG, g1c)) === sha(SG));
+/* G1d in HTML-Zeichenkette (nach «Linktext») */
+var g1dz = R.erzAuswahl(aG, mG('Linktext', 8, 8, true, true), { punkt: true }), g1d = g1dz && g1dz.erz ? R.setzeZeichenErz(aG, g1dz.erz, '…') : g1dz;
+pruefe('G1d Sonderzeichen in HTML-Zeichenkette, Tag bleibt ganz', typeof g1d === 'string' && g1d.indexOf('Linktext…</a>') > 0);
+/* G2 Zeichenvorlage: span-Klasse um Text, zweimal = weg */
+var g2z = R.erzAuswahl(aG, mG('Rot und grün', 0, 3, false)), o2 = '<span class="zz">';
+var g2 = g2z && g2z.erz ? R.huelleErz(aG, g2z.erz, 'Zeichenvorlage', o2, '</span>', { varianten: [[o2, '</span>']] }) : g2z;
+pruefe('G2 Zeichenvorlage: Stelle auf HTML umgestellt, <span class="zz"> nur um «Rot»', typeof g2 === 'string' && g2.indexOf('<span class=\\"zz\\">Rot<\\/span> und grün') > 0);
+pruefe('G2 Rückgängig = Original', typeof g2 === 'string' && sha(rueck(SG, g2)) === sha(SG));
+/* G3 Sprache: span lang */
+var g3z = R.erzAuswahl(aG, mG('Marke', 0, 5, true)), o3 = '<span lang="fr">';
+var g3 = g3z && g3z.erz ? R.huelleErz(aG, g3z.erz, 'Sprache', o3, '</span>', { varianten: [[o3, '</span>']] }) : g3z;
+pruefe('G3 Sprache: <span lang="fr"> um «Marke» in der Zeichenkette', typeof g3 === 'string' && g3.indexOf('<span class=\\"hl\\"><span lang=\\"fr\\">Marke<\\/span></span>') > 0 && sha(rueck(SG, g3)) === sha(SG));
+/* G4 Link entfernen: <a href> mit beliebiger Adresse genau um den Text */
+var g4z = R.erzAuswahl(aG, mG('Linktext', 0, 8, true)), g4 = g4z && g4z.erz ? R.linkWegErz(aG, g4z.erz) : g4z;
+pruefe('G4 Link entfernen: <a href="…"> und </a> um «Linktext» weg, Rest gleich', typeof g4 === 'string' && g4.indexOf('rm.innerHTML = "Ein Linktext hier";') > 0 && sha(rueck(SG, g4)) === sha(SG));
+var g4bz = R.erzAuswahl(aG, mG('Linktext', 0, 4, true)), g4b = g4bz && g4bz.erz ? R.linkWegErz(aG, g4bz.erz) : g4bz;
+pruefe('G4b Teil des Linktexts: sichtbarer Satz statt stiller Änderung', g4b && g4b.fehler === 'erz' && /ganzen Linktext/.test(g4b.satz));
+var g4cz = R.erzAuswahl(aG, mG('Rot und grün', 0, 3, false)), g4c = g4cz && g4cz.erz ? R.linkWegErz(aG, g4cz.erz) : g4cz;
+pruefe('G4c reiner Text ohne Link: sichtbarer Satz', g4c && g4c.fehler === 'erz' && /kein <a>-Link/.test(g4c.satz));
+
 /* ===== Teil E: Gegenprobe ===== */
 var LWa = umgebung(DATEIEN, true), Ra = LWa.hoBand.rein, Q2 = LWa.hoQuelle;
 var Ea = LWa.hoErzeugt, ca = Ea.klassifiziere(Q2.analysiere(SF), ['Sitzt'], { umfeld: ['Neu für mich', 'Unsicher'] })[0];

@@ -128,14 +128,14 @@
     return true;
   };
   /* nacht-artb: Auswahl in Text, den das Skript aus Zeichenketten erzeugt (Art b, Zeichenkette mit HTML). Ergebnis { a, m, erz: { eintraege } } oder { fehler, satz? } oder null (nichts zu tun). */
-  R.erzAuswahl = function (a, m) {
+  R.erzAuswahl = function (a, m, opt) {   // opt.punkt (nacht-ls107b): die Schreibmarke selbst, nicht das Wort (Sonderzeichen)
     if (!m || !Array.isArray(m.texte) || !Array.isArray(m.erz) || !m.erz.length) return null;
     var st = R.stuecke(a, m), n = st.length, k, ein = [], hatL = false, hatQ = false;
     for (k = 0; k < n; k++) { if (st[k].art === 'x') return { fehler: 'erz', satz: st[k].satz }; if (st[k].art === 'n') return fehl('skript'); if (st[k].art === 'l') hatL = true; if (st[k].art === 'q') hatQ = true; }
     if (!hatL) return null;
     if (hatQ) return { fehler: 'erz', satz: 'Die Markierung umfasst Text aus der Datei und Text, den das Skript erzeugt. Das geht nicht in einem Schritt: einzeln markieren.' };
     var o0 = m.o0, o1 = m.o1;
-    if (m.stelle) {   // Schreibmarke ohne Markierung: das Wort an der Stelle (wie bei Text aus der Datei)
+    if (m.stelle && !(opt && opt.punkt)) {   // Schreibmarke ohne Markierung: das Wort an der Stelle (wie bei Text aus der Datei)
       var w = m.texte[0] || '', s1 = o0, e1 = o0;
       while (s1 > 0 && WORTZ.test(w.charAt(s1 - 1))) s1--;
       while (e1 < w.length && WORTZ.test(w.charAt(e1))) e1++;
@@ -145,7 +145,7 @@
     for (k = 0; k < n; k++) {
       if (st[k].art !== 'l') continue;
       var a0 = k === 0 ? o0 : 0, a1 = k === n - 1 ? o1 : m.texte[k].length;
-      if (a1 > a0) ein.push({ k: st[k].k, o0: a0, o1: a1, text: st[k].wert, e: st[k].e });
+      if (a1 > a0 || (opt && opt.punkt && a1 === a0)) ein.push({ k: st[k].k, o0: a0, o1: a1, text: st[k].wert, e: st[k].e });
     }
     if (!ein.length) return fehl('keine');
     return { a: a, m: m, erz: { eintraege: ein } };
@@ -174,6 +174,14 @@
     }
     if (!html.length) return a.src;
     return LW.hoErzeugt.huelleErz(a, html.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), '', '', { nurWeg: true, varianten: FORMAT_WEG.map(function (t) { return ['<' + t + '>', '</' + t + '>']; }) });
+  };
+  /* nacht-ls107b: Link entfernen in Text vom Skript: das <a href="…"> … </a>, das in der Zeichenkette des Skripts genau um den Text steht (Adresse beliebig), fällt weg */
+  R.linkWegErz = function (a, plan) {
+    var ein = plan.eintraege, html = ein.filter(function (x) { return x.k.html || (x.e && x.e.html); }), r;
+    var kein = { fehler: 'erz', satz: 'Link entfernen: Im Skript steht kein <a>-Link genau um diesen Text. Den ganzen Linktext markieren. Ein Link, den das Skript erst im Browser setzt (href per Programm), lässt sich nur im Skript selbst entfernen.' };
+    if (!html.length) return kein;
+    r = LW.hoErzeugt.huelleErz(a, html.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), '', '', { nurWeg: true, anker: true, varianten: [['<\u0000>', '</\u0000>']] });
+    return r === a.src ? kein : r;
   };
   /* nacht-skriptfett: ganzes Element, das das Skript der Datei erzeugt hat (kein Stempel in der Quelle): Fett/Kursiv/Unterstrichen als Stilregel im <style data-lw-erzstil> der Datei, mit dem
      Selektor des Elements (Kette von Tag-Namen ab der nächsten Id). Das Skript wird nicht angefasst; was es beim Laden aufbaut, bekommt die Regel. Ein zweites Mal entfernt sie wieder (Schalter). */
@@ -407,6 +415,16 @@
     if (m.i0 !== m.i1) return fehl('bereich');
     var w = Q().textknoten(a, m.q)[m.i0].wert;
     return Q().ersetzeText(a, m.q, m.i0, w, w.slice(0, m.o0) + zeichen + w.slice(m.o1));
+  };
+
+  /* nacht-ls107b: Sonderzeichen in Text vom Skript: das Zeichen kommt an der Stelle in die Zeichenkette des Skripts (JSON, Literal, Vorlagenstück) */
+  R.setzeZeichenErz = function (a, plan, zeichen) {
+    var ein = plan.eintraege;
+    if (ein.length !== 1) return { fehler: 'erz', satz: 'Das Sonderzeichen geht nur an einer Stelle, nicht über mehrere Texte des Skripts.' };
+    if (ein[0].e && ein[0].e.svg) { /* in SVG-Text ist ein Zeichen reiner Text: erlaubt */ }
+    var r = LW.hoErzeugt.huelleErz(a, [{ k: ein[0].k, o0: ein[0].o0, o1: ein[0].o1, text: ein[0].text }], '', '', { ersatz: zeichen });
+    if (r && r.fehler === 'aufbau') return { fehler: 'erz', satz: 'Das Sonderzeichen lässt sich hier nicht an die Zeichenkette des Skripts setzen (der Text ist dort anders aufgebaut, als er erscheint).' };
+    return r;
   };
 
   /* ---------- Links ---------- */
@@ -1883,11 +1901,13 @@
       return g ? { a: a, m: g } : { fehler: wq ? 'skript' : 'keine' };
     });
   }
-  function stelle() {   // Schreibmarke/Markierung für Einsetzen
+  function stelle(erzOk) {   // Schreibmarke/Markierung für Einsetzen; erzOk (nacht-ls107b): auch Text vom Skript, dann { a, erz }
     return O().holeAuswahl().then(function (m) {
       var a = O().analyse();
       if (!m || !m.q || m.i0 == null || m.grund) return { fehler: 'keine' };
-      var f = R.pruefeAuswahl(a, m); if (!f) merkeWahl(a, m); return f || { a: a, m: m };   // merkeWahl: nacht-par-f
+      var f = R.pruefeAuswahl(a, m); if (!f) merkeWahl(a, m);
+      if (f && erzOk && f.fehler === 'skript') { var ze = R.erzAuswahl(a, m, { punkt: true }); if (ze && ze.erz) return { a: a, erz: ze.erz }; if (ze) return ze; }
+      return f || { a: a, m: m };   // merkeWahl: nacht-par-f
     });
   }
   function bloecke(tags) {
@@ -1955,7 +1975,7 @@
   }
   function zeichenMenu(anker) {
     var Z = ['–', '—', '«', '»', '‹', '›', '„', '“', '…', '•', '·', '→', '←', '↑', '↓', '✓', '✗', '§', '©', '°', '±', '×', '÷', '≈', '≠', '≤', '≥', '€', ' ', '­'];
-    menuBei(anker, Z.map(function (c) { return { text: c === ' ' ? 'Geschütztes Leerzeichen' : c === '­' ? 'Bedingter Trennstrich' : c, aktion: function () { stelle().then(function (z) { return z.fehler ? schreibe('Sonderzeichen', z) : schreibe('Sonderzeichen', R.setzeZeichen(z.a, z.m, c), { ansicht: 'struktur' }); }); } }; }), 'Sonderzeichen');
+    menuBei(anker, Z.map(function (c) { return { text: c === ' ' ? 'Geschütztes Leerzeichen' : c === '­' ? 'Bedingter Trennstrich' : c, aktion: function () { stelle(true).then(function (z) { return z.fehler ? schreibe('Sonderzeichen', z) : z.erz ? schreibe('Sonderzeichen', R.setzeZeichenErz(z.a, z.erz, c), { ansicht: 'struktur' }) : schreibe('Sonderzeichen', R.setzeZeichen(z.a, z.m, c), { ansicht: 'struktur' }); }); } }; }), 'Sonderzeichen');
   }
 
   /* ---------- Befehle ---------- */
@@ -2035,10 +2055,19 @@
     toast('Diese Formatvorlage gibt es in der Datei nicht.'); return false;
   });
   def('zeichenvorlage.setzen', zielGrund, function (id) {
-    if (id === 'keine') return mitText('Zeichenvorlage', function (a, m) { return R.formatWeg(a, m); });
+    if (id === 'keine') return mitText('Zeichenvorlage', function (a, m) { return R.formatWeg(a, m); }, undefined, function (a, plan) {   // nacht-ls107b: Text vom Skript: <span class="…"> um genau diesen Text fällt weg, dazu die Hüllen von «Format löschen»
+      var ein = plan.eintraege, html = ein.filter(function (x) { return x.k.html || (x.e && x.e.html); });
+      if (!html.length) return a.src;
+      var vs = FORMAT_WEG.map(function (t) { return ['<' + t + '>', '</' + t + '>']; });
+      klassen().forEach(function (c) { vs.push(['<span class="' + c.id.replace(/^klasse:/, '') + '">', '</span>']); });
+      return LW.hoErzeugt.huelleErz(a, html.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), '', '', { nurWeg: true, varianten: vs });
+    });
     var k = String(id || '').replace(/^klasse:/, '');
     if (!/^[\w-]+$/.test(k)) return false;
-    return mitText('Zeichenvorlage', function (a, m) { return Q().umschliesse(a, m.q, m.i0, m.o0, m.i1, m.o1, 'span', { immer: true, attrs: { 'class': k } }); });
+    return mitText('Zeichenvorlage', function (a, m) { return Q().umschliesse(a, m.q, m.i0, m.o0, m.i1, m.o1, 'span', { immer: true, attrs: { 'class': k } }); }, undefined, function (a, plan) {   // nacht-ls107b: Text vom Skript: <span class="k"> um den markierten Text in der Zeichenkette des Skripts
+      var o = '<span class="' + k + '">';
+      return R.huelleErz(a, plan, 'Zeichenvorlage', o, '</span>', { varianten: [[o, '</span>']] });
+    });
   }, { menu: function () { return klassen().map(function (k) { return { text: k.name, aktion: function () { B.fuehre('zeichenvorlage.setzen', k.id); } }; }).concat(['trenner', { text: 'Keine (Format löschen)', aktion: function () { B.fuehre('zeichenvorlage.setzen', 'keine'); } }]); } });
   function klassen() {
     var a = O() && O().analyse(), C = LW.hoCss; if (!a || !C) return [];
@@ -2151,7 +2180,8 @@
       return ui.eingabe(titel, 'Adresse (https://… oder #ziel)', alt || 'https://', 'Verknüpfen').then(function (v) { return v ? setze(v.trim()) : false; });
     });
   }
-  def('link.einfuegen', zielGrund, function () { return linkDialog('Link', false); }, { menu: function () { return [{ text: 'Link …', aktion: function () { linkDialog('Link', false); } }, { text: 'Verweis auf Sprungziel …', aktion: function () { linkDialog('Verweis', true); } }, 'trenner', { text: 'Link entfernen', aktion: function () { mitText('Link entfernen', R.linkWeg); } }]; } });
+  def('link.einfuegen', zielGrund, function () { return linkDialog('Link', false); }, { menu: function () { return [{ text: 'Link …', aktion: function () { linkDialog('Link', false); } }, { text: 'Verweis auf Sprungziel …', aktion: function () { linkDialog('Verweis', true); } }, 'trenner', { text: 'Link entfernen', aktion: function () { B.fuehre('link.entfernen'); } }]; } });
+  def('link.entfernen', zielGrund, function () { return mitText('Link entfernen', R.linkWeg, undefined, function (a, plan) { return R.linkWegErz(a, plan); }); });   // nacht-ls107b
   def('verweis.einfuegen', zielGrund, function () { return linkDialog('Verweis', true); });
   BEF['sprungknopf.einfuegen'] = BEF['verweis.einfuegen'];
   /* Kommentare (Vorschlag: data-lw-kommentar; anders: HTML-Kommentar) */
@@ -2241,7 +2271,7 @@
   def('lp.baustein.einfuegen', function () { return K() && K().htmlDialog ? zielGrund() : 'Einfügen (35k) fehlt.'; }, function () { K().htmlDialog('nach'); return true; });
   [['plus', 1], ['minus', -1]].forEach(function (x) { def('text.groesse-' + x[0], zielGrund, function () { var g = B.sel && B.sel.groesse ? +B.sel.groesse : 11; return BEF['text.groesse'].tun(Math.max(6, Math.round(g + x[1]))); }); });
   def('sprache.trennen', zielGrund, function () { return BEF['sprache.silbentrennung'].tun(); });
-  def('sprache.pruefsprache', zielGrund, function () { return ui.eingabe('Sprache', 'Sprachcode (z. B. de-CH, fr, en)', 'de-CH', 'Setzen').then(function (v) { if (!v) return false; if (!/^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$/.test(v.trim())) { toast('Bitte einen Sprachcode wie de-CH angeben.'); return false; } return mitBloecken('Sprache', function (a, qs) { return R.attrs(a, qs, 'lang', v.trim()); }); }); });
+  def('sprache.pruefsprache', zielGrund, function () { return ui.eingabe('Sprache', 'Sprachcode (z. B. de-CH, fr, en)', 'de-CH', 'Setzen').then(function (v) { if (!v) return false; if (!/^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$/.test(v.trim())) { toast('Bitte einen Sprachcode wie de-CH angeben.'); return false; } var lg = v.trim(); return texte({}).then(function (z) { if (z && z.erz) { var o = '<span lang="' + lg + '">'; return schreibe('Sprache', R.huelleErz(z.a, z.erz, 'Sprache', o, '</span>', { varianten: [[o, '</span>']] })); } return mitBloecken('Sprache', function (a, qs) { return R.attrs(a, qs, 'lang', lg); }); }); }); });   // nacht-ls107b: Text vom Skript: <span lang> um den Text in der Zeichenkette
   def('vorlage.abweichungen-loeschen', zielGrund, function () { return mitBloecken('Direkte Formatierung am Absatz löschen', function (a, qs) { return R.attrs(a, qs, 'style', null); }); });
   def('objekt.alles-waehlen', function () { return hatWahl() ? true : TEXTE.wahl; }, function () { var a = O().analyse(); B.mehr = R.geschwister(a, O().wahl().q); toast(B.mehr.length + ' Elemente auf dieser Ebene gewählt (für Gruppieren, Löschen, Ausrichten …).'); auf(); return true; });
 
@@ -2878,7 +2908,8 @@
   /* Fussnoten */
   function fnBei() { var a = O().analyse(), w = O().wahl(); if (!w || !w.q) return null; for (var n = kn(a, w.q); n && n.tagName; n = n.parentNode) { var id = at(n, 'data-lw-fnref'); if (id == null) id = at(n, 'data-lw-fn'); if (id != null) return id; } return null; }
   def('fussnote.einfuegen', function () { return true; }, function () {
-    return stelle().then(function (z) {
+    return stelle(true).then(function (z) {
+      if (z.erz) return schreibe('Fussnote', { fehler: 'erz', satz: 'Fussnote geht an Text vom Skript nicht: Das Skript baut den Text bei jedem Öffnen neu auf, die Fussnoten-Nummern zählen aber nur die Verweise in der Datei selbst. Der Verweis würde falsch oder gar nicht nummeriert. Die Fussnote an Text aus der Datei setzen (Text neben dem Skript-Text markieren).' });
       if (z.fehler) return schreibe('Fussnote', z);
       return ui.eingabe('Fussnote einfügen', 'Text der Fussnote', '', 'Einfügen').then(function (v) { return v && v.trim() ? schreibe('Fussnote einfügen', R.fussnoteEin(O().analyse(), z.m, v), { umbruch: true }) : false; });
     });

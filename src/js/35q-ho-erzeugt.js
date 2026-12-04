@@ -794,6 +794,14 @@
       l = ls[lit]; if (!l) return { fehler: 'skript' };
       d = dekodiere(l.wert); sg0 = kl.segs.filter(function (sg) { return sg.lit === lit; })[0];
       D0 = rohZuDec(d, sg0.off); if (D0 < 0) return { fehler: 'aufbau' }; D0 -= sg0.s;
+      if (opt.ersatz != null) {   // nacht-ls107b: Zeichen einsetzen (Sonderzeichen): an der Stelle (o0 = o1) oder anstelle der Markierung; kein Tag, kein &, kein <
+        von = decZuRoh(d, D0 + x.o0, true); if (von < 0 && x.o0 > 0) von = decZuRoh(d, D0 + x.o0, false);
+        bis = x.o1 > x.o0 ? decZuRoh(d, D0 + x.o1, false) : von;
+        if (von < 0 || bis < von) return { fehler: 'aufbau' };
+        if (bis > von && (x.text != null && dekodiere(l.wert.slice(von, bis)).dec !== String(x.text).slice(x.o0, x.o1) || /[<>]/.test(l.wert.slice(von, bis)))) return { fehler: 'aufbau' };
+        eint.push({ l: l, lit: lit, von: von, bis: bis });
+        continue;
+      }
       von = decZuRoh(d, D0 + x.o0, true); bis = decZuRoh(d, D0 + x.o1, false);
       if (von < 0 || bis <= von) return { fehler: 'aufbau' };
       if (x.text != null && dekodiere(l.wert.slice(von, bis)).dec !== String(x.text).slice(x.o0, x.o1)) return { fehler: 'aufbau' };   // der Ausschnitt muss genau der markierte Text sein
@@ -804,10 +812,19 @@
         while (gef) {
           gef = false;
           for (var vi = 0; vi < VAR.length; vi++) { var vv = VAR[vi]; if (l.wert.slice(x0 - vv[0].length, x0) === vv[0] && l.wert.slice(x1, x1 + vv[1].length) === vv[1]) { kette.push({ v: vv, x0: x0 - vv[0].length, x1: x1 + vv[1].length }); x0 -= vv[0].length; x1 += vv[1].length; gef = true; break; } }
+          if (!gef && opt.anker) {   // nacht-ls107b: <a …> mit beliebiger Adresse, genau um den Text (Link entfernen)
+            var am = /<a(?:\s[^<>]*)?>$/i.exec(l.wert.slice(0, x0));
+            if (am && l.wert.slice(x1, x1 + 4).toLowerCase() === '</a>') { kette.push({ v: [am[0], '</a>'], x0: x0 - am[0].length, x1: x1 + 4 }); x0 -= am[0].length; x1 += 4; gef = true; }
+          }
         }
         st.kette = kette;
       }
       eint.push(st);
+    }
+    if (opt.ersatz != null) {
+      var edE = [];
+      eint.forEach(function (e) { edE.push({ pos: jsStelle(e.l, e.von), del: jsStelle(e.l, e.bis) - jsStelle(e.l, e.von), ins: jsText(opt.ersatz, e.l.quote, false), art: 0, lit: e.lit, rohPos: e.von, rohDel: e.bis - e.von, rohIns: opt.ersatz }); });
+      return edE.length ? E.wendeEdits(a, ls, edE) : a.src;
     }
     if (opt.nurWeg) {
       var edW = [];
