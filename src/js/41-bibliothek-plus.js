@@ -30,6 +30,7 @@
   function text60(t) { return String(t == null ? '' : t).replace(/\s+/g, ' ').trim().slice(0, MAXLEN); }
   function grundAendern() { return LW.zustand.modus === 'bearbeiten' ? false : 'Nur im Modus «Bearbeiten» möglich.'; }
   function istOffen(id) { return !!LW.zustand.doc && LW.zustand.doc.id === id; }
+  function hoDoc() { var o = LW.hoOriginal && LW.hoOriginal.offen && LW.hoOriginal.offen(); return o && o.id ? o : null; }   // nacht-par-f: offenes HTML-Original (Eintrag der Bibliothek)
   function neuZeichnen() { return LW.zustand.ansicht === 'bibliothek' ? LW.zeichneBibliothek() : Promise.resolve(); }
   /* «was» ist ein ganzer Satzanfang; kein technischer Rohtext in der Meldung (ui.fehler und LW.fehlerText baut Paket «kern») */
   function fehler(was, e) {
@@ -43,7 +44,8 @@
   /* ---------- Papierkorb ---------- */
   function inKorb(e) {
     var g = grundAendern(); if (g) { ui.toast(g, 'hinweis'); return Promise.resolve(false); }
-    var vor = istOffen(e.id) ? LW.jetztSpeichern() : Promise.resolve(true);
+    var ho = hoDoc() && hoDoc().id === e.id;   // nacht-par-f: offenes Original zuerst schliessen (speichert Änderungen wie «Schliessen»)
+    var vor = istOffen(e.id) ? LW.jetztSpeichern() : ho ? LW.hoOriginal.schliessen() : Promise.resolve(true);
     return vor.then(function (ok) {
       if (!ok) { ui.toast('Das Dokument liess sich nicht speichern und bleibt offen.', 'fehler'); return false; }
       return A.inPapierkorb(e.id).then(function () {
@@ -135,13 +137,14 @@
     }
     return A.laden(e.id).then(function (doc) {
       if (doc.schutz) { ui.toast('«' + doc.titel + '» ist geschützt. Öffne das Dokument und hebe zuerst den Schutz auf.', 'hinweis'); return; }
-      setze(doc); doc.geaendert = LW.jetzt(); return A.speichern(doc);
+      setze(doc); doc.geaendert = LW.jetzt(); var h = hoDoc(); if (h && h.id === e.id) setze(h);   // nacht-par-f: auch am offenen Original, sonst überschreibt dessen Speichern die Angabe
+      return A.speichern(doc);
     }).then(neuZeichnen);
   }
   function feldDialog(e, schluessel) {
     var g = grundAendern(); if (g) { ui.toast(g, 'hinweis'); return; }
     var ls = schluessel === 'lernsituation', kurz = ls ? 'ls' : 'kl';
-    var aktuell = istOffen(e.id) ? LW.zustand.doc[schluessel] : e[schluessel];
+    var aktuell = istOffen(e.id) ? LW.zustand.doc[schluessel] : hoDoc() && hoDoc().id === e.id ? hoDoc()[schluessel] : e[schluessel];   // nacht-par-f
     var feld = el('input', { class: 'lw-eingabe', type: 'text', id: 'bib-' + kurz + '-feld', value: aktuell || '', list: 'bib-' + kurz + '-liste', placeholder: ls ? 'z. B. LS 2.08' : 'z. B. FaBe 24b' });
     var dl = el('datalist', { id: 'bib-' + kurz + '-liste' });
     A.liste().then(function (l) {
@@ -342,14 +345,14 @@
   };
 
   /* ---------- Befehle (⌘K) ---------- */
-  function offenesDoc() { var d = LW.zustand.doc; return d ? { id: d.id, titel: d.titel } : null; }
-  function aktivOffen() { if (!LW.zustand.doc) return 'Öffne zuerst ein Dokument.'; return grundAendern() || true; }
+  function offenesDoc() { var d = LW.zustand.doc || hoDoc(); return d ? { id: d.id, titel: d.titel } : null; }
+  function aktivOffen() { if (!LW.zustand.doc && !hoDoc()) return 'Öffne zuerst ein Dokument.'; return grundAendern() || true; }
   LW.befehl('bibliothek.papierkorb', { titel: 'Papierkorb der Bibliothek öffnen', auchGeschuetzt: true, ausfuehren: function () { zeigeKorb = true; LW.zeigeAnsicht('bibliothek'); return true; } });
   LW.befehl('bibliothek.filter-zuruecksetzen', { titel: 'Filter der Bibliothek zurücksetzen', auchGeschuetzt: true, ausfuehren: function () {
     filter = { art: 'alle', klasse: '', ls: '', woche: false }; merkeFilter(); suche = ''; zeigeKorb = false; LW.zeigeAnsicht('bibliothek'); return true; } });
   LW.befehl('dokument.papierkorb', { titel: 'Dokument in den Papierkorb legen', auchGeschuetzt: true, aktiv: aktivOffen, ausfuehren: function () { var e = offenesDoc(); if (e) inKorb(e); return true; } });
   LW.befehl('dokument.klassenkopie', { titel: 'Kopie für neue Klasse …', auchGeschuetzt: true, aktiv: aktivOffen, ausfuehren: function () { var e = offenesDoc(); if (e) klassenDialog(e); return true; } });
-  LW.befehl('dokument.lernsituation', { titel: 'Lernsituation setzen …', aktiv: function () { return LW.zustand.doc ? (LW.gesperrt() || true) : 'Öffne zuerst ein Dokument.'; },
+  LW.befehl('dokument.lernsituation', { titel: 'Lernsituation setzen …', aktiv: function () { return LW.zustand.doc ? (LW.gesperrt() || true) : hoDoc() ? true : 'Öffne zuerst ein Dokument.'; },
     ausfuehren: function () { var e = offenesDoc(); if (e) feldDialog(e, 'lernsituation'); return true; } });
 
   /* Automatische Leerung: Was länger als 30 Tage im Papierkorb liegt, wird beim Start endgültig gelöscht (wie gelöscht per «Endgültig löschen»). */

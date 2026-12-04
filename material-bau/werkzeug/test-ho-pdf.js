@@ -38,6 +38,7 @@ var QUELLE_QUELLE = fs.readFileSync(path.join(P, 'src', 'js', '35b-ho-quelle.js'
 var PDF_QUELLE = fs.readFileSync(path.join(P, 'src', 'js', '35i-ho-pdf.js'), 'utf8');
 
 async function pdfBauen(n) { var d = await L.PDFDocument.create(); for (var i = 0; i < n; i++) d.addPage(paar(595.28, 841.89)); return await d.save(); }
+var VA = '<style>@page{size:A4}@media print{#app>div[id^="ansicht-"][hidden]{display:block!important}#app>div[id^="ansicht-"]:not(:first-child){break-before:page}}</style>';   // nacht-par-j: A4 + alle Reiter im Druck sichtbar
 var PX_B = 595.28 / 0.75, PX_H = 841.89 / 0.75;
 function dom(lage) { return '<html><body><p>x</p><pre id="@MARKE@">' + lage + '</pre></body></html>'; }
 function lageJson(o) { return JSON.stringify(o).replace(/[<>&]/g, function (c) { return '\\u' + ('0000' + c.charCodeAt(0).toString(16)).slice(-4); }); }
@@ -73,7 +74,7 @@ function bauen(opt) {
       return { stdout: '', stderr: 'rauschen', code: 0 };
     }
     var pf = t.filter(function (x) { return x.indexOf('--print-to-pdf=') === 0; })[0];
-    if (pf && !opt.keinPdf) map[pf.slice(15)] = Buffer.from(await pdfBauen(opt.pdfSeiten || 2));
+    if (pf && !opt.keinPdf) map[pf.slice(15)] = Buffer.from(/m\.pdf$/.test(pf) && opt.markerPdf ? await opt.markerPdf() : await pdfBauen(opt.pdfSeiten || 2));   // nacht-par-j: Marker-PDF
     return { stdout: '', stderr: 'CVDisplayLink', code: opt.keinPdf ? 1 : 0 };
   };
   var D = { fs: fsA, os: { homedir: function () { return Promise.resolve('/Users/x'); } }, childProcess: { exec: exec } };
@@ -117,10 +118,13 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   /* ---- Messskript: Syntax, kein </script, Rechnung ---- */
   var ms = w0.H.messskript;
   var syn = null; try { new vm.Script(ms); } catch (x) { syn = x; }
+  (function () { var m = /var FLAGS = \[([\s\S]*?)\];/.exec(PDF_QUELLE), f = m ? m[1] : '';
+    pruefe('Chrome-Start: FLAGS enthält --use-mock-keychain', f.indexOf("'--use-mock-keychain'") >= 0);
+    pruefe('Chrome-Start: FLAGS enthält --password-store=basic', f.indexOf("'--password-store=basic'") >= 0); })();
   pruefe('Messskript: Syntax gültig', !syn);
   pruefe('Messskript: enthält kein </script', ms.toLowerCase().indexOf('</script') < 0);
   pruefe('Messskript: schreibt BSLAGE', ms.indexOf('BSLAGE') > 0);
-  pruefe('Messskript: Selektoren der Aufgabe', ms.indexOf('section.page, div.page') > 0 && ms.indexOf('[data-feld], textarea, input[type=checkbox], input[type=radio], div.ampelpick') > 0);
+  pruefe('Messskript: Selektoren der Aufgabe', ms.indexOf('section.page, div.page') > 0 && ms.indexOf('[data-feld], textarea, input, select, [contenteditable], div.ampelpick') > 0);
   // Dokumentmodell: Seite 1 mit Zoom 0,5 (Rechteck halb so gross wie Layout), Seite 2 ohne
   function el(o) { o.parentElement = o.parentElement || null; o.closest = function (s) { for (var p = this; p; p = p.parentElement) if (p.__sel && s.split(',').some(function (x) { return p.__sel.indexOf(x.trim()) >= 0; })) return p; return null; };
     o.getAttribute = function (n) { return o.attrs && o.attrs[n] !== undefined ? o.attrs[n] : null; }; o.classList = { contains: function (c) { return (o.klassen || []).indexOf(c) >= 0; } };
@@ -157,6 +161,89 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
       { seite: 2, typ: 'kaestchen', x: 90, y: 100, b: 16, h: 16, name: 'amp-f01-gr', tu: 'Ampel Frage (gr)' },
       { seite: 2, typ: 'kaestchen', x: 110, y: 100, b: 16, h: 16, name: 'amp-f01-ro', tu: 'Ampel Frage (ro)' }]));
   }
+
+  /* ---- Messskript: Feld-Erkennung (istFeld) auf einem Dokumentmodell; Nachbau mit tagName, type, getAttribute, parentElement.closest ---- */
+  (function () {
+    function mk(tag, attrs, eltern, typ) {
+      var o = { tagName: tag.toUpperCase(), type: typ, attrs: attrs || {}, parentElement: eltern || null, children: [], l: 0, t: 0, w: 100, h: 20 };
+      o.getAttribute = function (n) { return o.attrs[n] !== undefined ? o.attrs[n] : null; };
+      o.classList = { contains: function () { return false; } };
+      o.getBoundingClientRect = function () { return { left: o.l, top: o.t, width: o.w, height: o.h }; };
+      o.closest = function (s) {   // [attribut]-Selektoren, ab dem Element selbst, wie im Browser
+        var m = /^\[([a-z-]+)\]$/.exec(s); if (!m) return null;   // andere Selektoren (z. B. label): keine Treffer im Nachbau
+        for (var p = o; p; p = p.parentElement) if (p.attrs[m[1]] !== undefined) return p;
+        return null;
+      };
+      return o;
+    }
+    function messen(bauer) {
+      var seite = mk('section', {}); seite.id = 'p1'; seite.offsetWidth = 800; seite.offsetHeight = 1200; seite.w = 800; seite.h = 1200;
+      var liste = bauer(seite);
+      liste.forEach(function (x, i) { x.t = 10 + i * 30; });   // je Element eine eigene Zeile, damit man sie unterscheidet
+      var out = [], d = { readyState: 'complete', fonts: null, body: { appendChild: function (n) { out.push(n); } },
+        createElement: function () { return {}; }, querySelector: function () { return null; },
+        querySelectorAll: function (sel) { return sel.indexOf('section.page') === 0 ? [seite] : liste; } };
+      var c = { document: d, window: { addEventListener: function () {} }, setTimeout: function (f) { f(); }, JSON: JSON, Array: Array, String: String, Math: Math };
+      vm.createContext(c); vm.runInContext(ms, c);
+      var l = out.length ? JSON.parse(out[0].textContent) : null;
+      return l && l.felder ? l.felder.map(function (f) { return Math.round((f.y - 10) / 30); }) : null;   // Indizes der erkannten Elemente
+    }
+    function einzeln(name, tag, attrs, typ, soll) {
+      gleich('istFeld: ' + name, messen(function (s) { return [mk(tag, attrs, s, typ)]; }), soll ? [0] : []);
+    }
+    /* nacht-par-j: dieselbe Erkennung im Markierskript (Reiter-Dossiers); Auswahlwerte, Farbe nur im Farblauf */
+    (function () {
+      var seite = mk('section', {}), sel = mk('select', {}, seite, 'select-one'), farben = [];
+      sel.options = [{ text: 'Bitte wählen', value: '' }, { text: ' Wer? ', value: 'w' }]; sel.selectedIndex = 1;
+      sel.style = { setProperty: function (k, v) { farben.push(k + '=' + v); } };
+      var liste = [mk('input', {}, seite, 'text'), mk('input', {}, seite, 'hidden'), mk('input', {}, seite, 'checkbox'), mk('input', {}, seite, 'radio'), sel,
+        mk('div', { contenteditable: '' }, seite), mk('div', { contenteditable: 'false' }, seite), mk('textarea', {}, seite, 'textarea')];
+      liste[3].attrs = { name: 'g', value: 'v1' };
+      liste.forEach(function (x) { if (!x.style) x.style = { setProperty: function () {} }; });
+      function lauf(farbig) {
+        var out = [], d = { readyState: 'complete', fonts: null, body: { appendChild: function (n) { out.push(n); } }, createElement: function () { return {}; }, querySelector: function () { return null; },
+          querySelectorAll: function () { return liste; } };
+        var c = { document: d, window: { addEventListener: function () {} }, setTimeout: function (f) { f(); }, JSON: JSON, Array: Array, String: String, Math: Math };
+        vm.createContext(c); vm.runInContext(bauen().H.markierskript('M1', farbig), c);
+        return out.length ? JSON.parse(out[0].textContent) : null;
+      }
+      var m0 = lauf(false);
+      gleich('Markierskript: Arten und Nummern (input, Kästchen, Radio, select, contenteditable, textarea; hidden und false fehlen)', m0.felder.map(function (f) { return f.n + ':' + f.typ; }),
+        ['1:text', '2:kaestchen', '3:radio', '4:auswahl', '5:text', '6:text']);
+      gleich('Markierskript: select mit Optionen und Wert', [m0.felder[3].optionen, m0.felder[3].wert], [['Bitte wählen', 'Wer?'], 'Wer?']);
+      gleich('Markierskript: Radio mit Gruppe und Option', [m0.felder[2].gruppe, m0.felder[2].option], ['g', 'v1']);
+      pruefe('Markierskript: ohne Farbe keine Stiländerung', farben.length === 0);
+      var m1 = lauf(true);
+      pruefe('Markierskript: Farblauf schreibt nichts, färbt rgb(1,0,4) für die Auswahlliste', m1 === null && farben.indexOf('background=rgb(1,0,4)') >= 0);
+    })();
+    einzeln('input ohne Typ -> Feld', 'input', {}, undefined, true);
+    einzeln('input type="" -> Feld', 'input', {}, '', true);
+    einzeln('input text -> Feld', 'input', {}, 'text', true);
+    einzeln('input number -> Feld', 'input', {}, 'number', true);
+    einzeln('input date -> Feld', 'input', {}, 'date', true);
+    einzeln('input hidden -> kein Feld', 'input', {}, 'hidden', false);
+    einzeln('input button -> kein Feld', 'input', {}, 'button', false);
+    einzeln('input password -> kein Feld', 'input', {}, 'password', false);
+    ['submit', 'reset', 'image', 'file', 'range', 'color'].forEach(function (t) { einzeln('input ' + t + ' -> kein Feld', 'input', {}, t, false); });
+    einzeln('input TEXT gross -> Feld', 'input', {}, 'TEXT', true);
+    einzeln('input PASSWORD gross -> kein Feld', 'input', {}, 'PASSWORD', false);
+    einzeln('select -> Feld', 'select', {}, 'select-one', true);
+    einzeln('contenteditable="" -> Feld', 'div', { contenteditable: '' }, undefined, true);
+    einzeln('contenteditable="true" -> Feld', 'div', { contenteditable: 'true' }, undefined, true);
+    einzeln('contenteditable="false" -> kein Feld', 'div', { contenteditable: 'false' }, undefined, false);
+    einzeln('div ohne contenteditable -> kein Feld', 'div', {}, undefined, false);
+    gleich('istFeld: verschachtelt contenteditable -> nur das äusserste', messen(function (s) {
+      var a = mk('div', { contenteditable: '' }, s), b = mk('div', { contenteditable: 'true' }, a);
+      return [a, b];
+    }), [0]);
+    gleich('istFeld: contenteditable=false aussen, innen true -> innen zählt', messen(function (s) {
+      var a = mk('div', { contenteditable: 'false' }, s), b = mk('div', { contenteditable: 'true' }, a);
+      return [a, b];
+    }), [1]);
+    gleich('istFeld: gemischte Liste behält Reihenfolge', messen(function (s) {
+      return [mk('input', {}, s, 'text'), mk('input', {}, s, 'hidden'), mk('select', {}, s), mk('input', {}, s, 'button'), mk('div', { contenteditable: 'false' }, s), mk('div', { contenteditable: '' }, s)];
+    }), [0, 2, 5]);
+  })();
 
   /* ---- einspritzen und BSLAGE lesen ---- */
   var H = w0.H;
@@ -211,7 +298,7 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   var w = bauen({ chromeOrt: [CHROME] });
   var r = await w.H.erzeuge(doc());
   pruefe('Ergebnis: mit Feldern, Prüfung grün', r.mitFelder === true && r.pruefung && r.pruefung.ok === true && r.meldungen.length === 0);
-  gleich('Anzahl Felder', r.anzahl, { text: 2, kaestchen: 1 });
+  gleich('Anzahl Felder', r.anzahl, { text: 2, kaestchen: 1, auswahl: 0 });   // nacht-par-e: auswahl
   var pd = await L.PDFDocument.load(r.pdf);
   gleich('PDF: Felder', pd.getForm().getFields().map(function (f) { return f.getName(); }).sort(), ['cover-f01', 't1-f01', 't1-f02']);
   var tus = [];
@@ -240,7 +327,8 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   pruefe('Adresse je Teil kodiert (Leerzeichen, ü, Anführungszeichen)', ex[0].t[ex[0].t.length - 3 + 0 - 0] !== undefined && ex[0].t.some(function (x) { return x.indexOf('file:///Users/x/Dok%20%C3%BC/.a') === 0 && x.indexOf(' ') < 0 && x.indexOf('%22c%22') > 0; }));
   pruefe('Lauf 1: Messskript drin', w.inhalte[0].text.indexOf('BSLAGE') > 0 && w.inhalte[0].text.indexOf('<script>') > 0);
   pruefe('Lauf 2: kein Messskript', w.inhalte[1].text.indexOf('BSLAGE') < 0 && w.inhalte[1].text.indexOf('<script>') < 0);
-  pruefe('Lauf 2: Quelle unverändert (nach BOM)', w.inhalte[1].text === '\uFEFF' + doc().html);
+  // nacht-par-j: Lauf 2 = Quelle mit A4-Vorgabe gleich nach <head> (sonst unverändert)
+  pruefe('Lauf 2: Quelle unverändert ausser A4-Vorgabe (nach BOM)', w.inhalte[1].text === '\uFEFF' + doc().html.replace('<head>', '<head>' + VA));
   pruefe('kein <base>', w.inhalte[0].text.indexOf('<base') < 0 && w.inhalte[1].text.indexOf('<base') < 0);
   pruefe('Arbeitsdatei mit BOM', w.inhalte[1].bytes[0] === 0xEF && w.inhalte[1].bytes[1] === 0xBB && w.inhalte[1].bytes[2] === 0xBF);
   gleich('nach dem Lauf: nichts übrig', spuren(w), []);
@@ -298,13 +386,13 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   /* ---- D8: Bauart ohne Seiten ---- */
   var wd = bauen({ chromeOrt: [CHROME] });
   r = await wd.H.erzeuge(doc({ bauart: 'D' }));
-  pruefe('D: PDF ohne Felder, Hinweis', r.mitFelder === false && r.meldungen.length === 1 && /keine festen Seiten/.test(r.meldungen[0]));
-  pruefe('D: keine Messung (nur ein Chrome-Lauf, ohne Messskript)', wd.befehle.filter(function (b) { return b.t[0] !== 'rm'; }).length === 1 && wd.inhalte[0].text.indexOf('BSLAGE') < 0);
+  pruefe('D: PDF ohne Felder, Hinweis (Eingabestellen nicht lesbar: Mock liefert keine Markerliste)', r.mitFelder === false && r.meldungen.length === 1 && /Eingabestellen liessen sich nicht lesen/.test(r.meldungen[0]));
+  pruefe('D (nacht-par-j): Markierlauf M mit Markierskript, danach Druck ohne Skript', wd.befehle.filter(function (b) { return b.t[0] !== 'rm'; }).length === 2 && wd.inhalte[0].text.indexOf('markieren') > 0 && wd.inhalte[1].text.indexOf('<script>') < 0);
   gleich('D: nichts übrig', spuren(wd), []);
   var wd2 = bauen({ chromeOrt: [CHROME], lage: dom(lageJson({ seiten: [], felder: [] })) });
   r = await wd2.H.erzeuge(doc());
-  pruefe('Messung ohne Seiten (E/F): PDF ohne Felder, Hinweis', r.mitFelder === false && r.ohneSeiten === true && /keine festen Seiten/.test(r.meldungen[0]));
-  pruefe('E/F: zwei Läufe (Messung zeigt es)', wd2.befehle.filter(function (b) { return b.t[0] !== 'rm'; }).length === 2);
+  pruefe('Messung ohne Seiten (E/F): PDF ohne Felder, Hinweis', r.mitFelder === false && r.ohneSeiten === true && /nicht lesen|keine Felder/.test(r.meldungen[0]));
+  pruefe('E/F: drei Läufe (Messung, Markierlauf, Druck)', wd2.befehle.filter(function (b) { return b.t[0] !== 'rm'; }).length === 3);
 
   /* ---- BSLAGE fehlt, Messfehler, keine Felder ---- */
   var wl = bauen({ chromeOrt: [CHROME], lage: '<html><body>nix</body></html>' });
@@ -335,6 +423,64 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   var wn = bauen({ chromeOrt: [CHROME] });
   r = await wn.H.erzeuge(doc({ dateiPfad: undefined }));
   pruefe('ohne Dateipfad: Arbeitsdatei im Temp-Ordner', /\/Temp\/\.dokument\.html\.lw-druck\.html$/.test(wn.inhalte[0].datei));
+  /* ---- nacht-par-j: A4-Vorgabe für den Druck (Chrome headless druckt ohne @page-Grösse US Letter) ---- */
+  (function () {
+    var H2 = bauen().H, V = VA;
+    gleich('A4: gleich nach <head>', H2.a4Vorgabe('<!DOCTYPE html><html><head><title>t</title></head><body>x</body></html>'),
+      '<!DOCTYPE html><html><head>' + V + '<title>t</title></head><body>x</body></html>');
+    gleich('A4: <head> mit Attributen', H2.a4Vorgabe('<!doctype html>\n<html lang="de"><head data-x="1">\n<style>@page{size:A4 landscape}</style></head></html>'),
+      '<!doctype html>\n<html lang="de"><head data-x="1">' + V + '\n<style>@page{size:A4 landscape}</style></head></html>');
+    pruefe('A4: eigene @page-Grösse der Datei steht danach (gewinnt)', (function () { var x = H2.a4Vorgabe('<!DOCTYPE html><html><head><style>@page{size:A4 landscape}</style></head></html>'); return x.indexOf(V) < x.indexOf('landscape'); })());
+    gleich('A4: ohne <head>-Tag nach dem Doctype', H2.a4Vorgabe('<!DOCTYPE html><p>x</p>'), '<!DOCTYPE html>' + V + '<p>x</p>');
+    gleich('A4: ohne Doctype und ohne <head> vorn', H2.a4Vorgabe('<p>x</p>'), V + '<p>x</p>');
+    gleich('A4: BOM bleibt vorn', H2.a4Vorgabe('\uFEFF<!DOCTYPE html><html><head></head></html>'), '\uFEFF<!DOCTYPE html><html><head>' + V + '</head></html>');
+    gleich('A4: <head> im Kommentar zählt nicht', H2.a4Vorgabe('<!DOCTYPE html><!-- <head> --><html><head></head></html>'), '<!DOCTYPE html><!-- <head> --><html><head>' + V + '</head></html>');
+  })();
+  var wa = bauen({ chromeOrt: [CHROME] });
+  await wa.H.erzeuge(doc({ bauart: 'D' }));
+  pruefe('A4: auch beim Druck ohne Felder (Bauart D)', wa.inhalte[wa.inhalte.length - 1].text.indexOf('@page{size:A4}') > 0);
+  var wm = bauen({ chromeOrt: [CHROME] });
+  await wm.H.erzeuge(doc());
+  pruefe('A4: nicht im Messlauf', wm.inhalte[0].text.indexOf('@page{size:A4}') < 0 && wm.inhalte[1].text.indexOf('@page{size:A4}') > 0);
+
+  /* ---- nacht-par-j: Dossiers ohne feste Seiten (Reiter, Lernbegleiter): Felder über Farbmarken ---- */
+  (function () {
+    var ms = bauen().H.markierskript('BSLAGE-x', true), ms0 = bauen().H.markierskript('BSLAGE-x', false), syn2 = null;
+    try { new vm.Script(ms); new vm.Script(ms0); } catch (x) { syn2 = x; }
+    pruefe('Markierskript: Syntax gültig, kein </script, mit und ohne Farbe', !syn2 && ms.toLowerCase().indexOf('</script') < 0 && ms.indexOf('true);') > 0 && ms0.indexOf('false);') > 0);
+  })();
+  async function markerPdf() {
+    var d = await L.PDFDocument.create(), p1 = d.addPage(paar(595.28, 841.89)), p2 = d.addPage(paar(595.28, 841.89));
+    p1.drawRectangle({ x: 75, y: 700, width: 150, height: 30, color: L.rgb(1 / 255, 0, 1 / 255) });          // n = 1 (Text)
+    p2.drawRectangle({ x: 75, y: 600, width: 12, height: 12, color: L.rgb(1 / 255, 0, 2 / 255) });           // n = 2 (Kästchen)
+    p2.drawRectangle({ x: 75, y: 500, width: 120, height: 20, color: L.rgb(1 / 255, 0, 3 / 255) });          // n = 3 (Auswahl)
+    p2.drawRectangle({ x: 300, y: 300, width: 50, height: 50, color: L.rgb(0.2, 0.2, 0.2) });                // kein Marker
+    return await d.save();
+  }
+  var mliste = { marker: true, felder: [{ n: 1, typ: 'text', tu: 'Frage 1' }, { n: 2, typ: 'kaestchen', name: 'k-eins' }, { n: 3, typ: 'auswahl', optionen: ['Bitte wählen', 'Wer?', 'Wo?'], wert: 'Wo?' }, { n: 4, typ: 'radio', gruppe: 'g', option: 'x' }] };
+  var wr = bauen({ chromeOrt: [CHROME], lage: dom(lageJson(mliste)), markerPdf: markerPdf });
+  r = await wr.H.erzeuge(doc({ bauart: 'D' }));
+  pruefe('Reiter: PDF mit Feldern, 1 Text, 1 Kästchen, 1 Auswahlliste', r.mitFelder === true && r.anzahl.text === 1 && r.anzahl.kaestchen === 1 && r.anzahl.auswahl === 1);
+  pruefe('Reiter: Meldung «1 von 4 Eingabestellen nicht sichtbar»', r.meldungen.some(function (m) { return /^1 von 4 Eingabestellen/.test(m); }));
+  var fo = (await L.PDFDocument.load(r.pdf)).getForm();
+  gleich('Reiter: Feldnamen', fo.getFields().map(function (f) { return f.getName(); }).sort(), ['f001', 'f003', 'k-eins']);
+  pruefe('Reiter: Arten Text, Auswahlliste (Optionen, Wert), Kästchen', fo.getTextField('f001') && fo.getCheckBox('k-eins') && fo.getDropdown('f003').getOptions().length === 3 && fo.getDropdown('f003').getSelected()[0] === 'Wo?');
+  var lm = await wr.H.markerLage(await markerPdf());
+  gleich('markerLage: Seite, Lage in px, Teile', [lm.felder[1], lm.felder[2], lm.felder[3]].map(function (f) { return [f.seite, f.x, f.y, f.b, f.h, f.teile]; }),
+    [[1, 100, 149.19, 200, 40, 1], [2, 100, 306.52, 16, 16, 1], [2, 100, 429.19, 160, 26.67, 1]]);
+  pruefe('Reiter: Arbeitsdatei im Markierlauf mit Farbskript, Druck ohne Skript, alles gelöscht', wr.inhalte[1].text.indexOf('true);') > 0 && wr.inhalte[2].text.indexOf('<script>') < 0 && spuren(wr).length === 0);
+  var wr2 = bauen({ chromeOrt: [CHROME], lage: dom(lageJson(mliste)), markerPdf: markerPdf, pdfSeiten: 3 });
+  r = await wr2.H.erzeuge(doc({ bauart: 'D' }));
+  pruefe('Reiter: Seitenzahl Marker-PDF ≠ Druck-PDF: ohne Felder, Meldung', r.mitFelder === false && r.meldungen.some(function (m) { return /3 Seiten/.test(m); }));
+  /* Foliensatz */
+  var H3 = bauen().H, folie = '<!DOCTYPE html><html><head></head><body><div id="stage"></div><script>.slide{x} const DATA = {"slides": []}<\/script></body></html>';
+  pruefe('Foliensatz: A4 quer, jede Folie eine Seite', H3.a4Vorgabe(folie).indexOf('@page{size:A4 landscape;margin:0}') > 0 && H3.a4Vorgabe(folie).indexOf('break-after:page') > 0);
+  pruefe('kein Foliensatz: keine Folienregel', H3.a4Vorgabe(doc().html).indexOf('landscape') < 0);
+  /* Auswahlliste in 35h */
+  var HF = bauen().LW.hoFelder, pdf2 = await HF.setze(await pdfBauen(1), { seiten: [{ i: 1, id: 's', b: PX_B, h: PX_H }], felder: [{ seite: 1, typ: 'auswahl', name: 'a1', optionen: ['x', 'y'], x: 50, y: 50, b: 120, h: 24 }] });
+  var dd = (await L.PDFDocument.load(pdf2)).getForm().getDropdown('a1');
+  gleich('Auswahlliste: /Ch mit Optionen', dd.getOptions(), ['x', 'y']);
+
   /* ---- dateitext hat Vorrang vor html ---- */
   var wt = bauen({ chromeOrt: [CHROME] });
   await wt.H.erzeuge(doc({ dateitext: '<html><body><section class="page" id="t1">DT</section></body></html>' }));
@@ -344,6 +490,36 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   wq.map[PF] = Buffer.from('<html><body><section class="page" id="t1">Q</section></body></html>');
   r = await wq.H.erzeuge(doc({ html: undefined }));
   pruefe('Quelle aus der Datei gelesen', wq.inhalte[0].text.indexOf('>Q<') > 0);
+
+  /* ---- nacht-par-e: <select> -> Auswahlfeld (Choice /Ch mit /Opt) ---- */
+  (function () {
+    function el2(o) { o.getAttribute = function (n) { return o.attrs && o.attrs[n] !== undefined ? o.attrs[n] : null; }; o.hasAttribute = function (n) { return !!(o.attrs && o.attrs[n] !== undefined); };
+      o.classList = { contains: function () { return false; } }; o.getBoundingClientRect = function () { return { left: o.l, top: o.t, width: o.w, height: o.h }; }; o.children = o.children || []; return o; }
+    var sp = el2({ id: 'p1', l: 0, t: 0, w: 800, h: 1200, offsetWidth: 800, offsetHeight: 1200, tagName: 'SECTION' });
+    var o1 = el2({ text: 'Ja', value: 'Ja', attrs: {} }), o2 = el2({ text: '  Nein ', value: 'Nein', attrs: { selected: '' } });
+    var se = el2({ tagName: 'SELECT', type: 'select-one', l: 100, t: 50, w: 120, h: 20, parentElement: sp, attrs: { 'data-feld': 'auswahl1', 'aria-label': 'Wahl' }, options: [o1, o2], selectedIndex: 1 });
+    var sl = el2({ tagName: 'SELECT', type: 'select-one', l: 100, t: 100, w: 120, h: 60, parentElement: sp, attrs: { 'data-feld': 'liste1', size: '3' }, options: [o1], selectedIndex: 0 });
+    var aus = [], fd = { readyState: 'complete', fonts: { ready: { then: function (f) { f(); } } }, body: { appendChild: function (n) { aus.push(n); } }, createElement: function () { return {}; }, querySelector: function () { return null; },
+      querySelectorAll: function (sel) { if (sel.indexOf('section.page') === 0) return [sp]; return [se, sl]; } };
+    var mc = { document: fd, window: { addEventListener: function () {} }, setTimeout: function (f) { f(); }, JSON: JSON, Array: Array, String: String, Math: Math };
+    vm.createContext(mc); vm.runInContext(ms, mc);
+    var lg = aus.length ? JSON.parse(aus[0].textContent) : { felder: [] };
+    pruefe('Auswahl: Messskript fragt select ab', /querySelectorAll\('[^']*\bselect\b/.test(ms));
+    gleich('Auswahl: Klappliste gemessen', sortiert(lg.felder[0] || {}), sortiert({ seite: 1, typ: 'auswahl', x: 100, y: 50, b: 120, h: 20, name: 'auswahl1', tu: 'Wahl', optionen: ['Ja', 'Nein'], liste: false, wert: 'Nein' }));
+    gleich('Auswahl: Liste (size 3) gemessen', sortiert(lg.felder[1] || {}), sortiert({ seite: 1, typ: 'auswahl', x: 100, y: 100, b: 120, h: 60, name: 'liste1', optionen: ['Ja'], liste: true }));
+  })();
+  var MESSUNG3 = { seiten: [{ i: 1, id: 't1', b: PX_B, h: PX_H }], felder: [{ seite: 1, typ: 'auswahl', name: 'auswahl1', x: 60, y: 100, b: 160, h: 24, optionen: ['Ja', 'Nein', 'Teilweise'], liste: false, wert: 'Nein', tu: 'Wahl' },
+    { seite: 1, typ: 'auswahl', name: 'liste1', x: 60, y: 200, b: 160, h: 80, optionen: ['A', 'B'], liste: true }, { seite: 1, typ: 'text', name: 'feld1', x: 60, y: 300, b: 200, h: 40 }] };
+  var w3 = bauen({ chromeOrt: [CHROME], lage: dom(lageJson(MESSUNG3)), pdfSeiten: 1 });
+  var r3 = await w3.H.erzeuge(doc());
+  pruefe('Auswahl: PDF mit Feldern, Prüfung grün' + (r3.pruefung ? ' ' + JSON.stringify(r3.pruefung.befunde.filter(function (b) { return !b.bestanden; })) : '') + ' ' + JSON.stringify(r3.meldungen), r3.mitFelder === true && r3.pruefung && r3.pruefung.ok === true);
+  gleich('Auswahl: Anzahl', r3.anzahl, { text: 1, kaestchen: 0, auswahl: 2 });
+  var pd3 = await L.PDFDocument.load(r3.pdf), ch = [];
+  pd3.getPages().forEach(function (pg) { var an = pg.node.Annots(); for (var i = 0; an && i < an.size(); i++) { var d = pd3.context.lookup(an.get(i)), ft = d.get(L.PDFName.of('FT')); if (ft && ft.toString() === '/Ch') { var op = pd3.context.lookup(d.get(L.PDFName.of('Opt'))).asArray().map(function (x) { return pd3.context.lookup(x).decodeText(); }); var ff = d.get(L.PDFName.of('Ff')); ch.push([pd3.context.lookup(d.get(L.PDFName.of('T'))).decodeText(), op, ff ? pd3.context.lookup(ff).asNumber() : 0]); } } });
+  gleich('Auswahl: /FT /Ch mit /Opt, Klappliste mit Combo-Flag', ch.sort(), [['auswahl1', ['Ja', 'Nein', 'Teilweise'], 131072], ['liste1', ['A', 'B'], 0]]);
+  var fx = pd3.getForm().getFields().map(function (f) { return f.getName() + ':' + (f instanceof L.PDFDropdown ? 'PDFDropdown' : f instanceof L.PDFOptionList ? 'PDFOptionList' : f instanceof L.PDFTextField ? 'PDFTextField' : '?'); }).sort();
+  gleich('Auswahl: pdf-lib liest Dropdown und Liste', fx, ['auswahl1:PDFDropdown', 'feld1:PDFTextField', 'liste1:PDFOptionList']);
+  gleich('Auswahl: vorgewählter Wert', pd3.getForm().getDropdown('auswahl1').getSelected(), ['Nein']);
 
   /* ---- zwei Läufe gleichzeitig ---- */
   var wg = bauen({ chromeOrt: [CHROME] });
