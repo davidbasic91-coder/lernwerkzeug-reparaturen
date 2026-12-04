@@ -70,7 +70,7 @@
         erg.seiten.push({ i: k + 1, id: el.id ? String(el.id) : 's' + (k + 1), b: r2(bw), h: r2(bh) });
       });
       if (!seitenEl.length) return erg;
-      var els = document.querySelectorAll('[data-feld], textarea, input[type=checkbox], input[type=radio], div.ampelpick');
+      var els = document.querySelectorAll('[data-feld], textarea, input[type=checkbox], input[type=radio], div.ampelpick, select');   // nacht-par-e: select
       function seiteVon(f) { var k = -1, p = f; while (p && k < 0) { k = seitenEl.indexOf(p); p = p.parentElement; } return k; }
       function lage(f, k) {
         var fr = f.getBoundingClientRect();
@@ -97,7 +97,8 @@
           });
           return;
         }
-        if (tag === 'input' && typ === 'radio') art = 'radio';
+        if (tag === 'select') art = 'auswahl';   // nacht-par-e: <select> wird ein Auswahlfeld (Choice) mit denselben Optionen
+        else if (tag === 'input' && typ === 'radio') art = 'radio';
         else if (tag === 'input' && typ === 'checkbox') art = 'kaestchen';
         else art = 'text';
         feld = lage(f, k);
@@ -105,6 +106,12 @@
         feld.typ = art;
         var n = f.getAttribute('data-feld');
         if (n) feld.name = n;
+        if (art === 'auswahl') {   // nacht-par-e
+          feld.optionen = Array.prototype.map.call(f.options || [], function (o) { return String(o.text == null ? o.value : o.text).replace(/\s+/g, ' ').trim(); });
+          feld.liste = !!(f.multiple || (+f.getAttribute('size') > 1));
+          var gw = f.selectedIndex >= 0 && f.options[f.selectedIndex] && f.options[f.selectedIndex].hasAttribute('selected') ? feld.optionen[f.selectedIndex] : '';
+          if (gw) feld.wert = gw;
+        }
         if (art === 'radio') { feld.gruppe = f.getAttribute('name') || ''; feld.option = f.getAttribute('value') || ''; }
         var tu = beschriftung(f);
         if (tu) feld.tu = tu;
@@ -241,7 +248,7 @@
 
   /* ---------- erzeuge ----------
      doc: { titel, dateitext (Quelltext), dateiPfad (Ort des Originals), bauart? }.  opt.fortschritt(text) meldet die Schritte.
-     Rückgabe: { pdf: Uint8Array, mitFelder, anzahl: {text, kaestchen}, seiten, meldungen: [Text], pruefung, dauerMs }. Fehler (code): keine-app, kein-chrome,
+     Rückgabe: { pdf: Uint8Array, mitFelder, anzahl: {text, kaestchen, auswahl (nacht-par-e)}, seiten, meldungen: [Text], pruefung, dauerMs }. Fehler (code): keine-app, kein-chrome,
      auszeit, chrome, kein-pdf, kein-quelltext. Eine Messung, die nicht passt, ist kein Fehler: das PDF kommt ohne Felder, mit Meldung. */
   var laeuft = null;
   P.erzeuge = function (doc, opt) {
@@ -290,13 +297,13 @@
       if (!pdf || pdf.length < 5 || String.fromCharCode(pdf[0], pdf[1], pdf[2], pdf[3], pdf[4]) !== '%PDF-')
         throw fehler('kein-pdf', 'Google Chrome hat kein PDF geschrieben (Exit ' + r2.code + ')' + (r2.stderr ? ': ' + r2.stderr.trim().slice(-300) : '.'));
 
-      var erg = { pdf: pdf, mitFelder: false, anzahl: { text: 0, kaestchen: 0 }, seiten: messung ? messung.seiten.length : 0, meldungen: meldungen, pruefung: null, ohneSeiten: ohneSeiten };
+      var erg = { pdf: pdf, mitFelder: false, anzahl: { text: 0, kaestchen: 0, auswahl: 0 }, seiten: messung ? messung.seiten.length : 0, meldungen: meldungen, pruefung: null, ohneSeiten: ohneSeiten };
       if (messung && messung.felder && messung.felder.length) {
         melde('Felder einsetzen …');
         try {
           var mitFeldern = await LW.hoFelder.setze(pdf, messung);
           erg.pdf = mitFeldern; erg.mitFelder = true;
-          messung.felder.forEach(function (f) { if (f.typ === 'text') erg.anzahl.text++; else erg.anzahl.kaestchen++; });
+          messung.felder.forEach(function (f) { if (f.typ === 'text') erg.anzahl.text++; else if (f.typ === 'auswahl') erg.anzahl.auswahl++; else erg.anzahl.kaestchen++; });   // nacht-par-e: auswahl
           erg.pruefung = await LW.hoFelder.pruefe(mitFeldern, messung);
           if (!erg.pruefung.ok) erg.pruefung.befunde.forEach(function (b) {
             if (b.bestanden) return;

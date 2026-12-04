@@ -1634,12 +1634,14 @@
     });
   }
   B.einsetzen = einsetzen;
+  B.stelle = stelle; // nacht-par-e
 
   /* ---------- Menüs ---------- */
   function menuBei(anker, eintraege, titel) {
     var r = anker && anker.getBoundingClientRect ? anker.getBoundingClientRect() : { left: 200, bottom: 200 };
     ui.menu(r.left, r.bottom + 6, eintraege, { titel: titel });
   }
+  B.menuBei = menuBei; // nacht-par-e
   var FARBEN = [['#2C100E', 'Dunkelbraun'], ['#8B5E3C', 'Braun'], ['#C00000', 'Rot'], ['#E36C09', 'Orange'], ['#F2C200', 'Gelb'], ['#3A7D44', 'Grün'], ['#1F5FAD', 'Blau'], ['#6B3FA0', 'Violett'], ['#7F7F7F', 'Grau'], ['#FFFFFF', 'Weiss'], ['#000000', 'Schwarz']];
   function farbMenu(anker, titel, fn, ohne) {
     var e = FARBEN.map(function (f) { return { text: f[1] + ' ' + f[0], aktion: function () { fn(f[0]); } }; });
@@ -1802,6 +1804,7 @@
     if (arg === 'nachschlagen') return B.fuehre('nachschlagen.einfuegen');   // nacht-band Block 5
     if (arg === 'bausteine') return B.fuehre('bausteine.zeigen');   // nacht-band Block 6
     if (arg === 'schaubilder') return B.fuehre('schaubild.einfuegen');   // nacht-band Block 11
+    if (arg === 'felder') return B.fuehre('felder.zeigen');   // nacht-par-e
     if (arg === 'diagramme') return B.fuehre('diagramm.einfuegen');
     if (arg === 'piktogramme') return B.fuehre('material.zeigen', 'piktogramme');   // nacht-band Block 10
     if (K().htmlDialog) { K().htmlDialog('nach'); return true; }
@@ -3480,6 +3483,7 @@
     /* nacht-band David 04.12.: «Trotzdem versuchen» (12 werkzeuginterne) und «Auswahlfelder bauen» (D7): alle werden gebaut oder mit Beleg gemeldet */
     'ablage.migration-pruefen seite.doppelseiten rahmen.autofit-text projekt.speichern projekt.speichern-v2 ablage.sicherung-datei projekt.speichern-geschuetzt projekt.laden serie.zeigen import.html verzeichnis.kuerzel panel:folien-layout felder.einfuegen.auswahl felder.einfuegen.liste'.split(' ').forEach(function (k) { GRUND[k] = 'Im Original-Modus noch nicht gebaut (wird gebaut).'; });
     'bibliothek.papierkorb bibliothek.filter-zuruecksetzen meine-bilder.verwalten dokument.papierkorb dokument.lernsituation pdfwerkstatt.zeigen'.split(' ').forEach(function (k) { delete GRUND[k]; });   // laufen durch (DURCH)
+    'felder.zeigen felder.einfuegen.auswahl felder.einfuegen.liste lp.seite.neu lp.seite.eigenschaften lp.zonen symbol.aendern symbol.farbenNachfuehren schaubild.farbenNachfuehren schaubild.dossier kopffuss.schliessen seiten.sortieren'.split(' ').forEach(function (k) { delete GRUND[k]; });   // nacht-par-e: in 35p-e gebaut
     GRUND['bild.zuschneiden'] = 'Zuschneiden mit der Maus: noch nicht gebaut (Brücke im Rahmen folgt). Zuschneiden in Prozent geht schon.';
   })();
   /* nacht-band Leitung 04.12.: Werkzeug-Befehle, die ohne offenes Dokument gehen, laufen auch im Original-Modus unverändert */
@@ -3505,7 +3509,7 @@
   function befehlVon(t) { return t.f ? (LW.echt && LW.echt[t.f]) || ('funktion:' + t.f) : (t.b || t.haken); }
   B.befehlVon = befehlVon;
   /* Gründe je Argument (ein Befehl, mehrere Knöpfe) */
-  var ARG_GRUND = { 'einfuegen.panel|felder': GRUND['felder.zeigen'] };
+  var ARG_GRUND = {};   // nacht-par-e: «felder» läuft jetzt über felder.zeigen (35p-e)
   B.aktivMit = function (id, arg) { var g = B.aktiv(id); return g === true && arg != null && ARG_GRUND[id + '|' + arg] ? ARG_GRUND[id + '|' + arg] : g; };
   B.grund = function (t) { var id = befehlVon(t); if (!id || !B.betroffen(id)) return undefined; var g = B.aktivMit(id, t.arg); return g === true ? null : g; };
   B.gedrueckt = function (t) { var b = BEF[befehlVon(t)]; return b && b.gedrueckt ? !!b.gedrueckt() : null; };
