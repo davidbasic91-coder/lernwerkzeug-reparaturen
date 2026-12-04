@@ -803,10 +803,12 @@
   function ohneZK(t) { return t.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`/g, function (m) { return new Array(m.length + 1).join(' '); }); }
   function zeileMit(a, abs) { return a.src.slice(0, abs).split('\n').length; }
   function nutzungen0(a, l) {
-    var js = skripte(a).filter(function (sc) { return sc.art === 'js'; }), stellen = [], bad = [], name, re, m;
+    var js = skripte(a).filter(function (sc) { return sc.art === 'js'; }), stellen = [], plain = [], bad = [], name, re, m;
     function pruefeStelle(sc, ohne, von, bis) {   // Ausdruck [von, bis) im Text des Skripts: ganzes Kind-Argument?
       var vor = sc.text.slice(Math.max(0, von - 160), von), nach = sc.text.slice(bis, bis + 6);
-      if (KIND_VOR.test(vor) && /^\s*[,)]/.test(nach)) stellen.push({ s: sc.s + von, e: sc.s + bis }); else bad.push(zeileMit(a, sc.s + von));
+      if (KIND_VOR.test(vor) && /^\s*[,)]/.test(nach)) stellen.push({ s: sc.s + von, e: sc.s + bis });
+      else if (/^\s*(?:[+\-*\/%&|^]|\?\?|\|\||&&|<<|>>>?)?=(?![=>])/.test(sc.text.slice(bis, bis + 6))) bad.push(zeileMit(a, sc.s + von));
+      else plain.push({ s: sc.s + von, e: sc.s + bis });   // andere Verwendung (document.title, Vergleich, Attribut): behält den reinen Text, die Marken werden dort entfernt
     }
     function zeilen(z) { var u = []; z.forEach(function (x) { if (u.indexOf(x) < 0) u.push(x); }); return (u.length === 1 ? ' (Zeile ' : ' (Zeilen ') + u.slice(0, 8).join(', ') + (u.length > 8 ? ' …' : '') + ')'; }
     if (l.json) {
@@ -841,7 +843,7 @@
         if (zweite.length) bad.push.apply(bad, zweite);
         if (!nutzL && !bad.length) return { fehler: 'erz', satz: 'Das Werkzeug fand im Skript keine Stelle, an der die Liste «' + lname + '» durchlaufen wird. Es ändert nichts.' };
         if (bad.length) return { fehler: 'erz', satz: 'Die Liste «' + lname + '» wird im Skript an Stellen gebraucht, die das Werkzeug nicht auf HTML umstellen kann' + zeilen(bad) + '. Das Werkzeug ändert nichts.' };
-        return { stellen: stellen };
+        return { stellen: stellen, plain: plain };
       }
       var vor0 = sc0.text.slice(Math.max(0, l.s - sc0.s - 60), l.s - sc0.s), mv = /([A-Za-z_$][\w$]*)\s*=\s*$/.exec(vor0);
       if (!mv || /[=!<>]=?\s*$/.test(vor0.slice(0, vor0.length - mv[0].length + mv[1].length))) return { fehler: 'erz', satz: 'Der Text steht im Skript nicht in einer Zuweisung «name = "…"». Das Werkzeug findet seine Verwendungen nicht.' };
@@ -862,8 +864,8 @@
       }
     }
     if (bad.length) return { fehler: 'erz', satz: 'Der Text wird im Skript an Stellen gebraucht, die das Werkzeug nicht auf HTML umstellen kann' + zeilen(bad) + ': eine Verwendung, die kein ganzes Kind-Argument von h(…) oder append(…) ist, oder eine Zuweisung, die nicht nur eine einfache Zeichenkette ohne &, < und > setzt. Es würden dort die Tags sichtbar oder sich die Anzeige ändern. Das Werkzeug ändert nichts.' };
-    if (!stellen.length) return { fehler: 'erz', satz: 'Das Werkzeug fand im Skript keine Stelle, an der dieser Text eingesetzt wird. Es ändert nichts.' };
-    return { stellen: stellen };
+    if (!stellen.length) return { fehler: 'erz', satz: 'Das Werkzeug fand im Skript keine Stelle, an der dieser Text sichtbar eingesetzt wird. Es ändert nichts.' };
+    return { stellen: stellen, plain: plain };
   }
   E.nutzungen = function (a, l) {
     var r = nutzungen0(a, l);
@@ -892,7 +894,7 @@
       if (!st.art && (st.grund === 'wert' || st.grund === 'daten') && !nutzF) {   // nacht-ls107b: abgelegter Text (Variable, Daten): die Verwendungen auf HTML umstellen
         var nz = E.nutzungen(a, p.l);
         if (nz.fehler) nutzF = nz;
-        else { key = 'n' + p.l.i; if (!seen[key]) { seen[key] = { st: { art: 'nutz', von: p.l.s, bis: p.l.e, nutz: nz.stellen }, marks: [], lits: [] }; gruppen.push(seen[key]); } seen[key].marks.push({ r0: p.l.rs[p.a], r1: p.l.re[p.b - 1], l: p.l, a: p.a, b: p.b }); return; }
+        else { key = 'n' + p.l.i; if (!seen[key]) { seen[key] = { st: { art: 'nutz', von: p.l.s, bis: p.l.e, nutz: nz.stellen, plain: nz.plain }, marks: [], lits: [] }; gruppen.push(seen[key]); } seen[key].marks.push({ r0: p.l.rs[p.a], r1: p.l.re[p.b - 1], l: p.l, a: p.a, b: p.b }); return; }
       }
       if (!st.art) return gruppen.push({ st: st, p: p, fehler: true });
       if (!seen[key]) { seen[key] = { st: st, marks: [], lits: [] }; gruppen.push(seen[key]); }
@@ -944,6 +946,7 @@
       if (st.art === 'nutz') {   // nacht-ls107b: die Zeichenkette bekommt die Marken, jede Verwendung wird ein HTML-Fragment
         roh0 = baue(st.von + 1, st.bis - 1); if (roh0 === null) return { fehler: 'erz', satz: 'Der Text enthält Escape-Folgen, die ein &, < oder > verstecken. Das Werkzeug stellt ihn nicht um.' };
         edits.push({ von: st.von, bis: st.bis, ins: quote + roh0 + quote, st: st });
+        (st.plain || []).forEach(function (sx) { if (!edits.some(function (e0) { return e0.von === sx.s && e0.bis === sx.e; })) edits.push({ von: sx.s, bis: sx.e, ins: 'String(' + a.src.slice(sx.s, sx.e) + ').replace(/<[^>]*>/g,"")', st: st }); });
         st.nutz.forEach(function (sx) { if (!edits.some(function (e0) { return e0.von === sx.s && e0.bis === sx.e; })) edits.push({ von: sx.s, bis: sx.e, ins: 'Object.assign(document.createElement("template"),{innerHTML:String(' + a.src.slice(sx.s, sx.e) + ')}).content', st: st }); });
       } else if (st.art === 'inhalt') {
         edits.push({ von: st.wort0, bis: st.wort1, ins: 'innerHTML', st: st });   // textContent -> innerHTML (der Teil « = » bleibt)
