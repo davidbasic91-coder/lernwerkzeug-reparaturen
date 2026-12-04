@@ -1,0 +1,48 @@
+{
+ "mode": "voll",
+ "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-titel-tmp/arbeit/lernbegleiter-ls107.html",
+ "shaKopie": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "start": "2026-12-04T13:29:56.306Z",
+ "titel": [
+  {
+   "i": 16,
+   "id": "P12",
+   "titelVorher": "Grundsätze einer erfolgreichen Aktivität",
+   "tooltipVorher": "Lernziel 3, Grundsätze einer erfolgreichen Aktivität: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 3, Grundsätze einer erfolgreichen Aktivität: Offen",
+   "eingabe": "Lernziel 3, ZQ16 Grundsätze einer erfolgreichen Aktivität: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[16].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 3, ZQ16 Grundsätze einer erfolgreichen Aktivität: Offen",
+   "pfadImHinweis": "uebungen[16].titel",
+   "download1": {
+    "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-titel-tmp/dl-16/1/lernbegleiter-ls107.html",
+    "bytes": 243296,
+    "sha": "cdd668698f9aa4e95e63ebdbbef8e51a7e2650f6ebb577d4e1a51864d46ce0f2",
+    "vergleich": "Kopie 243291 Bytes, sha 0405c26f7b4e12de\nDownload 243296 Bytes, sha cdd668698f9aa4e9\nerste Abweichung Byte 104178 | gemeinsames Ende ab Byte (Kopie) 104178 (Download) 104183\nalt-Bytes 0 '' | neu-Bytes 5 'ZQ16 '\nZusammenhang Kopie   : 'eg\": \"ueben\", \"typ\": \"auswahl\", \"aufgabentyp\": 3, \"titel\": \"Grundsätze einer erfolgreichen Aktivit�'\nZusammenhang Download: 'eg\": \"ueben\", \"typ\": \"auswahl\", \"aufgabentyp\": 3, \"titel\": \"ZQ16 Grundsätze einer erfolgreichen Aktivit�'\nausserhalb [p, Ende) verschieden: 0 (Präfix 104178 + Suffix 139113 = 243291 gleiche Bytes von 243291 bzw. 243296 )\nWort '\"titel\": \"Grundsätze einer erfolgreichen Aktivität\"' an Byte 104168 ersetzt durch '\"titel\": \"ZQ16 Grundsätze einer erfolgreichen Aktivität\"' -> Download == erwartete Datei: True | Vorkommen von '\"titel\": \"Grundsätze einer erfolgreichen Aktivität\"' in der Kopie: 2\n"
+   },
+   "neuGeoeffnet": {
+    "tooltip": "Lernziel 3, ZQ16 Grundsätze einer erfolgreichen Aktivität: Offen",
+    "anz": 42,
+    "mitMarke": 1,
+    "kopf": true
+   },
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 3, Grundsätze einer erfolgreichen Aktivität: Offen",
+   "download2": {
+    "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-titel-tmp/dl-16/2/lernbegleiter-ls107.html",
+    "sha": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+    "gleichKopie": true
+   },
+   "bestanden": true
+  }
+ ],
+ "quelleVorGleichKopie": true,
+ "imRing": 42,
+ "bestanden": 1,
+ "von": 1,
+ "ende": "2026-12-04T13:30:42.892Z"
+}

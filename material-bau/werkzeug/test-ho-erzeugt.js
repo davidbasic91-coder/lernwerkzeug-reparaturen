@@ -236,8 +236,33 @@ if (fs.existsSync(path.join(TD, 'modell-folien.html')) && fs.existsSync(path.joi
   pruefe('R2 lernbegleiter: Tooltip -> Titel in uebungen[0].titel und STATUS_WORT.offen', kLB.art === 'l' && kLB.vorlage && E.literale(aLB)[kLB.segs[2].lit].d.pfad === 'uebungen[0].titel' && E.literale(aLB)[kLB.segs[4].lit].d.pfad === 'STATUS_WORT.offen');
   var rLB = E.setzeLiteral(aLB, kLB.segs[2].lit, u0.wert, u0.wert + ' (neu)');
   pruefe('R2b JSON bleibt gültig, genau ein Wert ändert sich', typeof rLB === 'string' && (function () { var j0 = JSON.parse(/<script type="application\/json" id="daten">([\s\S]*?)<\/script>/.exec(aLB.src)[1]), j1 = JSON.parse(/<script type="application\/json" id="daten">([\s\S]*?)<\/script>/.exec(rLB)[1]); j0.uebungen.forEach(function (u, i) { if (i) { if (JSON.stringify(u) !== JSON.stringify(j1.uebungen[i])) throw 1; } else if (j1.uebungen[0].titel !== u.titel + ' (neu)') throw 2; }); return JSON.stringify(j0.meta) === JSON.stringify(j1.meta) && rLB.length === aLB.src.length + 6; })());
+  /* mac-titel: alle 42 Tooltips der Punkte (SVG <title>) im lernbegleiter, jedes Status-Wort; Titel-Stück -> uebungen[i].titel, setzeLiteral ändert nur diese Stelle */
+  var jLB = JSON.parse(/<script type="application\/json" id="daten">([\s\S]*?)<\/script>/.exec(aLB.src)[1]), LLB = E.literale(aLB), zt = 0, zs = 0, falsch = [];
+  jLB.uebungen.forEach(function (u, i) {
+    var ti = u.titel.replace(/<[^>]+>/g, '');
+    ['Offen', 'Begonnen', 'Sitzt'].forEach(function (w) {
+      var T = 'Lernziel ' + String(u.lz).replace(/^L/, '') + ', ' + ti + ': ' + w, k = E.klassifiziere(aLB, [T])[0];
+      var sg = k && k.segs ? k.segs.filter(function (x) { return x.daten && LLB[x.lit].d && LLB[x.lit].d.key === 'titel'; }) : [];
+      if (sg.length === 1 && LLB[sg[0].lit].d.pfad === 'uebungen[' + i + '].titel' && sg[0].s === T.indexOf(ti) && sg[0].e === T.indexOf(ti) + ti.length) zt++; else falsch.push(i + '/' + w);
+      if (w === 'Offen' && sg.length === 1) { var nn = E.setzeLiteral(aLB, sg[0].lit, ti, 'ZQ ' + ti), l0 = LLB[sg[0].lit]; if (nn === aLB.src.slice(0, l0.s + 1) + 'ZQ ' + aLB.src.slice(l0.s + 1)) zs++; }
+    });
+  });
+  gleich('T1 lernbegleiter: alle 42 Tooltip-Titel (3 Status-Wörter) gehen an uebungen[i].titel', [jLB.uebungen.length, zt, falsch], [42, 126, []]);
+  pruefe('T2 lernbegleiter: setzeLiteral ändert bei allen 42 Titeln nur die Zeichenkette in den Daten', zs === 42);
+  var k16 = E.klassifiziere(aLB, ['Lernziel 3, Grundsätze einer erfolgreichen Aktivität: Offen'])[0];
+  pruefe('T3 gleicher Titel in erklaerungen[5] und uebungen[16]: die Felder an «u» im Block (id, lz, titel) wählen uebungen[16]', k16.segs.some(function (x) { return x.daten && LLB[x.lit].d.pfad === 'uebungen[16].titel'; }));
   console.log('Echte Dateien: ' + TD);
 }
+/* mac-titel: gleicher Wert in zwei Einträgen, Geschwisterfelder entscheiden (synthetisch) */
+(function () {
+  var H = '<!DOCTYPE html><html><head></head><body><script type="application/json" id="daten">{"erkl": [{"lz": "L1", "titel": "Gleicher Titel"}], "ue": [{"id": "a1", "lz": "L1", "titel": "Gleicher Titel"}]}</script>' +
+    '<script>const W = {offen:"Offen"};\nD.ue.forEach(u => { const x = "#a-" + u.id; t.textContent = `Ziel ${u.lz}, ${u.titel}: ${W.offen}`; });</script></body></html>';
+  var aG = Q.analysiere(H), kG = E.klassifiziere(aG, ['Ziel L1, Gleicher Titel: Offen'])[0], LG = E.literale(aG);
+  pruefe('T4 synthetisch: u.id im Block -> Eintrag mit id (ue[0].titel), nicht erkl[0].titel', kG && kG.segs && kG.segs.some(function (x) { return x.daten && LG[x.lit].d.pfad === 'ue[0].titel'; }));
+  var H2 = H.replace('const x = "#a-" + u.id; ', ''), aG2 = Q.analysiere(H2), kG2 = E.klassifiziere(aG2, ['Ziel L1, Gleicher Titel: Offen'])[0], LG2 = E.literale(aG2);
+  pruefe('T5 synthetisch: ohne unterscheidendes Feld bleibt der Titel mehrdeutig (kein Stück für titel, nichts geraten)', kG2 && kG2.segs && !kG2.segs.some(function (x) { return x.daten && LG2[x.lit].d.key === 'titel'; }));
+  pruefe('T6 blockUm: Block um die Vorlage ohne Klammern in Zeichenketten', (function () { var v = E.vorlagen(aG)[0], b = E.blockUm(aG, v); return b && b.charAt(0) === '{' && b.indexOf('u.id') > 0 && b.indexOf('D.ue') < 0; })());
+})();
 
 /* ---------- Teil E ---------- */
 var sk = B.skript({ nonce: 'abcdefgh', attr: 'data-lw-q-x', rolle: 0, farbe: '' });
