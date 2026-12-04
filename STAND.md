@@ -1571,3 +1571,14 @@ Zweig `ma-analyse-b`. Bericht: `aenderungen/analyse-b/BERICHT.md`, Belege in `ae
 - **Gegenlesung 7.2 (Sonnet, nur gelesen, Befunde 1 und 5 von der Leitung im Code bestätigt):** Kein Weg der Datei auf Werkzeug, Mac-Dateien oder Nonce gefunden ausser Befund 1. Änderungen gehen nur über `LW.hoQuelle`. Befunde → Opus A (Zusatz 6/7: 35c Kommentarenden `<!-->`/`<!--->`/`--!>` → Datei-Skript vor der Brücke; tag als String), Opus B (Zusatz 6–9: Nachbardateien in der Mac-App ohne Endungs-/Grössengrenze; dateiErlaubt/Pfad aus gespeichertem Dokument; doppelter BOM; beendeBearbeiten-Zeitablauf still), Leitung (behoben, siehe unten).
 - **Behoben (Leitung, Sonnet, nachgeprüft):** 48 `H.dekodiere` prüft UTF-8 mit `fatal:true` (gültiges UTF-8 mit U+FFFD wurde als windows-1252 gelesen; neuer Test test-ho-import ROT 4 → GRÜN 16). 35i Messergebnis mit Zufallsmarke je Lauf (Datei konnte `<pre id=BSLAGE>` vorlegen und Feldlagen fälschen; test-ho-pdf ROT 6 → GRÜN 124). test-ho-verbund Z. 309 auf das neue Verhalten (zwei pre ohne Marke → null). alle-tests **GRÜN 106**.
 - **Echte Dossiers (Sonnet, Port 8964, Kopien; Original-sha vorher = nachher):** LS 2.08, LS 2.06, LS 1.05, wissen-ls206, Modelllektion: öffnen 15–305 ms, Aussehen gleich, Wort ändern = 5 Bytes, Rückgängig und Download sha-gleich, «Gespeichert». Abweichungen: LS 1.05 Original hat k1d 10 px Überlauf → jede Änderung legt eine neue Seite an und nummeriert neu (**Entscheid David offen:** nur geänderte Seiten umbrechen?); Absatz grösser als Seite ohne Meldung (→ B Zusatz 10); Ansicht springt nach Bearbeiten nach oben (→ B Zusatz 11); Doppelklick markiert nicht, erstes Tippen verloren (→ A Zusatz 8, auf ho-a4 erledigt).
+
+## Nachtrag 13:40 UTC – Entscheide David (alle «bauen»)
+Davids Regel: «alle Funktionen, wie Word, nie verkürzen, nicht nochmals fragen». Gefragt wird nur noch, wenn zwei Wege beide dieser Regel entsprechen.
+1. Kopf-/Fusszeile auf den 5 Webseiten-Dateien, wirkt in Druck/PDF → Mac (mac-kopffuss2).
+2. SVG-<title> bearbeitbar → timer 3ab0885 / mac-titel (Beleg läuft).
+3. title-Attribut ls107 Z. 1146 bearbeitbar → nacht/ls107b.
+4. Komma bei Minuten annehmen → nacht/ls107b.
+5. navliste aufheben erlaubt, mit Warn-Dialog, Rückgängig byte-gleich → nacht/cknoepfe2 (neu, Basis ffde784), dazu W17 Formatvorlagen wie Word.
+6. Liste, Tabulator, Seitenumbruch, Einzug, Silbentrennung, «LS 1.07» auf Skript-Text → nacht/ls107b.
+8. W25 Fussnote auf Skript-Text bauen (nach derselben Regel) → nacht/ls107b.
+ls107b 429aee2 [selbst geprüft]: bauen 0, pruefen 0, 29 test-ho ohne Chrome grün, gepusht. Beleg Mac ausstehend.
