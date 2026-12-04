@@ -101,8 +101,33 @@
       }
     });
   }
+  /* Nr. 61 (wie Word und Browser): UTF-16 erkennen. Mit BOM (FF FE / FE FF) immer, ohne BOM nur am Muster (in den ersten 1024 Bytes ist
+     mindestens jedes zweite Paar halb 0, die andere Hälfte nie). Gelesen streng (fatal); ungültig → wie bisher weiter (UTF-8, dann windows-1252). Rückweg: utf16() trifft die Bytes genau. */
+  function utf16(s, le, bom) {
+    var o = bom ? 2 : 0, r = new Uint8Array(o + 2 * s.length), i, c;
+    if (bom) { r[0] = le ? 0xFF : 0xFE; r[1] = le ? 0xFE : 0xFF; }
+    for (i = 0; i < s.length; i++) { c = s.charCodeAt(i); r[o++] = le ? c & 255 : c >> 8; r[o++] = le ? c >> 8 : c & 255; }
+    return r;
+  }
+  function utf16Art(b) {
+    if (b.length >= 2 && b[0] === 0xFF && b[1] === 0xFE) return { zs: 'utf-16le', bom: true };
+    if (b.length >= 2 && b[0] === 0xFE && b[1] === 0xFF) return { zs: 'utf-16be', bom: true };
+    if (b.length < 4 || b.length % 2) return null;
+    var n = Math.min(b.length, 1024), nullG = 0, nullU = 0;
+    for (var i = 0; i < n; i += 2) { if (b[i] === 0) nullG++; if (b[i + 1] === 0) nullU++; }
+    var paare = n / 2;
+    if (nullG === 0 && nullU >= paare / 2) return { zs: 'utf-16le', bom: false };   // HTML ohne Nullbytes in UTF-8; in UTF-16 ist ASCII jedes zweite Byte 0
+    if (nullU === 0 && nullG >= paare / 2) return { zs: 'utf-16be', bom: false };
+    return null;
+  }
+  function liesUtf16(b) {
+    var a = utf16Art(b);
+    if (!a) return null;
+    try { var t = new TextDecoder(a.zs, { fatal: true, ignoreBOM: true }).decode(a.bom ? b.subarray(2) : b); return { text: t, bom: a.bom, zeichensatz: a.zs }; } catch (e) { return null; }
+  }
   function kodiere(text, zeichensatz, bom) {
     var s = String(text == null ? '' : text);   // text kommt ohne den BOM der Datei; ein zweiter BOM (Zusatz 8: EF BB BF EF BB BF) gehört zum Text und bleibt
+    if (zeichensatz === 'utf-16le' || zeichensatz === 'utf-16be') return { bytes: utf16(s, zeichensatz === 'utf-16le', bom) };   // Nr. 61: jedes Zeichen darstellbar
     var kopf = bom ? [0xEF, 0xBB, 0xBF] : [];
     if (zeichensatz !== 'windows-1252') {
       var u = new TextEncoder().encode(s), r = new Uint8Array(kopf.length + u.length); r.set(kopf, 0); r.set(u, kopf.length);
@@ -135,6 +160,27 @@
     }
     return { bytes: new Uint8Array(out) };
   }
+  /* Nr. 60/b12 (wie Word: kennt die Kodierung ein Zeichen nicht, fragt Word, in welcher Kodierung gespeichert wird): steht ein Zeichen ausserhalb
+     windows-1252 in Skript/Stil/Kommentar, wird gefragt, ob die Datei als UTF-8 gespeichert wird. Dann beginnt sie mit dem UTF-8-BOM; der BOM
+     geht im Browser jedem <meta charset> vor (HTML: Kodierung ermitteln, BOM zuerst), darum bleibt die Quelle unverändert, auch das meta.
+     Abbrechen: nichts wird gespeichert (Rückgabe wie kodiere mit fehler 'zeichen'). Ohne LW.ui.frage: wie kodiere.
+     kodiereMitFrage(text, zeichensatz, bom) -> Promise<{ bytes, utf8?: true } | { fehler: 'zeichen', … }> */
+  var FRAGE_UTF8 = 'Als UTF-8 speichern?';
+  function kodiereMitFrage(text, zeichensatz, bom) {
+    var k = kodiere(text, zeichensatz, bom);
+    if (k.bytes || !(LW.ui && LW.ui.frage)) return Promise.resolve(k);
+    var e = k.stellen[0];
+    return Promise.resolve(LW.ui.frage(FRAGE_UTF8, 'Das Zeichen «' + e.zeichen + '» (Zeile ' + e.zeile + ') steht in ' + (ORT_TEXT[e.ort] || 'der Datei') +
+      '. Die Datei ist windows-1252; dort gibt es dieses Zeichen nicht, und an dieser Stelle hilft auch kein &#' + e.cp + ';.' +
+      (k.stellen.length > 1 ? ' (' + k.stellen.length + ' solche Stellen.)' : '') +
+      ' Als UTF-8 gespeichert bleibt alles erhalten: Die Datei beginnt dann mit der UTF-8-Kennung (BOM), die Browser vor <meta charset> lesen. Abbrechen speichert nichts.',
+      'Als UTF-8 speichern', 'haupt')).then(function (ja) {
+      if (!ja) return k;
+      var u = kodiere(text, 'utf-8', true); u.utf8 = true; return u;
+    });
+  }
+  /* nach gelungenem Schreiben in die Datei: das Dokument ist jetzt UTF-8 mit BOM */
+  function wirdUtf8(doc) { doc.zeichensatz = 'utf-8'; doc.bom = true; if (doc.dateiPfad) doc.dateiBom = true; }
 
   /* ---------- Datei wählen (osascript); Abbruch -> null ---------- */
   function waehle() {
@@ -154,14 +200,15 @@
     });
   }
 
-  function zeichensatzVon(b) { try { new TextDecoder('utf-8', { ignoreBOM: true, fatal: true }).decode(b); return 'utf-8'; } catch (e) { return 'windows-1252'; } }
+  function zeichensatzVon(b) { var u16 = liesUtf16(b); if (u16) return u16.zeichensatz; try { new TextDecoder('utf-8', { ignoreBOM: true, fatal: true }).decode(b); return 'utf-8'; } catch (e) { return 'windows-1252'; } }
   /* ---------- lesen: {text, sha, bom, zeichensatz}; kein gültiges UTF-8 → windows-1252 (wie 48-import-html) ---------- */
   function lese(pfad) {
     var d;
     try { d = mussApp(); } catch (e) { return Promise.reject(e); }
     return d.fs.readFile(pfad).then(function (roh) {
-      var b = bytesVon(roh), text, bom = hatBom(b), zs = 'utf-8';
-      try { text = new TextDecoder('utf-8', { ignoreBOM: true, fatal: true }).decode(b); if (bom && text.charCodeAt(0) === 0xFEFF) text = text.slice(1); }
+      var b = bytesVon(roh), text, bom = hatBom(b), zs = 'utf-8', u16 = liesUtf16(b);
+      if (u16) { text = u16.text; bom = u16.bom; zs = u16.zeichensatz; }
+      else try { text = new TextDecoder('utf-8', { ignoreBOM: true, fatal: true }).decode(b); if (bom && text.charCodeAt(0) === 0xFEFF) text = text.slice(1); }
       catch (e) {
         zs = 'windows-1252'; text = new TextDecoder('windows-1252').decode(bom ? b.subarray(3) : b);
         /* Rückweg muss die Bytes genau treffen, sonst nicht öffnen (sollte nie eintreten; Schutz gegen eine andere Decoder-Tabelle) */
@@ -174,7 +221,8 @@
 
   /* ---------- schreiben ----------
      doc: { dateiPfad, dateiSha, dateiBom, zeichensatz } aus lese(); text: neuer Dateiinhalt (ohne BOM). Rückgabe {pfad, sha}; doc.dateiSha wird nachgeführt.
-     windows-1252: Bytes über kodiere(); geht das nicht (Zeichen in Skript/Stil/Kommentar), wird nichts geschrieben (Fehler 'zeichen'). */
+     windows-1252: Bytes über kodiere(); geht das nicht (Zeichen in Skript/Stil/Kommentar), fragt kodiereMitFrage, ob als UTF-8 (mit BOM) gespeichert wird;
+     ja: geschrieben wird UTF-8, danach gilt doc.zeichensatz 'utf-8' und doc.dateiBom; abgebrochen: nichts geschrieben (Fehler 'zeichen'). */
   function stempel() { return new Date().toISOString().replace(/[:.]/g, '-'); }
   /* Rückgabe: Pfad der in diesem Aufruf neu angelegten Sicherung, sonst null. Gemerkt (gesichert) wird erst nach gelungenem Speichern. */
   function sicherungWeg(d, ziel) {
@@ -207,7 +255,7 @@
     try { d = mussApp(); } catch (e) { return Promise.reject(e); }
     if (!pfad) return Promise.reject(fehler('kein-pfad', 'Zu diesem Dokument gehört keine Datei.'));
     var t = teile(pfad), temp = t.ordner + '/.' + t.name + '.lw-tmp', neu, neuSha, angelegt = null;
-    var platte, shaPlatte;
+    var platte, shaPlatte, utf8 = false;
     return pruefeSchreibschutz(d, pfad).then(function () { return d.fs.readFile(pfad); }).then(function (r) {
       platte = bytesVon(r);
       return sha256(platte);
@@ -216,10 +264,16 @@
       if (!doc.dateiSha || sp !== doc.dateiSha) throw fehler('konflikt', 'Die Datei wurde ausserhalb des Werkzeugs verändert. Gespeichert wurde nichts.');
       /* Zusatz 13: ältere Dokumente ohne Feld zeichensatz – aus der (unveränderten, sha geprüft) Datei auf der Platte bestimmen, wie lese() */
       if (!doc.zeichensatz) doc.zeichensatz = zeichensatzVon(platte);
-      var k = kodiere(text, doc.zeichensatz, !!doc.dateiBom);
+      return kodiereMitFrage(text, doc.zeichensatz, !!doc.dateiBom);
+    }).then(function (k) {
       if (!k.bytes) { var fz = fehler('zeichen', k.text); fz.stellen = k.stellen; throw fz; }
-      neu = k.bytes;
-      return sichern(d, pfad, platte, sp);
+      neu = k.bytes; utf8 = !!k.utf8;
+      if (!utf8) return sichern(d, pfad, platte, shaPlatte);
+      /* während der Rückfrage kann die Datei geändert worden sein: noch einmal prüfen */
+      return d.fs.readFile(pfad).then(function (r) { return sha256(bytesVon(r)); }).then(function (s2) {
+        if (s2 !== shaPlatte) throw fehler('konflikt', 'Die Datei wurde ausserhalb des Werkzeugs verändert. Gespeichert wurde nichts.');
+        return sichern(d, pfad, platte, shaPlatte);
+      });
     }).then(function (z) { angelegt = z; return sha256(neu); }).then(function (ns) {
       neuSha = ns;
       var ordnerName = t.ordner.slice(t.ordner.lastIndexOf('/') + 1) || t.ordner;
@@ -234,10 +288,10 @@
         var weg = d.fs.rm ? Promise.resolve(d.fs.rm(temp)).catch(function () {}) : Promise.resolve();
         return weg.then(function () { throw e; });
       });
-    }).then(function () { gesichert[pfad] = true; doc.dateiSha = neuSha; return { pfad: pfad, sha: neuSha }; },
+    }).then(function () { gesichert[pfad] = true; doc.dateiSha = neuSha; if (utf8) wirdUtf8(doc); return { pfad: pfad, sha: neuSha, utf8: utf8 }; },
       function (e) { return sicherungWeg(d, angelegt).then(function () { throw e; }); });
   }
 
-  LW.hoDatei = { waehle: waehle, lese: lese, schreibe: schreibe, sha256: sha256, q: q, kodiere: kodiere,
+  LW.hoDatei = { waehle: waehle, lese: lese, schreibe: schreibe, sha256: sha256, q: q, kodiere: kodiere, liesUtf16: liesUtf16, kodiereMitFrage: kodiereMitFrage, wirdUtf8: wirdUtf8, FRAGE_UTF8: FRAGE_UTF8,
     zuruecksetzen: function () { gesichert = {}; } };
 })();

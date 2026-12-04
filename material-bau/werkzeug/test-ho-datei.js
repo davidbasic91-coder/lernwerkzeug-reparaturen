@@ -28,12 +28,14 @@ function bauen(dateien, opt) {
   if (opt.mode !== undefined) fsA.stat = function (p) { if (!(p in map)) return Promise.reject(new Error('ENOENT: ' + p)); var m = typeof opt.mode === 'function' ? opt.mode(p) : opt.mode; return Promise.resolve(m === null ? { size: map[p].length } : { size: map[p].length, mode: m }); };
   var D = { fs: fsA, childProcess: { exec: function (cmd) { befehle.push(cmd); return Promise.resolve(opt.osa || { stdout: '', stderr: '', code: 0, signal: null, truncated: false }); } } };
   var LW = { app: { da: function () { return opt.keineApp ? false : true; }, roh: function () { return opt.keineApp ? null : D; }, ordner: { basis: '~/Bau/Lernwerkzeug-Artefakt', ausgabe: '', sicherung: SICH } } };
+  var fragen = [];
+  if (opt.frage) LW.ui = { frage: function (t, x) { fragen.push([t, x]); return Promise.resolve(opt.frage(t, x, map, log)); } };   // Nr. 60: Rückfrage «Als UTF-8 speichern?»
   var ctx = { console: console, Promise: Promise, JSON: JSON, Array: Array, Object: Object, String: String, Error: Error, Date: Date, Math: Math, Set: Set, Uint8Array: Uint8Array, ArrayBuffer: ArrayBuffer, parseInt: parseInt,
     TextDecoder: TextDecoder, TextEncoder: TextEncoder, crypto: opt.ohneSubtle ? {} : nodeCrypto.webcrypto, setTimeout: setTimeout };
   ctx.window = ctx; ctx.LW = LW; vm.createContext(ctx);
   if (opt.mitQuelle) ['lib-neu/parse5.js', 'src/js/35b-ho-quelle.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(P, f), 'utf8'), ctx, { filename: path.basename(f) }); });
   vm.runInContext(fs.readFileSync(process.env.LW_35E || path.join(P, 'src', 'js', '35e-ho-datei.js'), 'utf8'), ctx, { filename: '35e-ho-datei.js' });   // LW_35E: Gegenprobe mit alter Fassung
-  return { LW: LW, H: LW.hoDatei, map: map, log: log, befehle: befehle };
+  return { LW: LW, H: LW.hoDatei, map: map, log: log, befehle: befehle, fragen: fragen };
 }
 function abgelehnt(p) { return p.then(function () { return null; }, function (e) { return e; }); }
 var ORIG = Buffer.from('<!DOCTYPE html>\r\n<html><body>Grüsse ä ö ü €</body></html>\n', 'utf8');
@@ -276,6 +278,53 @@ var PF = '/Users/x/Dok/seite.html';
     var e16 = await abgelehnt(w16c.H.schreibe({ dateiPfad: PF, dateiSha: r16c.sha, dateiBom: false, zeichensatz: 'windows-1252' }, r16c.text.replace('</body>', '<script>var x="→";</script></body>')));
     pruefe('schwer-16: Pfeil im Skript → Fehler «zeichen», Meldung mit Zeile', e16 instanceof Error && e16.code === 'zeichen' && /Zeile \d+/.test(e16.message) && /Skript/.test(e16.message));
     pruefe('schwer-16: Pfeil im Skript → nichts geschrieben (nur gelesen)', w16c.log.slice(anz).every(function (l) { return l.indexOf('read ') === 0; }) && bytesGleich(w16c.map[PF], S16));
+    /* Nr. 60/b12 (wie Word): Zeichen im Skript → Rückfrage «Als UTF-8 speichern?»; Abbrechen: nichts geschrieben; Ja: BOM + UTF-8, Dokument danach utf-8 */
+    var t60 = r16c.text.replace('</body>', '<script>var x="→";</script></body>');
+    var w60a = bauen({ [PF]: S16 }, { mitQuelle: true, frage: function () { return false; } }), r60a = await w60a.H.lese(PF), anz60 = w60a.log.length;
+    var d60a = { dateiPfad: PF, dateiSha: r60a.sha, dateiBom: false, zeichensatz: 'windows-1252' };
+    var e60a = await abgelehnt(w60a.H.schreibe(d60a, t60));
+    pruefe('Nr. 60 Mac: Rückfrage gestellt, mit Zeichen und Zeile', w60a.fragen.length === 1 && w60a.fragen[0][0] === 'Als UTF-8 speichern?' && /«→»/.test(w60a.fragen[0][1]) && /Zeile \d+/.test(w60a.fragen[0][1]));
+    pruefe('Nr. 60 Mac, Abbrechen: Fehler «zeichen», nichts geschrieben', e60a instanceof Error && e60a.code === 'zeichen' && w60a.log.slice(anz60).every(function (l) { return l.indexOf('read ') === 0; }) && bytesGleich(w60a.map[PF], S16));
+    pruefe('Nr. 60 Mac, Abbrechen: Dokument bleibt windows-1252', d60a.zeichensatz === 'windows-1252' && !d60a.dateiBom);
+    var w60 = bauen({ [PF]: S16 }, { mitQuelle: true, frage: function () { return true; } }), r60 = await w60.H.lese(PF);
+    var d60 = { dateiPfad: PF, dateiSha: r60.sha, dateiBom: false, zeichensatz: 'windows-1252' };
+    var s60 = await w60.H.schreibe(d60, t60), b60 = w60.map[PF];
+    pruefe('Nr. 60 Mac, Ja: Datei = BOM + UTF-8 der Quelle', bytesGleich(b60, Buffer.concat([Buffer.from([0xEF, 0xBB, 0xBF]), Buffer.from(t60, 'utf8')])) && s60.utf8 === true && s60.sha === sha(b60));
+    pruefe('Nr. 60 Mac, Ja: meta charset steht unverändert in der Quelle', /<meta charset="windows-1252">/.test(b60.toString('utf8')));
+    pruefe('Nr. 60 Mac, Ja: Dokument danach utf-8 mit BOM, sha nachgeführt', d60.zeichensatz === 'utf-8' && d60.dateiBom === true && d60.bom === true && d60.dateiSha === sha(b60));
+    pruefe('Nr. 60 Mac, Ja: Sicherung der alten Datei = Original-Bytes', Object.keys(w60.map).some(function (k) { return k.indexOf(SICH) === 0 && bytesGleich(w60.map[k], S16); }));
+    var r60b = await w60.H.lese(PF);
+    pruefe('Nr. 60 Mac: wieder gelesen = Quelle, utf-8, BOM', r60b.text === t60 && r60b.zeichensatz === 'utf-8' && r60b.bom === true);
+    await w60.H.schreibe(d60, r60b.text);
+    pruefe('Nr. 60 Mac: unverändert noch einmal gespeichert = dieselben Bytes, ohne neue Rückfrage', bytesGleich(w60.map[PF], b60) && w60.fragen.length === 1);
+    /* Datei während der Rückfrage verändert → Konflikt, nichts geschrieben */
+    var w60k = bauen({ [PF]: S16 }, { mitQuelle: true, frage: function (t, x, map) { map[PF] = Buffer.from('anders'); return true; } }), r60k = await w60k.H.lese(PF);
+    var e60k = await abgelehnt(w60k.H.schreibe({ dateiPfad: PF, dateiSha: r60k.sha, dateiBom: false, zeichensatz: 'windows-1252' }, t60));
+    pruefe('Nr. 60 Mac: Datei während der Rückfrage geändert → Konflikt, Datei bleibt die geänderte', e60k instanceof Error && e60k.code === 'konflikt' && w60k.map[PF].toString() === 'anders');
+    /* Text-Zeichen ausserhalb 1252 brauchen keine Rückfrage (&#N;) */
+    var w60t = bauen({ [PF]: S16 }, { mitQuelle: true, frage: function () { return true; } }), r60t = await w60t.H.lese(PF);
+    await w60t.H.schreibe({ dateiPfad: PF, dateiSha: r60t.sha, dateiBom: false, zeichensatz: 'windows-1252' }, r60t.text.replace('Zürich', 'Zürich →'));
+    pruefe('Nr. 60 Mac: Pfeil nur im Text → keine Rückfrage, 1252 mit &#8594;', w60t.fragen.length === 0 && w60t.map[PF].toString('latin1').indexOf('Z\xfcrich &#8594;') > 0);
+    /* Nr. 61: UTF-16 (LE/BE, mit und ohne BOM) wird erkannt, am Ort geöffnet und als UTF-16 zurückgeschrieben; unverändert = Original-Bytes */
+    var T61 = '<!DOCTYPE html>\r\n<meta charset="utf-16"><p>Grüsse € → 😀</p>\n';
+    var swap = function (b) { var x = Buffer.from(b); for (var i = 0; i < x.length; i += 2) { var h = x[i]; x[i] = x[i + 1]; x[i + 1] = h; } return x; };
+    var faelle61 = [['LE mit BOM', Buffer.concat([Buffer.from([0xFF, 0xFE]), Buffer.from(T61, 'utf16le')]), 'utf-16le', true],
+      ['BE mit BOM', Buffer.concat([Buffer.from([0xFE, 0xFF]), swap(Buffer.from(T61, 'utf16le'))]), 'utf-16be', true],
+      ['LE ohne BOM', Buffer.from('<p>abc</p>', 'utf16le'), 'utf-16le', false]];
+    for (var f61 of faelle61) {
+      var w61 = bauen({ [PF]: f61[1] }), r61 = await w61.H.lese(PF), tx = f61[3] ? T61 : '<p>abc</p>';
+      gleich('Nr. 61 ' + f61[0] + ': gelesen', [r61.text, r61.zeichensatz, r61.bom], [tx, f61[2], f61[3]]);
+      var d61 = { dateiPfad: PF, dateiSha: r61.sha, dateiBom: r61.bom, zeichensatz: r61.zeichensatz };
+      await w61.H.schreibe(d61, r61.text);
+      pruefe('Nr. 61 ' + f61[0] + ': unverändert gespeichert = Original-Bytes', bytesGleich(w61.map[PF], f61[1]));
+      await w61.H.schreibe(d61, r61.text.replace('</p>', ' ✓</p>'));
+      var r61b = await w61.H.lese(PF);
+      pruefe('Nr. 61 ' + f61[0] + ': geändert, wieder UTF-16 gelesen, nur die Stelle anders', r61b.zeichensatz === f61[2] && r61b.text === tx.replace('</p>', ' ✓</p>') && w61.map[PF].length === f61[1].length + 4);
+      await w61.H.schreibe(d61, r61.text);
+      pruefe('Nr. 61 ' + f61[0] + ': zurück auf den alten Text = Original-Bytes', bytesGleich(w61.map[PF], f61[1]));
+    }
+    gleich('Nr. 61 kodiere utf-16le mit BOM', Buffer.from(w0.H.kodiere('a😀', 'utf-16le', true).bytes).toString('hex'), 'fffe61003dd800de');
+    gleich('Nr. 61 kodiere utf-16be ohne BOM', Buffer.from(w0.H.kodiere('a😀', 'utf-16be', false).bytes).toString('hex'), '0061d83dde00');
     /* Zusatz 13: älteres Dokument ohne Feld zeichensatz, Datei windows-1252 → am Ort wieder windows-1252 (aus der Platte bestimmt) */
     var w13 = bauen({ [PF]: S16 }, { mitQuelle: true }), r13 = await w13.H.lese(PF), d13 = { dateiPfad: PF, dateiSha: r13.sha, dateiBom: false };
     await w13.H.schreibe(d13, r13.text);

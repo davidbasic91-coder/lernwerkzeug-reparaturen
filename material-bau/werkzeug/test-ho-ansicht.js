@@ -56,7 +56,7 @@ function umgebung(opt) {
     ablage: { art: 'konto', speichern: function (d) { gespeichert.push(JSON.parse(JSON.stringify(d))); d.v = 2; return Promise.resolve(); } },
     ui: { el: E, knopf: function (t) { return E('button', { text: t }); }, symbolknopf: function (s, t) { return E('button', { 'aria-label': t }); },
       toast: function (t, a) { toasts.push([t, a]); }, fehler: function (w, e) { toasts.push([w + ': ' + (e && e.message), 'fehler']); },
-      frage: function (t) { fragen.push(t); return Promise.resolve(true); }, dialogOffen: function () { return false; } }
+      frage: function (t) { fragen.push(t); return Promise.resolve(fragen.antwort === undefined ? true : typeof fragen.antwort === 'function' ? fragen.antwort(t) : fragen.antwort); }, dialogOffen: function () { return false; } }
   };
   lade(ctx, 'src/js/35b-ho-quelle.js'); lade(ctx, 'src/js/35c-ho-bruecke.js'); lade(ctx, 'src/js/35g-ho-umbruch.js'); lade(ctx, 'src/js/35d-ho-ansicht.js'); lade(ctx, 'src/js/35e-ho-datei.js');
   var B = LW.hoBruecke;
@@ -268,16 +268,34 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     pruefe('D13 geändert: Pfeil als &#8594; in 1252, meta unverändert', /&#8594; fertig/.test(s16b) && /<meta charset="windows-1252">/.test(s16b) && s16b.indexOf('Gr\xfcsse') > 0);
     var ba = bytesAusserhalb(W16.toString('latin1'), s16b);
     pruefe('D13 geändert: nur die Stelle anders', ba.v > 0 && ba.h > 0 && s16b.length - ba.v - ba.h === ' &#8594; fertig'.length && W16.length - ba.v - ba.h === 0);
-    /* Zeichen im Skript: kein Download, klare Meldung */
-    var e16s = await oeffne(t16.replace('</body>', '<script>var x = "→";</script></body>'), { zeichensatz: 'windows-1252' });
+    /* Nr. 60/b12: Zeichen im Skript: Rückfrage wie Word «Als UTF-8 speichern?»; Abbrechen: kein Download, klare Meldung */
+    var t16s = t16.replace('</body>', '<script>var x = "→";</script></body>');
+    var e16s = await oeffne(t16s, { zeichensatz: 'windows-1252' });
     var vorT = e16s.toasts.length;
+    e16s.fragen.antwort = false;
     await e16s.O.herunterladen();
-    pruefe('D13 Pfeil im Skript: kein Download', e16s.dateien.length === 0);
-    pruefe('D13 Pfeil im Skript: Meldung mit Zeile', e16s.toasts.slice(vorT).some(function (t) { return /Nicht gespeichert/.test(t[0]) && /Zeile \d+/.test(t[0]); }));
+    pruefe('Nr. 60 Pfeil im Skript: Rückfrage «Als UTF-8 speichern?»', e16s.fragen.indexOf('Als UTF-8 speichern?') >= 0);
+    pruefe('Nr. 60 Pfeil im Skript, Abbrechen: kein Download', e16s.dateien.length === 0);
+    pruefe('Nr. 60 Pfeil im Skript, Abbrechen: Meldung mit Zeile', e16s.toasts.slice(vorT).some(function (t) { return /Nicht gespeichert/.test(t[0]) && /Zeile \d+/.test(t[0]); }));
+    /* Ja: UTF-8 mit BOM, Quelle (auch meta windows-1252) unverändert; Browser lesen wegen des BOM UTF-8 */
+    e16s.fragen.antwort = true;
+    await e16s.O.herunterladen();
+    var b16s = e16s.dateien[0] && e16s.dateien[0].roh[0];
+    pruefe('Nr. 60 Ja: heruntergeladen als BOM + UTF-8 der Quelle', !!b16s && typeof b16s !== 'string' && Buffer.from(b16s).equals(Buffer.concat([Buffer.from([0xEF, 0xBB, 0xBF]), Buffer.from(t16s, 'utf8')])));
+    pruefe('Nr. 60 Ja: zurückgelesen (TextDecoder wie Browser, BOM vor meta) = Quelle', !!b16s && new TextDecoder('utf-8').decode(b16s) === t16s);
+    pruefe('Nr. 60 Ja: Dokument bleibt windows-1252 (Download ändert die Datei nicht)', e16s.O.offen().zeichensatz === 'windows-1252');
+    e16s.fragen.antwort = undefined;
     /* UTF-8 unverändert wie bisher */
     var eU = await oeffne('<!DOCTYPE html><p>→</p>', { bom: true });
     await eU.O.herunterladen();
     pruefe('D13 UTF-8: Download als Text mit BOM wie bisher', eU.dateien[0] && eU.dateien[0].text === '\ufeff<!DOCTYPE html><p>→</p>');
+    /* Nr. 61: UTF-16 wird als UTF-16 heruntergeladen (gleiche Bytes wie die Datei) */
+    var T61 = '<!DOCTYPE html><meta charset="utf-16"><p>Grüsse → 😀</p>', B61 = Buffer.concat([Buffer.from([0xFF, 0xFE]), Buffer.from(T61, 'utf16le')]);
+    var e61 = await oeffne(T61, { bom: true, zeichensatz: 'utf-16le' });
+    await e61.O.herunterladen();
+    var b61 = e61.dateien[0] && e61.dateien[0].roh[0];
+    pruefe('Nr. 61 UTF-16LE: Download = Original-Bytes', !!b61 && typeof b61 !== 'string' && Buffer.from(b61).equals(B61));
+    e61.O.wegnehmen();
     e16.O.wegnehmen(); e16s.O.wegnehmen(); eU.O.wegnehmen();
   }
 
@@ -762,6 +780,27 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     e9c.O.aendere('Test', neu9); await e9c.O.speichern();
     pruefe('nacht-par-k Mac-App: 35n wird nicht gerufen', ruf9 === 0);
     e9c.O.wegnehmen();
+    /* Nr. 60/b12 im Browser (35n): windows-1252, Pfeil im Skript → Rückfrage; Abbrechen: Datei unberührt; Ja: UTF-8 mit BOM, danach Dokument utf-8 + bom, abgelegt */
+    var W9 = fs.readFileSync(path.join(__dirname, 'ho-proben', 'schwer-16-windows-1252.html')), t9 = new TextDecoder('windows-1252').decode(W9);
+    var e9d = await oeffne(t9, { zeichensatz: 'windows-1252' }); e9d.ctx.navigator = {}; lade(e9d.ctx, 'src/js/35n-ho-speichern-web.js');
+    var h9d = mkHandle(''); h9d.bytes = new Uint8Array(W9); await e9d.LW.hoWeb.verbinde(e9d.O.offen(), h9d, h9d.bytes);
+    var t9s = t9.replace('</body>', '<script>var x = "→";</script></body>');
+    e9d.O.aendere('Test', t9s);
+    e9d.fragen.antwort = function (t) { return t !== 'Als UTF-8 speichern?'; }; e9d.fragen.length = 0;
+    await e9d.O.speichern();
+    pruefe('Nr. 60 Browser: Rückfrage «Als UTF-8 speichern?» nach «Originaldatei ersetzen?»', e9d.fragen.indexOf('Originaldatei ersetzen?') >= 0 && e9d.fragen.indexOf('Als UTF-8 speichern?') > e9d.fragen.indexOf('Originaldatei ersetzen?'));
+    pruefe('Nr. 60 Browser, Abbrechen: Datei unverändert, nichts geschrieben', h9d.schreib === 0 && Buffer.from(h9d.bytes).equals(W9));
+    pruefe('Nr. 60 Browser, Abbrechen: Dokument bleibt windows-1252', e9d.O.offen().zeichensatz === 'windows-1252');
+    e9d.fragen.antwort = true;
+    var gesp9 = e9d.gespeichert.length;
+    await e9d.O.speichern();
+    pruefe('Nr. 60 Browser, Ja: Datei = BOM + UTF-8 der Quelle', h9d.schreib === 1 && Buffer.from(h9d.bytes).equals(Buffer.concat([Buffer.from([0xEF, 0xBB, 0xBF]), Buffer.from(t9s, 'utf8')])));
+    pruefe('Nr. 60 Browser, Ja: Dokument jetzt utf-8 mit BOM', e9d.O.offen().zeichensatz === 'utf-8' && e9d.O.offen().bom === true);
+    pruefe('Nr. 60 Browser, Ja: neuer Zeichensatz auch abgelegt', e9d.gespeichert.slice(gesp9).some(function (d) { return d.zeichensatz === 'utf-8' && d.bom === true; }));
+    var nFr = e9d.fragen.filter(function (f) { return f === 'Als UTF-8 speichern?'; }).length;
+    e9d.O.rueckgaengig(); await warte(10); await e9d.O.speichern();
+    pruefe('Nr. 60 Browser: Rückgängig + Speichern: ohne neue Rückfrage, Datei = BOM + UTF-8 des Originals (Text gleich)', e9d.fragen.filter(function (f) { return f === 'Als UTF-8 speichern?'; }).length === nFr && new TextDecoder('utf-8').decode(h9d.bytes) === t9 && h9d.bytes[0] === 0xEF);
+    e9d.O.wegnehmen();
   }
 
   /* nacht-par-h: Download und Speichern schreiben nie den Stand VOR dem Umbruch (Änderung mit umbruch:true, Rahmen noch nicht bereit) */

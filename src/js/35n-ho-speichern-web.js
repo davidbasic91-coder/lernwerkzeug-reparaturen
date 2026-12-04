@@ -42,14 +42,18 @@
   }
 
   /* ---------- Bytes: genau wie 35d O.herunterladen ---------- */
+  /* Nr. 60/b12: Promise. windows-1252 mit Zeichen in Skript/Stil/Kommentar: Rückfrage (LW.hoDatei.kodiereMitFrage), ja → UTF-8 mit BOM, Ergebnis.utf8;
+     Abbrechen → Fehler 'zeichen', nichts geschrieben. Fehlt 35e: UTF-8 mit BOM (BOM gilt vor <meta charset>). Rückgabe { bytes, utf8 } */
   function bytesVon(doc, src) {
     if (doc.zeichensatz === 'windows-1252') {
-      var k = LW.hoDatei && LW.hoDatei.kodiere ? LW.hoDatei.kodiere(src, 'windows-1252', !!doc.bom) : null;
-      if (!k) throw fehler('kodierung', 'Die Datei ist windows-1252, das Werkzeug kann sie hier nicht so schreiben. Gespeichert wurde nichts.');
-      if (!k.bytes) { var fz = fehler('zeichen', k.text); fz.stellen = k.stellen; throw fz; }
-      return k.bytes;
+      if (!(LW.hoDatei && LW.hoDatei.kodiereMitFrage)) return Promise.resolve({ bytes: new TextEncoder().encode('﻿' + src), utf8: true });
+      return LW.hoDatei.kodiereMitFrage(src, 'windows-1252', !!doc.bom).then(function (k) {
+        if (!k.bytes) { var fz = fehler('zeichen', k.text); fz.stellen = k.stellen; throw fz; }
+        return { bytes: k.bytes, utf8: !!k.utf8 };
+      });
     }
-    return new TextEncoder().encode((doc.bom ? '﻿' : '') + src);
+    if (/^utf-16/.test(doc.zeichensatz || '') && LW.hoDatei && LW.hoDatei.kodiere) return Promise.resolve({ bytes: LW.hoDatei.kodiere(src, doc.zeichensatz, !!doc.bom).bytes, utf8: false });   // Nr. 61
+    return Promise.resolve({ bytes: new TextEncoder().encode((doc.bom ? '﻿' : '') + src), utf8: false });
   }
   function sha(bytes) { return LW.hoDatei.sha256(bytes); }
 
@@ -88,9 +92,8 @@
 
   /* Schreiben. Rückgabe {sha, bytes} oder Fehler mit code. rec: Eintrag aus IndexedDB. */
   function schreibe(doc, src, rec) {
-    var h = rec.handle, neu;
-    try { neu = bytesVon(doc, src); } catch (e) { return Promise.reject(e); }
-    return erlaubnis(h).then(function (ok) {
+    var h = rec.handle, neu, utf8 = false;
+    return bytesVon(doc, src).then(function (b) { neu = b.bytes; utf8 = b.utf8; return erlaubnis(h); }).then(function (ok) {
       if (!ok) throw fehler('keine-erlaubnis', 'Der Browser darf die Datei nicht ändern. Gespeichert wurde nur im Werkzeug.');
       return h.getFile();
     }).then(function (f) { return f.arrayBuffer(); }).then(function (ab) {
@@ -109,7 +112,8 @@
       }).then(function () { return h.getFile(); }).then(function (f) { return f.arrayBuffer(); }).then(function (z) { return sha(new Uint8Array(z)); }).then(function (zs) {
         if (zs !== ns) throw fehler('zurueckgelesen', 'Die geschriebene Datei stimmt nicht mit dem Inhalt überein. Prüfe die Datei, bevor du weiterarbeitest.');
         rec.sha = ns;
-        return lege(doc.id, rec).then(function () { return { sha: ns, bytes: neu }; });
+        if (utf8) LW.hoDatei.wirdUtf8 ? LW.hoDatei.wirdUtf8(doc) : (doc.zeichensatz = 'utf-8', doc.bom = true);   // Nr. 60: die Datei ist jetzt UTF-8 mit BOM
+        return lege(doc.id, rec).then(function () { return { sha: ns, bytes: neu, utf8: utf8 }; });
       });
     });
   }
