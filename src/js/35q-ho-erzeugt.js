@@ -637,6 +637,7 @@
       var z0 = zerlege(false);
       var jGanz = lits.some(function (l) { return l.json && trefferIn(l, T).length; });   // der ganze Text steht in den Daten: das geht vor Teilen
       if (!z0.teile.length && !jGanz) { var z1 = zerlege(true); if (z1.teile.length) z0 = z1; }
+      if (jGanz && z0.teile.length) { z0 = { teile: [], mehrfach: 0 }; }   // nacht-ls107b: der ganze Text steht in den Daten: ein zufälliges festes Stück darin (z. B. «nicht») geht nicht vor
       teile = z0.teile; mehrfachTeil = z0.mehrfach;
     }
     /* nacht-ls107b: Wortlaut = Ende eines Vorlagen-Stücks + berechneter Wert (z. B. «LS » + ${D.meta.ls}): das Stück davor ist der änderbare Teil, der Wert bleibt berechnet */

@@ -325,6 +325,14 @@ var zOva = R.erzAuswahl(aO, mO(3, 9), { wahl: { 0: 'alle' } }), sOva = zOva && z
 pruefe('O5b Zeichenvorlage «Alle Stellen»: beide Zeichenketten bekommen die Hülle (oder sichtbare Meldung), Rückgängig = Original', typeof sOva === 'string' ? ((sOva.match(/kstufe/g) || []).length === 2 && sha(rueck(SO, sOva)) === sha(SO)) : !!(sOva && sOva.fehler && sOva.satz));
 pruefe('O6 Band: jeder Weg zu erzAuswahl (stelle, texte) geht über erzMitWahl und den Dialog (35d stellenWahl)', (lesen('35o-ho-band').match(/R\.erzAuswahl\(/g) || []).length === 1 && /erzMitWahl\(a, m, \{ punkt: true \}\)/.test(lesen('35o-ho-band')) && /erzMitWahl\(a, m\) : Promise/.test(lesen('35o-ho-band')) && /O\.stellenWahl = stellenWahl/.test(lesen('35d-ho-ansicht')));
 
+/* ===== Teil P: ganzer Text in den Daten geht vor einem zufälligen festen Stück darin (zv6: «Die Datei hat keinen head- und keinen body-Teil») ===== */
+var SKP = 'const D = JSON.parse(document.getElementById("daten").textContent);\nconst w = "nicht";\nD.a.forEach(u => rm.append(h("p", {}, u.t)));';
+var aP = Q.analysiere(wrapN('{"a":[{"t":"Das Sprichwort zeigt, dass Planung nicht alles ist."}]}', SKP)), kP = E.klassifiziere(aP, ['Das Sprichwort zeigt, dass Planung nicht alles ist.'], {})[0];
+pruefe('P1 Text in den Daten mit einem festen Stück des Skripts darin («nicht»): der ganze Datenwert gilt, kein zusammengesetztes Stück', kP.art === 'l' && !!kP.json && kP.segs.length === 1 && kP.segs[0].wert.indexOf('Sprichwort') > 0);
+var hP = R.huelleErz(aP, { eintraege: [{ k: kP, o0: 4, o1: 14, text: 'Das Sprichwort zeigt, dass Planung nicht alles ist.', e: { html: false } }] }, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>');
+pruefe('P2 Zeichenvorlage dort: sichtbarer Satz mit dem wahren Grund (Daten, JSON), nie «Die Datei hat keinen head- und keinen body-Teil»', hP && hP.fehler === 'erz' && /JSON|Daten/.test(hP.satz) && !/head/.test(hP.satz));
+pruefe('P3 Meldung «aufbau» der Hülle nennt den Grund statt eines Datei-Satzes', /lässt sich hier nicht in die Zeichenkette des Skripts setzen/.test(lesen('35o-ho-band')));
+
 /* ===== Teil E: Gegenprobe ===== */
 var LWa = umgebung(DATEIEN, true), Ra = LWa.hoBand.rein, Q2 = LWa.hoQuelle;
 var Ea = LWa.hoErzeugt, ca = Ea.klassifiziere(Q2.analysiere(SF), ['Sitzt'], { umfeld: ['Neu für mich', 'Unsicher'] })[0];

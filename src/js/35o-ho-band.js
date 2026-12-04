@@ -170,7 +170,9 @@
       if (ur && ur.fehler === 'erz' && ur.satz) ur.satz = bez + ' geht hier nicht: ' + ur.satz;
       return ur;
     }
-    return LW.hoErzeugt.huelleErz(a, ein.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), offen, zu, opt);
+    var hr = LW.hoErzeugt.huelleErz(a, ein.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), offen, zu, opt);
+    if (hr && hr.fehler === 'aufbau') return { fehler: 'erz', satz: bez + ' lässt sich hier nicht in die Zeichenkette des Skripts setzen: Der Text steht dort anders aufgebaut, als er erscheint. Das Werkzeug ändert nichts.' };   // nacht-ls107b: nicht «Die Datei hat keinen head- und keinen body-Teil»
+    return hr;
   };
   /* nacht-ls107b: Format löschen in Text vom Skript: Hüllen (b, strong, i, em, u, s, …), die in einer HTML-Zeichenkette des Skripts genau um den Text stehen, fallen weg; reiner Text hat keine. */
   R.formatWegErz = function (a, plan) {
