@@ -306,6 +306,25 @@ var D35 = lesen('35d-ho-ansicht');
 pruefe('N7 Ansicht: Dialog «Welche Stelle ändern?» mit «Nur Zeile …» und «Alle … Stellen», für abgelehnte «mehrfach» (Tippen und SVG/Tooltip) und für unklare Teile (zusammengesetzte Texte)', /function stellenWahl/.test(D35) && /Nur Zeile /.test(D35) && /'Alle ' \+ st\.length/.test(D35) && /mehrfachWaehlen\(q, erz\[ek\]/.test(D35) && /mehrfachWaehlen\(m\.q, T, kl/.test(D35) && /kl\.unklar\.filter/.test(D35));
 
 pruefe('N8 Umfeld, Nachbar und Elterntag raten nicht mehr: bei mehr als einer Fundstelle zeigt der Dialog alle, die vermutete steht zuerst und ist benannt', /vermutet: passt zum Umfeld/.test(D35) && !/if \(pk\) gruppen/.test(lesen('35q-ho-erzeugt')) && /laVor\.length > 1\) return mehrfachX/.test(lesen('35q-ho-erzeugt')));
+/* ===== Teil O: jeder Befehl, der Skript-Text schreibt, fragt bei gleichem Wortlaut an mehreren Stellen (Dialog), nie die erste Stelle still ===== */
+var SKO = 'rm.append(h("div", {}, h("a", {class:"btn", href:"#x"}, "Wo stehen Sie?")));\nrm.append(h("h2", {}, "Wo stehen Sie?"));';
+var SO = '<!DOCTYPE html><html><head><title>t</title></head><body><main id="app"></main><script>\n' + SKO + '\n</script></body></html>', aO = Q.analysiere(SO);
+function mO(o0, o1) { var m = mErz('Wo stehen Sie?', o0, o1, false); m.eltern = { tag: 'h2', cls: '' }; m.erz[0].eltern = { tag: 'h2', cls: '' }; return m; }
+var zO = R.erzAuswahl(aO, mO(2, 2), { punkt: true });
+pruefe('O1 «Wo stehen Sie?» zweimal (Knopf, h2): kein stilles Schreiben, die Auswahl meldet «mehrfach» mit zwei Fundstellen und Zeilen', zO && zO.fehler === 'erz' && zO.mehrfach && zO.mehrfach.stellen.length === 2 && zO.mehrfach.stellen.every(function (x) { return x.zeile >= 1; }));
+var iH2 = zO && zO.mehrfach ? zO.mehrfach.stellen.map(function (x) { return aO.src.slice(0, E.literale(aO)[x.segs[0].lit].s).split('\n').length; }) : [];
+var zO1 = R.erzAuswahl(aO, mO(2, 2), { punkt: true, wahl: { 0: 1 } }), sO1 = zO1 && zO1.erz ? R.setzeZeichenErz(aO, zO1.erz, '–') : zO1;
+pruefe('O2 Sonderzeichen nach der Wahl «nur Zeile ' + iH2[1] + '» (h2): nur die h2 ändert sich, der Knopf nicht; Rückgängig = Original', typeof sO1 === 'string' && sO1.indexOf('h("h2", {}, "Wo– stehen Sie?")') > 0 && sO1.indexOf('"btn", href:"#x"}, "Wo stehen Sie?")') > 0 && sha(rueck(SO, sO1)) === sha(SO));
+var zO0 = R.erzAuswahl(aO, mO(2, 2), { punkt: true, wahl: { 0: 0 } }), sO0 = zO0 && zO0.erz ? R.setzeZeichenErz(aO, zO0.erz, '–') : zO0;
+pruefe('O3 nach der Wahl der anderen Stelle (Knopf) ändert sich nur der Knopf', typeof sO0 === 'string' && sO0.indexOf('"btn", href:"#x"}, "Wo– stehen Sie?")') > 0 && sO0.indexOf('h("h2", {}, "Wo stehen Sie?")') > 0);
+var zOa = R.erzAuswahl(aO, mO(2, 2), { punkt: true, wahl: { 0: 'alle' } }), sOa = zOa && zOa.erz ? R.setzeZeichenErz(aO, zOa.erz, '–') : zOa;
+pruefe('O4 «Alle Stellen»: beide Zeichenketten ändern sich, Rückgängig = Original', typeof sOa === 'string' && (sOa.match(/Wo– stehen Sie\?/g) || []).length === 2 && sha(rueck(SO, sOa)) === sha(SO));
+var zOv = R.erzAuswahl(aO, mO(3, 9), { wahl: { 0: 1 } }), sOv = zOv && zOv.erz ? R.huelleErz(aO, zOv.erz, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>') : zOv;
+pruefe('O5 Zeichenvorlage nach der Wahl (h2): nur die h2 bekommt die Hülle', typeof sOv === 'string' && /h\("h2", \{\}, Object\.assign\(document\.createElement\("template"\),\{innerHTML:"Wo <span class=\\"kstufe\\">stehen<\\\/span> Sie\?"/.test(sOv) && sOv.indexOf('"btn", href:"#x"}, "Wo stehen Sie?")') > 0 && sha(rueck(SO, sOv)) === sha(SO));
+var zOva = R.erzAuswahl(aO, mO(3, 9), { wahl: { 0: 'alle' } }), sOva = zOva && zOva.erz ? R.huelleErz(aO, zOva.erz, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>') : zOva;
+pruefe('O5b Zeichenvorlage «Alle Stellen»: beide Zeichenketten bekommen die Hülle (oder sichtbare Meldung), Rückgängig = Original', typeof sOva === 'string' ? ((sOva.match(/kstufe/g) || []).length === 2 && sha(rueck(SO, sOva)) === sha(SO)) : !!(sOva && sOva.fehler && sOva.satz));
+pruefe('O6 Band: jeder Weg zu erzAuswahl (stelle, texte) geht über erzMitWahl und den Dialog (35d stellenWahl)', (lesen('35o-ho-band').match(/R\.erzAuswahl\(/g) || []).length === 1 && /erzMitWahl\(a, m, \{ punkt: true \}\)/.test(lesen('35o-ho-band')) && /erzMitWahl\(a, m\) : Promise/.test(lesen('35o-ho-band')) && /O\.stellenWahl = stellenWahl/.test(lesen('35d-ho-ansicht')));
+
 /* ===== Teil E: Gegenprobe ===== */
 var LWa = umgebung(DATEIEN, true), Ra = LWa.hoBand.rein, Q2 = LWa.hoQuelle;
 var Ea = LWa.hoErzeugt, ca = Ea.klassifiziere(Q2.analysiere(SF), ['Sitzt'], { umfeld: ['Neu für mich', 'Unsicher'] })[0];

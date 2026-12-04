@@ -85,7 +85,7 @@
   /* nacht-artb: Wie kommt jeder Textknoten der Auswahl zu seiner Stelle in der Quelle? Die Brücke meldet je Knoten den Quellknoten (herk, hoff) oder, für Text vom Skript,
      die Angaben zur Zuordnung (erz). Ergebnis je Knoten: q (Quellknoten g, Offset), l (Zeichenkette im Skript, Ergebnis von hoErzeugt), w (nur Leerraum), x (nicht änderbar, satz),
      n (keine Angabe). */
-  R.stuecke = function (a, m) {
+  R.stuecke = function (a, m, wahl) {   // wahl (nacht-ls107b): { k: Nummer der Fundstelle | 'alle' } nach dem Dialog «Welche Stelle ändern?»
     var E = LW.hoErzeugt, n = m.texte.length, aus = [];
     for (var k = 0; k < n; k++) {
       var t = m.texte[k], e, kl;
@@ -97,6 +97,13 @@
       if (kl.art === 'k') aus.push({ art: 'q', g: kl.g, off: kl.off });
       else if (kl.art === 'l') aus.push({ art: 'l', k: kl, e: e, wert: e.wert });
       else if (kl.art === 'w') aus.push({ art: 'w' });
+      else if (kl.art === 'x' && kl.grund === 'mehrfach' && Array.isArray(kl.stellen) && kl.stellen.length > 1) {   // nacht-ls107b: gleicher Wortlaut mehrfach: nie raten, der Nutzer wählt
+        if (wahl && wahl[k] !== undefined) {
+          var gew = wahl[k] === 'alle' ? kl.stellen : [kl.stellen[wahl[k]]].filter(Boolean), ks = gew.map(function (st) { return { art: 'l', segs: st.segs, html: /<[a-zA-Z\/!][^>]*>/.test(st.segs[0].wert) }; });
+          if (ks.length) { aus.push({ art: 'l', k: ks[0], ks: ks, e: e, wert: e.wert }); continue; }
+        }
+        aus.push({ art: 'x', satz: kl.satz, stellen: kl.stellen, nr: k });
+      }
       else aus.push({ art: 'x', satz: kl.satz });
     }
     return aus;
@@ -130,8 +137,8 @@
   /* nacht-artb: Auswahl in Text, den das Skript aus Zeichenketten erzeugt (Art b, Zeichenkette mit HTML). Ergebnis { a, m, erz: { eintraege } } oder { fehler, satz? } oder null (nichts zu tun). */
   R.erzAuswahl = function (a, m, opt) {   // opt.punkt (nacht-ls107b): die Schreibmarke selbst, nicht das Wort (Sonderzeichen)
     if (!m || !Array.isArray(m.texte) || !Array.isArray(m.erz) || !m.erz.length) return null;
-    var st = R.stuecke(a, m), n = st.length, k, ein = [], hatL = false, hatQ = false;
-    for (k = 0; k < n; k++) { if (st[k].art === 'x') return { fehler: 'erz', satz: st[k].satz }; if (st[k].art === 'n') return fehl('skript'); if (st[k].art === 'l') hatL = true; if (st[k].art === 'q') hatQ = true; }
+    var st = R.stuecke(a, m, opt && opt.wahl), n = st.length, k, ein = [], hatL = false, hatQ = false;
+    for (k = 0; k < n; k++) { if (st[k].art === 'x') return st[k].stellen ? { fehler: 'erz', satz: st[k].satz, mehrfach: { nr: st[k].nr, stellen: st[k].stellen } } : { fehler: 'erz', satz: st[k].satz }; if (st[k].art === 'n') return fehl('skript'); if (st[k].art === 'l') hatL = true; if (st[k].art === 'q') hatQ = true; }
     if (!hatL) return null;
     if (hatQ) return { fehler: 'erz', satz: 'Die Markierung umfasst Text aus der Datei und Text, den das Skript erzeugt. Das geht nicht in einem Schritt: einzeln markieren.' };
     var o0 = m.o0, o1 = m.o1;
@@ -145,7 +152,7 @@
     for (k = 0; k < n; k++) {
       if (st[k].art !== 'l') continue;
       var a0 = k === 0 ? o0 : 0, a1 = k === n - 1 ? o1 : m.texte[k].length;
-      if (a1 > a0 || (opt && opt.punkt && a1 === a0)) ein.push({ k: st[k].k, o0: a0, o1: a1, text: st[k].wert, e: st[k].e });
+      if (a1 > a0 || (opt && opt.punkt && a1 === a0)) (st[k].ks || [st[k].k]).forEach(function (kk) { ein.push({ k: kk, o0: a0, o1: a1, text: st[k].wert, e: st[k].e, alle: !!st[k].ks && st[k].ks.length > 1 }); });
     }
     if (!ein.length) return fehl('keine');
     return { a: a, m: m, erz: { eintraege: ein } };
@@ -428,6 +435,15 @@
   /* nacht-ls107b: Sonderzeichen in Text vom Skript: das Zeichen kommt an der Stelle in die Zeichenkette des Skripts (JSON, Literal, Vorlagenstück) */
   R.setzeZeichenErz = function (a, plan, zeichen) {
     var ein = plan.eintraege;
+    if (ein.length > 1 && ein.every(function (x) { return x.alle; })) {   // nacht-ls107b: «Alle Stellen»: von hinten nach vorn, jede an ihrer Zeichenkette (die vorderen Stellen bleiben dabei, wo sie sind)
+      var src = a.src, ls = LW.hoErzeugt.literale(a), reihe = ein.slice().sort(function (p, q) { return ls[q.k.segs[0].lit].s - ls[p.k.segs[0].lit].s; });
+      for (var ri = 0; ri < reihe.length; ri++) {
+        var b2 = Q().analysiere(src), r2 = LW.hoErzeugt.huelleErz(b2, [{ k: reihe[ri].k, o0: reihe[ri].o0, o1: reihe[ri].o1, text: reihe[ri].text }], '', '', { ersatz: zeichen });
+        if (typeof r2 !== 'string') return r2 && r2.fehler === 'aufbau' ? { fehler: 'erz', satz: 'Das Sonderzeichen lässt sich hier nicht an die Zeichenkette des Skripts setzen (der Text ist dort anders aufgebaut, als er erscheint).' } : r2;
+        src = r2;
+      }
+      return src;
+    }
     if (ein.length !== 1) return { fehler: 'erz', satz: 'Das Sonderzeichen geht nur an einer Stelle, nicht über mehrere Texte des Skripts.' };
     if (ein[0].e && ein[0].e.svg) { /* in SVG-Text ist ein Zeichen reiner Text: erlaubt */ }
     var r = LW.hoErzeugt.huelleErz(a, [{ k: ein[0].k, o0: ein[0].o0, o1: ein[0].o1, text: ein[0].text }], '', '', { ersatz: zeichen });
@@ -1993,6 +2009,18 @@
     return { q: q, i0: 0, o0: 0, i1: alle.length - 1, o1: alle[alle.length - 1].wert.length, anzahl: alle.length, texte: alle.map(function (t) { return t.wert; }) };
   }
   /* Text: Markierung, sonst Wort an der Schreibmarke, sonst der ganze Text des gewählten Elements */
+  /* nacht-ls107b: Text vom Skript, der an mehreren Stellen steht: der Dialog «Welche Stelle ändern?» (35d) fragt, danach läuft der Befehl an der gewählten Stelle (oder an allen). Nie raten. */
+  function erzMitWahl(a, m, opt) {
+    var ze = R.erzAuswahl(a, m, opt);
+    if (ze && ze.mehrfach && O().stellenWahl) {
+      return O().stellenWahl({ stellen: ze.mehrfach.stellen }).then(function (w) {
+        if (!w) return { fehler: 'erz', satz: 'Abgebrochen. Es wurde nichts geändert.' };
+        var wahl = Object.assign({}, opt && opt.wahl), o2 = Object.assign({}, opt); wahl[ze.mehrfach.nr] = w.alle ? 'alle' : w.i; o2.wahl = wahl;
+        return erzMitWahl(a, m, o2);
+      });
+    }
+    return Promise.resolve(ze);
+  }
   function texte(erzOk) {   // erzOk (nacht-artb): der Befehl kann Text vom Skript (Zeichenkette mit HTML) formatieren; dann kommt { a, m, erz }
     return O().holeAuswahl().then(function (m) {
       var a = O().analyse();
@@ -2000,7 +2028,7 @@
       if (m && m.q && m.i0 != null && !m.grund) {
         var f = R.pruefeAuswahl(a, m);
         if (f && erzOk && erzOk.stil && f.fehler === 'skript' && m.ganz && !m.stelle) return { a: a, stil: m.ganz };   // nacht-skriptfett: Markierung füllt den ganzen Text eines Elements vom Skript: Stilregel, Skript bleibt
-        if (f) { var ze = erzOk && f.fehler === 'skript' ? R.erzAuswahl(a, m) : null; return ze || f; }
+        if (f) { return (erzOk && f.fehler === 'skript' ? erzMitWahl(a, m) : Promise.resolve(null)).then(function (ze) { return ze || f; }); }
         if (m.stelle) { var w = R.wort(a, m); if (!w.fehler) { merkeWahl(a, w); return { a: a, m: w }; } }   // merkeWahl: nacht-par-f
         else { merkeWahl(a, m); return { a: a, m: m }; }
       }
@@ -2014,7 +2042,7 @@
       var a = O().analyse();
       if (!m || !m.q || m.i0 == null || m.grund) return { fehler: 'keine' };
       var f = R.pruefeAuswahl(a, m); if (!f) merkeWahl(a, m);
-      if (f && erzOk && f.fehler === 'skript') { var ze = R.erzAuswahl(a, m, { punkt: true }); if (ze && ze.erz) return { a: a, erz: ze.erz }; if (ze) return ze; }
+      if (f && erzOk && f.fehler === 'skript') return erzMitWahl(a, m, { punkt: true }).then(function (ze) { if (ze && ze.erz) return { a: a, erz: ze.erz }; return ze || f; });
       return f || { a: a, m: m };   // merkeWahl: nacht-par-f
     });
   }

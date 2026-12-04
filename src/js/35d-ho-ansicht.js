@@ -576,6 +576,7 @@
       fertig(c[0], null);
     });
   }
+  O.stellenWahl = stellenWahl;   // nacht-ls107b: auch für die Befehle des Bands (Sonderzeichen, Zeichenvorlage, Sprache, Format …)
   function mehrfachWaehlen(q, T, kl, o) {
     var sS = S;
     stellenWahl(kl, T).then(function (w) {
