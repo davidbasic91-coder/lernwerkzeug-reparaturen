@@ -2185,8 +2185,10 @@
     SCH.uhrT = setInterval(uhrTick, 1000); uhrTick();
     try { v.box.focus(); } catch (e) { /* egal */ }
     if (opt.beamer) beamerAuf();
+    bandFrisch();   // nacht-par-d: Knopf «gedrückt» nachführen
     return true;
   }
+  function bandFrisch() { try { if (LW.bandO && LW.bandO.aktualisiere) LW.bandO.aktualisiere(); } catch (e) { /* egal */ } }   // nacht-par-d
   function beamerAuf() {
     if (!SCH) return false;
     var win = null; try { win = window.open('', 'lw-ho-beamer', 'popup,width=1280,height=720'); } catch (e) { win = null; }
@@ -2208,6 +2210,7 @@
     window.removeEventListener('message', nachricht); document.removeEventListener('keydown', tasteDoc, true);
     if (s.box && s.box.parentNode) s.box.parentNode.removeChild(s.box);
     if (s.beamer && !s.beamer.closed) { try { s.beamer.close(); } catch (e) { /* egal */ } }
+    bandFrisch();   // nacht-par-d
     return true;
   }
   B.schauEnde = schauEnde; B.schauTaste = taste;
