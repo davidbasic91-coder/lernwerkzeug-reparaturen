@@ -2667,8 +2667,13 @@
         return schreibe(titel, R.link(z.a, z.m, href));
       }
       if (nurIntern) {
-        if (!ziele.length) { toast('Die Datei hat keine Sprungziele (Elemente mit id).'); return false; }
-        return new Promise(function (ok) { menuBei(document.activeElement, ziele.map(function (x) { return { text: '#' + x.id + (x.text ? ' · ' + x.text : ''), aktion: function () { ok(setze('#' + x.id)); } }; }), 'Sprungziel wählen'); });
+        /* abc-C1 2b-1: Überschriften (h1–h4) ohne id sind auch Ziele; die id wird im selben Schritt gesetzt (wie Verzeichnis und Sprungkarten, 35p-h-rest.js H.mitIds). Nicht bei Text vom Skript: dort verschieben die Stellen. */
+        var HR = B.restH, neue = !z.erz && HR ? HR.verzeichnisZiele(z.a, 'inhalt').filter(function (q) { return R.attr(z.a, q, 'id') == null; }).slice(0, 40) : [];
+        if (!ziele.length && !neue.length) { toast('Die Datei hat keine Sprungziele (Elemente mit id) und keine Überschrift, die eines werden könnte.'); return false; }
+        function setzeNeu(q) { var r = HR.mitIds(z.a, [q]); return schreibe(titel, R.link(Q().analysiere(r.src), z.m, '#' + r.neu[0].id)); }
+        var eint = ziele.map(function (x) { return { text: '#' + x.id + (x.text ? ' · ' + x.text : ''), aktion: function () { ok(setze('#' + x.id)); } }; }), ok;
+        neue.forEach(function (q) { var t = Q().textknoten(z.a, q).map(function (t) { return t.wert; }).join('').replace(/\s+/g, ' ').trim().slice(0, 60); eint.push({ text: 'Überschrift · ' + t + ' (id wird gesetzt)', aktion: function () { ok(setzeNeu(q)); } }); });
+        return new Promise(function (f) { ok = f; menuBei(document.activeElement, eint, 'Sprungziel wählen'); });
       }
       return ui.eingabe(titel, 'Adresse (https://… oder #ziel)', alt || 'https://', 'Verknüpfen').then(function (v) { return v ? setze(v.trim()) : false; });
     });

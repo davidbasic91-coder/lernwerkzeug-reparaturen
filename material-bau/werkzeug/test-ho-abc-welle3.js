@@ -18,7 +18,7 @@ function umgebung() {
       dialog: function (o) { S.dialoge.push(o); return o; }, eingabe: function (titel, label, wert, jaText, opt) { S.eingaben.push({ titel: titel, label: label, wert: wert, opt: opt }); return Promise.resolve(S.eingabeAntwort); } },
     an: function () {}
   };
-  ['35b-ho-quelle', '35c-ho-bruecke', '35q-ho-erzeugt', '35k-ho-einfuegen', '35o-ho-band'].forEach(function (f) { vm.runInContext(lesen(f), ctx, { filename: f }); });
+  ['35b-ho-quelle', '35c-ho-bruecke', '35q-ho-erzeugt', '35k-ho-einfuegen', '35o-ho-band', '35p-h-rest'].forEach(function (f) { vm.runInContext(lesen(f), ctx, { filename: f }); });
   var LW = ctx.LW;
   LW.hoOriginal = {
     offen: function () { return { titel: 'T' }; }, analyse: function () { return S.a; }, quelle: function () { return S.src; }, fehlerText: function () { return 'Fehler'; },
@@ -60,6 +60,16 @@ function rein(h) { S.laden(h); }
   pruefe('N3 tief nochmals: Schalter aus, Datei = Original (Byte für Byte)', h3 === SC);
   var h4 = R.stilErz(Q.analysiere(SC), ELS, 'fett', 'Fett'), h5 = typeof h4 === 'string' ? R.stilErz(Q.analysiere(h4), ELS, 'hoch', 'Hochgestellt') : null, h6 = typeof h5 === 'string' ? R.stilErz(Q.analysiere(h5), ELS, 'hoch', 'Hochgestellt') : null;
   pruefe('N3 hoch neben Fett: Fett bleibt, hoch weg beim zweiten Mal', typeof h5 === 'string' && h5.indexOf('font-weight:700') > 0 && h5.indexOf('vertical-align:super') > 0 && typeof h6 === 'string' && h6.indexOf('font-weight:700') > 0 && h6.indexOf('vertical-align') < 0 && h6.indexOf('font-size') < 0);
+  /* ===== C1 2b-1: «Verweis auf Sprungziel» in einer Datei ohne ids: Überschrift bekommt die id im selben Schritt, statt «keine Sprungziele» ===== */
+  var HV = '<!DOCTYPE html><html><head><title>t</title></head><body><section class="page" id="p1"><h2>Mein Abschnitt</h2><p id="a">Ein Wort hier</p></section></body></html>';
+  S.laden(HV.replace(' id="p1"', '').replace(' id="a"', '')); var vSrc = S.src; var q = 0; S.a.el.forEach(function (n, i) { if (n.tagName === 'p') q = i + 1; });
+  var tk = Q.textknoten(S.a, q); S.wq = q; S.auswahl = { art: 'auswahl', q: q, i0: 0, o0: 0, i1: 0, o1: tk[0].wert.length, anzahl: 1, texte: [tk[0].wert], herk: [tk[0].g], hoff: [0] }; B.sel = S.auswahl;
+  var pv = tu(S, 'verweis.einfuegen'); await warte(10);
+  var mv = S.menus[S.menus.length - 1], ev = mv && mv.eintraege || [];
+  pruefe('V1 ohne ids: kein Hinweis «keine Sprungziele», sondern ein Menü mit der Überschrift (Toasts: ' + JSON.stringify(S.toasts) + ')', ev.length > 0 && S.toasts.every(function (t) { return !/keine Sprungziele/.test(t); }));
+  if (ev.length) { ev[0].aktion(); await pv; }
+  pruefe('V1 Überschrift hat eine id, Wort verlinkt, ein Schritt (Quelle: ' + S.src.slice(S.src.indexOf('<body>')) + ')', /<h2 id="lw-mein-abschnitt">/.test(S.src) && /<a href="#lw-mein-abschnitt">Ein Wort hier<\/a>/.test(S.src) && S.verlauf.length === 1);
+  S.rueck(); pruefe('V1 Rückgängig = Original-Bytes', sha(S.src) === sha(vSrc));
 //@@ENDE@@
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);
