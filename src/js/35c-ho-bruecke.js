@@ -424,7 +424,7 @@
          l  Zeichenketten im Skript (Segmente des Wortlauts): die Änderung muss ganz in einem Segment liegen und geht als «skriptliteral» an die Quelle.
          w  nur Leerraum.
        «erwartet» nennt dem Werkzeug die neuen Wortlaute; es lädt die Ansicht aus der Quelle neu und fragt mit «dumpe», ob sie dort stehen (sonst Rückgängig). */
-    var erzL = new WeakMap(), erzK = new WeakSet(), litw = Object.create(null);
+    var erzL = new WeakMap(), erzK = new WeakSet(), erzX = new WeakMap(), litw = Object.create(null);   // nacht-ls107b: erzX = Knoten ohne Zuordnung (Meldung des Werkzeugs)
     /* nacht-ls107b: Knöpfe und Links mit user-select:none geben keine Wortauswahl, und caretRangeFromPoint liefert dort das Element statt des Textknotens:
        dann der Textknoten unter dem Punkt (sein Rechteck trifft), sonst der einzige Text des Elements unter dem Punkt */
     function textAmPunkt() {
@@ -518,7 +518,9 @@
     }
     function erzeugtAblehnen(m) {   // ein Knoten ohne Zuordnung (art x): die Meldung des Werkzeugs zeigen (der angeklickte zuerst)
       if (!Array.isArray(m.erzeugt)) return false;
-      var x = m.erzeugt[m.ek] && m.erzeugt[m.ek].art === 'x' ? m.erzeugt[m.ek] : m.erzeugt.filter(function (z) { return z && z.art === 'x'; })[0];
+      /* nacht-ls107b: nur der angeklickte Knoten entscheidet. Liegt er in der Quelle (ek -1) oder ist er zugeordnet, beginnt die Bearbeitung; ein anderer Knoten ohne Zuordnung im selben Element
+         meldet sich erst, wenn jemand ihn ändert (flushKarte). Vorher lehnte ein einziger solcher Knoten das ganze Element ab (zf-ls105, Quellenzeile unter der Tabelle). */
+      var x = m.erzeugt[m.ek] && m.erzeugt[m.ek].art === 'x' ? m.erzeugt[m.ek] : null;
       if (!x) return false;
       sende({ art: 'abgelehnt', q: m.q, grund: 'erz', satz: String(x.satz || '').slice(0, 400) });
       return true;
@@ -537,6 +539,7 @@
           erzL.set(x, { soll: x.data, segs: z.segs.map(function (sg) { litw[sg.lit] = sg.wert; return { s: sg.s, e: sg.e, lit: sg.lit, off: sg.off, d: sg.daten ? 1 : 0 }; }) });
         } else if (z.art === 'w') erzL.set(x, { soll: x.data, segs: [] });
         else if (z.art === 'v') erzL.set(x, { soll: x.data, segs: [], v: true, wert0: x.data, ort: ortVon(x) });   // mac-modell-skript: mehrere mögliche Quellen, das Werkzeug probiert sie per Neuladen
+        else if (z.art === 'x') erzX.set(x, String(z.satz || '').slice(0, 400));   // nacht-ls107b: Knoten ohne Zuordnung, meldet sich erst beim Ändern
       });
     }
     /* mac-modell-skript: Ort eines Textknotens = Weg der Elementnummern von <body> zu seinem Elternelement (ohne die Marke). Nach dem Neuladen bildet das Skript
@@ -555,6 +558,8 @@
     }
     function flushKarte(ae) {
       var K = bearb.karte, aeK = [], aeL = [], aeV = [], erwartet = [], vorab = [];
+      var xm = ae.filter(function (x) { return erzX.has(K.knoten[x.i]); })[0];   // nacht-ls107b: ein Knoten ohne Zuordnung wurde geändert: sichtbare Meldung, nichts wird geschrieben (vor «v», damit kein erztext gesendet wird)
+      if (xm) { aufbau(erzX.get(K.knoten[xm.i]) + ' Die Änderung wurde nicht übernommen.'); return; }
       ae.forEach(function (x) { var en = erzL.get(K.knoten[x.i]); (en ? (en.v ? aeV : aeL) : aeK).push(x); });
       for (var iv = 0; iv < aeV.length; iv++) {   // mac-modell-skript: «v» meldet nur alt/neu und den Ort; die Quelle wählt das Werkzeug (Versuch mit Neuladen)
         var xv = aeV[iv], ev = erzL.get(K.knoten[xv.i]);
@@ -862,10 +867,37 @@
       if (tt) km.tip = tt;   // nacht-timer: Tooltip der Grafik unter dem Zeiger
       sende(km);
     }, true);
+    /* nacht-ls107b: Text, den die Datei für die Maus durchlässig macht (pointer-events:none, z. B. der Titel über einer Grafik, lernbegleiter-ls107 «Planen»): ein Doppelklick trifft die Grafik darunter.
+       Liegt der Punkt auf dem Text eines solchen Elements, das das Werkzeug kennt, gilt dieser Text (Wort unter dem Punkt). -> { n, wort } | null */
+    function durchsichtig(x, y) {
+      try {
+        var els = D.body.getElementsByTagName('*');
+        for (var i = 0; i < els.length; i++) {
+          var el = els[i]; if (!gestempelt(el) || W.getComputedStyle(el).pointerEvents !== 'none') continue;
+          for (var c = el.firstChild; c; c = c.nextSibling) {
+            if (c.nodeType !== 3 || !/\S/.test(c.data)) continue;
+            var r = D.createRange(); r.selectNodeContents(c);
+            var inn = false, rs = r.getClientRects(); for (var j = 0; j < rs.length; j++) if (x >= rs[j].left && x <= rs[j].right && y >= rs[j].top && y <= rs[j].bottom) inn = true;
+            if (!inn) continue;
+            for (var k = 0; k < c.data.length; k++) {
+              var r1 = D.createRange(); r1.setStart(c, k); r1.setEnd(c, k + 1);
+              var b = r1.getBoundingClientRect(); if (!(x >= b.left && x <= b.right && y >= b.top && y <= b.bottom)) continue;
+              var a0 = k, a1 = k + 1, WZ = /[\w\u00C0-\u024F]/;
+              while (a0 > 0 && WZ.test(c.data.charAt(a0 - 1))) a0--;
+              while (a1 < c.data.length && WZ.test(c.data.charAt(a1))) a1++;
+              var w = D.createRange(); w.setStart(c, a0); w.setEnd(c, a1);
+              return { n: el, wort: w };
+            }
+          }
+        }
+      } catch (e) { /* ohne */ }
+      return null;
+    }
     D.addEventListener('dblclick', function (e) {
       if (!e.isTrusted || bearb) return;
-      var n = gestempelt(e.target);
+      var dsl = durchsichtig(e.clientX, e.clientY), n = gestempelt(dsl ? dsl.n : e.target);
       if (!n) return;
+      if (dsl) { try { var sl9 = W.getSelection(); sl9.removeAllRanges(); sl9.addRange(dsl.wort); } catch (x9) { /* ohne */ } }
       gewaehlt = n; punkt = { x: e.clientX, y: e.clientY };
       var wort = null;
       try { var sl = W.getSelection(); if (sl.rangeCount && !sl.isCollapsed) { var r0 = sl.getRangeAt(0); if (n.contains(r0.startContainer) && n.contains(r0.endContainer) && auswahlAmPunkt(r0, e.clientX, e.clientY)) wort = r0.cloneRange(); } } catch (x) { /* ohne Wort */ }   // nacht-ls107b: nur eine Auswahl unter dem Mauszeiger (bei Knöpfen mit user-select:none blieb die alte Auswahl eines anderen Textes stehen)

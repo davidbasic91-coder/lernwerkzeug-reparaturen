@@ -347,10 +347,11 @@ var aR = Q.analysiere(wrapN('', SKR)), TR = 'Das Lernziel zeigt Planung.', kR = 
 var hR = kR.art === 'l' ? R.huelleErz(aR, { eintraege: [{ k: kR, o0: oR, o1: oR + 8, text: TR, e: { html: false } }] }, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>') : kR;
 pruefe('R1 Text in einer Variable (zv3): Zeichenvorlage wirkt, die Zeichenkette bekommt die Marke, die Verwendung wird ein Fragment', typeof hR === 'string' && hR.indexOf('text = "Das <span class=\\"kstufe\\">Lernziel<\\/span> zeigt Planung."') > 0 && hR.indexOf('rm.append(h("p", {}, Object.assign(document.createElement("template"),{innerHTML:String(text)}).content));') > 0);
 pruefe('R1 Rückgängig = Original (sha256)', typeof hR === 'string' && sha(rueck(aR.src, hR)) === sha(aR.src));
-var SKR2 = SKR.replace('\n}', '\n  document.title = text;\n}');
+var SKR2 = SKR.replace('\n}', '\n  document.title = text;\n  if (text === "x") rm.append("y");\n}');
 var aR2 = Q.analysiere(wrapN('', SKR2)), kR2 = E.klassifiziere(aR2, [TR], {})[0];
 var hR2 = kR2.art === 'l' ? R.huelleErz(aR2, { eintraege: [{ k: kR2, o0: oR, o1: oR + 8, text: TR, e: { html: false } }] }, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>') : kR2;
-pruefe('R2 Variable auch anders gebraucht (document.title): sichtbare Meldung mit Zeile, nichts geändert', hR2 && hR2.fehler === 'erz' && /Zeile/.test(hR2.satz));
+pruefe('R2 Variable auch in document.title und im Vergleich: sichtbare Stelle wird Fragment, die anderen bekommen den reinen Text (Marken entfernt), Rückgängig = Original', typeof hR2 === 'string' && hR2.indexOf('document.title = String(text).replace(/<[^>]*>/g,"");') > 0 && hR2.indexOf('if (String(text).replace(/<[^>]*>/g,"") === "x")') > 0 && hR2.indexOf('innerHTML:String(text)}).content') > 0 && sha(rueck(aR2.src, hR2)) === sha(aR2.src));
+pruefe('R2b eine Zuweisung text += … bleibt eine sichtbare Meldung', (function () { var a9 = Q.analysiere(wrapN('', SKR.replace('\n}', '\n  text += "!";\n}'))), k9 = E.klassifiziere(a9, [TR], {})[0], h9 = R.huelleErz(a9, { eintraege: [{ k: k9, o0: oR, o1: oR + 8, text: TR, e: { html: false } }] }, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>'); return h9 && h9.fehler === 'erz' && /Zeile/.test(h9.satz); })());
 var SKR3 = 'const D = JSON.parse(document.getElementById("daten").textContent);\nD.ziele.forEach(l => rm.append(h("p", {}, l.text)));\nD.ziele.forEach(l => rm.append(h("li", {}, l.text)));';
 var aR3 = Q.analysiere(wrapN('{"ziele":[{"text":"Das Lernziel zeigt Planung."},{"text":"Das Ziel ist klar."}]}', SKR3)), kR3 = E.klassifiziere(aR3, [TR], {})[0];
 var hR3 = kR3.art === 'l' ? R.huelleErz(aR3, { eintraege: [{ k: kR3, o0: oR, o1: oR + 8, text: TR, e: { html: false } }] }, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>') : kR3;
@@ -359,6 +360,8 @@ pruefe('R3 Rückgängig = Original (sha256)', typeof hR3 === 'string' && sha(rue
 var SKR4 = 'const MAT = ["Karten", "Raster"];\nMAT.forEach(t => rm.append(h("li", {}, t)));', aR4 = Q.analysiere(wrapN('', SKR4)), kR4 = E.klassifiziere(aR4, ['Raster'], {})[0];
 var hR4 = kR4.art === 'l' ? R.huelleErz(aR4, { eintraege: [{ k: kR4, o0: 0, o1: 3, text: 'Raster', e: { html: false } }] }, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>') : kR4;
 pruefe('R4 Text in einer Liste: nur der Eintrag bekommt die Marke, der Laufparameter wird Fragment, Rückgängig = Original', typeof hR4 === 'string' && hR4.indexOf('"<span class=\\"kstufe\\">Ras<\\/span>ter"') > 0 && hR4.indexOf('"Karten"') > 0 && hR4.indexOf('innerHTML:String(t)') > 0 && sha(rueck(aR4.src, hR4)) === sha(aR4.src));
+
+pruefe('S1 Brücke: Doppelklick auf durchlässigen Text (pointer-events:none, «Planen» unter der Grafik) und ein Knoten ohne Zuordnung lehnt nicht das ganze Element ab, meldet sich erst bei einer Änderung', /function durchsichtig\(/.test(lesen('35c-ho-bruecke')) && /erzX\.set\(x,/.test(lesen('35c-ho-bruecke')) && /erzX\.has\(K\.knoten/.test(lesen('35c-ho-bruecke')) && !/filter\(function \(z\) \{ return z && z\.art === 'x'; \}\)\[0\]/.test(lesen('35c-ho-bruecke')));
 
 /* ===== Teil E: Gegenprobe ===== */
 var LWa = umgebung(DATEIEN, true), Ra = LWa.hoBand.rein, Q2 = LWa.hoQuelle;
