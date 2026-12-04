@@ -196,6 +196,11 @@
       if (werte[k] === null || werte[k] === '') { delete w[k]; continue; }
       var s = sauber(werte[k]); if (!s) return fehl('wert'); w[k] = s;
     }
+    if (!alt && weg === 'duplizieren') {   // dritter Weg: Vorlageseite duplizieren; die Werte stehen als style in jeder Seite der Art, es gibt keine Stilregel und kein Muster zum Nachlesen
+      if (fuss) return fehl('fuss-kopie');
+      var o = {}; for (k in w) o[k] = w[k]; for (k in (werte || {})) if (werte[k] === null || werte[k] === '') o[k] = null;
+      return R.stile(a, art.seiten, o);
+    }
     var f = fuss === undefined ? (alt ? alt.fuss : null) : (fuss === '' ? null : fuss);
     var wg = alt ? alt.weg : (weg === 'attribut' ? 'attribut' : 'stilregel');
     var sel = art ? MR.selektor(a, art, wg) : (alt ? MR.regeln(a, alt.abschnitt)[0] && MR.regeln(a, alt.abschnitt)[0].selektor : null);
@@ -288,7 +293,188 @@
       'font-style': v.kursiv === true ? 'italic' : v.kursiv === false ? 'normal' : null, color: farbe(v.farbe), 'line-height': zahl(v.zeilenhoehe),
       'margin-top': zahl(v.davor) && zahl(v.davor) + 'pt', 'margin-bottom': zahl(v.danach) && zahl(v.danach) + 'pt', 'text-align': AUSR[v.ausrichtung] || null, 'background-color': farbe(v.flaeche) };
   }
-  /* Paket (Vorlagenpaket oder Blatt-Design) -> { text, uebernommen: [Ids], ohne: [Ids ohne Gegenstück in HTML] } */
+  /* ---------- Kästen, Nummern, Marken, Schmuck (nacht-par-a, 2. Lauf) ----------
+     Ohne feste Klassen in den HTML-Dossiers gilt: gesucht wird in der Datei selbst (Klassen der Elemente), nichts wird erfunden.
+     Kästen (stil.kaesten): Klassen mit Kasten-Namen (box, kasten, hilfe, merk, info, tipp, hinweis …); Art «*» = alle, Arten sonst nach Namensähnlichkeit.
+     Nummern (stil.bausteine.nummer): Klassen von Elementen, die nur eine Zahl enthalten (z. B. .nr). Marken (stil.bausteine.marken): ::before/::after der Überschriften.
+     Schmuck (Blatt-Design): eine Zeichnung (SVG, Masse in mm wie im Werkzeug) als ::before jeder Seite. */
+  var VORGABE_FARBEN = { hintergrund: '#FFFFFF', text: '#2C100E', ueberschrift: '#2C100E', akzent: '#9A4A22', flaeche: '#F3E9E1', linie: '#8A6F63' };
+  MR.farbeAus = function (p, w, tiefe) {
+    tiefe = tiefe || 0; if (typeof w !== 'string' || tiefe > 3) return null;
+    if (w.charAt(0) === '~') { var t = p && p.stil && p.stil.toene, k = w.slice(1); return t && typeof t === 'object' && Object.prototype.hasOwnProperty.call(t, k) ? MR.farbeAus(p, t[k], tiefe + 1) : null; }
+    if (w.charAt(0) === '@') { var r = w.slice(1), f = (p && p.farben) || {}; return farbe(f[r]) || farbe(VORGABE_FARBEN[r]); }
+    return /^#[0-9a-fA-F]{6}$/.test(w) ? w : null;
+  };
+  function nm(w, min, max) { w = +w; return isFinite(w) ? Math.max(min, Math.min(max, w)) : null; }
+  var KASTEN_RE = /(box|kasten|hilfe|merk|info|tipp|hinweis|callout|warn|bridge|beispiel|definition|notiz)/i;
+  var KASTEN_NAMEN = { info: ['info', 'box', 'kasten', 'hinweis', 'callout', 'notiz'], merken: ['merk'], hilfe: ['hilfe', 'tipp'], keyline: ['keyline', 'kern'], meta: ['meta'], ankerfall: ['anker', 'praxis'], schneller: ['schnell', 'zusatz'], kq: ['kq'], lzbar: ['lzbar'], tiles: ['tiles', 'kachel'], end: ['end'], scale: ['scale'], refl: ['refl'], notes: ['notes', 'notiz'], band: ['band'], agenda: ['agenda'] };
+  function sauberKlasse(c) { return /^[A-Za-z_][A-Za-z0-9_-]*$/.test(c); }
+  /* Klassen der Datei mit Kasten-Namen: { klasse: Anzahl } */
+  MR.kastenKlassen = function (a) {
+    var m = {};
+    a.el.forEach(function (n) { klassen(n).forEach(function (c) { if (c !== 'page' && sauberKlasse(c) && KASTEN_RE.test(c)) m[c] = (m[c] || 0) + 1; }); });
+    return m;
+  };
+  /* Klassen von Elementen, die nur eine Zahl enthalten (Nummernmarken wie .nr), ohne Seitenzahlen und Verzeichnisse: { klasse: Anzahl } */
+  MR.nummerKlassen = function (a) {
+    var m = {};
+    a.el.forEach(function (n) {
+      var k = n.childNodes || [], t = k.length === 1 && k[0].nodeName === '#text' ? String(k[0].value) : null;
+      if (t === null || !/^\s*\d{1,3}[.)]?\s*$/.test(t)) return;
+      klassen(n).forEach(function (c) { if (c !== 'page' && sauberKlasse(c) && !/(page|seite|toc|foot|fuss|cover|^f-)/i.test(c)) m[c] = (m[c] || 0) + 1; });
+    });
+    Object.keys(m).forEach(function (c) { if (m[c] < 2) delete m[c]; });   // eine Nummernmarke kommt mehrfach vor; ein einzelnes Element mit Zahl ist keine
+    return m;
+  };
+  function kastenDekl(p, k, art) {
+    var f = function (w) { return MR.farbeAus(p, w); }, d = {}, rb = nm(k.randBreite, 0, 8); rb = rb == null ? 1 : rb;
+    if (f(k.flaeche)) d['background-color'] = f(k.flaeche);
+    if (f(k.text)) d.color = f(k.text);
+    if (f(k.rand) || k.randStil === 'keiner') {
+      if (k.randStil === 'links') { d['border-style'] = 'solid'; d['border-width'] = '0 0 0 ' + rb + 'pt'; d['border-color'] = f(k.rand); d['border-radius'] = '0'; }
+      else if (k.randStil === 'gestrichelt') d.border = rb + 'pt dashed ' + f(k.rand);
+      else if (k.randStil === 'voll') d.border = rb + 'pt solid ' + f(k.rand);
+      else if (k.randStil === 'keiner') d.border = '0';
+    }
+    [['linieOben', 'border-top'], ['linieUnten', 'border-bottom']].forEach(function (x) {
+      var l = k[x[0]]; if (!l || typeof l !== 'object') return; var b = nm(l.breite, 0, 8), c = f(l.farbe); if (b && c) d[x[1]] = b + 'pt solid ' + c;
+    });
+    var bo = k.balkenOben && typeof k.balkenOben === 'object' ? k.balkenOben : null, bh = bo ? nm(bo.hoehe, 0, 12) : 0;
+    if (bh && bo && f(bo.farbe)) d['border-top'] = bh + 'pt solid ' + f(bo.farbe);
+    var ek = nm(k.rundung, 0, 20); if (ek != null) d['border-radius'] = ek + 'mm';
+    var sc = k.schatten && typeof k.schatten === 'object' ? k.schatten : null, sx = sc ? nm(sc.x, -12, 12) : null, sy = sc ? nm(sc.y, -12, 12) : null;
+    if (sc && f(sc.farbe) && sx != null && sy != null && (sx || sy)) d['box-shadow'] = sx + 'pt ' + sy + 'pt 0 0 ' + f(sc.farbe);
+    return d;
+  }
+  MR.kastenRegeln = function (a, p, P) {   // -> { z: [Regeln], klassen: [Klassen, die etwas bekommen], ohne: [Arten ohne Gegenstück] }
+    var ka = p.stil && p.stil.kaesten, kl = MR.kastenKlassen(a), alle = Object.keys(kl).sort(), z = [], ben = {}, ohne = [];
+    if (!ka || typeof ka !== 'object') return { z: z, klassen: [], ohne: [] };
+    var arten = Object.keys(ka).sort(function (x, y) { return (x === '*' ? 0 : 1) - (y === '*' ? 0 : 1); });
+    arten.forEach(function (art) {
+      var k = ka[art]; if (!k || typeof k !== 'object') return;
+      var ziel = art === '*' ? alle : alle.filter(function (c) { var l = c.toLowerCase(); return (KASTEN_NAMEN[art] || [String(art).toLowerCase()]).some(function (n) { return l.indexOf(n) >= 0; }); });
+      var d = kastenDekl(p, k, art); if (!Object.keys(d).length) return;
+      if (!ziel.length) { ohne.push(art); return; }
+      ziel.forEach(function (c) { ben[c] = 1; });
+      z.push(regelText(ziel.map(function (c) { return P + '.' + c; }).join(', '), d));
+    });
+    return { z: z, klassen: Object.keys(ben).sort(), ohne: ohne };
+  };
+  function svgBild(t) {   // Zeichnung (SVG-Text, nur ASCII, ohne Skript, Ereignisse oder Verweise) als CSS-Bild, sonst ''
+    if (typeof t !== 'string' || !/^<svg[\s>]/.test(t) || !/<\/svg>$/.test(t) || /[^\x20-\x7e]/.test(t) ||
+      /<\s*\/?\s*(script|foreignobject|image|img|iframe|object|embed|use|a|style|animate|set)\b|\son\w+\s*=|href\s*=|javascript:|url\s*\(\s*['"]?(?!#)/i.test(t)) return '';
+    return 'url("data:image/svg+xml;base64,' + (typeof btoa === 'function' ? btoa(t) : Buffer.from(t).toString('base64')) + '")';
+  }
+  /* Nummern und Marken des Blatt-Designs (nach 68d: nummerCss, markenCss; hier auf Elemente der HTML statt auf Editor-Absätze) */
+  MR.bausteinRegeln = function (a, p, P) {   // -> { z, nummerKlassen: [], ohne: [] }
+    var bs = p.stil && p.stil.bausteine && typeof p.stil.bausteine === 'object' ? p.stil.bausteine : null, z = [], ohne = [], nk = [];
+    if (!bs) return { z: z, nummerKlassen: nk, ohne: ohne };
+    var f = function (w) { return MR.farbeAus(p, w); };
+    var n = bs.nummer && typeof bs.nummer === 'object' ? bs.nummer : null;
+    if (n) {
+      nk = Object.keys(MR.nummerKlassen(a)).sort();
+      if (!nk.length) ohne.push('Nummer');
+      else {
+        var fl = f(n.flaeche), tx = f(n.text), rund = n.form === 'kreis' ? '50%' : n.form === 'bogen' ? '50% 50% 0 0' : n.form === 'abgerundet' ? '1.6mm' : '0', gr = nm(n.groesse, 1.2, 3) || 1.75, bild = svgBild(n.svg), c = {};
+        c.display = 'inline-flex'; c['align-items'] = 'center'; c['justify-content'] = 'center'; c['box-sizing'] = 'border-box'; c['min-width'] = gr + 'em'; c.height = gr + 'em'; c.padding = bild ? '0' : '0 .35em';
+        c['border-radius'] = bild ? '0' : rund; c['font-style'] = 'normal'; c['line-height'] = '1';
+        if (bild) c.background = bild + ' center/100% 100% no-repeat'; else if (fl) c['background-color'] = fl;
+        if (tx) c.color = tx;
+        var r = n.rand && typeof n.rand === 'object' ? n.rand : null, rb = r ? nm(r.breite, 0, 4) : 0;
+        if (r && rb && f(r.farbe)) c.border = rb + 'pt solid ' + f(r.farbe);
+        var g = n.ring && typeof n.ring === 'object' ? n.ring : null, gb = g ? nm(g.breite, 0, 4) : 0, ga = g ? nm(g.abstand, 0, 4) : 0, sch = [];
+        var sc = !bild && n.schatten && typeof n.schatten === 'object' ? n.schatten : null, sx = sc ? nm(sc.x, -12, 12) : null, sy = sc ? nm(sc.y, -12, 12) : null;
+        if (g && gb && f(g.farbe)) { sch.push('0 0 0 ' + (ga || 0) + 'pt #FFFFFF', '0 0 0 ' + ((ga || 0) + gb) + 'pt ' + f(g.farbe)); c['margin-left'] = ((ga || 0) + gb) + 'pt'; }
+        if (sc && f(sc.farbe) && sx != null && sy != null && (sx || sy)) sch.push(sx + 'pt ' + sy + 'pt 0 0 ' + f(sc.farbe));
+        if (sch.length) c['box-shadow'] = sch.join(',');
+        z.push(regelText(nk.map(function (k) { return P + '.' + k; }).join(', '), c));
+      }
+    }
+    var marken = bs.marken && typeof bs.marken === 'object' ? bs.marken : {};
+    Object.keys(marken).forEach(function (id) {
+      var m = marken[id]; if (!m || typeof m !== 'object') return;
+      var els = VORLAGE_EL[id]; if (!els) { ohne.push('Marke ' + id); return; }
+      var S = function (ps) { return els.map(function (e) { return P + e + ps; }).join(', '); };
+      var fl = f(m.farbe), voll = m.breite === 'voll', b = voll ? 0 : (nm(m.breite, 0.5, 200) || 4), h = nm(m.hoehe, 0.3, 30) || 1.5, bild = m.form === 'bild' ? svgBild(m.svg) : '';
+      if (m.form === 'bild' && !bild) { ohne.push('Marke ' + id); return; }
+      var rund = m.form === 'kreis' ? 'border-radius:50%;' : '', rd = m.rand && f(m.rand.farbe) && nm(m.rand.breite, 0, 4) ? 'border:' + nm(m.rand.breite, 0, 4) + 'pt solid ' + f(m.rand.farbe) + ';' : '';
+      var grund = bild ? 'background:' + bild + ' center/100% 100% no-repeat;' : (fl ? 'background:' + fl + ';' : '');
+      var box = 'content:"";box-sizing:border-box;width:' + (voll ? '100%' : b + 'mm') + ';height:' + h + 'mm;' + grund + rund + rd;
+      var l = m.linie && typeof m.linie === 'object' ? m.linie : null, lb = l ? nm(l.breite, 0, 4) : 0, lf = l ? f(l.farbe) : null;
+      var lin = lb && lf ? 'border-bottom:' + lb + 'pt solid ' + lf + ';' + (l.doppelt ? 'border-top:' + lb + 'pt solid ' + lf + ';' : '') : '';
+      var rg = function (sel, dekl) { return sel + ' {' + dekl + '}'; };
+      if (m.lage === 'unten') z.push(rg(S('::after'), box + 'display:block;margin-top:' + (bild ? '1mm' : '2mm') + ';'));
+      else if (m.lage === 'oben') z.push(rg(S('::before'), box + 'display:block;margin:0 auto 1.5mm;'));
+      else if (m.lage === 'links') z.push(rg(S('::before'), box + 'display:inline-block;vertical-align:-.1em;margin-right:2.5mm;'));
+      else if (m.lage === 'beide') {
+        if (bild) z.push(rg(S('::before') + ', ' + S('::after'), box + 'display:inline-block;vertical-align:middle;margin:0 4mm;'));
+        else if (lin) { z.push(rg(S(''), 'display:flex;align-items:center;justify-content:center;gap:4mm;')); z.push(rg(S('::before') + ', ' + S('::after'), 'content:"";box-sizing:border-box;flex:1 1 0;min-width:6mm;height:' + h + 'mm;' + lin)); }
+        else ohne.push('Marke ' + id);
+      } else {
+        z.push(rg(S(''), 'display:flex;align-items:' + (l && l.doppelt ? 'center' : 'flex-end') + ';gap:4mm;'));
+        if (lin) z.push(rg(S('::after'), 'content:"";box-sizing:border-box;flex:1 1 auto;min-width:' + (b + 4) + 'mm;height:' + h + 'mm;' + (l.doppelt ? '' : 'margin-bottom:.3em;') + (fl ? 'border-left:' + b + 'mm solid ' + fl + ';' : '') + lin));
+        else z.push(rg(S('::after'), box + 'flex:none;margin-bottom:.3em;'));
+      }
+    });
+    return { z: z, nummerKlassen: nk, ohne: ohne };
+  };
+
+  /* Schmuck: je Seite eine SVG-Zeichnung (Masse in mm auf A4 hoch, an Ecke/Kante verankert wie in 67b-muster.js), als ::before der Seite hinter dem Inhalt */
+  function mm(x) { return (Math.round(x * 100) / 100) + 'mm'; }
+  function plus(basis, v) { v = Math.round(v * 100) / 100; return v === 0 ? basis : 'calc(' + basis + (v < 0 ? ' - ' + (-v) : ' + ' + v) + 'mm)'; }
+  var PX = 96 / 25.4;   // Pixel je mm (SVG ohne viewBox rechnet in px)
+  function px(v) { return Math.round(v * PX * 100) / 100; }
+  function schmuckEl(r) {   // -> SVG-Text eines Schmuckobjekts oder ''
+    var x = +r.x, y = +r.y, b = +r.b, h = +r.h; if (![x, y, b, h].every(isFinite) || b <= 0 || h <= 0) return '';
+    var an = r.anker || 'ol', rechts = an === 'or' || an === 'ur' || an === 'r', mitteX = an === 'o' || an === 'u', untenY = an === 'ul' || an === 'ur' || an === 'u', mitteY = an === 'l' || an === 'r';
+    var fu = farbe(r.fuellung), li = farbe(r.linie), lb = nm(r.linienbreite, 0, 8), strich = li && lb ? ' stroke="' + li + '" stroke-width="' + (Math.round(lb * 4 / 3 * 100) / 100) + '"' : '';
+    if (r.typ === 'bild' || r.form === 'rechteck' || r.form === 'kreis') {   // Rechteck, Ellipse und Bild: Lage und Mass als CSS (calc mit Prozent und mm)
+      var links = rechts ? plus('100%', x - 210) : mitteX ? plus('50%', x - 105) : mm(x), oben = untenY ? plus('100%', y - 297) : mitteY ? plus('50%', y - 148.5) : mm(y);
+      var br = r.vollBreite || r.vollSeite ? plus('100%', b - 210) : mm(b), ho = r.vollSeite ? plus('100%', h - 297) : mm(h);
+      if (r.vollBreite || r.vollSeite) links = mm(x);
+      var st = 'x:' + links + ';y:' + oben + ';width:' + br + ';height:' + ho;
+      if (r.typ === 'bild') {
+        var u = String(r.datenUrl || ''); if (!/^data:image\/svg\+xml;base64,[A-Za-z0-9+\/=]+$/.test(u)) return '';
+        return '<image href="' + u + '" style="' + st + '" preserveAspectRatio="none"/>';
+      }
+      return '<rect style="' + st + (r.form === 'kreis' ? ';rx:50%;ry:50%' : '') + '" fill="' + (fu || 'none') + '"' + (strich ? strich + ' vector-effect="non-scaling-stroke"' : '') + '/>';
+    }
+    /* Dreieck und Raute: feste Grösse; die Ecke der Seite ist der Ursprung eines inneren SVG (x/y in Prozent), die Punkte stehen in px davon aus */
+    var ox = px(rechts ? x - 210 : mitteX ? x - 105 : x), oy = px(untenY ? y - 297 : mitteY ? y - 148.5 : y), W = px(b), H = px(h), pt;
+    if (r.form === 'raute') pt = [[W / 2, 0], [W, H / 2], [W / 2, H], [0, H / 2]];
+    else if (r.form === 'dreieck-rechtwinklig') pt = r.spiegelV ? [[0, H], [0, 0], [W, 0]] : [[0, 0], [0, H], [W, H]];
+    else return '';
+    return '<svg x="' + (rechts ? '100%' : mitteX ? '50%' : '0') + '" y="' + (untenY ? '100%' : mitteY ? '50%' : '0') + '" overflow="visible"><polygon points="' + pt.map(function (q) { return Math.round((q[0] + ox) * 100) / 100 + ',' + Math.round((q[1] + oy) * 100) / 100; }).join(' ') + '" fill="' + (fu || 'none') + '"' + strich + '/></svg>';
+  }
+  function schmuckBild(liste) {
+    var t = liste.map(schmuckEl).filter(Boolean).join('');
+    return t ? 'url("data:image/svg+xml;base64,' + (typeof btoa === 'function' ? btoa('<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">' + t + '</svg>') : Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">' + t + '</svg>').toString('base64')) + '")' : '';
+  }
+  /* -> { z: [Regeln], n: Anzahl gezeichneter Formen, hinweis: Text|null } */
+  MR.schmuckRegeln = function (a, p, P) {
+    var s = (p.schmuck || []).filter(function (r) { return r && (r.typ === 'form' || r.typ === 'bild'); });
+    if (!s.length) return { z: [], n: 0, hinweis: null };
+    var seiten = R.seiten(a), ziel = seiten.length ? '.page' : 'body', hinweis = [];
+    var belegt = C().regeln(a).some(function (r) { return String(r.selektor).split(',').some(function (x) { return new RegExp('(^|[\\s>+~])' + (seiten.length ? '\\.page' : 'body') + '[^\\s,>+~]*::?(before)').test(x.trim()); }); });
+    if (belegt) return { z: [], n: 0, hinweis: 'Schmuck nicht gesetzt: ' + (seiten.length ? 'die Seiten' : 'der Text') + ' haben in der Datei schon ein ::before' };
+    var erste = s.filter(function (r) { return r.schmuckSeite === 'erste'; }), folge = s.filter(function (r) { return r.schmuckSeite === 'folge'; }), alle = s.filter(function (r) { return r.schmuckSeite !== 'erste' && r.schmuckSeite !== 'folge'; });
+    var teilen = seiten.length > 1 && seiten.every(function (q) { return a.el[q - 1].parentNode === a.el[seiten[0] - 1].parentNode; });
+    if (!teilen && (erste.length || folge.length) && seiten.length > 1) hinweis.push('Die Seiten liegen nicht nebeneinander: «nur Seite 1» und «ab Seite 2» gelten für alle Seiten');
+    var ersteListe = alle.concat(erste, teilen ? [] : folge), folgeListe = alle.concat(folge), z = [];
+    var vorhandenPos = C().regeln(a).some(function (r) { return String(r.selektor).split(',').some(function (x) { return new RegExp('(^|[\\s>+~])' + (seiten.length ? '\\.page' : 'body') + '(?![A-Za-z0-9_-])').test(x.trim()) && r.eigenschaften.some(function (e) { return e.name === 'position' && e.wert !== 'static'; }); }); });
+    var pos = {}; if (!vorhandenPos) pos.position = 'relative'; pos.isolation = 'isolate';
+    z.push(regelText(P + ziel, pos));
+    var tail = ' no-repeat 0 0 / 100% 100%', grund = { content: '""', position: 'absolute', inset: '0', 'z-index': '-1', 'pointer-events': 'none' };
+    var g1 = schmuckBild(ersteListe), n = 0;
+    if (g1) { var d1 = Object.assign({}, grund, { background: g1 + tail }); z.push(regelText(P + ziel + '::before', d1)); }
+    if (teilen) { var g2 = schmuckBild(folgeListe); if (g2 || g1) z.push(regelText(P + '.page ~ .page::before', g2 ? Object.assign({}, grund, { background: g2 + tail }) : { background: 'none' })); }
+    n = s.filter(function (r) { return !!schmuckEl(r); }).length;
+    return { z: z, n: n, hinweis: hinweis.join('; ') || null };
+  };
+
+  /* Paket (Vorlagenpaket oder Blatt-Design) -> { text, uebernommen: [Ids], ohne: [Ids ohne Gegenstück in HTML], kaesten, nummern, schmuck, hinweise } */
+  var VORLAGE_EL2 = { u4: ['h5'], beschriftung: ['figcaption', 'caption'], code: ['pre', 'code'], aufzaehlung: ['ul > li'], nummerierung: ['ol > li'], listenabsatz: ['li'], tabellentext: ['td', 'th'], 'zitat-intensiv': ['blockquote'] };
+  Object.keys(VORLAGE_EL2).forEach(function (k) { VORLAGE_EL[k] = VORLAGE_EL2[k]; });
   MR.paketText = function (a, p, art, opt) {
     var z = farbRegeln(a, p.farben || {}, art), P = PRAEFIX[art], ueb = [], ohne = [];
     Object.keys(p.vorlagen || {}).forEach(function (id) {
@@ -298,14 +484,16 @@
     });
     var r = p.raender;
     if (opt && opt.raender && r && [r.o, r.r, r.u, r.l].every(function (x) { return zahl(x); })) z.push(regelText(P + (R.seiten(a).length ? '.page' : 'body'), { padding: [r.o, r.r, r.u, r.l].map(function (x) { return zahl(x) + 'mm'; }).join(' ') }));
-    return { text: zeilen(z, a.zeilenende), uebernommen: ueb, ohne: ohne };
+    var kk = MR.kastenRegeln(a, p, P), bb = MR.bausteinRegeln(a, p, P), sm = MR.schmuckRegeln(a, p, P);
+    z = z.concat(kk.z, bb.z, sm.z);
+    return { text: zeilen(z, a.zeilenende), uebernommen: ueb, ohne: ohne, kaestenKlassen: kk.klassen, kaestenOhne: kk.ohne, nummerKlassen: bb.nummerKlassen, bausteinOhne: bb.ohne, schmuck: sm.n, schmuckHinweis: sm.hinweis };
   };
 
   /* ---------- Seitenvorlage: neue leere Seite einer Art ---------- */
-  MR.neueSeite = function (a, name, nachQ) {
+  MR.neueSeite = function (a, name, nachQ, mitStil) {
     var art = MR.arten(a).filter(function (x) { return x.name === name && !x.body; })[0]; if (!art) return fehl('seite');
     var t = a.el[art.seiten[0] - 1], L = ort(t), st = a.src.slice(L.startTag.startOffset, L.startTag.endOffset);
-    st = st.replace(/\s+(id|style|data-lw-muster)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/\s+data-lw-muster(?=[\s>])/gi, '');
+    st = st.replace(new RegExp('\\s+(' + (mitStil ? 'id|data-lw-muster' : 'id|style|data-lw-muster') + ')\\s*=\\s*("[^"]*"|\'[^\']*\'|[^\\s>]+)', 'gi'), '').replace(/\s+data-lw-muster(?=[\s>])/gi, '');
     var seiten = R.seiten(a), ziel = nachQ && seiten.indexOf(nachQ) >= 0 ? nachQ : seiten[seiten.length - 1], nl = a.zeilenende;
     return Q().fuegeEin(a, ziel, nl + st + nl + '</' + t.tagName + '>', 'nach');
   };
@@ -317,6 +505,7 @@
   var TEXT = { 'kein-muster': 'Für diese Seite gilt kein Muster. Zuerst «Muster bearbeiten» oder «Muster anwenden».', 'schon-geloest': 'Diese Seite ist schon vom Muster gelöst.',
     nichts: 'Die Seite folgt schon dem Muster.', leer: 'Dieses Muster gibt es nicht (mehr).', art: 'Diese Seitenart gibt es in der Datei nicht.', name: 'Der Name der Seitenart enthält Zeichen, die als Muster-Name nicht gehen.',
     wert: 'Dieser Wert geht in CSS nicht (keine ; { } < > \\ oder Kommentarzeichen).', eigenschaft: 'Unbekannte Eigenschaft.', ort: 'Die Datei hat kein <head> mit End-Tag; der Block lässt sich nicht einsetzen.',
+    'fuss-kopie': 'Ein Platzhaltertext am Seitenende geht nur mit «Stilregel» oder «Attribut», nicht mit «Vorlageseite duplizieren» (style kann kein ::after setzen).',
     seite: 'Die Datei hat keine Seiten (section/div mit Klasse «page»); neue Seiten aus einer Vorlage gehen nur dort.' };
   function toast(t, art) { if (ui && ui.toast) ui.toast(t, art || 'hinweis'); }
   function schreibe(titel, neu, opt) {
@@ -324,7 +513,7 @@
     return B.schreibe(titel, neu, opt);
   }
   function a0() { return O().analyse(); }
-  function weg() { return B.vorschlag && B.vorschlag.master === 'attribut' ? 'attribut' : 'stilregel'; }
+  function weg() { var m = B.vorschlag && B.vorschlag.master; return m === 'attribut' || m === 'duplizieren' ? m : 'stilregel'; }
   /* Gewählte Seiten (Shift-Klick: mehrere), sonst die Seite der Wahl; Datei ohne Seiten: body */
   function gewaehlteSeiten() {
     var a = a0(), w = O().wahl(), qs = (B.mehr && B.mehr.length ? B.mehr : (w && w.q ? [w.q] : [])), out = [];
@@ -351,7 +540,7 @@
       var m = MR.muster(a0(), sel.value);
       EIGENSCHAFTEN.forEach(function (e) { felder[e[0]].value = m && m.werte[e[0]] ? m.werte[e[0]] : ''; });
       fuss.input.value = m && m.fuss ? m.fuss : '';
-      hinweis.textContent = m ? 'Bestehendes Muster (' + (m.weg === 'attribut' ? 'Attribut data-lw-muster an jeder Seite' : 'Stilregel je Seitenart') + ').' : 'Neues Muster: wird als ' + (weg() === 'attribut' ? 'Attribut data-lw-muster an jeder Seite' : 'Stilregel für alle Seiten dieser Art') + ' geschrieben (Einstellungen › Original bearbeiten).';
+      hinweis.textContent = m ? 'Bestehendes Muster (' + (m.weg === 'attribut' ? 'Attribut data-lw-muster an jeder Seite' : 'Stilregel je Seitenart') + ').' : 'Neues Muster: wird als ' + (weg() === 'attribut' ? 'Attribut data-lw-muster an jeder Seite' : weg() === 'duplizieren' ? 'style in jeder Seite dieser Art (Vorlageseite duplizieren)' : 'Stilregel für alle Seiten dieser Art') + ' geschrieben (Einstellungen › Original bearbeiten).';
     }
     sel.addEventListener('change', fuelle); fuelle();
     var inhalt = el('div', {}, [el('label', { class: 'lw-feld' }, [el('span', { text: 'Seitenart' }), sel]), box, fuss.zeile, hinweis]);
@@ -454,7 +643,17 @@
     var p = liste.filter(function (x) { return x.id === id; })[0]; if (!p) { toast('Diese Vorlage gibt es nicht.'); return false; }
     var a = a0(), t = MR.paketText(a, p, art, opt || {});
     var ok = schreibe((art === 'blatt' ? 'Blatt-Design «' : 'Vorlage «') + p.name + '»', MR.setzeAbschnitt(a, art, p.id, t.text), { umbruch: true });
-    if (ok !== false) toast((art === 'blatt' ? 'Blatt-Design' : 'Vorlage') + ' «' + p.name + '»: Farben und ' + t.uebernommen.length + ' Formatvorlagen als Stilregeln geschrieben' + (t.ohne.length ? '; ohne Gegenstück in der HTML: ' + t.ohne.join(', ') : '') + (p.schmuck && p.schmuck.length ? '; Schmuckformen noch nicht übertragen' : '') + '.', 'ok');
+    if (ok !== false) {
+      var tx = (art === 'blatt' ? 'Blatt-Design' : 'Vorlage') + ' «' + p.name + '»: Farben und ' + t.uebernommen.length + ' Formatvorlagen als Stilregeln geschrieben';
+      if (t.ohne.length) tx += '; ohne Gegenstück in der HTML: ' + t.ohne.join(', ');
+      if (t.kaestenKlassen.length) tx += '; Kästen: ' + t.kaestenKlassen.map(function (c) { return '.' + c; }).join(', ');
+      if (t.kaestenOhne.length) tx += '; Kastenarten ohne Gegenstück: ' + t.kaestenOhne.join(', ');
+      if (t.nummerKlassen.length) tx += '; Nummern: ' + t.nummerKlassen.map(function (c) { return '.' + c; }).join(', ');
+      if (t.bausteinOhne.length) tx += '; ohne Gegenstück: ' + t.bausteinOhne.join(', ');
+      if (t.schmuck) tx += '; ' + t.schmuck + (t.schmuck === 1 ? ' Schmuckform' : ' Schmuckformen') + ' als Zeichnung hinter jeder Seite';
+      if (t.schmuckHinweis) tx += '; ' + t.schmuckHinweis;
+      toast(tx + '.', 'ok');
+    }
     return ok;
   }
   function paketZeigen(art, liste, titel) {
@@ -473,7 +672,7 @@
   /* Seitenvorlage: neue leere Seite einer Seitenart (ihr Muster gilt sofort) */
   def('seitenvorlage.zeigen', function () { return R.seiten(a0()).length ? true : TEXT.seite; }, function (arg) {
     var a = a0(), nach = gewaehlteSeiten()[0] || 0;
-    var go = function (name) { var a1 = a0(); return schreibe('Neue Seite «' + name + '»', MR.neueSeite(a1, name, nach), { umbruch: true }); };
+    var go = function (name) { var a1 = a0(); return schreibe('Neue Seite «' + name + '»', MR.neueSeite(a1, name, nach, weg() === 'duplizieren'), { umbruch: true }); };
     if (typeof arg === 'string') return go(arg);
     return menu('Seitenvorlage', MR.arten(a).filter(function (x) { return !x.body; }).map(function (x) { return { text: x.name + (MR.muster(a, x.name) ? ' (mit Muster)' : '') + ' · ' + x.seiten.length, aktion: function () { go(x.name); } }; }));
   });

@@ -3,7 +3,7 @@
 //  B: d1 neu öffnen (Import wie oben), Wirkung im Rahmen sichtbar, Abschnitt im Block.
 const setup=require('./lib.js');const fs=require('fs');const crypto=require('crypto');
 const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
-const [,,FALL,DATEI,MODUS]=process.argv;const B='/private/tmp/claude-501/s/158647620193/scratchpad/nacht/pa-lauf';
+const [,,FALL,DATEI,MODUS]=process.argv;const B='/tmp/claude-0/s/114070685768/scratchpad/arbeit/par-a/pa-lauf';
 const name=FALL.replace(/[^a-z0-9]+/gi,'-')+(MODUS==='B'?'-B':'');
 const E={fall:FALL,modus:MODUS||'A',datei:DATEI,sha0:sha(DATEI),schritte:[]};
 const log=(...a)=>{E.schritte.push(a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' '));};
@@ -11,8 +11,14 @@ const log=(...a)=>{E.schritte.push(a.map(x=>typeof x==='string'?x:JSON.stringify
 const BLICK=`(()=>{const g=(s,p)=>{const e=document.querySelector(s);return e?getComputedStyle(e)[p]:null};const ga=(s)=>{const e=document.querySelector(s);return e?getComputedStyle(e,'::after').content:null};
 return {coverBg:g('.page.cover','backgroundColor'),tocBg:g('.page.toc-page','backgroundColor'),coverNach:ga('.page.cover'),bodyBg:g('body','backgroundColor'),bodyFarbe:g('body','color'),h1:g('h1','color'),coverPad:g('.page.cover','paddingTop'),
 seiten:document.querySelectorAll('.page').length,dateiSeiten:document.querySelectorAll('.page.cover,.page.toc-page').length,coverAttr:(document.querySelector('.page.cover')||{}).getAttribute?.('data-lw-muster'),tocAttr:(document.querySelector('.page.toc-page')||{}).getAttribute?.('data-lw-muster'),coverStil:(document.querySelector('.page.cover')||{}).getAttribute?.('style'),
-block:!!document.querySelector('style[data-lw-master]')}})()`;
+block:!!document.querySelector('style[data-lw-master]'),
+vor:(()=>{const e=document.querySelector('.page');if(!e)return null;const c=getComputedStyle(e,'::before');return {content:c.content,pos:c.position,bild:(c.backgroundImage||'').slice(0,40),z:c.zIndex}})(),
+nr:(()=>{const e=document.querySelector('.nr');if(!e)return null;const c=getComputedStyle(e);return {bg:c.backgroundColor,radius:c.borderRadius,farbe:c.color,w:c.minWidth}})(),
+h1Nach:(()=>{const e=document.querySelector('h1');if(!e)return null;const c=getComputedStyle(e,'::after');return {content:c.content,w:c.width,h:c.height,bg:c.backgroundColor}})(),
+kasten:['.merken','.bridgebox','.qbox','.box'].map(s=>{const e=document.querySelector(s);if(!e)return null;const c=getComputedStyle(e);return [s,c.backgroundColor,c.borderLeftWidth+' '+c.borderLeftStyle+' '+c.borderLeftColor,c.borderRadius]}).filter(Boolean),
+seitenStil:(document.querySelectorAll('.page')[1]||{}).getAttribute?.('style')}})()`;
 const ABSCHN=`JSON.stringify(LW.hoBand.master.rein.abschnitte(LW.hoOriginal.analyse()).map(x=>x.art+':'+x.name))`;
+process.on('exit',c=>{if(!E.fertig){E.fehler=(E.fehler||'')+' vorzeitig beendet (Ereignisschleife leer, Chrome weg?)';try{fs.mkdirSync(B+'/erg',{recursive:true});fs.writeFileSync(B+'/erg/'+name+'.json',JSON.stringify(E,null,1));}catch(e){}console.log(JSON.stringify({fall:E.fall,modus:E.modus,fehler:E.fehler,schritte:E.schritte}));}});
 (async()=>{
  const W=await setup(DATEI,name);
  if(W.setupFehler){E.fehler='setup: '+W.setupFehler;return ende(W);}
@@ -43,6 +49,14 @@ const ABSCHN=`JSON.stringify(LW.hoBand.master.rein.abschnitte(LW.hoOriginal.anal
    await evalJs(`(()=>{const s=document.querySelector('[data-mu=art]');s.value='cover';s.dispatchEvent(new Event('change',{bubbles:true}));})()`);log('Seitenart cover gewählt');
    await tippeIn('[data-mu="background-color"]','#FBF5E9');await tippeIn('[data-mu="fuss"]','Probe-Platzhalter');
    await evalJs('window.__bereit.length=0');await knopf('Übernehmen');log('Klick Übernehmen');await warte();break;}
+  case 'master.duplizieren': { // Vorschlag über Einstellungen auf «duplizieren», dann Muster anlegen
+   await evalJs('LW.hoBand.vorschlaegeZeigen()');await sleep(800);
+   await evalJs(`(()=>{const s=document.querySelector('[data-einst=ho-master]');s.value='duplizieren';s.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+   E.einst={nachher:await evalJs(`LW.hoBand.vorschlag.master`),ablage:await evalJs(`JSON.stringify(LW.ablage.wert('ho-vorschlaege'))`)};log('Einstellungen ho-master',E.einst);
+   await W.key('Escape');await sleep(500);
+   await fuehre('master.dialog');
+   await evalJs(`(()=>{const s=document.querySelector('[data-mu=art]');s.value='toc-page';s.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+   await tippeIn('[data-mu="background-color"]','#FBF5E9');await evalJs('window.__bereit.length=0');await knopf('Übernehmen');log('Klick Übernehmen');await warte();break;}
   case 'master.attribut': { // Vorschlag über Einstellungen auf «attribut», dann Muster anlegen
    await evalJs('LW.hoBand.vorschlaegeZeigen()');await sleep(800);
    const vor=await evalJs(`(document.querySelector('[data-einst=ho-master]')||{}).value`);
@@ -70,6 +84,7 @@ const ABSCHN=`JSON.stringify(LW.hoBand.master.rein.abschnitte(LW.hoOriginal.anal
   case 'design.entfernen': { await fuehre('design.entfernen');await warte();break;}
   case 'vorlagenpaket.zeigen': { await fuehre('vorlagenpaket.zeigen');await klick(`document.querySelector('[data-mu=raender]')`,'Ränder');log('Klick Ränder übernehmen');await karte('basix-pro');await warte();break;}
   case 'vorlagenpaket.anwenden': { await fuehre('vorlagenpaket.anwenden','ls101-praesentation');await warte();break;}
+  case 'vorlagenpaket.kaesten': { await fuehre('vorlagenpaket.anwenden','fabe-arbeitsdossier');await warte();break;}
   case 'blattdesign.zeigen': { await fuehre('blattdesign.zeigen');await karte('blatt-vektor');await warte();break;}
   case 'blattdesign.anwenden': { await fuehre('blattdesign.anwenden','blatt-bauhaus');await warte();break;}
   case 'blattdesign.entfernen': { await fuehre('blattdesign.entfernen');await warte();break;}
@@ -85,5 +100,5 @@ const ABSCHN=`JSON.stringify(LW.hoBand.master.rein.abschnitte(LW.hoOriginal.anal
  const d2=await W.lade('d2');E.d2=d2;E.sha2=sha(d2);
  return ende(W);
 })().catch(e=>{E.fehler=(E.fehler||'')+' '+e.message;fs.writeFileSync(B+'/erg/'+name+'.json',JSON.stringify(E,null,1));process.exit(1);});
-async function ende(W){E.jsFehler=W.fehler().slice(0,8);try{await W.stop();}catch(e){}fs.mkdirSync(B+'/erg',{recursive:true});fs.writeFileSync(B+'/erg/'+name+'.json',JSON.stringify(E,null,1));
+async function ende(W){E.fertig=true;E.jsFehler=W.fehler().slice(0,8);try{await W.stop();}catch(e){}fs.mkdirSync(B+'/erg',{recursive:true});fs.writeFileSync(B+'/erg/'+name+'.json',JSON.stringify(E,null,1));
  console.log(JSON.stringify({fall:E.fall,modus:E.modus,fehler:E.fehler||null,sha0:E.sha0.slice(0,12),sha1:E.sha1&&E.sha1.slice(0,12),sha2:E.sha2&&E.sha2.slice(0,12),shaNeu:E.shaNeu&&E.shaNeu.slice(0,12),vorher:E.vorher,nachher:E.nachher,rueck:E.rueckKlicks,abschnitte:E.abschnitte,toasts:E.toasts,js:E.jsFehler.length}));process.exit(0);}

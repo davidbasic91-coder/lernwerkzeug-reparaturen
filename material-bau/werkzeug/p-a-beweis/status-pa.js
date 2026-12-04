@@ -1,5 +1,5 @@
 // nacht-par-a: wie t3/status.js, aber mit 35o UND 35p-a-master.js aus dem Zweig pa
-const fs=require('fs'),vm=require('vm');const P='/private/tmp/claude-501/s/158647620193/scratchpad/nacht/pa/src/js/';
+const fs=require('fs'),vm=require('vm');const P='/tmp/claude-0/s/114070685768/scratchpad/wt/par-a/src/js/';
 const ctx={console,document:{},setTimeout,window:null};ctx.window=ctx;ctx.LW={ui:{},an(){},hoQuelle:{}};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(P+'35o-ho-band.js','utf8'),ctx);
 try{vm.runInContext(fs.readFileSync(P+'35p-a-master.js','utf8'),ctx);}catch(e){console.log('35p-a laden:',e.message);}

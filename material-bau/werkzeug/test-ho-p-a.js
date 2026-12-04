@@ -145,7 +145,7 @@ gleich('10 jetzt 4 Seiten, 2 cover', [R.seiten(na).length, MR.arten(na)[0].seite
 var n2 = MR.neueSeite(a, 'seite', 0); enthaelt('10 ohne Wahl: nach der letzten, style weg', n2, '<p>b</p></section>\n<section class="page">\n</section>');
 
 /* ========== 11 Vorschlag master: Werte, Einstellung, Wirkung über den Befehl ========== */
-gleich('11 Werte', B.VORSCHLAG_WERTE.master, ['stilregel', 'attribut']);
+gleich('11 Werte', B.VORSCHLAG_WERTE.master, ['stilregel', 'attribut', 'duplizieren']);
 gleich('11 Vorgabe', B.vorschlag.master, 'stilregel');
 B.setzeVorschlag('master', 'xyz'); gleich('11 falscher Wert abgelehnt', B.vorschlag.master, 'stilregel');
 B.setzeVorschlag('master', 'attribut'); gleich('11 gesichert in ho-vorschlaege', JSON.parse(speicher['ho-vorschlaege']).master, 'attribut');
@@ -191,8 +191,67 @@ pruefe('12 nach Entfernen kein Design/Blatt', !/lw-design|lw-blatt/.test(S3.src)
 var z = S3.src; while (S3.verlauf.length) z = S3.verlauf.pop()[1];
 gleich('12 Rückgängig bis zum Anfang = Original', sha(z), sha(H));
 
+/* ========== 14 Kästen, Nummern, Marken, Schmuck aus Paketen und Blatt-Designs (2. Lauf) ========== */
+{
+  var c3 = kontext(); c3.btoa = function (t) { return Buffer.from(t, 'binary').toString('base64'); }; c3.Buffer = Buffer; ['68d-blattdesigns-daten.js', '68f-blattdesigns-daten-2.js'].forEach(function (f) { vm.runInContext(js(f), c3, { filename: f }); });
+  var QQ = c3.LW.hoQuelle, MM = c3.LW.hoBand.master.rein, BL = c3.LW.blattDesignDaten || [];
+  pruefe('14 Blatt-Designs geladen (' + BL.length + ')', BL.length === 10);
+  var H3 = '<!DOCTYPE html>\n<html>\n  <head>\n    <style>.page{background:#fff}.box{border:1px solid #000}</style>\n  </head>\n  <body>\n<section class="page cover"><h1>T</h1><span class="nr">1</span></section>\n<section class="page"><h2>U</h2><div class="box merken"><p>x</p></div><span class="nr">2</span><span class="toc-p">3</span></section>\n<section class="page"><div class="hilfe">h</div></section>\n  </body>\n</html>\n', A3 = QQ.analysiere(H3);
+  gleich('14 Kastenklassen', MM.kastenKlassen(A3), { box: 1, merken: 1, hilfe: 1 });
+  gleich('14 Nummernklassen (ohne Seitenzahl)', MM.nummerKlassen(A3), { nr: 2 });
+  gleich('14 Farbe ~Ton und @Rolle', [MM.farbeAus({ farben: { akzent: '#112233' }, stil: { toene: { t: '@akzent' } } }, '~t'), MM.farbeAus({}, '@text'), MM.farbeAus({}, 'rot')], ['#112233', '#2C100E', null]);
+  var kr = MM.kastenRegeln(A3, { farben: {}, stil: { kaesten: { '*': { flaeche: '#EEEEEE', rand: '#112233', randStil: 'links', randBreite: 3 }, hilfe: { flaeche: '#FFEEDD', randStil: 'gestrichelt', rand: '#445566', rundung: 4 }, keyline: { flaeche: '#000000' } } } }, 'html:not(#lw-paket) ');
+  gleich('14 Kasten: Klassen und Art ohne Gegenstück', [kr.klassen, kr.ohne], [['box', 'hilfe', 'merken'], ['keyline']]);
+  enthaelt('14 Kasten * links', kr.z.join('\n'), 'html:not(#lw-paket) .box, html:not(#lw-paket) .hilfe, html:not(#lw-paket) .merken { background-color: #EEEEEE; border-style: solid; border-width: 0 0 0 3pt; border-color: #112233; border-radius: 0; }');
+  enthaelt('14 Kasten hilfe gestrichelt, Rundung', kr.z.join('\n'), 'html:not(#lw-paket) .hilfe { background-color: #FFEEDD; border: 1pt dashed #445566; border-radius: 4mm; }');
+  var seen = 0;
+  BL.forEach(function (bd) {
+    var t = MM.paketText(A3, bd, 'blatt', {}), x = MM.setzeAbschnitt(A3, 'blatt', bd.id, t.text), nm = '14 ' + bd.id;
+    var ax = schritt(nm + ' anwenden', H3, x); if (!ax) return;
+    var geklammert = (t.text.match(/\{/g) || []).length === (t.text.match(/\}/g) || []).length; pruefe(nm + ': Klammern ausgeglichen', geklammert);
+    pruefe(nm + ': Schmuck gezeichnet (' + t.schmuck + ' von ' + (bd.schmuck || []).length + ')', t.schmuck === (bd.schmuck || []).length && t.schmuck > 0);
+    pruefe(nm + ': ::before der Seiten', /\.page::before \{[^}]*position: absolute[^}]*z-index: -1/.test(t.text));
+    var b64 = /url\("data:image\/svg\+xml;base64,([A-Za-z0-9+\/=]+)"\)/.exec(t.text.split('.page::before')[1]), svg = b64 ? Buffer.from(b64[1], 'base64').toString('utf8') : '';
+    pruefe(nm + ': Schmuck-SVG wohlgeformt', /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" width="100%" height="100%">[\s\S]*<\/svg>$/.test(svg) && !/<script|onload|javascript:/i.test(svg));
+    pruefe(nm + ': Nummer auf .nr', t.nummerKlassen.join() === 'nr' && /html:not\(#lw-blatt\) \.nr \{/.test(t.text));
+    pruefe(nm + ': Kasten info auf .box', t.kaestenKlassen.indexOf('box') >= 0);
+    var y = MM.setzeAbschnitt(ax, 'blatt', null, null); gleich(nm + ' entfernen = Original Byte für Byte', sha(y), sha(H3));
+    seen++;
+  });
+  pruefe('14 alle Blatt-Designs geprüft', seen === BL.length);
+  var retro = BL.filter(function (x) { return x.id === 'blatt-retro'; })[0], tr = MM.paketText(A3, retro, 'blatt', {});
+  enthaelt('14 Retro: Band oben über die ganze Breite', Buffer.from(/base64,([A-Za-z0-9+\/=]+)/.exec(tr.text.split('.page::before')[1])[1], 'base64').toString('utf8'), 'x:5mm;y:5mm;width:calc(100% - 10mm)');
+  enthaelt('14 Retro: Sonne nur Seite 1, Folgeseiten ohne', tr.text, '.page ~ .page::before');
+  var vek = BL.filter(function (x) { return x.id === 'blatt-vektor'; })[0], tv = MM.paketText(A3, vek, 'blatt', {});
+  enthaelt('14 Vektor: Marke titel unten als Balken', tv.text, 'html:not(#lw-blatt) h1::after {content:"";box-sizing:border-box;width:17mm;height:1.6mm;background:#E8A317;display:block;margin-top:2mm;}');
+  var vm2 = QQ.analysiere('<!DOCTYPE html><html><head><style>.page::before{content:"x"}</style></head><body><div class="page"><p>a</p></div></body></html>');
+  var sb = MM.schmuckRegeln(vm2, vek, 'html:not(#lw-blatt) '); gleich('14 Seiten mit eigenem ::before: kein Schmuck, Grund', [sb.n, /schon ein ::before/.test(sb.hinweis || '')], [0, true]);
+  var ohneSeiten = QQ.analysiere('<!DOCTYPE html><html><head></head><body><p>a</p></body></html>'), so = MM.schmuckRegeln(ohneSeiten, vek, 'html:not(#lw-blatt) ');
+  enthaelt('14 Datei ohne Seiten: Schmuck am body', so.z.join('\n'), 'html:not(#lw-blatt) body::before');
+}
+
+/* ========== 15 Dritter Weg: Vorlageseite duplizieren (Vorschlag master = duplizieren) ========== */
+{
+  var H4 = '<!DOCTYPE html>\n<html>\n  <head>\n    <style>.page{background:#fff}</style>\n  </head>\n  <body>\n<section class="page cover" id="c"><h1>T</h1></section>\n<section class="page"><p>a</p></section>\n<section class="page" style="color:#111"><p>b</p></section>\n  </body>\n</html>\n', A4 = Q.analysiere(H4);
+  gleich('15 Vorschlagswerte', B.VORSCHLAG_WERTE.master, ['stilregel', 'attribut', 'duplizieren']);
+  var d1 = MR.musterSetzen(A4, 'seite', { 'background-color': '#F0E9DF', padding: '12mm' }, undefined, 'duplizieren'), ad = schritt('15 duplizieren', H4, d1);
+  pruefe('15 kein Block, keine Stilregel', d1.indexOf('data-lw-master') < 0 && d1.indexOf('lw-muster') < 0);
+  enthaelt('15 style in Seite 2', d1, '<section class="page" style="background-color: #F0E9DF; padding: 12mm"><p>a</p>'.replace(/: /g, ':').replace(/; /g, ';'));
+  pruefe('15 Deckblatt unberührt', d1.indexOf('<section class="page cover" id="c">') > 0);
+  gleich('15 Seite 3 behält ihre Farbe', /style="[^"]*color:#111/.test(d1), true);
+  gleich('15 Platzhaltertext: Grund', MR.musterSetzen(A4, 'seite', {}, 'Fuss', 'duplizieren'), { fehler: 'fuss-kopie' });
+  var d2 = MR.musterSetzen(ad, 'seite', { padding: null }, undefined, 'duplizieren'); schritt('15 Wert zurücknehmen', d1, d2); pruefe('15 padding weg', d2.indexOf('padding') < 0 && d2.indexOf('background-color') > 0);
+  var N = MR.neueSeite(ad, 'seite', 0, true); pruefe('15 neue Seite kopiert die Vorlageseite samt style', (N.match(/style="background-color:/g) || []).length === 3 + 0 || (N.match(/background-color/g) || []).length >= 3);
+  pruefe('15 neue Seite ohne mitStil: ohne style', (MR.neueSeite(ad, 'seite', 0).match(/background-color/g) || []).length === 2);
+  var c4 = kontext(); c4.LW.hoBand.setzeVorschlag('master', 'duplizieren', true); gleich('15 setzeVorschlag', c4.LW.hoBand.vorschlag.master, 'duplizieren');
+  c4.LW.hoBand.setzeVorschlag('master', 'quatsch', true); gleich('15 unbekannter Wert bleibt', c4.LW.hoBand.vorschlag.master, 'duplizieren');
+  var S4 = original(c4, H4, 'p1'); c4.LW.hoBand.fuehre('master.dialog', { art: 'seite', werte: { 'background-color': '#EEE6DB' } });
+  pruefe('15 Befehl schreibt style statt Stilregel', S4.src.indexOf('<section class="page" style=') > 0 && S4.src.indexOf('lw-muster') < 0);
+  var z4 = S4.src; while (S4.verlauf.length) z4 = S4.verlauf.pop()[1]; gleich('15 Rückgängig = Original', sha(z4), sha(H4));
+}
+
 /* ========== 13 Echte Dateien (Kopien, nur gelesen) ========== */
-var DIR = path.resolve(P, '..', 'm1b', 'dateien');
+var DIR = process.env.LW_TESTDATEIEN || path.resolve(P, '..', 'm1b', 'dateien');   // Kopien der Testdateien (nur lesen); Cloud: LW_TESTDATEIEN=<Ordner>
 if (fs.existsSync(DIR)) fs.readdirSync(DIR).filter(function (f) { return /\.html$/.test(f); }).forEach(function (f) {
   var src = fs.readFileSync(path.join(DIR, f), 'utf8'), ar = Q.analysiere(src), arten = MR.arten(ar).filter(function (x) { return x.gueltig; });
   if (!arten.length) { pruefe('13 ' + f + ': eine Seitenart', false); return; }

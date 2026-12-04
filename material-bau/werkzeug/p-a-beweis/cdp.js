@@ -1,8 +1,8 @@
 // Minimaler CDP-Client (Node, ohne Pakete), nach Vorbild messung/cdp.js der Prüfer-Sitzung; eigener Port, mock-keychain, Download erlaubt.
 const {spawn}=require('child_process');
-const CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME='/usr/bin/google-chrome';
 async function start(profil,port,dl){
-  const p=spawn(CHROME,['--headless=new','--user-data-dir='+profil,'--remote-debugging-port='+port,'--no-first-run','--no-default-browser-check','--use-mock-keychain','--password-store=basic','about:blank'],{stdio:'ignore'});
+  const p=spawn(CHROME,['--headless=new','--no-sandbox','--user-data-dir='+profil,'--remote-debugging-port='+port,'--no-first-run','--no-default-browser-check','--use-mock-keychain','--password-store=basic','about:blank'],{stdio:'ignore'});
   let ws,tries=0,list;
   while(tries++<80){try{list=await (await fetch(`http://127.0.0.1:${port}/json`)).json();if(list.find(x=>x.type==='page'))break;}catch(e){}await new Promise(r=>setTimeout(r,250));}
   const pg=list.find(x=>x.type==='page');

@@ -1537,7 +1537,7 @@
   B.an = function () { return !!(LW.hoOriginal && LW.hoOriginal.offen && LW.hoOriginal.offen()); };
   B.vorschlag = { fettTag: 'mehrheit', kursivTag: 'mehrheit', markierung: false, kommentar: 'attribut', master: 'stilregel' };
   /* nacht-band A4: umschaltbar in Einstellungen › «Original bearbeiten»; bleibt nach dem Neuladen (LW.ablage.wert('ho-vorschlaege'), je Person) */
-  B.VORSCHLAG_WERTE = { fettTag: ['mehrheit', 'b', 'strong'], kursivTag: ['mehrheit', 'i', 'em'], markierung: [false, true], kommentar: ['attribut', 'html-kommentar'], master: ['stilregel', 'attribut'] };   // nacht-par-a: master liest 35p-a-master.js
+  B.VORSCHLAG_WERTE = { fettTag: ['mehrheit', 'b', 'strong'], kursivTag: ['mehrheit', 'i', 'em'], markierung: [false, true], kommentar: ['attribut', 'html-kommentar'], master: ['stilregel', 'attribut', 'duplizieren'] };   // nacht-par-a: master liest 35p-a-master.js
   var VOR_KEY = 'ho-vorschlaege';
   B.setzeVorschlag = function (n, w, nichtSichern) {
     if (!B.VORSCHLAG_WERTE[n] || B.VORSCHLAG_WERTE[n].indexOf(w) < 0) return B.vorschlag;
@@ -3400,7 +3400,7 @@
     fettTag: ['Fett schreibt', { mehrheit: 'wie die Datei (die häufigere Kennung)', b: '<b>', strong: '<strong>' }],
     kursivTag: ['Kursiv schreibt', { mehrheit: 'wie die Datei (die häufigere Kennung)', i: '<i>', em: '<em>' }],
     kommentar: ['Kommentar als', { attribut: 'Attribut data-lw-kommentar', 'html-kommentar': 'HTML-Kommentar <!-- … -->' }],
-    master: ['Muster schreibt', { stilregel: 'Stilregel je Seitenart (gilt für alle Seiten dieser Art)', attribut: 'Attribut data-lw-muster an jeder Seite (ausdrücklich zugeordnet)' }]   // nacht-par-a
+    master: ['Muster schreibt', { stilregel: 'Stilregel je Seitenart (gilt für alle Seiten dieser Art)', attribut: 'Attribut data-lw-muster an jeder Seite (ausdrücklich zugeordnet)', duplizieren: 'Vorlageseite duplizieren (Werte als style in jede Seite kopiert, neue Seiten kopieren die Vorlageseite samt style)' }]   // nacht-par-a
   };
   function vorschlagGruppe(ziel) {
     var el = ui.el, box = el('div', { class: 'lw-feldgruppe', 'data-einst': 'original' });

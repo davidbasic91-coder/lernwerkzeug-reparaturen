@@ -1,13 +1,13 @@
-// nacht-par-a: Aufbau im echten Werkzeug (nach m1b/mess/lib.js): Server 9101, Chrome 9481, Import über die Befehlssuche, Klick «Original bearbeiten».
+// nacht-par-a: Aufbau im echten Werkzeug (nach m1b/mess/lib.js): Server 9721, Chrome 9621, Import über die Befehlssuche, Klick «Original bearbeiten».
 const {start}=require('./cdp.js');const fs=require('fs');const path=require('path');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const B='/private/tmp/claude-501/s/158647620193/scratchpad/nacht/pa-lauf';
+const B='/tmp/claude-0/s/114070685768/scratchpad/arbeit/par-a/pa-lauf';
 module.exports=async function setup(FILE,name){
  const T={};fs.rmSync(B+'/profil/'+name,{recursive:true,force:true});fs.mkdirSync(B+'/dl/'+name,{recursive:true});
- const c=await start(B+'/profil/'+name,9481,B+'/dl/'+name);const {send,evalJs,ev}=c;
+ const c=await start(B+'/profil/'+name,9621,B+'/dl/'+name);const {send,evalJs,ev}=c;
  await send('Emulation.setDeviceMetricsOverride',{width:1900,height:1000,deviceScaleFactor:1,mobile:false});
  await send('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:true,flatten:true});
- await send('Page.navigate',{url:'http://127.0.0.1:9101/neu/index.html'});
+ await send('Page.navigate',{url:'http://127.0.0.1:9721/neu/index.html'});
  for(let i=0;i<120;i++){await sleep(500);try{if(await evalJs('typeof LW!=="undefined"&&!!LW.hoOriginal&&!!LW.hoQuelle&&!!(LW.hoBand&&LW.hoBand.master)'))break;}catch(e){}}
  await sleep(3000);
  await send('Page.setInterceptFileChooserDialog',{enabled:true});

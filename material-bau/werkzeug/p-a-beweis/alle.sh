@@ -1,7 +1,7 @@
 #!/bin/bash
 # nacht-par-a: alle Browserbelege nacheinander
-cd /private/tmp/claude-501/s/158647620193/scratchpad/nacht/pa-lauf
-O=/private/tmp/claude-501/s/158647620193/scratchpad/nacht/m1b/dateien/modell.html
+cd /tmp/claude-0/s/114070685768/scratchpad/arbeit/par-a/pa-lauf
+O=/tmp/claude-0/s/114070685768/scratchpad/arbeit/par-a/pa-lauf/dateien/modell.html
 D=$PWD/dateien
 run(){ timeout 400 node beweis.js "$@" >> alle.log 2>&1 || echo "ABBRUCH $*" >> alle.log; }
 d1(){ node -e 'console.log(require("./erg/'$1'.json").d1)'; }
