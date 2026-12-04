@@ -18,7 +18,7 @@ function umgebung() {
       dialog: function (o) { S.dialoge.push(o); return o; }, eingabe: function (titel, label, wert, jaText, opt) { S.eingaben.push({ titel: titel, label: label, wert: wert, opt: opt }); return Promise.resolve(S.eingabeAntwort); } },
     an: function () {}
   };
-  ['35b-ho-quelle', '35c-ho-bruecke', '35q-ho-erzeugt', '35k-ho-einfuegen', '35o-ho-band', '35p-h-rest'].forEach(function (f) { vm.runInContext(lesen(f), ctx, { filename: f }); });
+  ['35b-ho-quelle', '35c-ho-bruecke', '35q-ho-erzeugt', '35k-ho-einfuegen', '35j-ho-css', '35o-ho-band', '35p-h-rest'].forEach(function (f) { vm.runInContext(lesen(f), ctx, { filename: f }); });
   var LW = ctx.LW;
   LW.hoOriginal = {
     offen: function () { return { titel: 'T' }; }, analyse: function () { return S.a; }, quelle: function () { return S.src; }, fehlerText: function () { return 'Fehler'; },
@@ -109,6 +109,19 @@ function rein(h) { S.laden(h); }
   pruefe('N5 Rückgängig = Original-Bytes', typeof t2 === 'string' && sha(undo(t1, t2)) === sha(t1) && typeof t3 === 'string' && sha(undo(t1, t3)) === sha(t1));
   var t4 = R.tabsAendern(at1, qp, [{ pos: 5, art: "l", fuell: "" }, { pos: 5, art: "r", fuell: "" }], []);
   pruefe('N5 gleiche Stelle bleibt abgelehnt, mit wahrem Grund «zwei Tabstopps … derselben Stelle»', t4 && t4.fehler === 'reihenfolge' && /TEXTE\.reihenfolge = '[^']*derselben Stelle/.test(lesen('35o-ho-band')));
+  /* ===== C1 2b-7: Vorlage neu definieren nimmt auch das Zeichenformat des ganzen Absatzes (fett/kursiv/unterstrichen/durchgestrichen), nicht nur das style-Attribut ===== */
+  var HF = '<!DOCTYPE html><html><head><style>\np { color: #333; }\n</style></head><body>\n<p id="a"><b>Ganz fett</b></p>\n<p id="b"><em><u>Kursiv und unterstrichen</u></em></p>\n<p id="c">Eins <b>teils</b> fett</p>\n<p id="d" style="color:red"><b>Rot und fett</b></p>\n<p id="e">Schlicht</p>\n</body></html>', af = Q.analysiere(HF);
+  function qf(an, id) { var r = 0; an.el.forEach(function (n, k) { if (R.attr(an, k + 1, 'id') === id) r = k + 1; }); return r; }
+  var f1 = R.vorlageNeuDefinieren(af, qf(af, 'a'));
+  pruefe('N7 Ganz fetter Absatz: Regel p bekommt font-weight (ist: ' + JSON.stringify(f1).slice(0, 60) + ')', typeof f1 === 'string' && /p \{[^}]*font-weight: ?700/.test(f1));
+  pruefe('N7 fett: Rückgängig = Original-Bytes', typeof f1 === 'string' && sha(undo(HF, f1)) === sha(HF));
+  var f2 = R.vorlageNeuDefinieren(af, qf(af, 'b'));
+  pruefe('N7 kursiv + unterstrichen zusammen', typeof f2 === 'string' && /font-style: ?italic/.test(f2) && /text-decoration: ?underline/.test(f2));
+  gleich('N7 nur ein Teil fett: bleibt abgelehnt (nichts Durchgehendes)', R.vorlageNeuDefinieren(af, qf(af, 'c')), { fehler: 'direkt' });
+  gleich('N7 ohne alles: bleibt abgelehnt', R.vorlageNeuDefinieren(af, qf(af, 'e')), { fehler: 'direkt' });
+  var f4 = R.vorlageNeuDefinieren(af, qf(af, 'd'));
+  pruefe('N7 style-Attribut und Zeichenformat zusammen; style-Attribut fällt weg', typeof f4 === 'string' && /color: ?red/.test(f4) && /font-weight: ?700/.test(f4) && f4.indexOf('<p id="d">') > 0);
+  pruefe('N7 Hinweistext nennt auch das Zeichenformat', /TEXTE\.direkt = '[^']*Zeichenformat/.test(lesen('35o-ho-band')));
 //@@ENDE@@
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);

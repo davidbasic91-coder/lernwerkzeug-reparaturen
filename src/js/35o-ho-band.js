@@ -1956,10 +1956,23 @@
     for (var i = 0; i < namen.length; i++) { var r = C.setze(b, nr, namen[i], werte[namen[i]]); if (istFehler(r)) return r; src = r; b = Q().analysiere(src); }
     return src;
   };
+  R.zeichenGanz = function (a, q) {   // CSS der Zeichenformate, die den ganzen Text des Elements umhüllen (nur Text mit Zeichen zählt)
+    var n = knoten(a, q), tl = n ? textliste(n, []).filter(function (t) { return /\S/.test(t.value); }) : [], o = {};
+    if (!tl.length) return o;
+    var CSS = { fett: ['font-weight', '700'], kursiv: ['font-style', 'italic'], unterstrichen: ['text-decoration', 'underline'], durchgestrichen: ['text-decoration', 'line-through'] };
+    Object.keys(CSS).forEach(function (k) {
+      var ganz = tl.every(function (t) { for (var p = t.parentNode; p && p !== n; p = p.parentNode) if (INLINE[k].indexOf(p.tagName) >= 0) return true; return false; });
+      if (!ganz) return; var c = CSS[k]; o[c[0]] = o[c[0]] ? o[c[0]] + ' ' + c[1] : c[1];
+    });
+    return o;
+  };
   R.vorlageNeuDefinieren = function (a, q) {   // direkte Formatierung (style) wird zur Vorlage; das style-Attribut fällt weg
-    var d = stilDekl(attr(knoten(a, q), 'style')); if (!Object.keys(d).length) return fehl('direkt');
+    var d = stilDekl(attr(knoten(a, q), 'style')), z = R.zeichenGanz(a, q);   // abc-C1 2b-7: auch Zeichenformat, das den ganzen Absatz deckt (<b>/<i>/<u>/<s> um den ganzen Text)
+    Object.keys(z).forEach(function (k) { if (d[k] == null) d[k] = z[k]; else if (k === 'text-decoration' && d[k].indexOf(z[k]) < 0) d[k] += ' ' + z[k]; });
+    if (!Object.keys(d).length) return fehl('direkt');
     var src = R.vorlageSetze(a, q, d); if (istFehler(src)) return src;
-    var b = Q().analysiere(src); return R.attrs(b, [q + (b.el.length - a.el.length)], 'style', null);
+    var b = Q().analysiere(src), q2 = q + (b.el.length - a.el.length);
+    return attr(knoten(b, q2), 'style') != null ? R.attrs(b, [q2], 'style', null) : src;
   };
   /* ---------- Block 5 (nacht-band): Textanpassung, Anker, Bausteine (Glossar, Literatur, Sprungkarten), Link am Objekt, Form, Video/Ton, Bild frei ---------- */
   var AUTOFIT = ['height', 'max-height', 'overflow'];
@@ -3508,7 +3521,7 @@
 
   /* ---------- Block 4 (nacht-band): Rahmen gestalten, Gestaltung kopieren/einfügen/entfernen, Objektformate, Umfluss Kontur, Ebene ausblenden, Formatvorlagen ---------- */
   TEXTE.wert = 'Ein Wert ist ungültig (keine ; { } < > " erlaubt; Deckkraft 0 bis 100; Ecken und Innenabstand als Längen wie 2mm oder 4px).';
-  TEXTE.direkt = 'Der Absatz hat keine direkte Formatierung (style); es gibt nichts zu übernehmen.';
+  TEXTE.direkt = 'Der Absatz hat weder eine direkte Formatierung (style) noch ein Zeichenformat (fett, kursiv, unterstrichen, durchgestrichen), das den ganzen Text deckt; es gibt nichts zu übernehmen.';
   var GEST_FELDER = [['background-color', 'Füllung (z. B. #f3ece4; leer = wie in der Datei)'], ['border', 'Kontur (z. B. 1px solid #8a6a4a; «keine»)'], ['border-radius', 'Ecken (z. B. 3mm)'],
     ['opacity', 'Deckkraft in % (leer = 100)'], ['padding', 'Innenabstand (z. B. 4mm oder 2mm 4mm)'], ['box-shadow', 'Schatten («ja» = leichter Schatten, oder CSS-Wert)']];
   function gestFelder(werte) { return GEST_FELDER.map(function (x) { var v = werte[x[0]]; if (x[0] === 'opacity' && v != null) v = String(Math.round(parseFloat(v) * 100)); return { name: x[0], label: x[1], wert: v == null ? '' : v }; }); }
