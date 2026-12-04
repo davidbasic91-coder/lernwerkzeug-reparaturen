@@ -74,7 +74,7 @@ function bauen(opt) {
       return { stdout: '', stderr: 'rauschen', code: 0 };
     }
     var pf = t.filter(function (x) { return x.indexOf('--print-to-pdf=') === 0; })[0];
-    if (pf && !opt.keinPdf) map[pf.slice(15)] = Buffer.from(/m\.pdf$/.test(pf) && opt.markerPdf ? await opt.markerPdf() : await pdfBauen(opt.pdfSeiten || 2));   // nacht-par-j: Marker-PDF
+    if (pf && !opt.keinPdf) map[pf.slice(15)] = Buffer.from(/-m\.pdf$/.test(pf) && opt.markerPdf ? await opt.markerPdf() : await pdfBauen(opt.pdfSeiten || 2));   // nacht-par-j: Marker-PDF
     return { stdout: '', stderr: 'CVDisplayLink', code: opt.keinPdf ? 1 : 0 };
   };
   var D = { fs: fsA, os: { homedir: function () { return Promise.resolve('/Users/x'); } }, childProcess: { exec: exec } };

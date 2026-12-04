@@ -29,7 +29,7 @@
   var FLAGS_DRUCK = ['--no-pdf-header-footer'];
   var TEXT_KEINE_APP = 'PDF mit Feldern gibt es in der installierten App.';
   // nur Dateien, die dieses Modul selbst anlegt, werden gelöscht (Name wird vor jedem rm geprüft)
-  var MY_NAME = /^(\.[^\/]+\.lw-druck\.html|chrome-profil-[a-z0-9]+|lw-druck-[a-z0-9]+\.(pdf|txt))$/;
+  var MY_NAME = /^(\.[^\/]+\.lw-druck\.html|chrome-profil-[a-z0-9]+|lw-druck-[a-z0-9]+(-m)?\.(pdf|txt))$/;   // nacht/gesamt (Leitung): auch das Marker-PDF «-m»
 
   function fehler(code, text, extra) { var e = new Error(text); e.code = code; if (extra) for (var k in extra) e[k] = extra[k]; return e; }
   function roh() { var a = LW.app; var d = a && a.da && a.da() && a.roh ? a.roh() : null; return d && d.fs && d.childProcess && d.childProcess.exec ? d : null; }
@@ -493,7 +493,7 @@
         if (!li || li.fehler || !li.marker) { meldungen.push('Die Eingabestellen liessen sich nicht lesen. Das PDF entsteht ohne Felder.'); return null; }
         if (!li.felder.length) { meldungen.push('Im Dossier wurden keine Felder gefunden. Das PDF entsteht ohne Felder.'); return null; }
         melde('Felder im Druck messen …');
-        var pdfM = temp + '/lw-druck-' + id + 'm.pdf'; aufraeumen.push(pdfM);
+        var pdfM = temp + '/lw-druck-' + id + '-m.pdf'; aufraeumen.push(pdfM);   // nacht/gesamt (Leitung): «-m», damit der Name nie mit dem Druck-PDF verwechselt wird (id endet zufällig auf m)
         await d.fs.writeFile(arbeit, bytesMitBom(a4Vorgabe(einspritzen(text, mk, markierskriptMit(mk, true)))));
         await chromeLauf(d, chrome, temp, { flags: FLAGS_DRUCK.concat(['--print-to-pdf=' + pdfM]), url: url }, null);
         var bm;
