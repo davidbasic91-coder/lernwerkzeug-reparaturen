@@ -1897,10 +1897,14 @@
       a = O().analyse();
       if (!zq) return schreibe(titel, { fehler: 'keine' });
       var p = K() && K().pruefeHtml ? K().pruefeHtml(html) : { ok: true };
-      if (p && p.ok === false) { toast(p.fehler || 'Dieses HTML geht nicht.'); return false; }
-      var r = K().setze(a, zq, mitMarke(html), wo || 'nach');
-      if (r.fehler) return schreibe(titel, r);
-      return O().aendere(titel, r.src, { waehle: r.stelle, umbruch: true });
+      if (p && p.ok === false && !p.nurAktiv) { toast(p.fehler || 'Dieses HTML geht nicht.'); return false; }
+      return (p && p.nurAktiv ? K().freigabe(p) : Promise.resolve(true)).then(function (ja) {   // Nr. 56 (Weg A): Rückfrage statt Ablehnung; Abbrechen fügt nichts ein
+        if (!ja) return false;
+        a = O().analyse();
+        var r = K().setze(a, zq, mitMarke(html), wo || 'nach');
+        if (r.fehler) return schreibe(titel, r);
+        return O().aendere(titel, r.src, { waehle: r.stelle, umbruch: true });
+      });
     });
   }
   B.einsetzen = einsetzen;

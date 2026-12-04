@@ -368,10 +368,15 @@
     if (!stelle) { toast('Die Datei hat keinen Ort zum Einfügen (kein <body>).'); return false; }
     var a = O().analyse();
     var p = LW.hoEinfuegen && LW.hoEinfuegen.pruefeHtml ? LW.hoEinfuegen.pruefeHtml(html) : { ok: true };
-    if (p && p.ok === false) { toast((p.fehler && p.fehler[0]) || 'Dieses HTML geht nicht.'); return false; }
-    var src = Q().fuegeEin(a, stelle.q, B.mitMarke(html), stelle.wo); if (R.istFehler(src)) return schreibe(titel, src);
-    if (css) { src = R.stilBlockMit(Q().analysiere(src), css.art, css.text); if (R.istFehler(src)) return schreibe(titel, src); }
-    return O().aendere(titel, src, { umbruch: true });
+    if (p && p.ok === false && !p.nurAktiv) { toast((p.fehler && p.fehler[0]) || 'Dieses HTML geht nicht.'); return false; }
+    function los() {
+      a = O().analyse();
+      var src = Q().fuegeEin(a, stelle.q, B.mitMarke(html), stelle.wo); if (R.istFehler(src)) return schreibe(titel, src);
+      if (css) { src = R.stilBlockMit(Q().analysiere(src), css.art, css.text); if (R.istFehler(src)) return schreibe(titel, src); }
+      return O().aendere(titel, src, { umbruch: true });
+    }
+    if (p && p.nurAktiv) return LW.hoEinfuegen.freigabe(p).then(function (ja) { return ja ? los() : false; });   // Nr. 56 (Weg A)
+    return los();
   }
   D.docxHtml = function (bytes) {
     return LW.ladeSkript('lib/mammoth.browser.min.js').then(function () {

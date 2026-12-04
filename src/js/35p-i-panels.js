@@ -107,10 +107,10 @@
     }
     if (m.typ === 'html') {
       var t = m.daten;
-      var bm = /<body[^>]*>([\s\S]*?)(?:<\/body>|$)/i.exec(t); if (bm) t = bm[1].replace(/<script[\s\S]*?<\/script>/gi, '');   // ganze Seite: nur der Inhalt von body, ohne Skripte
+      var bm = /<body[^>]*>([\s\S]*?)(?:<\/body>|$)/i.exec(t); if (bm) t = bm[1];   // ganze Seite: der Inhalt von body; Skripte bleiben (Nr. 56, Weg A: nie still entfernen)
       var p = K().pruefeHtml(t);
-      if (p && p.ok === false) return { fehler: (p.fehler && p.fehler[0]) || 'Dieses HTML geht nicht.' };
-      return { titel: 'HTML einfügen (hineingezogen)', html: t.trim() };
+      if (p && p.ok === false && !p.nurAktiv) return { fehler: (p.fehler && p.fehler[0]) || 'Dieses HTML geht nicht.' };
+      return { titel: 'HTML einfügen (hineingezogen)', html: t.trim(), pruefung: p && p.nurAktiv ? p : null };
     }
     var ab = String(m.daten).replace(/\r\n?/g, '\n').split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
     if (!ab.length) return { fehler: 'Die Textdatei ist leer.' };
@@ -128,9 +128,14 @@
     var r = P.ablageHtml(a, q, m);
     if (r.fehler) { ui.toast(r.fehler, 'hinweis'); return; }
     if (!q) { ui.toast('Zuerst ein Element anklicken: dort wird eingefügt.', 'hinweis'); return; }
-    var s2 = K().setze(a, q, B.mitMarke ? B.mitMarke(r.html) : r.html, wo);
-    if (s2.fehler) { B.schreibe(r.titel, s2); return; }
-    O().aendere(r.titel, s2.src, { waehle: s2.stelle, umbruch: true });
+    function los() {
+      var a2 = O().analyse();
+      var s2 = K().setze(a2, q, B.mitMarke ? B.mitMarke(r.html) : r.html, wo);
+      if (s2.fehler) { B.schreibe(r.titel, s2); return false; }
+      return O().aendere(r.titel, s2.src, { waehle: s2.stelle, umbruch: true });
+    }
+    if (r.pruefung) return K().freigabe(r.pruefung).then(function (ja) { return ja ? los() : false; });   // Nr. 56 (Weg A): Rückfrage; Abbrechen fügt nichts ein
+    return los();
   });
 
   /* ---------- 5. Bereiche rechts ---------- */

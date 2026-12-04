@@ -68,8 +68,11 @@
   };
 
   /* HTML aus der Zwischenablage: muss ohne Fehler als Ausschnitt lesbar sein; nichts Ausführbares */
+  /* nacht/ablehnungen, Nr. 56 (David, Weg A): Ausführbares (script, iframe, object, embed, frame, base, meta, link, on*-Attribute, javascript:, data:text/html)
+     ist kein Fehler mehr, sondern eine Warnung: { ok:false, nurAktiv:true, aktiv:[…] }. Wer einfügt, fragt mit K.freigabe() «trotzdem einfügen?»;
+     Ja fügt alles unverändert ein, Abbrechen fügt nichts ein. Es wird nie still etwas entfernt. */
   K.pruefeHtml = function (text) {
-    var fehler = [], f;
+    var fehler = [], aktiv = [], f;
     text = String(text || '');
     if (!text.trim()) return { ok: false, fehler: ['Der Text ist leer.'] };
     try { f = window.parse5.parseFragment(text, { sourceCodeLocationInfo: true }); }
@@ -92,18 +95,29 @@
       ((n.content && n.content.childNodes) || n.childNodes || []).forEach(function (k) {
         if (!k.tagName) return;
         elemente++;
-        if (/^(script|iframe|object|embed|frame|frameset|base|meta|link)$/.test(k.tagName)) fehler.push('«<' + k.tagName + '>» wird hier nicht eingefügt.');
+        if (/^(script|iframe|object|embed|frame|frameset|base|meta|link)$/.test(k.tagName)) aktiv.push('«<' + k.tagName + '>»');
         (k.attrs || []).forEach(function (x) {
-          if (/^on/i.test(x.name)) fehler.push('Das Attribut «' + x.name + '» (Skript) wird hier nicht eingefügt.');
+          if (/^on/i.test(x.name)) aktiv.push('das Attribut «' + x.name + '» (Skript)');
           var wert = String(x.value).replace(/[\u0000-\u001f\ufffd]/g, '').replace(/^\s+/, '');   // parse5 hat Entitäten schon aufgelöst; Tab/LF/CR/Steuerzeichen ignoriert der Browser im Schema
-          if (/^(javascript|vbscript):/i.test(wert)) fehler.push('Ein Link mit «' + wert.split(':')[0].toLowerCase() + ':» wird hier nicht eingefügt.');
-          else if (/^data:\s*text\/html/i.test(wert)) fehler.push('Ein Wert mit «data:text/html» wird hier nicht eingefügt.');
+          if (/^(javascript|vbscript):/i.test(wert)) aktiv.push('ein Link mit «' + wert.split(':')[0].toLowerCase() + ':»');
+          else if (/^data:\s*text\/html/i.test(wert)) aktiv.push('ein Wert mit «data:text/html»');
         });
         lauf(k);
       });
     })(f);
     if (!elemente) fehler.push('Der Text enthält kein Element.');
-    return { ok: !fehler.length, fehler: fehler };
+    aktiv = aktiv.filter(function (v, i) { return aktiv.indexOf(v) === i; });
+    if (fehler.length || !aktiv.length) return { ok: !fehler.length, fehler: fehler, aktiv: aktiv };
+    return { ok: false, nurAktiv: true, aktiv: aktiv, fehler: ['Enthält ' + aktiv.join(', ') + '.'] };
+  };
+  K.FRAGE = 'Enthält Skript/iframe, trotzdem einfügen?';
+  /* Promise<true|false>: true = einfügen. Mit echten Fehlern (HTML-Fehler, leer) false; nur Ausführbares → Rückfrage. */
+  K.freigabe = function (p) {
+    if (!p || p.ok !== false) return Promise.resolve(true);
+    if (!p.nurAktiv) return Promise.resolve(false);
+    var fr = LW.ui && LW.ui.frage;
+    if (!fr) return Promise.resolve(false);
+    return Promise.resolve(fr(K.FRAGE, 'Der Ausschnitt enthält ' + p.aktiv.join(', ') + '. Das wird unverändert eingefügt und kann in der Datei ausgeführt werden. «Abbrechen» fügt nichts ein.', 'Trotzdem einfügen', 'sperre')).then(function (ja) { return ja === true; });
   };
 
   var AUSWAHL = { select: { option: 1, optgroup: 1 }, optgroup: { option: 1 } };
@@ -156,9 +170,10 @@
     ui.dialog({ titel: 'HTML einfügen', breite: 560, inhalt: el('div', { class: 'lw-feldgruppe' }, [
       el('p', { text: 'Füge den HTML-Text hier ein (⌘V). Er wird geprüft und dann ' + ({ nach: 'nach dem', vor: 'vor dem', anfang: 'am Anfang im', ende: 'am Ende im' }[wo]) + ' gewählten Element eingefügt.' }), feld, meldung]),
       knoepfe: [{ text: 'Abbrechen', art: 'ghost' }, { text: 'Prüfen und einfügen', art: 'haupt', aktion: function () {
-        var p = K.pruefeHtml(feld.value);
-        if (!p.ok) { meldung.textContent = p.fehler.join(' '); return false; }
-        einfuegen('html', wo, '', { html: feld.value });
+        var p = K.pruefeHtml(feld.value), html = feld.value;
+        if (!p.ok && !p.nurAktiv) { meldung.textContent = p.fehler.join(' '); return false; }
+        if (p.nurAktiv) return K.freigabe(p).then(function (ja) { if (ja) einfuegen('html', wo, '', { html: html }); return ja ? true : false; });   // Nr. 56: Rückfrage; Abbrechen fügt nichts ein
+        einfuegen('html', wo, '', { html: html });
         return true;
       } }] });
     setTimeout(function () { feld.focus(); }, 50);
