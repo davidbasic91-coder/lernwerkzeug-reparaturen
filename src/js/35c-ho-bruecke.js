@@ -728,6 +728,7 @@
     function kopieWaehlen(liste, w, m) {
       var soll = Array.isArray(m.texte) ? m.texte : null, t, l;
       if (!soll || !soll.length) return null;
+      liste = Array.prototype.slice.call(liste);   // alle() gibt eine NodeList
       if (!liste.every(function (n) { var v = werte(n); return v.length === soll.length && v.every(function (x, i) { return x === soll[i]; }); })) return null;
       t = klickKnoten(w);
       l = t ? liste.filter(function (n) { return n.contains(t); }) : liste.filter(function (n) { return n === gewaehlt; });

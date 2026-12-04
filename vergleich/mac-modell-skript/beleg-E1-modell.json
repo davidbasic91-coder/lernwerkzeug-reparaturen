@@ -1,0 +1,311 @@
+{
+ "datei": "../testdateien/modell.html",
+ "shaOriginal": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+ "start": "2026-12-04T14:14:55.477Z",
+ "tests": {
+  "B1 Download A: sha ≠ Original, Unterschied genau «Zeit» -> «Dauer» an der erwarteten Stelle": {
+   "ok": true,
+   "info": {
+    "u": {
+     "ab": 61452,
+     "alt": "Zeit",
+     "neu": "Dauer",
+     "umfeld": "le class=\"tab t10\"><thead><tr><th><p><b>Dauer und Phase</b></p></th><th><p><b>In"
+    },
+    "zeile": 324,
+    "zt": "<div class=\"blk table\"><table class=\"tab t10\"><thead><tr><th><p><b>Zeit und Phase</b></p></th><th><p><b>Inhalt und Feinziel</b></p></th><th><p><b>Lehrperson</b></p></th><th><p><b>Teilnehmende</b></p><"
+   }
+  },
+  "B2 Rückgängig (Knopf): Download B sha = Original": {
+   "ok": true,
+   "info": {
+    "rueckgaengig": {
+     "klicks": 1,
+     "knopfGesperrt": false,
+     "quelleGleichZiel": true
+    },
+    "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18"
+   }
+  },
+  "B3 Wiederholen (Knopf): Download C sha = Download A": {
+   "ok": true,
+   "info": {
+    "wiederholen": {
+     "klicks": 1,
+     "knopfGesperrt": false,
+     "quelleGleichZiel": true
+    },
+    "sha": "8c13e997cd0a198ca07075fa8103f1e77dee10c39770073e723c74e0aed07bc7"
+   }
+  },
+  "B4 neu geöffnet: «Dauer und Phase» sichtbar, Quelle = Download A": {
+   "ok": true,
+   "info": {
+    "sichtbar": 4
+   }
+  }
+ },
+ "beleg": {
+  "doppelklick": {
+   "ok": true,
+   "ce": "Zeit und Phase",
+   "toasts": []
+  },
+  "markiert": "Zeit",
+  "toastsNachEsc": [],
+  "quelleGeaendert": true,
+  "ansichtNachEsc": [
+   "Kriterium",
+   "Wortlaut",
+   "Nachzuweisende Indikatoren und Standards",
+   "In dieser Planung",
+   "Befund zur Seminargruppe",
+   "Methodisch-didaktische Konsequenz in der Modelllektion",
+   "Teilmerkmal nach Meyer (2024)",
+   "Didaktischer Kern und Handlungsform",
+   "Befunde",
+   "Was wird behandelt?",
+   "Was entfällt (begründet)?",
+   "Was wird behandelt?",
+   "Was entfällt (begründet)?",
+   "Feinziel",
+   "Formulierung",
+   "Feinziel",
+   "Erarbeitung",
+   "Anwendung",
+   "Überprüfung und Indikator",
+   "Handlungsalternative",
+   "Feinziel",
+   "Erwartete Antworten",
+   "Schritt",
+   "Rechnung",
+   "Ergebnis",
+   "Phase",
+   "Dauer",
+   "Anteil an 36 Min.",
+   "Richtwert",
+   "Funktion und didaktische Leitidee",
+   "Dauer und Phase",
+   "Inhalt und Feinziel",
+   "Lehrperson",
+   "Teilnehmende",
+   "Sozialform",
+   "Medien",
+   "Merkmal 9 und EHB-Kriterien",
+   "Dauer und Phase",
+   "Inhalt und Feinziel",
+   "Lehrperson"
+  ],
+  "downloadA": {
+   "datei": "../r2/E1-modell/dl/A-geaendert/modell.html",
+   "sha": "8c13e997cd0a198ca07075fa8103f1e77dee10c39770073e723c74e0aed07bc7",
+   "ungleichOriginal": true,
+   "unterschied": {
+    "ab": 61452,
+    "alt": "Zeit",
+    "neu": "Dauer",
+    "umfeld": "le class=\"tab t10\"><thead><tr><th><p><b>Dauer und Phase</b></p></th><th><p><b>In"
+   },
+   "zeile": 324,
+   "zeileText": "<div class=\"blk table\"><table class=\"tab t10\"><thead><tr><th><p><b>Zeit und Phase</b></p></th><th><p><b>Inhalt und Feinziel</b></p></th><th><p><b>Lehrperson</b></p></th><th><p><b>Teilnehmende</b></p></th><th><p><b>Sozialform</b></p></th><th><p><b>Medien</b></p></th><th><p><b>Merkmal 9 und EHB-Kriter"
+  },
+  "rueckgaengig": {
+   "klicks": 1,
+   "knopfGesperrt": false,
+   "quelleGleichZiel": true
+  },
+  "downloadB": {
+   "datei": "../r2/E1-modell/dl/B-rueckgaengig/modell.html",
+   "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+   "gleichOriginal": true
+  },
+  "wiederholen": {
+   "klicks": 1,
+   "knopfGesperrt": false,
+   "quelleGleichZiel": true
+  },
+  "downloadC": {
+   "datei": "../r2/E1-modell/dl/C-wiederholt/modell.html",
+   "sha": "8c13e997cd0a198ca07075fa8103f1e77dee10c39770073e723c74e0aed07bc7",
+   "gleichA": true
+  },
+  "bibliothek": [
+   "Modelllektion Transparente Leistungserwartungen"
+  ],
+  "wiederGeoeffnet": true,
+  "sichtbar": 4,
+  "quelleNachOeffnenGleichA": true
+ },
+ "fall": {
+  "name": "E1",
+  "sel": "thead th b",
+  "text": "Zeit und Phase",
+  "n": 1,
+  "tippe": "Dauer",
+  "alt": "Zeit",
+  "neu": "Dauer",
+  "umfeld": "<th><p><b>Zeit und Phase",
+  "danach": {
+   "sel": "thead th b",
+   "text": "Dauer und Phase"
+  }
+ },
+ "downloadWeg": {
+  "A-geaendert": "LW.letzterDownload (Chrome-Download abgebrochen)",
+  "B-rueckgaengig": "LW.letzterDownload (Chrome-Download abgebrochen)",
+  "C-wiederholt": "LW.letzterDownload (Chrome-Download abgebrochen)"
+ },
+ "ende": "2026-12-04T14:16:00.548Z",
+ "downloadEreignisse": [
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9843/8792e1fd-f5b9-4179-bf59-b6c607923ea0",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9843/62c30e98-f8e5-4dee-87d8-5eee29d6fe62",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9843/5840df25-4c2f-413a-9835-3d08f49413d5",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ]
+ ],
+ "konsolenFehler": 0,
+ "konsolenFehlerText": [],
+ "fehlerZahl": 0
+}

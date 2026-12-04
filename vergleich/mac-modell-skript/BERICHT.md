@@ -123,3 +123,9 @@ Gleicher Ablauf wie D (Doppelklick, tippen, Esc, Download A/B/C, Neuöffnen). De
 | F1 band-t «Arbeitsauftrag» (Text steht 10-mal in der Datei) → «Werkblatt» | `kap.dataset.title` | Z. 326 `data-title` von Kapitel 6 | ja | sichtbar (2) |
 Download-Weg wie 7.3 (LW.letzterDownload). B1b in C1 (Fusszeile «Kapitel 1») zählte 0 vor und 0 nach, ist also kein Beleg; dass nichts anderes geändert wurde, zeigt der einzelne Unterschiedsbereich in B1.
 Gemessen sind je ein Fall; die übrigen ~100 C-Stellen gehen denselben Weg (gleiche Skriptzeilen 389/392/495/496) [vermutet; Nachmessung 7.6].
+
+### 7.5 Klasse E (Kopf geklonter Tabellen) [gemessen, beleg-E1-modell.json]
+Erster Lauf: stumm. Ursache [gemessen, Konsole]: `kopieWaehlen` (35c) rief `every` auf der NodeList von `alle()` auf → Ausnahme, keine Meldung. Behoben (NodeList in Array). Zweiter Lauf, Tabelle 10, zweite Kopie von «Zeit und Phase» → «Dauer»:
+- B1: einziger Unterschied Z. 324 `<thead>…<b>Zeit und Phase` → «Dauer und Phase» (die Quelle, die das Skript klont).
+- B2 Rückgängig sha = SHA256SUMS; B3 Wiederholen = A; B4 neu geöffnet: «Dauer und Phase» in allen 4 Kopien sichtbar.
+Bedingung im Code: Quelle wird nur geändert, wenn alle Kopien mit derselben q denselben Text haben wie die Quelle; sonst bleibt die Meldung «Kopie».

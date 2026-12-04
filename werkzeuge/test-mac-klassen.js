@@ -24,6 +24,7 @@ let fehler=0;const pruefe=(name,ok,info)=>{erg.tests[name]={ok:!!ok,info};if(!ok
  try{
   if(W.setupFehler)throw new Error(W.setupFehler);
   await W.evalJs(`(()=>{window.__tl=[];const t0=LW.ui.toast;LW.ui.toast=function(t){window.__tl.push({z:Date.now(),t:String(t)});return t0.apply(this,arguments)};URL.revokeObjectURL=function(){};return true})()`);
+  await W.evalJs(`(()=>{window.__bl=[];const O=LW.hoOriginal,b0=O.bearbeite;O.bearbeite=function(q,gs,erz,ek){window.__bl.push({z:Date.now(),q:q,erz:erz,ek:ek});return b0.apply(this,arguments)};return true})()`);
   const quelle=()=>W.evalJs('LW.hoOriginal.quelle()');const q0=await quelle();
   const fr=await W.rf();
   // Lage eines Textknotens: Selektor des Elternelements + genauer Text; Treffer im n-ten Vorkommen
@@ -53,7 +54,8 @@ let fehler=0;const pruefe=(name,ok,info)=>{erg.tests[name]={ok:!!ok,info};if(!ok
   const FALL=JSON.parse(process.env.FALL);erg.fall=FALL;
   const vorher=FALL.bleibt?await W.fev(`[...document.querySelectorAll(${JSON.stringify(FALL.bleibt.sel)})].filter(e=>e.textContent===${JSON.stringify(FALL.bleibt.text)}).length`):null;
   let rb=await doppel(FALL.sel,FALL.text,FALL.n||0);B.doppelklick=rb;
-  if(!rb.ok||rb.ce==null)throw new Error('Beleg: nicht bearbeitbar '+JSON.stringify(rb));
+  if(!rb.ok||rb.ce==null){try{B.diag=await W.fev(`(()=>{const l=[...document.querySelectorAll(${JSON.stringify(FALL.sel)})].filter(e=>[...e.childNodes].some(k=>k.nodeType===3&&k.data===${JSON.stringify(FALL.text)}));const e=l[${FALL.n||0}];if(!e)return null;const st=[];for(let x=e;x&&x.nodeType===1;x=x.parentElement){const a=[...x.attributes].filter(a=>/^data-lw-q/.test(a.name)).map(a=>a.name+'='+a.value);if(a.length)st.push(x.localName+' '+a.join(' '));}return {anzahl:l.length,stempel:st,auswahl:String(getSelection()),scrollY:scrollY}})()`);B.bl=await W.evalJs('JSON.stringify(window.__bl||null)');B.tl=await W.evalJs('JSON.stringify(window.__tl||null)');}catch(x){B.diagFehler=String(x)}
+    throw new Error('Beleg: nicht bearbeitbar '+JSON.stringify(rb));}
   B.markiert=await W.fev('String(getSelection())');
   await W.tippe(FALL.tippe);await sleep(400);const zE=Date.now();await esc();await sleep(1500);
   for(let i=0;i<120;i++){await sleep(500);if(!(await W.evalJs('!!(LW.hoOriginal&&LW.hoOriginal.probiert&&LW.hoOriginal.probiert())')))break;}
@@ -94,5 +96,5 @@ let fehler=0;const pruefe=(name,ok,info)=>{erg.tests[name]={ok:!!ok,info};if(!ok
   B.quelleNachOeffnenGleichA=Buffer.from(await quelle(),'utf8').equals(bA);
   pruefe('B4 neu geöffnet: «'+FALL.danach.text+'» sichtbar, Quelle = Download A',B.wiederGeoeffnet&&B.sichtbar>0&&B.quelleNachOeffnenGleichA,{sichtbar:B.sichtbar});
  }catch(x){erg.fehler=x.message.slice(0,500);fehler++;console.error('FEHLER',x.message);}
- finally{erg.ende=new Date().toISOString();try{erg.downloadEreignisse=W.ev.filter(e=>/^Browser.download/.test(e.method||'')).map(e=>[e.method,e.params.suggestedFilename,e.params.state,e.params.url&&e.params.url.slice(0,120),e.params.receivedBytes]).slice(-60);}catch(e){}erg.konsolenFehler=W.fehler().length;erg.fehlerZahl=fehler;save();try{await W.stop();}catch(e){}srv.kill();process.exit(fehler?1:0);}
+ finally{erg.ende=new Date().toISOString();try{erg.downloadEreignisse=W.ev.filter(e=>/^Browser.download/.test(e.method||'')).map(e=>[e.method,e.params.suggestedFilename,e.params.state,e.params.url&&e.params.url.slice(0,120),e.params.receivedBytes]).slice(-60);}catch(e){}erg.konsolenFehler=W.fehler().length;erg.konsolenFehlerText=W.fehler().slice(0,10);erg.fehlerZahl=fehler;save();try{await W.stop();}catch(e){}srv.kill();process.exit(fehler?1:0);}
 })();
