@@ -254,6 +254,7 @@
     if (la.length > 1 && hinweis.eltern) { var lk = la.filter(function (x) { return kontextPasst(x.lit.wert, x.off, hinweis.eltern); }); if (lk.length >= 1) la = lk; }   // nacht-artb: Treffer mit passendem Tag davor gehen vor (auch mehrere), bei einem ist es entschieden
     if (la.length > 1 && hinweis.nachbar) { var ln = la.filter(function (x) { return nachbarnPassen(x, hinweis.nachbar, a); }); if (ln.length === 1) la = ln; else if (ln.length > 1) lvor = ln; }   // nacht-artb: gleiche Nachbartexte
     if (la.length > 1 && Array.isArray(hinweis.umfeld) && hinweis.umfeld.length) { var lu = abstimmung(a, lvor || la, hinweis.umfeld, T); if (lu) la = [lu]; }   // nacht-artb: Umfeld entscheidet
+    if (la.length > 1) { var lg = la.filter(function (x) { return x.segs || x.lit.wert === T || /<[a-zA-Z\/!][^>]*>/.test(x.lit.wert); }); if (lg.length >= 1 && lg.length < la.length) la = lg; }   // nacht-ls107b: der Text füllt eine Zeichenkette ganz (ein Knopf «Sitzt»): solche gehen vor Sätzen, die das Wort nur enthalten
     /* nacht-artb: Text in einem Sprung-Link: der Ursprung ist im Ziel des Links, wenn der Wortlaut dort genau einmal steht (z. B. Inhaltsspur -> Titel) */
     var kZiel = null;
     if (Array.isArray(hinweis.ziel) && hinweis.ziel.length) {
@@ -263,15 +264,24 @@
     }
     /* b) der Wortlaut ist aus Literalen zusammengesetzt: Literale, die im Wortlaut genau einmal stehen */
     var teile = [], mehrfachTeil = 0;
-    if (!la.length) {
-      var gruppen = {};
-      lits.forEach(function (l) { if (!l.json && l.wert.trim().length >= MIN_TEIL && vorkommen(T, l.wert).length === 1) (gruppen[l.wert] = gruppen[l.wert] || []).push(l); });
+    function zerlege(mitJson) {   // nacht-ls107b: erst nur Skript-Zeichenketten; findet sich nichts, auch Werte aus den Daten (JSON) ab 6 Zeichen
+      var gruppen = {}, tl = [], mt = 0, kk;
+      lits.forEach(function (l) { if ((!l.json || (mitJson && l.wert.trim().length >= 6)) && l.wert.trim().length >= MIN_TEIL && vorkommen(T, l.wert).length === 1) (gruppen[l.wert] = gruppen[l.wert] || []).push(l); });
       Object.keys(gruppen).forEach(function (w) {
-        if (gruppen[w].length > 1) { mehrfachTeil = Math.max(mehrfachTeil, gruppen[w].length); return; }
-        var p = T.indexOf(w); teile.push({ s: p, e: p + w.length, lit: gruppen[w][0].i, off: 0, wert: w });
+        if (gruppen[w].length > 1 && Array.isArray(hinweis.umfeld) && hinweis.umfeld.length) { var pk = abstimmung(a, gruppen[w].map(function (l) { return { lit: l }; }), hinweis.umfeld, T); if (pk) gruppen[w] = [pk.lit]; }   // Umfeld entscheidet auch bei zusammengesetzten Texten
+        if (gruppen[w].length > 1) { mt = Math.max(mt, gruppen[w].length); return; }
+        var p = T.indexOf(w); tl.push({ s: p, e: p + w.length, lit: gruppen[w][0].i, off: 0, wert: w });
       });
-      teile.sort(function (x, y) { return x.s - y.s; });
-      for (k2 = teile.length - 1; k2 > 0; k2--) if (teile[k2].s < teile[k2 - 1].e) { teile.splice(k2, 1); teile.splice(k2 - 1, 1); k2--; }   // überlappend: nicht eindeutig, beide weg
+      tl.sort(function (x, y) { return x.s - y.s || y.e - x.e; });
+      for (kk = tl.length - 1; kk > 0; kk--) if (tl[kk].s < tl[kk - 1].e) {   // überlappend: liegt das eine ganz im anderen, gilt das längere; sonst nicht eindeutig, beide weg
+        if (tl[kk].e <= tl[kk - 1].e) tl.splice(kk, 1); else if (tl[kk].s === tl[kk - 1].s) tl.splice(kk - 1, 1); else { tl.splice(kk, 1); tl.splice(kk - 1, 1); kk--; }
+      }
+      return { teile: tl, mehrfach: mt };
+    }
+    if (!la.length) {
+      var z0 = zerlege(false);
+      if (!z0.teile.length) { var z1 = zerlege(true); if (z1.teile.length) z0 = z1; }
+      teile = z0.teile; mehrfachTeil = z0.mehrfach;
     }
     var kEin = k.length === 1 ? k[0] : null;
     /* nacht-artb: eine einzige Zeichenkette im Skript geht vor (vorher «mehrdeutig», wenn der Wortlaut auch einmal im Körper stand). Ist die Wahl falsch,
@@ -285,6 +295,7 @@
     if (!la.length && !k.length) {   // nacht-skriptfett: Text aus den Daten der Datei (JSON): genau eine Zeichenkette dort
       var jh = [];
       lits.forEach(function (l) { if (l.json) trefferIn(l, T).forEach(function (h) { jh.push(h); }); });
+      if (jh.length > 1) { var jg = jh.filter(function (x) { return x.segs || x.lit.wert === T || /<[a-zA-Z\/!][^>]*>/.test(x.lit.wert); }); if (jg.length >= 1 && jg.length < jh.length) jh = jg; }   // nacht-ls107b: ganze Zeichenkette geht vor Teiltreffern
       if (jh.length > 1 && hinweis.nachbar) { var jn = jh.filter(function (x) { return nachbarnPassen(x, hinweis.nachbar, a); }); if (jn.length >= 1) jh = jn; }
       if (jh.length === 1) return { art: 'l', segs: jh[0].segs || [{ s: 0, e: T.length, lit: jh[0].lit.i, off: jh[0].off, wert: jh[0].lit.wert }], html: /<[a-zA-Z\/!][^>]*>/.test(jh[0].lit.wert), json: true };
       if (jh.length > 1) return { art: 'x', grund: 'mehrfach', anzahl: jh.length, satz: 'Dieser Text steht ' + mal(jh.length) + ' in den Daten der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts.' };

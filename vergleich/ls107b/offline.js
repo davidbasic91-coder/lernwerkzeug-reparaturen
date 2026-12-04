@@ -11,5 +11,5 @@ const j=require(process.argv[3]||'/tmp/claude-0/s/114070685768/scratchpad/ls107-
 const L=j.schritte.skriptText.liste;
 const E=LW.hoErzeugt;
 L.forEach((x,i)=>{const T=x.info.text;const nb={vor:i>0?L[i-1].info.text:null,nach:i+1<L.length?L[i+1].info.text:null};
- const c=E.klassifiziere(a,[T],{eltern:{tag:x.info.tag,cls:x.info.cls},nachbarn:[nb]})[0];
+ const c=E.klassifiziere(a,[T],{eltern:{tag:x.info.tag,cls:x.info.cls},nachbarn:[nb],umfeld:L.slice(Math.max(0,i-12),i+13).filter((_,k)=>k!==Math.min(i,12)).map(y=>y.info.text.replace(/\s+/g,' ').trim().slice(0,160)).filter(t=>t.length>=3)})[0];
  console.log(i,x.ergebnis.slice(0,4),(x.meldung||'').slice(0,20).padEnd(20),c.art,c.grund||'',c.anzahl||'',JSON.stringify(T.trim().slice(0,40)));});
