@@ -177,6 +177,32 @@ function rein(h) { S.laden(h); }
   pruefe('T12 dritte Beschriftung ebenfalls möglich', typeof cb3 === 'string' && cb3.indexOf('Tabelle 3') > 0);
   var HZ = S.LW.hoBand.restH, cbA = cb2;
   pruefe('T12 Tabellenverzeichnis nimmt caption und die weitere Beschriftung; Abbildungsverzeichnis nimmt sie nicht', !!cbA && HZ.verzeichnisZiele(cbA, 'tabellen').length === 2 && HZ.verzeichnisZiele(cbA, 'abbildungen').length === 0);
+
+  /* ===== C1 2a Nr. 88: Diagramm fasst so viel wie eine Tabelle (100 Zeilen, 12 Zahlenspalten, wie 30-tabellen.js), nicht nur 20 × 6 ===== */
+  var DG = (function () {   // 84-diagramme.js mit Attrappen laden: nur ordne() und ausGitter() zählen
+    function stub() { var f = function () { return stub(); }; return new Proxy(f, { get: function (t, k) { if (k === Symbol.toPrimitive) return function () { return ''; }; return stub(); }, apply: function () { return stub(); }, construct: function () { return stub(); }, set: function () { return true; } }); }
+    var base = { an: function () {}, funktionEcht: function () {}, ui: { el: function () { return {}; } }, editor: {}, grafik: stub(), material: null }, cx = { console: console }; cx.window = cx; cx.LW = new Proxy(base, { get: function (t, k) { return k in t ? t[k] : stub(); } }); vm.createContext(cx);
+    vm.runInContext(lesen('84-diagramme'), cx, { filename: '84-diagramme' }); return base.diagramme;
+  })();
+  var dkat = [], dw = []; for (var di = 0; di < 90; di++) { dkat.push('k' + di); dw.push(di); }
+  var dord = DG.ordne({ kategorien: dkat, reihen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (n) { return { name: 'r' + n, werte: dw }; }) });
+  gleich('D88 ordne behält 90 Zeilen und 11 Reihen (Grenze 100 × 12)', [dord.kategorien.length, dord.reihen.length], [90, 11]);
+  var dgross = DG.ordne({ kategorien: Array(130).fill('x'), reihen: Array(14).fill({ name: 'r', werte: [] }) });
+  gleich('D88 darüber wird weiter begrenzt (100 × 12), nicht endlos', [dgross.kategorien.length, dgross.reihen.length], [100, 12]);
+
+  /* Nr. 88, Schaubild: 24 statt 12 Elemente, sechs statt drei Ebenen; Zeichnung bleibt endlich (keine NaN), zu dichte Arten melden einen Hinweis */
+  var SB = (function () {
+    function stub() { var f = function () { return stub(); }; return new Proxy(f, { get: function (t, k) { if (k === Symbol.toPrimitive) return function () { return '#000000'; }; return stub(); }, apply: function () { return '#000000'; }, construct: function () { return stub(); }, set: function () { return true; } }); }
+    var g2 = { font: '10px x', measureText: function (t) { var m = /([\d.]+)px/.exec(this.font); return { width: String(t).length * 0.55 * (m ? parseFloat(m[1]) : 10) }; } };
+    var base = { an: function () {}, funktionEcht: function () {}, ui: { el: function () { return {}; } }, editor: {}, grafik: stub(), material: null, farbe: function () { return '#336699'; } }, cx = { console: console, document: { createElement: function () { return { getContext: function () { return g2; } }; } } }; cx.window = cx; cx.LW = new Proxy(base, { get: function (t, k) { return k in t ? t[k] : stub(); } }); vm.createContext(cx);
+    vm.runInContext(lesen('65-schaubild'), cx, { filename: '65-schaubild' }); return base.schaubild;
+  })();
+  function sbZeilen(n, tief) { var z = []; for (var i = 0; i < n; i++) z.push((tief ? '  '.repeat(Math.min(i, tief)) : '') + 'Element ' + i); return z; }
+  var sbAlle = ['liste', 'ablauf', 'kreislauf', 'pyramide', 'zeitstrahl', 'trichter', 'stufen', 'strahlen'].map(function (art) { var d = SB.ordne({ art: art, zeilen: sbZeilen(24) }), p = SB.plane(d, { art: 'dokument' }, 170), nan = 0; JSON.stringify(p.shapes, function (k, v) { if (typeof v === 'number' && !isFinite(v)) nan++; return v; }); return d.zeilen.length === 24 && SB.mangel(d) === '' && nan === 0 && p.H > 0; });
+  pruefe('SB88 alle acht Arten fassen 24 Elemente, ohne Mangel und ohne NaN in der Zeichnung', sbAlle.every(Boolean));
+  gleich('SB88 darüber: Mangel «höchstens 24 Elemente»', /höchstens 24 Elemente/.test(SB.mangel({ art: 'liste', zeilen: sbZeilen(30), v: 1 })), true);
+  var dAuf = SB.ordne({ art: 'aufbau', zeilen: sbZeilen(6, 5) }), dAuf7 = SB.ordne({ art: 'aufbau', zeilen: sbZeilen(7, 6) });
+  gleich('SB88 Aufbau mit sechs Ebenen geht, mit sieben nicht (wahrer Grund im Satz)', [SB.mangel(dAuf), /höchstens sechs Ebenen/.test(SB.mangel(dAuf7))], ['', true]);
 //@@ENDE@@
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);

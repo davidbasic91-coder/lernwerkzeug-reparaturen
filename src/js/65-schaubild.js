@@ -11,7 +11,7 @@
   'use strict';
   var LW = window.LW, E = LW.editor, ui = LW.ui, el = ui.el;
   var G = null;
-  var MAX = 12, MIN_B = 40, MAX_B = 300, LH = 1.25;
+  var MAX = 24, MIN_B = 40, MAX_B = 300, LH = 1.25;
   var ARTEN = [
     { id: 'liste', name: 'Liste', wort: 'Liste', tipp: 'Eine Zeile ist ein Kasten. Unter «Anordnung» wählst du untereinander oder nebeneinander.', beispiel: 'Erster Punkt\nZweiter Punkt\nDritter Punkt',
       icon: '<rect x="6" y="3" width="28" height="6" rx="1.5"/><rect x="6" y="11" width="28" height="6" rx="1.5"/><rect x="6" y="19" width="28" height="6" rx="1.5"/>' },
@@ -21,7 +21,7 @@
       icon: '<rect x="15" y="1.500" width="10" height="6" rx="1.500"/><rect x="26" y="11" width="10" height="6" rx="1.500"/><rect x="15" y="20.500" width="10" height="6" rx="1.500"/><rect x="4" y="11" width="10" height="6" rx="1.500"/>' },
     { id: 'pyramide', name: 'Pyramide', wort: 'Pyramide', tipp: 'Die erste Zeile ist die Spitze oben, die letzte die Basis unten.', beispiel: 'Spitze\nMitte\nBasis',
       icon: '<path d="M20 3l5 7h-10z"/><path d="M14 12h12l5 7H9z"/><path d="M8 21h24l4 6H4z"/>' },
-    { id: 'aufbau', name: 'Aufbau', wort: 'Aufbau', tipp: 'Zwei Leerzeichen am Zeilenanfang (oder ein Tabulator) rücken eine Ebene ein. Es gibt bis zu drei Ebenen.', beispiel: 'Leitung\n  Gruppe A\n    Kind 1\n    Kind 2\n  Gruppe B',
+    { id: 'aufbau', name: 'Aufbau', wort: 'Aufbau', tipp: 'Zwei Leerzeichen am Zeilenanfang (oder ein Tabulator) rücken eine Ebene ein. Es gibt bis zu sechs Ebenen.', beispiel: 'Leitung\n  Gruppe A\n    Kind 1\n    Kind 2\n  Gruppe B',
       icon: '<rect x="14" y="2" width="12" height="6" rx="1.500"/><rect x="3" y="19" width="12" height="6" rx="1.500"/><rect x="25" y="19" width="12" height="6" rx="1.500"/><path d="M20 8v5M9 19v-6h22v6"/>' },
     { id: 'gegenueberstellung', name: 'Gegenüberstellung', wort: 'Gegenüberstellung', tipp: 'Zwei Titel ohne Einrückung, darunter die Punkte, mit zwei Leerzeichen eingerückt.', beispiel: 'Vorteile\n  schnell\n  günstig\nNachteile\n  laut\n  teuer',
       icon: '<rect x="3" y="3" width="15" height="5" rx="1"/><rect x="22" y="3" width="15" height="5" rx="1"/><rect x="3" y="10" width="15" height="15" rx="1"/><rect x="22" y="10" width="15" height="15" rx="1"/>' },
@@ -63,7 +63,7 @@
       if (i === 0 && e > 0) fehler = 'Die erste Zeile darf nicht eingerückt sein.';
       var vorher = knoten.length ? knoten[knoten.length - 1].ebene : -1;
       if (e > vorher + 1) e = vorher + 1;
-      if (e > 2) { if (!fehler) fehler = 'Ein Aufbau hat höchstens drei Ebenen. Zeile ' + (i + 1) + ' ist zu tief eingerückt.'; e = 2; }
+      if (e > 5) { if (!fehler) fehler = 'Ein Aufbau hat höchstens sechs Ebenen. Zeile ' + (i + 1) + ' ist zu tief eingerückt.'; e = 5; }
       var k = { text: z.trim(), ebene: e, kinder: [], nr: i };
       while (stack.length > e) stack.pop();
       k.eltern = stack.length ? stack[stack.length - 1] : null;

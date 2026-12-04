@@ -41,7 +41,7 @@
   /* Farbe je Reihe: Rolle aus dem Design des Dokuments (wird beim Zeichnen mit LW.farbe aufgelöst) oder leer = automatisch */
   var FARBWAHL = [['', 'Farbe: automatisch'], ['@akzent', 'Akzent'], ['@flaeche', 'Fläche'], ['@linie', 'Linie'], ['@text', 'Text'], ['@ueberschrift', 'Überschrift']];
   function farbeOk(f) { return typeof f === 'string' && (/^#[0-9a-fA-F]{6}$/.test(f) || /^@(akzent|flaeche|linie|text|ueberschrift)$/.test(f)); }
-  var MAX_ZEILEN = 20, MAX_REIHEN = 6, V = 0.6;   // V = Höhe / Breite des Bildes
+  var MAX_ZEILEN = 100, MAX_REIHEN = 12, V = 0.6;   // abc-C1 Nr. 88: so viel wie eine Tabelle (30-tabellen.js: 100 Zeilen, 12 Spalten); Farben wiederholen sich (farbeVon: i % Länge). Vorher 20 × 6.   // V = Höhe / Breite des Bildes
   /* Farben: gut unterscheidbar, auch bei Rot-Grün-Schwäche (Reihenfolge nach Okabe und Ito, dazu das Kupferbraun des Werkzeugs).
      Später kann ein Farbdesign sie mit LW.diagramme.setzeFarben([...]) ersetzen. */
   var FARBEN = ['#0072B2', '#E69F00', '#009E73', '#8F3E2E', '#CC79A7', '#56B4E9', '#4C3826', '#F0E442'];
