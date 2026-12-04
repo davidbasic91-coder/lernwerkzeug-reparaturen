@@ -1,0 +1,14 @@
+0 Downloads-Ordner vorher 217
+A Datei sha ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c
+A geöffnet {"offen":true,"gleich":true}
+A Download ohne Änderung = Original {"datei":"9392759e-38cf-4c46-8ca0-687fb636da19","sha":"ca06257713545ab5","gleich":true}
+A Seiten im Rahmen {"zahl":6,"erste":{"x":0,"y":0,"b":1122.515625,"h":793.6875}}
+A Ebene vorher {"host":0,"raster":0,"grund":0,"hl":0,"hlZu":0,"linO":0,"linL":0,"em":0,"mk":0,"zeichen":{},"rasterGroesse":"","grundGroesse":"","hlPos":[]}
+S1 waagrechte Linie aus dem oberen Lineal (Ziel 60 mm) {"stand":{"rueck":1,"vor":0,"letzter":"Hilfslinie hinzufügen"},"marker":"y:59.8","ebene":["y:226.0157480314961"]}
+S1 senkrechte Linie aus dem linken Lineal (Ziel 30 mm) {"stand":{"rueck":2,"vor":0,"letzter":"Hilfslinie hinzufügen"},"marker":"y:59.8 x:29.9"}
+S1 senkrechte Linie mit der Maus +20 mm verschoben {"stand":{"rueck":3,"vor":0,"letzter":"Hilfslinie verschieben"},"marker":"y:59.8 x:49.7"}
+S1 waagrechte Linie aufs Lineal gezogen = gelöscht {"stand":{"rueck":4,"vor":0,"letzter":"Hilfslinie löschen"},"marker":"x:49.7"}
+S1 gesperrt: Mauszug ändert nichts {"gleich":true,"marker":"x:49.7"}
+S1 Rückgängig-Schritte 4
+S1 Download nach Rückgängig = Original {"datei":"6ae97e8f-95b1-4d2a-bc45-63d75a92e412","sha":"ca06257713545ab5","gleich":true}
+Z Konsole (Fehler) []

@@ -3,8 +3,8 @@
    aber mit eigener rechter Spalte für das Element-Panel (K4). Nur Tokens aus 00-werte.css. */
 .lw-ho{position:fixed;inset:10px;z-index:45;display:flex;flex-direction:column;gap:var(--a2);padding:var(--a3);border-radius:var(--r-platte);background:var(--raum-grund,var(--grund));color:var(--text);box-shadow:var(--ring),var(--tiefe-3)}
 .lw-ho-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--a2)}
-.lw-ho-titel{flex:1 1 260px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
-.lw-ho-stand{margin-right:var(--a2)}
+.lw-ho-titel{flex:1 1 120px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.lw-ho-stand{margin-right:var(--a2);min-width:190px;white-space:nowrap}/* nacht-band: feste Breite, damit «Unverändert» → «Ungespeicherte Änderungen» die Kopfzeile nicht umbricht und den Rahmen nicht um 40 px nach unten schiebt */
 .lw-ho-kopf [aria-pressed="true"]{box-shadow:inset 0 0 0 2px rgb(var(--sand))}
 .lw-ho-kopf button:disabled{opacity:.45;cursor:default}
 .lw-ho-kopf button[aria-disabled="true"]{opacity:.45}
