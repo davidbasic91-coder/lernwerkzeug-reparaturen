@@ -26,14 +26,87 @@
       del: function (k) { return mitFrist(sammlung.doc(k).delete(), 15000, 'Löschen'); }
     };
   }
+  /* nacht-ablage: Browser-Ablage mit zwei Fächern. Kleine Einträge liegen wie bisher im localStorage (Grenze etwa 5 MB für alles zusammen), grosse
+     Einträge (Text über GROSS_ZEICHEN, z. B. Teile eines 5-MB-HTML-Originals) und alles, was der localStorage nicht mehr annimmt, in IndexedDB
+     (Datenbank «lw1-ablage», Fach «kv», Schlüssel = derselbe Name ohne Vorsilbe, Wert = derselbe JSON-Text). Gelesen wird zuerst localStorage, dann IndexedDB:
+     bestehende Daten bleiben lesbar, nichts wird migriert oder gelöscht. Beim Schreiben wird zuerst das neue Fach geschrieben und dann die Kopie im
+     anderen Fach entfernt, so ist zu jedem Zeitpunkt ein gültiger Wert lesbar. Gibt es kein IndexedDB (alte Umgebung, gesperrt), gilt alles wie vorher. */
+  var GROSS_ZEICHEN = 100000;   // nacht-ablage: ab dieser Länge eines Eintrags (JSON-Text) immer IndexedDB
+  var LS_BUDGET = 1500000;      // nacht-ablage: so viele Zeichen belegt die Ablage höchstens im localStorage (von etwa 5 Mio.); der Rest geht nach IndexedDB, damit für Einstellungen Platz bleibt
+  var lsGroessen = null;        // nacht-ablage: Schlüssel -> Zeichen im localStorage (Schätzung für die Ablage, einmal gezählt, dann mitgeführt)
+  function lsBelegt() {
+    if (!lsGroessen) {
+      lsGroessen = {};
+      try { for (var i = 0; i < localStorage.length; i++) { var kk = localStorage.key(i); if (kk && kk.indexOf('lw1:') === 0) lsGroessen[kk] = (localStorage.getItem(kk) || '').length; } } catch (e) { /* ohne Zählung: nur was dieses Fenster schreibt */ }
+    }
+    var sum = 0; for (var q in lsGroessen) sum += lsGroessen[q];
+    return sum;
+  }
+  var idbStand = null;          // nacht-ablage: Promise<IDBDatabase|null>, einmal geöffnet
+  function idbOeffnen() {       // nacht-ablage
+    if (idbStand) return idbStand;
+    idbStand = new Promise(function (ok) {
+      try {
+        if (typeof indexedDB === 'undefined' || !indexedDB) return ok(null);
+        var q = indexedDB.open('lw1-ablage', 1);
+        q.onupgradeneeded = function () { try { q.result.createObjectStore('kv'); } catch (e) { /* schon da */ } };
+        q.onsuccess = function () { var db = q.result; db.onversionchange = function () { try { db.close(); } catch (e) { /* egal */ } idbStand = null; }; ok(db); };
+        q.onerror = function () { ok(null); };
+        q.onblocked = function () { ok(null); };
+      } catch (e) { ok(null); }
+    });
+    return idbStand;
+  }
+  function idbAnfrage(modus, fn) {   // nacht-ablage: Promise<Ergebnis>; lehnt ab, wenn es kein IndexedDB gibt
+    return idbOeffnen().then(function (db) {
+      if (!db) throw new Error('IndexedDB nicht verfügbar');
+      return new Promise(function (ok, nein) {
+        try {
+          var tx = db.transaction('kv', modus), r = fn(tx.objectStore('kv'));
+          tx.oncomplete = function () { ok(r && 'result' in r ? r.result : undefined); };
+          tx.onerror = function () { nein(tx.error || new Error('IndexedDB: Fehler')); };
+          tx.onabort = function () { nein(tx.error || new Error('IndexedDB: abgebrochen')); };
+        } catch (e) { nein(e); }
+      });
+    });
+  }
   function browserKv() {
     var P = 'lw1:';
+    function lsLesen(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } }
+    function lsSetzen(k, t) { try { localStorage.setItem(P + k, t); lsBelegt(); lsGroessen[P + k] = t.length; return true; } catch (e) { return false; } }
+    function lsEntfernen(k) { try { localStorage.removeItem(P + k); if (lsGroessen) delete lsGroessen[P + k]; return true; } catch (e) { return false; } }
+    function lsPlatz(k, t) { return lsBelegt() - (lsGroessen[P + k] || 0) + t.length <= LS_BUDGET; }
     return {
-      get: function (k) { try { var t = localStorage.getItem(P + k); return Promise.resolve(t ? JSON.parse(t) : null); } catch (e) { return Promise.reject(e); } },
-      set: function (k, v) { try { localStorage.setItem(P + k, JSON.stringify(v)); return Promise.resolve(); } catch (e) { return Promise.reject(new Error('Der Browser-Speicher ist voll oder gesperrt.')); } },
-      del: function (k) { try { localStorage.removeItem(P + k); return Promise.resolve(); } catch (e) { return Promise.reject(e); } }
+      get: function (k) {
+        var t = lsLesen(k);
+        if (t) { try { return Promise.resolve(JSON.parse(t)); } catch (e) { return Promise.reject(e); } }   // nacht-ablage: wie bisher zuerst localStorage
+        return idbAnfrage('readonly', function (st) { return st.get(k); }).then(function (x) { return x ? JSON.parse(x) : null; }, function () { return null; });
+      },
+      set: function (k, v) {
+        var t = JSON.stringify(v), voll = new Error('Der Browser-Speicher ist voll oder gesperrt.');
+        function inIdb() {
+          return idbAnfrage('readwrite', function (st) { return st.put(t, k); }).then(function () { lsEntfernen(k); }, function () { throw voll; });
+        }
+        return idbOeffnen().then(function (db) {
+          if (db && (t.length > GROSS_ZEICHEN || !lsPlatz(k, t))) return inIdb();   // gross oder Budget des localStorage verbraucht: IndexedDB
+          if (lsSetzen(k, t)) {
+            /* die Kopie im anderen Fach entfernen, sonst bliebe ein alter Wert; Fehler dabei sind harmlos (gelesen wird zuerst localStorage) */
+            return db ? idbAnfrage('readwrite', function (st) { return st.delete(k); }).then(function () {}, function () {}) : undefined;
+          }
+          return db ? inIdb() : Promise.reject(voll);   // localStorage voll: in IndexedDB ausweichen; ohne IndexedDB wie bisher Fehler
+        });
+      },
+      del: function (k) {
+        var ls = lsEntfernen(k);
+        return idbOeffnen().then(function (db) {
+          if (!db) { if (!ls) throw new Error('Der Browser-Speicher ist gesperrt.'); return; }
+          return idbAnfrage('readwrite', function (st) { return st.delete(k); }).then(function () {}, function (e) { if (!ls) throw e; });
+        });
+      }
     };
   }
+  A.idbDa = (typeof indexedDB !== 'undefined' && !!indexedDB);   // nacht-ablage: gibt es IndexedDB (synchron, für Hinweise)
+  A.grosseDateienOk = function () { return idbOeffnen().then(function (db) { return !!db; }); };   // nacht-ablage: reicht der Speicher für grosse Originale?
   var kontoStand = Promise.all([LW.faehigkeit('db'), LW.faehigkeit('user')]).then(function (r) {
     var db = r[0], user = r[1];
     if (db && user && user.id) {
