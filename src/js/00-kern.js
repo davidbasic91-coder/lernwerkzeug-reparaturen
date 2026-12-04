@@ -692,6 +692,9 @@
     if (!b) { LW.ui.toast('Befehl «' + id + '» gibt es nicht.', 'fehler'); return false; }
     var a = LW.befehlAktiv(id);
     if (a !== true) { LW.ui.toast(typeof a === 'string' ? a : 'Das geht gerade nicht.', 'hinweis'); return false; }
+    /* Gesperrtes Objekt gewählt: Befehle, die es ändern würden (LW.sperrVerben, 13-objekte.js), tun nichts und melden den Grund (wie Word und InDesign) */
+    var sv = LW.sperrVerben && LW.sperrVerben[id];
+    if (sv && LW.objekte && LW.objekte.sperreMeldet(LW.objekte.gewaehlteRahmen(), sv)) return false;
     LW.melde('befehl', { id: id });   // vor dem Ausführen, z. B. für Hinweise beim Start eines Exports
     try { return b.ausfuehren(arg); }
     catch (e) { console.error('LW Befehl ' + id, e); LW.ui.toast(LW.fehlerText(e, '«' + (b.titel || id) + '» ging nicht'), 'fehler'); return false; }

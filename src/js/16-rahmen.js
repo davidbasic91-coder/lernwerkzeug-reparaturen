@@ -786,16 +786,32 @@
   LW.an('zoom', function () { var b = document.getElementById('lw-seiten'); if (b) b.style.setProperty('--gz', String(1 / LW.zustand.zoom)); });
   /* B4: Warnung beim Schliessen nur bei ungespeicherten Änderungen oder wenn der letzte Speicherversuch scheiterte.
      Nicht in der installierten App: dort schliesst das Fenster über die App selbst (eine Rückfrage des Browsers gibt es da nicht). */
+  /* M-01 a (Entscheid David): In der installierten App speichert das Verstecken/Schliessen des Fensters ungespeicherte Änderungen von
+     HTML-Original (LW.hoOriginal) und Original 1:1 (LW.htmlDossier) automatisch, ohne Dialog, wie der Knopf «Speichern».
+     Je Ziel läuft höchstens ein solches Speichern (pagehide, visibilitychange und beforeunload kommen kurz nacheinander). Im Browser bleibt die Rückfrage. */
+  function inApp() { return !!(LW.app && typeof LW.app.da === 'function' && LW.app.da()); }
+  var autoSpeichert = [];
+  function speichereOriginalen() {
+    [LW.htmlDossier, LW.hoOriginal].forEach(function (ziel) {
+      if (!ziel || typeof ziel.ungespeichert !== 'function' || typeof ziel.speichern !== 'function' || !ziel.ungespeichert()) return;
+      if (autoSpeichert.indexOf(ziel) >= 0) return;
+      autoSpeichert.push(ziel);
+      function frei() { var i = autoSpeichert.indexOf(ziel); if (i >= 0) autoSpeichert.splice(i, 1); }
+      try { Promise.resolve(ziel.speichern()).then(frei, frei); } catch (e) { frei(); }
+    });
+  }
   window.addEventListener('beforeunload', function (e) {
     var doc = LW.zustand.doc;
     var dossier = !!(LW.htmlDossier && typeof LW.htmlDossier.ungespeichert === 'function' && LW.htmlDossier.ungespeichert())   // M-01: Original 1:1 mit Änderung
       || !!(LW.hoOriginal && typeof LW.hoOriginal.ungespeichert === 'function' && LW.hoOriginal.ungespeichert());   // HTML-Original (35d) mit Änderung
     var offen = dossier || (!!doc && !doc.nurLesen && (ungespeichert || LW.zustand.speicher === 'fehler' || LW.zustand.speicher === 'konflikt'));
     if (ungespeichert) jetztSpeichern();
-    if (!offen || (LW.app && typeof LW.app.da === 'function' && LW.app.da())) return;
+    if (inApp()) { speichereOriginalen(); return; }
+    if (!offen) return;
     e.preventDefault(); e.returnValue = '';
   });
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && ungespeichert) jetztSpeichern(); });
+  window.addEventListener('pagehide', function () { if (inApp()) speichereOriginalen(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'hidden') return; if (ungespeichert) jetztSpeichern(); if (inApp()) speichereOriginalen(); });
 
   /* ---------- D7 (Wunsch David 29.11.2026): Kopf und Band in EINER Zeile ----------
      Im Editor wandern die Bandreiter (#lw-band-o-reiter, gezeichnet von 14d) und der Klapp-Knopf in den Kopf; der Pfad

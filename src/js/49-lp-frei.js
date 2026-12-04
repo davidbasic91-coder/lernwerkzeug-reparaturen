@@ -1257,9 +1257,9 @@
       return LW.ablage.speichern(doc);
     }).then(function () {
       ablageFort = null;
-      if (opt.oeffnen === false) return null;
-      return LW.oeffne(doc.id);
-    }).then(function () { return { docId: doc.id, bericht: B, doc: doc }; }, function (e) {
+      if (opt.oeffnen === false) return undefined;
+      return LW.oeffne(doc.id).then(function (d) { return !!d; });   // M-03 M7: false, wenn das Dokument nicht aufging
+    }).then(function (geoeffnet) { return { docId: doc.id, bericht: B, doc: doc, geoeffnet: geoeffnet }; }, function (e) {
       aufraeumen();
       return Promise.resolve(LW.ablage.loeschen ? LW.ablage.loeschen(doc.id) : null).catch(function () {}).then(function () { throw e; });
     });

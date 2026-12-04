@@ -126,7 +126,7 @@ pruefe('Gesperrt: Ausrichten verweigert', O.ausrichten('links') === false && C.x
 pruefe('Gesperrt: Verteilen verweigert (drei gewählt, einer gesperrt)', (function () { O.waehle(['a', 'b', 'c']); return O.verteilen('h') === false && C.x === 100; })());
 pruefe('Gesperrt: Ausschneiden verweigert, Kopieren geht', (function () { O.waehle(['c']); return O.kopieren(true) === false && ids('s1').indexOf('c') >= 0 && O.kopieren(false) === true; })());
 pruefe('Gesperrt: bleibt wählbar', (function () { O.waehle(['c']); return O.gewaehlt()[0] === 'c'; })());
-pruefe('Gesperrt: Reihenfolge/Duplizieren bleiben erlaubt', O.duplizieren() === true);
+pruefe('Gesperrt: Reihenfolge verweigert, Duplizieren bleibt erlaubt', O.reihenfolge('vorn') === false && O.duplizieren() === true);
 frisch(); O.waehle(['c']); O.sperren(true);
 pruefe('objekt.sperren bei schon gesperrtem Objekt: nicht möglich', typeof LW.befehlAktiv('objekt.sperren') === 'string');
 pruefe('objekt.entsperren bei gesperrtem Objekt: möglich', LW.befehlAktiv('objekt.entsperren') === true);
