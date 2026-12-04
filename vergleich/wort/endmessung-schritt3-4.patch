@@ -1,0 +1,27 @@
+--- ../../arbeit/wort/em/werkzeuge/endmessung/endmessung.js	2026-12-04 10:29:14.000000000 +0000
++++ ../../arbeit/wort/em-neu/endmessung.js	2026-12-04 10:53:04.462514930 +0000
+@@ -97,14 +97,14 @@
+  const POSW=(w)=>`(()=>{const re=new RegExp('(^|[^\\\\p{L}\\\\p{N}])'+${JSON.stringify(w)}+'(?![\\\\p{L}\\\\p{N}])','u');const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let t,m;while((t=tw.nextNode())){if(t.parentElement.closest('script,style,template'))continue;m=re.exec(t.data);if(m)break}if(!t)return null;t.parentElement.scrollIntoView({block:'center'});const off=m.index+m[1].length;const r=document.createRange();r.setStart(t,off);r.setEnd(t,off+${JSON.stringify(w)}.length);const b=r.getBoundingClientRect();const el=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return {x:b.x+b.width/2,y:b.y+b.height/2,innerW:innerWidth,innerH:innerHeight,trifft:!!el&&(el===t.parentElement||t.parentElement.contains(el)||el.contains(t.parentElement))}})()`;
+  const ceDa=()=>W.fev(`!!document.querySelector('[contenteditable]:not([contenteditable=false])')`);
+  const klickPos=async(js,n)=>{const p=await W.fev(js);if(!p||p.y<5||p.y>p.innerH-5||!p.trifft)return {ok:false,grund:p?(!p.trifft?'verdeckt':'ausserhalb'):'fehlt'};await sleep(300);const p2=await W.fev(js);if(!p2)return {ok:false,grund:'fehlt'};const k=fr.w/p2.innerW;await W.mouse(fr.x+p2.x*k,fr.y+p2.y*k,n);return {ok:true};};
+- const doppelW=async(w)=>{const r=await klickPos(POSW(w),2);if(!r.ok)return r;await sleep(900);const ce=await ceDa();return {ok:ce,grund:ce?null:'nicht bearbeitbar',toasts:ce?[]:await W.toasts()};};
++ const doppelW=async(w)=>{const r=await klickPos(POSW(w),2);if(!r.ok)return r;await sleep(900);const ce=await ceDa();const sel=await W.fev('String(getSelection())');const gleich=sel===w;return {ok:ce&&gleich,grund:!ce?'nicht bearbeitbar':!gleich?'Auswahl «'+sel.slice(0,30)+'» statt des Worts':null,toasts:ce?[]:await W.toasts()};};
+  const kand=await W.fev(FIND);out.kandidaten=kand.length;
+  // ---- 3 Wortänderung ----
+  let gew=null;const versuche=[];
+  for(const c of kand){const r=await doppelW(c.w);versuche.push({wort:c.w,ok:r.ok,grund:r.grund});if(r.ok){gew=c;break;}await W.key('Escape');await sleep(300);if(versuche.length>=25)break;}
+  out.schritte.wort={versuche:versuche.slice(-6),versucheZahl:versuche.length};
+  let d3=null;
+- if(gew){await W.tippe(NEU);await sleep(300);await W.key('Enter');await sleep(1500);
++ if(gew){await W.tippe(NEU);await sleep(300);await W.key('Escape');await sleep(1500);   // wort: Enter teilt den Absatz (gewollt); hier nur das Wort
+   const qn=await quelle();await speichern();const f=await lade('3-wort');const b=fs.readFileSync(f);d3=b;
+   const p=wortPruef(ORIG,b,gew.w);Object.assign(out.schritte.wort,{wort:gew.w,neu:NEU,quelleGeaendert:qn!==q0,sha:sha(b),bytes:b.length,ok:p.ok,nurDiesesWort:p.ok,offset:p.offset,vorkommenImOriginal:p.vorkommen,grund:p.grund||null,diff:p.d,datei:f});
+   try{out.schritte.wort.bytevergleichPy=execFileSync('/usr/bin/python3',['-I',__dirname+'/bytevergleich.py',FILE,f,gew.w,NEU],{encoding:'utf8'}).trim().split('\n').slice(-2);}catch(e){out.schritte.wort.bytevergleichPy='FEHLER '+e.message.slice(0,200);}
+@@ -131,6 +131,7 @@
+     Object.assign(s,{sha:sha(b),bytes:b.length,datei:f,diffGegenVorher:d,nurMarkupUmWort:!d.gleich&&ohneTags(d.alt)===ohneTags(d.neu)&&d.umfeld.indexOf(ziel)>=0,ok:!d.gleich});}
+   }
+   log('4-band',s);save();}
++ if(process.env.EM_BIS==='4'){return out;}
+  // ---- 5 Rückgängig bis zum Anfang ----
+  {const s=await zurueckBisAnfang(40);out.schritte.rueckgaengig=s;
+   await speichern();const f=await lade('5-rueckgaengig');const b=fs.readFileSync(f);Object.assign(s,{sha:sha(b),bytes:b.length,ok:sha(b)===S0,datei:f});if(!s.ok)s.diff=bv(ORIG,b);
