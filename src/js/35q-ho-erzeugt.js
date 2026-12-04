@@ -237,7 +237,7 @@
       else ls = sk;
       ls.forEach(function (l) { l.q = sc.k; if (nachS[l.s]) { l.d = nachS[l.s]; nachS[l.s].lit = l; } aus.push(l); });
       d.forEach(function (e) { if (e.art === 'zahl') { var z = { s: e.s, e: e.e, quote: '', wert: e.wert, rs: [], re: [], zahl: true, d: e, q: sc.k }; e.lit = z; aus.push(z); } });
-      (sk.vorlagen || []).forEach(function (v) { v.q = sc.k; vorl.push(v); });
+      (sk.vorlagen || []).forEach(function (v) { v.q = sc.k; v.skS = sc.s; v.skE = sc.s + sc.text.length; v.sk = sk; vorl.push(v); });   // mac-titel: Skript und seine Zeichenketten zur Vorlage (Block um die Vorlage)
     });
     aus.sort(function (x, y) { return x.s - y.s; });
     aus.forEach(function (l, i) { l.i = i; });
@@ -403,17 +403,53 @@
     if (String(+e.wert) === w) return 'zahl';
     return String(+e.wert).replace('.', ',') === w ? 'zahlk' : null;
   }
-  function refsFuer(a, expr, w) {
+  /* mac-titel: Steht derselbe Wert unter demselben Feld in mehreren Einträgen der Daten (z. B. «titel» einer Übung und einer Erklärung), entscheidet,
+     welche Felder das Skript im Block um die Vorlage an derselben Variablen liest (u.id, u.lz, u.titel): Der Eintrag muss in seinem Objekt alle diese Felder haben.
+     Bleibt genau einer, ist er gemeint; sonst bleibt es mehrdeutig (nichts wird geraten). */
+  function blockUm(a, v) {   // Text des innersten Blocks { … } um die Vorlage v (Zeichenketten, Vorlagen, Kommentare, Regex übersprungen); null, wenn keiner da ist
+    if (!v || v.skS == null || !v.sk) return null;
+    var n0 = v.skS, n = v.skE - n0, maske = v.sk.maske;
+    if (!maske) {
+      maske = new Uint8Array(n);
+      var weg = function (s0, e0) { for (var p = Math.max(0, s0 - n0); p < Math.min(n, e0 - n0); p++) maske[p] = 1; };
+      v.sk.forEach(function (l) { weg(l.s, l.e); }); (v.sk.vorlagen || []).forEach(function (x) { weg(x.s, x.e); }); (v.sk.bereiche || []).forEach(function (b) { weg(b[0], b[1]); });
+      v.sk.maske = maske;
+    }
+    var tief = 0, p = v.s - n0 - 1, anf = -1, end = -1, c;
+    for (; p >= 0; p--) { if (maske[p]) continue; c = a.src.charAt(n0 + p); if (c === '}') tief++; else if (c === '{') { if (tief === 0) { anf = p; break; } tief--; } }
+    if (anf < 0) return null;
+    tief = 0;
+    for (p = v.e - n0; p < n; p++) { if (maske[p]) continue; c = a.src.charAt(n0 + p); if (c === '{') tief++; else if (c === '}') { if (tief === 0) { end = p; break; } tief--; } }
+    if (end < 0) return null;
+    return a.src.slice(n0 + anf, n0 + end + 1);
+  }
+  function geschwisterFilter(a, expr, v, rs) {
+    if (rs.length < 2) return rs;
+    var key = rs[0].key, m = new RegExp('(?:^|[^\\w$.])([A-Za-z_$][\\w$]*)\\s*\\??\\.\\s*' + esc(key) + '\\b').exec(expr);
+    if (!m || rs.some(function (e) { return e.key !== key || !/\]\.[^.\[\]]+$/.test(e.pfad); })) return rs;   // nur Felder in Objekten eines Feldes (uebungen[16].titel)
+    var blk = blockUm(a, v); if (!blk) return rs;
+    var re = new RegExp('(?:^|[^\\w$.])' + esc(m[1]) + '\\s*\\??\\.\\s*([A-Za-z_$][\\w$]*)', 'g'), felder = Object.create(null), x;
+    while ((x = re.exec(blk))) felder[x[1]] = 1;
+    var alle = E.daten(a), noetig = Object.keys(felder);
+    var rest = rs.filter(function (e) {
+      var basis = e.pfad.slice(0, e.pfad.length - key.length - 1) + '.', da = Object.create(null);
+      alle.forEach(function (y) { if (y.objekt === e.objekt && y.pfad.indexOf(basis) === 0) da[y.pfad.slice(basis.length).split(/[.\[]/)[0]] = 1; });
+      return noetig.every(function (f) { return da[f]; });
+    });
+    return rest.length === 1 ? rest : rs;
+  }
+  E.blockUm = blockUm;   // mac-titel: für Tests
+  function refsFuer(a, expr, w, v) {
     if (!w) return [];
     var props = Object.create(null), idx = Object.create(null), bare = Object.create(null), m;
     var r1 = /[A-Za-z_$][\w$]*\s*\??\.\s*([A-Za-z_$][\w$]*)/g, r2 = /([A-Za-z_$][\w$]*)\s*\??\.?\s*\[/g, r3 = /[A-Za-z_$][\w$]*/g;
     while ((m = r1.exec(expr))) props[m[1]] = 1;
     while ((m = r2.exec(expr))) idx[m[1]] = 1;
     while ((m = r3.exec(expr))) bare[m[0]] = 1;
-    return E.daten(a).filter(function (e) {
+    return geschwisterFilter(a, expr, v, E.daten(a).filter(function (e) {
       if (!((props[e.key] && !e.skalar) || (idx[e.objekt]) || (e.skalar && bare[e.objekt]))) return false;
       return !!eintragGleich(e, w) && e.lit;
-    });
+    }));   // mac-titel: mehrere gleiche Werte -> Geschwisterfelder entscheiden
   }
   function vorlageDaten(a, T) {
     var vs = E.vorlagen(a), kand = [], zaehler = 0;
@@ -433,7 +469,7 @@
         var segs = [], score = 0, ref = [];
         acc.forEach(function (x) {
           if (x.f) { if (x.f.lit) segs.push({ s: x.s, e: x.e, lit: x.f.lit.i, off: 0, wert: x.f.lit.wert, vorlage: true }); return; }
-          var rs = refsFuer(a, x.h.src, T.slice(x.s, x.e));
+          var rs = refsFuer(a, x.h.src, T.slice(x.s, x.e), v);
           if (rs.length === 1) {
             var r = rs[0], art = eintragGleich(r, T.slice(x.s, x.e)), sg = { s: x.s, e: x.e, lit: r.lit.i, off: 0, wert: r.lit.wert, daten: true };
             if (r.art === 'zahl') sg.fmt = art;
