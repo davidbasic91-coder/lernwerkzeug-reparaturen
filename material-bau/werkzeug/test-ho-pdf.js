@@ -191,6 +191,31 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
     function einzeln(name, tag, attrs, typ, soll) {
       gleich('istFeld: ' + name, messen(function (s) { return [mk(tag, attrs, s, typ)]; }), soll ? [0] : []);
     }
+    /* nacht-par-j: dieselbe Erkennung im Markierskript (Reiter-Dossiers); Auswahlwerte, Farbe nur im Farblauf */
+    (function () {
+      var seite = mk('section', {}), sel = mk('select', {}, seite, 'select-one'), farben = [];
+      sel.options = [{ text: 'Bitte wählen', value: '' }, { text: ' Wer? ', value: 'w' }]; sel.selectedIndex = 1;
+      sel.style = { setProperty: function (k, v) { farben.push(k + '=' + v); } };
+      var liste = [mk('input', {}, seite, 'text'), mk('input', {}, seite, 'hidden'), mk('input', {}, seite, 'checkbox'), mk('input', {}, seite, 'radio'), sel,
+        mk('div', { contenteditable: '' }, seite), mk('div', { contenteditable: 'false' }, seite), mk('textarea', {}, seite, 'textarea')];
+      liste[3].attrs = { name: 'g', value: 'v1' };
+      liste.forEach(function (x) { if (!x.style) x.style = { setProperty: function () {} }; });
+      function lauf(farbig) {
+        var out = [], d = { readyState: 'complete', fonts: null, body: { appendChild: function (n) { out.push(n); } }, createElement: function () { return {}; }, querySelector: function () { return null; },
+          querySelectorAll: function () { return liste; } };
+        var c = { document: d, window: { addEventListener: function () {} }, setTimeout: function (f) { f(); }, JSON: JSON, Array: Array, String: String, Math: Math };
+        vm.createContext(c); vm.runInContext(bauen().H.markierskript('M1', farbig), c);
+        return out.length ? JSON.parse(out[0].textContent) : null;
+      }
+      var m0 = lauf(false);
+      gleich('Markierskript: Arten und Nummern (input, Kästchen, Radio, select, contenteditable, textarea; hidden und false fehlen)', m0.felder.map(function (f) { return f.n + ':' + f.typ; }),
+        ['1:text', '2:kaestchen', '3:radio', '4:auswahl', '5:text', '6:text']);
+      gleich('Markierskript: select mit Optionen und Wert', [m0.felder[3].optionen, m0.felder[3].wert], [['Bitte wählen', 'Wer?'], 'Wer?']);
+      gleich('Markierskript: Radio mit Gruppe und Option', [m0.felder[2].gruppe, m0.felder[2].option], ['g', 'v1']);
+      pruefe('Markierskript: ohne Farbe keine Stiländerung', farben.length === 0);
+      var m1 = lauf(true);
+      pruefe('Markierskript: Farblauf schreibt nichts, färbt rgb(1,0,4) für die Auswahlliste', m1 === null && farben.indexOf('background=rgb(1,0,4)') >= 0);
+    })();
     einzeln('input ohne Typ -> Feld', 'input', {}, undefined, true);
     einzeln('input type="" -> Feld', 'input', {}, '', true);
     einzeln('input text -> Feld', 'input', {}, 'text', true);
