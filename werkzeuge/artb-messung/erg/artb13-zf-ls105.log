@@ -1,0 +1,25 @@
+BESTAND zf-ls105 {"stellen":66,"woerter":195,"sichtbarStellen":32,"sichtbarWoerter":76,"bearbStellen":60,"bearbWoerter":188,"sichtbarBearbStellen":26,"sichtbarBearbWoerter":69,"je":{"S1-waise":{"stellen":35,"woerter":123,"bearb":35},"l":{"stellen":12,"woerter":31,"bearb":12},"x-berechnet":{"stellen":5,"woerter":6,"bearb":0},"k":{"stellen":13,"woerter":34,"bearb":13},"x-attribut":{"stellen":1,"woerter":1,"bearb":0}},"gruende":{},"quelleKnoten":1367}
+zf-ls105 S1-14 nummer {"gleich":true}
+zf-ls105 S1-14 ziel {"wert":"Selbstbestimmung","wort":"Selbstbestimmung","rect":{"x":369.6640625,"y":167,"w":415.328125,"h":68},"innerH":916,"zu":false,"summary":null,"el":"SPAN.bs-d"}
+zf-ls105 S1-14 doppelklick {"nach":{"ce":{"tag":"span","cls":"bs-d","text":"Selbstbestimmung"},"auswahl":"Selbstbestimmung"},"toasts":[]}
+zf-ls105 S1-14 nach-enter {"toasts":[]}
+zf-ls105 S1-14 ansicht-nach-enter {"treffer":["SPAN.bs-d: ZQb ermöglichen"]}
+zf-ls105 S1-14 download1 {"bytes":201891,"sha":"6f60a2fc8094eea8569d9d7befcded76ca4d19c67e3f09a410d40251a8402290","vergleich":"Kopie 201904 Bytes, sha 2e4783eeaad7fc43\nDownload 201891 Bytes, sha 6f60a2fc8094eea8\nerste Abweichung Byte 71401 | gemeinsames Ende ab Byte (Kopie) 71417 (D
+zf-ls105 S1-14 rueckgaengig {"quelleGleichOriginal":true}
+zf-ls105 S1-14 download2 {"sha":"2e4783eeaad7fc437d33d06be3348dcb51a04f54466544976fa6af5cb377d597","gleichKopie":true}
+zf-ls105 l-12 nummer {"gleich":true}
+zf-ls105 l-12 ziel {"wert":"Fachliche Zusammenfassung","wort":"Fachliche","rect":{"x":299.0546875,"y":66,"w":60.109375,"h":16},"innerH":916,"zu":false,"summary":null,"el":"SPAN.bs-aug"}
+zf-ls105 l-12 doppelklick {"nach":{"ce":{"tag":"span","cls":"bs-aug","text":"Fachliche Zusammenfassung"},"auswahl":"Fachliche"},"toasts":[]}
+zf-ls105 l-12 nach-enter {"toasts":["Geändert: Das Skript der Datei erzeugt den neuen Text."]}
+zf-ls105 l-12 ansicht-nach-enter {"treffer":["SPAN.bs-aug: ZQb Zusammenfassung"]}
+zf-ls105 l-12 download1 {"bytes":201898,"sha":"228d29d8b7b93d13e30daf7eb075050c3294584afa334c5e90d4fd70443a4f1f","vergleich":"Kopie 201904 Bytes, sha 2e4783eeaad7fc43\nDownload 201898 Bytes, sha 228d29d8b7b93d13\nerste Abweichung Byte 160719 | gemeinsames Ende ab Byte (Kopie) 160728 
+zf-ls105 l-12 rueckgaengig {"quelleGleichOriginal":true}
+zf-ls105 l-12 download2 {"sha":"2e4783eeaad7fc437d33d06be3348dcb51a04f54466544976fa6af5cb377d597","gleichKopie":true}
+zf-ls105 k-50 nummer {"gleich":true}
+zf-ls105 k-50 ziel {"wert":"Worum es geht","wort":"Worum","rect":{"x":246.328125,"y":776.8125,"w":48.65625,"h":17},"innerH":916,"zu":false,"summary":null,"el":"SPAN.bs-sp-t"}
+zf-ls105 k-50 doppelklick {"nach":{"ce":{"tag":"span","cls":"bs-sp-t","text":"Worum es geht"},"auswahl":"Worum"},"toasts":[]}
+zf-ls105 k-50 nach-enter {"toasts":["Geändert: Das Skript der Datei erzeugt den neuen Text."]}
+zf-ls105 k-50 ansicht-nach-enter {"treffer":["SPAN.bs-sp-t: ZQb es geht","H2.: ZQb es geht"]}
+zf-ls105 k-50 download1 {"bytes":201902,"sha":"a2490633045ea12ad8e2c54f7dd72ee91a73cf44200332750259c0fb1853f7b7","vergleich":"Kopie 201904 Bytes, sha 2e4783eeaad7fc43\nDownload 201902 Bytes, sha a2490633045ea12a\nerste Abweichung Byte 72137 | gemeinsames Ende ab Byte (Kopie) 72142 (D
+zf-ls105 k-50 rueckgaengig {"quelleGleichOriginal":true}
+zf-ls105 k-50 download2 {"sha":"2e4783eeaad7fc437d33d06be3348dcb51a04f54466544976fa6af5cb377d597","gleichKopie":true}
