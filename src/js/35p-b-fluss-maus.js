@@ -308,6 +308,7 @@
     function griffeWeg() { if (griffe) griffe.style.display = 'none'; }
     function griffFaehig(n) {
       if (!n || n.nodeType !== 1 || !D.documentElement.contains(n) || /^(html|head|body|br|script|style)$/.test(api.name(n))) return false;
+      if (n.namespaceURI === 'http://www.w3.org/2000/svg' && api.name(n) !== 'svg') return false;   // nacht-svg: Teile einer SVG-Grafik (<text> u. a.) haben keine Ziehgriffe; die Griffe lägen über winzigen Texten und finge den Doppelklick ab
       var cs = W.getComputedStyle(n); return cs.display !== 'inline' && cs.display !== 'none' && cs.display !== 'contents';
     }
     function zeigeGriffe(n) {

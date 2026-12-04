@@ -5,7 +5,7 @@
    <tspan style="…"> umhüllt, mit den SVG-Eigenschaften:
      Fett font-weight · Kursiv font-style · Unterstrichen/Durchgestrichen text-decoration · Tief/Hoch baseline-shift (+ font-size 75 %)
      Schriftfarbe fill (nicht color) · Schriftgrösse font-size in Einheiten des SVG (px; das Band rechnet in pt = 0,75 × Einheit) · Schriftart font-family
-   Ein Befehl, der in SVG nichts bedeutet (Textmarker: SVG-Text hat keinen Hintergrund), meldet «Das geht bei diesem Element nicht.».
+   Textmarker: SVG-Text hat keinen Hintergrund; stattdessen ein dicker Strich in der Markerfarbe (stroke, 1em breit, paint-order:stroke). Ein Befehl, der in SVG nichts bedeutet, meldet «Das geht bei diesem Element nicht.».
    Alles andere (Text ändern, Gross/Klein, Sonderzeichen) braucht nichts Neues: die Quelle ersetzt nur Textknoten.
    Erkennung der Quelle: parse5 gibt jedem Element im <svg> den Namensraum http://www.w3.org/2000/svg (Elemente in foreignObject: HTML).
    Wird über LW.hoBand.rein eingehängt (R.formatiere, R.hat, R.stilText, R.formatWeg); ohne SVG-Auswahl läuft die alte Funktion unverändert. */
@@ -149,8 +149,9 @@
   /* Stil am Text (Farbe, Schrift, Grösse): deckt die Auswahl genau einen <tspan> ab, ändert sich dessen style; sonst neuer <tspan style> */
   R.stilText = function (a, m, name, wert) {
     if (!imSvg(a, m)) return alteStilText.apply(this, arguments);
-    if (name === 'background-color') return { fehler: 'art' };
+    var marker = name === 'background-color';   // Textmarker: SVG-Text hat keinen Hintergrund; ein dicker Strich in der Markerfarbe, unter der Füllung gemalt (paint-order), ersetzt ihn
     var eig = name === 'color' ? 'fill' : name;
+    if (marker && wert != null) wert = 'stroke:' + wert + ';stroke-width:1em;stroke-linejoin:round;paint-order:stroke';
     if (eig === 'font-size' && wert != null) {   // das Band rechnet in pt (= 0,75 × Einheit des SVG); im SVG gelten die Einheiten der Zeichenfläche (px)
       var mt = /^([\d.]+)pt$/.exec(String(wert)); if (mt) wert = (Math.round(parseFloat(mt[1]) / 0.75 * 100) / 100) + 'px';
     }
@@ -159,13 +160,17 @@
       if (sp.tagName !== 'tspan' || !ort(sp) || !sp.lwQ) continue;
       var eigene = textliste(sp, []);
       if (eigene[0] === t0 && eigene[eigene.length - 1] === t1 && m.o0 === 0 && m.o1 === t1.value.length) {
-        var neu = Q().stilSetze(attr(sp, 'style') || '', eig, wert);
+        var neu = attr(sp, 'style') || '';
+        if (marker) {
+          if (wert === null) ['stroke', 'stroke-width', 'stroke-linejoin', 'paint-order'].forEach(function (pp) { neu = Q().stilSetze(neu, pp, null); });
+          else wert.split(';').forEach(function (pr) { var kv = pr.split(':'); neu = Q().stilSetze(neu, kv[0], kv[1]); });
+        } else neu = Q().stilSetze(neu, eig, wert);
         return Q().setzeAttribut(a, sp.lwQ, 'style', neu === '' ? null : neu);
       }
       break;
     }
     if (wert === null) return a.src;
-    return huelle(a, m, eig + ':' + wert);
+    return huelle(a, m, marker ? wert : eig + ':' + wert);
   };
   /* Formatierung löschen: reine Stil-Hüllen (<tspan style> ohne weitere Attribute), die ganz in der Auswahl liegen, fallen weg; Zeilen-tspan bleiben */
   R.formatWeg = function (a, m) {
@@ -191,5 +196,32 @@
       var L = ort(sp); src = src.slice(0, L.startOffset) + src.slice(L.startTag.endOffset, L.endTag.startOffset) + src.slice(L.endTag.endOffset);
     });
     return Q().pruefeAufbau(a, src, -weg.length);
+  }
+
+  /* ---------- Beschreibung einer SVG-Grafik (wie der Alternativtext eines Bildes): aria-label am äussersten <svg> ----------
+     Gewählt kann ein Teil der Grafik sein (path, rect, text …); gesetzt wird am umgebenden <svg>. Leer = Attribut weg. */
+  function svgQ() {
+    var O = LW.hoOriginal, a = O && O.analyse && O.analyse(), w = O && O.wahl && O.wahl(), q = 0;
+    if (!a || !w || !w.q) return 0;
+    for (var n = a.el[w.q - 1]; n; n = n.parentNode) if (n.tagName === 'svg' && n.lwQ) q = n.lwQ;
+    return q;
+  }
+  B.svgQ = svgQ;
+  if (B.def) B.def('svg.beschreibung', function () { return svgQ() ? true : 'Zuerst eine Grafik (SVG) anklicken.'; }, function () {
+    var a = LW.hoOriginal.analyse(), q = svgQ();
+    return LW.ui.eingabe('Beschreibung', 'Beschreibung der Grafik (für Screenreader; wie der Alternativtext eines Bildes)', R.attr(a, q, 'aria-label') || '', 'Übernehmen').then(function (v) {
+      return v == null ? false : B.schreibe('Beschreibung der Grafik', R.attrs(LW.hoOriginal.analyse(), [q], 'aria-label', String(v).trim() === '' ? null : v));
+    });
+  });
+  var PI = LW.hoPI;
+  if (PI && PI.kontextListe) {   // Rechtsklick auf eine Grafik: Eintrag «Beschreibung …»
+    var alteListe = PI.kontextListe;
+    PI.kontextListe = function (art) {
+      var d = alteListe.apply(this, arguments);
+      if (art !== 'form' || !d || !d.l || d.l.some(function (e) { return e && e[1] === 'svg.beschreibung'; })) return d;
+      var l = d.l.slice(), i = -1; l.forEach(function (e, k) { if (e && e[1] === 'kommentar.neu') i = k; });
+      l.splice(i >= 0 ? i + 1 : l.length, 0, ['Beschreibung …', 'svg.beschreibung']);
+      return { titel: d.titel, l: l };
+    };
   }
 })();

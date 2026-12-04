@@ -71,8 +71,13 @@ s2 = R.stilText(ad, m(ad, q1, 1, 0, 1, 4), 'color', null);
 pruefe('D3 Farbe zurücksetzen: Stil weg', s2.indexOf('<tspan>zwei</tspan>') > 0 && s2.indexOf('fill:') < 0);
 s = R.stilText(a, S(q1, 0, 5, 0, 9), 'font-size', '9pt'); diff('D4 Grösse 9 pt = 12 Einheiten', H, s, { alt: 'zwei', neu: '<tspan style="font-size:12px">zwei</tspan>' });
 s = R.stilText(a, S(q1, 0, 5, 0, 9), 'font-family', "'Century Gothic'"); diff('D5 Schrift', H, s, { alt: 'zwei', neu: '<tspan style="font-family:\'Century Gothic\'">zwei</tspan>' });
-gleich('D6 Textmarker geht im SVG nicht', R.stilText(a, S(q1, 0, 5, 0, 9), 'background-color', '#FFF59D'), { fehler: 'art' });
-gleich('D7 Textmarker über formatiere: Fehler', R.formatiere(a, S(q1, 0, 5, 0, 9), 'marker'), { fehler: 'art' });
+var MK = 'stroke:#FFF59D;stroke-width:1em;stroke-linejoin:round;paint-order:stroke';
+s = R.stilText(a, S(q1, 0, 5, 0, 9), 'background-color', '#FFF59D'); diff('D6 Textmarker im SVG = dicker Strich unter der Füllung', H, s, { alt: 'zwei', neu: '<tspan style="' + MK + '">zwei</tspan>' });
+var am = Q.analysiere(s), s3 = R.stilText(am, m(am, q1, 1, 0, 1, 4), 'background-color', '#C8E6C9');
+pruefe('D7 Textmarker anderer Farbe: nur der Wert', s3 && s3.indexOf('stroke:#C8E6C9') > 0 && s3.indexOf('#FFF59D') < 0 && (s3.match(/<tspan/g) || []).length === 3);
+s3 = R.stilText(am, m(am, q1, 1, 0, 1, 4), 'background-color', null);
+pruefe('D8 Textmarker weg: Datei wie vorher', s3.indexOf('<tspan>zwei</tspan>') > 0 && s3.indexOf('stroke') < 0);
+gleich('D9 Textmarker über formatiere (Art ohne Format): Fehler', R.formatiere(a, S(q1, 0, 5, 0, 9), 'marker'), { fehler: 'art' });
 /* E Format löschen */
 var ae = Q.analysiere(sk);
 s = R.formatWeg(ae, m(ae, q1, 0, 0, 1, 10));   // ganze Auswahl über die Hüllen
@@ -88,5 +93,11 @@ var g = Q.ersetzeText(a, q1, 0, 'Eins zwei drei', 'Eins ZQ drei');
 diff('G1 Wort ändern', H, g, { alt: 'zwei', neu: 'ZQ' }, true);
 g = Q.ersetzeText(a, q1, 0, 'Eins zwei drei', 'Eins & <zwei> drei');
 pruefe('G2 Sonderzeichen im SVG-Text maskiert', g.indexOf('Eins &amp; &lt;zwei> drei') > 0 || g.indexOf('Eins &amp; &lt;zwei&gt; drei') > 0);
+/* H Beschreibung der Grafik (aria-label am svg) */
+pruefe('H1 svgQ vorhanden', typeof ctx.LW.hoBand.svgQ === 'function');
+var qS = qVon(a, 'svg', 0), hb = R.attrs(a, [qS], 'aria-label', 'Kreislauf mit sechs Schritten');
+diff('H2 Beschreibung setzen', H, hb, { alt: '', neu: ' aria-label="Kreislauf mit sechs Schritten"' }, true);
+var ab = Q.analysiere(hb), hb2 = R.attrs(ab, [qVon(ab, 'svg', 0)], 'aria-label', null);
+pruefe('H3 Beschreibung leeren = Datei wie vorher', hb2 === H);
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 process.exit(fehler ? 1 : 0);
