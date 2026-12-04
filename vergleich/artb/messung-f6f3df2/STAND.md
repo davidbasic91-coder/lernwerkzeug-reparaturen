@@ -9,3 +9,6 @@ Kennzeichen: [gemessen] = im Browser (headless Chrome, echte Eingaben über CDP 
 - Chrome 158 headless=new, Port 9631, Profile unter artb-mess2/profil/<name>. Skripte (Kopien, Ports angepasst): artb-mess2/mess/ (alle14.js Klopfen, lauf5.js Regel-5-Rundlauf mit OPFS-Handle, lib.js, cdp.js, cdp2.js).
 - Zwischenfall: Beim Kopieren habe ich versehentlich /dev/null überschrieben (mv ... /dev/null) und sofort mit `mknod -m 666 /dev/null c 1 3` wiederhergestellt (ls -la: crw-rw-rw- 1,3). Kein Einfluss auf die Messung.
 
+## Vorgaben der Leitung (Ergänzung zu Aufgabe 2)
+- modell-folien: Folie 16 vollständig klopfen; am Ende «HTML herunterladen», sha gegen 899e8849a939fa17e8a45fbe9951c405e09a72519f7012f90bd9dccb5845d607, Datei nach messung-f6f3df2/modell-folien/dl-gesamt/.
+- Zeitlimit: für den Klopf-Lauf modell-folien setze ich `timeout 14400` (4 h, mehr als das 3-fache von 3600 s); die Einzelschritte (Aufbau 4 Versuche, Warten auf Rahmen 10 s, Download 30 s) sind in alle14.js/lib.js nicht verkürzt.
