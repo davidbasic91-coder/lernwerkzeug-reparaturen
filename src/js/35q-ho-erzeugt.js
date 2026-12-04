@@ -597,6 +597,74 @@
   E.lesen = function (fmt, text) { return FMT[fmt] ? FMT[fmt].lesen(text) : { fehler: 'Dieses Format kennt das Werkzeug nicht.' }; };
   E.zeigen = function (fmt, tok) { return FMT[fmt] ? FMT[fmt].zeigen(tok) : String(tok); };
 
+  /* ---------- mac-modell-skript: «v» (Versuch) ----------
+     Steht der Wortlaut an mehreren möglichen Stellen der Datei (mehrere Zeichenketten, Körper und Skript, mehrfach im Körper), in einem Attributwert
+     (z. B. data-title, den das Skript mit textContent einsetzt) oder ist er aus Zeichenkette und Attributwert zusammengesetzt («Kapitel » + data-num),
+     wird nicht geraten. Ergebnis { art: 'v', zerlegungen: [{ stuecke: [{ s, e, orte: [ort, …] }] }] }; ort = { typ: 'l', lit, off } | { typ: 'a', q, name, off }
+     | { typ: 'k', g, off } (off: Anfang des Stücks im Wert). Das Werkzeug (35d) setzt die Änderung der Reihe nach an jedem Ort des Stücks ein, in dem sie liegt,
+     lädt die Ansicht neu und behält den ersten Ort, der den neuen Text genau an der bearbeiteten Stelle zeigt; sonst Meldung, nichts geändert.
+     Genau eine Zeichenkette oder genau ein Textknoten im Körper (ohne Attribut) bleibt beim bisherigen Weg ('l', 'k'). */
+  var MAX_ORTE = 12, MAX_ZERL = 4;
+  function attrListe(a) {
+    var aus = [];
+    a.el.forEach(function (n, i) { (n.attrs || []).forEach(function (x) { if (x.value && !/^(on.*|style|class)$/i.test(x.name)) aus.push({ q: i + 1, name: x.name, wert: x.value }); }); });
+    return aus;
+  }
+  function attrTreffer(a, T) {
+    var aus = [], lang = T.trim().length >= MIN_TEIL;
+    attrListe(a).forEach(function (x) {
+      if (lang) vorkommen(x.wert, T).forEach(function (off) { aus.push({ typ: 'a', q: x.q, name: x.name, off: off }); });
+      else if (x.wert === T) aus.push({ typ: 'a', q: x.q, name: x.name, off: 0 });
+    });
+    return aus;
+  }
+  /* Zusammengesetzt aus zwei oder drei Stücken: Ende einer Zeichenkette (davor ein Tag oder nichts), ganzer Attributwert, Anfang einer Zeichenkette (danach ein Tag oder nichts).
+     Mindestens ein Stück ist ein Attributwert. Kurze Stücke einer Zeichenkette (unter MIN_TEIL) zählen nur als ganze Zeichenkette. */
+  function zerlegt(a, T) {
+    if (T.length < 2 || T.length > 120 || !/\S/.test(T)) return [];
+    var lits = E.literale(a).filter(function (l) { return !/&[#a-zA-Z]/.test(l.wert) && !l.json && !l.zahl; }), at = attrListe(a), aus = [];
+    function ganzAttr(t) { return at.filter(function (x) { return x.wert === t; }).map(function (x) { return { typ: 'a', q: x.q, name: x.name, off: 0 }; }); }
+    function litEnde(t) {
+      return lits.filter(function (l) { var o = l.wert.length - t.length; if (o < 0 || l.wert.slice(o) !== t) return false; if (o === 0) return true; return t.trim().length >= MIN_TEIL && l.wert.charAt(o - 1) === '>'; })
+        .map(function (l) { return { typ: 'l', lit: l.i, off: l.wert.length - t.length }; });
+    }
+    function litAnfang(t) {
+      return lits.filter(function (l) { if (l.wert.slice(0, t.length) !== t) return false; if (l.wert.length === t.length) return true; return t.trim().length >= MIN_TEIL && l.wert.charAt(t.length) === '<'; })
+        .map(function (l) { return { typ: 'l', lit: l.i, off: 0 }; });
+    }
+    function cap(l) { return l.slice(0, MAX_ORTE); }
+    var p, r, A, B, M, oA, oB, oM;
+    for (p = 1; p < T.length && aus.length < MAX_ZERL; p++) {
+      A = T.slice(0, p); B = T.slice(p);
+      var aA = ganzAttr(A), aB = ganzAttr(B);
+      if (!aA.length && !aB.length) continue;
+      oA = litEnde(A).concat(aA); oB = litAnfang(B).concat(aB);
+      if (oA.length && oB.length) aus.push({ stuecke: [{ s: 0, e: p, orte: cap(oA) }, { s: p, e: T.length, orte: cap(oB) }] });
+    }
+    for (p = 1; p < T.length - 1 && aus.length < MAX_ZERL; p++) {
+      A = T.slice(0, p); oA = litEnde(A); if (!oA.length) continue;
+      for (r = p + 1; r < T.length && aus.length < MAX_ZERL; r++) {
+        M = T.slice(p, r); B = T.slice(r); oM = ganzAttr(M); if (!oM.length) continue;
+        oB = litAnfang(B); if (!oB.length) continue;
+        aus.push({ stuecke: [{ s: 0, e: p, orte: cap(oA) }, { s: p, e: r, orte: cap(oM) }, { s: r, e: T.length, orte: cap(oB) }] });
+      }
+    }
+    return aus;
+  }
+  function versuch(a, T, laAlle, la, k, kZiel) {
+    if (laAlle.some(function (h) { return h.segs; })) return null;   // Verweise (&shy; …) im Treffer: bisheriger Weg
+    var L = la.concat(laAlle.filter(function (h) { return la.indexOf(h) < 0; })).map(function (h) { return { typ: 'l', lit: h.lit.i, off: h.off }; });
+    var A = attrTreffer(a, T);
+    var K = (kZiel ? [kZiel] : []).concat(k.filter(function (x) { return !kZiel || x.g !== kZiel.g || x.off !== kZiel.off; })).map(function (x) { return { typ: 'k', g: x.g, off: x.off }; });
+    if (la.length > 1 && !A.length) return null;   // auf nacht-ls107b: mehrere gleiche Zeichenketten ohne Entscheid -> Dialog «nur diese / alle» (mehrfachX); «v» nur, wo die Filter eine gewählt haben (die Wahl wird dann per Neuladen geprüft)
+    var Z = zerlegt(a, T), n = L.length + A.length + K.length;
+    if (!A.length && ((n === 1 && (L.length === 1 || !Z.length)) || (n === 0 && !Z.length))) return null;
+    var zer = [];
+    if (L.length || A.length) zer.push({ stuecke: [{ s: 0, e: T.length, orte: L.concat(A).slice(0, MAX_ORTE) }] });
+    zer = zer.concat(Z);
+    if (K.length) zer.push({ stuecke: [{ s: 0, e: T.length, orte: K.slice(0, MAX_ORTE) }] });
+    return { art: 'v', zerlegungen: zer };
+  }
   function eins(a, T, hinweis) {
     hinweis = hinweis || {};
     if (!/\S/.test(T)) return { art: 'w' };
@@ -606,6 +674,7 @@
     /* a) das Literal enthält den ganzen Wortlaut (z. B. «<i></i>Text» oder die ganze Zeichenkette) */
     var la = [], lvor = null;
     lits.forEach(function (l) { if (!l.json) trefferIn(l, T).forEach(function (h) { la.push(h); }); });
+    var laAlle = la.slice();   // mac-modell-skript: alle Treffer, vor den Filtern (für «v»)
     if (la.length > 1) { var lg = la.filter(function (x) { return x.segs || x.lit.wert === T || /<[a-zA-Z\/!][^>]*>/.test(x.lit.wert); }); if (lg.length >= 1 && lg.length < la.length) la = lg; }   // nacht-ls107b: der Text füllt eine Zeichenkette ganz (ein Knopf «Sitzt»): solche gehen vor Sätzen, die das Wort nur enthalten
     if (la.length > 1 && hinweis.eltern) { var lk = la.filter(function (x) { return kontextPasst(x.lit.wert, x.off, hinweis.eltern); }); if (lk.length >= 1) la = lk; }   // nacht-artb: Treffer mit passendem Tag davor gehen vor (auch mehrere), bei einem ist es entschieden
     if (la.length > 1 && hinweis.nachbar) { var ln = la.filter(function (x) { return nachbarnPassen(x, hinweis.nachbar, a); }); if (ln.length === 1) la = ln; else if (ln.length > 1) lvor = ln; }   // nacht-artb: gleiche Nachbartexte
@@ -655,6 +724,8 @@
     /* nacht-artb: eine einzige Zeichenkette im Skript geht vor (vorher «mehrdeutig», wenn der Wortlaut auch einmal im Körper stand). Ist die Wahl falsch,
        zeigt die Ansicht nach dem Neuladen den neuen Text nicht, und 35d nimmt die Änderung zurück. */
     if (kZiel && T.trim().length < MIN_TEIL) return { art: 'k', g: kZiel.g, off: kZiel.off, ziel: true };   // kurze Wortlaute (Nummern): das Ziel des Links ist sicherer als eine Zeichenkette
+    var vv = versuch(a, T, laAlle, la, k, kZiel);   // mac-modell-skript: mehrere mögliche Stellen oder Attribut: nicht raten, im Werkzeug per Neuladen prüfen
+    if (vv) return vv;
     if (la.length === 1) return { art: 'l', segs: la[0].segs || [{ s: 0, e: T.length, lit: la[0].lit.i, off: la[0].off, wert: la[0].lit.wert }], html: /<[a-zA-Z\/!][^>]*>/.test(la[0].lit.wert) };
     if (kZiel) return { art: 'k', g: kZiel.g, off: kZiel.off, ziel: true };
     if (la.length > 1) return mehrfachX(a, stellenAus(a, la, T), 'im Skript der Datei');

@@ -90,3 +90,26 @@ Die 39 stummen Leisten-Stellen erreichen das Werkzeug nicht (kein `O.bearbeite`)
 - `stellen-neu-*.json`: dasselbe mit neuem Bau.
 - `test-ergebnis-neu.json`, `test-ergebnis-alt.json`: Testprotokolle.
 - `mess8.js`, `auswert.py`: Messskript (nutzt lib.js der Endmessung) und Auswertung.
+
+## 7. Auf nacht/ls107b (Zweig nacht/mac-modell-skript-auf-ls107b)
+
+### 7.1 Kollision mit d2269eb [gemessen, git merge-tree]
+mac-modell-skript (9c46389 und die Arbeit danach) kollidiert mit origin/nacht/ls107b d2269eb an diesen Stellen:
+- `src/js/35c-ho-bruecke.js`: Doppelklick-Handler (ls107b `auswahlAmPunkt`/`textAmPunkt` gegen `wortAmPunkt`) und `dumpe` (ls107b `[title]`-Rückfall gegen Prüfung mit `orte`). Schon 9c46389 allein kollidiert hier.
+- `src/js/35d-ho-ansicht.js`: Fall `'fertig'` (ls107b `hinweis: S.erzHinweis` gegen Lauf der Kandidaten).
+- `src/js/35q-ho-erzeugt.js`: Block vor `eins()` und die Zeile mit `la` (ls107b `mehrfachX`/`stellenAus` gegen Zuordnung 'v').
+
+Aufgelöst so: ls107b bleibt massgebend. `wortAmPunkt` steht nach `textAmPunkt`. Die neue Zuordnung 'v' (Kandidaten, geprüft durch Neuladen) greift nur, wenn ein Filter genau ein Literal übrig lässt (Fall D) oder wenn Attribut-, Zusammensetzungs- oder Body-Kandidaten bestehen. Bleiben mehrere gleiche Literale ohne Attribut, bleibt ls107b's Dialog «Nur Zeile N / Alle N» (Tests B7, B8, B18, F1, V1b). Tests: test-ho-erzeugt 115 grün, test-ho-ls107b 87 grün (F1 «Sitzt» jetzt 'v'), test-ho-bruecke 199 grün, pruefen.sh 0 [gemessen].
+
+### 7.2 Entscheid A
+Rückgängig nach dem Schliessen und Wiederöffnen wird nicht gebaut (Auftrag der Leitung).
+
+### 7.3 Klasse D (Fusszeile «Start», Zeile 495) [gemessen, beleg-D-modell.json]
+Vorher: «Geändert», geschrieben wurde aber ins RAIL-Literal (Seitenleiste). Jetzt: Kandidaten werden nacheinander gesetzt und nach Neuladen geprüft; nur der Kandidat, nach dem genau die bearbeitete Stelle den neuen Text zeigt, bleibt.
+- B1 Download A: sha ≠ Original; einziger Unterschied «Start» → «Anfang» in Zeile 495.
+- B1b Seitenleiste «Start»: 26 vor, 26 nach.
+- B2 Rückgängig: Download B sha 9c951431… = SHA256SUMS modell.html.
+- B3 Wiederholen: Download C sha = Download A (804834469c…).
+- B4 Neu geöffnet: «Anfang» sichtbar, Quelle = Download A.
+
+Download-Weg: In Chrome 158.0.8127.108 headless wird der Download des Werkzeugs nach Empfang aller Bytes «canceled» (Browser.downloadProgress) [gemessen]; ein einzelner Blob-Download auf leerer Seite läuft durch [gemessen]. Ursache nicht gefunden. Die geprüften Bytes sind darum die, die das Werkzeug dem Browser zum Herunterladen übergibt (`LW.letzterDownload.blob`, 00-kern.js:800) [gemessen]. Ob ein echter Chrome (nicht headless) die Datei speichert, ist hier nicht gemessen.

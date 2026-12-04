@@ -132,6 +132,7 @@
   O.offen = function () { return S ? S.doc : null; };
   O.analyse = function () { return S ? S.a : null; };
   O.quelle = function () { return S ? S.src : null; };
+  O.probiert = function () { return !!(S && S.vLaeuft); };   // mac-modell-skript: läuft der Versuch mit mehreren möglichen Orten noch?
   O.wahl = function () { return S ? S.wahl : null; };
   O.huelle = function () { return S ? S.huelle : null; };
   O.ungespeichert = function () { return !!(S && S.geaendert); };
@@ -274,8 +275,9 @@
     }
     nachfuehren(ans, qAlt && qAlt <= S.a.el.length ? qAlt : 0, altA);
   }
-  O.rueckgaengig = function () { beendeBearbeiten().then(function () { wendeVerlauf(true); }); };
-  O.wiederholen = function () { beendeBearbeiten().then(function () { wendeVerlauf(false); }); };
+  O.rueckgaengig = function () { beendeBearbeiten().then(vRuhig).then(function () { wendeVerlauf(true); }); };
+  O.wiederholen = function () { beendeBearbeiten().then(vRuhig).then(function () { wendeVerlauf(false); }); };
+  function vRuhig() { var meinS = S, t0 = Date.now(); return new Promise(function (ok) { (function w() { if (!S || S !== meinS || !S.vLaeuft || Date.now() - t0 > 60000) return ok(); setTimeout(w, 50); })(); }); }   // mac-modell-skript
   /* läuft gerade eine Bearbeitung im Rahmen: beenden und auf den letzten Unterschied warten (400-ms-Bündelung) */
   function beendeBearbeiten() {
     if (!S || !S.bearbeitet || !S.kanal || !S.kanal.verbunden()) return Promise.resolve();
@@ -475,6 +477,7 @@
         alle = alle || Q().alleTexte(S.a); o.g = c.g; o.off = c.off;
         m.quellen = (m.quellen || []).filter(function (x) { return x.g !== c.g; }).concat([{ g: c.g, wert: alle[c.g].wert }]);
       } else if (c.art === 'l') { o.segs = c.segs; o.html = !!c.html; }
+      else if (c.art === 'v') { S.vKl = S.vKl || Object.create(null); S.vKl[erz[k]] = c; }   // mac-modell-skript: Orte zum Probieren (vVersuch)
       return o;
     });
     return { kl: kl };   // nacht-timer: die Zuordnung auch für den Dialog (Zahlen aus den Daten)
@@ -495,10 +498,10 @@
   /* Nach einer Bearbeitung mit erzeugtem Text: Ansicht aus der Quelle neu laden und prüfen, ob die neuen Wortlaute dort stehen; sonst Rückgängig */
   function erzeugtPruefen(pr) {
     var meinS = S;
-    if (!S || !S.kanal || S.verlauf[S.verlauf.length - 1] !== pr.eintrag) return;   // der Verlauf hat sich inzwischen geändert: nicht mehr prüfen
+    if (!S || !S.kanal || S.verlauf[S.verlauf.length - 1] !== pr.eintrag) return Promise.resolve();   // der Verlauf hat sich inzwischen geändert: nicht mehr prüfen
     var bereit = erwarte('bereit', 20000);
     ladeAnsicht(pr.q);
-    bereit.then(function (b) {
+    return bereit.then(function (b) {
       if (S !== meinS || !b) return null;
       S.kanal.sende({ art: 'dumpe', texte: pr.texte });
       return erwarte('dump', 5000);
@@ -508,6 +511,95 @@
       ui.toast('Die Änderung ergibt nach dem Neuladen nicht den neuen Text (die Zuordnung zur Quelle war nicht richtig). Sie wird zurückgenommen.', 'hinweis');
       O.rueckgaengig();
     });
+  }
+  /* ---------- mac-modell-skript: Text mit mehreren möglichen Quellen («v» aus 35q) ----------
+     Die Brücke meldet je bearbeitetem Knoten alt (wert0), neu (nachher) und den Ort (Weg der Elementnummern). Nach «fertig» setzt das Werkzeug die Änderung der Reihe
+     nach an jedem möglichen Ort ein (Zeichenkette im Skript, Attributwert, Textknoten im Körper; bei zusammengesetztem Text im Stück, in dem die Änderung liegt),
+     lädt die Ansicht neu und fragt, ob genau am bearbeiteten Ort jetzt der neue Text steht. Der erste Ort, bei dem das stimmt, bleibt (ein Schritt im Verlauf).
+     Ein Ort, bei dem es nicht stimmt, wird still verworfen (kein Schritt bleibt, auch kein «Wiederholen»). Stimmt keiner: Meldung, nichts geändert.
+     Nie wird geraten: was bleibt, ist am bearbeiteten Ort nach dem Neuladen gemessen. */
+  function vDiff(a, b) {
+    var v = 0, h = 0, m = Math.min(a.length, b.length);
+    while (v < m && a.charCodeAt(v) === b.charCodeAt(v)) v++;
+    while (h < m - v && a.charCodeAt(a.length - 1 - h) === b.charCodeAt(b.length - 1 - h)) h++;
+    return { a0: v, a1: a.length - h, ins: b.slice(v, b.length - h) };
+  }
+  function vKandidaten(kl, T, d) {
+    var aus = [], gesehen = Object.create(null);
+    (kl.zerlegungen || []).forEach(function (z) {
+      (z.stuecke || []).forEach(function (st) {
+        if (!(st.s <= d.a0 && d.a1 <= st.e)) return;
+        (st.orte || []).forEach(function (o) {
+          var key = JSON.stringify(o) + '|' + st.s + '|' + st.e;
+          if (gesehen[key]) return; gesehen[key] = 1;
+          aus.push({ ort: o, st: st });
+        });
+      });
+    });
+    return aus;
+  }
+  function vSetze(c, T, d) {   // neue Quelle mit der Änderung am Ort c, oder null
+    var E = LW.hoErzeugt, alt = T.slice(c.st.s, c.st.e), r0 = d.a0 - c.st.s, neu = alt.slice(0, r0) + d.ins + alt.slice(r0 + (d.a1 - d.a0)), o = c.ort, w, r;
+    if (o.typ === 'l') {
+      var l = E.literale(S.a)[o.lit]; if (!l || l.wert.substr(o.off, alt.length) !== alt) return null;
+      r = E.setzeLiteral(S.a, o.lit, l.wert, l.wert.slice(0, o.off) + neu + l.wert.slice(o.off + alt.length));
+    } else if (o.typ === 'a') {
+      var n = S.a.el[o.q - 1]; w = n ? attr(n, o.name) : null; if (typeof w !== 'string' || w.substr(o.off, alt.length) !== alt) return null;
+      r = Q().setzeAttribut(S.a, o.q, o.name, w.slice(0, o.off) + neu + w.slice(o.off + alt.length));
+    } else if (o.typ === 'k') {
+      var t = Q().alleTexte(S.a)[o.g]; if (!t || t.wert.substr(o.off, alt.length) !== alt) return null;
+      r = Q().ersetzeText(S.a, t.q, t.i, t.wert, t.wert.slice(0, o.off) + neu + t.wert.slice(o.off + alt.length));
+    }
+    return typeof r === 'string' && r !== S.src ? r : null;
+  }
+  function vVerwerfen(e) {   // einen eigenen Versuch still zurücknehmen (kein Toast, kein «Wiederholen»)
+    if (S.verlauf[S.verlauf.length - 1] !== e) return false;
+    var src = S.src, l = e.patches.slice().reverse();
+    for (var i = 0; i < l.length; i++) { var r = Q().wendePatch(src, l[i], true); if (typeof r !== 'string') return false; src = r; }
+    S.verlauf.pop(); S.anhang = null;
+    neueQuelle(src); merkeAbdruck(); abgleich();
+    return true;
+  }
+  function vPruefe(q, wert, ort) {
+    var meinS = S, bereit = erwarte('bereit', 20000);
+    ladeAnsicht(q);
+    return bereit.then(function (b) {
+      if (S !== meinS || !b) return null;
+      S.kanal.sende({ art: 'dumpe', texte: [wert], orte: [ort] });
+      return erwarte('dump', 5000);
+    }).then(function (dm) { return !!(dm && dm.da && dm.da[0]); });
+  }
+  function vEins(it) {
+    var meinS = S, kl = S.vKl && S.vKl[it.wert0];
+    if (!kl) { ui.toast('Diese Änderung liess sich keiner Stelle der Datei zuordnen. Es wurde nichts geändert.', 'hinweis'); return ladeAnsicht(it.q); }
+    var d = vDiff(it.wert0, it.nachher), liste = vKandidaten(kl, it.wert0, d), k = 0, n = 0;
+    function weiter() {
+      if (S !== meinS) return null;
+      while (k < liste.length) {
+        var c = liste[k++], src = vSetze(c, it.wert0, d);
+        if (!src) continue;
+        n++;
+        O.aendere('Text ändern', src, { ansicht: { was: 'text', q: it.q } });
+        var e = S.verlauf[S.verlauf.length - 1];
+        return vPruefe(it.q, it.nachher, it.ort).then(function (ok) {
+          if (S !== meinS) return null;
+          if (ok) { ui.toast('Geändert: Das Skript der Datei erzeugt den neuen Text.', 'ok'); return null; }
+          if (!vVerwerfen(e)) { ui.toast('Die Änderung ergibt nach dem Neuladen nicht den neuen Text. Bitte «Rückgängig».', 'hinweis'); return null; }
+          return weiter();
+        });
+      }
+      ui.toast(n ? 'Dieser Text steht an ' + (n === 2 ? 'zwei' : n) + ' möglichen Stellen der Datei. Keine davon ergibt nach dem Neuladen den neuen Text an dieser Stelle. Es wurde nichts geändert; nimm das Code-Feld.'
+        : 'Diese Änderung lässt sich keiner Stelle der Datei zuordnen (sie reicht über Teile, die das Skript zusammensetzt). Es wurde nichts geändert; ändere die Teile einzeln.', 'hinweis');
+      return ladeAnsicht(it.q);
+    }
+    return Promise.resolve().then(weiter);
+  }
+  function vLauf(liste, pr) {
+    var meinS = S;
+    S.vLaeuft = true;
+    var p = pr ? erzeugtPruefen(pr) : Promise.resolve();
+    liste.forEach(function (it) { p = p.then(function () { if (S === meinS) return vEins(it); }); });
+    return p.then(function () { if (meinS) meinS.vLaeuft = false; }, function () { if (meinS) meinS.vLaeuft = false; });
   }
   /* nacht-artb: Text in einer SVG-Grafik, den das Skript der Datei erzeugt (z. B. Beschriftung eines Rings). SVG-Elemente sind nicht contenteditable: das Werkzeug fragt nach dem
      neuen Text und schreibt ihn in die Zeichenkette des Skripts (gleiche Zuordnung und gleiche Regeln wie beim Schreiben im Text: die Änderung muss ganz in einem Stück der
@@ -660,10 +752,16 @@
         if (rs !== S.src) O.aendere('Text ändern', rs, { ansicht: { was: 'text', q: m.q }, anhaengen: true });
         break;
       }
+      case 'erztext': if (S.bearbeitet && m.q === S.bearbQ) { S.vOffen = S.vOffen || Object.create(null); S.vOffen[m.ort.join('/') + '\n' + m.wert0] = { wert0: m.wert0, nachher: m.nachher, ort: m.ort, q: m.q }; } break;   // mac-modell-skript
       case 'erwartet': if (S.bearbeitet && m.q === S.bearbQ) S.erwartet = (S.erwartet || []).concat(m.texte); break;   // Art b: neue Wortlaute, nach «fertig» geprüft
       case 'aufbau': S.bearbeitet = false; ui.toast(m.satz || FEHLER_TEXT.aufbau, 'hinweis'); ladeAnsicht(m.q); break;
       case 'ruhe': if (S.bauart === 'A') O.umbrechen(true); break;
-      case 'fertig': S.bearbeitet = false; if (S.erwartet && S.erwartet.length) { var pr = { texte: S.erwartet, q: S.bearbQ, eintrag: S.anhang, hinweis: S.erzHinweis || '' }; S.erwartet = null; S.erzHinweis = null; setTimeout(function () { erzeugtPruefen(pr); }, 0); }
+      case 'fertig': S.bearbeitet = false; if (S.vOffen) {   // mac-modell-skript: erst prüfen (bisheriger Weg), dann die Orte probieren
+          var vl = Object.keys(S.vOffen).map(function (k) { return S.vOffen[k]; }).filter(function (x) { return x.nachher !== x.wert0; }), prv = S.erwartet && S.erwartet.length ? { texte: S.erwartet, q: S.bearbQ, eintrag: S.anhang, hinweis: S.erzHinweis || '' } : null;
+          S.vOffen = null; S.erwartet = null; S.erzHinweis = null;
+          if (vl.length || prv) { S.vLaeuft = true; setTimeout(function () { vLauf(vl, prv); }, 0); }
+        }
+        else if (S.erwartet && S.erwartet.length) { var pr = { texte: S.erwartet, q: S.bearbQ, eintrag: S.anhang, hinweis: S.erzHinweis || '' }; S.erwartet = null; S.erzHinweis = null; setTimeout(function () { erzeugtPruefen(pr); }, 0); }
         else if (m.neuladen) { var qn = S.bearbQ, sn = S; setTimeout(function () { if (S === sn) ladeAnsicht(qn); }, 0); }   // nacht-artb: Kopien des geänderten Textes neu bilden lassen
         if ((S.bauart === 'A' && S.anhang) || S.bauart === 'A-L' || S.bauart === 'C') O.umbrechen(true); LW.melde('ho-fertig', m); break;   // nacht-par-b: ho-fertig (Textfluss); zusammengeführt mit nacht-artb
       case 'taste': taste(m); break;
@@ -976,7 +1074,7 @@
     var meinS = S, t0 = Date.now();
     return new Promise(function (ok) {
       (function warte() {
-        if (!S || S !== meinS || (!S.umbruchNachBereit && !umbrichtGerade)) return ok(true);
+        if (!S || S !== meinS || (!S.umbruchNachBereit && !umbrichtGerade && !S.vLaeuft)) return ok(true);   // mac-modell-skript: auch auf das Probieren der Orte warten
         if (Date.now() - t0 > (ms || 25000)) { ui.toast('Der Seitenumbruch ist noch nicht fertig. Geschrieben wird der Stand davor; bitte danach noch einmal speichern.', 'hinweis'); return ok(false); }
         setTimeout(warte, 50);
       })();

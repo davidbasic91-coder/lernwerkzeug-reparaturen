@@ -536,11 +536,32 @@
         } else if (z.art === 'l' && Array.isArray(z.segs)) {
           erzL.set(x, { soll: x.data, segs: z.segs.map(function (sg) { litw[sg.lit] = sg.wert; return { s: sg.s, e: sg.e, lit: sg.lit, off: sg.off, d: sg.daten ? 1 : 0 }; }) });
         } else if (z.art === 'w') erzL.set(x, { soll: x.data, segs: [] });
+        else if (z.art === 'v') erzL.set(x, { soll: x.data, segs: [], v: true, wert0: x.data, ort: ortVon(x) });   // mac-modell-skript: mehrere mögliche Quellen, das Werkzeug probiert sie per Neuladen
       });
     }
+    /* mac-modell-skript: Ort eines Textknotens = Weg der Elementnummern von <body> zu seinem Elternelement (ohne die Marke). Nach dem Neuladen bildet das Skript
+       die Seite gleich auf; «dumpe» mit orte prüft dann genau an dieser Stelle, ob der neue Text dort steht (nicht irgendwo in der Seite). */
+    function elKinder(p) { var l = [], c; for (c = p.firstElementChild; c; c = c.nextElementSibling) if (c !== marke) l.push(c); return l; }
+    function ortVon(x) {
+      var w = [], e = x.parentNode;
+      while (e && e !== D.body && e.nodeType === 1 && e.parentNode) { w.unshift(elKinder(e.parentNode).indexOf(e)); e = e.parentNode; }
+      return e === D.body && w.length <= 200 ? w : null;
+    }
+    function ortEl(w) {
+      var e = D.body, k;
+      if (!Array.isArray(w) || !e) return null;
+      for (k = 0; k < w.length && e; k++) e = elKinder(e)[w[k]] || null;
+      return e;
+    }
     function flushKarte(ae) {
-      var K = bearb.karte, aeK = [], aeL = [], erwartet = [], vorab = [];
-      ae.forEach(function (x) { (erzL.get(K.knoten[x.i]) ? aeL : aeK).push(x); });
+      var K = bearb.karte, aeK = [], aeL = [], aeV = [], erwartet = [], vorab = [];
+      ae.forEach(function (x) { var en = erzL.get(K.knoten[x.i]); (en ? (en.v ? aeV : aeL) : aeK).push(x); });
+      for (var iv = 0; iv < aeV.length; iv++) {   // mac-modell-skript: «v» meldet nur alt/neu und den Ort; die Quelle wählt das Werkzeug (Versuch mit Neuladen)
+        var xv = aeV[iv], ev = erzL.get(K.knoten[xv.i]);
+        if (ev.soll !== xv.vorher || !ev.ort) { aufbau(); return; }
+        if (xv.nachher === '') { aufbau('Dieser Text kommt vom Skript der Datei und darf nicht ganz leer werden. Lösche ihn im Code-Feld.'); return; }
+      }
+      aeV.forEach(function (x) { var en = erzL.get(K.knoten[x.i]); en.soll = x.nachher; bearb.basis[x.i] = x.nachher; sende({ art: 'erztext', q: bearb.q, wert0: en.wert0, nachher: x.nachher, ort: en.ort }); });
       aeK.forEach(function (x) { var e = herkunft.get(K.knoten[x.i]); if (e) vorab.push({ g: e.g, off: e.off, vorher: x.vorher, nachher: x.nachher, knoten: K.knoten[x.i], erz: erzK.has(K.knoten[x.i]) }); });
       if (aeL.length) { if (!flushLiteral(aeL, erwartet)) return; }
       if (aeK.length) {
@@ -701,9 +722,21 @@
       bearb.zeit = setTimeout(flush, 400);
       bearb.ruhe = setTimeout(function () { if (bearb) { var q = bearb.q; flush(); sende({ art: 'ruhe', q: q }); } }, 1000);
     }
+    /* mac-modell-skript (Klasse E): Ein Element steht mehrmals in der Ansicht mit derselben Kennung (das Skript hat es geklont, z. B. der Kopf einer Tabelle,
+       die über mehrere Seiten läuft). Haben alle Kopien genau den Text der Quelle, ist die Quelle eindeutig: bearbeitet wird die angeklickte Kopie, geschrieben
+       wird in die Quelle (wie bei jedem Element), und nach dem Bearbeiten lädt das Werkzeug die Ansicht neu, damit das Skript die anderen Kopien neu bildet. */
+    function kopieWaehlen(liste, w, m) {
+      var soll = Array.isArray(m.texte) ? m.texte : null, t, l;
+      if (!soll || !soll.length) return null;
+      if (!liste.every(function (n) { var v = werte(n); return v.length === soll.length && v.every(function (x, i) { return x === soll[i]; }); })) return null;
+      t = klickKnoten(w);
+      l = t ? liste.filter(function (n) { return n.contains(t); }) : liste.filter(function (n) { return n === gewaehlt; });
+      return l.length === 1 ? l[0] : null;
+    }
     function bearbeite(m) {
       var w = warteEnde(); if (w && w.q !== m.q) { tastenWeg(w, true); w = null; }
-      var liste = alle(m.q);
+      var liste = alle(m.q), kopieGew = null;
+      if (liste.length > 1 && (kopieGew = kopieWaehlen(liste, w, m))) liste = [kopieGew];
       if (liste.length !== 1) { sende({ art: 'abgelehnt', q: m.q, grund: liste.length ? 'kopie' : 'fehlt' }); return; }
       var n = liste[0];
       if (OHNE[name(n)]) { sende({ art: 'abgelehnt', q: m.q, grund: 'rohtext' }); return; }
@@ -724,7 +757,7 @@
       }
       if (bearb) beende('neu');
       gewaehlt = n; zeigeMarke(n);
-      bearb = { n: n, q: m.q, basis: ist, zeit: 0, ruhe: 0, vorherCe: n.getAttribute('contenteditable'), karte: karte ? { knoten: texte(n, []), qu: karte.qu } : null, svg: istSvg(n), huelle: karte && karte.huelle || null, kopien: false };   // nacht-svg: svg; nacht-artb: huelle, kopien
+      bearb = { n: n, q: m.q, basis: ist, zeit: 0, ruhe: 0, vorherCe: n.getAttribute('contenteditable'), karte: karte ? { knoten: texte(n, []), qu: karte.qu } : null, svg: istSvg(n), huelle: karte && karte.huelle || null, kopien: !!kopieGew };   // mac-modell-skript: kopieGew -> nach dem Bearbeiten neu laden (Kopien neu bilden)   // nacht-svg: svg; nacht-artb: huelle, kopien
       if (!bearb.svg) {   // nacht-svg: SVG-Text bleibt ohne contenteditable (der Browser kennt es dort nicht); die Tasten setzt svgTaste in Textänderungen um
         n.setAttribute('contenteditable', 'plaintext-only');
         if (n.contentEditable !== 'plaintext-only') n.setAttribute('contenteditable', 'true');   // Browser ohne plaintext-only: Einfügen (paste) und Aufbau-Wächter bleiben die Sperre
@@ -1332,7 +1365,11 @@
       else if (m.art === 'messe') messe();
       else if (m.art === 'wende') wende(m);
       else if (m.art === 'regeln') regeln(m);
-      else if (m.art === 'dumpe') sende({ art: 'dump', da: (Array.isArray(m.texte) ? m.texte : []).map(function (t) { return texte(D, []).some(function (x) { return x.data.indexOf(t) >= 0 && !herkunft.get(x); }) || [].slice.call(qsa('[title]')).some(function (e) { return String(e.getAttribute('title')).indexOf(t) >= 0; }); }) });   // nacht-ls107b: auch title-Attribut   // Art b: steht der Text nach dem Neuladen wirklich in der Ansicht?
+      else if (m.art === 'dumpe') sende({ art: 'dump', da: (Array.isArray(m.texte) ? m.texte : []).map(function (t, k) {
+        var o = Array.isArray(m.orte) ? m.orte[k] : null, el;
+        if (o) { el = ortEl(o); return !!el && texte(el, []).some(function (x) { return x.data === t && !herkunft.get(x); }); }   // mac-modell-skript: genau am bearbeiteten Ort, der ganze Textknoten
+        return texte(D, []).some(function (x) { return x.data.indexOf(t) >= 0 && !herkunft.get(x); }) || [].slice.call(qsa('[title]')).some(function (e) { return String(e.getAttribute('title')).indexOf(t) >= 0; });
+      }) });   // Art b: steht der Text nach dem Neuladen wirklich in der Ansicht? (nacht-ls107b: auch im title)
       else if (m.art === 'inventar') inventar();   // nacht-artb
       else if (m.art === 'frageauswahl') { if (bearb) flush(); meldeAuswahl(true); }   // nacht-band
       else if (m.art === 'textwahl') textwahl(m);   // nacht-par-f
@@ -1340,7 +1377,8 @@
       else if (m.art === 'anzeige' && typeof anzeigeF === 'function') { try { if (!anz) anz = anzeigeF({ W: W, D: D, sende: sende, qVon: qVon, alle: alle, texte: texte, gestempelt: gestempelt, qsa: qsa }); anz.botschaft(m); } catch (eA) { /* Anzeige ist nur Beigabe */ } }   // nacht-band-g
       else if (m.art === 'wunschan') {   // nacht-par-i: «Text bearbeiten» vom Werkzeug aus (Panel, Elementpfad, Kontextmenü): wie Doppelklick, mit der Herkunft der Quellknoten (gs)
         var ln = alle(m.q);
-        if (ln.length !== 1) sende({ art: 'abgelehnt', q: m.q, grund: ln.length ? 'kopie' : 'fehlt' });
+        if (ln.length > 1 && gewaehlt && ln.indexOf(gewaehlt) >= 0) sende({ art: 'wunsch', q: m.q, gs: gsVon(gewaehlt) });   // mac-modell-skript (E): die gewählte Kopie
+        else if (ln.length !== 1) sende({ art: 'abgelehnt', q: m.q, grund: ln.length ? 'kopie' : 'fehlt' });
         else sende({ art: 'wunsch', q: m.q, gs: gsVon(ln[0]) });
       }
       else if (m.art === 'puls') sende({ art: 'puls' });   // Herzschlag: das Werkzeug merkt so, ob dieses Dokument noch lebt (Nr. 12)
@@ -1445,6 +1483,8 @@
         return kx;
       }
       case 'tastenweg': return ganz(m.anzahl, 1, 1e4) ? mitQ({ art: 'tastenweg', anzahl: m.anzahl }) : null;   // A5-3
+      case 'erztext': return typeof m.wert0 === 'string' && typeof m.nachher === 'string' && m.wert0.length <= MAX_TEXT && m.nachher.length <= MAX_TEXT && Array.isArray(m.ort) && m.ort.length <= 200 && m.ort.every(function (x) { return ganz(x, 0, 1e6); })
+        ? mitQ({ art: 'erztext', wert0: m.wert0, nachher: m.nachher, ort: m.ort.slice() }) : null;   // mac-modell-skript: Text mit mehreren möglichen Quellen (35d probiert)
       case 'erwartet': return Array.isArray(m.texte) && m.texte.length <= 200 && m.texte.every(function (t) { return typeof t === 'string' && t.length <= MAX_TEXT; }) ? mitQ({ art: 'erwartet', texte: m.texte.slice() }) : null;   // Art b
       case 'dump': return Array.isArray(m.da) && m.da.length <= 200 ? { art: 'dump', da: m.da.map(wahr) } : null;
       case 'skriptliteral': {   // Art b: geänderte Zeichenketten im Skript, lit aufsteigend

@@ -102,7 +102,7 @@ var SZ = [
 var SF = '<!DOCTYPE html><html><head><title>t</title></head><body><main id="app"></main><script type="application/json" id="daten">{"meta":{"ls":"1.07","titel":"Planung und Aktivität"},"lz":[{"text":"Ich kann Ziele nennen und erläutern."}]}</script><script>\n' + SZ + '\n</script></body></html>';
 var aF = Q.analysiere(SF);
 function kl(T, h) { return E.klassifiziere(aF, [T], h || {})[0]; }
-gleich('F1 «Sitzt» (Knopf) geht vor dem Satz, der das Wort enthält: Umfeld entscheidet zwischen den ganzen Zeichenketten', (function () { var c = kl('Sitzt', { umfeld: ['Neu für mich', 'Unsicher'] }); return [c.art, c.segs && c.segs[0].wert]; })(), ['l', 'Sitzt']);
+gleich('F1 «Sitzt» (Knopf) geht vor dem Satz, der das Wort enthält: Umfeld entscheidet zwischen den ganzen Zeichenketten', (function () { var c = kl('Sitzt', { umfeld: ['Neu für mich', 'Unsicher'] }); var o = c.art === 'v' ? c.zerlegungen[0].stuecke[0].orte[0] : null; return [c.art, o && o.typ === 'l' ? E.literale(aF)[o.lit].wert : c.segs && c.segs[0].wert]; })(), ['v', 'Sitzt']);   // mac-modell-skript: die Wahl des Umfelds kommt zuerst und wird per Neuladen geprüft («v»)
 pruefe('F1b ohne Umfeld bleibt es mehrfach, der Satz zählt nicht mit (zwei ganze Zeichenketten)', kl('Sitzt').art === 'x' && kl('Sitzt').anzahl === 2);
 gleich('F2 Text aus den Daten (JSON): eine Zeichenkette dort', (function () { var c = kl('Ich kann Ziele nennen und erläutern.'); return [c.art, !!c.json]; })(), ['l', true]);
 gleich('F3 Vorlage «${n} Erklärungen, ${m} Begriffe»: beide festen Stücke, Wert bleibt berechnet', (function () { var c = kl('18 Erklärungen, 47 Begriffe'); return [c.art, c.segs.map(function (x) { return x.wert; })]; })(), ['l', [' Erklärungen, ', ' Begriffe']]);
