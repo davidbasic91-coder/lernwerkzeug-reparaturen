@@ -531,7 +531,9 @@
       }
       case 'treffer': LW.melde('ho-treffer', m); break;
       case 'auswahl': LW.melde('ho-auswahl', m); break;   // nacht-band (B1): Textauswahl im Rahmen (35o)
-      case 'gezogen': LW.melde('ho-gezogen', m); break;   // nacht-band: freies Verschieben (35o schreibt die Quelle)
+      case 'gezogen': LW.melde('ho-gezogen', m); break;
+      case 'gross': LW.melde('ho-gross', m); break;   // nacht-band: Alt+Pfeil
+      case 'kontext': LW.melde('ho-kontext', m); break;   // nacht-band: Rechtsklick   // nacht-band: freies Verschieben (35o schreibt die Quelle)
     }
     erfuelle(m);
   }
@@ -547,7 +549,7 @@
     else if (m.taste === 'y' || (m.taste === 'z' && m.shift)) O.wiederholen();
     else if (m.taste === 's') ui.frage('Speichern?', 'Die Ansicht hat «Speichern» gemeldet. Soll das Werkzeug jetzt speichern?', 'Speichern').then(function (ja) { if (ja) O.speichern(); });
     else if (m.taste === 'p') hinweis('drucke', 'Drucken geht in der Ansicht nicht. Lade das HTML herunter und drucke es im Browser.');
-    else if (/^[biuk]$/.test(m.taste) && LW.hoBand && LW.hoBand.taste) LW.hoBand.taste(m.taste);   // nacht-band: ⌘B/I/U/K aus der Ansicht ans Band (35o)
+    else if (/^([biuk]|f6)$/.test(m.taste) && LW.hoBand && LW.hoBand.taste) LW.hoBand.taste(m.taste, m.shift);   // nacht-band: ⌘B/I/U/K aus der Ansicht ans Band (35o)
   }
   /* nacht-band: aktuelle Textauswahl im Rahmen erfragen (35c antwortet mit «auswahl», nach einem offenen Text-Schritt) -> Promise<auswahl|null> */
   O.holeAuswahl = function () {
@@ -556,6 +558,8 @@
     S.kanal.sende({ art: 'frageauswahl' });
     return p;
   };
+  O.verlaufListe = function () { return S ? { rueck: S.verlauf.map(function (e) { return e.titel; }), vor: S.vor.map(function (e) { return e.titel; }).reverse() } : null; };   // nacht-band (Verlauf-Bereich)
+  O.springe = function (n) { return beendeBearbeiten().then(function () { for (var i = 0; i < Math.abs(n); i++) wendeVerlauf(n < 0); }); };   // nacht-band: n < 0 = n Schritte zurück
   O.verlaufStand = function () { return S ? { rueck: S.verlauf.length, vor: S.vor.length, letzter: S.verlauf.length ? S.verlauf[S.verlauf.length - 1].titel : null } : null; };   // nacht-band (Tests, Band)
 
   /* ---------- Auswahl und Bearbeiten vom Werkzeug aus ---------- */

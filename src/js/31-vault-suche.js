@@ -1105,8 +1105,9 @@
   function nimm(art) {
     var t = P.treffer[P.gewaehlt];
     if (!t) { ui.toast('Wähle zuerst einen Treffer.', 'hinweis'); return; }
-    if (!LW.zustand || !LW.zustand.doc) { ui.toast('Öffne zuerst ein Dokument.', 'hinweis'); return; }
-    if (typeof LW.einfuegenHtml === 'function' && LW.gesperrt && LW.gesperrt()) { ui.toast(LW.gesperrt(), 'hinweis'); return; }
+    var imOriginal = !!(LW.hoBand && LW.hoBand.an && LW.hoBand.an());   // nacht-band: im Original-Modus fügt 35o ins Original ein
+    if (!imOriginal && (!LW.zustand || !LW.zustand.doc)) { ui.toast('Öffne zuerst ein Dokument.', 'hinweis'); return; }
+    if (!imOriginal && typeof LW.einfuegenHtml === 'function' && LW.gesperrt && LW.gesperrt()) { ui.toast(LW.gesperrt(), 'hinweis'); return; }
     if (art === 'zitat') V.zitatEinfuegen(t); else V.einfuegen(t, P.umfang);
   }
 
@@ -1412,8 +1413,9 @@
   function lvNimm(art) {
     var t = P.treffer[P.gewaehlt];
     if (!t) { ui.toast('Wähle zuerst einen Treffer.', 'hinweis'); return; }
-    if (!LW.zustand || !LW.zustand.doc) { ui.toast('Öffne zuerst ein Dokument.', 'hinweis'); return; }
-    if (typeof LW.einfuegenHtml === 'function' && LW.gesperrt && LW.gesperrt()) { ui.toast(LW.gesperrt(), 'hinweis'); return; }
+    var imOriginal = !!(LW.hoBand && LW.hoBand.an && LW.hoBand.an());   // nacht-band: im Original-Modus fügt 35o ins Original ein
+    if (!imOriginal && (!LW.zustand || !LW.zustand.doc)) { ui.toast('Öffne zuerst ein Dokument.', 'hinweis'); return; }
+    if (!imOriginal && typeof LW.einfuegenHtml === 'function' && LW.gesperrt && LW.gesperrt()) { ui.toast(LW.gesperrt(), 'hinweis'); return; }
     var t2 = {};
     Object.keys(t).forEach(function (x) { t2[x] = t[x]; });
     if (art !== 'notiz' && L.aktiv >= 0) { var i = lvIndexVon(t.pfad, L.aktiv); if (i >= 0) t2.abschnittNr = i; }

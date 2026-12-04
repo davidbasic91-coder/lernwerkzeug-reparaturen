@@ -357,5 +357,15 @@ module.exports = function (T) {
   gleich('C23 Formatierung im Element', [R.mitFormat(hx, hp), R.mitFormat(hx, hli)], [false, true]);
   gleich('C23 Objekt im Element', [R.hatObjekt(hx, hp), R.hatObjekt(hx, hli), (function () { var o = Q.analysiere('<p>a <img src=x> b</p>'); return R.hatObjekt(o, qVon(o, 'p', 0)); })()], [false, false, true]);
   gleich('C23 Kasten mit Text zählt', R.textEinheiten(Q.analysiere('<div class=k>Hallo <b>du</b></div><div><p>x</p></div>')).map(function (u) { return u.text; }), ['Hallo du', 'x']);
+  /* C24 Block 8: Auswahlbereich, Statistik, Grösse per Taste */
+  var H8 = '<!DOCTYPE html><html><head><style>p{margin:0}</style></head><body><section class="page" id="p1"><h1 id="t">Titel hier</h1><p data-lw-name="Einstieg">Ein zwei drei.</p><img src="x.png" data-lw-ausgeblendet="" data-lw-nicht-drucken=""><script>var x=1;</script></section><section class="page"><p>Vier.</p></section></body></html>';
+  var h8 = Q.analysiere(H8), p8 = qVon(h8, 'section', 0), l8 = R.seitenElemente(h8, p8);
+  gleich('C24 Elemente der Seite', l8.map(function (e) { return [e.tag, e.id, e.name, e.text, e.aus, e.nichtDrucken]; }), [['h1', 't', '', 'Titel hier', false, false], ['p', '', 'Einstieg', 'Ein zwei drei.', false, false], ['img', '', '', '', true, true]]);
+  s = R.elementName(h8, qVon(h8, 'h1', 0), 'Kopf'); diff('C24 Element umbenennen', H8, s, { alt: '', neu: ' data-lw-name="Kopf"' });
+  gleich('C24 Name entfernen', R.elementName(h8, qVon(h8, 'p', 0), '  '), H8.replace(' data-lw-name="Einstieg"', ''));
+  gleich('C24 Name zu lang', R.elementName(h8, qVon(h8, 'p', 0), new Array(62).join('x')), { fehler: 'name' });
+  gleich('C24 Statistik', R.statistik(h8, qVon(h8, 'section', 1)), { seiten: 2, seite: 2, woerter: 6, zeichen: 31, ohneLeer: 26, absaetze: 3 });
+  s = R.groessePx(h8, qVon(h8, 'img', 0), 120.4, 80); enthaelt('C24 Grösse per Taste', s, 'style="width:120px;height:80px"');
+  gleich('C24 Grösse ungültig', R.groessePx(h8, qVon(h8, 'img', 0), 0, 80), { fehler: 'wert' });
   T.fehler = (T.fehler || 0) + fehler0; T.ok = (T.ok || 0) + ok0;
 };

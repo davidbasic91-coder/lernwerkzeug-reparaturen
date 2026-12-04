@@ -450,6 +450,13 @@
       z.n.style.translate = z.alt;
       if (z.dx || z.dy) sende({ art: 'gezogen', q: qVon(z.n), dx: z.dx, dy: z.dy }); else zeigeMarke(z.n);
     }, true);
+    D.addEventListener('contextmenu', function (e) {   // nacht-band: Rechtsklick zeigt das Menü des Werkzeugs (nicht in Feldern der Datei, nicht beim Bearbeiten)
+      if (!e.isTrusted || bearb || inFeld(e.target)) return;
+      var n = gestempelt(e.target); if (!n) return;
+      e.preventDefault(); e.stopPropagation();
+      if (n !== gewaehlt) { dazuWeg(); waehle(n); }
+      sende({ art: 'kontext', q: qVon(n), x: Math.round(e.clientX), y: Math.round(e.clientY) });
+    }, true);
     D.addEventListener('dblclick', function (e) {
       if (!e.isTrusted || bearb) return;
       var n = gestempelt(e.target);
@@ -481,6 +488,18 @@
         e.preventDefault(); e.stopPropagation();
         if (bearb && (k === 'z' || k === 'y')) beende('taste'); else if (bearb) flush();
         sende({ art: 'taste', taste: k, shift: !!e.shiftKey });
+        return;
+      }
+      if (e.key === 'F6' && !mod && !e.altKey) { e.preventDefault(); e.stopPropagation(); if (bearb) flush(); sende({ art: 'taste', taste: 'f6', shift: !!e.shiftKey }); return; }   // nacht-band: Bereichssprung ans Werkzeug
+      if (!bearb && !warte && ziehAn && gewaehlt && !mod && !inFeld(e.target) && /^Arrow(Left|Right|Up|Down)$/.test(e.key) && D.documentElement.contains(gewaehlt)) {   // nacht-band: Pfeiltasten im Modus «Frei verschieben» (Umschalt 10 px, Alt: Grösse)
+        e.preventDefault(); e.stopPropagation();
+        var st = e.shiftKey ? 10 : 1, ri = e.key.slice(5), ddx = ri === 'Left' ? -st : ri === 'Right' ? st : 0, ddy = ri === 'Up' ? -st : ri === 'Down' ? st : 0, rg0 = gewaehlt.getBoundingClientRect();
+        if (e.altKey) {   // Grösse des Inhalts (wie width/height im style): bei box-sizing:content-box ohne Innenabstand und Rand
+          var cs = getComputedStyle(gewaehlt), px = function (k) { return parseFloat(cs[k]) || 0; }, inhalt = cs.boxSizing !== 'border-box' && !(gewaehlt instanceof SVGElement);
+          var bb = Math.round(rg0.width - (inhalt ? px('paddingLeft') + px('paddingRight') + px('borderLeftWidth') + px('borderRightWidth') : 0)), hh = Math.round(rg0.height - (inhalt ? px('paddingTop') + px('paddingBottom') + px('borderTopWidth') + px('borderBottomWidth') : 0));
+          sende({ art: 'gross', q: qVon(gewaehlt), b: Math.max(1, bb + ddx), h: Math.max(1, hh + ddy) });
+        }
+        else sende({ art: 'gezogen', q: qVon(gewaehlt), dx: ddx, dy: ddy });
         return;
       }
       if (!bearb && warte) {   // Zusatz 8: Doppelklick, Bearbeiten startet gleich: Zeichen, Rücktaste, Entf aufheben (nicht in Feldern der Datei, nicht während IME)
@@ -792,7 +811,7 @@
   /* ---------- Prüfen jeder Botschaft (K3) ---------- */
   var LAGEN = { static: 1, relative: 1, absolute: 1, fixed: 1, sticky: 1 };
   function eigen(t, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(t, k); }   // A6/A7: nur eigene Schlüssel (kein constructor, toString, __proto__)
-  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1, b: 1, i: 1, u: 1, k: 1 };   // b, i, u, k: nacht-band
+  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1, b: 1, i: 1, u: 1, k: 1, f6: 1 };   // b, i, u, k, f6: nacht-band
   var MAX_TEXT = 200000, MAX_KNOTEN = 20000, MAX_SUMME = 2000000;
   function ganz(x, lo, hi) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi; }
   function zahl(x) { return typeof x === 'number' && isFinite(x); }
@@ -817,6 +836,8 @@
         return o;
       }
       case 'gezogen': return zahl(m.dx) && zahl(m.dy) && Math.abs(m.dx) <= 20000 && Math.abs(m.dy) <= 20000 ? mitQ({ art: 'gezogen', dx: Math.round(m.dx), dy: Math.round(m.dy) }) : null;   // nacht-band
+      case 'gross': return ganz(m.b, 1, 20000) && ganz(m.h, 1, 20000) ? mitQ({ art: 'gross', b: m.b, h: m.h }) : null;   // nacht-band: Grösse per Alt+Pfeil
+      case 'kontext': return ganz(m.x, -1e5, 1e5) && ganz(m.y, -1e5, 1e5) ? mitQ({ art: 'kontext', x: m.x, y: m.y }) : null;   // nacht-band: Rechtsklick
       case 'tastenweg': return ganz(m.anzahl, 1, 1e4) ? mitQ({ art: 'tastenweg', anzahl: m.anzahl }) : null;   // A5-3
       case 'wunsch': {   // Probe m9: gs = erfasste Quellknoten im Element (für die Werte der Quelle)
         var w0 = mitQ({ art: 'wunsch' });

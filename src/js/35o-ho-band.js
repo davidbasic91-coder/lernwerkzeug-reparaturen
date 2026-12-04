@@ -524,6 +524,7 @@
       '@keyframes lw-erscheinen{from{opacity:0}}@keyframes lw-einblenden{from{opacity:0}}@keyframes lw-einfliegen{from{opacity:0;translate:0 2em}}@keyframes lw-zoomen{from{opacity:0;scale:.6}}@keyframes lw-pulsieren{50%{opacity:.55}}@keyframes lw-vergroessern{50%{scale:1.12}}'
   };
   R.ANIMATIONEN = ['erscheinen', 'einblenden', 'einfliegen', 'zoomen', 'pulsieren', 'vergroessern'];
+  R.AUSGANG = ['ausblenden', 'hinausfliegen'];   // nacht-band (B8): Ausgangs-Effekte wirken nur in der Vorführung beim Verlassen der Seite; ohne Regel in der Datei bleibt der Inhalt sichtbar
   R.hatStil = function (a, art) { return a.el.some(function (n) { return n.tagName === 'style' && attr(n, 'data-lw-stil') === art; }); };
   R.stilBlock = function (a, art) {   // gibt die Quelle mit dem Block zurück (unverändert, wenn es ihn schon gibt)
     if (R.hatStil(a, art)) return a.src;
@@ -1250,9 +1251,9 @@
     return src;
   };
   /* Bild frei auf der Seite: am Ende der Seite, absolut (Seite wird position:relative, wenn nötig) */
-  R.bildFrei = function (a, p, daten, alt) {
+  R.bildFrei = function (a, p, daten, alt, mm) {   // mm: Breite (Vorgabe 50)
     if (!/^data:image\/(png|jpeg|gif|webp|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(String(daten))) return fehl('art');
-    var pos = R.stilWert(a, p, 'position'), src = Q().fuegeEin(a, p, '<img src="' + daten + '" alt="' + escA(alt || '') + '" style="position:absolute;left:20mm;top:20mm;width:50mm;height:auto">', 'ende');
+    var pos = R.stilWert(a, p, 'position'), src = Q().fuegeEin(a, p, '<img src="' + daten + '" alt="' + escA(alt || '') + '" style="position:absolute;left:20mm;top:20mm;width:' + (mm > 0 && mm <= 400 ? Math.round(mm) : 50) + 'mm;height:auto">', 'ende');
     if (istFehler(src)) return src;
     return pos && pos !== 'static' ? src : R.stile(Q().analysiere(src), [p], { position: 'relative' });
   };
@@ -1337,6 +1338,28 @@
   };
   R.hatObjekt = function (a, q) { var ja = false; (function geh(n) { kinder(n).forEach(function (k) { if (!k.tagName) return; if (/^(img|svg|video|audio|iframe|object|embed|canvas|input|select|textarea|button|math|picture)$/.test(k.tagName)) ja = true; else geh(k); }); })(knoten(a, q)); return ja; };
   R.mitFormat = function (a, q) { return kinder(knoten(a, q)).some(function (k) { return !!k.tagName; }); };
+
+  /* ---------- Block 8 (nacht-band): Auswahlbereich, Statistik, Grösse per Taste ---------- */
+  R.seitenElemente = function (a, p) {   // direkte Elemente der Seite (bzw. des body) mit ihren Merkern, in Reihenfolge der Datei
+    var n = knoten(a, p); if (!n) return [];
+    return kinder(n).filter(function (k) { return k.tagName && k.lwQ && !/^(script|style|template|link|meta)$/.test(k.tagName); }).map(function (k) {
+      return { q: k.lwQ, tag: k.tagName, id: attr(k, 'id') || '', name: attr(k, 'data-lw-name') || '', text: R.textVon(a, k.lwQ).slice(0, 60),
+        aus: attr(k, 'data-lw-ausgeblendet') != null, nichtDrucken: attr(k, MK.nichtDrucken) != null, gesperrt: attr(k, MK.gesperrt) != null };
+    });
+  };
+  R.elementName = function (a, q, name) {   // eigener Name im Auswahlbereich (data-lw-name); leer = Name weg
+    name = String(name == null ? '' : name).trim(); if (name.length > 60) return fehl('name');
+    return R.attrs(a, [q], 'data-lw-name', name || null);
+  };
+  R.statistik = function (a, seite) {   // Zahlen für die Statusanzeige (aus der HTML, ohne Skript- und Stiltext)
+    var us = R.textEinheiten(a), t = us.map(function (u) { return u.text; }).join(' '), s = R.seiten(a);
+    return { seiten: s.length, seite: seite ? s.indexOf(seite) + 1 : 0, woerter: t.split(/\s+/).filter(function (x) { return /[0-9A-Za-zÀ-ÖØ-öø-ÿĀ-ž]/.test(x); }).length,
+      zeichen: t.length, ohneLeer: t.replace(/\s/g, '').length, absaetze: us.length };
+  };
+  R.groessePx = function (a, q, b, h) {   // Alt+Pfeil: Breite und Höhe in px (das style-Attribut gilt vor den Regeln der Datei)
+    if (!(b >= 1 && h >= 1 && b <= 20000 && h <= 20000)) return fehl('wert');
+    return R.stile(a, [q], { width: Math.round(b) + 'px', height: Math.round(h) + 'px' });
+  };
 
 })();
 
@@ -1751,7 +1774,7 @@
   });
   def('fassung.seite', function () { var a = O().analyse(), w = O().wahl(); return w && w.q && R.seiteVon(a, w.q) ? true : 'Zuerst etwas auf der Seite anklicken.'; }, function () {
     menuBei(document.activeElement, [['lehrperson', 'Seite nur Lehrperson'], ['lernende', 'Seite nur Lernende'], [null, 'Seite für alle']].map(function (x) { return { text: x[1], aktion: function () { var a = O().analyse(); schreibe('Fassung der Seite', R.attrs(a, [R.seiteVon(a, O().wahl().q)], R.MARKER.fassung, x[0])); } }; }), 'Fassung der Seite'); return true; });
-  R.ANIMATIONEN.forEach(function (n) {
+  R.ANIMATIONEN.concat(R.AUSGANG).forEach(function (n) {
     def('animation.effekt.' + n, wahlGrund, function () { return mitObjektenStil('Animation: ' + n, 'animation', function (a, qs) { return R.attrsMitStil(a, qs, 'data-lw-animation', n, 'animation'); }); },
       { gedrueckt: function () { var a = O().analyse(), w = O().wahl(); return !!(w && w.q && R.attr(a, w.q, 'data-lw-animation') === n); } });
   });
@@ -1907,7 +1930,11 @@
     'if(a==="aufdecken")return [{clipPath:{rechts:"inset(0 100% 0 0)",links:"inset(0 0 0 100%)",unten:"inset(0 0 100% 0)",oben:"inset(100% 0 0 0)"}[r]||"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}];return KF[a]||null;}' +
     'function neu(p){try{p.getAnimations({subtree:true}).forEach(function(x){if(typeof CSSAnimation!=="undefined"&&x instanceof CSSAnimation){x.cancel();x.play();}});}catch(e){}}' +
     'function zeige(m){var l=L();if(m.modus==="alle"){l.forEach(function(s){s.style.visibility="";});document.body.style.transform="";document.documentElement.style.overflow="";akt=null;return;}if(!l.length)return;' +
-    'var i=Math.max(0,Math.min(l.length-1,m.i|0)),p=l[i];akt=p;l.forEach(function(s){s.style.visibility=s===p?"":"hidden";});passe(p);neu(p);var u=m.uebergang,k=u&&u.art?bew(u.art,u.richtung):null;' +
+    'var i=Math.max(0,Math.min(l.length-1,m.i|0)),p=l[i];' +
+    'var weg=akt&&akt!==p&&!m.still?[].slice.call(akt.querySelectorAll("[data-lw-animation=ausblenden],[data-lw-animation=hinausfliegen]")):[];' +
+    'if(weg.length&&weg[0].animate){weg.forEach(function(x){x.animate(x.getAttribute("data-lw-animation")==="ausblenden"?[{opacity:1},{opacity:0}]:[{transform:"none",opacity:1},{transform:"translateY(2em)",opacity:0}],{duration:600,easing:"ease-in",fill:"forwards"});});' +
+    'parent.postMessage({lw:"schau",art:"ausgang",n:weg.length},"*");setTimeout(function(){weg.forEach(function(x){x.getAnimations().forEach(function(a){a.cancel();});});zeige2(m,l,i,p);},650);return;}zeige2(m,l,i,p);}' +
+    'function zeige2(m,l,i,p){akt=p;l.forEach(function(s){s.style.visibility=s===p?"":"hidden";});passe(p);neu(p);var u=m.uebergang,k=u&&u.art?bew(u.art,u.richtung):null;' +
     'if(k&&p.animate&&!m.still)p.animate(k,{duration:Math.max(50,(u.dauer||0.7)*1000),easing:"ease-out"});parent.postMessage({lw:"schau",art:"gezeigt",i:i,n:l.length},"*");}' +
     'addEventListener("message",function(e){if(e.source!==parent||!e.data||e.data.lw!=="schau")return;if(e.data.art==="zeige")zeige(e.data);});' +
     'addEventListener("keydown",function(e){parent.postMessage({lw:"schau",art:"taste",key:e.key},"*");if(/^(Arrow|Page|Home|End| |Escape)/.test(e.key))e.preventDefault();},true);' +
@@ -1915,7 +1942,7 @@
     'addEventListener("resize",function(){if(akt)passe(akt);});function bereit(){parent.postMessage({lw:"schau",art:"bereit",n:L().length},"*");}if(document.readyState==="complete")bereit();else addEventListener("load",bereit);})();';
   function schauText(src) { var s = '<script data-lw-schau>' + SCHAU_SKRIPT + '<\/script>', m = /<\/body\s*>/i.exec(src); return m ? src.slice(0, m.index) + s + src.slice(m.index) : src + s; }
   var SCH = null;   // { box, ansichten: [{ frames: [{ f, versatz, bereit }], notiz, naechste, uhr }], seiten, i, n, start, auto, beamer, quelle, modus }
-  B.schauLaeuft = function () { return SCH ? { i: SCH.i, n: SCH.n, modus: SCH.modus, rolle: SCH.rolle, beamer: !!(SCH.beamer && !SCH.beamer.closed) } : null; };
+  B.schauLaeuft = function () { return SCH ? { i: SCH.i, n: SCH.n, modus: SCH.modus, rolle: SCH.rolle, beamer: !!(SCH.beamer && !SCH.beamer.closed), ausgang: SCH.ausgang || 0 } : null; };
   function rahmen(dok, quelle) { var f = dok.createElement('iframe'); f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('title', 'Vorführung'); f.style.cssText = 'border:0;width:100%;height:100%;background:#000;display:block'; f.srcdoc = schauText(quelle); return f; }
   function seiteDaten(i) { var s = SCH.seiten[i] || {}; return s.uebergang ? { art: s.uebergang, richtung: s.richtung, dauer: s.dauer } : null; }
   function schickeAlle(still) {
@@ -1953,6 +1980,7 @@
     if (e.data.art === 'bereit') { fr.bereit = true; if (!SCH.n) SCH.n = e.data.n; schickeAlle(true); }
     else if (e.data.art === 'taste') taste(e.data.key);
     else if (e.data.art === 'gezeigt') { SCH.gezeigt = (SCH.gezeigt || 0) + 1; }
+    else if (e.data.art === 'ausgang') { SCH.ausgang = (SCH.ausgang || 0) + (+e.data.n || 0); }   // nacht-band (B8): Ausgangs-Effekte gespielt (Zähler für Tests)
   }
   function tasteDoc(e) { if (!SCH || e.defaultPrevented) return; if (/^(Arrow|Page|Home|End|Escape|Enter|Backspace)| /.test(e.key)) { e.preventDefault(); e.stopPropagation(); taste(e.key); } }
   function ansichtBauen(dok, rolle, quelle) {
@@ -2788,6 +2816,166 @@
   /* Eigene Wörter gelten für alle Dokumente (Ablage), nicht für ein Werkzeug-Dokument: der Werkzeug-Grund «Öffne zuerst ein Dokument» gilt hier nicht */
   def('sprache.eigene-woerter', function () { return LW.befehle && LW.befehle['sprache.eigene-woerter'] ? true : 'Fehlt in dieser Fassung.'; }, function () { return LW.befehle['sprache.eigene-woerter'].ausfuehren(); });
 
+  /* ---------- Block 8 (nacht-band): Formatvorlagen-Bereich, Verlauf, Auswahlbereich, Statuszeile, Navigation, Tasten, Rechtsklick, Schnellzugriff ---------- */
+  function befehlsEintraege(l) { return l.map(function (x) { if (x === 'trenner') return x; var g = B.aktiv(x[1]); return { text: x[0], gesperrt: g === true ? undefined : g, aktion: function () { B.fuehre(x[1], x[2]); } }; }); }
+  /* Formatvorlagen: Liste aus B.vorlagen (Tags und Klassen der Datei), ✓ = Vorlage des gewählten Elements */
+  function vorlageJetzt() { var a = O().analyse(), q = wq(); if (!q) return null; return { tag: a.el[q - 1].tagName, klassen: String(R.attr(a, q, 'class') || '').split(/\s+/).filter(Boolean), stil: R.attr(a, q, 'style') }; }
+  function istJetzt(v, j) { return !!j && (v.id === 'tag:' + j.tag || (v.id.indexOf('klasse:') === 0 && j.klassen.indexOf(v.id.slice(7)) >= 0)); }
+  function vorlageBenutzt(a, v) {
+    if (v.id.indexOf('tag:') === 0) { var t = v.id.slice(4); return a.el.some(function (n) { return n.tagName === t; }); }
+    var k = ' ' + v.id.slice(7) + ' '; return a.el.some(function (n, i) { return (' ' + (R.attr(a, i + 1, 'class') || '') + ' ').indexOf(k) >= 0; });
+  }
+  def('formatvorlagen.bereich', function () { return true; }, function () {
+    var el = ui.el, nurBenutzt = true, halter = el('div', { 'data-ho': 'vorlagen-liste' }), info = el('p', { class: 'lw-text-leise' }), filter = el('div', { class: 'lw-such-zeile' });
+    function zeichne() {
+      var a = O().analyse(), j = vorlageJetzt(), l = B.vorlagen().filter(function (v) { return !nurBenutzt || vorlageBenutzt(a, v) || istJetzt(v, j); });
+      halter.textContent = ''; filter.textContent = '';
+      filter.appendChild(ui.knopf((nurBenutzt ? '✓ ' : '') + 'Empfohlen (in der Datei benutzt)', 'klein', function () { nurBenutzt = true; zeichne(); }));
+      filter.appendChild(ui.knopf((nurBenutzt ? '' : '✓ ') + 'Alle', 'klein', function () { nurBenutzt = false; zeichne(); }));
+      l.forEach(function (v) { halter.appendChild(el('div', { class: 'lw-such-zeile', 'data-ho': 'vorlage', 'data-id': v.id }, [ui.knopf((istJetzt(v, j) ? '✓ ' : '') + v.name, 'klein', function () { if (B.fuehre('vorlage.setzen', v.id) !== false) setTimeout(zeichne, 400); })])); });
+      if (!l.length) halter.appendChild(el('p', { text: 'Keine Formatvorlagen gefunden.' }));
+      info.textContent = !j ? 'Zuerst einen Absatz oder ein Element anklicken; dann setzt ein Klick die Vorlage.' : j.stil ? '+ Abweichung: Das Element hat direkte Formatierung (style). «Abweichung entfernen» nimmt sie weg, «Neu definieren» macht sie zur Vorlage.' : 'Das Element folgt nur seiner Vorlage (keine Abweichung).';
+    }
+    zeichne();
+    ui.dialog({ titel: 'Formatvorlagen', breite: 520, inhalt: el('div', { class: 'lw-feldgruppe', 'data-ho': 'vorlagen' }, [filter, halter, info, el('div', { class: 'lw-such-zeile' }, [
+      ui.knopf('Abweichung entfernen', 'klein', function () { var q = wq(); if (!q) { toast(TEXTE.wahl); return; } var a = O().analyse(); if (schreibe('Abweichung entfernen', R.attrs(a, [q], 'style', null), wahlVerschoben(a, a.src))) setTimeout(zeichne, 400); }),
+      ui.knopf('Vorlage aus Element neu definieren', 'klein', function () { if (B.fuehre('vorlage.neu-definieren') !== false) setTimeout(zeichne, 400); })])]), knoepfe: [{ text: 'Schliessen', art: 'ghost' }] });
+    return true;
+  });
+  alias('bereich:formatvorlagen-liste', 'formatvorlagen.bereich');
+  def('panel:formatvorlage', function () { return true; }, function () {
+    var j = vorlageJetzt();
+    menuBei(document.activeElement, B.vorlagen().map(function (v) { return { text: (istJetzt(v, j) ? '✓ ' : '') + v.name, gesperrt: j ? undefined : TEXTE.wahl, aktion: function () { B.fuehre('vorlage.setzen', v.id); } }; }).concat(['trenner', { text: 'Alle Formatvorlagen …', aktion: function () { B.fuehre('formatvorlagen.bereich'); } }]), 'Formatvorlage');
+    return true;
+  });
+  /* Verlauf: Liste der Schritte; ein Sprung macht mehrere Schritte rückgängig oder wiederholt sie */
+  def('bereich:verlauf-liste', function () { return O().verlaufListe ? true : 'Fehlt in dieser Fassung.'; }, function () {
+    var el = ui.el, halter = el('div', { 'data-ho': 'verlauf-liste' });
+    function zeichne() {
+      var v = O().verlaufListe(); halter.textContent = ''; if (!v) return;
+      var z = [{ titel: 'Datei geöffnet', n: -v.rueck.length }].concat(v.rueck.map(function (t, i) { return { titel: t, n: i + 1 - v.rueck.length }; }), v.vor.map(function (t, i) { return { titel: t, n: i + 1, vor: true }; }));
+      z.forEach(function (s) {
+        halter.appendChild(el('div', { class: 'lw-such-zeile', 'data-ho': 'schritt', 'data-n': String(s.n) }, [el('span', { class: s.vor ? 'lw-text-leise' : '', text: (s.n === 0 ? '▸ ' : '') + s.titel }),
+          s.n ? ui.knopf(s.n < 0 ? 'Hierher zurück' : 'Bis hier wiederholen', 'klein', function () { O().springe(s.n).then(function () { setTimeout(zeichne, 400); }); }) : el('span', { class: 'lw-text-leise', text: 'jetzt' })]));
+      });
+    }
+    zeichne();
+    ui.dialog({ titel: 'Verlauf', breite: 520, inhalt: el('div', { class: 'lw-feldgruppe' }, [el('p', { class: 'lw-text-leise', text: 'Grau = rückgängig gemacht (lässt sich wiederholen). Ein Sprung macht mehrere Schritte auf einmal rückgängig oder wiederholt sie.' }), halter]), knoepfe: [{ text: 'Schliessen', art: 'ghost' }] });
+    return true;
+  });
+  /* Auswahlbereich: Elemente der aktuellen Seite (sonst des body) */
+  function bereichWurzel() { var a = O().analyse(); if (!a) return 0; var p = aktSeite() || R.seiten(a)[0]; if (p) return p; for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'body') return i + 1; return 0; }
+  def('bereich:auswahl-liste', function () { return bereichWurzel() ? true : TEXTE.seite; }, function () {
+    var el = ui.el, halter = el('div', { 'data-ho': 'auswahl-liste' }), wurzel = bereichWurzel(), wurzelId = (function () { var a = O().analyse(); return a.el[wurzel - 1].sourceCodeLocation.startOffset; })(), mehr = [];
+    function jetzt() { var a = O().analyse(); for (var i = 0; i < a.el.length; i++) if (a.el[i].sourceCodeLocation && a.el[i].sourceCodeLocation.startOffset === wurzelId) return i + 1; return bereichWurzel(); }
+    function tu(titel, fn) { var a = O().analyse(), neu = fn(a); if (schreibe(titel, neu, wahlVerschoben(a, neu))) setTimeout(zeichne, 400); }
+    function zeichne() {
+      var a = O().analyse(), w = jetzt(), l = R.seitenElemente(a, w), sel = wq(); wurzelId = a.el[w - 1].sourceCodeLocation.startOffset; halter.textContent = '';
+      l.forEach(function (e, i) {
+        var box = el('input', { type: 'checkbox', 'aria-label': 'Mehrfachwahl' }); box.checked = mehr.indexOf(i) >= 0;
+        box.addEventListener('change', function () { var k = mehr.indexOf(i); if (box.checked && k < 0) mehr.push(i); if (!box.checked && k >= 0) mehr.splice(k, 1); var qs = mehr.map(function (j) { return l[j] && l[j].q; }).filter(Boolean); if (qs.length) { O().waehle(qs[0]); setTimeout(function () { B.mehr = qs.length > 1 ? qs : []; auf(); }, 300); } });
+        halter.appendChild(el('div', { class: 'lw-such-zeile', 'data-ho': 'element', 'data-q': String(e.q) }, [box,
+          el('span', { text: (e.q === sel ? '▸ ' : '') + (e.name || (e.tag + (e.id ? '#' + e.id : ''))) + (e.text ? ' – ' + e.text : '') + (e.gesperrt ? ' (gesperrt)' : '') }),
+          ui.knopf('Wählen', 'klein', function () { O().waehle(e.q); setTimeout(zeichne, 300); }),
+          ui.knopf('↑', 'klein', function () { var P = LW.hoPanel; tu('Verschieben', function (b) { return P.schiebe(b, e.q, 'hoch'); }); }),
+          ui.knopf('↓', 'klein', function () { var P = LW.hoPanel; tu('Verschieben', function (b) { return P.schiebe(b, e.q, 'runter'); }); }),
+          ui.knopf(e.aus ? 'Einblenden' : 'Ausblenden', 'klein', function () { tu(e.aus ? 'Einblenden' : 'Ausblenden', function (b) { return R.attrsMitStil(b, [e.q], 'data-lw-ausgeblendet', e.aus ? null : '', 'ausgeblendet'); }); }),
+          ui.knopf(e.nichtDrucken ? 'Drucken' : 'Nicht drucken', 'klein', function () { tu(e.nichtDrucken ? 'Drucken' : 'Nicht drucken', function (b) { return R.attrsMitStil(b, [e.q], R.MARKER.nichtDrucken, e.nichtDrucken ? null : '', 'druck'); }); }),
+          ui.knopf('Umbenennen', 'klein', function () { ui.eingabe('Element umbenennen', 'Name im Auswahlbereich (leer = kein Name)', e.name, 'Übernehmen').then(function (v) { if (v != null) tu('Umbenennen', function (b) { return R.elementName(b, e.q, v); }); }); })]));
+      });
+      if (!l.length) halter.appendChild(el('p', { text: 'Auf dieser Seite gibt es keine Elemente.' }));
+    }
+    zeichne();
+    ui.dialog({ titel: 'Auswahlbereich', breite: 760, inhalt: el('div', { class: 'lw-feldgruppe' }, [el('p', { class: 'lw-text-leise', text: 'Elemente der Seite in der Reihenfolge der Datei. ↑/↓ verschiebt in der Datei (und damit in der Stapelung). Ausblenden lässt den Platz frei. Jede Änderung ist ein Schritt.' }), halter]), knoepfe: [{ text: 'Schliessen', art: 'ghost' }] });
+    return true;
+  });
+  /* Statuszeile: Seite x von y, Wörter, Zeichen, Zoom (unten in der Hülle; ein/aus) */
+  B.statusAn = false;
+  function statusZeichne() {
+    var h = O().huelle && O().huelle(), z = h && h.querySelector('[data-ho=statuszeile]');
+    if (!B.statusAn || !h || !O().analyse()) { if (z) z.parentNode.removeChild(z); return; }
+    if (!z) { z = ui.el('div', { 'data-ho': 'statuszeile', class: 'lw-text-leise', role: 'status', style: 'position:absolute;left:0;right:0;bottom:0;padding:2px 10px;background:var(--lw-flaeche, #fff);border-top:1px solid rgba(0,0,0,.12);font-size:12px;z-index:5' }); if (getComputedStyle(h).position === 'static') h.style.position = 'relative'; h.appendChild(z); }
+    var s = R.statistik(O().analyse(), aktSeite());
+    z.textContent = (s.seiten ? 'Seite ' + (s.seite || '–') + ' von ' + s.seiten + ' · ' : '') + s.woerter + ' Wörter · ' + s.zeichen + ' Zeichen (' + s.ohneLeer + ' ohne Leerzeichen) · Sprache Deutsch (Schweiz) · Zoom ' + Math.round((B.zoom || 1) * 100) + ' %';
+  }
+  def('ui:statusleiste', function () { return true; }, function () { B.statusAn = !B.statusAn; statusZeichne(); return true; }, { gedrueckt: function () { return B.statusAn; } });
+  LW.an('ho-wahl', function () { if (B.statusAn) statusZeichne(); }); LW.an('ho-quelle', function () { if (B.statusAn) setTimeout(statusZeichne, 0); }); LW.an('ho-bereit', function () { if (B.statusAn) statusZeichne(); });
+  /* Navigation (Seitenleiste): Seiten, Gliederung, Sprungziele, Suchen */
+  def('ui:seitenleiste', function () { return true; }, function () {
+    var el = ui.el, a = O().analyse(), seiten = R.seiten(a), zeile = function (text, q, tiefe) { return el('div', { class: 'lw-such-zeile', 'data-ho': 'nav', style: tiefe ? 'padding-left:' + (tiefe * 14) + 'px' : '' }, [ui.knopf(text, 'klein', function () { O().waehle(q); })]); };
+    var gl = []; a.el.forEach(function (n, i) { var m = /^h([1-4])$/.exec(n.tagName); if (m) gl.push(zeile(R.textVon(a, i + 1).slice(0, 70) || n.tagName, i + 1, +m[1] - 1)); });
+    var zi = R.ziele(a).slice(0, 200).map(function (x) { return zeile('#' + x.id + (x.text ? ' – ' + x.text.slice(0, 60) : ''), x.q, 0); });
+    var se = seiten.map(function (p, i) { var h = a.el.slice(p).filter(function (n, k) { return /^h[1-6]$/.test(n.tagName) && R.seiteVon(a, p + k + 1) === p; })[0]; return zeile('Seite ' + (i + 1) + (h ? ' – ' + R.textVon(a, h.lwQ).slice(0, 60) : ''), p, 0); });
+    ui.dialog({ titel: 'Navigation', breite: 560, inhalt: el('div', { class: 'lw-feldgruppe', 'data-ho': 'navigation' }, [
+      ui.knopf('Suchen …', 'klein', function () { B.fuehre('suchen.oeffnen'); }),
+      el('h3', { text: 'Seiten (' + seiten.length + ')' })].concat(se.length ? se : [el('p', { class: 'lw-text-leise', text: 'Die Datei hat keine Seiten (section.page).' })],
+      [el('h3', { text: 'Gliederung' })], gl.length ? gl : [el('p', { class: 'lw-text-leise', text: 'Keine Überschriften h1–h4.' })],
+      [el('h3', { text: 'Sprungziele' })], zi.length ? zi : [el('p', { class: 'lw-text-leise', text: 'Keine Elemente mit id.' })])), knoepfe: [{ text: 'Schliessen', art: 'ghost' }] });
+    return true;
+  });
+  /* Tasten */
+  def('taste:text-bearbeiten', wahlGrund, function () { O().bearbeite(wq()); return true; });
+  def('taste:pfeile', wahlGrund, function (arg) {
+    var a = O().analyse(), q = wq();
+    if (arg && (arg.dx || arg.dy)) return schreibe('Frei verschieben', R.verschiebeFrei(a, q, +arg.dx || 0, +arg.dy || 0), { umbruch: true });
+    if (arg && arg.b && arg.h) return schreibe('Grösse', R.groessePx(a, q, +arg.b, +arg.h), { umbruch: true });
+    if (!B.zieh) B.fuehre('objekt.frei');
+    toast('Pfeiltasten schieben das gewählte Element um 1 px (Umschalt: 10 px), Alt+Pfeil ändert die Grösse. Das geht im Modus «Frei verschieben» (jetzt an). Jeder Tastendruck ist ein Schritt.', 'hinweis');
+    return true;
+  });
+  LW.an('ho-gross', function (g) { var a = O().analyse(); if (!a || !g || !g.q) return; schreibe('Grösse', R.groessePx(a, g.q, g.b, g.h), { umbruch: true }); });
+  var BEREICHE = [function () { return document.getElementById('lw-band'); }, function () { var h = O().huelle(); return h && h.querySelector('.lw-ho-buehne iframe'); }, function () { var h = O().huelle(); return h && h.querySelector('.lw-ho-spalte'); }, function () { var h = O().huelle(); return h && h.querySelector('.lw-ho-kopf'); }];
+  B.bereichNr = -1;
+  function sichtbarB(e) { if (!e || e.closest('[hidden], [inert], [aria-hidden="true"]')) return false; var r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width >= 2 && r.height >= 2 && c.visibility !== 'hidden' && c.display !== 'none'; }
+  function bereichJetzt() {   // Bereich mit dem Fokus (sonst der zuletzt angesprungene)
+    var a = document.activeElement; if (!a) return B.bereichNr;
+    for (var i = 0; i < BEREICHE.length; i++) { var r = BEREICHE[i](); if (r && (r === a || r.contains(a))) return i; }
+    return B.bereichNr;
+  }
+  function bereichSprung(zurueck) {
+    B.bereichNr = bereichJetzt();
+    for (var t = 0; t < BEREICHE.length; t++) {
+      B.bereichNr = (B.bereichNr + (zurueck ? -1 : 1) + BEREICHE.length) % BEREICHE.length;
+      var r = BEREICHE[B.bereichNr](); if (!r) continue;
+      var f = r.tagName === 'IFRAME' ? (sichtbarB(r) ? r : null) : [].slice.call(r.querySelectorAll('button:not([disabled]), [tabindex]:not([tabindex="-1"]), input, select, textarea')).filter(sichtbarB)[0];
+      if (f && f.focus) { f.focus(); if (document.activeElement === f) return true; }
+    }
+    return false;
+  }
+  def('taste:f6', function () { return true; }, function (arg) { return bereichSprung(!!(arg && arg.zurueck)); });
+  if (typeof document.addEventListener === 'function') document.addEventListener('keydown', function (e) { if (e.key === 'F6' && !e.metaKey && !e.ctrlKey && !e.altKey && B.an && B.an()) { e.preventDefault(); bereichSprung(e.shiftKey); } }, true);
+  /* Rechtsklick: Menü des Werkzeugs (aus der Ansicht über die Brücke, oder per Knopf am gewählten Element) */
+  function kontextMenu(x, y) {
+    ui.menu(x, y, befehlsEintraege([['Ausschneiden', 'bearbeiten.ausschneiden'], ['Kopieren', 'bearbeiten.kopieren'], ['Einfügen', 'bearbeiten.einfuegen'], 'trenner',
+      ['Text bearbeiten', 'taste:text-bearbeiten'], ['Duplizieren', 'objekt.duplizieren'], ['Löschen', 'objekt.loeschen'], 'trenner',
+      ['Link am Objekt …', 'objekt.link'], ['Kommentar …', 'kommentar.neu'], ['Nicht drucken', 'objekt.nicht-drucken'], ['Formatvorlage …', 'panel:formatvorlage'], 'trenner',
+      ['Umgebendes Element wählen', 'objekt.waehlen'], ['Auswahlbereich …', 'bereich:auswahl-liste']]), { titel: 'Element' });
+  }
+  LW.an('ho-kontext', function (m) {
+    var h = O().huelle(), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!f || !m) return;
+    var r = f.getBoundingClientRect(), z = B.zoom || 1; setTimeout(function () { kontextMenu(r.left + m.x * z, r.top + m.y * z); }, 120);
+  });
+  def('ui:rechtsklick', wahlGrund, function () { var r = document.activeElement && document.activeElement.getBoundingClientRect ? document.activeElement.getBoundingClientRect() : { left: 200, bottom: 200 }; kontextMenu(r.left, r.bottom + 6); return true; });
+  /* Schnellzugriff und Dokumentmenü */
+  def('ui:schnellzugriff', function () { return true; }, function () {
+    menuBei(document.activeElement, befehlsEintraege([['Speichern', 'dokument.speichern'], ['Rückgängig', 'bearbeiten.rueckgaengig'], ['Wiederholen', 'bearbeiten.wiederholen'], ['Verlauf …', 'bereich:verlauf-liste']]).concat([{ text: 'Drucken / PDF …', aktion: function () { LW.fuehreAus('export.pdf'); } }]), 'Schnellzugriff');
+    return true;
+  });
+  def('ui:kopfleiste-dokumentmenue', function () { return true; }, function () {
+    var nw = 'Gilt nur für Dokumente im Werkzeug (Ablage). Das Original ist eine Datei auf deinem Rechner.';
+    menuBei(document.activeElement, befehlsEintraege([['Speichern', 'dokument.speichern'], ['Fassungen …', 'fassung.zeigen']]).concat([{ text: 'HTML herunterladen', aktion: function () { if (O().herunterladen) O().herunterladen(); } }, 'trenner',
+      { text: 'Papierkorb', gesperrt: nw }, { text: 'Klassenkopie', gesperrt: nw }, { text: 'Lernsituation zuordnen', gesperrt: nw }]), 'Dokument');
+    return true;
+  });
+  def('bereich:einstellungen', function () { return LW.befehle && LW.befehle['einstellungen.zeigen'] ? true : 'Fehlt in dieser Fassung.'; }, function () { return LW.befehle['einstellungen.zeigen'].ausfuehren(); });
+
+  /* ---------- Block 9 (nacht-band): Vault (Obsidian) im Original ---------- */
+  /* Suchen und Lesen in der grossen Ansicht (die Leiste rechts liegt unter dem Original); «Einfügen» setzt den Text nach dem gewählten Element bzw. dem Block der Schreibmarke */
+  def('vault.suche', function () { return LW.befehle && LW.befehle['vault.lesen'] ? true : 'Die Vault-Suche fehlt in dieser Fassung.'; }, function (arg) { return LW.befehle['vault.lesen'].ausfuehren(typeof arg === 'string' ? arg : undefined); });
+  werkzeugDialog('vault.lesen'); werkzeugDialog('vault.neu-einlesen'); werkzeugDialog('vault.ordner');
+  if (typeof LW.einfuegenHtml === 'function') { var einH = LW.einfuegenHtml; LW.einfuegenHtml = function (html, opt) { return B.an() ? einsetzen(opt && opt.vorlage === 'zitat' ? 'Zitat aus dem Vault' : 'Text aus dem Vault', html, 'nach') : einH.apply(this, arguments); }; }   // nacht-band
+
+
   /* ---------- Gründe für alles, was (noch) nicht gebaut ist ---------- */
   var NUR_WERKZEUG = 'Gilt nur für Dokumente im Werkzeug. Im Original-Modus gibt es dafür kein Gegenstück in der HTML.';
   var NUR_ANSICHT = 'Nur Ansicht im Werkzeug-Modell; die Vorschau des Originals zeigt die Datei, wie der Browser sie druckt.';
@@ -2818,7 +3006,6 @@
     'projekt.speichern-v2': NUR_WERKZEUG, 'projekt.speichern-geschuetzt': NUR_WERKZEUG, 'ablage.sicherung-datei': 'Sicherung der Werkzeug-Ablage; das Original speichert «Speichern» als HTML-Datei.', 'ablage.migration-pruefen': NUR_WERKZEUG,
     'bibliothek.papierkorb': NUR_WERKZEUG, 'bibliothek.filter-zuruecksetzen': NUR_WERKZEUG, 'dokument.papierkorb': NUR_WERKZEUG, 'dokument.klassenkopie': NUR_WERKZEUG, 'dokument.lernsituation': NUR_WERKZEUG, 'meine-bilder.verwalten': NUR_WERKZEUG,
     'import.pptx': NUR_WERKZEUG, 'felder.einfuegen.auswahl': 'Auswahlliste gibt es im PDF nicht (Entscheid D7: nur Text, Kästchen, Optionsfeld). Optionsfelder nehmen.', 'felder.einfuegen.liste': 'Auswahlliste gibt es im PDF nicht (Entscheid D7). Optionsfelder nehmen.',
-    'animation.effekt.ausblenden': 'Ausgangs-Effekte lassen den Inhalt in der HTML danach unsichtbar; sinnvoll erst in einer Bildschirmpräsentation (Schau), die im Original-Modus noch nicht gebaut ist.', 'animation.effekt.hinausfliegen': 'Ausgangs-Effekte lassen den Inhalt in der HTML danach unsichtbar; noch nicht gebaut (braucht die Schau).',
     'objekt.einfuegen': 'Objekt einfügen: «Einfügen» → HTML (35k).', 'objekt.einfuegen-original': 'Objekt einfügen: «Einfügen» → HTML (35k).'
   };
   var DURCH = /^(ho\.|befehlsfeld|einstellungen|hilfe\.(zeigen|tasten|ueber)(?![\w-])|app\.|band\.|anzeige\.|export\.pdf|export\.broschuere)/;
@@ -2954,21 +3141,21 @@
   var platz = null;
   function bandRein(huelle) {
     var band = document.getElementById('lw-band'); if (!band || !huelle) return;
-    if (!platz) platz = { eltern: band.parentNode, nach: band.nextSibling };
+    if (!platz) platz = { eltern: band.parentNode, nach: band.nextSibling, band: band };
     var koerper = huelle.querySelector('.lw-ho-koerper');
     huelle.insertBefore(band, koerper || null);
     band.classList.add('lw-band--ho');
     zeichne(true);
   }
   function bandRaus() {
-    var band = document.getElementById('lw-band'); if (!band || !platz) return;
+    var band = platz && (document.getElementById('lw-band') || platz.band); if (!band || !platz) return;   // die Hülle ist beim Schliessen schon weg (35d abbauen): das Band hängt dann nicht mehr im Dokument
     platz.eltern.insertBefore(band, platz.nach && platz.nach.parentNode === platz.eltern ? platz.nach : null);
     band.classList.remove('lw-band--ho'); platz = null;
     zeichne(true);
   }
   function zeichne(mitReiter) { try { if (LW.bandO && LW.bandO.neuZeichnen) LW.bandO.neuZeichnen(mitReiter); else if (LW.bandO && LW.bandO.aktualisiere) LW.bandO.aktualisiere(); } catch (e) { console.error('LW hoBand zeichnen', e); } }
   function auf() { try { if (LW.bandO && LW.bandO.aktualisiere) LW.bandO.aktualisiere(); } catch (e) { /* weiter */ } }
-  B.taste = function (k) { var id = { b: 'text.fett', i: 'text.kursiv', u: 'text.unterstrichen', k: 'link.einfuegen' }[k]; if (id && B.an()) B.fuehre(id); };
+  B.taste = function (k, shift) { if (k === 'f6') { if (B.an()) B.fuehre('taste:f6', { zurueck: !!shift }); return; } var id = { b: 'text.fett', i: 'text.kursiv', u: 'text.unterstrichen', k: 'link.einfuegen' }[k]; if (id && B.an()) B.fuehre(id); };
 
   LW.an('ho-offen', function (d) { leiteUm(); element(); if (!begruendetAn && window.MutationObserver) { var bd = document.getElementById('lw-band'); if (bd) { begruendetAn = true; var plan = 0; new MutationObserver(function () { if (plan) return; plan = setTimeout(function () { plan = 0; teileBegruenden(); }, 0); }).observe(bd, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-disabled'] }); } } B.sel = null; B.mehr = []; B.zieh = false; B.pinsel = null; bandRein(d && d.huelle); });
   LW.an('ho-zu', function () { B.sel = null; B.mehr = []; B.zieh = false; B.pinsel = null; bandRaus(); });
