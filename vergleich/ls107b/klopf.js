@@ -20,11 +20,11 @@ run(async(W,FILE)=>{
   await sleep(300);const p2=await W.fev(POSI(i));const k=fr.w/p2.innerW;
   const txt=await W.fev(`window.__emStellen[${i}].data.trim().slice(0,50)`);
   await W.mouse(fr.x+p2.x*k,fr.y+p2.y*k,2);
-  let ce=false,nt=[];for(let w=0;w<(+process.env.WARTE||12);w++){await sleep(300);ce=await ceDa();nt=(await W.toasts()).filter(t=>!tv.includes(t));if(ce||nt.length)break;}
-  const lg=await W.evalJs('JSON.stringify(window.__log.splice(0))');res.push({i,txt,ce,nt,lg});console.log(i,ce?'BEARB':'ABGEL',JSON.stringify(txt),nt.join(' | ').slice(0,60),lg.slice(0,300));
-  await W.key('Escape');await sleep(400);
+  let ce=false,nt=[],dg=false;for(let w=0;w<(+process.env.WARTE||12);w++){await sleep(300);ce=await ceDa();nt=(await W.toasts()).filter(t=>!tv.includes(t));dg=await W.evalJs(`!!document.querySelector('.lw-dialog')`);if(ce||nt.length||dg)break;}
+  const lg=await W.evalJs('JSON.stringify(window.__log.splice(0))');res.push({i,txt,ce,nt,lg,dg});console.log(i,ce?'BEARB':dg?'DIALOG':'ABGEL',JSON.stringify(txt),nt.join(' | ').slice(0,60),lg.slice(0,300));
+  await W.key('Escape');await sleep(400);if(dg){await W.evalJs(`document.querySelectorAll('.lw-dialog [data-knopf],.lw-dialog button').forEach((b,k)=>{if(/Abbrechen/.test(b.textContent))b.click()})`);await sleep(300);}
  }
- const ok=res.filter(r=>r.ce).length,still=res.filter(r=>!r.ce&&!(r.nt||[]).length&&r.s!=='nichtErreichbar').length;
- console.log(`stellen ${info.stellen} bearbeitbar ${ok} still ${still} nichtErreichbar ${res.filter(r=>r.s).length} quelleGleich ${(await quelle())===q0}`);
+ const ok=res.filter(r=>r.ce).length,still=res.filter(r=>!r.ce&&!r.dg&&!(r.nt||[]).length&&r.s!=='nichtErreichbar').length;
+ console.log(`stellen ${info.stellen} bearbeitbar ${ok} still ${still} dialog ${res.filter(r=>r.dg).length} nichtErreichbar ${res.filter(r=>r.s).length} quelleGleich ${(await quelle())===q0}`);
  fs.writeFileSync(process.env.OUTJSON||'/tmp/klopf.json',JSON.stringify({info,res},null,1));
 });
