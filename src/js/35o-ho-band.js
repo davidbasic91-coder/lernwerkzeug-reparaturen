@@ -307,7 +307,7 @@
 
   /* ---------- Links ---------- */
   R.urlGut = function (u) {
-    u = String(u || '').replace(/[\u0000- �]/g, '');
+    u = String(u || '').replace(/[\u0000- \uFFFD]/g, '');
     if (!u) return false;
     return !/^(javascript|vbscript|data):/i.test(u);
   };
