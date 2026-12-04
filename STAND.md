@@ -14,6 +14,14 @@ Gemischt wird nur von der Leitung, in `nacht/gesamt`. Stand `nacht/gesamt`: **bc
 Last-Regel (David): Last ≤ 4 Kerne. Seit 12:45 startet die Leitung alle Messläufe aus einer Warteschlange (`scratchpad/em-schlange.sh`): höchstens 2 zugleich, Start nur bei load1 < 4. Bau-Agenten starten Chrome nur bei load1 < 4.
 Bauzweige werden alle 30 Min. auf GitHub gepusht (`scratchpad/push-bau.sh`, Leitung).
 
+### Mac (ab 12:50, Zustimmung David, über den Prüfer)
+Der Mac (18 Kerne) übernimmt rechenintensive Arbeit auf eigenen Zweigen `nacht/mac-*`; gemischt wird nur von der Leitung.
+- `nacht/mac-endmessung`: Endmessung auf Messstand 92a28de (index sha 3a79b676) für lzk210-lernende, lzk210-planung, lzk216-lernende, lzk216-planung, wissen-ls206, zf-ls105, zf-ls204-lp, ls208-loesungen, modell-folien. Cloud-Warteschlange und die lokalen Mess-Agenten dieser Dateien sind gestoppt (12:49); Teilstände in scratchpad/em-final-abgebrochen/. Lokal fertig blieb nur modell-folien Lauf 2 (Schritt 7 vollständig, nicht ausgewertet) als Zusatzbeleg.
+- `nacht/mac-beleg-skriptfett`: Browserbeleg skriptfett an ls107 (Regel 5).
+- Belege nach Regel 5 für timer, kopffuss, cknoepfe, ls107b: Mac, sobald die Leitung den Stand meldet; die Cloud-Agenten bauen Code und Tests.
+- `nacht/mac-pdf105`: ls105 «kein PDF entstanden» (Auftrag 1 von pdf107 entfällt).
+- `nacht/mac-modell-skript`: modell/modell-original 304 stille Ablehnungen in Schritt 8.
+
 ### Laufend
 | Zweig | Aufgabe | Wer | letzter Commit auf GitHub | in nacht/gesamt? |
 |---|---|---|---|---|
