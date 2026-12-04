@@ -12,7 +12,7 @@
        fettTag 'mehrheit' | 'b' | 'strong' (ebenso kursiv/durch), markierung false (true: neue Elemente tragen data-lw-band=""),
        kommentar 'attribut' (data-lw-kommentar) | 'html-kommentar', master 'stilregel' (gemeinsame CSS-Regel der Seiten).
    · Kennzeichen in der Datei (Davids Ja 03.12.2026): Präfix data-lw-…, unsichtbar, nur vom Werkzeug ausgewertet:
-       data-lw-kommentar, data-lw-gruppe, data-lw-ebene, data-lw-gesperrt, data-lw-nicht-drucken, data-lw-stichwort, data-lw-fassung, data-lw-notiz. */
+       data-lw-kommentar, data-lw-gruppe, data-lw-ebene, data-lw-gesperrt, data-lw-nicht-drucken, data-lw-stichwort, data-lw-fassung, data-lw-notiz, data-lw-abschnitt (Abschnittsumbruch, F3 Welle 1). */
 (function () {
   'use strict';
   var LW = window.LW;
@@ -955,7 +955,7 @@
 
   /* ---------- Kennzeichen (data-lw-…) ---------- */
   var MK = R.MARKER = { kommentar: 'data-lw-kommentar', gruppe: 'data-lw-gruppe', ebene: 'data-lw-ebene', gesperrt: 'data-lw-gesperrt', nichtDrucken: 'data-lw-nicht-drucken',
-    stichwort: 'data-lw-stichwort', fassung: 'data-lw-fassung', notiz: 'data-lw-notiz', band: 'data-lw-band', verzeichnis: 'data-lw-verzeichnis' };
+    stichwort: 'data-lw-stichwort', fassung: 'data-lw-fassung', notiz: 'data-lw-notiz', band: 'data-lw-band', verzeichnis: 'data-lw-verzeichnis', abschnitt: 'data-lw-abschnitt' };
   R.mitMarker = function (a, name) { var l = []; a.el.forEach(function (n, i) { if (attr(n, name) != null) l.push(i + 1); }); return l; };
   R.kommentarHtml = function (a, q, text) {   // Vorschlag B: HTML-Kommentar vor dem Element
     return Q().fuegeEin(a, q, '<!-- LW-Kommentar: ' + String(text).replace(/--/g, '‑‑').replace(/>/g, '›') + ' -->', 'vor');
@@ -986,6 +986,19 @@
     var src = R.attrs(a, qs, name, wert);
     if (istFehler(src) || wert === null) return src;
     var b = Q().analysiere(src); return R.stilBlock(b, art);
+  };
+  /* Abschnittsumbruch davor (F3, Welle 1). Im Werkzeug beginnt ein neuer Abschnitt immer auf einer neuen Seite (10d-fluss.js: block.abschnitt -> seiteVorher) und trägt eigene
+     Seitenangaben (07b-abschnitte.js). Im HTML-Original: das Element trägt data-lw-abschnitt (unterscheidbar vom blossen Seitenumbruch) und break-before:page.
+     Der Wert des Kennzeichens merkt, ob der Seitenumbruch schon vorher da war («seite»): dann bleibt er beim Entfernen stehen. Zweiter Klick = Entfernen. */
+  R.abschnitt = function (a, qs) {
+    var q = qs[0], m = attr(knoten(a, q), MK.abschnitt);
+    if (m != null) {
+      var s1 = R.attrs(a, [q], MK.abschnitt, null);
+      if (m === 'seite' || R.stilWert(a, q, 'break-before') !== 'page') return s1;
+      return R.stile(Q().analysiere(s1), [q], { 'break-before': null });
+    }
+    var schon = R.stilWert(a, q, 'break-before') === 'page', s2 = schon ? a.src : R.stile(a, [q], { 'break-before': 'page' });
+    return R.attrs(Q().analysiere(s2), [q], MK.abschnitt, schon ? 'seite' : '');
   };
   R.ebenenNamen = function (a) { var g = {}, l = []; a.el.forEach(function (n) { var v = attr(n, MK.ebene); if (v != null && !g[v]) { g[v] = 1; l.push(v); } }); return l; };
   R.inEbene = function (a, name) { var l = []; a.el.forEach(function (n, i) { if (attr(n, MK.ebene) === name) l.push(i + 1); }); return l; };
@@ -2458,8 +2471,10 @@
   def('liste.einruecken', zielGrund, function () { return mitBloecken('Einzug vergrössern', function (a, qs) { return R.einzug(a, qs, 1); }); });
   def('liste.ausruecken', zielGrund, function () { return mitBloecken('Einzug verkleinern', function (a, qs) { return R.einzug(a, qs, -1); }); });
   def('absatz.seitenumbruch', zielGrund, function () { return mitBloecken('Seitenumbruch davor', function (a, qs) { return R.stilUm(a, qs.slice(0, 1), 'break-before', 'page'); }); });
+  function blockGedrueckt(fn) { return function () { var z = zahlZiel(); return !!z && fn(z.a, z.q); }; }
   def('absatz.zusammenhalten', zielGrund, function () { return mitBloecken('Absätze zusammenhalten', function (a, qs) { return R.stilUm(a, qs, 'break-inside', 'avoid'); }); });
-  def('absatz.abschnitt', zielGrund, function () { return mitBloecken('Abschnittsumbruch', function (a, qs) { return R.stilUm(a, qs.slice(0, 1), 'break-before', 'page'); }); });
+  def('absatz.abschnitt', zielGrund, function () { return mitBloecken('Abschnittsumbruch', function (a, qs) { return R.abschnitt(a, qs); }); },
+    { gedrueckt: blockGedrueckt(function (a, q) { return R.attr(a, q, R.MARKER.abschnitt) != null; }) });
   def('sprache.silbentrennung', zielGrund, function () { return mitBloecken('Silbentrennung', function (a, qs) { return R.stilUm(a, qs, 'hyphens', 'auto'); }); });
   def('vorlage.einzug', zielGrund, function (arg) { var f = arg && arg.feld === 'rechts' ? 'margin-right' : 'margin-left', v = arg ? arg.wert / 10 : 0; return mitBloecken('Einzug', function (a, qs) { var o = {}; o[f] = v ? v + 'cm' : null; return R.stile(a, qs, o); }); });
   def('vorlage.abstand', zielGrund, function (arg) { var f = arg && arg.feld === 'danach' ? 'margin-bottom' : 'margin-top', v = arg ? arg.wert : 0; return mitBloecken('Abstand', function (a, qs) { var o = {}; o[f] = v + 'pt'; return R.stile(a, qs, o); }); });

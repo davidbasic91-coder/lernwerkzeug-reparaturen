@@ -88,7 +88,7 @@ function rein(neuesHtml) { S.laden(neuesHtml || H); }
   pruefe('F3 Abschnitt beginnt auf neuer Seite (break-before:page)', /<p id="c"[^>]*break-before:page/.test(abschnitt));
   pruefe('F3 gedrückt-Zustand: an', B3.BEF['absatz.abschnitt'].gedrueckt && B3.BEF['absatz.abschnitt'].gedrueckt() === true);
   await tu(S3, 'absatz.abschnitt'); pruefe('F3 zweiter Klick nimmt den Abschnitt weg = Original Byte für Byte', sha(S3.src) === sha(H));
-  await tu(S3, 'absatz.abschnitt'); S3.rueck(); S3.rueck(); pruefe('F3 Rückgängig = Original (sha256)', sha(S3.src) === sha(H));
+  await tu(S3, 'absatz.abschnitt'); while (S3.verlauf.length) S3.rueck(); pruefe('F3 Rückgängig bis zum Anfang = Original (sha256)', sha(S3.src) === sha(H));
   S3.laden(H); waehle(S3, 'c'); await tu(S3, 'absatz.seitenumbruch'); var mitSeite = S3.src; await tu(S3, 'absatz.abschnitt'); await tu(S3, 'absatz.abschnitt');
   pruefe('F3 war der Seitenumbruch schon da, bleibt er nach Abschnitt aus/an (Byte gleich)', sha(S3.src) === sha(mitSeite));
 
