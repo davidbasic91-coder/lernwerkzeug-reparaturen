@@ -11,7 +11,7 @@ var ctx = { console: console, TextEncoder: TextEncoder }; ctx.window = ctx; vm.c
 vm.runInContext(fs.readFileSync(path.join(P, 'lib-neu', 'parse5.js'), 'utf8'), ctx);
 ctx.LW = {};
 function lade(f) { try { vm.runInContext(fs.readFileSync(path.join(S, f + '.js'), 'utf8'), ctx, { filename: f + '.js' }); return true; } catch (e) { console.log('fehlt/Fehler: ' + f + ' ' + e.message); return false; } }
-lade('35b-ho-quelle'); lade('35j-ho-css'); lade('35o-ho-band');
+lade('35b-ho-quelle'); lade('35j-ho-css'); lade('35o-ho-band'); lade('35q-ho-erzeugt');
 var mitOberflaeche = false;   // ohne LW.ui: nur reine Hilfen
 var R = ctx.LW.hoBand.rein; ctx.LW.hoBand.def = null;
 lade('35p-f-vorlage'); lade('35p-j-skriptschutz'); lade('35p-k-formatvorlagen');
@@ -54,7 +54,7 @@ if (SK) {
 }
 var sk = fs.existsSync(path.join(S, '35p-j-skriptschutz.js')) ? fs.readFileSync(path.join(S, '35p-j-skriptschutz.js'), 'utf8') : '';
 pruefe('S10 Rahmen fängt Skriptfehler ab (preventDefault, Botschaft sf-fehler)', /addEventListener\('error'/.test(sk) && /preventDefault/.test(sk) && /sf-fehler/.test(sk));
-pruefe('S10 35d leitet sf-Botschaften weiter', /\^\(pb\|sf\)-/.test(fs.readFileSync(path.join(S, '35d-ho-ansicht.js'), 'utf8')));
+pruefe('S10 35d leitet sf-Botschaften weiter', /\^\(pb\|sf[|a-z]*\)-/.test(fs.readFileSync(path.join(S, '35d-ho-ansicht.js'), 'utf8')));
 
 /* ---------- F Formatvorlagen ---------- */
 pruefe('F0 Modul 35p-k geladen', !!FV && typeof FV.liste === 'function');
@@ -134,7 +134,7 @@ if (VG) {
   pruefe('V2 Rückgängig = Original (sha256)', typeof e1 === 'string' && sha(rueck(VA, e1)) === sha(VA));
   pruefe('V3 Status nach Annehmen', VG.status(Q.analysiere(e1), km) === 'angenommen' && VG.status(Q.analysiere(VA), km) === 'offen');
   var alle = VG.alleAnnehmen(VA, L);
-  pruefe('V4 Alle annehmen: Text gleich der anderen Fassung (bis auf das neue Element)', alle.fehler === 0 && alle.angenommen === 4 && /Titel neu/.test(alle.src) && alle.src.indexOf('Nur hier') < 0 && /Ende Ganz neu\./.test(alle.src));
+  pruefe('V4 Alle annehmen: Ergebnis = andere Fassung, byte-gleich (neues Element als Element, gelöschtes entfernt)', alle.fehler === 0 && alle.angenommen === 4 && alle.src === VB);
   pruefe('V4 Rückgängig = Original', sha(rueck(VA, alle.src)) === sha(VA));
   pruefe('V5 gleiche Fassung: keine Unterschiede', VG.unterschiede(VA, VA).liste.length === 0);
   var L8 = process.env.LS208 || '/tmp/claude-0/s/114070685768/scratchpad/testdateien/ls208.html';
@@ -146,6 +146,43 @@ if (VG) {
     pruefe('V6 ls208: Annehmen = andere Fassung, Rückgängig = Original', e8 === h8b && sha(rueck(h8, e8)) === sha(h8));
   }
 }
+if (VG && VG.marken) {
+  /* Nachauftrag: neue Elemente als Element, Gestaltung, CSS, Skript-Text, Marken im Dokument */
+  var GA = '<!DOCTYPE html>\n<html><head><style>\n.a { color: red; }\n.weg { margin: 0; }\n</style></head><body>\n<section><h2>Kapitel</h2>\n<p class="x">Ein <b>fetter</b> Satz.</p>\n</section>\n<p>Schluss</p>\n<script>var t = "Hallo Welt"; document.title = t;</script>\n<script type="application/json" id="d">{"entwurf": "Entwurf zur Durchsicht"}</script>\n</body></html>';
+  var GB = '<!DOCTYPE html>\n<html><head><style>\n.a { color: blue; }\n.neu { padding: 2px; }\n</style></head><body>\n<section><h2>Kapitel</h2>\n<p class="y">Ein <i>fetter</i> Satz.</p>\n</section>\n<div class="kasten"><h3>Neu</h3>\n<p>Zwei Absätze</p></div>\n<p>Schluss</p>\n<script>var t = "Hallo Wald"; document.title = t;</script>\n<script type="application/json" id="d">{"entwurf": "Entwurf, bitte prüfen"}</script>\n</body></html>';
+  var gu = VG.unterschiede(GA, GB), arten = gu.liste.map(function (x) { return x.art; }).join(',');
+  pruefe('V8 Arten: format, neu (Element), skript (JS und JSON), css (' + arten + ')', gu.liste.some(function (x) { return x.art === 'format'; }) && gu.liste.filter(function (x) { return x.art === 'neu'; }).length === 1 && gu.liste.filter(function (x) { return x.art === 'skript'; }).length === 2 && gu.liste.filter(function (x) { return x.art === 'css'; }).length === 3);
+  var gn = gu.liste.filter(function (x) { return x.art === 'neu'; })[0];
+  pruefe('V9 neues Element: das ganze <div class="kasten"> mit h3 und p, ein Eintrag', !!gn && gn.element && gn.tag === 'div');
+  var gn1 = gn ? VG.annehmen(GA, gn) : null;
+  pruefe('V9 Annehmen fügt das Element ein (nach der section), Rückgängig = Original', typeof gn1 === 'string' && gn1.indexOf('</section>\n<div class="kasten"><h3>Neu</h3>\n<p>Zwei Absätze</p></div>\n<p>Schluss</p>') > 0 && sha(rueck(GA, gn1)) === sha(GA));
+  var gf = gu.liste.filter(function (x) { return x.art === 'format'; })[0];
+  pruefe('V10 Gestaltung: class x -> y und Zeichenformat (fett weg, kursiv dazu) erkannt', !!gf && /class/.test(gf.beschreibung.join(' ')) && /kursiv dazu/.test(gf.beschreibung.join(' ')) && /fett weg/.test(gf.beschreibung.join(' ')));
+  var gf1 = gf ? VG.annehmen(GA, gf) : null;
+  pruefe('V10 Annehmen: <p class="y">Ein <i>fetter</i> Satz.</p>, Rückgängig = Original', typeof gf1 === 'string' && gf1.indexOf('<p class="y">Ein <i>fetter</i> Satz.</p>') > 0 && sha(rueck(GA, gf1)) === sha(GA));
+  var gs = gu.liste.filter(function (x) { return x.art === 'skript'; });
+  var gs1 = gs.length ? VG.annehmen(GA, gs[0]) : null, gs2 = gs.length > 1 ? VG.annehmen(GA, gs[1]) : null;
+  pruefe('V11 Skript-Text: "Hallo Welt" -> "Hallo Wald" im Skript', typeof gs1 === 'string' && gs1.indexOf('var t = "Hallo Wald"') > 0 && sha(rueck(GA, gs1)) === sha(GA));
+  pruefe('V11 JSON-Daten: Entwurf-Text übernommen', typeof gs2 === 'string' && gs2.indexOf('{"entwurf": "Entwurf, bitte prüfen"}') > 0 && sha(rueck(GA, gs2)) === sha(GA));
+  var gc = gu.liste.filter(function (x) { return x.art === 'css'; });
+  pruefe('V12 CSS: geändert (.a), neu (.neu), weg (.weg)', gc.some(function (x) { return x.sel === '.a' && !x.neuRegel && !x.wegRegel; }) && gc.some(function (x) { return x.neuRegel && x.sel === '.neu'; }) && gc.some(function (x) { return x.wegRegel && x.sel === '.weg'; }));
+  var galle = VG.alleAnnehmen(GA, gu.liste);
+  pruefe('V13 Alle annehmen = andere Fassung byte-gleich (' + galle.angenommen + ' angenommen, ' + galle.fehler + ' Fehler)', galle.src === GB);
+  pruefe('V13 danach kein Unterschied mehr; Rückgängig = Original', VG.unterschiede(galle.src, GB).liste.length === 0 && sha(rueck(GA, galle.src)) === sha(GA));
+  var mk = VG.marken(gu.liste);
+  pruefe('V14 Marken für das Dokument: je Eintrag eine, mit Stelle (q) bzw. Selektor/Skript-Text', mk.length === gu.liste.length && mk.every(function (m) { return m.q || m.sel || m.vorher; }));
+  [['ls208', process.env.LS208 || '/tmp/claude-0/s/114070685768/scratchpad/testdateien/ls208.html'], ['ls107', process.env.LS107 || '/tmp/claude-0/s/114070685768/scratchpad/testdateien/lernbegleiter-ls107.html']].forEach(function (d) {
+    if (!fs.existsSync(d[1])) return;
+    var h = fs.readFileSync(d[1], 'utf8'), hb = /<\/h2>/.test(h) ? h.replace(/<\/h2>/, '</h2>\n<p class="vgl-neu">Ein ganz neuer Absatz zum Vergleich.</p>') : h.replace(/<\/li>/, '</li>\n<li class="vgl-neu">Ein ganz neuer Punkt zum Vergleich</li>');   // ls107 hat kein <p>/<h2> in der Quelle
+    var uu = VG.unterschiede(h, hb), nn = uu.liste.filter(function (x) { return x.art === 'neu'; });
+    pruefe('V15 ' + d[0] + ': neuer Absatz -> genau ein Eintrag «neu» als Element (' + uu.liste.map(function (x) { return x.art; }).join(',') + ')', uu.liste.length === 1 && nn.length === 1 && nn[0].element);
+    var an = nn.length ? VG.annehmen(h, nn[0]) : null;
+    pruefe('V15 ' + d[0] + ': Annehmen = andere Fassung byte-gleich, Rückgängig = Original', an === hb && sha(rueck(h, an)) === sha(h));
+  });
+}
+var c35c = fs.readFileSync(path.join(S, fs.readdirSync(S).filter(function (f) { return /^35c/.test(f); })[0]), 'utf8'), c35o = fs.readFileSync(path.join(S, '35o-ho-band.js'), 'utf8');
+pruefe('A1 Auswahl meldet «eigen» (Text direkt im gestempelten Element) und 35c gibt es weiter', /function eigenText/.test(c35c) && /au\.eigen = true/.test(c35c) && /ag\.eigen = true/.test(c35c));
+pruefe('A1 35o: Text vom Skript im Element selbst -> das Element (keine Ablehnung)', /if \(m\.eigen === true\) return \{ a: a, qs:/.test(c35o));
 var vk = fs.existsSync(path.join(S, '35p-l-vergleich.js')) ? fs.readFileSync(path.join(S, '35p-l-vergleich.js'), 'utf8') : '';
 pruefe('V7 W14 (vergleich.zeigen) mit Annehmen/Ablehnen', /B\.def\('vergleich\.zeigen'/.test(vk) && /vgl-annehmen/.test(vk) && /vgl-ablehnen/.test(vk));
 
