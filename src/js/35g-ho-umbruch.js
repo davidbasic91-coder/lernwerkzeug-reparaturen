@@ -4,7 +4,7 @@
 
    Messung (Form):
    { seiten: [{ q, id, klassen, auto (data-lw-auto="1"), faden2 (direktes Kind .faden2), platz (px: Oberkante .faden2 − Oberkante erster Fluss-Block),
-                ueberlauf? (nur Seiten ohne .faden2), nr? (gedruckte Seitenzahl, sonst Index + 1),
+                ueberlauf? (nur Seiten ohne .faden2; dort ist platz = Seitenende − Oberkante erster Fluss-Block, nacht/ablehnungen), nr? (gedruckte Seitenzahl, sonst Index + 1),
                 kinder: [{ q, tag, klassen, h (px inkl. margin-bottom), felder? (Anzahl Eingabefelder) }] }],   // kinder = alle direkten Element-Kinder der section, in Reihenfolge
      ids?: [alle Ids der Datei], verteilt?: true wenn die Datei schon an Lernende ging }
    q = Stelle in der Analyse (LW.hoQuelle.analysiere), mit der gemessen wurde.
@@ -64,10 +64,15 @@
   function fortsetzung(grund, id) {
     return !!grund && typeof id === 'string' && id.length === grund.length + 1 && id.indexOf(grund) === 0 && /[b-z]/.test(id.charAt(grund.length));
   }
+  function ohneFadenTeilbar(s) { return !s.faden2 && !!s.ueberlauf && !!s.id && +s.platz > 0; }
   U.ketten = function (seiten) {
     var ketten = [], akt = null;
     seiten.forEach(function (s, i) {
-      if (!s.faden2) { akt = null; return; }
+      if (!s.faden2) {   // nacht/ablehnungen: Seite ohne .faden2, die überläuft, bricht um wie Word (Platz bis zum Seitenende); Fortsetzungen des Werkzeugs gehören dazu
+        if (akt && akt.ohne && s.auto && fortsetzung(akt.grund, s.id)) { akt.seiten.push(i); return; }
+        if (ohneFadenTeilbar(s)) { akt = { grund: s.id, seiten: [i], ohne: true }; ketten.push(akt); return; }
+        akt = null; return;
+      }
       if (akt && fortsetzung(akt.grund, s.id)) akt.seiten.push(i);
       else { akt = { grund: s.id || '', seiten: [i] }; ketten.push(akt); }
     });
@@ -105,7 +110,7 @@
     var seiten = m.seiten || [], meld = [], neueSeiten = [], weg = [], aenderung = false;
     var alle = (m.ids || seiten.map(function (s) { return s.id; })).filter(Boolean);
     seiten.forEach(function (s) {
-      if (!s.faden2 && s.ueberlauf) meld.push(meldung('ueberlauf', 'Seite «' + (s.id || '?') + '» läuft über. Seiten ohne Fusszeile (.faden2) werden nicht umbrochen.', s.id));
+      if (!s.faden2 && s.ueberlauf && !ohneFadenTeilbar(s)) meld.push(meldung('ueberlauf', 'Seite «' + (s.id || '?') + '» läuft über. ' + (!s.id ? 'Sie hat keine Id; ohne Id lässt sich keine Fortsetzungsseite benennen.' : 'Ihr Seitenende liess sich nicht messen.'), s.id));
     });
     var ergebnis = U.ketten(seiten).map(function (k) {
       var Z = k.seiten.map(function (i) { return zustand(seiten[i]); }), vorher = Z.length;
@@ -167,7 +172,7 @@
     weg.forEach(function (z) { wegIds[z.id] = true; });
     schritte.forEach(function (x) { if (x.art === 'neueSeite') neueSeiten.forEach(function (z) { if (z.id === x.id) z.nachId = x.nach; }); });
     seiten.forEach(function (s) {
-      if (!wegIds[s.id] || !s.faden2) reihe.push({ s: s });
+      if (!wegIds[s.id] || !(s.faden2 || s.auto)) reihe.push({ s: s });
       var kette = [s.id], weiter = true;
       while (weiter) {
         weiter = false;
@@ -201,7 +206,7 @@
       } else {
         var n = x.neu, vs = n.vorlage.s, fest = vs.kinder.filter(function (b) { return hat(b, FEST); }), mitte2 = [];
         n.gruppen.forEach(function (g) { mitte2 = mitte2.concat(g.kinder); });
-        nachher.push({ q: null, id: n.id, klassen: vs.klassen, auto: true, faden2: true, platz: n.platz,
+        nachher.push({ q: null, id: n.id, klassen: vs.klassen, auto: true, faden2: !!vs.faden2, platz: n.platz,
           kinder: fest.filter(function (b) { return hat(b, ['thumbs']); }).concat(n.kopfBlock ? [n.kopfBlock] : [], mitte2, fest.filter(function (b) { return hat(b, ['faden2']); })) });
       }
     });

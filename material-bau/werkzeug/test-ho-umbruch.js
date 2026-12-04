@@ -302,6 +302,23 @@ var s7 = U.plane(miss(S7));
 gleich('ohne faden2: nur Meldung', arten(s7), ['meldung']);
 gleich('ohne faden2: Meldung Überlauf', [s7[0].typ, s7[0].seite], ['ueberlauf', 'cover']);
 gleich('ohne faden2: wende ändert nichts', U.wende(Q.analysiere(S7), s7), S7);
+/* 10b (nacht/ablehnungen): Seite ohne faden2 mit Id und messbarem Seitenende bricht um (früher nur Meldung «Seiten ohne Fusszeile werden nicht umbrochen») */
+var S7b = datei([
+  '<section class="page" id="frei" data-raum="100" data-ueber="1">\n  ' + p(40, 'X1') + '\n  ' + p(40, 'X2') + '\n  ' + p(40, 'X3') + '\n</section>',
+  seite('k1', 110, [TH, band(10), p(30, 'A1'), F2])
+]);
+var r7b = rund(S7b);
+gleich('ohne faden2 umbrechen: Schritte', arten(struktur(r7b.schritte)), ['neueSeite', 'verschiebe', 'nummern']);
+gleich('ohne faden2 umbrechen: keine Überlauf-Meldung', meldungen(r7b.schritte, 'ueberlauf').length, 0);
+gleich('ohne faden2 umbrechen: Seiten danach', bild(r7b.neu), { frei: ['X1', 'X2'], freib: ['X3'], k1: ['thumbs', 'band', 'A1', 'faden2'] });
+pruefe('ohne faden2 umbrechen: Fortsetzung data-lw-auto', /<section class="page" id="freib"[^>]*data-lw-auto="1"/.test(r7b.neu));
+wiederholung('ohne faden2 umbrechen', r7b.neu);
+(function () {   // Rückgängig byte-gleich (Q.patch wie 35d)
+  var pt = Q.patch(S7b, r7b.neu), zur = Q.wendePatch(r7b.neu, pt, true);
+  if (zur != null) gleich('ohne faden2 umbrechen: Rückgängig = Original', require('crypto').createHash('sha256').update(zur).digest('hex'), require('crypto').createHash('sha256').update(S7b).digest('hex'));
+})();
+var S7c = datei(['<section class="page" data-raum="100" data-ueber="1">\n  ' + p(40, 'X1') + '\n  ' + p(80, 'X2') + '\n</section>']);
+gleich('ohne faden2 und ohne Id: Meldung mit Grund', meldungen(U.plane(miss(S7c)), 'ueberlauf').map(function (m) { return /keine Id/.test(m.text); }), [true]);
 
 /* 11 Einzelne Gruppe zu gross: Meldung, kein Verschieben */
 var S8 = datei([seite('k1', 110, [TH, band(10), b('h3', '', 10, 'H'), p(200, 'A1'), F2])]);

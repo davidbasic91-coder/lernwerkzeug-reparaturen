@@ -616,7 +616,8 @@
       });
       /* Oberkante des Platzes: erster Fluss-Block; ohne Fluss die Unterkante des letzten Kopf-Blocks, sonst die Oberkante des ersten Schluss-Blocks, sonst die Seite */
       var ab = erste ? erste.top : letzterKopf ? (letzterKopf.unten || letzterKopf.top + letzterKopf.h) : ersterSchluss ? ersterSchluss.top : s.top;
-      var o = { q: s.q, id: s.id, klassen: s.klassen, auto: s.auto, faden2: s.faden2, platz: s.faden2 ? s.faden2Top - ab : 0,
+      var o = { q: s.q, id: s.id, klassen: s.klassen, auto: s.auto, faden2: s.faden2, platz: s.faden2 ? s.faden2Top - ab : (typeof s.unten === 'number' ? s.unten - ab : 0),   // nacht/ablehnungen: ohne .faden2 bis zum Seitenende
+       
         kinder: kl.map(function (k) { return { q: k.q, tag: k.tag, klassen: k.klassen, h: k.h, felder: k.felder }; }) };
       if (!s.faden2) { var ue = ueberSeite(s); if (ue) o.ueberlauf = ue; }
       if (!s.q) ohneQ = true;
