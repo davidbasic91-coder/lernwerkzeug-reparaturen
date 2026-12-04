@@ -97,6 +97,40 @@ gleich('F13 anderer Text -> null', R.auswahlAusGlobal(Q.analysiere(HB.replace('A
 /* F14 Schreibmarke (leere Auswahl) */
 var gc = R.globalAuswahl(ab, m(ab, q1, 0, 5, 0, 5)); gleich('F14 Schreibmarke', R.auswahlAusGlobal(ab, gc), { a: { q: q1, i: 0, o: 5 }, e: { q: q1, i: 0, o: 5 } });
 
+/* ---------- P4: Formatvorlage neu definieren und ändern (35p-f-vorlage.js), über die Stilregeln der Datei (35j) ---------- */
+if (!ctx.LW.hoCss) vm.runInContext(fs.readFileSync(path.join(T.P, 'src', 'js', '35j-ho-css.js'), 'utf8'), ctx, { filename: '35j-ho-css.js' });
+ctx.document = ctx.document || { querySelector: function () { return null; } };
+vm.runInContext(fs.readFileSync(path.join(T.P, 'src', 'js', '35p-f-vorlage.js'), 'utf8'), ctx, { filename: '35p-f-vorlage.js' });
+var HV = '<!DOCTYPE html><html><head><style>\np { color: #333; line-height: 1.2; }\n.hin { font-weight: 700; }\n</style></head><body>\n<p id="p1" style="color:red;margin-top:4pt">Eins</p>\n<p>Zwei</p>\n<p class="hin">Drei</p>\n<h2>Titel</h2>\n</body></html>';
+var av = Q.analysiere(HV), qp1 = qVon(av, 'p', 0), qp3 = qVon(av, 'p', 2), qh = qVon(av, 'h2');
+/* F15 neu definieren: style des Elements wird Regel p, style fällt weg */
+var nd = R.vorlageNeuDefinieren(av, qp1);
+var ndS = diff('F15 neu definieren', HV, nd);
+pruefe('F15 Regel p hat color:red und margin-top', ndS && /p \{ color: red; line-height: 1\.2;\s*margin-top: ?4pt;? ?\}/.test(ndS));
+pruefe('F15 style am Element weg', ndS && ndS.indexOf('<p id="p1">Eins</p>') > 0);
+gleich('F15 ohne direkte Formatierung -> Fehler', R.vorlageNeuDefinieren(av, qVon(av, 'p', 1)), { fehler: 'direkt' });
+/* F16 Werte der Vorlage lesen */
+var wv = R.vorlageWerte(av, qVon(av, 'p', 1));
+gleich('F16 Werte p', [wv.selektor, wv.neu, wv.werte.color, wv.werte['line-height'], wv.werte['font-size']], ['p', false, '#333', '1.2', '']);
+gleich('F16 Klasse vor Tag', R.vorlageWerte(av, qp3).selektor, '.hin');
+gleich('F16 ohne Regel: neu', [R.vorlageWerte(av, qh).selektor, R.vorlageWerte(av, qh).neu], ['h2', true]);
+/* F17 ändern: nur Geändertes, ein Schritt, Rückgängig = Original */
+var ae = R.vorlageAendern(av, qVon(av, 'p', 1), { color: '#6b4f3a', 'line-height': '1.2', 'font-size': '12pt' });
+diff('F17 Farbe ändern, Grösse dazu', HV, ae, { alt: '333; line-height: 1.2', neu: '6b4f3a; line-height: 1.2; font-size: 12pt' });
+/* F18 leeres Feld nimmt die Eigenschaft weg */
+var ae2 = R.vorlageAendern(av, qVon(av, 'p', 1), { color: '#333', 'line-height': '' });
+diff('F18 Zeilenabstand entfernen', HV, ae2, { alt: 'line-height: 1.2; ', neu: '' });
+/* F19 nichts geändert -> gleiche Quelle (kein Schritt) */
+pruefe('F19 nichts geändert', R.vorlageAendern(av, qVon(av, 'p', 1), { color: '#333', 'line-height': '1.2', 'font-size': '' }) === HV);
+/* F20 Vorlage ohne Regel: neue Regel h2 */
+var ae3 = R.vorlageAendern(av, qh, { 'font-size': '14pt' });
+var ae3s = diff('F20 neue Regel für h2', HV, ae3);
+pruefe('F20 Regel h2 mit font-size', ae3s && /h2\s*\{\s*font-size: ?14pt;?\s*\}/.test(ae3s));
+/* F21 ungültiger Wert -> Fehler statt Schritt */
+gleich('F21 Wert mit } abgelehnt', R.vorlageAendern(av, qVon(av, 'p', 1), { color: 'red}' }), { fehler: 'wert' });
+/* F22 Klasse ändern betrifft die Regel .hin */
+diff('F22 Klasse .hin', HV, R.vorlageAendern(av, qp3, { 'font-weight': '400' }), { alt: '7', neu: '4' });
+
 module.exports = { pruefe: pruefe, gleich: gleich, R: R, Q: Q, ctx: ctx, T: T, diff: diff, qVon: qVon, m: m };
 if (require.main === module) {
   var f = fehler + (module.exports.fehler || 0), o = ok + (module.exports.ok || 0);
