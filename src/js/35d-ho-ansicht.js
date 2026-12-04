@@ -531,6 +531,7 @@
       }
       case 'treffer': LW.melde('ho-treffer', m); break;
       case 'auswahl': LW.melde('ho-auswahl', m); break;   // nacht-band (B1): Textauswahl im Rahmen (35o)
+      case 'absatz': LW.melde('ho-absatz', m); break;   // nacht-par-f: Enter beim Bearbeiten (35o teilt den Absatz)
       case 'gezogen': LW.melde('ho-gezogen', m); break;   // nacht-band: freies Verschieben (35o schreibt die Quelle)
       case 'gross': LW.melde('ho-gross', m); break;   // nacht-band: Alt+Pfeil
       case 'kontext': LW.melde('ho-kontext', m); break;   // nacht-band: Rechtsklick
