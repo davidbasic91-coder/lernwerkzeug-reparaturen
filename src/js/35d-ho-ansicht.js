@@ -773,7 +773,7 @@
       var unveraendert = S === meinS && meinS.stand === r.stand && !!doc.verteilt === r.verteilt;
       if (S === meinS && ok !== false) { S.gespText = r.quelle; S.gespVerteilt = r.verteilt; S.gespeichertJe = true; abgleich(); }   // gespeichert ist genau der Stand von oben, auch wenn danach weiter geändert wurde
       else if (S === meinS) zeigeStand();
-      if (ok !== false) ui.toast(!unveraendert && S === meinS ? 'Gespeichert, aber seither wurde weiter geändert.' : doc.dateiPfad && LW.app && LW.app.da && LW.app.da() ? 'Gespeichert, auch in der Originaldatei.' : 'Gespeichert.', !unveraendert && S === meinS ? 'hinweis' : 'ok');
+      if (ok !== false) ui.toast(!unveraendert && S === meinS ? 'Gespeichert, aber seither wurde weiter geändert.' : ok === 'datei' || (doc.dateiPfad && LW.app && LW.app.da && LW.app.da()) ? 'Gespeichert, auch in der Originaldatei.' : 'Gespeichert.', !unveraendert && S === meinS ? 'hinweis' : 'ok');   // nacht-par-k: ok === 'datei' meldet die Originaldatei auch im Browser (35n)
       return ok !== false;
     }, function (e) { laeuft = null; if (S === meinS) zeigeStand(); fehl('Die Datei liess sich nicht speichern', e); return false; }));
   };
@@ -781,6 +781,7 @@
   /* Mac-App (D4): die Originaldatei ersetzen, je Datei einmal bestätigen; Sicherung und Prüfung macht LW.hoDatei */
   function amOrt(meinS, quelle) {
     var doc = meinS.doc;
+    if (LW.hoWeb && !(LW.app && LW.app.da && LW.app.da())) return LW.hoWeb.speichere(doc, quelle);   // nacht-par-k: Browser, Datei am Ort über File System Access (35n, Patch aus n5); true, wenn keine Datei verbunden
     if (!doc.dateiPfad || !LW.hoDatei || !(LW.app && LW.app.da && LW.app.da())) return Promise.resolve(true);
     var frage = doc.dateiErlaubt ? Promise.resolve(true)
       : ui.frage('Originaldatei ersetzen?', '«Speichern» schreibt ab jetzt direkt in die Datei «' + doc.dateiPfad + '». Vorher legt das Werkzeug eine Sicherung an.', 'Ersetzen');
