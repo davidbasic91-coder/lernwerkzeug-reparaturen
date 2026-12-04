@@ -518,7 +518,7 @@
       }
       case 'aufbau': S.bearbeitet = false; ui.toast(FEHLER_TEXT.aufbau, 'hinweis'); ladeAnsicht(m.q); break;
       case 'ruhe': if (S.bauart === 'A') O.umbrechen(true); break;
-      case 'fertig': S.bearbeitet = false; if ((S.bauart === 'A' && S.anhang) || S.bauart === 'A-L' || S.bauart === 'C') O.umbrechen(true); break;
+      case 'fertig': S.bearbeitet = false; if ((S.bauart === 'A' && S.anhang) || S.bauart === 'A-L' || S.bauart === 'C') O.umbrechen(true); LW.melde('ho-fertig', m); break;   // nacht-par-b: ho-fertig (Textfluss)
       case 'taste': taste(m); break;
       case 'drucke': hinweis('drucke', 'Die Datei möchte drucken. In der Ansicht geht das nicht: Lade das HTML herunter und drucke es im Browser.'); break;
       case 'link': hinweis('link', 'Links öffnen sich in der Ansicht nicht: ' + m.href); break;
@@ -534,6 +534,7 @@
       case 'gezogen': LW.melde('ho-gezogen', m); break;   // nacht-band: freies Verschieben (35o schreibt die Quelle)
       case 'gross': LW.melde('ho-gross', m); break;   // nacht-band: Alt+Pfeil
       case 'kontext': LW.melde('ho-kontext', m); break;   // nacht-band: Rechtsklick
+      default: if (/^pb-/.test(m.art)) LW.melde('ho-' + m.art, m);   // nacht-par-b: Botschaften der Erweiterung 35p-b (von 35c geprüft)
     }
     erfuelle(m);
   }

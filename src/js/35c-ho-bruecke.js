@@ -32,6 +32,8 @@
   'use strict';
   var LW = window.LW = window.LW || {};
   var B = LW.hoBruecke = {};
+  B.zusatz = [];        // nacht-par-b: Funktionen, die im Rahmen mitlaufen (Quelltext ohne äussere Bezüge, kein «</script», kein «<!--»)
+  B.pruefeZusatz = {};  // nacht-par-b: Prüfung weiterer Botschaften (Art -> fn(m, anzahl, hilfen) -> Kopie | null)
 
   /* ---------- Unterschied je Textknoten (läuft im Werkzeug für Tests und im Rahmen) ----------
      basis: Werte der Textknoten wie in der Quelle; jetzt: aneinandergehängter Text im DOM. Der geänderte Bereich (gleicher Anfang, gleiches
@@ -70,7 +72,7 @@
   /* ---------- Das Skript im Rahmen ----------
      Läuft als erstes Skript der Seite. Alles, was es braucht, hält es in seinem Abschluss; den eigenen <script>-Knoten nimmt es weg.
      Wird als Text eingesetzt (Function.prototype.toString), darum ES5 und ohne Zugriff auf Werkzeug-Namen. */
-  function rahmen(K, diff) {
+  function rahmen(K, diff, zusatz) {   // nacht-par-b: zusatz = Erweiterungen im Rahmen (35p-b)
     'use strict';
     var W = window, D = document, ATTR = K.attr, binde = Function.prototype.bind;
     var eigen = D.currentScript;
@@ -136,6 +138,7 @@
     function qVon(n) { var v = n && n.nodeType === 1 && n.getAttribute(ATTR), q = v ? +v : 0; return q > 0 && q === Math.floor(q) ? q : 0; }
     function gestempelt(n) { if (n && n.nodeType !== 1) n = n.parentNode; while (n && n.nodeType === 1) { if (qVon(n)) return n; n = n.parentNode; } return null; }
     function alle(q) { return qsa('[' + ATTR + '="' + q + '"]'); }
+    var hk = {};   // nacht-par-b: Haken für Erweiterungen (Maus, Autokorrektur, Textfluss); leer = altes Verhalten
     var OHNE = { script: 1, style: 1, template: 1 };
     function name(n) { return String(n.localName || '').toLowerCase(); }
     function texte(n, aus) {
@@ -213,6 +216,7 @@
       var r = n.getBoundingClientRect();
       marke.style.left = (r.left + W.pageXOffset - 2) + 'px'; marke.style.top = (r.top + W.pageYOffset - 2) + 'px';
       marke.style.width = (r.width + 4) + 'px'; marke.style.height = (r.height + 4) + 'px'; marke.style.display = 'block';
+      if (hk.marke) hk.marke(n);   // nacht-par-b: Griffe folgen der Marke
     }
 
     /* nacht-band: weitere gewählte Elemente (Shift-Klick), je eine dünne Marke; ein zweiter Shift-Klick nimmt das Element wieder weg */
@@ -418,6 +422,7 @@
     /* ---------- Ereignisse der Seite (nur echte Eingaben, keine vom Skript der Datei ausgelösten) ---------- */
     D.addEventListener('click', function (e) {
       if (!e.isTrusted) return;
+      if (hk.klick && hk.klick(e)) return;   // nacht-par-b: Klick nach einer Geste (Griff, Gummiband) gehört der Geste
       var t = e.target; if (t && t.nodeType !== 1) t = t.parentNode;
       var a = t && t.closest ? t.closest('a[href]') : null, drin = bearb && t && bearb.n.contains(t);
       if (a) {
@@ -438,15 +443,18 @@
       if (!t || !gewaehlt.contains(t)) return;
       e.preventDefault(); e.stopPropagation();
       zug = { n: gewaehlt, x: e.clientX, y: e.clientY, alt: gewaehlt.style.translate || '', dx: 0, dy: 0 };
+      if (hk.zugStart) hk.zugStart(zug);   // nacht-par-b: Führungslinien
     }, true);
     D.addEventListener('mousemove', function (e) {
       if (!zug) return;
       zug.dx = Math.round(e.clientX - zug.x); zug.dy = Math.round(e.clientY - zug.y);
+      if (hk.zug) hk.zug(zug, e);   // nacht-par-b: Einrasten (ändert dx/dy)
       zug.n.style.translate = zug.dx + 'px ' + zug.dy + 'px'; zeigeMarke(zug.n);
     }, true);
     D.addEventListener('mouseup', function (e) {
       if (!zug) return;
       var z = zug; zug = null; e.preventDefault(); e.stopPropagation();
+      if (hk.zugEnde) hk.zugEnde(z);   // nacht-par-b
       z.n.style.translate = z.alt;
       if (z.dx || z.dy) sende({ art: 'gezogen', q: qVon(z.n), dx: z.dx, dy: z.dy }); else zeigeMarke(z.n);
     }, true);
@@ -514,6 +522,7 @@
           }
         }
       }
+      if (bearb && hk.taste && hk.taste(e, bearb.n)) return;   // nacht-par-b: Autokorrektur beim Tippen
       if (!bearb) return;
       if (e.key === 'Escape' || (e.key === 'Enter' && !e.shiftKey)) { e.preventDefault(); e.stopPropagation(); beende(e.key === 'Escape' ? 'esc' : 'enter'); }
       else if (e.key === 'Enter') e.preventDefault();   // Zeilenumbruch gibt es im Text des Originals nicht
@@ -762,7 +771,13 @@
       else if (m.art === 'frageauswahl') { if (bearb) flush(); meldeAuswahl(true); }   // nacht-band
       else if (m.art === 'ziehmodus') ziehAn = !!m.an;   // nacht-band: freies Verschieben ein/aus
       else if (m.art === 'puls') sende({ art: 'puls' });   // Herzschlag: das Werkzeug merkt so, ob dieses Dokument noch lebt (Nr. 12)
+      else if (typeof m.art === 'string' && Object.prototype.hasOwnProperty.call(hk, 'an' + m.art)) hk['an' + m.art](m);   // nacht-par-b: Botschaften der Erweiterungen
     };
+    /* nacht-par-b: Erweiterungen (Funktionen aus LW.hoBruecke.zusatz) bekommen die inneren Werkzeuge der Brücke */
+    (zusatz || []).forEach(function (f) {
+      try { f({ W: W, D: D, K: K, hk: hk, sende: sende, qVon: qVon, gestempelt: gestempelt, alle: alle, name: name, qsa: qsa, info: info, waehle: waehle, zeigeMarke: zeigeMarke,
+        dazuMarke: dazuMarke, dazuWeg: dazuWeg, eingabe: eingabe, inFeld: inFeld, wahl: function () { return gewaehlt; }, bearb: function () { return bearb ? bearb.n : null; }, zieht: function () { return !!zug; } }); } catch (eZ) { /* Erweiterung fehlerhaft: Brücke läuft weiter */ }
+    });
   }
 
   /* ---------- Werkzeug-Seite ---------- */
@@ -789,7 +804,7 @@
   };
   B.skript = function (K) {
     var cfg = JSON.stringify(K).replace(/</g, '\\u003c');
-    return '(' + rahmen.toString() + ')(' + cfg + ',' + diff.toString() + ');';
+    return '(' + rahmen.toString() + ')(' + cfg + ',' + diff.toString() + ',[' + B.zusatz.map(function (f) { return String(f); }).join(',') + ']);';   // nacht-par-b: Erweiterungen
   };
   B.einsetzen = function (html, o) {
     o = o || {};
@@ -913,6 +928,7 @@
         return { art: 'messung', seiten: seiten, schriftFehlt: Array.isArray(m.schriftFehlt) ? m.schriftFehlt.slice(0, 20).map(function (x) { return kurz(x, 100); }) : [] };
       }
     }
+    if (eigen(B.pruefeZusatz, m.art)) { var zx = B.pruefeZusatz[m.art](m, n, { ganz: ganz, zahl: zahl, kurz: kurz, wahr: wahr, TAG: TAG }); if (zx && typeof zx === 'object') { zx.art = m.art; return zx; } }   // nacht-par-b
     return null;
   };
 
