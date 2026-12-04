@@ -108,14 +108,14 @@
           T({ b: 'ausrichten.zeigen', gr: 'g', kurz: 'Ausrichten', sym: 'ausrichten', tipp: 'Ausrichten, verteilen, anordnen', taste: 'AU' }),
           {
             stapel: [
-              T({ b: 'objekt.vorn', gr: 'k', kurz: 'Ganz nach vorn', sym: 'k-ganz-vorn', taste: 'VV' }),
-              T({ b: 'objekt.vor', gr: 'k', kurz: 'Eine Ebene nach vorn', sym: 'k-ebene-vor', taste: 'EV' })
+              T({ b: 'objekt.vorn', gr: 'k', kurz: 'Ganz nach vorn', sym: 'k-ganz-vorn', sperrbar: 'umgeordnet', taste: 'VV' }),
+              T({ b: 'objekt.vor', gr: 'k', kurz: 'Eine Ebene nach vorn', sym: 'k-ebene-vor', sperrbar: 'umgeordnet', taste: 'EV' })
             ]
           },
           {
             stapel: [
-              T({ b: 'objekt.zurueck', gr: 'k', kurz: 'Eine Ebene nach hinten', sym: 'k-ebene-zurueck', taste: 'EZ' }),
-              T({ b: 'objekt.hinten', gr: 'k', kurz: 'Ganz nach hinten', sym: 'k-ganz-hinten', taste: 'HH' })
+              T({ b: 'objekt.zurueck', gr: 'k', kurz: 'Eine Ebene nach hinten', sym: 'k-ebene-zurueck', sperrbar: 'umgeordnet', taste: 'EZ' }),
+              T({ b: 'objekt.hinten', gr: 'k', kurz: 'Ganz nach hinten', sym: 'k-ganz-hinten', sperrbar: 'umgeordnet', taste: 'HH' })
             ]
           }
         ], { name: 'Anordnen', sym: 'ausrichten', prio: 2, fest: true }),
@@ -203,8 +203,8 @@
         G('k-bild-anordnen', [
           {
             stapel: [
-              T({ b: 'objekt.vorn', gr: 'k', kurz: 'Ganz nach vorn', sym: 'k-ganz-vorn', wenn: bildFrei, taste: 'VV' }),
-              T({ b: 'objekt.hinten', gr: 'k', kurz: 'Ganz nach hinten', sym: 'k-ganz-hinten', wenn: bildFrei, taste: 'HH' }),
+              T({ b: 'objekt.vorn', gr: 'k', kurz: 'Ganz nach vorn', sym: 'k-ganz-vorn', sperrbar: 'umgeordnet', wenn: bildFrei, taste: 'VV' }),
+              T({ b: 'objekt.hinten', gr: 'k', kurz: 'Ganz nach hinten', sym: 'k-ganz-hinten', sperrbar: 'umgeordnet', wenn: bildFrei, taste: 'HH' }),
               T({ b: 'ausrichten.zeigen', gr: 'k', kurz: 'Ausrichten', sym: 'ausrichten', wenn: bildFrei, taste: 'AU' })
             ]
           },
