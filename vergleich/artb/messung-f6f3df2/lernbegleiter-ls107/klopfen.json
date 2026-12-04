@@ -1,0 +1,1235 @@
+{
+ "kurz": "lernbegleiter-ls107",
+ "shaKopie": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "start": "2026-12-04T11:07:13.861Z",
+ "argv": [
+  "lernbegleiter-ls107",
+  "--schreiben",
+  "--views=verstehen,abrufen,ueben,fall,pruefung,stand"
+ ],
+ "stellen": [
+  {
+   "nr": 11,
+   "key": "Lernbegleiter#1",
+   "typ": "k",
+   "wert": "Lernbegleiter ",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 111.40625,
+    "zu": false,
+    "vis": true
+   }
+  },
+  {
+   "nr": 12,
+   "key": "LS 1.07#1",
+   "typ": "x-attribut",
+   "wert": "LS 1.07",
+   "woerter": 2,
+   "ansicht": "start",
+   "erwartet": false,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 20.53125,
+    "zu": false,
+    "vis": true
+   }
+  },
+  {
+   "nr": 34,
+   "key": "Entwurf zur Durchsicht. Die Inhalte sind noch nicht freigegeben.#1",
+   "typ": "x-berechnet",
+   "wert": "Entwurf zur Durchsicht. Die Inhalte sind noch nicht freigegeben.",
+   "woerter": 9,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Entwurf",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 37,
+   "key": "LS 1.07 | Menschen mit Beeinträchtigung#1",
+   "typ": "x-berechnet",
+   "wert": "LS 1.07 | Menschen mit Beeinträchtigung",
+   "woerter": 6,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "LS",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 38,
+   "key": "Planen#1",
+   "typ": "x-berechnet",
+   "wert": "Planen",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Planen",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 81,
+   "key": "Einzel- und Gruppenaktivitäten zielorientiert planen#1",
+   "typ": "x-attribut",
+   "wert": "Einzel- und Gruppenaktivitäten zielorientiert planen",
+   "woerter": 5,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Einzel",
+   "feld": null,
+   "meldung": [
+    "Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 82,
+   "key": "42 Übungen warten auf Sie. Jeder Punkt ist eine Übung.#1",
+   "typ": "x-mehrfach",
+   "wert": "42 Übungen warten auf Sie. Jeder Punkt ist eine Übung.",
+   "woerter": 10,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "42",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht zweimal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 83,
+   "key": "offen#1",
+   "typ": "x-mehrfach",
+   "wert": "offen",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "offen",
+   "feld": {
+    "tag": "span",
+    "text": "offen"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -2,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 84,
+   "key": "begonnen#1",
+   "typ": "x-mehrfach",
+   "wert": "begonnen",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "begonnen",
+   "feld": {
+    "tag": "span",
+    "text": "begonnen"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 85,
+   "key": "sitzt#1",
+   "typ": "x-mehrfach",
+   "wert": "sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "sitzt",
+   "feld": {
+    "tag": "span",
+    "text": "sitzt"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -2,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 86,
+   "key": "Wo stehen Sie?#1",
+   "typ": "x-mehrfach",
+   "wert": "Wo stehen Sie?",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Wo",
+   "feld": {
+    "tag": "a",
+    "text": "Wo stehen Sie?"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": 1,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 87,
+   "key": "Weiter üben#1",
+   "typ": "x-mehrfach",
+   "wert": "Weiter üben",
+   "woerter": 2,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Weiter",
+   "feld": {
+    "tag": "a",
+    "text": "Weiter üben"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -3,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 88,
+   "key": "Wo stehen Sie?#2",
+   "typ": "x-mehrfach",
+   "wert": "Wo stehen Sie?",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Wo",
+   "feld": {
+    "tag": "h2",
+    "text": "Wo stehen Sie?"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": 1,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 89,
+   "key": "Schätzen Sie jedes Lernziel ein. Dann sehen Sie, wo Sie beginnen.#1",
+   "typ": "l",
+   "wert": "Schätzen Sie jedes Lernziel ein. Dann sehen Sie, wo Sie beginnen.",
+   "woerter": 11,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Schätzen",
+   "feld": {
+    "tag": "p",
+    "text": "Schätzen Sie jedes Lernziel ein. Dann sehen Sie, wo Sie beginnen."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -5,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 90,
+   "key": "Die K-Stufe zeigt, wie anspruchsvoll ein Lernziel oder eine Übung ist: K1 Wissen, K2 Verstehen, K3 Anwenden.#1",
+   "typ": "l",
+   "wert": "Die K-Stufe zeigt, wie anspruchsvoll ein Lernziel oder eine Übung ist: K1 Wissen",
+   "woerter": 17,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Die",
+   "feld": {
+    "tag": "p",
+    "text": "Die K-Stufe zeigt, wie anspruchsvoll ein Lernziel oder eine Übung ist: K1 Wissen"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": 0,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 91,
+   "key": "Planung und Aktivität#1",
+   "typ": "x-berechnet",
+   "wert": "Planung und Aktivität",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Planung",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 92,
+   "key": "1#1",
+   "typ": "x-mehrfach",
+   "wert": "1",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "1",
+   "feld": null,
+   "meldung": [
+    "Dieser Text steht zweimal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 93,
+   "key": "Ich kann mich mit dem Thema Planung auseinandersetzen und reflektiere meine Haltung dazu.#1",
+   "typ": "x-berechnet",
+   "wert": "Ich kann mich mit dem Thema Planung auseinandersetzen und reflektiere meine Halt",
+   "woerter": 13,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 94,
+   "key": "K2#1",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 95,
+   "key": "Neu für mich#1",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 96,
+   "key": "Unsicher#1",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 97,
+   "key": "Sitzt#1",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 98,
+   "key": "2#1",
+   "typ": "x-mehrfach",
+   "wert": "2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 99,
+   "key": "Ich kann den Begriff Planung definieren und verschiedene Planungsinstrumente nennen.#1",
+   "typ": "x-mehrfach",
+   "wert": "Ich kann den Begriff Planung definieren und verschiedene Planungsinstrumente nen",
+   "woerter": 10,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht 3-mal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 100,
+   "key": "K2#2",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 101,
+   "key": "Neu für mich#2",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 102,
+   "key": "Unsicher#2",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 103,
+   "key": "Sitzt#2",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 104,
+   "key": "3#1",
+   "typ": "l",
+   "wert": "3",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "3",
+   "feld": {
+    "tag": "span",
+    "text": "3"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Die Änderung ergibt nach dem Neuladen nicht den neuen Text (die Zuordnung zur Quelle war nicht richtig). Sie wird zurückgenommen.",
+     "Rückgängig: Text ändern"
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 105,
+   "key": "Ich kann den Begriff Aktivität (Einzelaktivität, Gruppenaktivität) erläutern.#1",
+   "typ": "x-mehrfach",
+   "wert": "Ich kann den Begriff Aktivität (Einzelaktivität, Gruppenaktivität) erläutern.",
+   "woerter": 8,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [
+    "Ein Teil dieses Textes steht 3-mal im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 106,
+   "key": "K2#3",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 107,
+   "key": "Neu für mich#3",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 108,
+   "key": "Unsicher#3",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 109,
+   "key": "Sitzt#3",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 110,
+   "key": "4#1",
+   "typ": "x-attribut",
+   "wert": "4",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "4",
+   "feld": null,
+   "meldung": [
+    "Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 111,
+   "key": "Ich kann in konkreten Praxisbeispielen die Vorteile einer Tagesplanung erläutern.#1",
+   "typ": "x-berechnet",
+   "wert": "Ich kann in konkreten Praxisbeispielen die Vorteile einer Tagesplanung erläutern",
+   "woerter": 10,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 112,
+   "key": "K2#4",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 113,
+   "key": "Neu für mich#4",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 114,
+   "key": "Unsicher#4",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 115,
+   "key": "Sitzt#4",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 116,
+   "key": "In sechs Schritten planen#1",
+   "typ": "x-berechnet",
+   "wert": "In sechs Schritten planen",
+   "woerter": 4,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "In",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 117,
+   "key": "5#1",
+   "typ": "x-berechnet",
+   "wert": "5",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "5",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 118,
+   "key": "Ich kann mithilfe der 6-Schritte-Treppe eine bedürfnis- und zielorientierte Aktivität für die betreuten Personen planen und dokumentieren.#1",
+   "typ": "x-berechnet",
+   "wert": "Ich kann mithilfe der 6-Schritte-Treppe eine bedürfnis- und zielorientierte Akti",
+   "woerter": 17,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 119,
+   "key": "K2#5",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 120,
+   "key": "Neu für mich#5",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 121,
+   "key": "Unsicher#5",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 122,
+   "key": "Sitzt#5",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 123,
+   "key": "6#1",
+   "typ": "x-attribut",
+   "wert": "6",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "6",
+   "feld": null,
+   "meldung": [
+    "Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 124,
+   "key": "Ich kann anhand der Checklisten der 6-Schritte-Methode/IPERKA das Vorgehen einer Tagesplanung für die betreuten Personen beschreiben/dokumentieren.#1",
+   "typ": "x-berechnet",
+   "wert": "Ich kann anhand der Checklisten der 6-Schritte-Methode/IPERKA das Vorgehen einer",
+   "woerter": 16,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 125,
+   "key": "K2#6",
+   "typ": "x-berechnet",
+   "wert": "K2",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 126,
+   "key": "Neu für mich#6",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 127,
+   "key": "Unsicher#6",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 128,
+   "key": "Sitzt#6",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 129,
+   "key": "Ziele formulieren und prüfen#1",
+   "typ": "x-berechnet",
+   "wert": "Ziele formulieren und prüfen",
+   "woerter": 4,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ziele",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 130,
+   "key": "7#1",
+   "typ": "x-attribut",
+   "wert": "7",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "7",
+   "feld": null,
+   "meldung": [
+    "Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 131,
+   "key": "Ich kann die Bedeutung von Zielen für mich selbst und die betreuten Personen erläutern.#1",
+   "typ": "x-berechnet",
+   "wert": "Ich kann die Bedeutung von Zielen für mich selbst und die betreuten Personen erl",
+   "woerter": 14,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Ich",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 132,
+   "key": "K3#1",
+   "typ": "x-berechnet",
+   "wert": "K3",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K3",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 133,
+   "key": "Neu für mich#7",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 134,
+   "key": "Unsicher#7",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 135,
+   "key": "Sitzt#7",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 136,
+   "key": "8#1",
+   "typ": "x-attribut",
+   "wert": "8",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "8",
+   "feld": null,
+   "meldung": [
+    "Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 137,
+   "key": "Ich kann Ziele nach SMART und nach den W-Fragen formulieren.#1",
+   "typ": "l",
+   "wert": "Ich kann Ziele nach SMART und nach den W-Fragen formulieren.",
+   "woerter": 10,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Ich",
+   "feld": {
+    "tag": "p",
+    "text": "Ich kann Ziele nach SMART und nach den W-Fragen formulieren."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 138,
+   "key": "K3#2",
+   "typ": "x-berechnet",
+   "wert": "K3",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K3",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 139,
+   "key": "Neu für mich#8",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 140,
+   "key": "Unsicher#8",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 141,
+   "key": "Sitzt#8",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 142,
+   "key": "9#1",
+   "typ": "x-berechnet",
+   "wert": "9",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "9",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 143,
+   "key": "Ich kann formulierte Ziele (eigene oder fremde Ziele) auf methodische Korrektheit nach SMART und W-Fragen prüfen.#1",
+   "typ": "l",
+   "wert": "Ich kann formulierte Ziele (eigene oder fremde Ziele) auf methodische Korrekthei",
+   "woerter": 16,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Ich",
+   "feld": {
+    "tag": "p",
+    "text": "Ich kann formulierte Ziele (eigene oder fremde Ziele) auf methodische Korrekthei"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 144,
+   "key": "K3#3",
+   "typ": "x-berechnet",
+   "wert": "K3",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "K3",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 145,
+   "key": "Neu für mich#9",
+   "typ": "x-mehrfach",
+   "wert": "Neu für mich",
+   "woerter": 3,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Neu",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 146,
+   "key": "Unsicher#9",
+   "typ": "x-mehrfach",
+   "wert": "Unsicher",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Unsicher",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 147,
+   "key": "Sitzt#9",
+   "typ": "x-mehrfach",
+   "wert": "Sitzt",
+   "woerter": 1,
+   "ansicht": "start",
+   "erwartet": false,
+   "wort": "Sitzt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 148,
+   "key": "Sie fühlen sich sicher.#1",
+   "typ": "l",
+   "wert": "Sie fühlen sich sicher.",
+   "woerter": 4,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Sie",
+   "feld": {
+    "tag": "p",
+    "text": "Sie fühlen sich sicher."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar-aber-Schreiben-abgelehnt",
+   "schreiben": {
+    "toasts": [
+     "Die Änderung ergibt nach dem Neuladen nicht den neuen Text (die Zuordnung zur Quelle war nicht richtig). Sie wird zurückgenommen.",
+     "Rückgängig: Text ändern"
+    ],
+    "quelleGeaendert": false,
+    "aenderungImSkript": 0
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 148,
+   "key": "Ihr Vorschlag erscheint hier.#1",
+   "typ": "l",
+   "wert": "Ihr Vorschlag erscheint hier.",
+   "woerter": 4,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Ihr",
+   "feld": {
+    "tag": "p",
+    "text": "Ihr Vorschlag erscheint hier."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ],
+    "quelleGeaendert": true,
+    "aenderungImSkript": 0,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  },
+  {
+   "nr": 149,
+   "key": "Wählen Sie bei jedem Lernziel «Neu für mich», «Unsicher» oder «Sitzt».#1",
+   "typ": "l",
+   "wert": "Wählen Sie bei jedem Lernziel «Neu für mich», «Unsicher» oder «Sitzt».",
+   "woerter": 11,
+   "ansicht": "start",
+   "erwartet": true,
+   "wort": "Wählen",
+   "feld": {
+    "tag": "p",
+    "text": "Wählen Sie bei jedem Lernziel «Neu für mich», «Unsicher» oder «Sitzt»."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "schreiben": {
+    "toasts": [],
+    "quelleGeaendert": true,
+    "aenderungImSkript": -3,
+    "rueckgaengigKlicks": 1,
+    "rueckgaengigGleichOriginal": true
+   },
+   "quelleGleich": true
+  }
+ ],
+ "gesamt": 2090
+}
