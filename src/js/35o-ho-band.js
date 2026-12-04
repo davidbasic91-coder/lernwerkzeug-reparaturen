@@ -3438,12 +3438,11 @@
     'auswahlbereich.zeigen': 'Auswahlbereich: rechts die Spalte «Aufbau» listet alle Elemente; Shift-Klick wählt mehrere.',
     'schaubild.dossier': 'Schaubild: noch nicht gebaut (Aufwand gross).',
     
-    'varianten.zeigen': 'Varianten: noch nicht gebaut.',
     'felder.zeigen': 'Felder: oben «Felder» im Kopf des Original-Modus (35h).',
     'serie.zeigen': 'Seriendruck gibt es für HTML nicht (nicht übertragbar).',     
     'vorlagenpaket.zeigen': NUR_WERKZEUG, 'blattdesign.zeigen': NUR_WERKZEUG, 'design.zeigen': 'Designs: gelten für Werkzeug-Dokumente; im Original die Stilregeln rechts (35j).', 'design.anwenden': 'Designs: gelten für Werkzeug-Dokumente.',
     'seite.doppelseiten': 'Im Original nicht übertragbar: Die HTML hat einzelne Seiten; Chrome druckt keine Doppelseiten (Druckbogen). Für Druckbogen das PDF in einem Programm mit Broschürendruck drucken (z. B. Acrobat Reader: Drucken > Broschüre).',
-    'verzeichnis.kuerzel': 'Verzeichnis-Kürzel: noch nicht gebaut.',        'aufnahme.zeigen': 'Aufnahme: nur Ansicht; noch nicht gebaut.',
+    'verzeichnis.kuerzel': 'Verzeichnis-Kürzel: noch nicht gebaut.',   // nacht-par-c: aufnahme.zeigen gebaut (35p-c)
     'pdfwerkstatt.zeigen': 'PDF-Werkstatt: für das Original «PDF» oben im Kopf (35i/35m).', 'import.docx': NUR_WERKZEUG,
     'projekt.speichern-v2': NUR_WERKZEUG, 'projekt.speichern-geschuetzt': NUR_WERKZEUG, 'ablage.sicherung-datei': 'Sicherung der Werkzeug-Ablage; das Original speichert «Speichern» als HTML-Datei.', 'ablage.migration-pruefen': NUR_WERKZEUG,
     'bibliothek.papierkorb': NUR_WERKZEUG, 'bibliothek.filter-zuruecksetzen': NUR_WERKZEUG, 'dokument.papierkorb': NUR_WERKZEUG, 'dokument.klassenkopie': NUR_WERKZEUG, 'dokument.lernsituation': NUR_WERKZEUG, 'meine-bilder.verwalten': NUR_WERKZEUG,
@@ -3466,10 +3465,8 @@
       'symbol.aendern': 'Bild-Symbole des Werkzeugs gibt es im Original nicht; «Symbol» fügt dort ein Zeichen ein. Ändern: das Zeichen überschreiben, ein Bild über «Bild ersetzen».',
       'schaubild.dossier': 'Schaubild aus einzelnen Formen gibt es nur im Werkzeug. Im Original: «Schaubild einfügen» (als Bild mit Daten, im Dialog bearbeitbar).',
       'verzeichnis.kuerzel': 'Verzeichnis-Kürzel sind Werkzeug-Daten; im Original nicht übertragbar. Einträge ins Verzeichnis kommen dort aus den Überschriften.',
-      'aufnahme.zeigen': 'Sprachaufnahme je Folie: noch nicht gebaut (die Aufnahme müsste als Tondatei neben der HTML liegen).', 'aufnahme.video': 'Video der Vorführung: noch nicht gebaut.',
-      'schwebe.fenster': 'Schwebendes Fenster mit Notizen und Uhr: noch nicht gebaut (die Vorführung des Originals hat die Referentenansicht).',
-      'sprache.autokorrektur': 'Autokorrektur: noch nicht gebaut (beim Tippen im Original greift sie nicht; die Liste gehört zum Werkzeug).', 'sprache.autokorrektur-schalten': 'Autokorrektur: noch nicht gebaut (beim Tippen im Original greift sie nicht).',
-      'varianten.zeigen': 'Bausteine aus deinen Dossiers: noch nicht gebaut (die Bausteine sind Werkzeug-Daten und müssten erst zu HTML werden).', 'varianten.einfuegen': 'Bausteine aus deinen Dossiers: noch nicht gebaut.', 'bereich:bausteine-galerie': 'Bausteine-Galerie: noch nicht gebaut.'
+      // nacht-par-c: aufnahme.zeigen, aufnahme.video, schwebe.fenster gebaut (35p-c)
+      'sprache.autokorrektur': 'Autokorrektur: noch nicht gebaut (beim Tippen im Original greift sie nicht; die Liste gehört zum Werkzeug).', 'sprache.autokorrektur-schalten': 'Autokorrektur: noch nicht gebaut (beim Tippen im Original greift sie nicht).'   // nacht-par-c: varianten.*, bereich:bausteine-galerie gebaut (35p-c)
     };
     Object.keys(g).forEach(function (k) { GRUND[k] = g[k]; });
     /* nacht-band Korrektur der Leitung (04.12.): diese 50 waren zu früh «deaktiviert»; sie gehen über CSS, Attribute, Einfügen, Umbau oder eine Anzeige über dem Original und werden gebaut */

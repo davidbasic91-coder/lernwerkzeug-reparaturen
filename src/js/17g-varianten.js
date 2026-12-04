@@ -363,7 +363,7 @@
   };
 
   /* ---------- Galerie ---------- */
-  V.zeigen = function (startGruppe) {
+  V.zeigen = function (startGruppe, beiWahl, hinweis) {   // nacht-par-c: beiWahl(artId, s, art) statt V.einfuegen (Original-Modus, 35p-c)
     var gruppen = [], nach = {};
     arten.forEach(function (a) { var g = a.gruppe || 'Weitere'; if (!nach[g]) { nach[g] = []; gruppen.push(g); } nach[g].push(a); });
     if (!gruppen.length) { ui.toast('Es sind noch keine Bausteine geladen.', 'hinweis'); return; }
@@ -382,7 +382,7 @@
         (a.varianten && a.varianten.length ? a.varianten : [{ name: 'Standard', s: {} }]).forEach(function (vr) {
           var vs = V.vorschau(a.id, vr.s);
           var karte = el('button', { type: 'button', class: 'lw-var-karte' + (vs.classList.contains('lw-var-breit') ? ' lw-var-karte-breit' : ''), title: a.name + ': ' + vr.name + ' einfügen' }, [vs, el('span', { class: 'lw-var-name', text: vr.name })]);
-          karte.addEventListener('click', function () { if (dlg) dlg.schliessen(); V.einfuegen(a.id, vr.s); });
+          karte.addEventListener('click', function () { if (dlg) dlg.schliessen(); if (beiWahl) beiWahl(a.id, vr.s, a); else V.einfuegen(a.id, vr.s); });   // nacht-par-c
           raster.appendChild(karte);
         });
         flaeche.appendChild(raster);
@@ -390,7 +390,7 @@
     }
     zeichne();
     dlg = ui.dialog({ titel: 'Bausteine aus deinen Dossiers', klasse: 'lw-var-dialog', breite: 980,
-      inhalt: [el('p', { class: 'lw-var-hinweis', text: 'Klick auf ein Muster fügt es hinter der Schreibmarke ein. Danach ist alles bearbeitbar; Stil, Form, Füllung, Farbe, Icon und Grösse stellst du rechts unter «Eigenschaften» um.' }), reiter, flaeche],
+      inhalt: [el('p', { class: 'lw-var-hinweis', text: hinweis || 'Klick auf ein Muster fügt es hinter der Schreibmarke ein. Danach ist alles bearbeitbar; Stil, Form, Füllung, Farbe, Icon und Grösse stellst du rechts unter «Eigenschaften» um.' }), reiter, flaeche],
       knoepfe: [{ text: 'Schliessen', art: 'ghost' }] });
     return dlg;
   };
