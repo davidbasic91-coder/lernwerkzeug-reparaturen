@@ -3075,7 +3075,7 @@
     return true;
   });
   /* Tasten */
-  def('taste:text-bearbeiten', wahlGrund, function () { O().bearbeite(wq()); return true; });
+  def('taste:text-bearbeiten', wahlGrund, function () { O().bearbeiteVon ? O().bearbeiteVon(wq()) : O().bearbeite(wq()); return true; });   // nacht-par-i: über die Herkunft (wie Doppelklick)
   def('taste:pfeile', wahlGrund, function (arg) {
     var a = O().analyse(), q = wq();
     if (arg && (arg.dx || arg.dy)) return schreibe('Frei verschieben', R.verschiebeFrei(a, q, +arg.dx || 0, +arg.dy || 0), { umbruch: true });
@@ -3107,6 +3107,7 @@
   if (typeof document.addEventListener === 'function') document.addEventListener('keydown', function (e) { if (e.key === 'F6' && !e.metaKey && !e.ctrlKey && !e.altKey && B.an && B.an()) { e.preventDefault(); bereichSprung(e.shiftKey); } }, true);
   /* Rechtsklick: Menü des Werkzeugs (aus der Ansicht über die Brücke, oder per Knopf am gewählten Element) */
   function kontextMenu(x, y) {
+    if (B.kontextEintraege) { var ex = B.kontextEintraege(); if (ex) { ui.menu(x, y, ex.liste, { titel: ex.titel }); return; } }   // nacht-par-i: Menü je Art (35p-i)
     ui.menu(x, y, befehlsEintraege([['Ausschneiden', 'bearbeiten.ausschneiden'], ['Kopieren', 'bearbeiten.kopieren'], ['Einfügen', 'bearbeiten.einfuegen'], 'trenner',
       ['Text bearbeiten', 'taste:text-bearbeiten'], ['Duplizieren', 'objekt.duplizieren'], ['Löschen', 'objekt.loeschen'], 'trenner',
       ['Link am Objekt …', 'objekt.link'], ['Kommentar …', 'kommentar.neu'], ['Nicht drucken', 'objekt.nicht-drucken'], ['Formatvorlage …', 'panel:formatvorlage'], 'trenner',
@@ -3645,5 +3646,6 @@
   function zeichneKontext() { var s = hatWahl() ? 'w' : ''; if (s !== kSig) { kSig = s; zeichne(false); } else auf(); }
   LW.an('ho-quelle', function () { B.mehr = []; auf(); });
   LW.an('ho-bereit', function () { if (B.zieh) O().sende({ art: 'ziehmodus', an: true }); auf(); });
+  B.wq = wq; B.aktSeite = aktSeite; B.bildQ = bildQ; B.befehlsEintraege = befehlsEintraege; B.klassen = klassen; B.vorlageJetzt = vorlageJetzt; B.istJetzt = istJetzt; B.einsetzenAm = einsetzen; B.texte = TEXTE; // nacht-par-i
   LW.an('ho-gezogen', function (g) { var a = O().analyse(); if (!a || !g || !g.q) return; schreibe('Frei verschieben', R.verschiebeFrei(a, g.q, g.dx, g.dy), { umbruch: true }); });
 })();

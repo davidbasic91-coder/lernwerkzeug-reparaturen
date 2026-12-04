@@ -278,6 +278,7 @@
       var qu = quellwerte(quellen), t = null, r;
       if (w && w.wort && w.wort.startContainer && w.wort.startContainer.nodeType === 3) t = w.wort.startContainer;
       else if (punkt && D.caretRangeFromPoint && (r = D.caretRangeFromPoint(punkt.x, punkt.y)) && r.startContainer.nodeType === 3) t = r.startContainer;
+      if (!t && !w && !punkt) { var tl = texte(n, []); for (var ki = 0; ki < tl.length; ki++) if (herkunft.get(tl[ki]) && geprueft(tl[ki], qu)) { t = tl[ki]; break; } }   // nacht-par-i: «Text bearbeiten» vom Werkzeug aus (kein Doppelklick): erster geprüfter Textknoten
       if (!t || !n.contains(t) || !geprueft(t, qu)) return null;
       function ganz(el) { return texte(el, []).every(function (x) { return geprueft(x, qu); }); }
       var a = t.parentNode;
@@ -474,6 +475,25 @@
       if (!t || t.nodeType !== 1 || (bearb && bearb.n.contains(t))) return false;
       try { return !!((t.closest && t.closest('input,textarea,select')) || t.isContentEditable); } catch (e) { return false; }
     }
+    /* nacht-par-i: Kürzel-Kennung «c» (⌘/Strg) «a» (Alt) «s» (Umschalt) + «-» + Taste, z. B. cs-g = ⇧⌘G, as-arrowup = ⌥⇧↑ */
+    var KZ = /^(c-(x|c|v|d|g|l|a|f|8)|cs-(g|d|backspace|v)|ca-(l|a|m)|cas-v|escape|tab|s-tab|f2|f3|f5|s-f5|a-arrow(up|down)|as-arrow(up|down)|delete|backspace|enter)$/;
+    function kzVon(e) {
+      var k = String(e.key || ''), c = String(e.code || '');
+      if (k.length !== 1 || e.altKey) { var m1 = /^Key([A-Z])$/.exec(c) || /^Digit(\d)$/.exec(c); if (m1) k = m1[1]; }
+      k = k.toLowerCase(); if (!k || k === 'dead' || k === 'process' || k === 'unidentified') return '';
+      var mods = ((e.metaKey || e.ctrlKey) ? 'c' : '') + (e.altKey ? 'a' : '') + (e.shiftKey ? 's' : '');
+      return mods ? mods + '-' + k : k;
+    }
+    function kzOk(kz, e) {
+      var mod = /^c/.test(kz), t = e.target; if (t && t.nodeType !== 1) t = t.parentNode;
+      if (!gewaehlt || !D.documentElement.contains(gewaehlt)) { if (!mod || !/^(c-(a|f|v|8)|cas-v|ca-m|f3|f5|s-f5)$/.test(kz)) return false; }
+      if (!mod && /^(escape|tab|s-tab|delete|backspace|enter|f2)$/.test(kz)) {
+        if (t && t.closest && t.closest('a,button,summary,select,[tabindex]')) return false;
+        if (/^(tab|s-tab)$/.test(kz)) return !!(gewaehlt && gewaehlt.closest && gewaehlt.closest('li'));
+      }
+      if (/^c-(c|x|a)$/.test(kz)) { try { var sl = W.getSelection(); if (sl && !sl.isCollapsed) return false; } catch (x) { /* weiter */ } }
+      return true;
+    }
     D.addEventListener('keydown', function (e) {
       if (!e.isTrusted) return;
       var mod = e.metaKey || e.ctrlKey, k = String(e.key || '').toLowerCase();
@@ -501,6 +521,11 @@
         }
         else sende({ art: 'gezogen', q: qVon(gewaehlt), dx: ddx, dy: ddy });
         return;
+      }
+      /* nacht-par-i: übrige Kürzel des Werkzeugs (⌘X/C/V/D/G/L/A/F/8, Esc, Entf, Rücktaste, Enter, F2, F3, F5, Alt+Pfeil, Tab in Listen …) ans Werkzeug, wie bei Fokus im Werkzeug */
+      if (!bearb && !warte && !e.isComposing && !inFeld(e.target)) {
+        var kz = kzVon(e);
+        if (kz && KZ.test(kz) && kzOk(kz, e)) { e.preventDefault(); e.stopPropagation(); sende({ art: 'taste', taste: 'kz', kz: kz }); return; }
       }
       if (!bearb && warte) {   // Zusatz 8: Doppelklick, Bearbeiten startet gleich: Zeichen, Rücktaste, Entf aufheben (nicht in Feldern der Datei, nicht während IME)
         var k8 = String(e.key || '');
@@ -534,7 +559,23 @@
       var t = (e.clipboardData && e.clipboardData.getData('text/plain')) || '';
       eingabe('insertText', t.replace(/\r\n?|\n/g, ' '));
     }, true);
-    D.addEventListener('drop', function (e) { if (bearb) e.preventDefault(); }, true);
+    /* nacht-par-i: Dateien in den Rahmen ziehen: Bild, HTML- oder Textdatei (und Text/HTML aus einem anderen Fenster) -> «ablage» ans Werkzeug, das an der Ablagestelle einfügt */
+    function dateiZug(e) { var dt = e.dataTransfer, t = dt && dt.types ? Array.prototype.slice.call(dt.types) : []; return t.indexOf('Files') >= 0; }
+    D.addEventListener('dragover', function (e) { if (!e.isTrusted || bearb || !dateiZug(e)) return; e.preventDefault(); try { e.dataTransfer.dropEffect = 'copy'; } catch (x) { /* egal */ } }, true);
+    D.addEventListener('drop', function (e) {
+      if (bearb) { e.preventDefault(); return; }
+      if (!e.isTrusted || !dateiZug(e)) return;
+      e.preventDefault(); e.stopPropagation();
+      var f = e.dataTransfer.files && e.dataTransfer.files[0]; if (!f) return;
+      var n = gestempelt(e.target), q = n ? qVon(n) : 0, vor = false;
+      try { if (n) { var rg = n.getBoundingClientRect(); vor = e.clientY < rg.top + rg.height / 2; } } catch (x) { /* nach */ }
+      var nm = String(f.name || ''), ty = String(f.type || '').toLowerCase(), typ = /^image\/(png|jpe?g|gif|webp|svg\+xml|bmp)$/.test(ty) ? 'bild' : (/\.html?$/i.test(nm) || ty === 'text/html') ? 'html' : (/\.(txt|md|csv)$/i.test(nm) || ty === 'text/plain') ? 'text' : '';
+      if (!typ) { sende({ art: 'ablage', q: q, typ: 'text', name: nm, daten: '', vor: vor }); return; }
+      if (f.size > (typ === 'bild' ? 8 * 1024 * 1024 : 2 * 1024 * 1024)) { sende({ art: 'ablage', q: q, typ: 'text', name: nm, daten: '', vor: vor }); return; }
+      var r = new FileReader();
+      r.onload = function () { sende({ art: 'ablage', q: q, typ: typ, name: nm, daten: String(r.result || ''), vor: vor }); };
+      if (typ === 'bild') r.readAsDataURL(f); else r.readAsText(f);
+    }, true);
     /* Unsichtbare Zeichen (n1-a): Hat das bearbeitete Element Text, der nicht zu sehen ist (z. B. Klammern, die das Skript der Datei in ein
        verstecktes Element legt), löscht der Browser ihn beim Löschen nebenan mit (gemessen). Dann löschen wir selbst und nur sichtbare Zeichen. */
     function unsichtbar(t) {
@@ -761,6 +802,11 @@
       else if (m.art === 'regeln') regeln(m);
       else if (m.art === 'frageauswahl') { if (bearb) flush(); meldeAuswahl(true); }   // nacht-band
       else if (m.art === 'ziehmodus') ziehAn = !!m.an;   // nacht-band: freies Verschieben ein/aus
+      else if (m.art === 'wunschan') {   // nacht-par-i: «Text bearbeiten» vom Werkzeug aus (Panel, Elementpfad, Kontextmenü): wie Doppelklick, mit der Herkunft der Quellknoten (gs)
+        var ln = alle(m.q);
+        if (ln.length !== 1) sende({ art: 'abgelehnt', q: m.q, grund: ln.length ? 'kopie' : 'fehlt' });
+        else sende({ art: 'wunsch', q: m.q, gs: gsVon(ln[0]) });
+      }
       else if (m.art === 'puls') sende({ art: 'puls' });   // Herzschlag: das Werkzeug merkt so, ob dieses Dokument noch lebt (Nr. 12)
     };
   }
@@ -811,7 +857,7 @@
   /* ---------- Prüfen jeder Botschaft (K3) ---------- */
   var LAGEN = { static: 1, relative: 1, absolute: 1, fixed: 1, sticky: 1 };
   function eigen(t, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(t, k); }   // A6/A7: nur eigene Schlüssel (kein constructor, toString, __proto__)
-  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1, b: 1, i: 1, u: 1, k: 1, f6: 1 };   // b, i, u, k, f6: nacht-band
+  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1, b: 1, i: 1, u: 1, k: 1, f6: 1, kz: 1 };   // b, i, u, k, f6: nacht-band
   var MAX_TEXT = 200000, MAX_KNOTEN = 20000, MAX_SUMME = 2000000;
   function ganz(x, lo, hi) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi; }
   function zahl(x) { return typeof x === 'number' && isFinite(x); }
@@ -872,7 +918,19 @@
         }
         return mitQ({ art: 'texte', liste: liste });
       }
-      case 'taste': return eigen(TASTEN, m.taste) ? { art: 'taste', taste: m.taste, shift: wahr(m.shift) } : null;
+      case 'taste': {
+        if (!eigen(TASTEN, m.taste)) return null;
+        var tt = { art: 'taste', taste: m.taste, shift: wahr(m.shift) };
+        if (m.taste === 'kz') { if (typeof m.kz !== 'string' || !/^(?:[cas]{1,3}-)?[a-z0-9]{1,12}$/.test(m.kz)) return null; tt.kz = m.kz; }   // nacht-par-i
+        return tt;
+      }
+      case 'ablage': {   // nacht-par-i: Datei in den Rahmen gezogen (Bild als data-URL, HTML und Text als Text); q = 0: nicht auf einem Element abgelegt
+        var AT = { bild: 1, html: 1, text: 1 };
+        if (!ganz(q, 0, n) || !eigen(AT, m.typ) || typeof m.daten !== 'string' || m.daten.length > 12000000) return null;
+        if (m.typ !== 'bild' && m.daten.length > MAX_TEXT * 10) return null;
+        if (m.typ === 'bild' && !/^data:image\/(png|jpe?g|gif|webp|svg\+xml|bmp)[;,]/i.test(m.daten.slice(0, 40))) return null;
+        return { art: 'ablage', q: q, typ: m.typ, name: kurz(m.name, 200), daten: m.daten, vor: wahr(m.vor) };
+      }
       case 'auswahl': {   // nacht-band (B1)
         if (!ganz(q, 0, n)) return null;
         if (q === 0) return { art: 'auswahl', q: 0, antwort: wahr(m.antwort) };
@@ -922,7 +980,7 @@
        – hoch (5000): alle übrigen, echte Botschaften der Brücke (z. B. ein Text je Knoten beim Löschen über viele Knoten).
      Verbindung tot (Nr. 12): zweites load des Rahmens nach dem Port (neu geladen/wegnavigiert) oder keine Antwort auf den Herzschlag
      (o.puls ms, Standard 2000; tot nach AUSFALL = 10 Takten ohne Antwort, also ~20 s: ein Skript der Datei, das den Rahmen kurz blockiert (grosse Rechnung, Layout), ist kein Verlust – bei 3 Takten (~6 s) wäre ein lebendes Dokument getötet und sein Port geschlossen worden) -> verloren('neu-geladen'|'keine-antwort'); verbunden() ist dann false. */
-  var STRENG = { drucke: 1, rolle: 1, auswahl: 1 }, GRENZE_STRENG = 50, GRENZE_HOCH = 5000, AUSFALL = 10;
+  var STRENG = { drucke: 1, rolle: 1, auswahl: 1, ablage: 1 }, GRENZE_STRENG = 50, GRENZE_HOCH = 5000, AUSFALL = 10;
   B.verbinde = function (frame, o) {
     var port = null, aus = false, tot = false, fenster = 0, zStreng = 0, zHoch = 0, loads = 0, uhr = null, offen = false, fehlt = 0;
     function anzahl() { return typeof o.anzahl === 'function' ? o.anzahl() : o.anzahl; }
