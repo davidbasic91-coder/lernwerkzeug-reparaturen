@@ -1537,7 +1537,7 @@
   B.an = function () { return !!(LW.hoOriginal && LW.hoOriginal.offen && LW.hoOriginal.offen()); };
   B.vorschlag = { fettTag: 'mehrheit', kursivTag: 'mehrheit', markierung: false, kommentar: 'attribut', master: 'stilregel' };
   /* nacht-band A4: umschaltbar in Einstellungen › «Original bearbeiten»; bleibt nach dem Neuladen (LW.ablage.wert('ho-vorschlaege'), je Person) */
-  B.VORSCHLAG_WERTE = { fettTag: ['mehrheit', 'b', 'strong'], kursivTag: ['mehrheit', 'i', 'em'], markierung: [false, true], kommentar: ['attribut', 'html-kommentar'] };   // master: Agent A (35p-a)
+  B.VORSCHLAG_WERTE = { fettTag: ['mehrheit', 'b', 'strong'], kursivTag: ['mehrheit', 'i', 'em'], markierung: [false, true], kommentar: ['attribut', 'html-kommentar'], master: ['stilregel', 'attribut'] };   // nacht-par-a: master liest 35p-a-master.js
   var VOR_KEY = 'ho-vorschlaege';
   B.setzeVorschlag = function (n, w, nichtSichern) {
     if (!B.VORSCHLAG_WERTE[n] || B.VORSCHLAG_WERTE[n].indexOf(w) < 0) return B.vorschlag;
@@ -3399,7 +3399,8 @@
   var VOR_TEXT = {
     fettTag: ['Fett schreibt', { mehrheit: 'wie die Datei (die häufigere Kennung)', b: '<b>', strong: '<strong>' }],
     kursivTag: ['Kursiv schreibt', { mehrheit: 'wie die Datei (die häufigere Kennung)', i: '<i>', em: '<em>' }],
-    kommentar: ['Kommentar als', { attribut: 'Attribut data-lw-kommentar', 'html-kommentar': 'HTML-Kommentar <!-- … -->' }]
+    kommentar: ['Kommentar als', { attribut: 'Attribut data-lw-kommentar', 'html-kommentar': 'HTML-Kommentar <!-- … -->' }],
+    master: ['Muster schreibt', { stilregel: 'Stilregel je Seitenart (gilt für alle Seiten dieser Art)', attribut: 'Attribut data-lw-muster an jeder Seite (ausdrücklich zugeordnet)' }]   // nacht-par-a
   };
   function vorschlagGruppe(ziel) {
     var el = ui.el, box = el('div', { class: 'lw-feldgruppe', 'data-einst': 'original' });
@@ -3604,7 +3605,7 @@
       var g = null, h = e.previousElementSibling;
       if (h && (h.getAttribute('aria-description'))) g = h.getAttribute('aria-description');
       else if (e.closest('.lw-bo-feld-huelle--schrift') || /Schriftgr/.test(e.getAttribute('aria-label') || '')) { var a = B.aktiv('text.schrift'); g = a === true ? null : a; }
-      else if (e.getAttribute('role') === 'option' || e.closest('[class*="katalog"]')) { var d = e.closest('[data-katalog]'), k = d && d.getAttribute('data-katalog'); var a2 = /design/.test(k || '') || (LW.bandO.aktiv && LW.bandO.aktiv() === 'entwurf') ? GRUND['design.anwenden'] : B.aktiv('vorlage.setzen'); g = a2 === true ? null : a2; }
+      else if (e.getAttribute('role') === 'option' || e.closest('[class*="katalog"]')) { var d = e.closest('[data-katalog]'), k = d && d.getAttribute('data-katalog'); var a2 = /design/.test(k || '') || (LW.bandO.aktiv && LW.bandO.aktiv() === 'entwurf') ? B.aktiv('design.anwenden') : B.aktiv('vorlage.setzen'); g = a2 === true ? null : a2; }   // nacht-par-a: design.anwenden ist gebaut (vorher GRUND)
       grundSetzen(e, g || 'Im Original-Modus: siehe Hauptknopf daneben.');
     });
     band.querySelectorAll('[' + GM + ']:not([aria-disabled="true"])').forEach(function (e) { e.removeAttribute('aria-description'); e.removeAttribute(GM); });
