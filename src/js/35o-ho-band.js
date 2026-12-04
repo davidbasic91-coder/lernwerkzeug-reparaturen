@@ -3332,6 +3332,10 @@
       'varianten.zeigen': 'Bausteine aus deinen Dossiers: noch nicht gebaut (die Bausteine sind Werkzeug-Daten und müssten erst zu HTML werden).', 'varianten.einfuegen': 'Bausteine aus deinen Dossiers: noch nicht gebaut.', 'bereich:bausteine-galerie': 'Bausteine-Galerie: noch nicht gebaut.'
     };
     Object.keys(g).forEach(function (k) { GRUND[k] = g[k]; });
+    /* nacht-band Korrektur der Leitung (04.12.): diese 50 waren zu früh «deaktiviert»; sie gehen über CSS, Attribute, Einfügen, Umbau oder eine Anzeige über dem Original und werden gebaut */
+    var ZURUECK = 'fluss.verbinden fluss.einschalten fluss.ausschalten fluss.umschalten kette.verknuepfen kette.trennen kette.zeigen seiten.sortieren objekt.einrasten hilfslinie.neu hilfslinie.setze hilfslinie.loeschen hilfslinien.zeigen hilfslinien.sperren hilfslinien.loeschen raster.zeigen raster.ausrichten raster.einstellen grundlinie.zeigen grundlinie.einstellen auswahlbereich.zeigen felder.zeigen kopffuss.schliessen navigation.zeigen lp.seite.neu lp.seite.eigenschaften lp.zonen ansicht.absatzmarken symbol.aendern symbol.farbenNachfuehren schaubild.farbenNachfuehren schaubild.dossier master.dialog muster.ueberschreiben muster.loesen muster.zuruecksetzen master.zeigen muster.anwenden design.zeigen design.anwenden design.entfernen vorlagenpaket.zeigen vorlagenpaket.anwenden blattdesign.zeigen blattdesign.anwenden blattdesign.entfernen seitenvorlage.zeigen lineal.zeigen sprache.wellen band:katalog:designs'.split(' ');
+    ZURUECK.forEach(function (k) { GRUND[k] = 'Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).'; });
+    GRUND['bild.zuschneiden'] = 'Zuschneiden mit der Maus: noch nicht gebaut (Brücke im Rahmen folgt). Zuschneiden in Prozent geht schon.';
   })();
   var DURCH = /^(ho\.|befehlsfeld|einstellungen|hilfe\.(zeigen|tasten|ueber)(?![\w-])|app\.|band\.|anzeige\.|export\.pdf|export\.broschuere)/;
   B.betroffen = function (id) { return !!id && !DURCH.test(id); };
