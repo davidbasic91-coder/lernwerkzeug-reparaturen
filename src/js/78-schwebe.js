@@ -36,6 +36,7 @@
   }
   F.modusAus = modusAus;
   F.modus = function () { return aktuell; };
+  F.wechsle = function (ziel, ho) { return wechsle(ziel, ho); };   // nacht-par-c
   function grundSatz(e) {
     var m = msg(e), c = /^([A-Z]{3,})\b/.exec(m);
     if (e && e.lw) return m;
@@ -55,7 +56,7 @@
   }
 
   /* ---------- Wechsel in einen Modus (Seite lädt danach meist neu) ---------- */
-  function wechsle(ziel) {
+  function wechsle(ziel, ho) {   // nacht-par-c: ho = { ho: Daten des Originals (Titel, Seiten, Notizen), docId, seitenId }
     var d = D();
     if (!d) { ui.toast(NUR_APP, 'hinweis'); return Promise.resolve(false); }
     var doc = LW.zustand.doc;
@@ -69,7 +70,7 @@
       .then(function (o) {
         var alt = stand();
         var vorher = o && modusAus(o.applied) === 'normal' ? normal(o.options) : normal(alt.vorher);
-        merke({ modus: ziel, vorher: vorher, docId: doc ? doc.id : alt.docId || null, seitenId: LW.zustand.seitenId || alt.seitenId || null,
+        merke({ modus: ziel, vorher: vorher, docId: ho ? ho.docId || null : doc ? doc.id : alt.docId || null, seitenId: ho ? ho.seitenId || null : LW.zustand.seitenId || alt.seitenId || null, ho: ho ? ho.ho : null,   // nacht-par-c
           stoppuhr: alt.stoppuhr || { basis: 0, seit: null }, werkzeug: 'laser', farbe: alt.farbe || FARBEN[0][0], zeit: Date.now() });
         return versuch(function () { return d.window.setOptions(ziel === 'laser' ? LASER : FENSTER); });
       })
@@ -116,6 +117,7 @@
     if (s.meldung) ui.toast(s.meldung, 'hinweis', { dauer: 12000 });
     var zeige = function () { if (s.seitenId && LW.seite(s.seitenId) && LW.zustand.ansicht === 'editor') { try { LW.editor.zeige(s.seitenId); } catch (e) { /* egal */ } } };
     delete s.meldung; delete s.zurueck; merke(s);
+    if (s.ho && LW.hoOriginal && LW.hoOriginal.offen() && LW.hoOriginal.offen().id === s.docId) return Promise.resolve();   // nacht-par-c: Original ist noch offen
     if (s.docId && (!LW.zustand.doc || LW.zustand.doc.id !== s.docId)) return LW.oeffne(s.docId).then(function () { zeige(); });
     zeige();
     return Promise.resolve();
@@ -333,7 +335,7 @@
   }
   function richteFensterEin(s) {
     var d = D();
-    var offen = LW.zustand.doc && LW.zustand.doc.id === s.docId ? Promise.resolve(LW.zustand.doc) : s.docId ? LW.oeffne(s.docId) : Promise.resolve(null);
+    var offen = s.ho ? Promise.resolve(s.ho) : LW.zustand.doc && LW.zustand.doc.id === s.docId ? Promise.resolve(LW.zustand.doc) : s.docId ? LW.oeffne(s.docId) : Promise.resolve(null);   // nacht-par-c: Original
     return offen.then(function (doc) {
       zeigeFenster(doc);
       versuch(function () { return d.window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true }); }).then(null, function (e) {
