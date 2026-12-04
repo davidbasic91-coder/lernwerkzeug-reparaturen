@@ -301,6 +301,7 @@
       if (messung && messung.felder && messung.felder.length) {
         melde('Felder einsetzen …');
         try {
+          if (!(window.PDFLib && window.PDFLib.PDFDocument)) await LW.ladeSkript('lib/pdf-lib.min.js');   // 35h braucht pdf-lib; bisher kam es nur nach einem normalen PDF-Export (40-export-pdf.js)
           var mitFeldern = await LW.hoFelder.setze(pdf, messung);
           erg.pdf = mitFeldern; erg.mitFelder = true;
           messung.felder.forEach(function (f) { if (f.typ === 'text') erg.anzahl.text++; else if (f.typ === 'auswahl') erg.anzahl.auswahl++; else erg.anzahl.kaestchen++; });   // nacht-par-e: auswahl
