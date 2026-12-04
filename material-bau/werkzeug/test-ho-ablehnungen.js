@@ -113,6 +113,17 @@ function tab(a, tdNr) { var q = qVon(a, 'td', tdNr); return R.tabelle(a, q); }
   pruefe('AB8 Meldung «zu gross für den Zauberstab» ist weg', fs.readFileSync(path.join(T.P, 'src', 'js', '59c-zauberstab-bild.js'), 'utf8').indexOf('zu gross für den Zauberstab') < 0);
 })();
 
+/* AB9 Zeichenvorlage mit Klassennamen ausserhalb [\w-] (früher stilles return false, 35o zeichenvorlage.setzen) */
+(function () {
+  var U = R.cssUnescape;
+  gleich('AB9 cssUnescape', [U('gr\\:n'), U('\\31 23'), U('blüte'), U('a\\.b')], ['gr:n', '123', 'blüte', 'a.b']);
+  var alt = doc('<p>Ein Wort hier</p>', '<style>.gr\\:n{color:green}</style>'), a = Q.analysiere(alt), q = qVon(a, 'p');
+  var tk = a.el[q - 1].kinder ? null : null;
+  var neu = Q.umschliesse(a, q, 0, 4, 0, 8, 'span', { immer: true, attrs: { 'class': U('gr\\:n') } });
+  if (neu && neu.src === undefined && typeof neu !== 'string') neu = null;
+  gut('AB9 Klasse «gr:n» um «Wort»', alt, neu, null);
+  pruefe('AB9 class-Attribut', /<span class="gr:n">Wort<\/span>/.test(koerper(typeof neu === 'string' ? neu : (neu && neu.src) || '')));
+})();
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 if (require.main === module) process.exit(fehler ? 1 : 0);
 module.exports = { fehler: fehler };

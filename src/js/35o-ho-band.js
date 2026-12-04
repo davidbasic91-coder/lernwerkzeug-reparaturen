@@ -18,6 +18,8 @@
   var LW = window.LW;
   var B = LW.hoBand = {};
   var R = B.rein = {};
+  /* CSS-Bezeichner mit Escapes (\: \31 23) -> Klassenname im Attribut. nacht/ablehnungen */
+  R.cssUnescape = function (t) { return String(t).replace(/\\([0-9a-fA-F]{1,6}) ?|\\([^\n])/g, function (g, h, c) { if (h) { var n = parseInt(h, 16); return n > 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : '\uFFFD'; } return c; }); };
   R.svgWurzel = function (a, q) {   // nacht-par-i: äusserstes svg um ein Element (sonst q selbst)
     var n = a.el[q - 1], wurzel = 0;
     for (var v = n; v; v = v.parentNode) if (v.tagName === 'svg' && v.lwQ && a.el[v.lwQ - 1] === v) wurzel = v.lwQ;
@@ -1937,14 +1939,15 @@
   });
   def('zeichenvorlage.setzen', zielGrund, function (id) {
     if (id === 'keine') return mitText('Zeichenvorlage', function (a, m) { return R.formatWeg(a, m); });
-    var k = String(id || '').replace(/^klasse:/, '');
-    if (!/^[\w-]+$/.test(k)) return false;
+    var k = cssUnescape(String(id || '').replace(/^klasse:/, ''));   // nacht/ablehnungen: jeder Klassenname (auch ä, Escapes wie \:), früher still «return false»
+    if (!k || /\s/.test(k)) { toast(k ? 'Ein Klassenname ohne Leerzeichen: «' + k + '» wären mehrere Klassen.' : 'Diese Zeichenvorlage gibt es in der Datei nicht.'); return false; }
     return mitText('Zeichenvorlage', function (a, m) { return Q().umschliesse(a, m.q, m.i0, m.o0, m.i1, m.o1, 'span', { immer: true, attrs: { 'class': k } }); });
   }, { menu: function () { return klassen().map(function (k) { return { text: k.name, aktion: function () { B.fuehre('zeichenvorlage.setzen', k.id); } }; }).concat(['trenner', { text: 'Keine (Format löschen)', aktion: function () { B.fuehre('zeichenvorlage.setzen', 'keine'); } }]); } });
+  var cssUnescape = R.cssUnescape;
   function klassen() {
     var a = O() && O().analyse(), C = LW.hoCss; if (!a || !C) return [];
     var g = {}, aus = [];
-    try { C.regeln(a).forEach(function (r) { var m = /^([a-z0-9]*)\.([\w-]+)$/.exec(String(r.selektor).trim()); if (m && !g[m[2]] && aus.length < 30 && !r.media) { g[m[2]] = 1; aus.push({ id: 'klasse:' + m[2], name: '.' + m[2] + (m[1] ? ' (' + m[1] + ')' : ''), r: r }); } }); } catch (e) { /* keine Regeln */ }
+    try { C.regeln(a).forEach(function (r) { var m = /^([a-z0-9]*)\.((?:[\w-]|[^\x00-\x7f]|\\[0-9a-fA-F]{1,6} ?|\\[^0-9a-fA-F\n])+)$/.exec(String(r.selektor).trim()); if (m && !g[m[2]] && aus.length < 30 && !r.media) { g[m[2]] = 1; aus.push({ id: 'klasse:' + m[2], name: '.' + cssUnescape(m[2]) + (m[1] ? ' (' + m[1] + ')' : ''), r: r }); } }); } catch (e) { /* keine Regeln */ }
     return aus;
   }
   B.vorlagen = function () {
