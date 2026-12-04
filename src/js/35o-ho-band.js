@@ -1655,6 +1655,7 @@
   /* ---------- Befehle ---------- */
   var BEF = {};
   function def(id, aktiv, tun, mehr) { BEF[id] = { aktiv: aktiv, tun: tun }; if (mehr) Object.keys(mehr).forEach(function (k) { BEF[id][k] = mehr[k]; }); }
+  B.def = def; B.BEF = BEF; // nacht-par: Erweiterungen in 35p-*.js tragen hier ihre Befehle ein
   function formatSel(art) { return B.sel && B.sel.formate ? B.sel.formate.split(',').some(function (t) { return R.INLINE[art].indexOf(t) >= 0; }) : false; }
   /* Zeichen */
   [['text.fett', 'fett', 'Fett'], ['text.kursiv', 'kursiv', 'Kursiv'], ['text.unterstrichen', 'unterstrichen', 'Unterstrichen'], ['text.durchgestrichen', 'durchgestrichen', 'Durchgestrichen'], ['text.tief', 'tief', 'Tiefgestellt'], ['text.hoch', 'hoch', 'Hochgestellt']].forEach(function (x) {
