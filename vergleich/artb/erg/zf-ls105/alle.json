@@ -1,0 +1,1121 @@
+{
+ "kurz": "zf-ls105",
+ "shaKopie": "2e4783eeaad7fc437d33d06be3348dcb51a04f54466544976fa6af5cb377d597",
+ "start": "2026-12-04T09:34:59.136Z",
+ "stellen": [
+  {
+   "nr": 12,
+   "typ": "l",
+   "wert": "Fachliche Zusammenfassung",
+   "woerter": 2,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Fachliche",
+   "feld": {
+    "tag": "span",
+    "text": "Fachliche Zusammenfassung"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 13,
+   "typ": "S1",
+   "wert": "LS 1.05: ",
+   "woerter": 2,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 14,
+   "typ": "S1",
+   "wert": "Selbstbestimmung",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Selbstbestimmung",
+   "feld": {
+    "tag": "span",
+    "text": "Selbstbestimmung"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 16,
+   "typ": "S1",
+   "wert": "ermöglichen und Entscheidungsfindung unterstützen",
+   "woerter": 4,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "ermöglichen",
+   "feld": {
+    "tag": "span",
+    "text": "ermöglichen und Entscheidungsfindung unterstützen"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 17,
+   "typ": "x-berechnet",
+   "wert": "LS 1.05",
+   "woerter": 2,
+   "sichtbarImBestand": true,
+   "erwartet": false,
+   "wort": "LS",
+   "feld": null,
+   "meldung": [
+    "Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 31,
+   "typ": "l",
+   "wert": "Sie sehen die Fachrichtung Kind.",
+   "woerter": 5,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Sie",
+   "feld": {
+    "tag": "p",
+    "text": "Sie sehen die Fachrichtung Kind."
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 47,
+   "typ": "l",
+   "wert": "Inhalt",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Inhalt",
+   "feld": {
+    "tag": "p",
+    "text": "Inhalt"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 48,
+   "typ": "l",
+   "wert": "Fachbegriffe auf einen Blick",
+   "woerter": 4,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Fachbegriffe",
+   "feld": null,
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 49,
+   "typ": "l",
+   "wert": "Inhalt",
+   "woerter": 1,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 50,
+   "typ": "k",
+   "wert": "Worum es geht",
+   "woerter": 3,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Worum",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 51,
+   "typ": "k",
+   "wert": "1",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "1",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 52,
+   "typ": "k",
+   "wert": "Möglichkeiten der Entscheidungsfindung",
+   "woerter": 3,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Möglichkeiten",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 53,
+   "typ": "k",
+   "wert": "2",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "2",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 54,
+   "typ": "k",
+   "wert": "Moderation des Entscheidungsprozesses",
+   "woerter": 3,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Moderation",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 55,
+   "typ": "k",
+   "wert": "3",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "3",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 56,
+   "typ": "k",
+   "wert": "Adressatengerechte Moderationsmethoden",
+   "woerter": 2,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Adressatengerechte",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 57,
+   "typ": "k",
+   "wert": "4",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "4",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 58,
+   "typ": "k",
+   "wert": "Dreischritt der Selbstbestimmung (H. Walther)",
+   "woerter": 5,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Dreischritt",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 59,
+   "typ": "k",
+   "wert": "5",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "5",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 60,
+   "typ": "k",
+   "wert": "Rechtliche Grenzen der Kompetenzen einer Fachperson Betreuung",
+   "woerter": 7,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Rechtliche",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 61,
+   "typ": "l",
+   "wert": "Fachbegriffe auf einen Blick",
+   "woerter": 4,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Fachbegriffe",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 62,
+   "typ": "k",
+   "wert": "Lernziele und wo sie stehen",
+   "woerter": 5,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Lernziele",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 63,
+   "typ": "k",
+   "wert": "Quellenverzeichnis",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Quellenverzeichnis",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 64,
+   "typ": "l",
+   "wert": "0 von 9 Kapiteln gelesen",
+   "woerter": 5,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "nummer verschoben",
+   "gefunden": "1 von 9 Kapiteln gelesen"
+  },
+  {
+   "nr": 65,
+   "typ": "l",
+   "wert": "Zurücksetzen",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Zurücksetzen",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 66,
+   "typ": "l",
+   "wert": "Alle aufklappen",
+   "woerter": 2,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 22.859375,
+    "zu": false,
+    "vis": true
+   }
+  },
+  {
+   "nr": 67,
+   "typ": "l",
+   "wert": "Alle zuklappen",
+   "woerter": 2,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 22.859375,
+    "zu": false,
+    "vis": true
+   }
+  },
+  {
+   "nr": 84,
+   "typ": "x-attribut",
+   "wert": "01",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": false,
+   "wort": "01",
+   "feld": null,
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 421,
+   "typ": "x-berechnet",
+   "wert": "02",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": false,
+   "wort": "02",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 575,
+   "typ": "x-berechnet",
+   "wert": "03",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": false,
+   "wort": "03",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1175,
+   "typ": "x-berechnet",
+   "wert": "04",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": false,
+   "wort": "04",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1505,
+   "typ": "x-berechnet",
+   "wert": "05",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": false,
+   "wort": "05",
+   "feld": null,
+   "meldung": [],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1546,
+   "typ": "S1",
+   "wert": "Zu berücksichtigende Vorgaben: ",
+   "woerter": 3,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "wort": "Zu",
+   "feld": {
+    "tag": "span",
+    "text": "Zu berücksichtigende Vorgaben: "
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1547,
+   "typ": "S1",
+   "wert": "Muss und Soll",
+   "woerter": 3,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "wort": "Muss",
+   "feld": {
+    "tag": "span",
+    "text": "Muss und Soll"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1764,
+   "typ": "S1",
+   "wert": "Careum HKB C, S. 53-57",
+   "woerter": 5,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "wort": "Careum",
+   "feld": {
+    "tag": "td",
+    "text": "Careum HKB C, S. 53-57"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1770,
+   "typ": "S1",
+   "wert": "Careum HKB C, S. 69-72",
+   "woerter": 5,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "wort": "Careum",
+   "feld": {
+    "tag": "td",
+    "text": "Careum HKB C, S. 69-72"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1776,
+   "typ": "S1",
+   "wert": "EuE 1, S. 614-617",
+   "woerter": 4,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "wort": "EuE",
+   "feld": {
+    "tag": "span",
+    "text": "EuE 1, S. 614-617"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1777,
+   "typ": "S1",
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1778,
+   "typ": "S1",
+   "wert": "EuE 2, S. 256-257",
+   "woerter": 4,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "wort": "EuE",
+   "feld": {
+    "tag": "span",
+    "text": "EuE 2, S. 256-257"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1779,
+   "typ": "S1",
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1780,
+   "typ": "S1",
+   "wert": "Careum HKB C, S. 63-68",
+   "woerter": 5,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "wort": "Careum",
+   "feld": {
+    "tag": "span",
+    "text": "Careum HKB C, S. 63-68"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1786,
+   "typ": "S1",
+   "wert": "Walther 2016, Abb. 3",
+   "woerter": 4,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "wort": "Walther",
+   "feld": {
+    "tag": "span",
+    "text": "Walther 2016, Abb. 3"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1787,
+   "typ": "S1",
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1788,
+   "typ": "S1",
+   "wert": "PPP Brüger 2024",
+   "woerter": 3,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "wort": "PPP",
+   "feld": {
+    "tag": "span",
+    "text": "PPP Brüger 2024"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1794,
+   "typ": "S1",
+   "wert": "Careum HKB C, S. 73-77",
+   "woerter": 5,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "wort": "Careum",
+   "feld": {
+    "tag": "td",
+    "text": "Careum HKB C, S. 73-77"
+   },
+   "meldung": [],
+   "ergebnis": "bearbeitbar",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1800,
+   "typ": "S1",
+   "wert": "Careum HKB C, S. 53-57",
+   "woerter": 5,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1801,
+   "typ": "S1",
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1802,
+   "typ": "S1",
+   "wert": "HEP 1, S. 626-627",
+   "woerter": 4,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1808,
+   "typ": "S1",
+   "wert": "Careum HKB C, S. 71-72",
+   "woerter": 5,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1814,
+   "typ": "S1",
+   "wert": "Careum HKB C, S. 70-73 (Auftrag C2-28)",
+   "woerter": 7,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1820,
+   "typ": "S1",
+   "wert": "HT HEP 1, S. 132-133",
+   "woerter": 5,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1821,
+   "typ": "S1",
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1822,
+   "typ": "S1",
+   "wert": "HT HEP 2, S. 386-391",
+   "woerter": 5,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1823,
+   "typ": "S1",
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1824,
+   "typ": "S1",
+   "wert": "Careum HKB C, S. 63-68 (Sprechstein nur EuE 2)",
+   "woerter": 9,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1830,
+   "typ": "S1",
+   "wert": "HT HEP 1, S. 132",
+   "woerter": 5,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1831,
+   "typ": "S1",
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1832,
+   "typ": "S1",
+   "wert": "HT HEP 2, S. 388",
+   "woerter": 5,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1838,
+   "typ": "S1",
+   "wert": "Walther 2016, Abb. 3",
+   "woerter": 4,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1839,
+   "typ": "S1",
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1840,
+   "typ": "S1",
+   "wert": "PPP Brüger 2024",
+   "woerter": 3,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1841,
+   "typ": "S1",
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1842,
+   "typ": "S1",
+   "wert": "HEP 1, S. 280-283",
+   "woerter": 4,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1848,
+   "typ": "S1",
+   "wert": "Careum HKB C, S. 73-77",
+   "woerter": 5,
+   "sichtbarImBestand": false,
+   "erwartet": true,
+   "ergebnis": "nicht anklickbar",
+   "lage": {
+    "w": 0,
+    "zu": false,
+    "vis": false
+   }
+  },
+  {
+   "nr": 1912,
+   "typ": "l",
+   "wert": "Zurück zum Denkraum",
+   "woerter": 3,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Zurück",
+   "feld": null,
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  },
+  {
+   "nr": 1913,
+   "typ": "l",
+   "wert": "Drucken",
+   "woerter": 1,
+   "sichtbarImBestand": true,
+   "erwartet": true,
+   "wort": "Drucken",
+   "feld": null,
+   "meldung": [
+    "Die Datei möchte drucken. In der Ansicht geht das nicht: Lade das HTML herunter und drucke es im Browser."
+   ],
+   "ergebnis": "abgelehnt",
+   "quelleGleich": true
+  }
+ ],
+ "download": {
+  "sha": "2e4783eeaad7fc437d33d06be3348dcb51a04f54466544976fa6af5cb377d597",
+  "gleichKopie": true
+ },
+ "zusammen": {
+  "l / bearbeitbar": {
+   "stellen": 3,
+   "woerter": 8
+  },
+  "S1 / nicht anklickbar": {
+   "stellen": 23,
+   "woerter": 77
+  },
+  "S1 / bearbeitbar": {
+   "stellen": 12,
+   "woerter": 46
+  },
+  "x-berechnet / abgelehnt": {
+   "stellen": 5,
+   "woerter": 6
+  },
+  "l / abgelehnt": {
+   "stellen": 5,
+   "woerter": 13
+  },
+  "l / nicht anklickbar": {
+   "stellen": 3,
+   "woerter": 5
+  },
+  "k / abgelehnt": {
+   "stellen": 13,
+   "woerter": 34
+  },
+  "l / nummer verschoben": {
+   "stellen": 1,
+   "woerter": 5
+  },
+  "x-attribut / abgelehnt": {
+   "stellen": 1,
+   "woerter": 1
+  }
+ },
+ "abweichungen": [
+  {
+   "nr": 48,
+   "typ": "l",
+   "wert": "Fachbegriffe auf einen Blick",
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 50,
+   "typ": "k",
+   "wert": "Worum es geht",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 51,
+   "typ": "k",
+   "wert": "1",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 52,
+   "typ": "k",
+   "wert": "Möglichkeiten der Entscheidungsfindung",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 53,
+   "typ": "k",
+   "wert": "2",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 54,
+   "typ": "k",
+   "wert": "Moderation des Entscheidungsprozesses",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 55,
+   "typ": "k",
+   "wert": "3",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 56,
+   "typ": "k",
+   "wert": "Adressatengerechte Moderationsmethoden",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 57,
+   "typ": "k",
+   "wert": "4",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 58,
+   "typ": "k",
+   "wert": "Dreischritt der Selbstbestimmung (H. Walther)",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 59,
+   "typ": "k",
+   "wert": "5",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 60,
+   "typ": "k",
+   "wert": "Rechtliche Grenzen der Kompetenzen einer Fachperson Betreuung",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 61,
+   "typ": "l",
+   "wert": "Fachbegriffe auf einen Blick",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 62,
+   "typ": "k",
+   "wert": "Lernziele und wo sie stehen",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 63,
+   "typ": "k",
+   "wert": "Quellenverzeichnis",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 65,
+   "typ": "l",
+   "wert": "Zurücksetzen",
+   "ergebnis": "abgelehnt",
+   "meldung": []
+  },
+  {
+   "nr": 1912,
+   "typ": "l",
+   "wert": "Zurück zum Denkraum",
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 1913,
+   "typ": "l",
+   "wert": "Drucken",
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Die Datei möchte drucken. In der Ansicht geht das nicht: Lade das HTML herunter und drucke es im Browser."
+   ]
+  }
+ ],
+ "quelleImmerGleich": true,
+ "ende": "2026-12-04T09:37:33.363Z"
+}

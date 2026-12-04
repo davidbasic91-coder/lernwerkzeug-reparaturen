@@ -1,0 +1,2835 @@
+{
+ "art": "inventarListe",
+ "quelle": 19,
+ "waisen": [],
+ "erz": [
+  {
+   "nr": 12,
+   "wert": "Modelllektion · Merkmal 9 nach Hilbert Meyer",
+   "woerter": 7,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 14,
+   "wert": "Transparente Leistungs­erwartungen.",
+   "woerter": 2,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h1",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 16,
+   "wert": "Sie lernen heute als Lehrpersonen. Und Sie beobachten, wie ich Merkmal 9 selbst umsetze.",
+   "woerter": 14,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "lead"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 18,
+   "wert": "Das war: Erläutern",
+   "woerter": 3,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 19,
+   "wert": "Das war: Zeigen",
+   "woerter": 3,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 20,
+   "wert": "Das war: Offenlegen",
+   "woerter": 3,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 21,
+   "wert": "Das war: Rückmelden",
+   "woerter": 3,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 23,
+   "wert": "Achten Sie auf diese Karten am Plakat.",
+   "woerter": 7,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "klein"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 24,
+   "wert": "11.20",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 25,
+   "wert": "bis 11.21",
+   "woerter": 2,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 27,
+   "wert": "Ziele und Ablauf",
+   "woerter": 3,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 29,
+   "wert": "Drei Ziele.",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 32,
+   "wert": "Verstehen",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "k"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 33,
+   "wert": "Sie erläutern die vier Teilmerkmale mit eigenen Beispielen und begründen in einem Satz, warum eine zensierungsfreie Zone die Leistungsbereitschaft stärkt.",
+   "woerter": 20,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 34,
+   "wert": "Ergebnis: Plakat",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "lp"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 36,
+   "wert": "Anwenden",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "k"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 37,
+   "wert": "Sie entwerfen zu zweit ein Raster mit drei Stufen und geben die Bezugsnorm an.",
+   "woerter": 14,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 38,
+   "wert": "Ergebnis: Rastervorlage",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "lp"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 40,
+   "wert": "Analysieren",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "k"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 41,
+   "wert": "Sie finden im Fall den unangekündigten Wechsel der Bezugsnorm und begründen, warum er intransparent ist.",
+   "woerter": 15,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 42,
+   "wert": "Ergebnis: Teil A",
+   "woerter": 3,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "lp"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 45,
+   "wert": "Massstab",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 46,
+   "wert": " Heute wird nichts benotet. Ihr Raster prüft eine andere Gruppe an einer Checkliste, die Sie vorher bekommen.",
+   "woerter": 17,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "div",
+    "cls": "massstab"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 47,
+   "wert": "11.21",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 48,
+   "wert": "bis 11.23",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 50,
+   "wert": "Ein Fall, der uns begleitet",
+   "woerter": 5,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 52,
+   "wert": "Die unangekündigte Facharbeit.",
+   "woerter": 3,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 55,
+   "wert": "Eine Lehrperson gibt im 1. Lehrjahr einen Beobachtungsbericht auf: «Das ist eine Übung. Ich schaue, ob ihr die Punkte auf dem Blatt erfüllt.»",
+   "woerter": 23,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 57,
+   "wert": "Zwei Wochen später benotet sie die Berichte doch, im Vergleich mit dem besten Bericht.",
+   "woerter": 14,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 59,
+   "wert": "Nach drei Wochen kommen die Noten zurück, mit dem Kommentar «zu oberflächlich».",
+   "woerter": 12,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 62,
+   "wert": "Das Fallblatt liegt vor Ihnen.",
+   "woerter": 5,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "klein"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 63,
+   "wert": "11.23",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 64,
+   "wert": "bis 11.24½",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 66,
+   "wert": "Leitfrage · Runde 1",
+   "woerter": 4,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 68,
+   "wert": "Woran merken Ihre Lernenden, was Sie von ihnen erwarten?",
+   "woerter": 9,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": "frage"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 70,
+   "wert": "Zensierungsfreie Zone: Was Sie jetzt sagen, wird nicht bewertet. Fehler sind willkommen.",
+   "woerter": 12,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "div",
+    "cls": "zone"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 72,
+   "wert": "1 Min.",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 73,
+   "wert": "still notieren, eine Antwort pro Karte",
+   "woerter": 6,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 74,
+   "wert": "1 Min.",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 75,
+   "wert": "zu zweit austauschen",
+   "woerter": 3,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 76,
+   "wert": "1,5 Min.",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 77,
+   "wert": "zurufen",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 78,
+   "wert": "11.24½",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 79,
+   "wert": "bis 11.28",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 81,
+   "wert": "Merkmal 9 · Meyer 2025, S. 145–147",
+   "woerter": 7,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 83,
+   "wert": "«Guter Unterricht zeichnet sich dadurch aus, dass die Leistungserwartungen klar ausformuliert werden.»",
+   "woerter": 12,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "blockquote",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 85,
+   "wert": "Vorfrage:",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 86,
+   "wert": " Erwartungen müssen zuerst realistisch sein. Lernstand, Anspruch der Sache, offene Ziele und Lerngelegenheiten passen zueinander.",
+   "woerter": 15,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "vorfrage"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 89,
+   "wert": "1",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 90,
+   "wert": "Erläutern",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h3",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 91,
+   "wert": "welche Aufgabe bewältigt werden soll",
+   "woerter": 5,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 93,
+   "wert": "2",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 94,
+   "wert": "Zeigen",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h3",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 95,
+   "wert": "wie die Leistung erbracht werden kann",
+   "woerter": 6,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 97,
+   "wert": "3",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 98,
+   "wert": "Offenlegen",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h3",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 99,
+   "wert": "welcher Beurteilungsmassstab gilt",
+   "woerter": 3,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 101,
+   "wert": "4",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 102,
+   "wert": "Rückmelden",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h3",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 103,
+   "wert": "schon während der Arbeit",
+   "woerter": 4,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 105,
+   "wert": "11.28",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 106,
+   "wert": "bis 11.33",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 108,
+   "wert": "Offenlegen · Meyer 2025, S. 149–150",
+   "woerter": 6,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 110,
+   "wert": "Drei Bezugsnormen.",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 113,
+   "wert": "Sozial",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h3",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 114,
+   "wert": "Vergleich mit den anderen. Wertfrei gemeint.",
+   "woerter": 6,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 116,
+   "wert": "Kriterial",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h3",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 117,
+   "wert": "Wie weit ist ein Kriterium erfüllt?",
+   "woerter": 6,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 119,
+   "wert": "Individuell",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h3",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 120,
+   "wert": "Fortschritt gegenüber sich selbst.",
+   "woerter": 4,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 123,
+   "wert": "Die drei widersprechen sich. Man kann sie nur abwechselnd anwenden und muss jedes Mal sagen, welche gilt.",
+   "woerter": 17,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "div",
+    "cls": "kernsatz"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 125,
+   "wert": "Rückmelden:",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 126,
+   "wert": " Für systematisches Feedback nennt Meyer nach Hattie d = 0,41 bis 1,01 (S. 152). Ein Zusammenhang, kein Beweis.",
+   "woerter": 18,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 127,
+   "wert": "Quer dazu:",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 128,
+   "wert": " Lern- und Leistungsphasen trennen, zensierungsfreie Zonen ausrufen (S. 151, 153).",
+   "woerter": 10,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 129,
+   "wert": "11.28",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 130,
+   "wert": "bis 11.33",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 132,
+   "wert": "Nicht Meyer",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 134,
+   "wert": "Meine Position als Berufskunde­lehrperson.",
+   "woerter": 4,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 137,
+   "wert": "In Rückmeldungen während des Lernens nutze ich alle drei Normen und sage, welche gilt.",
+   "woerter": 14,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 139,
+   "wert": "Erfahrungsnoten stütze ich auf die kriteriale Norm, mit Kriterien, die ich vorher offenlege.",
+   "woerter": 13,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 141,
+   "wert": "Meyer rät, auch bei Noten alle drei auszubalancieren. Hier weiche ich bewusst ab.",
+   "woerter": 13,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 144,
+   "wert": "Steht auch auf dem Begleitblatt, rechter Kasten. Gerne Thema in der Rückmeldung.",
+   "woerter": 12,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "klein"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 145,
+   "wert": "11.28",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 146,
+   "wert": "bis 11.33",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 148,
+   "wert": "Am Plakat",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 150,
+   "wert": "Ordnen Sie Ihre Karten den vier Teilmerkmalen zu.",
+   "woerter": 8,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 152,
+   "wert": "Wo eine Spalte leer bleibt, ergänzen Sie ein Beispiel aus Ihrem Unterricht.",
+   "woerter": 12,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "lead"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 154,
+   "wert": "Dann als Gruppe, ein Satz: Warum stärkt eine zensierungsfreie Zone die Leistungsbereitschaft?",
+   "woerter": 12,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "div",
+    "cls": "zone dk"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 155,
+   "wert": "11.33",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 156,
+   "wert": "bis 11.35",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 158,
+   "wert": "Zeigen · Blick zur Wandtafel",
+   "woerter": 5,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 160,
+   "wert": "Ich formuliere ein Kriterium. Laut gedacht.",
+   "woerter": 6,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 162,
+   "wert": "1 Situation beschreiben",
+   "woerter": 3,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "div",
+    "cls": "rk"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 163,
+   "wert": "erfüllt nicht",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "div",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 164,
+   "wert": "erfüllt",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "div",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 165,
+   "wert": "erfüllt gut",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "div",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 167,
+   "wert": "Schreiben Sie auf Ihrer Rastervorlage in Zeile 1 mit.",
+   "woerter": 9,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "lead"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 168,
+   "wert": "11.35",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 169,
+   "wert": "bis 11.38",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 171,
+   "wert": "Auftrag · Rückseite der Rastervorlage",
+   "woerter": 5,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 173,
+   "wert": "Die Facharbeit transparent machen.",
+   "woerter": 4,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 176,
+   "wert": "A",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 177,
+   "wert": "Normenwechsel im Fall analysieren",
+   "woerter": 4,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 178,
+   "wert": "ca. 4 Min.",
+   "woerter": 3,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "small",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 180,
+   "wert": "B",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 181,
+   "wert": "Kriterien 2 und 3 mit je drei Stufen, Bezugsnorm oben",
+   "woerter": 10,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 182,
+   "wert": "ca. 6 Min.",
+   "woerter": 3,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "small",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 184,
+   "wert": "C",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 185,
+   "wert": "eine Massnahme zu Erläutern, Zeigen oder Rückmelden",
+   "woerter": 7,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 186,
+   "wert": "ca. 2 Min., Stichworte",
+   "woerter": 4,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "small",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 189,
+   "wert": "12 Min., Zeitsignal nach 9 Min.",
+   "woerter": 6,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 190,
+   "wert": "Alle Tandems: gleicher Auftrag",
+   "woerter": 4,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 191,
+   "wert": "Checkliste = Massstab im Peer-Check",
+   "woerter": 5,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 192,
+   "wert": "Hilfekarten am Pult",
+   "woerter": 3,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 194,
+   "wert": "Zensierungsfreie Zone: Nichts wird bewertet. Fehler sind erwünscht.",
+   "woerter": 8,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "div",
+    "cls": "zone dk"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 196,
+   "wert": "A",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 197,
+   "wert": " [Name] und [Name]",
+   "woerter": 3,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 198,
+   "wert": "B",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 199,
+   "wert": " [Name] und [Name]",
+   "woerter": 3,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 200,
+   "wert": "C",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 201,
+   "wert": " [Name] und Frau Pfiffner",
+   "woerter": 4,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 202,
+   "wert": "11.38",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 203,
+   "wert": "bis 11.40",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 205,
+   "wert": "Tandemarbeit",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 207,
+   "wert": "Teil A, B, C.",
+   "woerter": 4,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 209,
+   "wert": "0:00",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "div",
+    "cls": "bigtimer"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "berechnet"
+  },
+  {
+   "nr": 211,
+   "wert": "A",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 212,
+   "wert": "Normenwechsel",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 213,
+   "wert": "B",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 214,
+   "wert": "Kriterien 2 und 3",
+   "woerter": 4,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 215,
+   "wert": "C",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 216,
+   "wert": "Massnahme",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 218,
+   "wert": "Eine Person schreibt, die andere prüft die Bezugsnormen und achtet auf die Zeit.",
+   "woerter": 13,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "klein"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 219,
+   "wert": "11.40",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 220,
+   "wert": "bis 11.52",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 222,
+   "wert": "Peer-Check · kriterial",
+   "woerter": 3,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 224,
+   "wert": "Prüfen im Ring.",
+   "woerter": 3,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 228,
+   "wert": "A",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "text",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 230,
+   "wert": "B",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "text",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 232,
+   "wert": "C",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "text",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 238,
+   "wert": "an der Checkliste, nicht am eigenen Raster",
+   "woerter": 7,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 239,
+   "wert": "zwei Stärken, ein Wunsch, je eine Karte",
+   "woerter": 7,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 240,
+   "wert": "3 Min. schreiben, 1 Min. lesen",
+   "woerter": 6,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 241,
+   "wert": "11.52",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 242,
+   "wert": "bis 11.56",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 244,
+   "wert": "Leitfrage · Runde 2",
+   "woerter": 4,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 246,
+   "wert": "Zuerst Ihre Raster: ein Kriterium mit drei Stufen.",
+   "woerter": 8,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 248,
+   "wert": "Wo hat die Lehrperson im Fall die Bezugsnorm gewechselt, und warum ist das intransparent?",
+   "woerter": 14,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": "frage"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 249,
+   "wert": "11.56",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 250,
+   "wert": "bis 11.59½",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 252,
+   "wert": "Leitfrage · Runde 3",
+   "woerter": 4,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 254,
+   "wert": "Was ergänzen Sie jetzt an Ihrer Karte?",
+   "woerter": 7,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 256,
+   "wert": "Grün",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 257,
+   "wert": " Ich kann es erklären oder anwenden.",
+   "woerter": 6,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "div",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 258,
+   "wert": "Gelb",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 259,
+   "wert": " mit Hilfe",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "div",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 260,
+   "wert": "Rot",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 261,
+   "wert": " noch unklar",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "div",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 263,
+   "wert": "Ampelzettel zu den drei Zielen. Anonym, ich sammle ihn ein.",
+   "woerter": 10,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "klein"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 264,
+   "wert": "11.59½",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 265,
+   "wert": "bis 12.02",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 267,
+   "wert": "Transfer",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 269,
+   "wert": "Welche eine Sache setzen Sie nächste Woche in Ihrem Unterricht um?",
+   "woerter": 11,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h2",
+    "cls": "frage"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 271,
+   "wert": "Ein Satz genügt. Das Handout fasst das Wichtigste zusammen.",
+   "woerter": 9,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "lead"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 272,
+   "wert": "12.02",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 273,
+   "wert": "bis 12.03",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 275,
+   "wert": "Merkmal 9",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "eyebrow"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 277,
+   "wert": "Danke.",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h1",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 279,
+   "wert": "Ich bin gespannt auf Ihre Rückmeldung.",
+   "woerter": 6,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "lead"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 280,
+   "wert": "12.03",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "mehrfach"
+  },
+  {
+   "nr": 281,
+   "wert": "bis 12.05",
+   "woerter": 2,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "zeit"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 284,
+   "wert": "11.20 bis 11.21",
+   "woerter": 3,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 285,
+   "wert": "Ankommen · Folie 1/16",
+   "woerter": 4,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 287,
+   "wert": "Merke",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h3",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 288,
+   "wert": "Eine Minute, dann Ziele: Doppelrolle sagen und auf die Karten zeigen.",
+   "woerter": 11,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "merke"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 290,
+   "wert": "Ziel",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h3",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 291,
+   "wert": "Ankommen und Doppelrolle klären: Die TN lernen über Merkmal 9 und beobachten, wie du es selbst umsetzt (Doppeldecker). Die Karten «Das war: …» lenken den Blick.",
+   "woerter": 26,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 293,
+   "wert": "Kontrolle",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h3",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 294,
+   "wert": "11.20: Lektion beginnt später? Bis 2 Min. Verspätung: Reserve. Mehr: Stufe 1 von Anfang an, Stufe 2 ankündigen.",
+   "woerter": 18,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "kon"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 296,
+   "wert": "Tun",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h3",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 297,
+   "wert": "Um 11.20 Stoppuhr starten, Uhr mit Plan vergleichen",
+   "woerter": 8,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 298,
+   "wert": "Begrüssen, Thema nennen, Doppelrolle sagen",
+   "woerter": 5,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 299,
+   "wert": "Auf die Karten «Das war: …» am Plakat hinweisen",
+   "woerter": 9,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 301,
+   "wert": "Material",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h3",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 302,
+   "wert": "Plakat und farbige Positionskarte hängen",
+   "woerter": 5,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 303,
+   "wert": "Wandtafel links: Ablauf, rechts frei",
+   "woerter": 5,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 304,
+   "wert": "Karten «Das war: …» am Pult in Reihenfolge",
+   "woerter": 8,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 305,
+   "wert": "Uhr und Stoppuhr sichtbar",
+   "woerter": 4,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 307,
+   "wert": "Ansage im Wortlaut",
+   "woerter": 3,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "summary",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 308,
+   "wert": "A1 Begrüssung und Rolle (11.20–11.21)",
+   "woerter": 5,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "h4",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 309,
+   "wert": "«Guten Tag. Willkommen zur letzten Lektion vor dem Plenum. Mein Thema ist Merkmal 9 von Hilbert Meyer: transparente Leistungserwartungen.",
+   "woerter": 19,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 311,
+   "wert": "Sie sind heute in einer Doppelrolle. Sie lernen als Lehrpersonen etwas über Merkmal 9. Und Sie erleben gleichzeitig, wie ich Merkmal 9 in dieser Lektion selbst umsetze.",
+   "woerter": 27,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 313,
+   "wert": "Achten Sie darauf, wo ich die vier Teilmerkmale umsetze. Immer wenn eines vorkam, hänge ich eine Karte ‹Das war: …› ans Plakat. Das hilft Ihnen bei der Rückmeldung nachher.»",
+   "woerter": 29,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 315,
+   "wert": "Plan B",
+   "woerter": 2,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "summary",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 316,
+   "wert": "Dozentin Tandem C: vorher kurz bestätigt? Sonst Variante 5 (Tandem und Trio)",
+   "woerter": 12,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 317,
+   "wert": "Nur 4 TN: zwei Tandems",
+   "woerter": 5,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 318,
+   "wert": "Später Start: «Wir starten etwas später, ich kürze deshalb die Einstiegsrunde.»",
+   "woerter": 11,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 320,
+   "wert": "Stolpersteine",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "summary",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 321,
+   "wert": "Die Ansage dehnt sich über 1 Min. aus",
+   "woerter": 8,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 322,
+   "wert": "Namen für die Einteilung noch nicht notiert",
+   "woerter": 7,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 323,
+   "wert": "Doppelrolle zu abstrakt erklärt, Karten nicht erwähnt",
+   "woerter": 7,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "li",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  }
+ ]
+}

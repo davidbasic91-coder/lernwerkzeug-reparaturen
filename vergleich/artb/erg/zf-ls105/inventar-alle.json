@@ -1,0 +1,752 @@
+{
+ "art": "inventarListe",
+ "quelle": 1367,
+ "waisen": [
+  {
+   "nr": 13,
+   "wert": "LS 1.05: ",
+   "woerter": 2,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 14,
+   "wert": "Selbstbestimmung",
+   "woerter": 1,
+   "sichtbar": true,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 16,
+   "wert": "ermöglichen und Entscheidungsfindung unterstützen",
+   "woerter": 4,
+   "sichtbar": true,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1546,
+   "wert": "Zu berücksichtigende Vorgaben: ",
+   "woerter": 3,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1547,
+   "wert": "Muss und Soll",
+   "woerter": 3,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1764,
+   "wert": "Careum HKB C, S. 53-57",
+   "woerter": 5,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1770,
+   "wert": "Careum HKB C, S. 69-72",
+   "woerter": 5,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1776,
+   "wert": "EuE 1, S. 614-617",
+   "woerter": 4,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1777,
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1778,
+   "wert": "EuE 2, S. 256-257",
+   "woerter": 4,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1779,
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1780,
+   "wert": "Careum HKB C, S. 63-68",
+   "woerter": 5,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1786,
+   "wert": "Walther 2016, Abb. 3",
+   "woerter": 4,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1787,
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1788,
+   "wert": "PPP Brüger 2024",
+   "woerter": 3,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1794,
+   "wert": "Careum HKB C, S. 73-77",
+   "woerter": 5,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1800,
+   "wert": "Careum HKB C, S. 53-57",
+   "woerter": 5,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1801,
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1802,
+   "wert": "HEP 1, S. 626-627",
+   "woerter": 4,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1808,
+   "wert": "Careum HKB C, S. 71-72",
+   "woerter": 5,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1814,
+   "wert": "Careum HKB C, S. 70-73 (Auftrag C2-28)",
+   "woerter": 7,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1820,
+   "wert": "HT HEP 1, S. 132-133",
+   "woerter": 5,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1821,
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1822,
+   "wert": "HT HEP 2, S. 386-391",
+   "woerter": 5,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1823,
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1824,
+   "wert": "Careum HKB C, S. 63-68 (Sprechstein nur EuE 2)",
+   "woerter": 9,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1830,
+   "wert": "HT HEP 1, S. 132",
+   "woerter": 5,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1831,
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1832,
+   "wert": "HT HEP 2, S. 388",
+   "woerter": 5,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1838,
+   "wert": "Walther 2016, Abb. 3",
+   "woerter": 4,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1839,
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1840,
+   "wert": "PPP Brüger 2024",
+   "woerter": 3,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1841,
+   "wert": "; ",
+   "woerter": 1,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1842,
+   "wert": "HEP 1, S. 280-283",
+   "woerter": 4,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  },
+  {
+   "nr": 1848,
+   "wert": "Careum HKB C, S. 73-77",
+   "woerter": 5,
+   "sichtbar": false,
+   "host": true,
+   "einzeln": false
+  }
+ ],
+ "erz": [
+  {
+   "nr": 12,
+   "wert": "Fachliche Zusammenfassung",
+   "woerter": 2,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-aug"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 17,
+   "wert": "LS 1.05",
+   "woerter": 2,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-chip bs-chip-ls"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "berechnet"
+  },
+  {
+   "nr": 31,
+   "wert": "Sie sehen die Fachrichtung Kind.",
+   "woerter": 5,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "bs-fr-stand"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 47,
+   "wert": "Inhalt",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "bs-spur-kopf"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 48,
+   "wert": "Fachbegriffe auf einen Blick",
+   "woerter": 4,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "a",
+    "cls": "bs-sp-begriffe"
+   },
+   "ziel": [
+    1196
+   ],
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 49,
+   "wert": "Inhalt",
+   "woerter": 1,
+   "sichtbar": false,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "button",
+    "cls": "bs-spur-knopf"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 50,
+   "wert": "Worum es geht",
+   "woerter": 3,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-sp-t"
+   },
+   "ziel": [
+    41
+   ],
+   "art": "k",
+   "grund": null
+  },
+  {
+   "nr": 51,
+   "wert": "1",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": "bs-pk-n"
+   },
+   "ziel": [
+    51
+   ],
+   "art": "k",
+   "grund": null
+  },
+  {
+   "nr": 52,
+   "wert": "Möglichkeiten der Entscheidungsfindung",
+   "woerter": 3,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-sp-t"
+   },
+   "ziel": [
+    51
+   ],
+   "art": "k",
+   "grund": null
+  },
+  {
+   "nr": 53,
+   "wert": "2",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": "bs-pk-n"
+   },
+   "ziel": [
+    296
+   ],
+   "art": "k",
+   "grund": null
+  },
+  {
+   "nr": 54,
+   "wert": "Moderation des Entscheidungsprozesses",
+   "woerter": 3,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-sp-t"
+   },
+   "ziel": [
+    296
+   ],
+   "art": "k",
+   "grund": null
+  },
+  {
+   "nr": 55,
+   "wert": "3",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": "bs-pk-n"
+   },
+   "ziel": [
+    426
+   ],
+   "art": "k",
+   "grund": null
+  },
+  {
+   "nr": 56,
+   "wert": "Adressatengerechte Moderationsmethoden",
+   "woerter": 2,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-sp-t"
+   },
+   "ziel": [
+    426
+   ],
+   "art": "k",
+   "grund": null
+  },
+  {
+   "nr": 57,
+   "wert": "4",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": "bs-pk-n"
+   },
+   "ziel": [
+    852
+   ],
+   "art": "k",
+   "grund": null
+  },
+  {
+   "nr": 58,
+   "wert": "Dreischritt der Selbstbestimmung (H. Walther)",
+   "woerter": 5,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-sp-t"
+   },
+   "ziel": [
+    852
+   ],
+   "art": "k",
+   "grund": null
+  },
+  {
+   "nr": 59,
+   "wert": "5",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "b",
+    "cls": "bs-pk-n"
+   },
+   "ziel": [
+    1094
+   ],
+   "art": "k",
+   "grund": null
+  },
+  {
+   "nr": 60,
+   "wert": "Rechtliche Grenzen der Kompetenzen einer Fachperson Betreuung",
+   "woerter": 7,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-sp-t"
+   },
+   "ziel": [
+    1094
+   ],
+   "art": "k",
+   "grund": null
+  },
+  {
+   "nr": 61,
+   "wert": "Fachbegriffe auf einen Blick",
+   "woerter": 4,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-sp-t"
+   },
+   "ziel": [
+    1196
+   ],
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 62,
+   "wert": "Lernziele und wo sie stehen",
+   "woerter": 5,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-sp-t"
+   },
+   "ziel": [
+    1309
+   ],
+   "art": "k",
+   "grund": null
+  },
+  {
+   "nr": 63,
+   "wert": "Quellenverzeichnis",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-sp-t"
+   },
+   "ziel": [
+    1398
+   ],
+   "art": "k",
+   "grund": null
+  },
+  {
+   "nr": 64,
+   "wert": "0 von 9 Kapiteln gelesen",
+   "woerter": 5,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "p",
+    "cls": "bs-z2-fort-t"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 65,
+   "wert": "Zurücksetzen",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "button",
+    "cls": "bs-z2-reset"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 66,
+   "wert": "Alle aufklappen",
+   "woerter": 2,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "button",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 67,
+   "wert": "Alle zuklappen",
+   "woerter": 2,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "button",
+    "cls": ""
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 84,
+   "wert": "01",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-h2nr"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "attribut"
+  },
+  {
+   "nr": 421,
+   "wert": "02",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-h2nr"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "berechnet"
+  },
+  {
+   "nr": 575,
+   "wert": "03",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-h2nr"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "berechnet"
+  },
+  {
+   "nr": 1175,
+   "wert": "04",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-h2nr"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "berechnet"
+  },
+  {
+   "nr": 1505,
+   "wert": "05",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "span",
+    "cls": "bs-h2nr"
+   },
+   "ziel": null,
+   "art": "x",
+   "grund": "berechnet"
+  },
+  {
+   "nr": 1912,
+   "wert": "Zurück zum Denkraum",
+   "woerter": 3,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "a",
+    "cls": "bs-knopf bs-knopf-gold"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  },
+  {
+   "nr": 1913,
+   "wert": "Drucken",
+   "woerter": 1,
+   "sichtbar": true,
+   "gestempelt": true,
+   "eltern": {
+    "tag": "button",
+    "cls": "bs-knopf"
+   },
+   "ziel": null,
+   "art": "l",
+   "grund": null
+  }
+ ]
+}

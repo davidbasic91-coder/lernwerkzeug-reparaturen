@@ -1,0 +1,48 @@
+== material-bau/werkzeug/test-ho-ablage-gross.js
+test-ho-ablage-gross: 38 Prüfungen bestanden
+== material-bau/werkzeug/test-ho-ansicht.js
+    at async /tmp/claude-0/s/114070685768/scratchpad/wt/artb/material-bau/werkzeug/test-ho-ansicht.js:753:43
+GRÜN: 150 bestanden
+== material-bau/werkzeug/test-ho-ausgabe.js
+GRÜN: 0 Fehler, 98 bestanden
+== material-bau/werkzeug/test-ho-band.js
+GRÜN: 671 bestanden
+== material-bau/werkzeug/test-ho-bruecke.js
+GRÜN: 185 bestanden
+== material-bau/werkzeug/test-ho-css.js
+Teil F: merkmal9.html nicht vorhanden, übersprungen
+1218 Prüfungen bestanden, 0 Fehler
+== material-bau/werkzeug/test-ho-datei.js
+150 ok, 0 Fehler
+== material-bau/werkzeug/test-ho-einfuegen.js
+GRÜN: 137 bestanden
+== material-bau/werkzeug/test-ho-erzeugt.js
+GRÜN: 67 bestanden
+== material-bau/werkzeug/test-ho-felder.js
+GRÜN: 0 Fehler, 146 bestanden
+== material-bau/werkzeug/test-ho-herkunft-echt.js
+GRÜN: 16 bestanden
+== material-bau/werkzeug/test-ho-herkunft.js
+Teil A: 62 Musterdateien, 120139 Textknoten
+GRÜN: 330 bestanden
+== material-bau/werkzeug/test-ho-import.js
+GRÜN: 0 Fehler, 16 bestanden
+== material-bau/werkzeug/test-ho-panel.js
+HINWEIS C2 (gemessen): «wende attr» nach Rückgängig sendet wert = "ww-p" (soll bei Rückgängig der alte Wert «ww-p» sein; Teil von 35d)
+GRÜN: 60 bestanden
+== material-bau/werkzeug/test-ho-pdf.js
+GRÜN: 0 Fehler, 154 bestanden
+== material-bau/werkzeug/test-ho-quelle.js
+Teil A (Fassung 1): 22 Prüfungen, Teil B: 90 Prüfungen
+GRÜN: 112 bestanden
+== material-bau/werkzeug/test-ho-suchen.js
+GRÜN: 46 bestanden
+== material-bau/werkzeug/test-ho-umbruch-echt.js
+  11 Unteilbarer Block zu gross: Runde 1 = [meldung zuGross t1], Runden mit Änderung = 0
+1180 Prüfungen, alle bestanden
+== material-bau/werkzeug/test-ho-umbruch.js
+hoQuelle: echtes Modul 35b
+GRÜN: 166 bestanden
+== material-bau/werkzeug/test-ho-verbund.js
+Teile: Kette 180 Prüfungen; Schweres: 31 Dateien; Befunde: 12; Zeit 101.6 s (Teil 1 Kette 2.9, Teil 2 35i 0.1, Teil 3 Messform 0.0, Teil 4 Zufall 28.9, Teil 5 schwer 69.5, Teil 2b Felder 0.1)
+GRÜN: 9504 bestanden
