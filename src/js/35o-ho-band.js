@@ -219,9 +219,41 @@
   };
   /* Zeichen an der Stelle einsetzen (ersetzt eine Markierung in einem Textknoten) */
   R.setzeZeichen = function (a, m, zeichen) {
-    if (m.i0 !== m.i1) return fehl('bereich');
+    if (m.i0 !== m.i1) return R.ersetzeBereich(a, m, zeichen);   // nacht/ablehnungen (Nr. 7): Markierung über mehrere Textknoten wie Word ersetzen
     var w = Q().textknoten(a, m.q)[m.i0].wert;
     return Q().ersetzeText(a, m.q, m.i0, w, w.slice(0, m.o0) + zeichen + w.slice(m.o1));
+  };
+  /* nacht/ablehnungen (Nr. 7): markierten Text über mehrere Textknoten (auch über <b>, <a> …) durch Text ersetzen, wie Word beim Tippen über eine Markierung.
+     Elemente ganz in der Markierung fallen weg; was vor der Markierung beginnt und darin endet, behält sein End-Tag, was darin beginnt und danach endet, seinen Start-Tag.
+     Geprüft: der Text von q ist danach genau vorher[0..c0) + Text + vorher[c1..]. */
+  R.ersetzeBereich = function (a, m, neuText) {
+    var n0 = knoten(a, m.q); if (!n0) return fehl('ort');
+    var s = Q().quellStelle(a, m.q, m.i0, m.o0), e = Q().quellStelle(a, m.q, m.i1, m.o1);
+    if (typeof s !== 'number') return s; if (typeof e !== 'number') return e;
+    if (e < s) return fehl('bereich');
+    var zu = [], auf = [], kaputt = false;
+    (function lauf(n) {
+      kinder(n).forEach(function (k) {
+        if (!k.tagName) return;
+        var L = ort(k); if (!L) { kaputt = true; return; }
+        var ks = L.startOffset, ke = L.endOffset;
+        if (ke <= s || ks >= e) return;                    // ganz ausserhalb
+        if (ks >= s && ke <= e) return;                    // ganz in der Markierung: fällt weg
+        if (!L.startTag || !L.endTag) { kaputt = true; return; }
+        if (ks < s && L.endTag.startOffset >= s && L.endTag.startOffset < e) zu.push({ at: L.endTag.startOffset, t: a.src.slice(L.endTag.startOffset, L.endTag.endOffset) });
+        if (ks >= s && ks < e && ke > e) auf.push({ at: ks, t: a.src.slice(ks, L.startTag.endOffset) });
+        lauf(k);
+      });
+    })(n0);
+    if (kaputt) return fehl('ort');
+    zu.sort(function (x, y) { return x.at - y.at; }); auf.sort(function (x, y) { return x.at - y.at; });
+    var mitte = escT(neuText) + zu.map(function (x) { return x.t; }).join('') + auf.map(function (x) { return x.t; }).join('');
+    var neu = a.src.slice(0, s) + mitte + a.src.slice(e);
+    var vor = Q().textknoten(a, m.q).map(function (t) { return t.wert; }).join(''), c0 = R.zuZeichen(a, m.q, m.i0, m.o0), c1 = R.zuZeichen(a, m.q, m.i1, m.o1);
+    var b2; try { b2 = Q().analysiere(neu); } catch (x) { return fehl('aufbau'); }
+    var q2 = 0; for (var i = 0; i < b2.el.length; i++) if (ort(b2.el[i]).startOffset === ort(n0).startOffset) { q2 = i + 1; break; }
+    if (!q2 || Q().textknoten(b2, q2).map(function (t) { return t.wert; }).join('') !== vor.slice(0, c0) + String(neuText) + vor.slice(c1)) return fehl('aufbau');
+    return neu;
   };
 
   /* ---------- Links ---------- */
@@ -1058,17 +1090,22 @@
   R.tabStelleIm = function (a, m) {   // Schreibmarke -> {q (Absatz), k (Teil), rel (Stelle im Teil)} oder Fehler
     var t = textliste(knoten(a, m.q) || {}, [])[m.i0]; if (!t) return fehl('keine');
     var p = R.tabAbsatz(a, m.q); if (!p) return fehl('art');
-    var par = t.parentNode, P = knoten(a, p);
-    if (!(par === P && !hatTab(P)) && !(par && attr(par, 'data-lw-tabteil') != null)) return fehl('art');   // Schreibmarke direkt im Absatztext, nicht in <b> o. ä.
+    var par = t.parentNode, P = knoten(a, p), kette = [];
+    /* nacht/ablehnungen (Nr. 31): Schreibmarke auch in <b>, <a>, <span> … im Absatz (wie Word): diese Hüllen werden am Tab geschlossen und danach ohne id wieder geöffnet */
+    while (par && par !== P && attr(par, 'data-lw-tabteil') == null) {
+      if (BLOCK.indexOf(par.tagName) >= 0 || !ort(par) || !ort(par).startTag || !ort(par).endTag || attr(par, 'data-lw-tabzelle') != null || attr(par, 'data-lw-tabanker') != null) return fehl('art');
+      kette.unshift(par); par = par.parentNode;
+    }
+    if (!par || (par === P && hatTab(P))) return fehl('art');
     var s = Q().quellStelle(a, m.q, m.i0, m.o0); if (istFehler(s)) return s;
     var l = R.tabsLies(a, p); if (!l) return fehl('art');
-    for (var i = 0; i < l.stellen.length; i++) { var x = l.stellen[i]; if (s >= x[0] && s <= x[1]) return { q: p, k: x[2], rel: x[3] + s - x[0], l: l }; }
+    for (var i = 0; i < l.stellen.length; i++) { var x = l.stellen[i]; if (s >= x[0] && s <= x[1]) return { q: p, k: x[2], rel: x[3] + s - x[0], l: l, zu: kette.slice().reverse().map(function (e) { return '</' + e.tagName + '>'; }).join(''), auf: kette.map(function (e) { return ohneId(a.src.slice(ort(e).startOffset, ort(e).startTag.endOffset)); }).join('') }; }
     return fehl('art');
   };
   R.tabEinfuegen = function (a, m, tab) {   // Tab an der Schreibmarke: Teil k wird geteilt, der neue Tab steht zwischen Tab k-1 und Tab k
     var z = R.tabStelleIm(a, m); if (istFehler(z)) return z;
     var tabs = z.l.tabs.slice(), segs = z.l.segs.slice(), h = segs[z.k];
-    segs.splice(z.k, 1, h.slice(0, z.rel), h.slice(z.rel)); tabs.splice(z.k, 0, { pos: Number(tab.pos), art: tab.art || 'l', fuell: tab.fuell || '' });
+    segs.splice(z.k, 1, h.slice(0, z.rel) + (z.zu || ''), (z.auf || '') + h.slice(z.rel)); tabs.splice(z.k, 0, { pos: Number(tab.pos), art: tab.art || 'l', fuell: tab.fuell || '' });
     return R.tabsSetze(a, z.q, tabs, segs);
   };
   R.tabsAendern = function (a, q, tabs, weg) {   // gleiche Tabs mit neuen Werten; weg = Nummern (0-basiert) der zu entfernenden Tabs
@@ -1445,8 +1482,9 @@
   R.umflussKontur = function (a, q) {
     var n = knoten(a, q); if (!n) return fehl('wahl');
     var fl = R.stilWert(a, q, 'float'), o = { 'float': fl === 'right' ? 'right' : 'left', 'shape-margin': R.stilWert(a, q, 'shape-margin') || '6pt' };
-    if (n.tagName === 'img') { var s = attr(n, 'src') || ''; if (!s || /["()\\\s]/.test(s) && !/^data:/.test(s)) return fehl('art'); o['shape-outside'] = 'url("' + s.replace(/"/g, '%22') + '")'; }
-    else o['shape-outside'] = 'border-box';
+    /* nacht/ablehnungen (Nr. 40): jede Adresse als CSS-Zeichenkette (Leerzeichen, Klammern, Anführungszeichen maskiert); Bild ohne src: Umfluss am Rand wie bei anderen Objekten */
+    var s = n.tagName === 'img' ? String(attr(n, 'src') || '').trim() : '';
+    o['shape-outside'] = s ? 'url("' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r\n?|\n|\f/g, '\\a ') + '")' : 'border-box';
     return R.stile(a, [q], o);
   };
   /* Ebene ausblenden: Platz bleibt (visibility), wie eine ausgeblendete Ebene; gilt auch im Druck */
@@ -1498,13 +1536,14 @@
   function absatzUm(a, q) { for (var n = knoten(a, q).parentNode; n && n.tagName; n = n.parentNode) { if (TEXTBLOCK.test(n.tagName) && n.lwQ) return n.lwQ; if (istSeite(n) || n.tagName === 'body') return 0; } return 0; }
   R.absatzUm = absatzUm;
   R.ankerUeber = function (a, q) {   // Objekt aus dem Absatz nehmen und als eigene Zeile davor setzen
-    var n = knoten(a, q); if (!n) return fehl('wahl'); var p = absatzUm(a, q); if (!p) return fehl('anker');
+    var n = knoten(a, q); if (!n) return fehl('wahl'); var p = absatzUm(a, q);
+    if (!p) return R.stile(a, [q], { display: 'block', position: null, left: null, top: null, 'float': null });   // nacht/ablehnungen (Nr. 44): steht schon zwischen den Absätzen: eigene Zeile an seiner Stelle
     var html = Q().ausschnitt(a, q), src = Q().entferne(a, q); if (istFehler(src)) return src;
     var b = Q().analysiere(src); src = Q().fuegeEin(b, p, html, 'vor'); if (istFehler(src)) return src;
     var c = Q().analysiere(src); return R.stile(c, [p], { display: 'block', position: null, left: null, top: null, 'float': null });
   };
   R.ankerEigen = function (a, q) {   // frei auf der Seite, bezogen auf den Absatz (folgt ihm): Absatz position:relative, Objekt absolute
-    var p = absatzUm(a, q); if (!p) return fehl('anker');
+    var p = absatzUm(a, q) || elternQ(a, q); if (!p) return fehl('anker');   // nacht/ablehnungen (Nr. 44): ohne Absatz bezogen auf das umgebende Element (Kasten, Seite), wie Word auf den nächsten Absatz
     var src = R.stile(a, [q], { position: 'absolute', left: R.stilWert(a, q, 'left') || '0', top: R.stilWert(a, q, 'top') || '0', display: null, 'float': null });
     var pos = R.stilWert(a, p, 'position'); return pos && pos !== 'static' ? src : R.stile(Q().analysiere(src), [p], { position: 'relative' });
   };

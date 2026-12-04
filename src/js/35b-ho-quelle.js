@@ -343,11 +343,14 @@
     return pruefeNeu(a, src, edits.length);
   };
   /* Gegenstück: Hüllen aus tags um die Auswahl aufheben. Eine Hülle, die über die Auswahl hinausgeht, wird geteilt (vorher/nachher behalten
-     ihren Start-Tag, Byte für Byte). Liegt eine Auswahlgrenze in einem Kindelement der Hülle oder sind Hüllen verschachtelt: { fehler: 'verschachtelt' }. */
-  Q.entferneHuelle = function (a, q, i0, o0, i1, o1, tags) {
+     ihren Start-Tag, Byte für Byte). nacht/ablehnungen (Nr. 4), wie Word: Liegt eine Auswahlgrenze in einem Kindelement der Hülle (<b>Al<i>pha|Be</i>ta</b>),
+     wird dieses Kind an der Grenze geteilt (geschlossen und ohne id wieder geöffnet); verschachtelte Hüllen (<b>..<b>..</b>..</b>, <strong><b>) werden
+     von aussen nach innen in mehreren Durchgängen aufgehoben (die Auswahl wird über die Zeichen im ganzen Dokument nachgeführt). */
+  function ohneIdTag(t) { return t.replace(/\s+id\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/i, ''); }
+  function huelleWegEinmal(a, q, i0, o0, i1, o1, tags) {
     var st = auswahlStuecke(a, q, i0, o0, i1, o1), m = menge(tags), hl = [], gesehen = {};
     if (!Array.isArray(st)) return st;
-    if (!st.length) return a.src;
+    if (!st.length) return { src: a.src, rest: false };
     st.forEach(function (x) {
       for (var k = x.t.parentNode; k && k.tagName; k = k.parentNode) {
         if (!m[k.tagName] || !ort(k)) continue;
@@ -355,30 +358,75 @@
         if (!gesehen[s]) { gesehen[s] = 1; hl.push(k); }
       }
     });
-    if (!hl.length) return a.src;
-    for (var h = 0; h < hl.length; h++) if (vorfahrIn(hl[h], m)) return { fehler: 'verschachtelt' };
+    if (!hl.length) return { src: a.src, rest: false };
+    var aussen = hl.filter(function (h) { return !vorfahrIn(h, m); }), rest = aussen.length < hl.length;
     var S0 = st[0].s, S1 = st[st.length - 1].e, src = a.src, edits = [], mehr = 0;
-    for (h = 0; h < hl.length; h++) {
-      var n = hl[h], L = ort(n);
+    function kette(n, p) {   // Elemente zwischen n (ausschliesslich) und der Stelle p, aussen nach innen, die p echt enthalten
+      var l = [];
+      (function lauf(x) {
+        kinder(x).forEach(function (c) {
+          if (!c.tagName || !ort(c)) return;
+          var L = ort(c), cs = L.startOffset, ce = ende(c);
+          if (cs < p && p < ce) { l.push(c); lauf(c); }
+        });
+      })(n);
+      return l;
+    }
+    for (var h = 0; h < aussen.length; h++) {
+      var n = aussen[h], L = ort(n);
       if (!L.startTag || !L.endTag) return { fehler: 'ort' };
       var iS = L.startTag.endOffset, iE = L.endTag.startOffset, x0 = Math.max(iS, S0), x1 = Math.min(iE, S1);
       if (x1 <= x0) continue;
-      var drin = kinder(n).filter(function (c) { return c.tagName && ort(c); });
-      for (var c = 0; c < drin.length; c++) {
-        var cs = ort(drin[c]).startOffset, ce = ende(drin[c]);
-        if ((cs < x0 && x0 < ce) || (cs < x1 && x1 < ce)) return { fehler: 'verschachtelt' };
+      /* Grenze gleich am Anfang bzw. Ende eines Kinds: über dessen Tag hinaus nehmen (sonst entstünde ein leeres Stück wie <b></b>) */
+      for (var w = 0; w < 50; w++) { var kx = kette(n, x0).filter(function (c) { return ort(c).startTag && ort(c).startTag.endOffset === x0; })[0]; if (!kx) break; x0 = ort(kx).startOffset; }
+      for (w = 0; w < 50; w++) { var ky = kette(n, x1).filter(function (c) { return ort(c).endTag && ort(c).endTag.startOffset === x1; }).pop(); if (!ky) break; x1 = ort(ky).endTag.endOffset; }
+      var k0 = x0 > iS ? kette(n, x0) : [], k1 = x1 < iE ? kette(n, x1) : [];
+      for (var c = 0; c < k0.length + k1.length; c++) {
+        var cc = c < k0.length ? k0[c] : k1[c - k0.length], Lc = ort(cc), pp = c < k0.length ? x0 : x1;
+        if (!Lc.startTag || !Lc.endTag || pp < Lc.startTag.endOffset || pp > Lc.endTag.startOffset) return { fehler: 'ort' };   // Grenze in einem Tag
       }
+      function zu(l) { return l.slice().reverse().map(function (x) { return '</' + x.tagName + '>'; }).join(''); }
+      function auf(l) { return l.map(function (x) { var Lx = ort(x); return ohneIdTag(src.slice(Lx.startOffset, Lx.startTag.endOffset)); }).join(''); }
       var start = src.slice(L.startTag.startOffset, L.startTag.endOffset), schluss = src.slice(L.endTag.startOffset, L.endTag.endOffset);
       var vor = x0 > iS, nach = x1 < iE;
       edits.push({ s: L.startOffset, e: L.endTag.endOffset,
-        neu: (vor ? start + src.slice(iS, x0) + schluss : '') + src.slice(x0, x1) + (nach ? start + src.slice(x1, iE) + schluss : '') });
-      mehr += (vor ? 1 : 0) + (nach ? 1 : 0) - 1;
+        neu: (vor ? start + src.slice(iS, x0) + zu(k0) + schluss + auf(k0) : '') + src.slice(x0, x1) + (nach ? zu(k1) + ohneIdTag(start) + auf(k1) + src.slice(x1, iE) + schluss : '') });
+      mehr += (vor ? 1 + k0.length : 0) + (nach ? 1 + k1.length : 0) - 1;
     }
-    if (!edits.length) return a.src;
+    if (!edits.length) return { src: a.src, rest: rest };
     edits.sort(function (u, v) { return v.s - u.s; });
     edits.forEach(function (x) { src = src.slice(0, x.s) + x.neu + src.slice(x.e); });
-    return pruefeNeu(a, src, mehr);
+    var g = pruefeNeu(a, src, mehr);
+    return typeof g === 'string' ? { src: g, rest: rest } : g;
+  }
+  function globalStelle(a, q, i, o) {   // (q, i, o) -> Zeichen im ganzen Dokument (Textliste des Dokuments)
+    var t = textliste(knoten(a, q), [])[i], alle = textliste(a.doc, []), c = 0;
+    for (var k = 0; k < alle.length; k++) { if (alle[k] === t) return c + o; c += alle[k].value.length; }
+    return -1;
+  }
+  Q.entferneHuelle = function (a, q, i0, o0, i1, o1, tags) {
+    var g0 = globalStelle(a, q, i0, o0), g1 = globalStelle(a, q, i1, o1), r = huelleWegEinmal(a, q, i0, o0, i1, o1, tags), n = 0;
+    while (r && !r.fehler && r.rest && n++ < 8) {
+      if (g0 < 0 || g1 < 0) return { fehler: 'verschachtelt' };
+      var b = Q.analysiere(r.src), alle = textliste(b.doc, []), qd = 0;
+      for (var k = 0; k < b.el.length; k++) if (b.el[k].tagName === 'html') { qd = k + 1; break; }
+      if (!qd) return { fehler: 'verschachtelt' };
+      var tl = textliste(b.el[qd - 1], []), vorne = 0;   // Text ausserhalb von <html> (vor dem Doctype …) gibt es nicht; vorne zählt nur zur Sicherheit
+      for (k = 0; k < alle.length && alle[k] !== tl[0]; k++) vorne += alle[k].value.length;
+      var p0 = stelleIn(tl, g0 - vorne, false), p1 = stelleIn(tl, g1 - vorne, true);
+      if (!p0 || !p1) return { fehler: 'verschachtelt' };
+      var r2 = huelleWegEinmal(b, qd, p0.i, p0.o, p1.i, p1.o, tags);
+      if (r2 && !r2.fehler && r2.src !== r.src) r2 = typeof pruefeNeu(a, r2.src, Q.analysiere(r2.src).el.length - a.el.length) === 'string' ? r2 : { fehler: 'aufbau' };
+      r = r2;
+    }
+    if (!r || r.fehler) return r || { fehler: 'aufbau' };
+    return r.src;
   };
+  function stelleIn(tl, c, hinten) {
+    var p = 0;
+    for (var k = 0; k < tl.length; k++) { var l = tl[k].value.length; if (hinten ? c <= p + l : c < p + l) return { i: k, o: c - p }; p += l; }
+    return tl.length ? { i: tl.length - 1, o: tl[tl.length - 1].value.length } : null;
+  }
   /* Block zur Auswahl: nächstes Element (Text i in q oder q selbst und aufwärts) mit Tag aus tags; 0 = keins */
   Q.blockVon = function (a, q, i, tags) {
     var m = menge(tags), n = knoten(a, q);
