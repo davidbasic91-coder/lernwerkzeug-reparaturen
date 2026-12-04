@@ -1059,12 +1059,13 @@
   }
   R.kopffussCss = function (e) {
     var ab = Math.max(0, Math.min(60, Number(e.abstand) || 8)), fmt = KF_FORMAT[e.format] || 'decimal', P = ':is(section,div,article).page';
-    var c = P + '{counter-increment:lw-seite' + (e.relativ ? ';position:relative' : '') + '}' +
+    var zn = e.zaehler || 'lw-seite';   // nacht-kopffuss: zählt die Datei die Seiten selbst (counter-increment an der Seite), zeigt die Zeile DEREN Zähler und das Werkzeug zählt nicht mit
+    var c = (e.zaehler ? (e.relativ ? P + '{position:relative}' : '') : P + '{counter-increment:lw-seite' + (e.relativ ? ';position:relative' : '') + '}') +
       '[data-lw-kopffuss]{position:absolute;left:15mm;right:15mm;font-size:9pt;line-height:1.3;pointer-events:none}' +
       '[data-lw-kopffuss="kopf"]{top:' + ab + 'mm}[data-lw-kopffuss="fuss"]{bottom:' + ab + 'mm}' +
       '[data-lw-kf]{display:grid;grid-template-columns:1fr auto 1fr;column-gap:4mm}[data-lw-kf]>span:nth-child(2){text-align:center}[data-lw-kf]>span:nth-child(3){text-align:right}' +
       '[data-lw-kf="erste"],[data-lw-kf="gerade"]{display:none}' +
-      '[data-lw-seitenzahl]::after{content:counter(lw-seite,' + fmt + ')}';
+      '[data-lw-seitenzahl]::after{content:counter(' + zn + ',' + fmt + ')}';
     if (e.erste) c += P + ':nth-child(1 of ' + P + ') [data-lw-kf="erste"]{display:grid}' + P + ':nth-child(1 of ' + P + ') [data-lw-kf]:not([data-lw-kf="erste"]){display:none}';
     if (e.gerade) c += P + ':nth-child(even of ' + P + ') [data-lw-kf="gerade"]{display:grid}' + P + ':nth-child(even of ' + P + ') [data-lw-kf="alle"]{display:none}';
     return c;
@@ -1081,17 +1082,77 @@
   /* Regeln der Datei, die Kinder einer Seite von vorn/hinten zählen (nur wenn das gezählte Element direkt in der Seite stehen kann:
      ohne Vorfahren im Selektor oder mit .page/section/div/article/body davor; Regeln an der Seite selbst zählen nicht) */
   R.kinderRegeln = function (a) {
-    var re = /([^{}]+)\{[^{}]*\}/g, m, css = stilText(a), r = { vorn: false, hinten: false };
+    var re = /([^{}]+)\{[^{}]*\}/g, m, css = stilText(a), r = { vorn: false, hinten: false }, sn = R.seiten(a).map(function (q) { return knoten(a, q); });
+    function kannKindSein(c) {   // nacht-kopffuss: gibt es in der Datei ein Kind einer Seite, auf das Tag und Klassen dieses Teils passen? (Klassen/Tags ohne Kind in einer Seite: Regel trifft keine Kinder der Seite)
+      var tag = (/^[a-zA-Z][\w-]*/.exec(c) || [''])[0].toLowerCase(), kl = (c.replace(/:not\([^)]*\)/g, '').match(/\.[\w-]+/g) || []).map(function (x) { return x.slice(1); });
+      if (/#[\w-]/.test(c.replace(/:not\([^)]*\)/g, '')) || /\[/.test(c) || c === '*' || c === ':root') return true;
+      return a.el.some(function (n) {
+        if (!n.tagName || sn.indexOf(n.parentNode) < 0) return false;
+        if (tag && n.tagName !== tag) return false;
+        var cl = ' ' + (attr(n, 'class') || '').replace(/\s+/g, ' ') + ' ';
+        return kl.every(function (k) { return cl.indexOf(' ' + k + ' ') >= 0; });
+      });
+    }
     while ((m = re.exec(css))) m[1].split(',').forEach(function (sel) {
       var teile = sel.trim().replace(/\s*([>+~])\s*/g, ' $1 ').split(/\s+/).filter(function (x) { return x && !/^[>+~]$/.test(x); });
       teile.forEach(function (c, i) {
         var h = /:(last-child|last-of-type|nth-last-child|nth-last-of-type|only-child|only-of-type)/.test(c), v = /:(first-child|first-of-type|nth-child|nth-of-type|only-child|only-of-type)/.test(c);
         if (!h && !v) return; if (/\.page(?![\w-])/.test(c)) return;
+        if (/^(td|th|tr|thead|tbody|tfoot|caption|colgroup|col|li|dt|dd|option|optgroup|figcaption|legend|summary)(?![\w-])/i.test(c)) return;   // nacht-kopffuss: kann nicht direkt in der Seite stehen
         if (i > 0 && !/^(\.page|(section|div|article)\.page|body|html|:root|\*|section|div|article)$/.test(teile[i - 1].replace(/:.*$/, ''))) return;
+        if (!kannKindSein(c.replace(/:(?!not\().*$/, ''))) return;
         if (h) r.hinten = true; if (v) r.vorn = true;
       });
     });
     return r;
+  };
+  /* nacht-kopffuss: Zähler, mit dem die Datei selbst die Seiten zählt (counter-increment in einer Regel, deren Selektor auf .page endet); sonst null.
+     Zähler an anderen Elementen (Schritte, Listen) stören das Werkzeug nicht: es zählt unter dem eigenen Namen lw-seite. */
+  R.seitenZaehler = function (a) {
+    var re = /([^{}]+)\{([^{}]*)\}/g, m, css = stilText(a), name = null;
+    while (!name && (m = re.exec(css))) {
+      var d = /counter-increment\s*:\s*([^;}]+)/i.exec(m[2]);
+      if (!d || !m[1].split(',').some(function (x) { return /\.page(?![\w-])[^\s>+~]*$/.test(x.trim()); })) continue;
+      var t = d[1].trim().split(/\s+/);
+      for (var i = 0; i < t.length && !name; i++) if (/^-?[a-zA-Z_][\w-]*$/.test(t[i]) && !/^(none|inherit|initial|unset)$/i.test(t[i]) && !(/^-?\d+$/.test(t[i + 1] || '') && +t[i + 1] === 0)) name = t[i];
+    }
+    return name;
+  };
+  /* nacht-kopffuss: absolut gesetzte Elemente IN einer Seite ohne positionierten Vorfahren zwischen Element und Seite: ihr Bezug wäre heute ausserhalb der Seite,
+     mit position:relative an der Seite würden sie springen. Nur diese zählen. Was nicht sicher erkannt wird (Attribut-/Pseudoklassen-Selektoren), zählt als absolut
+     und als nicht positioniert; Regeln mit Vorfahren-Selektor zählen für «absolut» (Endteil) und nicht für «positioniert». fixed bleibt am Fenster und zählt nicht. */
+  R.absolutOhneBezug = function (a) {
+    var re = /([^{}]+)\{([^{}]*)\}/g, m, css = stilText(a), abs = [], pos = [], sn = R.seiten(a).map(function (q) { return knoten(a, q); }), aus = [];
+    while ((m = re.exec(css))) {
+      var pd = /(?:^|[;\s])position\s*:\s*(relative|absolute|fixed|sticky)/i.exec(m[2]); if (!pd) continue;
+      m[1].split(',').forEach(function (sel) {
+        sel = sel.trim().replace(/::?(before|after)\s*$/, function () { return '\u0000'; }); if (/\u0000/.test(sel)) return;   // Pseudo-Elemente sind keine Elemente der Seite
+        var t = sel.replace(/\s*([>+~])\s*/g, ' $1 ').split(/\s+/).filter(Boolean), last = t[t.length - 1];
+        if (/^[>+~]$/.test(last)) return;
+        if (/^absolute$/i.test(pd[1])) abs.push(last); if (t.length === 1) pos.push(last);
+      });
+    }
+    function passt(n, c, unbekannt) {
+      var cc = c.replace(/:not\([^)]*\)/g, ''), tag = (/^[a-zA-Z][\w-]*/.exec(cc) || [''])[0].toLowerCase(), kl = (cc.match(/\.[\w-]+/g) || []).map(function (x) { return x.slice(1); }), id = (/#([\w-]+)/.exec(cc) || [])[1];
+      if (tag && n.tagName !== tag) return false; if (id && attr(n, 'id') !== id) return false;
+      var cl = ' ' + (attr(n, 'class') || '').replace(/\s+/g, ' ') + ' '; if (!kl.every(function (k) { return cl.indexOf(' ' + k + ' ') >= 0; })) return false;
+      return /[\[:]/.test(cc) || /:not\(/.test(c) ? unbekannt : true;
+    }
+    function lage(n, liste, unbekannt, wert) { var st = attr(n, 'style') || ''; if (new RegExp('(?:^|;)\\s*position\\s*:\\s*' + wert, 'i').test(st)) return true; return liste.some(function (c) { return passt(n, c, unbekannt); }); }
+    a.el.forEach(function (n) {
+      if (!n.tagName || sn.indexOf(n) >= 0) return;
+      var hoch = [], k = n.parentNode; while (k && k.tagName && sn.indexOf(k) < 0) { hoch.push(k); k = k.parentNode; }
+      if (!k || sn.indexOf(k) < 0) return;   // nicht in einer Seite
+      if (!lage(n, abs, true, 'absolute')) return;
+      if (hoch.some(function (h) { return lage(h, pos, false, '(relative|absolute|fixed|sticky)'); })) return;
+      aus.push(n.lwQ || 0);
+    });
+    return aus;
+  };
+  R.seitenPseudo = function (a) {
+    var re = /([^{}]+)\{[^{}]*\}/g, m, css = stilText(a);
+    while ((m = re.exec(css))) if (m[1].split(',').some(function (x) { return /\.page(?![\w-])[^\s>+~]*::?(before|after)\s*$/.test(x.trim()); })) return true;
+    return false;
   };
   R.kopffussWeg = function (a) {   // alle Kopf-/Fusszeilen-Elemente und den Stilblock entfernen
     var weg = []; a.el.forEach(function (n) { if (attr(n, 'data-lw-kopffuss') != null || lwStil(n, 'kopffuss')) { var L = ort(n); if (L) weg.push([L.startOffset, L.endOffset]); } });
@@ -1113,20 +1174,20 @@
     var eltern = seiten.map(function (q) { return knoten(a, q).parentNode; });
     if (eltern.some(function (p) { return p !== eltern[0]; })) return fehl('seitenEltern');
     var css = fremdCss(a);
-    if (/counter-increment/.test(css)) return fehl('zaehler');
-    if (/::?(before|after)/.test(css) && /\.page[^{]*::?(before|after)/.test(css)) return fehl('seitenPseudo');
+    var zname = R.seitenZaehler(a);   // nacht-kopffuss: statt abzulehnen den Zähler der Datei zeigen
+    if (R.seitenPseudo(a)) return fehl('seitenPseudo');   // nacht-kopffuss: nur Pseudo-Elemente der Seite selbst (Selektor endet auf .page…::before/::after), nicht «.page … .band:after"
     var sk = R.kinderRegeln(a), hinten = sk.hinten, vorn = sk.vorn;
     if (hinten && vorn) return fehl('kinderRegeln');   // die Datei zählt Kinder der Seite von vorn und von hinten: ein neues Element verschöbe ihre Regeln
     var relativ = !R.seitePositioniert(a);
-    if (relativ && /position\s*:\s*(absolute|fixed)/.test(css)) return fehl('lage');   // .page bekäme position:relative und verschöbe absolut gesetzte Elemente
+    if (relativ && R.absolutOhneBezug(a).length) return fehl('lage');   // nacht-kopffuss: nur wenn .page mit position:relative wirklich ein absolut gesetztes Element verschöbe
     e = e || {}; w = w || {};
     var src = R.kopffussWeg(a), b = Q().analysiere(src), sq = R.seiten(b);
     var wert = { seiten: sq.length, titel: w.titel || '', datum: w.datum || '' };
-    var ee = { kopf: e.kopf || {}, fuss: e.fuss || {}, format: KF_FORMAT[e.format] ? e.format : '1', abstand: Math.max(0, Math.min(60, Number(e.abstand) === 0 ? 0 : Number(e.abstand) || 8)), relativ: relativ };
+    var ee = { kopf: e.kopf || {}, fuss: e.fuss || {}, format: KF_FORMAT[e.format] ? e.format : '1', abstand: Math.max(0, Math.min(60, Number(e.abstand) === 0 ? 0 : Number(e.abstand) || 8)), relativ: relativ, zaehler: zname };
     ee.erste = !!(ee.kopf.erste || ee.fuss.erste); ee.gerade = !!(ee.kopf.gerade || ee.fuss.gerade);
     var html = kfTeil('kopf', ee.kopf, wert) + kfTeil('fuss', ee.fuss, wert);
     sq.slice().reverse().forEach(function (q) { src = Q().fuegeEin(mitSrc(b, src), q, html, hinten ? 'anfang' : 'ende'); });
-    var blk = '<style data-lw-stil="kopffuss" data-lw-kf-format="' + ee.format + '" data-lw-kf-abstand="' + ee.abstand + '"' + (ee.relativ ? ' data-lw-kf-relativ="1"' : '') + '>' + R.kopffussCss(ee) + '</style>';
+    var blk = '<style data-lw-stil="kopffuss" data-lw-kf-format="' + ee.format + '" data-lw-kf-abstand="' + ee.abstand + '"' + (ee.relativ ? ' data-lw-kf-relativ="1"' : '') + (ee.zaehler ? ' data-lw-kf-zaehler="' + esc(ee.zaehler) + '"' : '') + '>' + R.kopffussCss(ee) + '</style>';
     var c = Q().analysiere(src);
     for (var i = 0; i < c.el.length; i++) if (c.el[i].tagName === 'head') return Q().fuegeEin(c, i + 1, blk, 'ende');
     for (var j = 0; j < c.el.length; j++) if (c.el[j].tagName === 'body') return Q().fuegeEin(c, j + 1, blk, 'anfang');
