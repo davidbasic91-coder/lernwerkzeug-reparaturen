@@ -60,6 +60,7 @@
     var n = a && q ? a.el[q - 1] : null; if (!n) return 'text';
     if (R.tabelle(a, q)) return 'tabelle';
     var t = n.tagName;
+    for (var v = n; v; v = v.parentNode) if (v.tagName === 'svg') return 'form';   // nacht-par-i: Teile einer Inline-SVG (path, rect, text …) sind Form
     if (t === 'img') return 'bild';
     if (FORM[t]) return 'form';
     if (RAHMEN[t]) return 'rahmen';
