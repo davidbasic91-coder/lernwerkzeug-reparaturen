@@ -266,9 +266,9 @@
       var pdfPfad = temp + '/lw-druck-' + id + '.pdf', domPfad = temp + '/lw-druck-' + id + '.txt';
       aufraeumen.push(arbeit, pdfPfad, domPfad);
 
-      var messung = null, ohneSeiten = /^[DEF]$/i.test(String((doc && doc.bauart) || ''));
+      var messung = null, ohneSeiten = !!opt.ohneFelder || /^[DEF]$/i.test(String((doc && doc.bauart) || ''));   // nacht-band: opt.ohneFelder (Band «PDF ohne Felder»)
       if (ohneSeiten) {
-        meldungen.push('Dieses Dossier hat keine festen Seiten. Das PDF entsteht ohne Felder.');
+        meldungen.push(opt.ohneFelder ? 'PDF ohne Felder, so gewählt.' : 'Dieses Dossier hat keine festen Seiten. Das PDF entsteht ohne Felder.');   // nacht-band
       } else {
         melde('Messen …');
         var marke = neueMarke();

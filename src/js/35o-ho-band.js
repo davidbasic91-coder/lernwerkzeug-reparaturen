@@ -237,7 +237,7 @@
   };
 
   /* ---------- Blöcke (Absatz) ---------- */
-  R.bloecke = function (a, m, tags) {
+  R.blockStellen = function (a, m, tags) {
     tags = tags || ABSATZ;
     if (!m.i0 && m.i0 !== 0) { var b0 = vonTag(a, m.q, tags); return b0 ? [b0] : [m.q]; }
     var aus = [];
@@ -561,7 +561,7 @@
     absteigend(a, qs).forEach(function (q) {
       var n = knoten(a, q), L = ort(n); if (!L || !L.endTag || !hatTab(n)) return;
       var a0 = L.startTag.endOffset, e0 = L.endTag.startOffset, innen = src.slice(a0, e0);
-      var r = /^<span>([\s\S]*)<\/span><span data-lw-tab="punkte"[^>]*><\/span><span>([\s\S]*)<\/span>$/.exec(innen); if (!r) return;
+      var r = /^<span>([\s\S]*)<\/span><span data-lw-tab="punkte"[^>]*><\/span><span(?: style="[^"]*")?>([\s\S]*)<\/span>$/.exec(innen); if (!r) return;
       src = src.slice(0, a0) + r[1] + r[2] + src.slice(e0);
       var st = Q().stilSetze(Q().stilSetze(attr(n, 'style') || '', 'display', null), 'align-items', null);
       src = Q().setzeAttribut(mitSrc(a, src), q, 'style', st || null);
@@ -587,6 +587,155 @@
   };
   R.STIL.wasserzeichen = '[data-lw-wasserzeichen]{position:relative}[data-lw-wasserzeichen]::after{content:attr(data-lw-wasserzeichen);position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:-35deg;font-size:72pt;font-weight:700;color:rgba(0,0,0,.08);white-space:nowrap;pointer-events:none}';
   R.mitTab = function (a) { var l = []; a.el.forEach(function (n, i) { if (TAB_BLOCK[n.tagName] && hatTab(n)) l.push(i + 1); }); return l; };
+  /* ---------- Gruppe B/C (nacht-band, Block 1): Tabstopp verschieben, Kopf-/Fusszeile, Fassungen für Ausgabe, Vorführung, Meta ---------- */
+  /* Tabstopp verschieben: der Text nach den Füllpunkten endet bei cm vom linken Rand des Absatzes (null = wieder am rechten Rand) */
+  R.tabVerschieben = function (a, q, cm) {
+    var n = knoten(a, q); if (!n || !hatTab(n)) return fehl('art');
+    var k = kinder(n).filter(function (x) { return x.tagName; }), t = -1;
+    k.forEach(function (x, i) { if (x.tagName === 'span' && attr(x, 'data-lw-tab') != null) t = i; });
+    var drei = k[t + 1]; if (!drei || drei.tagName !== 'span' || !drei.lwQ) return fehl('art');
+    if (cm === null) return Q().setzeAttribut(a, drei.lwQ, 'style', null);
+    cm = Number(String(cm).replace(',', '.')); if (!(cm > 0 && cm < 100)) return fehl('zahl');
+    return Q().setzeAttribut(a, drei.lwQ, 'style', 'margin-right:max(0px,calc(100% - ' + (Math.round(cm * 100) / 100) + 'cm))');
+  };
+  R.tabStelle = function (a, q) {   // cm des Tabstopps oder null (rechter Rand)
+    var n = knoten(a, q); if (!n || !hatTab(n)) return null;
+    var k = kinder(n).filter(function (x) { return x.tagName; }), t = -1;
+    k.forEach(function (x, i) { if (x.tagName === 'span' && attr(x, 'data-lw-tab') != null) t = i; });
+    var m = /calc\(100% - ([\d.]+)cm\)/.exec((k[t + 1] && attr(k[t + 1], 'style')) || ''); return m ? Number(m[1]) : null;
+  };
+
+  /* Kopf- und Fusszeile für Seiten section/div/article.page: je Seite ein Element am Seitenende, Stilblock mit den Einstellungen.
+     einst = { kopf: { alle: [links, mitte, rechts], erste: null|[…], gerade: null|[…] }, fuss: {…}, format: '1'|'i'|'I'|'a'|'A', abstand: mm, relativ: bool }
+     Platzhalter: {seite} (CSS-Zähler, läuft mit), {seiten} {titel} {datum} (Wert beim Setzen). */
+  var KF_FORMAT = { '1': 'decimal', i: 'lower-roman', I: 'upper-roman', a: 'lower-alpha', A: 'upper-alpha' };
+  R.KF_FORMAT = KF_FORMAT;
+  function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function kfZelle(v, w) {
+    var t = esc(v).replace(/\{seiten\}/g, String(w.seiten)).replace(/\{titel\}/g, esc(w.titel)).replace(/\{datum\}/g, esc(w.datum)).replace(/\{seite\}/g, '<span data-lw-seitenzahl=""></span>');
+    return '<span data-lw-vorlage="' + esc(v) + '">' + t + '</span>';
+  }
+  function kfZeile(art, drei, w) { drei = drei || ['', '', '']; return '<div data-lw-kf="' + art + '">' + [0, 1, 2].map(function (i) { return kfZelle(drei[i] || '', w); }).join('') + '</div>'; }
+  function kfTeil(teil, t, w) {
+    t = t || {}; var h = kfZeile('alle', t.alle, w);
+    if (t.erste) h += kfZeile('erste', t.erste, w);
+    if (t.gerade) h += kfZeile('gerade', t.gerade, w);
+    return '<div data-lw-kopffuss="' + teil + '">' + h + '</div>';
+  }
+  R.kopffussCss = function (e) {
+    var ab = Math.max(0, Math.min(60, Number(e.abstand) || 8)), fmt = KF_FORMAT[e.format] || 'decimal', P = ':is(section,div,article).page';
+    var c = P + '{counter-increment:lw-seite' + (e.relativ ? ';position:relative' : '') + '}' +
+      '[data-lw-kopffuss]{position:absolute;left:15mm;right:15mm;font-size:9pt;line-height:1.3;pointer-events:none}' +
+      '[data-lw-kopffuss="kopf"]{top:' + ab + 'mm}[data-lw-kopffuss="fuss"]{bottom:' + ab + 'mm}' +
+      '[data-lw-kf]{display:grid;grid-template-columns:1fr auto 1fr;column-gap:4mm}[data-lw-kf]>span:nth-child(2){text-align:center}[data-lw-kf]>span:nth-child(3){text-align:right}' +
+      '[data-lw-kf="erste"],[data-lw-kf="gerade"]{display:none}' +
+      '[data-lw-seitenzahl]::after{content:counter(lw-seite,' + fmt + ')}';
+    if (e.erste) c += P + ':nth-child(1 of ' + P + ') [data-lw-kf="erste"]{display:grid}' + P + ':nth-child(1 of ' + P + ') [data-lw-kf]:not([data-lw-kf="erste"]){display:none}';
+    if (e.gerade) c += P + ':nth-child(even of ' + P + ') [data-lw-kf="gerade"]{display:grid}' + P + ':nth-child(even of ' + P + ') [data-lw-kf="alle"]{display:none}';
+    return c;
+  };
+  function lwStil(n, art) { return n.tagName === 'style' && attr(n, 'data-lw-stil') === art; }
+  function fremdCss(a) { var t = []; a.el.forEach(function (n) { if (n.tagName === 'style' && attr(n, 'data-lw-stil') == null) t.push(kinder(n).map(function (k) { return k.value || ''; }).join('')); var s = attr(n, 'style'); if (s) t.push(s); }); return t.join('\n'); }
+  function stilText(a) { var t = []; a.el.forEach(function (n) { if (n.tagName === 'style' && attr(n, 'data-lw-stil') == null) t.push(kinder(n).map(function (k) { return k.value || ''; }).join('')); }); return t.join('\n'); }
+  var POS = /position\s*:\s*(relative|absolute|fixed|sticky)/;
+  R.seitePositioniert = function (a) {   // hat jede Seite schon eine Lage (CSS-Regel mit .page am Ende des Selektors oder style am Element)?
+    var re = /([^{}]+)\{([^{}]*)\}/g, m, css = stilText(a), ja = false;
+    while ((m = re.exec(css))) if (POS.test(m[2]) && m[1].split(',').some(function (x) { return /\.page(?![\w-])[^\s>+~]*$/.test(x.trim()); })) ja = true;
+    return ja || (R.seiten(a).length > 0 && R.seiten(a).every(function (q) { return POS.test(attr(knoten(a, q), 'style') || ''); }));
+  };
+  /* Regeln der Datei, die Kinder einer Seite von vorn/hinten zählen (nur wenn das gezählte Element direkt in der Seite stehen kann:
+     ohne Vorfahren im Selektor oder mit .page/section/div/article/body davor; Regeln an der Seite selbst zählen nicht) */
+  R.kinderRegeln = function (a) {
+    var re = /([^{}]+)\{[^{}]*\}/g, m, css = stilText(a), r = { vorn: false, hinten: false };
+    while ((m = re.exec(css))) m[1].split(',').forEach(function (sel) {
+      var teile = sel.trim().replace(/\s*([>+~])\s*/g, ' $1 ').split(/\s+/).filter(function (x) { return x && !/^[>+~]$/.test(x); });
+      teile.forEach(function (c, i) {
+        var h = /:(last-child|last-of-type|nth-last-child|nth-last-of-type|only-child|only-of-type)/.test(c), v = /:(first-child|first-of-type|nth-child|nth-of-type|only-child|only-of-type)/.test(c);
+        if (!h && !v) return; if (/\.page(?![\w-])/.test(c)) return;
+        if (i > 0 && !/^(\.page|(section|div|article)\.page|body|html|:root|\*|section|div|article)$/.test(teile[i - 1].replace(/:.*$/, ''))) return;
+        if (h) r.hinten = true; if (v) r.vorn = true;
+      });
+    });
+    return r;
+  };
+  R.kopffussWeg = function (a) {   // alle Kopf-/Fusszeilen-Elemente und den Stilblock entfernen
+    var weg = []; a.el.forEach(function (n) { if (attr(n, 'data-lw-kopffuss') != null || lwStil(n, 'kopffuss')) { var L = ort(n); if (L) weg.push([L.startOffset, L.endOffset]); } });
+    weg.sort(function (x, y) { return y[0] - x[0]; }); var src = a.src;
+    weg.forEach(function (w) { src = src.slice(0, w[0]) + src.slice(w[1]); }); return src;
+  };
+  R.kopffussLies = function (a) {
+    var st = null; a.el.forEach(function (n) { if (!st && lwStil(n, 'kopffuss')) st = n; }); if (!st) return null;
+    var e = { format: attr(st, 'data-lw-kf-format') || '1', abstand: Number(attr(st, 'data-lw-kf-abstand')) || 8, relativ: attr(st, 'data-lw-kf-relativ') === '1', kopf: { alle: ['', '', ''], erste: null, gerade: null }, fuss: { alle: ['', '', ''], erste: null, gerade: null } };
+    ['kopf', 'fuss'].forEach(function (teil) {
+      var el = null; a.el.forEach(function (n) { if (!el && attr(n, 'data-lw-kopffuss') === teil) el = n; }); if (!el) return;
+      kinder(el).forEach(function (z) { var art = z.tagName && attr(z, 'data-lw-kf'); if (!art) return; e[teil][art] = kinder(z).filter(function (s) { return s.tagName; }).map(function (s) { return attr(s, 'data-lw-vorlage') || ''; }); });
+    });
+    e.erste = !!(e.kopf.erste || e.fuss.erste); e.gerade = !!(e.kopf.gerade || e.fuss.gerade);
+    return e;
+  };
+  R.kopffuss = function (a, e, w) {   // w = { titel, datum }
+    var seiten = R.seiten(a); if (!seiten.length) return fehl('seite');
+    var eltern = seiten.map(function (q) { return knoten(a, q).parentNode; });
+    if (eltern.some(function (p) { return p !== eltern[0]; })) return fehl('seitenEltern');
+    var css = fremdCss(a);
+    if (/counter-increment/.test(css)) return fehl('zaehler');
+    if (/::?(before|after)/.test(css) && /\.page[^{]*::?(before|after)/.test(css)) return fehl('seitenPseudo');
+    var sk = R.kinderRegeln(a), hinten = sk.hinten, vorn = sk.vorn;
+    if (hinten && vorn) return fehl('kinderRegeln');   // die Datei zählt Kinder der Seite von vorn und von hinten: ein neues Element verschöbe ihre Regeln
+    var relativ = !R.seitePositioniert(a);
+    if (relativ && /position\s*:\s*(absolute|fixed)/.test(css)) return fehl('lage');   // .page bekäme position:relative und verschöbe absolut gesetzte Elemente
+    e = e || {}; w = w || {};
+    var src = R.kopffussWeg(a), b = Q().analysiere(src), sq = R.seiten(b);
+    var wert = { seiten: sq.length, titel: w.titel || '', datum: w.datum || '' };
+    var ee = { kopf: e.kopf || {}, fuss: e.fuss || {}, format: KF_FORMAT[e.format] ? e.format : '1', abstand: Math.max(0, Math.min(60, Number(e.abstand) === 0 ? 0 : Number(e.abstand) || 8)), relativ: relativ };
+    ee.erste = !!(ee.kopf.erste || ee.fuss.erste); ee.gerade = !!(ee.kopf.gerade || ee.fuss.gerade);
+    var html = kfTeil('kopf', ee.kopf, wert) + kfTeil('fuss', ee.fuss, wert);
+    sq.slice().reverse().forEach(function (q) { src = Q().fuegeEin(mitSrc(b, src), q, html, hinten ? 'anfang' : 'ende'); });
+    var blk = '<style data-lw-stil="kopffuss" data-lw-kf-format="' + ee.format + '" data-lw-kf-abstand="' + ee.abstand + '"' + (ee.relativ ? ' data-lw-kf-relativ="1"' : '') + '>' + R.kopffussCss(ee) + '</style>';
+    var c = Q().analysiere(src);
+    for (var i = 0; i < c.el.length; i++) if (c.el[i].tagName === 'head') return Q().fuegeEin(c, i + 1, blk, 'ende');
+    for (var j = 0; j < c.el.length; j++) if (c.el[j].tagName === 'body') return Q().fuegeEin(c, j + 1, blk, 'anfang');
+    return fehl('aufbau');
+  };
+
+  /* Fassungen für die Ausgabe (PDF, Vorführung): eine Kopie der Quelle mit eingesetzter Regel; nie als Schritt, nur für die Ausgabe */
+  R.VARIANTE = {
+    lernende: '[data-lw-fassung="lehrperson"]{display:none!important}',
+    lehrperson: '[data-lw-fassung="lernende"]{display:none!important}',
+    handzettel: '[data-lw-notiz]::after{content:"Notiz: " attr(data-lw-notiz);display:block;margin:2mm 0;padding:2mm 3mm;border-left:3px solid #8B5E3C;background:#F6F0EA;color:#2C100E;font:9pt/1.35 sans-serif;white-space:pre-wrap}',
+    alle: ''
+  };
+  R.mitStilKopie = function (src, css, kennung) {   // css vor </head> (sonst nach <body…>, sonst vorn)
+    var blk = '<style data-lw-ausgabe="' + (kennung || 'x') + '">' + css + '</style>', m = /<\/head\s*>/i.exec(src);
+    if (m) return src.slice(0, m.index) + blk + src.slice(m.index);
+    m = /<body\b[^>]*>/i.exec(src); if (m) return src.slice(0, m.index + m[0].length) + blk + src.slice(m.index + m[0].length);
+    return blk + src;
+  };
+  R.variante = function (src, art) { if (!Object.prototype.hasOwnProperty.call(R.VARIANTE, art)) return fehl('art'); return art === 'alle' ? src : R.mitStilKopie(src, R.VARIANTE[art], art); };
+
+  /* Vorführung: Daten je Seite aus der Analyse (Übergang, Notizen) */
+  R.schauSeiten = function (a) {
+    return R.seiten(a).map(function (q, i) {
+      var n = knoten(a, q), notizen = [];
+      (function geh(k) { kinder(k).forEach(function (c) { if (!c.tagName) return; var v = attr(c, MK.notiz); if (v) notizen.push(v); geh(c); }); })(n);
+      var v0 = attr(n, MK.notiz); if (v0) notizen.unshift(v0);
+      return { nr: i + 1, q: q, uebergang: attr(n, 'data-lw-uebergang') || '', richtung: attr(n, 'data-lw-uebergang-richtung') || '', dauer: Number(attr(n, 'data-lw-uebergang-dauer')) || 0, auto: Number(attr(n, 'data-lw-uebergang-auto')) || 0, notizen: notizen, fassung: attr(n, MK.fassung) || '' };
+    });
+  };
+  /* Meta im Kopf setzen (null = weg), z. B. Sollzeit der Zeitbilanz */
+  R.meta = function (a, name, wert) {
+    var hit = null; a.el.forEach(function (n) { if (!hit && n.tagName === 'meta' && attr(n, 'name') === name) hit = n; });
+    if (hit) { if (wert === null) { var L = ort(hit); return a.src.slice(0, L.startOffset) + a.src.slice(L.endOffset); } return Q().setzeAttribut(a, hit.lwQ, 'content', String(wert)); }
+    if (wert === null) return a.src;
+    var html = '<meta name="' + esc(name) + '" content="' + esc(wert) + '">';
+    for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
+    return fehl('aufbau');
+  };
+  R.metaLies = function (a, name) { var v = null; a.el.forEach(function (n) { if (v === null && n.tagName === 'meta' && attr(n, 'name') === name) v = attr(n, 'content'); }); return v; };
+  /* Neues leeres Original: A4, eine Seite */
+  R.leeresOriginal = function (titel) {
+    return '<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n<title>' + esc(titel || 'Neues Dokument') + '</title>\n<style>\n@page{size:A4;margin:0}\nbody{margin:0;background:#eee;font:11pt/1.45 "Century Gothic",Arial,sans-serif;color:#2C100E}\n.page{width:210mm;height:297mm;box-sizing:border-box;padding:20mm;margin:0 auto 8mm;background:#fff;overflow:hidden;position:relative}\n@media print{body{background:none}.page{margin:0;break-after:page}}\n</style>\n</head>\n<body>\n<section class="page">\n<h1>' + esc(titel || 'Neues Dokument') + '</h1>\n<p>Text</p>\n</section>\n</body>\n</html>\n';
+  };
 })();
 
 /* =====================================================================================
@@ -654,7 +803,7 @@
     return O().holeAuswahl().then(function (m) {
       var a = O().analyse();
       if (B.mehr.length > 1) return { a: a, qs: B.mehr.slice() };
-      if (m && m.q && m.i0 != null && !m.grund && !R.pruefeAuswahl(a, m)) return { a: a, qs: R.bloecke(a, m, tags), m: m };
+      if (m && m.q && m.i0 != null && !m.grund && !R.pruefeAuswahl(a, m)) return { a: a, qs: R.blockStellen(a, m, tags), m: m };
       var w = O().wahl(); if (w && w.q) return { a: a, qs: [(tags && R.vonTag(a, w.q, tags)) || w.q] };
       return { fehler: 'keine' };
     });
@@ -1054,10 +1203,369 @@
   def('seite.wasserzeichen', seiteGrund, function () { return ui.eingabe('Wasserzeichen', 'Text (leer = entfernen)', 'ENTWURF', 'Setzen').then(function (v) { if (v === null || v === undefined) return false; var a = O().analyse(), p = R.seiteVon(a, O().wahl().q); v = String(v).trim(); var neu = v ? R.attrsMitStil(a, [p], 'data-lw-wasserzeichen', v, 'wasserzeichen') : R.attrs(a, [p], 'data-lw-wasserzeichen', null); return schreibe('Wasserzeichen', neu, wahlNachStil(a, 'wasserzeichen', neu)); }); });
   [['oben', 'top'], ['zentrum', 'middle'], ['unten', 'bottom']].forEach(function (x) { def('ausrichten.' + x[0], wahlGrund, function () { return mitObjekten('Vertikal ausrichten', function (a, qs) { return R.stilUm(a, qs, 'vertical-align', x[1]); }); }); });
 
+  /* =================== Gruppe B/C (nacht-band, Block 1) =================== */
+  /* Formular mit mehreren Feldern; B.formular lässt sich im Browserlauf ersetzen. felder: [{ name, label, art: 'text'|'lang'|'check'|'wahl', wert, optionen: [[wert, text]] }] */
+  B.formular = function (titel, felder, knopf) {
+    return new Promise(function (ok) {
+      var fertig = false, el = ui.el, refs = {};
+      var inhalt = el('div', { class: 'lw-feldgruppe' }, felder.map(function (f) {
+        var e;
+        if (f.art === 'check') { e = el('input', { type: 'checkbox', class: 'lw-schalter' }); e.checked = !!f.wert; refs[f.name] = e; return el('label', { class: 'lw-schalter-zeile' }, [e, f.label]); }
+        if (f.art === 'wahl') e = el('select', { class: 'lw-eingabe' }, (f.optionen || []).map(function (o) { var x = el('option', { value: o[0], text: o[1] }); if (String(o[0]) === String(f.wert)) x.selected = true; return x; }));
+        else if (f.art === 'lang') { e = el('textarea', { class: 'lw-eingabe', rows: '6' }); e.value = f.wert || ''; }
+        else e = el('input', { class: 'lw-eingabe', type: 'text', value: f.wert == null ? '' : String(f.wert) });
+        refs[f.name] = e; return el('label', { class: 'lw-feld' }, [el('span', { text: f.label }), e]);
+      }));
+      ui.dialog({ titel: titel, breite: 560, eingabe: true, inhalt: inhalt, knoepfe: [{ text: 'Abbrechen', art: 'ghost' }, { text: knopf || 'Übernehmen', art: 'haupt', aktion: function () {
+        var r = {}; felder.forEach(function (f) { var e = refs[f.name]; r[f.name] = f.art === 'check' ? e.checked : e.value; }); fertig = true; ok(r);
+      } }], beimSchliessen: function () { if (!fertig) ok(null); } });
+    });
+  };
+  TEXTE.zahl = 'Bitte eine Zahl angeben (z. B. 12,5).';
+  TEXTE.seitenEltern = 'Die Seiten stehen nicht nebeneinander im selben Element. Seitenzahlen und «erste/gerade Seite anders» brauchen das.';
+  TEXTE.zaehler = 'Die Datei zählt schon selbst mit CSS-Zählern (counter-increment). Eine Seitenzahl des Werkzeugs würde ihre Zähler überschreiben; darum hier nicht.';
+  TEXTE.seitenPseudo = 'Die Seiten haben schon ::before/::after in der CSS der Datei. Kopf-/Fusszeile würde damit zusammenstossen.';
+  TEXTE.kinderRegeln = 'Die CSS der Datei zählt die Kinder der Seiten von vorn und von hinten (z. B. :first-child und :last-child). Ein neues Element in jeder Seite würde diese Regeln verschieben.';
+  TEXTE.lage = 'Die Seiten sind nicht positioniert, die Datei hat aber absolut gesetzte Elemente. Kopf-/Fusszeile würde sie verschieben; darum hier nicht.';
+  function heute() { var d = new Date(); return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear(); }
+
+  /* ---------- Tabstopp verschieben ---------- */
+  def('tabs.verschieben', zielGrund, function () {
+    return bloecke(['p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'td', 'th', 'div', 'dt', 'dd']).then(function (z) {
+      if (z.fehler) return schreibe('Tabstopp verschieben', z);
+      var q = z.qs.filter(function (x) { return R.mitTab(z.a).indexOf(x) >= 0; })[0]; if (!q) { toast('Hier ist kein Tabstopp. Zuerst «Tabstopp mit Füllpunkten» setzen.'); return false; }
+      var jetzt = R.tabStelle(z.a, q);
+      return ui.eingabe('Tabstopp verschieben', 'Stelle in cm vom linken Rand (0 = wieder am rechten Rand)', jetzt == null ? '12' : String(jetzt).replace('.', ','), 'Verschieben').then(function (v) {
+        if (v === null || v === undefined) return false; v = String(v).trim();
+        var a = O().analyse(); return schreibe('Tabstopp verschieben', R.tabVerschieben(a, q, v === '0' ? null : v), { ansicht: 'struktur' });
+      });
+    });
+  });
+
+  /* ---------- Kopf- und Fusszeile ---------- */
+  function kfStand() { var a = O().analyse(); return R.kopffussLies(a) || { kopf: { alle: ['', '', ''], erste: null, gerade: null }, fuss: { alle: ['', '', '{seite}'], erste: null, gerade: null }, format: '1', abstand: 8, erste: false, gerade: false, neu: true }; }
+  function kfSchreibe(titel, e) { var a = O().analyse(), d = O().offen(); return schreibe(titel, R.kopffuss(a, e, { titel: (d && d.titel) || '', datum: heute() }), { umbruch: true }); }
+  function kfGrund() { var a = O() && O().analyse(); return a && R.seiten(a).length ? true : TEXTE.seite; }
+  function kfAn() { var a = O() && O().analyse(); return a && R.kopffussLies(a) ? true : 'Zuerst Kopf- und Fusszeile einrichten (Einfügen › Kopf- und Fusszeile).'; }
+  var FORMATE = [['1', '1, 2, 3'], ['i', 'i, ii, iii'], ['I', 'I, II, III'], ['a', 'a, b, c'], ['A', 'A, B, C']];
+  function kfDialog(fokus) {
+    var e = kfStand(), drei = function (t, z, l) { z = z || ['', '', '']; return [{ name: t + 'L', label: l + ' links', wert: z[0] }, { name: t + 'M', label: l + ' Mitte', wert: z[1] }, { name: t + 'R', label: l + ' rechts', wert: z[2] }]; };
+    var felder = drei('k', e.kopf.alle, 'Kopfzeile').concat(drei('f', e.fuss.alle, 'Fusszeile'), [
+      { name: 'erste', label: 'Erste Seite anders', art: 'check', wert: e.erste }].concat(drei('ke', e.kopf.erste, 'Erste Seite: Kopf'), drei('fe', e.fuss.erste, 'Erste Seite: Fuss'), [
+      { name: 'gerade', label: 'Gerade und ungerade Seiten anders', art: 'check', wert: e.gerade }], drei('kg', e.kopf.gerade, 'Gerade Seiten: Kopf'), drei('fg', e.fuss.gerade, 'Gerade Seiten: Fuss'), [
+      { name: 'format', label: 'Format der Seitenzahl', art: 'wahl', optionen: FORMATE, wert: e.format },
+      { name: 'abstand', label: 'Abstand vom Seitenrand (mm)', wert: e.abstand },
+      { name: 'weg', label: 'Kopf- und Fusszeile entfernen', art: 'check', wert: false }]));
+    void fokus;
+    return B.formular('Kopf- und Fusszeile (Platzhalter: {seite} {seiten} {titel} {datum})', felder, 'Übernehmen').then(function (r) {
+      if (!r) return false;
+      if (r.weg) { var a0 = O().analyse(); return R.kopffussLies(a0) ? schreibe('Kopf- und Fusszeile entfernen', R.kopffussWeg(a0), { umbruch: true }) : (toast('Es gibt keine Kopf- und Fusszeile.'), false); }
+      var ab = Number(String(r.abstand).replace(',', '.')); if (!(ab >= 0 && ab <= 60)) { toast('Abstand: eine Zahl von 0 bis 60 (mm).'); return false; }
+      function z(t) { return [r[t + 'L'] || '', r[t + 'M'] || '', r[t + 'R'] || ''].map(function (x) { return String(x).replace(/[\r\n]+/g, ' '); }); }
+      return kfSchreibe('Kopf- und Fusszeile', { kopf: { alle: z('k'), erste: r.erste ? z('ke') : null, gerade: r.gerade ? z('kg') : null }, fuss: { alle: z('f'), erste: r.erste ? z('fe') : null, gerade: r.gerade ? z('fg') : null }, format: r.format, abstand: ab });
+    });
+  }
+  function kfMit(titel, fn) { var e = kfStand(); fn(e); return kfSchreibe(titel, e); }
+  def('kopffuss.zeigen', kfGrund, function () { return kfDialog(); });
+  def('kopffuss.bearbeiten', kfGrund, function () { return kfDialog('kopf'); });
+  def('fusszeile.bearbeiten', kfGrund, function () { return kfDialog('fuss'); });
+  def('kopffuss.seitenzahl', kfGrund, function (arg) {
+    var lagen = [['fuss-rechts', 'Unten rechts'], ['fuss-mitte', 'Unten Mitte'], ['fuss-links', 'Unten links'], ['kopf-rechts', 'Oben rechts'], ['kopf-mitte', 'Oben Mitte'], ['kopf-links', 'Oben links']];
+    function setze(l) { var t = l.split('-'), i = { links: 0, mitte: 1, rechts: 2 }[t[1]]; return kfMit('Seitenzahl einfügen', function (e) { var z = e[t[0]].alle.slice(); if (z[i].indexOf('{seite}') < 0) z[i] = z[i] ? z[i] + ' {seite}' : '{seite}'; e[t[0]].alle = z; }); }
+    if (arg && arg.lage) return setze(arg.lage);
+    menuBei(document.activeElement, lagen.map(function (l) { return { text: l[1], aktion: function () { setze(l[0]); } }; }), 'Seitenzahl');
+    return true;
+  });
+  def('kopffuss.zahlformat', kfAn, function (arg) {
+    if (arg && arg.format) return kfMit('Format der Seitenzahl', function (e) { e.format = arg.format; });
+    menuBei(document.activeElement, FORMATE.map(function (f) { return { text: f[1], aktion: function () { kfMit('Format der Seitenzahl', function (e) { e.format = f[0]; }); } }; }), 'Format der Seitenzahl');
+    return true;
+  });
+  def('kopffuss.feld', function () { var g = kfAn(); return g === true ? zielGrund() : g; }, function () {   // Seitenzahl an der Schreibmarke (läuft mit dem Zähler der Kopf-/Fusszeile)
+    return stelle().then(function (z) { return z.fehler ? schreibe('Seitenzahl', z) : schreibe('Seitenzahl an der Schreibmarke', R.htmlAnStelle(z.a, z.m, '<span data-lw-seitenzahl=""></span>')); });
+  });
+  def('kopffuss.erste-anders', kfGrund, function () { return kfMit('Erste Seite anders', function (e) { if (e.kopf.erste || e.fuss.erste) { e.kopf.erste = null; e.fuss.erste = null; } else { e.kopf.erste = ['', '', '']; e.fuss.erste = ['', '', '']; } }); }, { gedrueckt: function () { var a = O() && O().analyse(), e = a && R.kopffussLies(a); return !!(e && e.erste); } });
+  def('kopffuss.gerade-anders', kfGrund, function () { return kfMit('Gerade und ungerade Seiten anders', function (e) { if (e.kopf.gerade || e.fuss.gerade) { e.kopf.gerade = null; e.fuss.gerade = null; } else { e.kopf.gerade = e.kopf.alle.slice().reverse(); e.fuss.gerade = e.fuss.alle.slice().reverse(); } }); }, { gedrueckt: function () { var a = O() && O().analyse(), e = a && R.kopffussLies(a); return !!(e && e.gerade); } });
+  def('kopffuss.abstand', kfGrund, function () { var e = kfStand(); return ui.eingabe('Abstand der Kopf- und Fusszeile', 'Abstand vom Seitenrand in mm', String(e.abstand), 'Setzen').then(function (v) { if (v === null || v === undefined) return false; var n = Number(String(v).replace(',', '.')); if (!(n >= 0 && n <= 60)) { toast('Bitte eine Zahl von 0 bis 60.'); return false; } return kfMit('Abstand der Kopf- und Fusszeile', function (x) { x.abstand = n; }); }); });
+  def('band:menu:kopffuss', kfGrund, function () {
+    menuBei(document.activeElement, [{ text: 'Kopf- und Fusszeile bearbeiten …', aktion: function () { B.fuehre('kopffuss.zeigen'); } }, { text: 'Seitenzahl einfügen …', aktion: function () { B.fuehre('kopffuss.seitenzahl'); } }, { text: 'Format der Seitenzahl …', aktion: function () { B.fuehre('kopffuss.zahlformat'); } },
+      'trenner', { text: 'Erste Seite anders', aktion: function () { B.fuehre('kopffuss.erste-anders'); } }, { text: 'Gerade und ungerade Seiten anders', aktion: function () { B.fuehre('kopffuss.gerade-anders'); } }, { text: 'Abstand vom Rand …', aktion: function () { B.fuehre('kopffuss.abstand'); } }], 'Kopf- und Fusszeile');
+    return true;
+  });
+
+  /* ---------- Vorführung des Originals (eigener Rahmen ohne Brücke; Skripte der Datei laufen wie in der Ansicht, sandbox ohne same-origin) ---------- */
+  var SCHAU_SKRIPT = '(function(){var P="section.page,div.page,article.page",akt=null;function L(){return [].slice.call(document.querySelectorAll(P));}' +
+    'function passe(p){var b=document.body;b.style.transform="none";document.documentElement.style.overflow="hidden";scrollTo(0,0);var br=b.getBoundingClientRect(),r=p.getBoundingClientRect(),k=Math.min(innerWidth/r.width,innerHeight/r.height);' +
+    'b.style.transformOrigin="0 0";b.style.transform="translate("+((innerWidth-r.width*k)/2-br.left)+"px,"+((innerHeight-r.height*k)/2-br.top)+"px) scale("+k+") translate("+(br.left-r.left)+"px,"+(br.top-r.top)+"px)";}' +
+    'var KF={ueberblenden:[{opacity:0},{opacity:1}],zoomen:[{transform:"scale(.3)",opacity:0},{transform:"none",opacity:1}],schwarzblende:[{filter:"brightness(0)"},{filter:"brightness(1)"}],teilen:[{clipPath:"inset(0 50% 0 50%)"},{clipPath:"inset(0 0 0 0)"}]};' +
+    'function bew(a,r){r=r||"rechts";if(a==="schieben"){var d={links:"-100%,0",rechts:"100%,0",oben:"0,-100%",unten:"0,100%"}[r]||"100%,0";return [{transform:"translate("+d+")"},{transform:"none"}];}' +
+    'if(a==="wischen")return [{clipPath:{rechts:"inset(0 0 0 100%)",links:"inset(0 100% 0 0)",unten:"inset(100% 0 0 0)",oben:"inset(0 0 100% 0)"}[r]||"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0)"}];' +
+    'if(a==="aufdecken")return [{clipPath:{rechts:"inset(0 100% 0 0)",links:"inset(0 0 0 100%)",unten:"inset(0 0 100% 0)",oben:"inset(100% 0 0 0)"}[r]||"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}];return KF[a]||null;}' +
+    'function neu(p){try{p.getAnimations({subtree:true}).forEach(function(x){if(typeof CSSAnimation!=="undefined"&&x instanceof CSSAnimation){x.cancel();x.play();}});}catch(e){}}' +
+    'function zeige(m){var l=L();if(m.modus==="alle"){l.forEach(function(s){s.style.visibility="";});document.body.style.transform="";document.documentElement.style.overflow="";akt=null;return;}if(!l.length)return;' +
+    'var i=Math.max(0,Math.min(l.length-1,m.i|0)),p=l[i];akt=p;l.forEach(function(s){s.style.visibility=s===p?"":"hidden";});passe(p);neu(p);var u=m.uebergang,k=u&&u.art?bew(u.art,u.richtung):null;' +
+    'if(k&&p.animate&&!m.still)p.animate(k,{duration:Math.max(50,(u.dauer||0.7)*1000),easing:"ease-out"});parent.postMessage({lw:"schau",art:"gezeigt",i:i,n:l.length},"*");}' +
+    'addEventListener("message",function(e){if(e.source!==parent||!e.data||e.data.lw!=="schau")return;if(e.data.art==="zeige")zeige(e.data);});' +
+    'addEventListener("keydown",function(e){parent.postMessage({lw:"schau",art:"taste",key:e.key},"*");if(/^(Arrow|Page|Home|End| |Escape)/.test(e.key))e.preventDefault();},true);' +
+    'addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a,button,input,textarea,select,label,[contenteditable]"))return;parent.postMessage({lw:"schau",art:"taste",key:"Klick"},"*");},true);' +
+    'addEventListener("resize",function(){if(akt)passe(akt);});function bereit(){parent.postMessage({lw:"schau",art:"bereit",n:L().length},"*");}if(document.readyState==="complete")bereit();else addEventListener("load",bereit);})();';
+  function schauText(src) { var s = '<script data-lw-schau>' + SCHAU_SKRIPT + '<\/script>', m = /<\/body\s*>/i.exec(src); return m ? src.slice(0, m.index) + s + src.slice(m.index) : src + s; }
+  var SCH = null;   // { box, ansichten: [{ frames: [{ f, versatz, bereit }], notiz, naechste, uhr }], seiten, i, n, start, auto, beamer, quelle, modus }
+  B.schauLaeuft = function () { return SCH ? { i: SCH.i, n: SCH.n, modus: SCH.modus, rolle: SCH.rolle, beamer: !!(SCH.beamer && !SCH.beamer.closed) } : null; };
+  function rahmen(dok, quelle) { var f = dok.createElement('iframe'); f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('title', 'Vorführung'); f.style.cssText = 'border:0;width:100%;height:100%;background:#000;display:block'; f.srcdoc = schauText(quelle); return f; }
+  function seiteDaten(i) { var s = SCH.seiten[i] || {}; return s.uebergang ? { art: s.uebergang, richtung: s.richtung, dauer: s.dauer } : null; }
+  function schickeAlle(still) {
+    if (!SCH) return;
+    SCH.ansichten.forEach(function (v) {
+      v.frames.forEach(function (fr) {
+        if (!fr.bereit || !fr.f.contentWindow) return;
+        var i = SCH.i + fr.versatz;
+        fr.f.style.visibility = SCH.modus !== 'alle' && i >= SCH.n ? 'hidden' : '';
+        fr.f.contentWindow.postMessage({ lw: 'schau', art: 'zeige', i: Math.min(i, SCH.n - 1), modus: SCH.modus, uebergang: fr.versatz ? null : seiteDaten(i), still: !!still || !!fr.versatz }, '*');
+      });
+      if (v.notiz) { var s = SCH.seiten[SCH.i] || {}; v.notiz.textContent = s.notizen && s.notizen.length ? s.notizen.join('\n\n') : 'Keine Notizen auf dieser Seite (Notiz im Reiter Element setzt data-lw-notiz).'; }
+      if (v.stand) v.stand.textContent = 'Seite ' + (SCH.i + 1) + ' von ' + SCH.n;
+    });
+    clearTimeout(SCH.auto); var a = (SCH.seiten[SCH.i] || {}).auto; if (a > 0 && SCH.modus !== 'alle' && SCH.i < SCH.n - 1) SCH.auto = setTimeout(function () { gehe(1); }, a * 1000);
+  }
+  function gehe(d, abs) {
+    if (!SCH) return;
+    var i = abs != null ? abs : SCH.i + d;
+    if (i >= SCH.n && SCH.modus === 'folie') { schauEnde(); return; }
+    SCH.i = Math.max(0, Math.min(SCH.n - 1, i)); schickeAlle();
+  }
+  function taste(k) {
+    if (!SCH) return;
+    if (k === 'Escape') schauEnde();
+    else if (SCH.modus === 'alle') return;
+    else if (/^(ArrowRight|ArrowDown|PageDown|Enter| |Klick|n)$/.test(k)) gehe(1);
+    else if (/^(ArrowLeft|ArrowUp|PageUp|Backspace|p)$/.test(k)) gehe(-1);
+    else if (k === 'Home') gehe(0, 0);
+    else if (k === 'End') gehe(0, SCH.n - 1);
+  }
+  function nachricht(e) {
+    if (!SCH || !e.data || e.data.lw !== 'schau') return;
+    var fr = null; SCH.ansichten.forEach(function (v) { v.frames.forEach(function (x) { if (x.f.contentWindow === e.source) fr = x; }); }); if (!fr) return;
+    if (e.data.art === 'bereit') { fr.bereit = true; if (!SCH.n) SCH.n = e.data.n; schickeAlle(true); }
+    else if (e.data.art === 'taste') taste(e.data.key);
+    else if (e.data.art === 'gezeigt') { SCH.gezeigt = (SCH.gezeigt || 0) + 1; }
+  }
+  function tasteDoc(e) { if (!SCH || e.defaultPrevented) return; if (/^(Arrow|Page|Home|End|Escape|Enter|Backspace)| /.test(e.key)) { e.preventDefault(); e.stopPropagation(); taste(e.key); } }
+  function ansichtBauen(dok, rolle, quelle) {
+    var el = function (t, css, txt) { var x = dok.createElement(t); if (css) x.style.cssText = css; if (txt != null) x.textContent = txt; return x; };
+    var box = el('div', 'position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;color:#eee;font:14px/1.4 system-ui,sans-serif');
+    box.setAttribute('data-lw-ho-schau', rolle); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', rolle === 'referent' ? 'Referentenansicht' : 'Vorführung'); box.tabIndex = -1;
+    var v = { box: box, frames: [] };
+    if (rolle === 'referent') {
+      var links = el('div', 'flex:1 1 64%;display:flex;flex-direction:column;padding:12px;gap:8px'), rechts = el('div', 'flex:0 0 34%;display:flex;flex-direction:column;padding:12px 12px 12px 0;gap:10px');
+      var f1 = rahmen(dok, quelle), f2 = rahmen(dok, quelle); f2.style.height = '30vh';
+      links.appendChild(f1);
+      var kopf = el('div', 'display:flex;gap:8px;align-items:center'); v.stand = el('strong', ''); v.uhr = el('span', 'margin-left:auto;font-variant-numeric:tabular-nums');
+      kopf.appendChild(v.stand); kopf.appendChild(v.uhr); links.appendChild(kopf);
+      var knopf = function (t, fn) { var b = el('button', 'background:#333;color:#eee;border:1px solid #666;border-radius:6px;padding:4px 10px;cursor:pointer', t); b.type = 'button'; b.addEventListener('click', fn); return b; };
+      var leiste = el('div', 'display:flex;gap:6px'); leiste.appendChild(knopf('◀ Zurück', function () { gehe(-1); })); leiste.appendChild(knopf('Weiter ▶', function () { gehe(1); })); leiste.appendChild(knopf('Beenden', function () { schauEnde(); }));
+      rechts.appendChild(el('div', 'font-weight:600', 'Als Nächstes')); rechts.appendChild(f2); rechts.appendChild(el('div', 'font-weight:600', 'Notizen'));
+      v.notiz = el('div', 'flex:1;overflow:auto;white-space:pre-wrap;background:#111;border-radius:6px;padding:8px;font-size:16px'); rechts.appendChild(v.notiz); rechts.appendChild(leiste);
+      box.appendChild(links); box.appendChild(rechts);
+      v.frames.push({ f: f1, versatz: 0 }, { f: f2, versatz: 1 });
+    } else {
+      var f = rahmen(dok, quelle); box.appendChild(f); v.frames.push({ f: f, versatz: 0 });
+      if (rolle === 'alle') {
+        var zu = el('button', 'position:absolute;top:10px;right:16px;background:#333;color:#eee;border:1px solid #666;border-radius:6px;padding:4px 10px;cursor:pointer', 'Schliessen (Esc)'); zu.type = 'button'; zu.addEventListener('click', function () { schauEnde(); }); box.appendChild(zu);
+      }
+    }
+    return v;
+  }
+  function uhrTick() { if (!SCH) return; var s = Math.floor((Date.now() - SCH.start) / 1000), t = new Date(); SCH.ansichten.forEach(function (v) { if (v.uhr) v.uhr.textContent = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2) + ' · ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }); }
+  function schauStart(opt) {
+    opt = opt || {};
+    if (SCH) schauEnde();
+    var a = O().analyse(), seiten = R.schauSeiten(a);
+    var modus = opt.modus || 'folie';
+    if (!seiten.length && modus !== 'alle') { toast(TEXTE.seite); return false; }
+    var w = O().wahl(), ab = 0;
+    if (opt.ab === 'aktuell' && w && w.q) { var p = R.seiteVon(a, w.q); seiten.forEach(function (s, i) { if (s.q === p) ab = i; }); }
+    var quelle = opt.fassung ? R.variante(O().quelle(), opt.fassung) : O().quelle();
+    SCH = { ansichten: [], seiten: seiten, i: ab, n: seiten.length, start: Date.now(), modus: modus, rolle: opt.rolle || (modus === 'alle' ? 'alle' : 'folie'), quelle: quelle };
+    var v = ansichtBauen(document, SCH.rolle, quelle); SCH.ansichten.push(v); SCH.box = v.box;
+    document.body.appendChild(v.box);
+    window.addEventListener('message', nachricht); document.addEventListener('keydown', tasteDoc, true);
+    SCH.uhrT = setInterval(uhrTick, 1000); uhrTick();
+    try { v.box.focus(); } catch (e) { /* egal */ }
+    if (opt.beamer) beamerAuf();
+    return true;
+  }
+  function beamerAuf() {
+    if (!SCH) return false;
+    var win = null; try { win = window.open('', 'lw-ho-beamer', 'popup,width=1280,height=720'); } catch (e) { win = null; }
+    if (!win) { toast('Das zweite Fenster wurde blockiert. Bitte Fenster für das Werkzeug erlauben.'); return false; }
+    try { win.document.title = 'Beamer: ' + ((O().offen() && O().offen().titel) || ''); win.document.body.style.cssText = 'margin:0;background:#000'; while (win.document.body.firstChild) win.document.body.removeChild(win.document.body.firstChild); } catch (e) { toast('Das zweite Fenster lässt sich nicht einrichten.'); return false; }
+    var rolle = SCH.rolle === 'referent' ? 'folie' : 'referent';
+    if (SCH.tausch) rolle = SCH.rolle;
+    var v = ansichtBauen(win.document, rolle, SCH.quelle); v.beamer = true; win.document.body.appendChild(v.box);
+    win.addEventListener('message', nachricht); win.document.addEventListener('keydown', tasteDoc, true);
+    SCH.ansichten = SCH.ansichten.filter(function (x) { return !x.beamer; }); SCH.ansichten.push(v); SCH.beamer = win;
+    win.addEventListener('beforeunload', function () { if (SCH) SCH.ansichten = SCH.ansichten.filter(function (x) { return x !== v; }); });
+    return true;
+  }
+  function schauEnde() {
+    if (!SCH) return false;
+    var s = SCH; SCH = null;
+    clearTimeout(s.auto); clearInterval(s.uhrT);
+    window.removeEventListener('message', nachricht); document.removeEventListener('keydown', tasteDoc, true);
+    if (s.box && s.box.parentNode) s.box.parentNode.removeChild(s.box);
+    if (s.beamer && !s.beamer.closed) { try { s.beamer.close(); } catch (e) { /* egal */ } }
+    return true;
+  }
+  B.schauEnde = schauEnde; B.schauTaste = taste;
+  LW.an('ho-zu', function () { schauEnde(); });
+  function immer() { return true; }
+  def('schau.start', kfGrund, function () { return schauStart({ ab: 'anfang' }); });
+  def('schau.start-aktuell', kfGrund, function () { return schauStart({ ab: 'aktuell' }); });
+  def('schau.ende', function () { return SCH ? true : 'Es läuft keine Vorführung.'; }, function () { return schauEnde(); });
+  def('schau.zeigen', kfGrund, function () {
+    menuBei(document.activeElement, [{ text: 'Von Anfang an', aktion: function () { schauStart({ ab: 'anfang' }); } }, { text: 'Ab dieser Seite', aktion: function () { schauStart({ ab: 'aktuell' }); } },
+      { text: 'Referentenansicht (Notizen, Uhr)', aktion: function () { schauStart({ ab: 'anfang', rolle: 'referent' }); } }, { text: 'Mit Beamer-Fenster', aktion: function () { schauStart({ ab: 'anfang', rolle: 'referent', beamer: true }); } },
+      'trenner', { text: 'Nur Fassung Lernende', aktion: function () { schauStart({ ab: 'anfang', fassung: 'lernende' }); } }, { text: 'Nur Fassung Lehrperson', aktion: function () { schauStart({ ab: 'anfang', fassung: 'lehrperson' }); } }], 'Vorführen');
+    return true;
+  });
+  def('uebergang.vorschau', seiteGrund, function () { return schauStart({ ab: 'aktuell' }); });
+  def('animation.vorschau', seiteGrund, function () { return schauStart({ ab: 'aktuell' }); });
+  def('referent.zeigen', kfGrund, function () { return schauStart({ ab: 'aktuell', rolle: 'referent' }); });
+  def('beamer.einrichten', kfGrund, function () { if (SCH) return beamerAuf(); return schauStart({ ab: 'aktuell', rolle: 'referent', beamer: true }); });
+  def('referent.folgen', kfGrund, function () { if (SCH) return beamerAuf(); return schauStart({ ab: 'aktuell', rolle: 'referent', beamer: true }); });
+  def('beamer.tauschen', function () { return SCH && SCH.beamer && !SCH.beamer.closed ? true : 'Zuerst die Vorführung mit Beamer-Fenster starten.'; }, function () {
+    var hier = SCH.ansichten.filter(function (v) { return !v.beamer; })[0]; if (!hier) return false;
+    var neu = SCH.rolle === 'referent' ? 'folie' : 'referent';
+    if (hier.box.parentNode) hier.box.parentNode.removeChild(hier.box);
+    var v = ansichtBauen(document, neu, SCH.quelle); SCH.ansichten = SCH.ansichten.filter(function (x) { return x !== hier; }); SCH.ansichten.unshift(v); SCH.box = v.box; SCH.rolle = neu; SCH.tausch = true;
+    document.body.appendChild(v.box); try { v.box.focus(); } catch (e) { /* egal */ }
+    return beamerAuf();
+  });
+  def('fassung.vorschau-lehr', immer, function () { return schauStart({ modus: 'alle', fassung: 'lehrperson' }); });
+
+  /* ---------- Ausgabe: PDF-Fassungen (App), Word, PowerPoint ---------- */
+  function inApp() { return !!(LW.app && typeof LW.app.da === 'function' && LW.app.da()); }
+  var PDF_ART = { lernende: ['Lernende', ' – Lernende'], lehrperson: ['Lehrperson', ' – Lehrperson'], ohneFelder: ['ohne Felder', ' – ohne Felder'], handzettel: ['Handzettel mit Notizen', ' – Handzettel'] };
+  function pdfFassung(art) {
+    if (!inApp()) { toast('PDF gibt es in der installierten App (Chrome druckt dort die Datei). Im Browser geht hier kein PDF.'); return false; }
+    var d = O().offen(), info = PDF_ART[art]; if (!info) return false;
+    var text = art === 'ohneFelder' ? O().quelle() : R.variante(O().quelle(), art);
+    var fort = ui.fortschritt ? ui.fortschritt('PDF «' + info[0] + '» wird erstellt …') : null;
+    return LW.hoPdf.speichere({ titel: d.titel + info[1], dateitext: text, dateiPfad: d.dateiPfad, bauart: d.bauart }, { fortschritt: function (t) { if (fort) fort.text(t); }, ohneFelder: art === 'ohneFelder' || art === 'handzettel' }).then(function (r) {
+      if (fort) fort.weg();
+      toast((r.gespeichert === false ? 'PDF nicht gespeichert.' : 'PDF «' + info[0] + '» gespeichert: ' + r.seiten + ' Seiten.') + (r.meldungen && r.meldungen.length ? ' ' + r.meldungen.join(' ') : ''), r.gespeichert === false ? 'hinweis' : 'ok');
+      return r.gespeichert !== false;
+    }, function (e) { if (fort) fort.weg(); toast((LW.hoAusgabe && LW.hoAusgabe.fehlerSatz ? LW.hoAusgabe.fehlerSatz(e) : (e && e.message) || 'Das PDF liess sich nicht erstellen.'), 'fehler'); return false; });
+  }
+  B.pdfFassung = pdfFassung;
+  function b64Bytes(b) { var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+  /* Kopie des Originals als Werkzeug-Dokument im Speicher (nichts in der Ablage): Bilder nur für die Dauer des Exports oder der Prüfung */
+  function mitKopie(fn, opt) {
+    opt = opt || {};
+    var M = LW.medien, holeAlt = M.hole, speichereAlt = M.speichere, medien = {}, n = 0, fertig = false;
+    function zurueck() { if (fertig) return; fertig = true; M.hole = holeAlt; M.speichere = speichereAlt; }
+    M.speichere = function (m) { var id = 'lwho-' + (++n); m.id = id; m.dataUrl = 'data:' + m.typ + ';base64,' + m.b64; m.bytes = function () { return b64Bytes(m.b64); }; medien[id] = m; return Promise.resolve(m); };
+    M.hole = function (mid) { return medien[mid] ? Promise.resolve(medien[mid]) : holeAlt.apply(M, arguments); };
+    var d0 = O().offen(), res;
+    try { res = LW.importHtml.lies(O().quelle(), { titel: d0.titel }); } catch (e) { zurueck(); return Promise.reject(e); }
+    var d = res.doc;
+    var p = LW.importHtml.bilderEinsetzen(res);   // Bilder nur im Speicher (medien oben), auch für die Prüfregeln
+    return p.then(function () {
+      if (!d.seiten.length) throw new Error('In der Datei steht kein Text, den das Werkzeug übernehmen kann.');
+      return opt.ohneVerteilen ? null : LW.importHtml.verteilen(d).then(function (v) { LW.importHtml.fertigstellen(d, v); });
+    }).then(function () { return fn(d, res.bericht); }).then(function (x) { zurueck(); return x; }, function (e) { zurueck(); throw e; });
+  }
+  B.mitKopie = mitKopie;
+  function exportiere(art) {
+    var d0 = O().offen(), name = String(d0.titel || 'Dokument').replace(/[\\/:*?"<>|]+/g, '-') + (art === 'docx' ? '.docx' : '.pptx');
+    var fort = ui.fortschritt ? ui.fortschritt((art === 'docx' ? 'Word' : 'PowerPoint') + '-Datei wird erstellt …') : null;
+    return mitKopie(function (d) {
+      var doc = LW.fassung && LW.fassung.fuerExport && LW.story && LW.story.kopie ? LW.fassung.fuerExport(LW.story.kopie(d)) : d;
+      var erz = art === 'docx' ? LW.docxExport.erzeuge(doc) : LW.pptx.erzeuge(doc);
+      return erz.then(function (blob) {
+        var m = ((art === 'docx' ? LW.docxExport.meldungen : LW.pptx.meldungen) || []).slice();
+        return LW.herunterladen(name, blob).then(function (ok) { return { ok: ok, m: m, groesse: blob.size || blob.length || 0 }; });
+      });
+    }).then(function (r) {
+      if (fort) fort.weg();
+      if (r.ok === false) return false;
+      var t = (art === 'docx' ? 'Word' : 'PowerPoint') + '-Datei gespeichert: ' + name + '. Sie ist ein Nachbau aus Text, Tabellen und Bildern; Lage, Farben und Schriften der HTML sind vereinfacht.';
+      if (r.m.length && ui.bericht) ui.toast(t, 'ok', { dauer: 15000, knoepfe: [{ text: 'Bericht zeigen', aktion: function () { ui.bericht('Vereinfacht oder nicht übernommen', r.m.map(function (x) { return { art: 'hinweis', text: x }; }), { einleitung: name + ' wurde gespeichert.' }); } }] });
+      else ui.toast(t, 'ok', { dauer: 12000 });
+      B.letzterExport = { art: art, name: name, groesse: r.groesse, meldungen: r.m.length };
+      return true;
+    }, function (e) { if (fort) fort.weg(); console.error('LW Original-Export', e); toast('Die ' + (art === 'docx' ? 'Word' : 'PowerPoint') + '-Datei liess sich nicht erstellen: ' + ((e && e.message) || 'unbekannter Fehler') + '.', 'fehler'); return false; });
+  }
+  def('export.docx', function () { return LW.docxExport && LW.importHtml ? true : 'Der Word-Export ist nicht geladen.'; }, function () { return LW.einmal ? LW.einmal('export.docx', 'Der Word-Export', function () { return exportiere('docx'); }) : exportiere('docx'); });
+  def('export.pptx', function () { return LW.pptx && LW.importHtml ? true : 'Der PowerPoint-Export ist nicht geladen.'; }, function () { return LW.einmal ? LW.einmal('export.pptx', 'Der PowerPoint-Export', function () { return exportiere('pptx'); }) : exportiere('pptx'); });
+  def('handzettel.zeigen', immer, function () { return pdfFassung('handzettel'); });
+  def('panel:export-karten', immer, function () {
+    menuBei(document.activeElement, [{ text: 'PDF mit Feldern', aktion: function () { LW.fuehreAus('ho.pdf-felder'); } }, { text: 'PDF Fassung Lernende', aktion: function () { pdfFassung('lernende'); } }, { text: 'PDF Fassung Lehrperson', aktion: function () { pdfFassung('lehrperson'); } },
+      { text: 'PDF ohne Felder', aktion: function () { pdfFassung('ohneFelder'); } }, { text: 'Handzettel mit Notizen (PDF)', aktion: function () { pdfFassung('handzettel'); } }, 'trenner',
+      { text: 'Als Word-Datei', aktion: function () { B.fuehre('export.docx'); } }, { text: 'Als PowerPoint-Datei', aktion: function () { B.fuehre('export.pptx'); } }, { text: 'HTML-Datei herunterladen', aktion: function () { O().herunterladen(); } }], 'Exportieren');
+    return true;
+  });
+
+  /* ---------- Prüfregeln (nur lesen, auf der Kopie) ---------- */
+  function regelnAus() { try { var a = LW.ablage.gemerkt('pruefregeln-aus', []); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  def('pruefregeln.zeigen', function () { return LW.regeln ? true : 'Die Prüfregeln sind nicht geladen.'; }, function () {
+    return mitKopie(function (d) { return LW.regeln.pruefe(d, { aus: regelnAus() }); }, { ohneVerteilen: true }).then(function (l) {
+      B.letztePruefung = l.length;
+      ui.bericht('Prüfregeln', l.length ? l.map(function (b) { return { art: 'hinweis', text: b.text }; }) : [{ art: 'ok', text: 'Keine Befunde.' }], { einleitung: 'Geprüft wurde eine Kopie der Datei (nur lesen, nichts geändert). «Seite n» zählt die Seiten der Datei.' });
+      return true;
+    }, function (e) { toast('Die Prüfung ging nicht: ' + ((e && e.message) || '') , 'fehler'); return false; });
+  });
+  def('pruefregeln.zeit', function () { return LW.regeln ? true : 'Die Prüfregeln sind nicht geladen.'; }, function () {
+    var a = O().analyse(), soll = R.metaLies(a, 'lw-soll-minuten');
+    return mitKopie(function (d) { if (soll && /^\d+$/.test(soll)) d.sollMinuten = Number(soll); return LW.regeln.zeitbilanz(d); }, { ohneVerteilen: true }).then(function (z) {
+      B.letzteZeit = { summe: z.summeMin, soll: z.sollMin, auftraege: z.auftraege.length };
+      var t = z.auftraege.length ? z.summeMin + ' Min. verplant in ' + z.auftraege.length + (z.auftraege.length === 1 ? ' Auftrag' : ' Aufträgen') + '.' : 'In der Datei steht keine Zeitangabe («n Min.» direkt unter einer Überschrift).';
+      if (z.sollMin) t += ' Sollzeit ' + z.sollMin + ' Min.: ' + (z.differenz >= 0 ? 'noch ' + z.differenz + ' Min. frei.' : (-z.differenz) + ' Min. zu viel.');
+      return ui.eingabe('Zeitbilanz', t + ' Sollzeit in Minuten (leer lassen = keine):', soll || '', 'Sollzeit setzen').then(function (v) {
+        if (v === null || v === undefined) return true; v = String(v).trim();
+        if (v && !/^\d{1,4}$/.test(v)) { toast('Sollzeit: ganze Minuten, z. B. 90.'); return false; }
+        var b = O().analyse(); return schreibe('Sollzeit', R.meta(b, 'lw-soll-minuten', v || null));
+      });
+    }, function (e) { toast('Die Zeitbilanz ging nicht: ' + ((e && e.message) || ''), 'fehler'); return false; });
+  });
+  def('pruefregeln.lernziele', function () { return LW.regeln ? true : 'Die Prüfregeln sind nicht geladen.'; }, function () {
+    var a = O().analyse(), alt = R.metaLies(a, 'lw-lernziele') || '';
+    return B.formular('Lernziele-Abdeckung', [{ name: 'lz', label: 'Lernziele, eines pro Zeile (z. B. «1.1 K2 Ich kann …»)', art: 'lang', wert: alt.replace(/ \| /g, '\n') }, { name: 'merken', label: 'Lernziele in der Datei merken (meta, ein Schritt)', art: 'check', wert: !!alt }], 'Prüfen').then(function (r) {
+      if (!r) return false;
+      var lz = LW.regeln.lernzieleLesen(r.lz || ''); if (!lz.length) { toast('Bitte mindestens ein Lernziel angeben.'); return false; }
+      var text = [], b = O().analyse(); b.el.forEach(function (n) { if (/^(script|style|template|head|title)$/.test(n.tagName)) return; (n.childNodes || []).forEach(function (k) { if (k.nodeName === '#text') text.push(k.value); }); });
+      var erg = LW.regeln.abdeckungText(text.join('\n'), lz); B.letzteAbdeckung = { gesamt: erg.gesamt, abgedeckt: erg.abgedeckt };
+      ui.bericht('Lernziele-Abdeckung', erg.liste.map(function (z) { return { art: z.abgedeckt ? 'ok' : 'hinweis', text: (z.id ? z.id + ' ' : '') + z.text + (z.abgedeckt ? ' – abgedeckt (' + (z.durch === 'nummer' ? 'Nummer im Text' : 'Stichwörter: ' + z.gefunden.join(', ')) + ')' : ' – im Text nicht gefunden') }; }), { einleitung: erg.abgedeckt + ' von ' + erg.gesamt + ' Lernzielen kommen im Text vor (nur lesen).' });
+      return r.merken ? schreibe('Lernziele merken', R.meta(b, 'lw-lernziele', String(r.lz).split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean).join(' | '))) : true;
+    });
+  });
+
+  /* ---------- Neues Dokument, Dokument-Tabs ---------- */
+  B.neuesOriginal = function (t) {   // speichert das offene Original (falls geändert) und öffnet ein leeres A4-Original
+    return O().sichern().then(function (ok) { if (ok === false) return false; var name = String(t).replace(/[\\/:*?"<>|]+/g, '-') + '.html'; return O().ausText(R.leeresOriginal(t), name).then(function () { toast('Neues HTML-Original «' + t + '» angelegt.', 'ok'); return true; }); });
+  };
+  def('dokument.neu', immer, function () {
+    menuBei(document.activeElement, [{ text: 'Neues HTML-Original (A4, leer)', aktion: function () {
+      ui.eingabe('Neues HTML-Original', 'Titel', 'Neues Dokument', 'Anlegen').then(function (t) { if (t) B.neuesOriginal(t); });
+    } }, { text: 'Neues Dokument im Werkzeug …', aktion: function () { O().schliessen().then(function (ok) { if (ok !== false) LW.fuehreAus('dokument.neu'); }); } }], 'Neu');
+    return true;
+  });
+  def('ui:dokument-tabs', function () { return LW.dokTabs && LW.dokTabs.liste ? true : 'Die Dokument-Tabs sind nicht geladen.'; }, function () {
+    var l = (LW.dokTabs.liste() || []).filter(function (t) { return t && t.id; }), d = O().offen();
+    var e = [{ text: '● ' + ((d && d.titel) || 'HTML-Original') + ' (offen, HTML-Original)', aktion: function () { } }];
+    if (l.length) e.push('trenner');
+    l.forEach(function (t) { e.push({ text: t.titel || 'Ohne Titel', aktion: function () { O().schliessen().then(function (ok) { if (ok === false) return; if (LW.dokTabs.waehle) LW.dokTabs.waehle(t.id); else LW.oeffne(t.id); }); } }); });
+    if (!l.length) e.push({ text: 'Keine weiteren Dokumente offen', aktion: function () { } });
+    menuBei(document.activeElement, e, 'Dokumente (Wechsel speichert und schliesst das Original)');
+    return true;
+  });
+
   /* ---------- Gründe für alles, was (noch) nicht gebaut ist ---------- */
   var NUR_WERKZEUG = 'Gilt nur für Dokumente im Werkzeug. Im Original-Modus gibt es dafür kein Gegenstück in der HTML.';
   var NUR_ANSICHT = 'Nur Ansicht im Werkzeug-Modell; die Vorschau des Originals zeigt die Datei, wie der Browser sie druckt.';
   var GRUND = {
+    'kopffuss.schliessen': 'Kopf- und Fusszeile haben im Original keinen eigenen Bearbeitungsmodus: «Kopf- und Fusszeile» ändert sie in einem Schritt, danach ist nichts offen.',
     'ansicht.absatzmarken': NUR_ANSICHT, 'lineal.zeigen': NUR_ANSICHT, 'navigation.zeigen': 'Gliederung: rechts die Spalte «Aufbau» zeigt die Elemente der Datei.', 'objekt.einrasten': NUR_ANSICHT,
     'hilfslinien.zeigen': NUR_ANSICHT, 'hilfslinien.sperren': NUR_ANSICHT, 'raster.zeigen': NUR_ANSICHT, 'raster.ausrichten': NUR_ANSICHT, 'grundlinie.zeigen': NUR_ANSICHT, 'sprache.wellen': NUR_ANSICHT,
     'ansicht.lernende': 'Die Lernenden-Ansicht gilt für Werkzeug-Dokumente; im Original den Knopf «Vorschau» oben nutzen.', 'seiten.sortieren': 'Seiten verschieben: Seite anklicken, dann «Nach oben/unten» im Reiter Element.',
@@ -1069,18 +1577,16 @@
     'diagramm.einfuegen': 'Diagramm: noch nicht gebaut (Aufwand gross).', 'mermaid.einfuegen': 'Mermaid: noch nicht gebaut (braucht ein Skript in der Datei).',
     'baustein.speichern': 'Bausteine: noch nicht gebaut (Aufwand mittel).', 'bausteine.zeigen': 'Bausteine: noch nicht gebaut (Aufwand mittel).', 'varianten.zeigen': 'Varianten: noch nicht gebaut.',
     'autotext.einfuegen': 'Autotext: noch nicht gebaut (Aufwand klein).', 'autotext.zeigen': 'Autotext: noch nicht gebaut.', 'felder.zeigen': 'Felder: oben «Felder» im Kopf des Original-Modus (35h).',
-    'serie.zeigen': 'Seriendruck gibt es für HTML nicht (nicht übertragbar).', 'kopffuss.zeigen': 'Kopf- und Fusszeile: im Original Teil jeder Seite; direkt in der Seite bearbeiten. «Auf allen Seiten gleich»: noch nicht gebaut.',
-    'medium.einfuegen': 'Audio/Video: noch nicht gebaut (Aufwand klein).', 'glossar.einfuegen': 'Glossar: noch nicht gebaut.', 'literatur.einfuegen': 'Literatur: noch nicht gebaut.', 'sprungkarten.einfuegen': 'Sprungkarten: noch nicht gebaut.',
+    'serie.zeigen': 'Seriendruck gibt es für HTML nicht (nicht übertragbar).',     'medium.einfuegen': 'Audio/Video: noch nicht gebaut (Aufwand klein).', 'glossar.einfuegen': 'Glossar: noch nicht gebaut.', 'literatur.einfuegen': 'Literatur: noch nicht gebaut.', 'sprungkarten.einfuegen': 'Sprungkarten: noch nicht gebaut.',
     'nachschlagen.galerie': 'Nachschlagen: noch nicht gebaut.', 'vorlagenpaket.zeigen': NUR_WERKZEUG, 'blattdesign.zeigen': NUR_WERKZEUG, 'design.zeigen': 'Designs: gelten für Werkzeug-Dokumente; im Original die Stilregeln rechts (35j).', 'design.anwenden': 'Designs: gelten für Werkzeug-Dokumente.',
     'seite.wasserzeichen': 'Wasserzeichen: noch nicht gebaut (Aufwand klein: Hintergrundbild der Seiten).', 'seite.quer': 'Querformat: noch nicht gebaut (Aufwand mittel: @page und Seitenmasse in 35j).', 'seite.doppelseiten': 'Doppelseiten: noch nicht gebaut.',
     'tabs.dialog': 'Tabstopps: noch nicht gebaut (Davids Ja: Annäherung mit Füllpunkten folgt).', 'fussnote.band': 'Fussnoten: noch nicht gebaut (Aufwand mittel).', 'fussnoten.zeigen': 'Fussnoten: noch nicht gebaut.',
     'verweise.zeigen': 'Verweise: «Verweis» setzt Links auf Sprungziele; eine Liste ist noch nicht gebaut.', 'spruenge.zeigen': 'Sprünge: noch nicht gebaut.', 'verzeichnis.kuerzel': 'Verzeichnis-Kürzel: noch nicht gebaut.',
     'sprache.pruefen': 'Rechtschreibung: noch nicht gebaut für das Original (Aufwand mittel).', 'hilfe.grammatik': 'Grammatik: noch nicht gebaut.', 'hilfe.synonyme': 'Synonyme: noch nicht gebaut.', 'sprache.lesbarkeit': 'Lesbarkeit: noch nicht gebaut.',
-    'stilsuche.zeigen': 'Stilsuche: noch nicht gebaut.', 'pruefregeln.zeit': 'Zeitbilanz: noch nicht gebaut (nur lesend, Aufwand mittel).', 'barrierefrei.pruefen': 'Barrierefreiheit: noch nicht gebaut für das Original.', 'pruefregeln.zeigen': 'Prüfregeln: noch nicht gebaut (nur lesend).',
-    'pruefregeln.lernziele': 'Lernziele: noch nicht gebaut (nur lesend).', 'vorlesen.zeigen': 'Vorlesen: noch nicht gebaut.', 'hilfe.uebersetzen': 'Übersetzen: noch nicht gebaut.', 'sprache.pruefsprache': 'Prüfsprache: noch nicht gebaut (lang-Attribut).',
+    'stilsuche.zeigen': 'Stilsuche: noch nicht gebaut.', 'barrierefrei.pruefen': 'Barrierefreiheit: noch nicht gebaut für das Original.',     'vorlesen.zeigen': 'Vorlesen: noch nicht gebaut.', 'hilfe.uebersetzen': 'Übersetzen: noch nicht gebaut.', 'sprache.pruefsprache': 'Prüfsprache: noch nicht gebaut (lang-Attribut).',
     'vergleich.zeigen': 'Vergleichen: noch nicht gebaut.', 'schutz.zeigen': 'Schutz: «Sperren» im Reiter Element setzt data-lw-gesperrt; ein Dialog ist noch nicht gebaut.', 'fassung.zeigen': 'Fassung: «Fassung» im Reiter Element setzt data-lw-fassung; die Umschaltung ist noch nicht gebaut.',
     'notizen.zeigen': 'Notizen: «Notiz» im Reiter Element setzt data-lw-notiz; die Ansicht ist noch nicht gebaut.', 'zeichnen.zeigen': 'Zeichnen: noch nicht gebaut.', 'aufnahme.zeigen': 'Aufnahme: nur Ansicht; noch nicht gebaut.',
-    'pdfwerkstatt.zeigen': 'PDF-Werkstatt: für das Original «PDF» oben im Kopf (35i/35m).', 'export.docx': 'Word-Export aus dem Original: noch nicht gebaut.', 'import.docx': NUR_WERKZEUG, 'randreiter.zeigen': 'Randreiter: noch nicht gebaut.', 'randreiter.umschalten': 'Randreiter: noch nicht gebaut.',
+    'pdfwerkstatt.zeigen': 'PDF-Werkstatt: für das Original «PDF» oben im Kopf (35i/35m).', 'import.docx': NUR_WERKZEUG, 'randreiter.zeigen': 'Randreiter: noch nicht gebaut.', 'randreiter.umschalten': 'Randreiter: noch nicht gebaut.',
     'projekt.speichern-v2': NUR_WERKZEUG, 'projekt.speichern-geschuetzt': NUR_WERKZEUG, 'ablage.sicherung-datei': 'Sicherung der Werkzeug-Ablage; das Original speichert «Speichern» als HTML-Datei.', 'ablage.migration-pruefen': NUR_WERKZEUG,
     'bibliothek.papierkorb': NUR_WERKZEUG, 'bibliothek.filter-zuruecksetzen': NUR_WERKZEUG, 'dokument.papierkorb': NUR_WERKZEUG, 'dokument.klassenkopie': NUR_WERKZEUG, 'dokument.lernsituation': NUR_WERKZEUG, 'meine-bilder.verwalten': NUR_WERKZEUG,
     'import.pptx': NUR_WERKZEUG, 'felder.einfuegen.auswahl': 'Auswahlliste gibt es im PDF nicht (Entscheid D7: nur Text, Kästchen, Optionsfeld). Optionsfelder nehmen.', 'felder.einfuegen.liste': 'Auswahlliste gibt es im PDF nicht (Entscheid D7). Optionsfelder nehmen.',
