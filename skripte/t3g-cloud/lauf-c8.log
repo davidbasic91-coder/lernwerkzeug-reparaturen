@@ -1,0 +1,15 @@
+geöffnet {"offen":true,"gleich":true}
+0 Ausgang {"marken":0,"zeichen":{}}
+0 Download {"gleich":true}
+A Strg+8 im Rahmen: an {"marken":478,"zeichen":{"·":404,"°":1,"↵":4,"¶":69}}
+A Download nach Strg+8 {"gleich":true,"stand":{"rueck":0,"vor":0,"letzter":null}}
+A Strg+8 nochmals: aus {"marken":0,"zeichen":{}}
+B Alt+Strg+8: unverändert aus {"marken":0,"zeichen":{}}
+C Strg+8 im Werkzeug: an {"marken":478,"zeichen":{"·":404,"°":1,"↵":4,"¶":69}}
+D ⌘8 im Rahmen: aus {"marken":0,"zeichen":{}}
+D ⌘8 nochmals: an {"marken":478,"zeichen":{"·":404,"°":1,"↵":4,"¶":69}}
+D Download {"gleich":true}
+E neu geöffnet, Zustand bleibt (Gerät) {"marken":478,"zeichen":{"·":404,"°":1,"↵":4,"¶":69}}
+E Strg+8: aus {"marken":0,"zeichen":{}}
+E Download = Original {"gleich":true,"rueck":0}
+Z Konsole []
