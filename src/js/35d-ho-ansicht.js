@@ -1029,7 +1029,7 @@
         });
         if (!wirk.length) { merkeAbdruck(); return ende(geaendert); }   // erst ein ruhiger Stand gilt als neuer Abdruck; Abbrüche lassen die Änderungen offen
         if (++runde > 5) { ui.toast('Der Umbruch kam nach 5 Runden nicht zur Ruhe. Bitte die Seiten prüfen.', 'hinweis'); merkeAbdruck(); return ende(geaendert); }
-        var neu = U().wende(S.a, schritte);
+        var neu = U().wende(S.a, U().sicher ? U().sicher(S.a, schritte) : schritte);   // T3.10: nie eine Seite mit Inhalt entfernen
         if (typeof neu !== 'string') { ui.toast(O.fehlerText(neu), 'hinweis'); return ende(geaendert); }
         O.aendere('Umbruch', neu, { anhaengen: !!auto || runde > 1 });
         geaendert = true;
