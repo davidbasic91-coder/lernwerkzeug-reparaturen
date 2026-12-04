@@ -122,13 +122,6 @@ module.exports = function (T) {
   gleich('C13 Ebenen-Namen', JSON.parse(JSON.stringify(R.ebenenNamen(ea))), ['Bilder']); gleich('C13 in Ebene', R.inEbene(ea, 'Bilder').length, 2);
   diff('C13 Ebene umbenennen', s, R.attrs(ea, R.inEbene(ea, 'Bilder'), R.MARKER.ebene, 'Fotos'));
   gleich('C13 Ebene auflösen = Original', R.attrs(ea, R.inEbene(ea, 'Bilder'), R.MARKER.ebene, null), H);
-  var tz = Q.textknoten(a, qZ); s = R.tabstopp(a, { q: qZ, i0: 0, o0: 2, i1: 0, o1: 2, anzahl: tz.length, texte: ['Zwei'], stelle: true });
-  diff('C13 Tabstopp', H, s); enthaelt('C13 Tabstopp Form', s, '<p style="display:flex;align-items:flex-end"><span>Zw</span><span data-lw-tab="punkte"');
-  enthaelt('C13 Tabstopp Rest', s, '></span><span>ei</span></p>');
-  var ta = Q.analysiere(s); gleich('C13 Tabstopp gefunden', R.mitTab(ta).length, 1);
-  gleich('C13 Tabstopp zweimal abgelehnt', R.tabstopp(ta, { q: qZ, i0: 0, o0: 1, i1: 0, o1: 1, anzahl: 3, texte: ['Zw'], stelle: true }), { fehler: 'schon' });
-  gleich('C13 Tabstopp löschen = Original', R.tabWeg(ta, R.mitTab(ta)), H);
-  gleich('C13 Tabstopp in <b> abgelehnt', R.tabstopp(a, { q: qA, i0: 1, o0: 2, i1: 1, o1: 2, anzahl: 3, texte: ['fettes'], stelle: true }), { fehler: 'art' });
   /* C14 Formularfelder an der Schreibmarke, Wasserzeichen */
   var mz = { q: qZ, i0: 0, o0: 2, i1: 0, o1: 2, anzahl: 1, texte: ['Zwei'], stelle: true };
   gleich('C14 Feldname frei', R.feldName(a, 'feld'), 'feld1');
@@ -139,13 +132,6 @@ module.exports = function (T) {
   var pq = R.seiten(a)[0]; s = R.attrsMitStil(a, [pq], 'data-lw-wasserzeichen', 'ENTWURF', 'wasserzeichen'); diff('C14 Wasserzeichen', H, s);
   enthaelt('C14 Wasserzeichen Marker', s, '<section class="page" id="p1" data-lw-wasserzeichen="ENTWURF">'); enthaelt('C14 Wasserzeichen Stil', s, 'content:attr(data-lw-wasserzeichen)');
   /* C15 Block B/C: Tabstopp verschieben, Kopf-/Fusszeile, Ausgabe-Fassungen, Vorführung, Meta, neues Original */
-  var tv = R.tabstopp(a, { q: qZ, i0: 0, o0: 2, i1: 0, o1: 2, anzahl: 1, texte: ['Zwei'], stelle: true }), tva = Q.analysiere(tv);
-  s = R.tabVerschieben(tva, qZ, '12,5'); diff('C15 Tabstopp verschieben', tv, s, { alt: '', neu: ' style="margin-right:max(0px,calc(100% - 12.5cm))"' });
-  gleich('C15 Tabstopp-Stelle gelesen', R.tabStelle(Q.analysiere(s), qZ), 12.5);
-  gleich('C15 Tabstopp zurück an den Rand = vorher', R.tabVerschieben(Q.analysiere(s), qZ, null), tv);
-  gleich('C15 verschobener Tabstopp löschen = Original', R.tabWeg(Q.analysiere(s), [qZ]), H);
-  gleich('C15 Tabstopp: falsche Zahl abgelehnt', R.tabVerschieben(tva, qZ, 'x'), { fehler: 'zahl' });
-  gleich('C15 Tabstopp verschieben ohne Tabstopp', R.tabVerschieben(a, qA, 3), { fehler: 'art' });
   var KH = '<!DOCTYPE html><html><head><title>Dossier</title><style>.page{width:210mm}</style></head><body>\n<section class="page"><p>Eins</p></section>\n<section class="page"><p>Zwei</p></section>\n<section class="page"><p>Drei</p></section>\n</body></html>';
   var ka = Q.analysiere(KH), ke = { kopf: { alle: ['{titel}', '', 'LS 1.05'] }, fuss: { alle: ['', 'Seite {seite} von {seiten}', ''], erste: ['', '', ''] }, format: '1', abstand: 10 };
   s = R.kopffuss(ka, ke, { titel: 'Dossier', datum: '04.12.2026' }); diff('C15 Kopf-/Fusszeile', KH, s);
@@ -408,5 +394,37 @@ module.exports = function (T) {
   enthaelt('C28 Stilblock', s, '<style data-lw-stil="zeichnung">');
   gleich('C28 ungültige Striche = Fehler', R.istFehler(R.zeichnungen(h13, [{ q: pz[0], b: 210, h: 297, striche: [{ farbe: 'red', breite: 1, punkte: [1, 2] }, { farbe: '#000000', breite: 1, punkte: [1] }] }])), true);
   gleich('C28 nur Seiten', R.istFehler(R.zeichnungen(h13, [{ q: 1, b: 210, h: 297, striche: [{ farbe: '#000000', breite: 1, punkte: [1, 2, 3, 4] }] }])), true);
+  /* C29 Block 15: Tabstopps an festen Stellen (links, rechts, zentriert, dezimal, Füllzeichen), Ebene löschen mit Inhalt */
+  var TH = '<!DOCTYPE html><html><head><title>t</title></head><body>\n<p id="z">Name Datum 12,50</p>\n<p>Fett <b>hier</b> ok</p>\n</body></html>';
+  var t0 = Q.analysiere(TH), qT = qVon(t0, 'p', 0), qB = qVon(t0, 'p', 1);
+  var mT = function (a, o) { var tk = Q.textknoten(a, qT); var k = 0, i = 0; for (; i < tk.length; i++) { if (o <= k + tk[i].wert.length) break; k += tk[i].wert.length; } return { q: qT, i0: i, o0: o - k, i1: i, o1: o - k, anzahl: tk.length, texte: [tk[i].wert], stelle: true }; };
+  s = R.tabEinfuegen(t0, mT(t0, 5), { pos: 6, art: 'l', fuell: '.' }); diff('C29 Tab links mit Punkten', TH, s);
+  enthaelt('C29 Kennzeichen und Raster', s, '<p id="z" style="display:grid;grid-template-columns:6cm minmax(0,1fr);align-items:baseline" data-lw-tabs="6:l:.">');
+  enthaelt('C29 Zelle 1 mit Füllpunkten', s, '<span data-lw-tabteil="">Name </span><span data-lw-tabfuell="." style="flex:1 1 auto;min-width:.5em;margin:0 .2em;border-bottom:1px dotted"></span>');
+  var t1 = Q.analysiere(s); gleich('C29 gelesen', JSON.parse(JSON.stringify(R.tabsLies(t1, qT).tabs)), [{ pos: 6, art: 'l', fuell: '.' }]);
+  /* zweiter Tab (dezimal) im zweiten Teil: Schreibmarke vor «12,50» */
+  var tk1 = Q.textknoten(t1, qT); gleich('C29 Text in Teilen', tk1.map(function (x) { return x.wert; }), ['Name ', 'Datum 12,50']);
+  var m2 = { q: qT, i0: 1, o0: 6, i1: 1, o1: 6, anzahl: 2, texte: ['Datum 12,50'], stelle: true };
+  var s2 = R.tabEinfuegen(t1, m2, { pos: 14, art: 'd', fuell: '' }); diff('C29 Tab dezimal', s, s2);
+  enthaelt('C29 Dezimal: Komma an der Stelle', s2, '<span data-lw-tabanker="d" style="display:flex;width:0;white-space:nowrap"><span data-lw-tabteil="ganz" style="display:flex;width:0;justify-content:flex-end">12</span><span data-lw-tabteil="rest">,50</span></span>');
+  enthaelt('C29 Spalten 6 + 8 cm', s2, 'grid-template-columns:6cm 8cm minmax(0,1fr)');
+  var t2 = Q.analysiere(s2); gleich('C29 Teile wieder gelesen', R.tabsLies(t2, qT).segs, ['Name ', 'Datum ', '12,50']);
+  gleich('C29 Stelle davor abgelehnt (Reihenfolge)', R.tabEinfuegen(t1, m2, { pos: 5, art: 'l', fuell: '' }), { fehler: 'reihenfolge' });
+  gleich('C29 Füllzeichen bei zentriert abgelehnt', R.tabEinfuegen(t0, mT(t0, 5), { pos: 6, art: 'm', fuell: '.' }), { fehler: 'fuellung' });
+  /* bearbeiten: Tab 1 rechtsbündig, Tab 2 zentriert */
+  var s3 = R.tabsAendern(t2, qT, [{ pos: 6, art: 'r', fuell: '-' }, { pos: 14, art: 'm', fuell: '' }]); diff('C29 bearbeiten rechts/zentriert', s2, s3);
+  enthaelt('C29 Rechts: Text am Ende der Zelle', s3, '<span data-lw-tabfuell="-" style="flex:1 1 auto;min-width:.5em;margin:0 .2em;border-bottom:1px dashed"></span><span data-lw-tabteil="" style="white-space:nowrap">Datum </span>');
+  enthaelt('C29 Zentriert: Mitte an der Stelle', s3, '<span data-lw-tabanker="m" style="display:flex;width:0;justify-content:center;white-space:nowrap"><span data-lw-tabteil="">12,50</span></span>');
+  gleich('C29 Tab 1 entfernen = nur Tab 2 (Teile zusammen)', R.tabsLies(Q.analysiere(R.tabsAendern(t2, qT, [{ pos: 6, art: 'l', fuell: '.' }, { pos: 14, art: 'd', fuell: '' }], [0])), qT).segs, ['Name Datum ', '12,50']);
+  s = R.tabVerschieben(t2, qT, '7,5', 1); gleich('C29 verschieben Tab 2', R.tabStelle(Q.analysiere(s), qT, 1), 7.5);
+  gleich('C29 verschieben vor Tab 1 abgelehnt', R.tabVerschieben(t2, qT, '5', 1), { fehler: 'reihenfolge' });
+  gleich('C29 falsche Zahl', R.tabVerschieben(t2, qT, 'x'), { fehler: 'zahl' });
+  gleich('C29 alle löschen = Original', R.tabWeg(t2, R.mitTab(t2)), TH);
+  gleich('C29 aus bearbeitetem: löschen = Original', R.tabWeg(Q.analysiere(s3), [qT]), TH);
+  var tkB = Q.textknoten(t0, qB); gleich('C29 Schreibmarke in <b> abgelehnt', R.tabEinfuegen(t0, { q: qB, i0: 1, o0: 2, i1: 1, o1: 2, anzahl: tkB.length, texte: ['hier'], stelle: true }, { pos: 5, art: 'l', fuell: '' }), { fehler: 'art' });
+  gleich('C29 Tab ohne Tabs: nichts', R.tabWeg(t0, [qT]), TH);
+  /* Ebene löschen mit Inhalt: 1 Schritt, Rückgängig bytegleich */
+  var eh = R.attrs(a, [qZ, qD], R.MARKER.ebene, 'Bilder'), eA = Q.analysiere(eh), el2 = R.loeschen(eA, R.inEbene(eA, 'Bilder'));
+  diff('C29 Ebene löschen mit Inhalt', eh, el2); pruefe('C29 Inhalt weg', el2.indexOf('Zwei') < 0 && el2.indexOf('data-lw-ebene') < 0); pruefe('C29 Rest bleibt', el2.indexOf('fettes') > 0);
   T.fehler = (T.fehler || 0) + fehler0; T.ok = (T.ok || 0) + ok0;
 };

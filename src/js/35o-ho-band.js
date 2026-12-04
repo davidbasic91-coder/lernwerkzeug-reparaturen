@@ -740,33 +740,111 @@
   R.tabStil = function (a, t, id) { if (R.TABSTILE.indexOf(id) < 0) return fehl('art'); return id === 'standard' ? R.attrs(a, [t.tabelle], 'data-lw-tabstil', null) : R.attrsMitStil(a, [t.tabelle], 'data-lw-tabstil', id, 'tabstil'); };
   R.ampel = function (a, t, c) { if (['gr', 'ge', 'or', 'ro', 'keine'].indexOf(c) < 0) return fehl('art'); return c === 'keine' ? R.attrs(a, [t.zeile], 'data-lw-ampel', null) : R.attrsMitStil(a, [t.zeile], 'data-lw-ampel', c, 'ampel'); };
 
-  /* ---------- Tabstopp mit Füllpunkten (Annäherung: Flex-Absatz, Füllpunkte bis zum rechten Rand) ---------- */
-  var TAB_SPAN = '<span data-lw-tab="punkte" style="flex:1 1 auto;min-width:1em;border-bottom:1px dotted;margin:0 .3em .3em"></span>';
+  /* ---------- Tabstopps an festen Stellen (nacht-band Block 15, Davids Entscheid «Feste Positionen bauen»)
+     Absatz mit data-lw-tabs="8:l:. 15:r:" (Stelle in cm vom linken Rand des Absatzes : l|r|m|d : Füllzeichen . - _ oder leer).
+     Form: Absatz display:grid mit Spalten bis zu jeder Stelle; je Spalte eine Zelle (flex). Der Text steht in <span data-lw-tabteil>.
+     links: Text beginnt an der Stelle; rechts: Text endet an der Stelle; zentriert: Mitte an der Stelle; dezimal: Komma/Punkt an der Stelle.
+     Ohne Tabs entsteht genau der alte Inhalt (Teile hintereinander). ---------- */
   var TAB_BLOCK = { p: 1, li: 1, h1: 1, h2: 1, h3: 1, h4: 1, h5: 1, h6: 1, td: 1, th: 1, div: 1, dt: 1, dd: 1 };
-  function hatTab(n) { return kinder(n).some(function (k) { return k.tagName === 'span' && attr(k, 'data-lw-tab') != null; }); }
-  R.tabstopp = function (a, m) {
-    var n = knoten(a, m.q); if (!n || !TAB_BLOCK[n.tagName]) return fehl('art');
-    if (hatTab(n)) return fehl('schon');
-    var t = textliste(n, [])[m.i0]; if (!t || t.parentNode !== n) return fehl('art');   // Schreibmarke direkt im Absatztext, nicht in <b> o. ä.
-    var L = ort(n); if (!L || !L.startTag || !L.endTag) return fehl('art');
-    var s = Q().quellStelle(a, m.q, m.i0, m.o0); if (istFehler(s)) return s;
-    var a0 = L.startTag.endOffset, e0 = L.endTag.startOffset, src = a.src;
-    var neu = src.slice(0, a0) + '<span>' + src.slice(a0, s) + '</span>' + TAB_SPAN + '<span>' + src.slice(s, e0) + '</span>' + src.slice(e0);
-    var st = Q().stilSetze(Q().stilSetze(attr(n, 'style') || '', 'display', 'flex'), 'align-items', 'flex-end');
-    return Q().setzeAttribut(mitSrc(a, neu), m.q, 'style', st);
-  };
-  R.tabWeg = function (a, qs) {   // nimmt genau die Form von R.tabstopp zurück
-    var src = a.src;
-    absteigend(a, qs).forEach(function (q) {
-      var n = knoten(a, q), L = ort(n); if (!L || !L.endTag || !hatTab(n)) return;
-      var a0 = L.startTag.endOffset, e0 = L.endTag.startOffset, innen = src.slice(a0, e0);
-      var r = /^<span>([\s\S]*)<\/span><span data-lw-tab="punkte"[^>]*><\/span><span(?: style="[^"]*")?>([\s\S]*)<\/span>$/.exec(innen); if (!r) return;
-      src = src.slice(0, a0) + r[1] + r[2] + src.slice(e0);
-      var st = Q().stilSetze(Q().stilSetze(attr(n, 'style') || '', 'display', null), 'align-items', null);
-      src = Q().setzeAttribut(mitSrc(a, src), q, 'style', st || null);
+  var TAB_ARTEN = { l: 1, r: 1, m: 1, d: 1 }, TAB_FUELL = { '': 'none', '.': '1px dotted', '-': '1px dashed', '_': '1px solid' };
+  function tabsVon(n) { var v = attr(n, 'data-lw-tabs'); if (v == null) return null; return v.trim() ? v.trim().split(/\s+/).map(function (x) { var p = x.split(':'); return { pos: Number(p[0]), art: p[1] || 'l', fuell: p[2] || '' }; }) : []; }
+  function hatTab(n) { return !!n && attr(n, 'data-lw-tabs') != null; }
+  R.tabsText = function (tabs) { return tabs.map(function (t) { return t.pos + ':' + t.art + ':' + t.fuell; }).join(' '); };
+  function tabTeile(a, n) {   // [{q, art:''|'ganz'|'rest', a0, e0}] in Reihenfolge
+    var l = []; (function geh(k) { kinder(k).forEach(function (x) { if (!x.tagName) return; var v = attr(x, 'data-lw-tabteil'); if (v != null && x.tagName === 'span') { var L = ort(x); l.push({ n: x, art: v, a0: L.startTag.endOffset, e0: L.endTag.startOffset }); } else geh(x); }); })(n);
+    return l;
+  }
+  R.tabsLies = function (a, q) {   // {tabs, segs:[html], stellen:[[a0,e0,versatz]] je Teil} oder null
+    var n = knoten(a, q); if (!n || !TAB_BLOCK[n.tagName]) return null;
+    var L = ort(n); if (!L || !L.startTag || !L.endTag) return null;
+    var tabs = tabsVon(n);
+    if (!tabs) return { tabs: [], segs: [a.src.slice(L.startTag.endOffset, L.endTag.startOffset)], stellen: [[L.startTag.endOffset, L.endTag.startOffset, 0, 0]], neu: true };
+    var segs = [], stellen = [];
+    tabTeile(a, n).forEach(function (t) {
+      var h = a.src.slice(t.a0, t.e0);
+      if (t.art === 'rest' && segs.length) { stellen.push([t.a0, t.e0, segs.length - 1, segs[segs.length - 1].length]); segs[segs.length - 1] += h; }
+      else { segs.push(h); stellen.push([t.a0, t.e0, segs.length - 1, 0]); }
     });
+    if (segs.length !== tabs.length + 1) return null;
+    return { tabs: tabs, segs: segs, stellen: stellen };
+  };
+  function cm(x) { return (Math.round(x * 100) / 100) + 'cm'; }
+  function tabZelle(inhalt) { return '<span data-lw-tabzelle="" style="display:flex;align-items:baseline;min-width:0">' + inhalt + '</span>'; }
+  function tabTeil(h, art) { return '<span data-lw-tabteil="' + (art || '') + '">' + h + '</span>'; }
+  function dezimalTeilung(h) { for (var i = 0; i < h.length; i++) { var c = h[i]; if (c === '<' || c === '&') return -1; if ((c === ',' || c === '.') && /\d/.test(h[i + 1] || '') && i > 0) return i; } return -1; }
+  function tabAnfang(h, art) {   // der Teil, der an einer Stelle beginnt (art des Tabs davor)
+    if (art === 'm') return '<span data-lw-tabanker="m" style="display:flex;width:0;justify-content:center;white-space:nowrap">' + tabTeil(h) + '</span>';
+    if (art === 'd') { var i = dezimalTeilung(h), g = i < 0 ? h : h.slice(0, i), r = i < 0 ? '' : h.slice(i);
+      return '<span data-lw-tabanker="d" style="display:flex;width:0;white-space:nowrap"><span data-lw-tabteil="ganz" style="display:flex;width:0;justify-content:flex-end">' + g + '</span>' + (r || i >= 0 ? tabTeil(r, 'rest') : '') + '</span>'; }
+    return tabTeil(h);
+  }
+  R.tabsInnen = function (tabs, segs) {
+    var out = '';
+    for (var c = 0; c <= tabs.length; c++) {
+      var z = '';
+      if (c === 0) z += tabTeil(segs[0]); else if (tabs[c - 1].art !== 'r') z += tabAnfang(segs[c], tabs[c - 1].art);
+      if (c < tabs.length) {
+        z += '<span data-lw-tabfuell="' + tabs[c].fuell + '" style="flex:1 1 auto;min-width:.5em;margin:0 .2em;border-bottom:' + TAB_FUELL[tabs[c].fuell] + '"></span>';
+        if (tabs[c].art === 'r') z += '<span data-lw-tabteil="" style="white-space:nowrap">' + segs[c + 1] + '</span>';
+      }
+      out += tabZelle(z);
+    }
+    return out;
+  };
+  function tabsPruefe(tabs) {
+    for (var i = 0; i < tabs.length; i++) { var t = tabs[i]; if (!(t.pos > 0 && t.pos < 100) || !TAB_ARTEN[t.art] || !(t.fuell in TAB_FUELL)) return fehl('wert'); if ((t.art === 'm' || t.art === 'd') && t.fuell) return fehl('fuellung'); if (i && !(t.pos > tabs[i - 1].pos)) return fehl('reihenfolge'); }
+    return null;
+  }
+  R.tabsSetze = function (a, q, tabs, segs) {   // schreibt Inhalt, data-lw-tabs und die Rasterstile; ohne Tabs = Teile hintereinander, Stile weg
+    var n = knoten(a, q), L = ort(n); var f = tabsPruefe(tabs); if (f) return f;
+    var war = hatTab(n), inhalt = tabs.length ? R.tabsInnen(tabs, segs) : segs.join('');
+    var src = a.src.slice(0, L.startTag.endOffset) + inhalt + a.src.slice(L.endTag.startOffset), b = Q().analysiere(src), st = attr(n, 'style') || '';
+    if (tabs.length) {
+      var spalten = tabs.map(function (t, i) { return cm(t.pos - (i ? tabs[i - 1].pos : 0)); }).join(' ') + ' minmax(0,1fr)';
+      st = Q().stilSetze(Q().stilSetze(Q().stilSetze(st, 'display', 'grid'), 'grid-template-columns', spalten), 'align-items', 'baseline');
+      src = Q().setzeAttribut(b, q, 'style', st); return Q().setzeAttribut(Q().analysiere(src), q, 'data-lw-tabs', R.tabsText(tabs));
+    }
+    if (!war) return src;
+    st = Q().stilSetze(Q().stilSetze(Q().stilSetze(st, 'display', null), 'grid-template-columns', null), 'align-items', null);
+    src = Q().setzeAttribut(b, q, 'style', st || null); return Q().setzeAttribut(Q().analysiere(src), q, 'data-lw-tabs', null);
+  };
+  R.tabAbsatz = function (a, q) { for (var n = knoten(a, q); n && n.tagName; n = n.parentNode) { if (TAB_BLOCK[n.tagName] && n.lwQ && (hatTab(n) || attr(n, 'data-lw-tabteil') == null && attr(n, 'data-lw-tabzelle') == null && attr(n, 'data-lw-tabanker') == null)) return n.lwQ; if (n.tagName === 'body') return 0; } return 0; };
+  R.tabStelleIm = function (a, m) {   // Schreibmarke -> {q (Absatz), k (Teil), rel (Stelle im Teil)} oder Fehler
+    var t = textliste(knoten(a, m.q) || {}, [])[m.i0]; if (!t) return fehl('keine');
+    var p = R.tabAbsatz(a, m.q); if (!p) return fehl('art');
+    var par = t.parentNode, P = knoten(a, p);
+    if (!(par === P && !hatTab(P)) && !(par && attr(par, 'data-lw-tabteil') != null)) return fehl('art');   // Schreibmarke direkt im Absatztext, nicht in <b> o. ä.
+    var s = Q().quellStelle(a, m.q, m.i0, m.o0); if (istFehler(s)) return s;
+    var l = R.tabsLies(a, p); if (!l) return fehl('art');
+    for (var i = 0; i < l.stellen.length; i++) { var x = l.stellen[i]; if (s >= x[0] && s <= x[1]) return { q: p, k: x[2], rel: x[3] + s - x[0], l: l }; }
+    return fehl('art');
+  };
+  R.tabEinfuegen = function (a, m, tab) {   // Tab an der Schreibmarke: Teil k wird geteilt, der neue Tab steht zwischen Tab k-1 und Tab k
+    var z = R.tabStelleIm(a, m); if (istFehler(z)) return z;
+    var tabs = z.l.tabs.slice(), segs = z.l.segs.slice(), h = segs[z.k];
+    segs.splice(z.k, 1, h.slice(0, z.rel), h.slice(z.rel)); tabs.splice(z.k, 0, { pos: Number(tab.pos), art: tab.art || 'l', fuell: tab.fuell || '' });
+    return R.tabsSetze(a, z.q, tabs, segs);
+  };
+  R.tabsAendern = function (a, q, tabs, weg) {   // gleiche Tabs mit neuen Werten; weg = Nummern (0-basiert) der zu entfernenden Tabs
+    var l = R.tabsLies(a, q); if (!l || !l.tabs.length) return fehl('art'); if (tabs.length !== l.tabs.length) return fehl('wert');
+    var t2 = [], s2 = [l.segs[0]];
+    tabs.forEach(function (t, i) { if ((weg || []).indexOf(i) >= 0) s2[s2.length - 1] += l.segs[i + 1]; else { t2.push({ pos: Number(t.pos), art: t.art, fuell: t.fuell || '' }); s2.push(l.segs[i + 1]); } });
+    return R.tabsSetze(a, q, t2, s2);
+  };
+  R.tabWeg = function (a, qs) {   // alle Tabs der Absätze entfernen: der Text steht wieder hintereinander
+    var src = a.src;
+    absteigend(a, qs).forEach(function (q) { var b = mitSrc(a, src), l = R.tabsLies(b, q); if (!l || !l.tabs.length) return; var r = R.tabsSetze(b, q, [], l.segs); if (!istFehler(r)) src = r; });
     return src;
   };
+  R.mitTab = function (a) { var l = []; a.el.forEach(function (n, i) { if (TAB_BLOCK[n.tagName] && hatTab(n)) l.push(i + 1); }); return l; };
+  R.tabVerschieben = function (a, q, wert, i) {   // Tab i (0-basiert, Vorgabe 0) an eine neue Stelle in cm
+    var l = R.tabsLies(a, q); if (!l || !l.tabs.length) return fehl('art'); i = i || 0; if (!l.tabs[i]) return fehl('art');
+    var c = Number(String(wert).replace(',', '.')); if (!(c > 0 && c < 100)) return fehl('zahl');
+    var tabs = l.tabs.map(function (t) { return { pos: t.pos, art: t.art, fuell: t.fuell }; }); tabs[i].pos = Math.round(c * 100) / 100;
+    return R.tabsSetze(a, q, tabs, l.segs);
+  };
+  R.tabStelle = function (a, q, i) { var l = R.tabsLies(a, q); return l && l.tabs.length ? l.tabs[i || 0].pos : null; };
+  R.tabstopp = function (a, m) { return R.tabEinfuegen(a, m, { pos: 12, art: 'r', fuell: '.' }); };   // alter Knopf: Füllpunkte bis 12 cm, Text rechtsbündig
   R.htmlAnStelle = function (a, m, html) {   // rohes HTML an der Schreibmarke (Anfang der Markierung) einsetzen
     var t = textliste(knoten(a, m.q) || {}, [])[m.i0]; if (!t) return fehl('keine');
     if (t.parentNode && /^(script|style|textarea|title)$/.test(t.parentNode.tagName)) return fehl('art');
@@ -785,24 +863,8 @@
     mehrzeilig: function (n) { return '<textarea data-feld="' + n + '" rows="4" style="width:100%"></textarea>'; }
   };
   R.STIL.wasserzeichen = '[data-lw-wasserzeichen]{position:relative}[data-lw-wasserzeichen]::after{content:attr(data-lw-wasserzeichen);position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:-35deg;font-size:72pt;font-weight:700;color:rgba(0,0,0,.08);white-space:nowrap;pointer-events:none}';
-  R.mitTab = function (a) { var l = []; a.el.forEach(function (n, i) { if (TAB_BLOCK[n.tagName] && hatTab(n)) l.push(i + 1); }); return l; };
   /* ---------- Gruppe B/C (nacht-band, Block 1): Tabstopp verschieben, Kopf-/Fusszeile, Fassungen für Ausgabe, Vorführung, Meta ---------- */
-  /* Tabstopp verschieben: der Text nach den Füllpunkten endet bei cm vom linken Rand des Absatzes (null = wieder am rechten Rand) */
-  R.tabVerschieben = function (a, q, cm) {
-    var n = knoten(a, q); if (!n || !hatTab(n)) return fehl('art');
-    var k = kinder(n).filter(function (x) { return x.tagName; }), t = -1;
-    k.forEach(function (x, i) { if (x.tagName === 'span' && attr(x, 'data-lw-tab') != null) t = i; });
-    var drei = k[t + 1]; if (!drei || drei.tagName !== 'span' || !drei.lwQ) return fehl('art');
-    if (cm === null) return Q().setzeAttribut(a, drei.lwQ, 'style', null);
-    cm = Number(String(cm).replace(',', '.')); if (!(cm > 0 && cm < 100)) return fehl('zahl');
-    return Q().setzeAttribut(a, drei.lwQ, 'style', 'margin-right:max(0px,calc(100% - ' + (Math.round(cm * 100) / 100) + 'cm))');
-  };
-  R.tabStelle = function (a, q) {   // cm des Tabstopps oder null (rechter Rand)
-    var n = knoten(a, q); if (!n || !hatTab(n)) return null;
-    var k = kinder(n).filter(function (x) { return x.tagName; }), t = -1;
-    k.forEach(function (x, i) { if (x.tagName === 'span' && attr(x, 'data-lw-tab') != null) t = i; });
-    var m = /calc\(100% - ([\d.]+)cm\)/.exec((k[t + 1] && attr(k[t + 1], 'style')) || ''); return m ? Number(m[1]) : null;
-  };
+  /* Tabstopp verschieben: R.tabVerschieben (Block 15, feste Stellen) */
 
   /* Kopf- und Fusszeile für Seiten section/div/article.page: je Seite ein Element am Seitenende, Stilblock mit den Einstellungen.
      einst = { kopf: { alle: [links, mitte, rechts], erste: null|[…], gerade: null|[…] }, fuss: {…}, format: '1'|'i'|'I'|'a'|'A', abstand: mm, relativ: bool }
@@ -1857,7 +1919,6 @@
   def('ebene.neu', wahlGrund, function () { return ui.eingabe('Neue Ebene', 'Name der Ebene (gilt für das gewählte Element)', 'Ebene ' + (R.ebenenNamen(O().analyse()).length + 1), 'Anlegen').then(function (v) { if (!v || !v.trim()) return false; return mitObjekten('Neue Ebene', function (a, qs) { return R.attrs(a, qs, R.MARKER.ebene, v.trim()); }); }); });
   def('ebene.auswahl-hierher', function () { var h = hatEbenen(); return h === true ? wahlGrund() : h; }, function () { return ebeneWaehlen('Auswahl auf Ebene', function (n) { mitObjekten('Auf Ebene ' + n, function (a, qs) { return R.attrs(a, qs, R.MARKER.ebene, n); }); }); });
   def('ebene.umbenennen', hatEbenen, function () { return ebeneWaehlen('Ebene umbenennen', function (n) { ui.eingabe('Ebene umbenennen', 'Neuer Name', n, 'Umbenennen').then(function (v) { if (v && v.trim() && v.trim() !== n) ebeneAlle('Ebene umbenennen', n, function (a, qs) { return R.attrs(a, qs, R.MARKER.ebene, v.trim()); }); }); }); });
-  def('ebene.loeschen', hatEbenen, function () { return ebeneWaehlen('Ebene auflösen (Inhalt bleibt)', function (n) { ebeneAlle('Ebene auflösen', n, function (a, qs) { return R.attrs(a, qs, R.MARKER.ebene, null); }); }); });
   def('ebene.hoch', hatEbenen, function () { return ebeneWaehlen('Ebene nach vorn', function (n) { ebeneAlle('Ebene nach vorn', n, function (a, qs) { return R.ebene(a, qs, 'vor'); }); }); });
   def('ebene.runter', hatEbenen, function () { return ebeneWaehlen('Ebene nach hinten', function (n) { ebeneAlle('Ebene nach hinten', n, function (a, qs) { return R.ebene(a, qs, 'zurueck'); }); }); });
   def('ebene.sperren', hatEbenen, function () { return ebeneWaehlen('Ebene sperren/entsperren', function (n) { ebeneAlle('Ebene sperren', n, function (a, qs) { var alle = qs.every(function (q) { return R.attr(a, q, R.MARKER.gesperrt) != null; }); return R.attrs(a, qs, R.MARKER.gesperrt, alle ? null : ''); }); }); });
@@ -1885,10 +1946,6 @@
   def('uebergang.dauer', seiteGrund, function () { return ui.eingabe('Übergang', 'Dauer in Sekunden', '0.5', 'Setzen').then(function (v) { if (!v) return false; if (!/^\d+(\.\d+)?$/.test(v.trim())) { toast('Bitte eine Zahl wie 0.5 angeben.'); return false; } return seiteMarker('Übergang: Dauer', 'data-lw-uebergang-dauer', v.trim() + 's'); }); });
   def('uebergang.auto-an', seiteGrund, function () { return ui.eingabe('Übergang', 'Automatisch weiter nach Sekunden (leer = aus)', '', 'Setzen').then(function (v) { if (v === null || v === undefined) return false; v = String(v).trim(); if (v && !/^\d+(\.\d+)?$/.test(v)) { toast('Bitte eine Zahl angeben.'); return false; } return seiteMarker('Übergang: automatisch', 'data-lw-uebergang-auto', v ? v + 's' : null); }); });
   def('uebergang.alle', seiteGrund, function () { var a = O().analyse(), p = R.seiteVon(a, O().wahl().q), w = R.attr(a, p, 'data-lw-uebergang'); return schreibe('Übergang für alle Seiten', R.attrs(a, R.seiten(a), 'data-lw-uebergang', w)); });
-  def('tabs.setzen', zielGrund, function () { return stelle().then(function (z) { return z.fehler ? schreibe('Tabstopp', z) : schreibe('Tabstopp mit Füllpunkten', R.tabstopp(z.a, z.m), { ansicht: 'struktur' }); }); });
-  def('tabs.loeschen', zielGrund, function () { return bloecke(['p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'td', 'th', 'div', 'dt', 'dd']).then(function (z) { if (z.fehler) return schreibe('Tabstopp löschen', z); var qs = z.qs.filter(function (q) { return R.mitTab(z.a).indexOf(q) >= 0; }); return qs.length ? schreibe('Tabstopp löschen', R.tabWeg(z.a, qs)) : (toast('Hier ist kein Tabstopp.'), false); }); });
-  def('tabs.alle-loeschen', function () { return R.mitTab(O().analyse()).length ? true : 'Keine Tabstopps (data-lw-tab) in der Datei.'; }, function () { var a = O().analyse(); return schreibe('Alle Tabstopps löschen', R.tabWeg(a, R.mitTab(a))); });
-  def('tabs.dialog', function () { return true; }, function () { menuBei(document.activeElement, [{ text: 'Tabstopp mit Füllpunkten an der Schreibmarke', aktion: function () { B.fuehre('tabs.setzen'); } }, { text: 'Tabstopp im Absatz löschen', aktion: function () { B.fuehre('tabs.loeschen'); } }, { text: 'Alle Tabstopps löschen', aktion: function () { B.fuehre('tabs.alle-loeschen'); } }], 'Tabstopps'); return true; });
   def('umfluss.keiner', wahlGrund, function () { return mitObjekten('Kein Umfluss', function (a, qs) { return R.stile(a, qs, { 'float': null, clear: null }); }); });
   def('umfluss.rechteck', wahlGrund, function (arg) { var r = arg === 'rechts' ? 'right' : 'left'; return mitObjekten('Umfluss Rechteck', function (a, qs) { return R.stile(a, qs, { 'float': r, margin: r === 'left' ? '0 1em .5em 0' : '0 0 .5em 1em' }); }); },
     { menu: function () { return [['links', 'Links, Text fliesst rechts'], ['rechts', 'Rechts, Text fliesst links']].map(function (x) { return { text: x[1], aktion: function () { B.fuehre('umfluss.rechteck', x[0]); } }; }); } });
@@ -1951,19 +2008,6 @@
   TEXTE.kinderRegeln = 'Die CSS der Datei zählt die Kinder der Seiten von vorn und von hinten (z. B. :first-child und :last-child). Ein neues Element in jeder Seite würde diese Regeln verschieben.';
   TEXTE.lage = 'Die Seiten sind nicht positioniert, die Datei hat aber absolut gesetzte Elemente. Kopf-/Fusszeile würde sie verschieben; darum hier nicht.';
   function heute() { var d = new Date(); return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear(); }
-
-  /* ---------- Tabstopp verschieben ---------- */
-  def('tabs.verschieben', zielGrund, function () {
-    return bloecke(['p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'td', 'th', 'div', 'dt', 'dd']).then(function (z) {
-      if (z.fehler) return schreibe('Tabstopp verschieben', z);
-      var q = z.qs.filter(function (x) { return R.mitTab(z.a).indexOf(x) >= 0; })[0]; if (!q) { toast('Hier ist kein Tabstopp. Zuerst «Tabstopp mit Füllpunkten» setzen.'); return false; }
-      var jetzt = R.tabStelle(z.a, q);
-      return ui.eingabe('Tabstopp verschieben', 'Stelle in cm vom linken Rand (0 = wieder am rechten Rand)', jetzt == null ? '12' : String(jetzt).replace('.', ','), 'Verschieben').then(function (v) {
-        if (v === null || v === undefined) return false; v = String(v).trim();
-        var a = O().analyse(); return schreibe('Tabstopp verschieben', R.tabVerschieben(a, q, v === '0' ? null : v), { ansicht: 'struktur' });
-      });
-    });
-  });
 
   /* ---------- Kopf- und Fusszeile ---------- */
   function kfStand() { var a = O().analyse(); return R.kopffussLies(a) || { kopf: { alle: ['', '', ''], erste: null, gerade: null }, fuss: { alle: ['', '', '{seite}'], erste: null, gerade: null }, format: '1', abstand: 8, erste: false, gerade: false, neu: true }; }
@@ -3277,6 +3321,63 @@
   /* schwebe.laser: Laserpunkt über dem ganzen Bildschirm hängt nicht am Dokument; die Funktion des Werkzeugs (78) gilt unverändert (nur in der App) */
   def('schwebe.laser', function () { var b = LW.befehle && LW.befehle['schwebe.laser']; if (!b) return 'Laserpunkt (78) fehlt in dieser Fassung.'; var g = typeof b.aktiv === 'function' ? b.aktiv() : true; return g === undefined ? true : g; }, function (arg) { return LW.befehle['schwebe.laser'].ausfuehren(arg); });
 
+  /* ---------- Tabstopps an festen Stellen (Block 15): setzen (Dialog), bearbeiten/löschen (Dialog), verschieben; Lineal in Block 16 ---------- */
+  var TAB_ART_W = [['l', 'Links'], ['r', 'Rechts'], ['m', 'Zentriert'], ['d', 'Dezimal (Komma)']], TAB_FUELL_W = [['', 'Keine'], ['.', 'Punkte ……'], ['-', 'Striche ----'], ['_', 'Linie ____']];
+  TEXTE.reihenfolge = 'Die Tabstopps eines Absatzes stehen von links nach rechts: die Stelle muss zwischen dem Tab davor und dem Tab danach liegen.';
+  TEXTE.fuellung = 'Füllzeichen gibt es hier nur bei linken und rechten Tabs (bei zentriert und dezimal liefen sie unter den Text).';
+  function tabZahl(v) { return Number(String(v == null ? '' : v).trim().replace(',', '.')); }
+  def('tabs.setzen', zielGrund, function (arg) {
+    return stelle().then(function (z) {
+      if (z.fehler) return schreibe('Tabstopp', z);
+      var o = R.tabStelleIm(z.a, z.m); if (R.istFehler(o)) return schreibe('Tabstopp', o);
+      var davor = o.k ? o.l.tabs[o.k - 1].pos : 0, danach = o.l.tabs[o.k] ? o.l.tabs[o.k].pos : null;
+      var go = function (t) { var a = O().analyse(), m2 = R.tabStelleIm(a, z.m); return schreibe('Tabstopp setzen', R.istFehler(m2) ? m2 : R.tabEinfuegen(a, z.m, t), { ansicht: 'struktur' }); };
+      if (arg && typeof arg === 'object' && arg.pos) return go(arg);
+      var vor = danach ? Math.round((davor + danach) / 2 * 10) / 10 : Math.round((davor + 4) * 10) / 10;
+      return B.formular('Tabstopp an der Schreibmarke', [{ name: 'pos', label: 'Stelle in cm vom linken Rand des Absatzes' + (davor || danach ? ' (zwischen ' + davor + ' und ' + (danach || '…') + ')' : ''), wert: String(vor).replace('.', ',') },
+        { name: 'art', label: 'Ausrichtung', art: 'wahl', optionen: TAB_ART_W, wert: 'l' }, { name: 'fuell', label: 'Füllzeichen', art: 'wahl', optionen: TAB_FUELL_W, wert: '' }], 'Setzen').then(function (r) {
+        if (!r) return false; var p = tabZahl(r.pos); if (!(p > 0 && p < 100)) { toast('Bitte eine Stelle in cm angeben (z. B. 8 oder 12,5).'); return false; }
+        return go({ pos: Math.round(p * 100) / 100, art: r.art, fuell: r.fuell });
+      });
+    });
+  });
+  function tabQ() { return bloecke(['p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'td', 'th', 'div', 'dt', 'dd']).then(function (z) {
+    if (z.fehler) return z; var mit = R.mitTab(z.a), qs = z.qs.map(function (q) { return R.tabAbsatz(z.a, q) || q; }).filter(function (q) { return mit.indexOf(q) >= 0; });
+    if (!qs.length && z.m) { var o = R.tabStelleIm(z.a, z.m); if (!R.istFehler(o) && mit.indexOf(o.q) >= 0) qs = [o.q]; }
+    return { a: z.a, qs: qs, m: z.m }; }); }
+  def('tabs.loeschen', zielGrund, function () { return tabQ().then(function (z) { if (z.fehler) return schreibe('Tabstopps löschen', z); return z.qs.length ? schreibe('Tabstopps im Absatz löschen', R.tabWeg(z.a, z.qs)) : (toast('Hier ist kein Tabstopp.'), false); }); });
+  def('tabs.alle-loeschen', function () { return R.mitTab(O().analyse()).length ? true : 'Keine Tabstopps (data-lw-tabs) in der Datei.'; }, function () { var a = O().analyse(); return schreibe('Alle Tabstopps löschen', R.tabWeg(a, R.mitTab(a))); });
+  B.tabsBearbeiten = function (q) {   // Dialog: alle Tabs des Absatzes (Stelle, Ausrichtung, Füllzeichen, entfernen); 1 Schritt
+    var l = R.tabsLies(O().analyse(), q), f = [];
+    l.tabs.forEach(function (t, i) { var n = i + 1; f.push({ name: 'pos' + i, label: 'Tab ' + n + ': Stelle (cm)', wert: String(t.pos).replace('.', ',') }, { name: 'art' + i, label: 'Tab ' + n + ': Ausrichtung', art: 'wahl', optionen: TAB_ART_W, wert: t.art }, { name: 'fuell' + i, label: 'Tab ' + n + ': Füllzeichen', art: 'wahl', optionen: TAB_FUELL_W, wert: t.fuell }, { name: 'weg' + i, label: 'Tab ' + n + ' entfernen', art: 'check', wert: false }); });
+    return B.formular('Tabstopps des Absatzes', f, 'Übernehmen').then(function (r) {
+      if (!r) return false; var tabs = [], weg = [];
+      for (var i = 0; i < l.tabs.length; i++) { var p = tabZahl(r['pos' + i]); if (!(p > 0 && p < 100)) { toast('Bitte jede Stelle in cm angeben.'); return false; } tabs.push({ pos: Math.round(p * 100) / 100, art: r['art' + i], fuell: r['fuell' + i] }); if (r['weg' + i]) weg.push(i); }
+      var keep = tabs.filter(function (t, i) { return weg.indexOf(i) < 0; });
+      for (var j = 1; j < keep.length; j++) if (!(keep[j].pos > keep[j - 1].pos)) { toast(TEXTE.reihenfolge); return false; }
+      return schreibe('Tabstopps bearbeiten', R.tabsAendern(O().analyse(), q, tabs, weg), { ansicht: 'struktur' });
+    });
+  };
+  def('tabs.dialog', zielGrund, function () { return tabQ().then(function (z) { if (z.fehler) return schreibe('Tabstopps', z); if (z.qs.length) return B.tabsBearbeiten(z.qs[0]); return B.fuehre('tabs.setzen'); }); });
+  def('tabs.verschieben', zielGrund, function (arg) {
+    return tabQ().then(function (z) {
+      if (z.fehler) return schreibe('Tabstopp verschieben', z);
+      var q = z.qs[0]; if (!q) { toast('Hier ist kein Tabstopp. Zuerst «Tabstopp» setzen.'); return false; }
+      var i = 0; if (z.m) { var o = R.tabStelleIm(z.a, z.m); if (!R.istFehler(o) && o.q === q && o.k) i = o.k - 1; }
+      if (arg && typeof arg === 'object' && arg.cm != null) return schreibe('Tabstopp verschieben', R.tabVerschieben(O().analyse(), q, arg.cm, arg.i != null ? arg.i : i), { ansicht: 'struktur' });
+      return ui.eingabe('Tabstopp verschieben', 'Neue Stelle von Tab ' + (i + 1) + ' in cm vom linken Rand', String(R.tabStelle(z.a, q, i)).replace('.', ','), 'Verschieben').then(function (v) {
+        if (v === null || v === undefined) return false;
+        return schreibe('Tabstopp verschieben', R.tabVerschieben(O().analyse(), q, v, i), { ansicht: 'struktur' });
+      });
+    });
+  });
+  /* Ebene löschen: mit Inhalt (Davids Entscheid «Inhalt mitlöschen», wie InDesign); 1 Schritt */
+  def('ebene.loeschen', hatEbenen, function (arg) {
+    var go = function (n) { var a = O().analyse(), qs = R.inEbene(a, n); B.mehr = []; return schreibe('Ebene «' + n + '» löschen', R.loeschen(a, qs), { umbruch: true, ansicht: 'struktur' }); };
+    if (typeof arg === 'string') return go(arg);
+    return ebeneWaehlen('Ebene löschen (mit Inhalt)', function (n) { var k = R.inEbene(O().analyse(), n).length; ui.frage('Ebene löschen', 'Die Ebene «' + n + '» und ihr Inhalt (' + k + (k === 1 ? ' Element' : ' Elemente') + ') werden gelöscht. Rückgängig holt alles zurück.', 'Löschen', 'gefahr').then(function (ja) { if (ja) go(n); }); });
+  });
+
   /* ---------- Gründe für alles, was (noch) nicht gebaut ist ---------- */
   var NUR_WERKZEUG = 'Gilt nur für Dokumente im Werkzeug. Im Original-Modus gibt es dafür kein Gegenstück in der HTML.';
   var NUR_ANSICHT = 'Nur Ansicht im Werkzeug-Modell; die Vorschau des Originals zeigt die Datei, wie der Browser sie druckt.';
@@ -3299,7 +3400,6 @@
     'serie.zeigen': 'Seriendruck gibt es für HTML nicht (nicht übertragbar).',     
     'vorlagenpaket.zeigen': NUR_WERKZEUG, 'blattdesign.zeigen': NUR_WERKZEUG, 'design.zeigen': 'Designs: gelten für Werkzeug-Dokumente; im Original die Stilregeln rechts (35j).', 'design.anwenden': 'Designs: gelten für Werkzeug-Dokumente.',
     'seite.doppelseiten': 'Im Original nicht übertragbar: Die HTML hat einzelne Seiten; Chrome druckt keine Doppelseiten (Druckbogen). Für Druckbogen das PDF in einem Programm mit Broschürendruck drucken (z. B. Acrobat Reader: Drucken > Broschüre).',
-    'tabs.dialog': 'Tabstopps: noch nicht gebaut (Davids Ja: Annäherung mit Füllpunkten folgt).',
     'verweise.zeigen': 'Verweise: «Verweis» setzt Links auf Sprungziele; eine Liste ist noch nicht gebaut.', 'spruenge.zeigen': 'Sprünge: noch nicht gebaut.', 'verzeichnis.kuerzel': 'Verzeichnis-Kürzel: noch nicht gebaut.',        'sprache.pruefsprache': 'Prüfsprache: noch nicht gebaut (lang-Attribut).',
     'schutz.zeigen': 'Schutz: «Sperren» im Reiter Element setzt data-lw-gesperrt; ein Dialog ist noch nicht gebaut.', 'fassung.zeigen': 'Fassung: «Fassung» im Reiter Element setzt data-lw-fassung; die Umschaltung ist noch nicht gebaut.',
     'notizen.zeigen': 'Notizen: «Notiz» im Reiter Element setzt data-lw-notiz; die Ansicht ist noch nicht gebaut.', 'aufnahme.zeigen': 'Aufnahme: nur Ansicht; noch nicht gebaut.',
