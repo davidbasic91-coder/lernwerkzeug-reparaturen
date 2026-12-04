@@ -491,6 +491,7 @@
         sende({ art: 'taste', taste: k, shift: !!e.shiftKey });
         return;
       }
+      if (mod && !e.altKey && !e.shiftKey && (e.key === '8' || e.code === 'Digit8')) { e.preventDefault(); e.stopPropagation(); if (bearb) flush(); sende({ art: 'taste', taste: '8', shift: false }); return; }   // nacht-band (g): ⌘8 / Strg+8 Absatzmarken ein/aus aus dem Rahmen
       if (e.key === 'F6' && !mod && !e.altKey) { e.preventDefault(); e.stopPropagation(); if (bearb) flush(); sende({ art: 'taste', taste: 'f6', shift: !!e.shiftKey }); return; }   // nacht-band: Bereichssprung ans Werkzeug
       if (!bearb && !warte && ziehAn && gewaehlt && !mod && !inFeld(e.target) && /^Arrow(Left|Right|Up|Down)$/.test(e.key) && D.documentElement.contains(gewaehlt)) {   // nacht-band: Pfeiltasten im Modus «Frei verschieben» (Umschalt 10 px, Alt: Grösse)
         e.preventDefault(); e.stopPropagation();
@@ -813,7 +814,7 @@
   /* ---------- Prüfen jeder Botschaft (K3) ---------- */
   var LAGEN = { static: 1, relative: 1, absolute: 1, fixed: 1, sticky: 1 };
   function eigen(t, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(t, k); }   // A6/A7: nur eigene Schlüssel (kein constructor, toString, __proto__)
-  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1, b: 1, i: 1, u: 1, k: 1, f6: 1 };   // b, i, u, k, f6: nacht-band
+  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1, b: 1, i: 1, u: 1, k: 1, f6: 1, '8': 1 };   // b, i, u, k, f6: nacht-band
   var MAX_TEXT = 200000, MAX_KNOTEN = 20000, MAX_SUMME = 2000000;
   function ganz(x, lo, hi) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi; }
   function zahl(x) { return typeof x === 'number' && isFinite(x); }

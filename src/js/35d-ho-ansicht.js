@@ -550,7 +550,7 @@
     else if (m.taste === 'y' || (m.taste === 'z' && m.shift)) O.wiederholen();
     else if (m.taste === 's') ui.frage('Speichern?', 'Die Ansicht hat «Speichern» gemeldet. Soll das Werkzeug jetzt speichern?', 'Speichern').then(function (ja) { if (ja) O.speichern(); });
     else if (m.taste === 'p') hinweis('drucke', 'Drucken geht in der Ansicht nicht. Lade das HTML herunter und drucke es im Browser.');
-    else if (/^([biuk]|f6)$/.test(m.taste) && LW.hoBand && LW.hoBand.taste) LW.hoBand.taste(m.taste, m.shift);   // nacht-band: ⌘B/I/U/K aus der Ansicht ans Band (35o)
+    else if (/^([biuk8]|f6)$/.test(m.taste) && LW.hoBand && LW.hoBand.taste) LW.hoBand.taste(m.taste, m.shift);   // nacht-band: ⌘B/I/U/K aus der Ansicht ans Band (35o)
   }
   /* nacht-band: aktuelle Textauswahl im Rahmen erfragen (35c antwortet mit «auswahl», nach einem offenen Text-Schritt) -> Promise<auswahl|null> */
   O.holeAuswahl = function () {

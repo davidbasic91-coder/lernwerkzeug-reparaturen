@@ -3630,7 +3630,7 @@
   }
   function zeichne(mitReiter) { try { if (LW.bandO && LW.bandO.neuZeichnen) LW.bandO.neuZeichnen(mitReiter); else if (LW.bandO && LW.bandO.aktualisiere) LW.bandO.aktualisiere(); } catch (e) { console.error('LW hoBand zeichnen', e); } }
   function auf() { try { if (LW.bandO && LW.bandO.aktualisiere) LW.bandO.aktualisiere(); } catch (e) { /* weiter */ } }
-  B.taste = function (k, shift) { if (k === 'f6') { if (B.an()) B.fuehre('taste:f6', { zurueck: !!shift }); return; } var id = { b: 'text.fett', i: 'text.kursiv', u: 'text.unterstrichen', k: 'link.einfuegen' }[k]; if (id && B.an()) B.fuehre(id); };
+  B.taste = function (k, shift) { if (k === 'f6') { if (B.an()) B.fuehre('taste:f6', { zurueck: !!shift }); return; } var id = { b: 'text.fett', i: 'text.kursiv', u: 'text.unterstrichen', k: 'link.einfuegen', '8': 'ansicht.absatzmarken' }[k]; if (id && B.an()) B.fuehre(id); };
 
   LW.an('ho-offen', function (d) { leiteUm(); element(); if (!begruendetAn && window.MutationObserver) { var bd = document.getElementById('lw-band'); if (bd) { begruendetAn = true; var plan = 0; new MutationObserver(function () { if (plan) return; plan = setTimeout(function () { plan = 0; teileBegruenden(); }, 0); }).observe(bd, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-disabled'] }); } } B.sel = null; B.mehr = []; B.zieh = false; B.pinsel = null; bandRein(d && d.huelle); });
   LW.an('ho-zu', function () { B.sel = null; B.mehr = []; B.zieh = false; B.pinsel = null; bandRaus(); });
