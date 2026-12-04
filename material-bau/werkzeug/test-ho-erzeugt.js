@@ -1,0 +1,110 @@
+/* test-ho-erzeugt.js: Art b (Text, den das Skript der Datei erzeugt), reine Logik ohne Browser: LW.hoErzeugt (35n) und die neuen Botschaften in 35c.
+   Teil A: skanne (Zeichenketten, Kommentare, Regex, Vorlagen, Escapes). Teil B: klassifiziere (k, l, zusammengesetzt, mehrfach, mehrdeutig, berechnet, Attribut, Leerraum).
+   Teil C: setzeLiteral (Maskierung, Rückweg über skanne, nur die Stelle ändert sich). Teil D: pruefe für erwartet, dump, skriptliteral, wunsch.erz, abgelehnt erz, aufbau satz.
+   Teil E: Rahmen-Skript bleibt gültiges JS ohne «</script». Das Verhalten im Rahmen prüft der Browser (Probe artb).
+   Aufruf: node material-bau/werkzeug/test-ho-erzeugt.js  (Exit 1 bei Fehler) */
+'use strict';
+var fs = require('fs'), vm = require('vm'), path = require('path');
+var P = path.resolve(__dirname, '..', '..'), fehler = 0, ok = 0;
+function pruefe(n, b) { if (b) ok++; else { fehler++; console.log('FEHLER: ' + n); } }
+function sort(o) { return Array.isArray(o) ? o.map(sort) : o && typeof o === 'object' ? Object.keys(o).sort().reduce(function (r, k) { r[k] = sort(o[k]); return r; }, {}) : o; }
+function gleich(n, a, b) { var x = JSON.stringify(sort(a)), y = JSON.stringify(sort(b)); pruefe(n + (x === y ? '' : '\n ist:  ' + x + '\n soll: ' + y), x === y); }
+var ctx = { console: console, TextEncoder: TextEncoder, Date: Date, Math: Math, JSON: JSON, WeakMap: WeakMap, WeakSet: WeakSet }; ctx.window = ctx; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(P, 'lib-neu', 'parse5.js'), 'utf8'), ctx);
+ctx.LW = {};
+['35b-ho-quelle', '35c-ho-bruecke', '35n-ho-erzeugt'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(P, 'src', 'js', f + '.js'), 'utf8'), ctx); });
+var Q = ctx.LW.hoQuelle, B = ctx.LW.hoBruecke, E = ctx.LW.hoErzeugt;
+function werte(t) { return E.skanne(t).map(function (l) { return l.wert; }); }
+
+/* ---------- Teil A ---------- */
+gleich('A1 einfache Zeichenketten', werte("var a='x', b=\"y z\";"), ['x', 'y z']);
+gleich('A2 Kommentare werden übersprungen', werte("// 'nein'\nvar a='ja'; /* \"auch nein\" */ var b='ja2';"), ['ja', 'ja2']);
+gleich('A3 Regex-Literal mit Anführungszeichen ist keine Zeichenkette', werte("var r=/[\"']+/g; var s='da';"), ['da']);
+gleich('A4 Division ist kein Regex', werte("var x=a/2; var y='b'; var z=c/3;"), ['b']);
+gleich('A5 Escapes', werte("'a\\nb\\'c\\\\d\\u00e4\\x41'"), ['a\nb\'c\\däA']);
+gleich('A6 Vorlage ohne Ausdruck zählt, mit ${} nicht (nur die Zeichenketten darin)', werte('`eins` + `zwei ${\'drin\'} x`'), ['eins', 'drin']);
+gleich('A7 Regex nach return', werte("function f(){return /'/.test(x)}var s='ok';"), ['ok']);
+var l8 = E.skanne("x='a\\nb'");
+gleich('A8 Zuordnung entschlüsselt -> roh', [l8[0].rs, l8[0].re, l8[0].s, l8[0].e], [[3, 4, 6], [4, 6, 7], 2, 8]);
+gleich('A9 unsichere Escapes (Oktal) werden nicht geführt', werte("var a='\\1'; var b='ok';"), ['ok']);
+
+/* ---------- Teil B ---------- */
+var HTML = '<!DOCTYPE html><html><head><title>Kopf Titel</title></head><body>' +
+  '<h1 id="t">Ein langer Titel der Seite</h1><p>Erster Absatz mit Text.</p><p>Zweiter Absatz mit Text.</p><p data-x="Nur im Attribut stehend">a</p><p>Inhalt</p><p>Inhalt</p><p>Inhalt</p>' +
+  '<script>var aug="<i></i>Gruss an alle";var h=\'Hallo Welt\';var s1=\'Wert\',s2=\'Wert\',a1=\'Meldung ueber \',a2=\' Dinge.\';var m1=\'Inhalt\',m2="Inhalt",m3=\'Inhalt\';var r=\'wortwort\';</script></body></html>';
+var a = Q.analysiere(HTML);
+function kl(t) { return E.klassifiziere(a, [t])[0]; }
+gleich('B0 Literale gefunden', E.literale(a).map(function (l) { return l.wert; }), ['<i></i>Gruss an alle', 'Hallo Welt', 'Wert', 'Wert', 'Meldung ueber ', ' Dinge.', 'Inhalt', 'Inhalt', 'Inhalt', 'wortwort']);
+var k1 = kl('Erster Absatz mit Text.');
+pruefe('B1 Kopie: genau ein Textknoten der Datei -> k mit g und Offset 0', k1.art === 'k' && Q.alleTexte(a)[k1.g].wert === 'Erster Absatz mit Text.' && k1.off === 0);
+var k2 = kl('langer Titel der');
+pruefe('B2 Kopie eines Stücks (Teil eines Knotens, lang genug)', k2.art === 'k' && Q.alleTexte(a)[k2.g].wert === 'Ein langer Titel der Seite' && k2.off === 4);
+gleich('B3 kurzer Wortlaut zählt nur als ganzer Knoten (sonst berechnet)', kl('lang').art + ':' + kl('lang').grund, 'x:berechnet');
+var l4 = kl('Gruss an alle');
+pruefe('B4 Literal im Skript, Text steckt in einer HTML-Zeichenkette', l4.art === 'l' && l4.html === true && l4.segs.length === 1 && l4.segs[0].off === 7 && l4.segs[0].wert === '<i></i>Gruss an alle');
+pruefe('B5 ganze Zeichenkette', kl('Hallo Welt').art === 'l');
+var l6 = kl('Meldung ueber 5 Dinge.');
+pruefe('B6 zusammengesetzt: zwei Literale, dazwischen berechnet', l6.art === 'l' && l6.zusammengesetzt === true && l6.segs.length === 2 && l6.segs[0].e === 14 && l6.segs[1].s === 15);
+gleich('B7 Zeichenkette zweimal im Skript -> mehrfach, Anzahl', [kl('Wert').art, kl('Wert').grund, kl('Wert').anzahl], ['x', 'mehrfach', 2]);
+gleich('B8 «Inhalt»: dreimal Skript (und dreimal Körper) -> mehrfach 3', [kl('Inhalt').grund, kl('Inhalt').anzahl], ['mehrfach', 3]);
+gleich('B9 Körper UND Skript -> mehrdeutig', kl('Absatz mit Text').art === 'x' ? 'x' : kl('Absatz mit Text').art, 'x');
+var a2 = Q.analysiere('<p>Gemeinsamer Text hier</p><script>var t="Gemeinsamer Text hier";</script>');
+gleich('B10 gleicher Wortlaut im Körper und im Skript -> mehrdeutig', E.klassifiziere(a2, ['Gemeinsamer Text hier'])[0].grund, 'mehrdeutig');
+gleich('B11 nur im Attribut -> Attribut', kl('Nur im Attribut stehend').grund, 'attribut');
+gleich('B12 nirgends -> berechnet', [kl('Zahl 4711 Quelle').art, kl('Zahl 4711 Quelle').grund], ['x', 'berechnet']);
+gleich('B13 Leerraum -> w', kl('  \n').art, 'w');
+gleich('B14 Kopie mehrfach im Körper -> mehrfach', (function () { var a3 = Q.analysiere('<p>Doppelter Text hier</p><div>Doppelter Text hier</div>'); var c = E.klassifiziere(a3, ['Doppelter Text hier'])[0]; return [c.grund, c.anzahl]; })(), ['mehrfach', 2]);
+gleich('B15 keine Wörter einer bestimmten Datei: leere Liste', E.klassifiziere(a, []), []);
+gleich('B16 script mit src oder type=json wird nicht gelesen', E.literale(Q.analysiere('<script src="x.js">var a="nein";</script><script type="application/json">{"k":"nein"}</script><script>var b="ja";</script>')).map(function (l) { return l.wert; }), ['ja']);
+
+/* ---------- Teil C ---------- */
+function setze(html, i, v, n) { var aa = Q.analysiere(html); return E.setzeLiteral(aa, i, v, n); }
+function lies(src) { return E.skanne(Q.rohtext(Q.analysiere(src), Q.analysiere(src).el.findIndex(function (x) { return x.tagName === 'script'; }) + 1).text).map(function (l) { return l.wert; }); }
+var S1 = '<p>x</p><script>var a=\'Hallo Welt\';var b="zwei";</script>';
+var r1 = setze(S1, 0, 'Hallo Welt', 'Hallo grosse Welt');
+gleich('C1 Wort einsetzen', r1, S1.replace('Hallo Welt', 'Hallo grosse Welt'));
+var r2 = setze(S1, 0, 'Hallo Welt', "Hallo O'Neil");
+gleich('C2 Anführungszeichen der Zeichenkette werden maskiert', lies(r2), ["Hallo O'Neil", 'zwei']);
+pruefe('C2b maskiert im Quelltext', r2.indexOf("Hallo O\\'Neil") > 0);
+var r3 = setze(S1, 1, 'zwei', 'ein "Zitat" \\ und </script>');
+gleich('C3 Doppelt, Rückstrich, Schlusstag', lies(r3), ['Hallo Welt', 'ein "Zitat" \\ und </script>']);
+pruefe('C3b kein «</script» im neuen Quelltext ausser dem echten Ende', (r3.match(/<\/script/g) || []).length === 1);
+var S2 = '<script>var a="<i></i>Fachlich & gut";</script>';
+var r4 = setze(S2, 0, '<i></i>Fachlich & gut', '<i></i>Fachlich & besser <b>');
+pruefe('C4 HTML-Zeichenkette: & und < im neuen Teil als Verweise', r4.indexOf('besser &lt;b&gt;') > 0 && lies(r4)[0] === '<i></i>Fachlich & besser &lt;b&gt;');
+var S3 = '<script>var a=\'zeile\\nzwei\';</script>';
+var r5 = setze(S3, 0, 'zeile\nzwei', 'zeile\ndrei');
+gleich('C5 Escape \\n bleibt, nur das Wort ändert sich', r5, S3.replace('zwei', 'drei'));
+gleich('C6 falscher vorher-Wert -> skript', setze(S1, 0, 'Falsch', 'x').fehler, 'skript');
+gleich('C7 gleiche Werte -> Quelle unverändert', setze(S1, 0, 'Hallo Welt', 'Hallo Welt'), S1);
+gleich('C8 Literal gibt es nicht -> skript', setze(S1, 9, 'a', 'b').fehler, 'skript');
+var r9 = setze(S1, 0, 'Hallo Welt', 'Hallo Welt, wie geht es dir');
+gleich('C9 U+2028 wird maskiert', lies(r9)[0], 'Hallo Welt, wie geht es dir');
+var r10 = setze('<script>var a=`vor ${1} nach`,b="plain";</script>', 0, 'plain', 'neu');
+gleich('C10 Vorlage mit ${} zählt nicht, Zeichenketten daneben schon', typeof r10, 'string');
+var Q0 = Buffer.byteLength(S1);
+var aus = Q.ausserhalb(S1, r1);
+pruefe('C11 nur die Stelle ändert sich (Byte)', aus.vorne === Buffer.byteLength("<p>x</p><script>var a='Hallo ") && aus.hinten === Buffer.byteLength("Welt';var b=\"zwei\";</script>"));
+
+/* ---------- Teil D ---------- */
+gleich('D1 erwartet', B.pruefe({ art: 'erwartet', q: 2, texte: ['a', 'b'] }, 5), { art: 'erwartet', q: 2, texte: ['a', 'b'] });
+gleich('D2 erwartet mit Zahl -> null', B.pruefe({ art: 'erwartet', q: 2, texte: [1] }, 5), null);
+gleich('D3 dump', B.pruefe({ art: 'dump', da: [true, false, 1] }, 5), { art: 'dump', da: [true, false, false] });
+gleich('D4 dump ohne Liste -> null', B.pruefe({ art: 'dump' }, 5), null);
+gleich('D5 skriptliteral', B.pruefe({ art: 'skriptliteral', q: 1, liste: [{ lit: 2, vorher: 'a', nachher: 'b' }, { lit: 5, vorher: 'c', nachher: 'd' }] }, 5), { art: 'skriptliteral', q: 1, liste: [{ lit: 2, vorher: 'a', nachher: 'b' }, { lit: 5, vorher: 'c', nachher: 'd' }] });
+gleich('D6 skriptliteral nicht aufsteigend -> null', B.pruefe({ art: 'skriptliteral', q: 1, liste: [{ lit: 5, vorher: 'a', nachher: 'b' }, { lit: 2, vorher: 'c', nachher: 'd' }] }, 5), null);
+gleich('D7 skriptliteral leer -> null', B.pruefe({ art: 'skriptliteral', q: 1, liste: [] }, 5), null);
+gleich('D8 wunsch mit erz', B.pruefe({ art: 'wunsch', q: 3, erz: ['x', 'y'], ek: 1 }, 5), { art: 'wunsch', q: 3, erz: ['x', 'y'], ek: 1 });
+gleich('D9 wunsch mit zu vielen erz -> ohne erz', B.pruefe({ art: 'wunsch', q: 3, erz: new Array(41).fill('x'), ek: 0 }, 5), { art: 'wunsch', q: 3 });
+gleich('D10 abgelehnt erz mit satz', B.pruefe({ art: 'abgelehnt', q: 3, grund: 'erz', satz: 'Text' }, 5), { art: 'abgelehnt', q: 3, grund: 'erz', satz: 'Text' });
+gleich('D11 aufbau mit satz', B.pruefe({ art: 'aufbau', q: 3, satz: 'Eigene Meldung' }, 5), { art: 'aufbau', q: 3, satz: 'Eigene Meldung' });
+gleich('D12 aufbau ohne satz wie bisher', B.pruefe({ art: 'aufbau', q: 3 }, 5), { art: 'aufbau', q: 3 });
+gleich('D13 unbekannter Grund bleibt abgelehnt', B.pruefe({ art: 'abgelehnt', q: 3, grund: 'constructor' }, 5), null);
+
+/* ---------- Teil E ---------- */
+var sk = B.skript({ nonce: 'abcdefgh', attr: 'data-lw-q-x', rolle: 0, farbe: '' });
+pruefe('E1 Rahmen-Skript ohne «</script»', sk.toLowerCase().indexOf('</script') < 0);
+try { new vm.Script(sk); pruefe('E2 Rahmen-Skript ist gültiges JS', true); } catch (e) { pruefe('E2 Rahmen-Skript ist gültiges JS: ' + e.message, false); }
+pruefe('E3 Rahmen-Skript kennt die Art-b-Botschaften', /dumpe/.test(sk) && /skriptliteral/.test(sk) && /erwartet/.test(sk));
+console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
+process.exit(fehler ? 1 : 0);

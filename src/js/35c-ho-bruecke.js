@@ -246,7 +246,7 @@
       var jetzt = werte(bearb.n).join(''), ae = diff(bearb.basis, jetzt);
       if (ae === null) { aufbau(); return; }
       if (!ae.length) return;
-      if (bearb.karte) { flushHerkunft(ae); return; }
+      if (bearb.karte) { flushKarte(ae); return; }
       /* eine Botschaft je Bearbeitungsschritt (A3-2): ein Knoten -> text, mehrere -> texte { liste } in Dokumentreihenfolge;
          alle i beziehen sich auf den Stand VOR diesem Schritt (die Gegenseite wendet absteigend an, ein geleerter Knoten fällt weg) */
       if (ae.length === 1) sende({ art: 'text', q: bearb.q, i: ae[0].i, vorher: ae[0].vorher, nachher: ae[0].nachher });
@@ -260,7 +260,7 @@
        der erfasste Quellknoten g in der Quelle denselben Wert hat (urwert) und das Stück an seinem Offset genau dort steht.
        Bearbeitet wird das grösste Element zwischen dem angeklickten Textknoten und dem gestempelten Element, dessen Textknoten alle geprüft sind. */
     function quellwerte(l) { var o = Object.create(null); (Array.isArray(l) ? l : []).forEach(function (x) { if (x && typeof x.g === 'number' && typeof x.wert === 'string') o[x.g] = x.wert; }); return o; }
-    function geprueft(t, qu) { var e = herkunft.get(t); return !!e && t.data === e.soll && typeof qu[e.g] === 'string' && urwert[e.g] === qu[e.g] && qu[e.g].substr(e.off, e.soll.length) === e.soll; }
+    function geprueft(t, qu) { var el = erzL.get(t); if (el) return t.data === el.soll; var e = herkunft.get(t); return !!e && t.data === e.soll && typeof qu[e.g] === 'string' && urwert[e.g] === qu[e.g] && qu[e.g].substr(e.off, e.soll.length) === e.soll; }
     function herkunftsWeg(n, w, quellen) {
       var qu = quellwerte(quellen), t = null, r;
       if (w && w.wort && w.wort.startContainer && w.wort.startContainer.nodeType === 3) t = w.wort.startContainer;
@@ -333,6 +333,100 @@
       }
       delete stuecke[max]; delete urwert[max]; delete qu[max];
     }
+    /* ---------- Art b: Text, den das Skript der Datei selbst erzeugt ----------
+       Ein Textknoten ohne Herkunft (kein Stück des Quelltexts) wird beim Doppelklick samt den gleichartigen Knoten seines Elternelements gemeldet (wunsch.erz).
+       Das Werkzeug (35n) ordnet jeden einer Stelle zu und schickt das Ergebnis mit «bearbeite» zurück (erzeugt):
+         k  Kopie eines Quellknotens g ab Offset off: der Knoten wird wie ein Stück von g behandelt (herkunft, stuecke); die Änderung geht als «quelltexte» an die Quelle,
+            gleich lange Stücke von g in der Ansicht ziehen mit (gleiche).
+         l  Zeichenketten im Skript (Segmente des Wortlauts): die Änderung muss ganz in einem Segment liegen und geht als «skriptliteral» an die Quelle.
+         w  nur Leerraum.
+       «erwartet» nennt dem Werkzeug die neuen Wortlaute; es lädt die Ansicht aus der Quelle neu und fragt mit «dumpe», ob sie dort stehen (sonst Rückgängig). */
+    var erzL = new WeakMap(), erzK = new WeakSet(), litw = Object.create(null);
+    function klickKnoten(w) {
+      var r = w && w.wort && w.wort.startContainer && w.wort.startContainer.nodeType === 3 ? w.wort : (punkt && D.caretRangeFromPoint ? D.caretRangeFromPoint(punkt.x, punkt.y) : null);
+      return r && r.startContainer.nodeType === 3 ? r.startContainer : null;
+    }
+    function ohneHerkunft(el) { return texte(el, []).filter(function (x) { return !herkunft.get(x) && !erzL.get(x); }); }
+    function erzFelder(wm, n, wort) {
+      var t = klickKnoten({ wort: wort });
+      if (!t || !n.contains(t) || !t.parentNode || t.parentNode.nodeType !== 1) return;
+      var l = ohneHerkunft(t.parentNode);
+      if (!l.length || l.length > 40) return;
+      wm.erz = l.map(function (x) { return x.data.slice(0, 20000); });
+      wm.ek = l.indexOf(t);
+    }
+    function erzeugtAblehnen(m) {   // ein Knoten ohne Zuordnung (art x): die Meldung des Werkzeugs zeigen (der angeklickte zuerst)
+      if (!Array.isArray(m.erzeugt)) return false;
+      var x = m.erzeugt[m.ek] && m.erzeugt[m.ek].art === 'x' ? m.erzeugt[m.ek] : m.erzeugt.filter(function (z) { return z && z.art === 'x'; })[0];
+      if (!x) return false;
+      sende({ art: 'abgelehnt', q: m.q, grund: 'erz', satz: String(x.satz || '').slice(0, 400) });
+      return true;
+    }
+    function erzeugtEintragen(n, w, m) {
+      var t = klickKnoten(w), qu = quellwerte(m.quellen);
+      if (!Array.isArray(m.erzeugt) || !t || !t.parentNode || !n.contains(t)) return;
+      var l = ohneHerkunft(t.parentNode);
+      if (l.length !== m.erzeugt.length) return;
+      l.forEach(function (x, k) {
+        var z = m.erzeugt[k];
+        if (!z || z.wert !== x.data) return;
+        if (z.art === 'k' && typeof qu[z.g] === 'string' && urwert[z.g] === qu[z.g] && qu[z.g].substr(z.off, x.data.length) === x.data && stuecke[z.g]) {
+          herkunft.set(x, { g: z.g, off: z.off, soll: x.data }); stuecke[z.g].push(x); erzK.add(x);
+        } else if (z.art === 'l' && Array.isArray(z.segs)) {
+          erzL.set(x, { soll: x.data, segs: z.segs.map(function (sg) { litw[sg.lit] = sg.wert; return { s: sg.s, e: sg.e, lit: sg.lit, off: sg.off }; }) });
+        } else if (z.art === 'w') erzL.set(x, { soll: x.data, segs: [] });
+      });
+    }
+    function flushKarte(ae) {
+      var K = bearb.karte, aeK = [], aeL = [], erwartet = [], vorab = [];
+      ae.forEach(function (x) { (erzL.get(K.knoten[x.i]) ? aeL : aeK).push(x); });
+      aeK.forEach(function (x) { var e = herkunft.get(K.knoten[x.i]); if (e) vorab.push({ g: e.g, off: e.off, vorher: x.vorher, nachher: x.nachher, knoten: K.knoten[x.i], erz: erzK.has(K.knoten[x.i]) }); });
+      if (aeL.length) { if (!flushLiteral(aeL, erwartet)) return; }
+      if (aeK.length) {
+        flushHerkunft(aeK);
+        if (!bearb) return;
+        vorab.forEach(function (c) { if (c.erz && c.nachher !== '') erwartet.push(c.nachher); });
+        gleiche(vorab);
+      }
+      if (erwartet.length) sende({ art: 'erwartet', q: bearb.q, texte: erwartet });
+    }
+    function gleiche(vorab) {   // andere Stücke desselben Quellknotens in der Ansicht nachziehen (Ursprung und Kopie bleiben gleich)
+      vorab.forEach(function (c) {
+        (stuecke[c.g] || []).forEach(function (p) {
+          var e = herkunft.get(p); if (!e || p === c.knoten || p.data !== e.soll) return;
+          var ein = c.off - e.off;
+          if (e.off === c.off && e.soll === c.vorher) { p.data = c.nachher; e.soll = c.nachher; }
+          else if (ein >= 0 && ein + c.vorher.length <= e.soll.length && e.soll.substr(ein, c.vorher.length) === c.vorher) { e.soll = e.soll.slice(0, ein) + c.nachher + e.soll.slice(ein + c.vorher.length); p.data = e.soll; }
+        });
+      });
+    }
+    function flushLiteral(ae, erwartet) {
+      var K = bearb.karte, neu = Object.create(null), alt = Object.create(null), lits = [], k, x, en, v, h, a0, a1, sg, c, o, lv, i;
+      for (k = 0; k < ae.length; k++) {
+        x = ae[k]; en = erzL.get(K.knoten[x.i]);
+        if (!en || en.soll !== x.vorher || x.nachher === '') { aufbau(); return false; }
+        v = 0; h = 0; var mm = Math.min(x.vorher.length, x.nachher.length);
+        while (v < mm && x.vorher.charCodeAt(v) === x.nachher.charCodeAt(v)) v++;
+        while (h < mm - v && x.vorher.charCodeAt(x.vorher.length - 1 - h) === x.nachher.charCodeAt(x.nachher.length - 1 - h)) h++;
+        a0 = v; a1 = x.vorher.length - h;
+        c = en.segs.filter(function (s0) { return s0.s <= a0 && a1 <= s0.e; });
+        if (c.length !== 1) { aufbau('Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern.'); return false; }   // liegt nicht ganz in einer Zeichenkette des Skripts (berechneter Teil)
+        sg = c[0]; lv = neu[sg.lit] !== undefined ? neu[sg.lit] : litw[sg.lit]; o = sg.off + (a0 - sg.s);
+        if (lv.substr(sg.off, sg.e - sg.s) !== x.vorher.slice(sg.s, sg.e) && neu[sg.lit] === undefined) { aufbau(); return false; }
+        if (alt[sg.lit] === undefined) { alt[sg.lit] = litw[sg.lit]; lits.push(sg.lit); }
+        neu[sg.lit] = lv.slice(0, o) + x.nachher.slice(v, x.nachher.length - h) + lv.slice(o + (a1 - a0));
+        x.sg = sg; x.delta = x.nachher.length - x.vorher.length;
+      }
+      lits.sort(function (p, q) { return p - q; });
+      sende({ art: 'skriptliteral', q: bearb.q, liste: lits.map(function (l) { return { lit: l, vorher: alt[l], nachher: neu[l] }; }) });
+      lits.forEach(function (l) { litw[l] = neu[l]; });
+      for (k = 0; k < ae.length; k++) {
+        x = ae[k]; en = erzL.get(K.knoten[x.i]); en.soll = x.nachher;
+        en.segs.forEach(function (s0) { if (s0 === x.sg) s0.e += x.delta; else if (s0.s >= x.sg.e - x.delta) { s0.s += x.delta; s0.e += x.delta; } });
+        bearb.basis[x.i] = x.nachher; erwartet.push(x.nachher);
+      }
+      return true;
+    }
     function aufraeumen() {
       if (!bearb) return null;
       var b = bearb; bearb = null;
@@ -348,7 +442,7 @@
       var b = aufraeumen();
       if (b) sende({ art: 'fertig', q: b.q, grund: grund || 'ende' });
     }
-    function aufbau() { var b = aufraeumen(); if (b) sende({ art: 'aufbau', q: b.q }); }
+    function aufbau(satz) { var b = aufraeumen(); if (b) sende(satz ? { art: 'aufbau', q: b.q, satz: satz } : { art: 'aufbau', q: b.q }); }   // satz: eigene Meldung (Art b)
     function plane() {
       if (!bearb) return;
       clearTimeout(bearb.zeit); clearTimeout(bearb.ruhe);
@@ -365,6 +459,8 @@
       if (!ist.length) { sende({ art: 'abgelehnt', q: m.q, grund: 'leer' }); return; }
       var karte = null;
       if (ist.length !== soll.length || ist.some(function (v, i) { return v !== soll[i]; })) {   // Reihenfolge anders: Probe m9, Weg über die Herkunft
+        if (erzeugtAblehnen(m)) return;
+        erzeugtEintragen(n, w, m);   // Art b: vom Skript erzeugte Textknoten einer Quelle zuordnen
         karte = herkunftsWeg(n, w, m.quellen);
         if (!karte) { sende({ art: 'abgelehnt', q: m.q, grund: 'skript' }); return; }
         n = karte.n; ist = werte(n);
@@ -424,7 +520,8 @@
       try { var sl = W.getSelection(); if (sl.rangeCount && !sl.isCollapsed) { var r0 = sl.getRangeAt(0); if (n.contains(r0.startContainer) && n.contains(r0.endContainer)) wort = r0.cloneRange(); } } catch (x) { /* ohne Wort */ }
       tastenWeg(warteEnde(), true);
       warte = { q: qVon(n), wort: wort, tasten: [], zu: false, weg: 0, zeit: setTimeout(function () { var w = warte; warte = null; tastenWeg(w, true); }, 3000) };   // lehnt das Werkzeug ab, kommt kein Start: nach 3 s nichts mehr aufhalten
-      sende({ art: 'wunsch', q: qVon(n), gs: gsVon(n) });
+      var wm = { art: 'wunsch', q: qVon(n), gs: gsVon(n) }; erzFelder(wm, n, wort);
+      sende(wm);
     }, true);
     /* Eingabefelder und bearbeitbare Bereiche der Datei selbst (nicht unser Bearbeiten-Modus): nur ⌘Z/Y bleiben dem Browser, sonst ginge das native Rückgängig verloren; ⌘S/⌘P gehen weiter ans Werkzeug */
     function inFeld(t) {
@@ -646,6 +743,7 @@
       else if (m.art === 'messe') messe();
       else if (m.art === 'wende') wende(m);
       else if (m.art === 'regeln') regeln(m);
+      else if (m.art === 'dumpe') sende({ art: 'dump', da: (Array.isArray(m.texte) ? m.texte : []).map(function (t) { return texte(D, []).some(function (x) { return x.data === t; }); }) });   // Art b: steht der Text nach dem Neuladen wirklich in der Ansicht?
       else if (m.art === 'puls') sende({ art: 'puls' });   // Herzschlag: das Werkzeug merkt so, ob dieses Dokument noch lebt (Nr. 12)
     };
   }
@@ -696,7 +794,7 @@
   /* ---------- Prüfen jeder Botschaft (K3) ---------- */
   var LAGEN = { static: 1, relative: 1, absolute: 1, fixed: 1, sticky: 1 };
   function eigen(t, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(t, k); }   // A6/A7: nur eigene Schlüssel (kein constructor, toString, __proto__)
-  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1 };
+  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1, erz: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1 };
   var MAX_TEXT = 200000, MAX_KNOTEN = 20000, MAX_SUMME = 2000000;
   function ganz(x, lo, hi) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi; }
   function zahl(x) { return typeof x === 'number' && isFinite(x); }
@@ -720,12 +818,27 @@
         return o;
       }
       case 'tastenweg': return ganz(m.anzahl, 1, 1e4) ? mitQ({ art: 'tastenweg', anzahl: m.anzahl }) : null;   // A5-3
+      case 'erwartet': return Array.isArray(m.texte) && m.texte.length <= 200 && m.texte.every(function (t) { return typeof t === 'string' && t.length <= MAX_TEXT; }) ? mitQ({ art: 'erwartet', texte: m.texte.slice() }) : null;   // Art b
+      case 'dump': return Array.isArray(m.da) && m.da.length <= 200 ? { art: 'dump', da: m.da.map(wahr) } : null;
+      case 'skriptliteral': {   // Art b: geänderte Zeichenketten im Skript, lit aufsteigend
+        if (!Array.isArray(m.liste) || !m.liste.length || m.liste.length > 200) return null;
+        var sl = [], ss = 0, sv = -1;
+        for (var js = 0; js < m.liste.length; js++) {
+          var es = m.liste[js] || {};
+          if (!ganz(es.lit, sv + 1, 1e6) || typeof es.vorher !== 'string' || typeof es.nachher !== 'string' || es.vorher.length > MAX_TEXT || es.nachher.length > MAX_TEXT) return null;
+          ss += es.vorher.length + es.nachher.length; if (ss > MAX_SUMME) return null;
+          sv = es.lit; sl.push({ lit: es.lit, vorher: es.vorher, nachher: es.nachher });
+        }
+        return mitQ({ art: 'skriptliteral', liste: sl });
+      }
       case 'wunsch': {   // Probe m9: gs = erfasste Quellknoten im Element (für die Werte der Quelle)
         var w0 = mitQ({ art: 'wunsch' });
+        if (w0 && Array.isArray(m.erz) && m.erz.length <= 40 && m.erz.every(function (t) { return typeof t === 'string'; }) && ganz(m.ek, -1, 40)) { w0.erz = m.erz.slice(); w0.ek = m.ek; }   // Art b
         if (w0 && Array.isArray(m.gs) && m.gs.length <= MAX_KNOTEN) { var gsl = m.gs.filter(function (x) { return ganz(x, 0, 1e6); }); if (gsl.length === m.gs.length) w0.gs = gsl; }
         return w0;
       }
-      case 'bearbeitet': case 'ruhe': case 'aufbau': return mitQ({ art: m.art });
+      case 'aufbau': { var au = mitQ({ art: 'aufbau' }); if (au && typeof m.satz === 'string') au.satz = kurz(m.satz, 400); return au; }   // Art b: satz = eigene Meldung
+      case 'bearbeitet': case 'ruhe': return mitQ({ art: m.art });
       case 'quelltexte': {   // Probe m9: Änderung je Quellknoten g (Ordnungszahl im ganzen Dokument), g streng aufsteigend
         if (!Array.isArray(m.liste) || !m.liste.length || m.liste.length > MAX_KNOTEN) return null;
         var ql = [], qs = 0, qv = -1;
@@ -737,7 +850,7 @@
         }
         return mitQ({ art: 'quelltexte', liste: ql });
       }
-      case 'abgelehnt': return eigen(GRUENDE, m.grund) ? mitQ({ art: 'abgelehnt', grund: m.grund }) : null;
+      case 'abgelehnt': { var ab = eigen(GRUENDE, m.grund) ? mitQ({ art: 'abgelehnt', grund: m.grund }) : null; if (ab && m.grund === 'erz') ab.satz = kurz(m.satz, 400); return ab; }
       case 'fertig': return mitQ({ art: 'fertig', grund: kurz(m.grund, 20) });
       case 'text':
         if (!ganz(m.i, 0, 1e6) || typeof m.vorher !== 'string' || typeof m.nachher !== 'string' || m.vorher.length > MAX_TEXT || m.nachher.length > MAX_TEXT) return null;
