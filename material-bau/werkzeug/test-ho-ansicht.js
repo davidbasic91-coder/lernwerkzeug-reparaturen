@@ -772,7 +772,10 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     await warte(80);
     pruefe('par-h Umbruch offen: Download schreibt noch nichts', eh.dateien.length === 0);
     pruefe('par-h Umbruch offen: Speichern schreibt noch nichts', eh.gespeichert.length === 0);
-    eh.rahmen({ art: 'bereit', seiten: 3, hoehe: 3000 }); await warte(80);
+    eh.rahmen({ art: 'bereit', seiten: 3, hoehe: 3000 });
+    var nochOffen = true; eh.O.ruhig().then(function () { nochOffen = false; });   // gleich nach «bereit», vor dem ersten Umbruchlauf: darf nicht durchrutschen
+    await warte(80);
+    pruefe('par-h zwischen «bereit» und Umbruchlauf: Warten bleibt offen', nochOffen && eh.dateien.length === 0);
     eh.rahmen({ art: 'messung', seiten: [], schriftFehlt: [] });   // nichts zu tun: der Umbruch ist fertig
     await pd; await ps;
     pruefe('par-h nach dem Umbruch: Download geschrieben, enthält die Änderung', eh.dateien.length === 1 && eh.dateien[0].text.indexOf('Lernpfad-ZQh') > 0);
