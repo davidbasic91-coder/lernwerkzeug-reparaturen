@@ -1,0 +1,35 @@
+{
+ "usage": 6635520,
+ "quota": 10744053760,
+ "usageDetails": {
+  "indexedDB": 6635520
+ },
+ "opfsBytes": {},
+ "ls": {
+  "eintraege": 54,
+  "zeichenSchluessel": 1682,
+  "zeichenWerte": 1428308,
+  "summe": 1429990,
+  "davonLw1": 1429684
+ },
+ "idb": [
+  {
+   "name": "lw-ho-web",
+   "stores": {
+    "dateien": {
+     "eintraege": 0,
+     "zeichen": 0
+    }
+   }
+  },
+  {
+   "name": "lw1-ablage",
+   "stores": {
+    "kv": {
+     "eintraege": 105,
+     "zeichen": 7088465
+    }
+   }
+  }
+ ]
+}

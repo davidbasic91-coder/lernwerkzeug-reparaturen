@@ -1,0 +1,7 @@
+BLOECKE: direkte .bloecke-Zugriffe gestiegen: 364 statt 363. Neue Stellen bitte über LW.rahmenBloecke(rahmen) lesen (Schreiben: Kopie ändern, dann r.bloecke = n).
+  35p-d-werkzeug.js: 1 statt 0
+    35p-d-werkzeug.js:131: D.bloecke = bloecke;
+  35p-e-felder-lp.js: 1 statt 0
+    35p-e-felder-lp.js:259: var bl = (bloeckeVon ? bloeckeVon(r) : r.bloecke || []).filter(function (b) { return b && b.html; });
+13941236 Bytes deef4657aa2c6bf45dd1e6fd990a2ec36f3fbe6e828c5c1d589675ef66f1718c
+geänderte Dateien: 277

@@ -1,0 +1,25 @@
+test-ho-ablage-gross: test-ho-ablage-gross: 38 Prüfungen bestanden
+test-ho-ansicht: GRÜN: 150 bestanden
+test-ho-ausgabe: GRÜN: 0 Fehler, 98 bestanden
+test-ho-band-f: GRÜN: 58 bestanden
+test-ho-band: GRÜN: 671 bestanden
+test-ho-bruecke: GRÜN: 199 bestanden
+test-ho-css: 1218 Prüfungen bestanden, 0 Fehler
+test-ho-datei: 150 ok, 0 Fehler
+test-ho-einfuegen: GRÜN: 137 bestanden
+test-ho-felder: GRÜN: 0 Fehler, 146 bestanden
+test-ho-herkunft-echt: GRÜN: 16 bestanden
+test-ho-herkunft: GRÜN: 330 bestanden
+test-ho-import: GRÜN: 0 Fehler, 16 bestanden
+test-ho-p-b: GRÜN: 83 bestanden
+test-ho-p-c: test-ho-p-c: 33 ok, 0 Fehler
+test-ho-p-d: GRÜN: 70 bestanden
+test-ho-p-e: test-ho-p-e: 52 bestanden, 0 Fehler
+test-ho-panel: GRÜN: 60 bestanden
+test-ho-pdf: GRÜN: 0 Fehler, 187 bestanden
+test-ho-quelle: GRÜN: 112 bestanden
+test-ho-suchen: GRÜN: 46 bestanden
+test-ho-umbruch-echt: 1180 Prüfungen, alle bestanden
+test-ho-umbruch: GRÜN: 166 bestanden
+test-ho-verbund: GRÜN: 9504 bestanden
+test-ho-zusammen: test-ho-verbund: GRÜN: 9504 bestanden
