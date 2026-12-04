@@ -79,7 +79,7 @@ gleich('B2 textContent = -> inhalt', stelleVon('Alle Schritte gezeigt').art, 'in
 gleich('B3 Vorlage als Kindtext -> kind (ganze Vorlage)', (function () { var s = stelleVon('Fast. '); return [s.art, !!s.vl]; })(), ['kind', true]);
 gleich('B4 append(Text) -> kind', stelleVon('Schreiben Sie zuerst Ihre eigene Antwort. ').art, 'kind');
 gleich('B5 Bedingung (? :) -> nein, Grund', [stelleVon('Richtig.').art, stelleVon('Richtig.').grund], [null, 'bedingung']);
-gleich('B6 Verkettung (+) -> nein', [stelleVon('Nachlesen: ').art, stelleVon('Nachlesen: ').grund], [null, 'aufruf']);
+gleich('B6 Verkettung (+) als ganzes Kind-Argument -> kind (nacht-ls107b: wird gebaut, Ausdruck maskiert)', [stelleVon('Nachlesen: ').art, !!stelleVon('Nachlesen: ').vk], ['kind', true]);
 gleich('B7 Liste -> nein (wert)', [stelleVon('Karten').art, stelleVon('Karten').grund], [null, 'wert']);
 gleich('B8 Hilfsfunktion knopf("…", …), die den Text als Kindtext an h() weitergibt -> kind (via)', [stelleVon('Zurücksetzen').art, stelleVon('Zurücksetzen').via, stelleVon('Zurücksetzen').aufruf], ['kind', true, 'knopf']);
 gleich('B8b Hilfsfunktion warne("…"), die den Text anders verwendet -> nein (aufruf)', [stelleVon('Achtung Eingabe prüfen').art, stelleVon('Achtung Eingabe prüfen').grund, stelleVon('Achtung Eingabe prüfen').aufruf], [null, 'aufruf', 'warne']);
@@ -120,10 +120,10 @@ pruefe('C7 Rückgängig der beiden Schritte = Original', sha(rueck(s6, s6b)) ===
 function ablehnung(wert, o0, o1) { var r = huelle(aC, mErz(wert, o0, o1)); return r && r.fehler === 'erz' ? r.satz : r; }
 var d1 = ablehnung('Richtig.', 0, 4), d2 = ablehnung('Nachlesen: ', 0, 5), d3 = ablehnung('Raster', 0, 3), d4 = ablehnung('Achtung Eingabe prüfen', 0, 7);
 pruefe('D1 Bedingung: abgelehnt, sagt «reiner Text» und «Bedingung»', typeof d1 === 'string' && /reiner Text/.test(d1) && /Bedingung/.test(d1));
-pruefe('D2 Verkettung/Hilfsaufruf: abgelehnt mit Grund', typeof d2 === 'string' && /reiner Text/.test(d2) && /Hilfsfunktion/.test(d2));
-pruefe('D3 Liste: abgelehnt mit Grund', typeof d3 === 'string' && /Liste/.test(d3));
+pruefe('D2 Verkettung: wird gebaut (Fragment mit maskiertem Ausdruck), keine Ablehnung', typeof d2 === 'string' && d2.indexOf('template') > 0 && d2.indexOf('String((u.quelle))') > 0);
+pruefe('D3 Liste, die das Skript nirgends durchläuft: sichtbare Meldung mit Grund, nichts geändert', typeof d3 === 'string' && /Liste/.test(d3));
 pruefe('D4 Hilfsfunktion warne(), die den Text nicht als Kindtext weitergibt: abgelehnt mit Grund', typeof d4 === 'string' && /Hilfsfunktion/.test(d4));
-pruefe('D5 jede Ablehnung nennt, dass nichts geändert wird', [d1, d2, d3, d4].every(function (x) { return /lässt den Text, wie er ist/.test(x); }));
+pruefe('D5 jede Ablehnung nennt, dass nichts geändert wird', [d1, d3, d4].every(function (x) { return /lässt den Text, wie er ist/.test(x); }));
 gleich('D6 Text mit versteckter Escape-Folge für & (\\u0026): abgelehnt, nicht falsch maskiert', (function () {
   var s = '<!DOCTYPE html><html><body><main id="m"></main><script>\nh("p", {}, "Rot \\u0026 grün zusammen");\n</script></body></html>', a = Q.analysiere(s);
   var m = { q: qVon(a, 'main'), i0: 0, o0: 0, i1: 0, o1: 3, anzahl: 1, texte: ['Rot & grün zusammen'], herk: [-1], hoff: [0], erz: [{ k: 0, wert: 'Rot & grün zusammen', eltern: { tag: 'p', cls: '' }, nachbar: { vor: null, nach: null }, html: false, svg: false }], umfeld: [] };

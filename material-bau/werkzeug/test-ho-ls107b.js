@@ -330,8 +330,35 @@ var SKP = 'const D = JSON.parse(document.getElementById("daten").textContent);\n
 var aP = Q.analysiere(wrapN('{"a":[{"t":"Das Sprichwort zeigt, dass Planung nicht alles ist."}]}', SKP)), kP = E.klassifiziere(aP, ['Das Sprichwort zeigt, dass Planung nicht alles ist.'], {})[0];
 pruefe('P1 Text in den Daten mit einem festen Stück des Skripts darin («nicht»): der ganze Datenwert gilt, kein zusammengesetztes Stück', kP.art === 'l' && !!kP.json && kP.segs.length === 1 && kP.segs[0].wert.indexOf('Sprichwort') > 0);
 var hP = R.huelleErz(aP, { eintraege: [{ k: kP, o0: 4, o1: 14, text: 'Das Sprichwort zeigt, dass Planung nicht alles ist.', e: { html: false } }] }, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>');
-pruefe('P2 Zeichenvorlage dort: sichtbarer Satz mit dem wahren Grund (Daten, JSON), nie «Die Datei hat keinen head- und keinen body-Teil»', hP && hP.fehler === 'erz' && /JSON|Daten/.test(hP.satz) && !/head/.test(hP.satz));
+pruefe('P2 Zeichenvorlage dort: geht jetzt (Wert und Verwendung u.t), nie «Die Datei hat keinen head- und keinen body-Teil»', typeof hP === 'string' ? hP.indexOf('kstufe') > 0 : !!(hP && hP.fehler === 'erz' && !/head/.test(hP.satz)));
 pruefe('P3 Meldung «aufbau» der Hülle nennt den Grund statt eines Datei-Satzes', /lässt sich hier nicht in die Zeichenkette des Skripts setzen/.test(lesen('35o-ho-band')));
+
+/* ===== Teil Q: Zeichenvorlage/Sprache an Text, der im Skript mit einem Ausdruck zusammengesetzt ist (zv5), als Kind-Argument ===== */
+var SKQ = 'const stufen = "K1, K2";\nrm.append(h("p", {class:"klein"}, "Die K-Stufe zeigt, wie anspruchsvoll ein Lernziel ist: " + stufen + "."));';
+var aQ = Q.analysiere(wrapN('', SKQ)), TQ = 'Die K-Stufe zeigt, wie anspruchsvoll ein Lernziel ist: K1, K2.', kQ = E.klassifiziere(aQ, [TQ], {})[0];
+var oQ = TQ.indexOf('anspruchsvoll'), hQ = kQ.art === 'l' ? R.huelleErz(aQ, { eintraege: [{ k: kQ, o0: oQ, o1: oQ + 13, text: TQ, e: { html: false } }] }, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>') : kQ;
+pruefe('Q1 Verkettung «"Text" + stufen + "."»: Zeichenvorlage wirkt, der ganze Ausdruck wird ein HTML-Fragment, der Ausdruck bleibt (maskiert)', typeof hQ === 'string' && hQ.indexOf('Object.assign(document.createElement("template"),{innerHTML:"Die K-Stufe zeigt, wie <span class=\\"kstufe\\">anspruchsvoll<\\/span> ein Lernziel ist: " + String((stufen)).replace(/[&<>]/g,c=>"&#"+c.charCodeAt(0)+";") + "."}).content') > 0);
+pruefe('Q1 Rückgängig = Original (sha256), die Variable stufen bleibt unverändert', typeof hQ === 'string' && sha(rueck(aQ.src, hQ)) === sha(aQ.src) && hQ.indexOf('const stufen = "K1, K2";') > 0);
+
+
+/* ===== Teil R: Zeichenvorlage an Text in einer Variable (zv3) und in den Daten (zv2): die Verwendungen werden auf HTML umgestellt ===== */
+var SKR = 'function baue(x) {\n  let text;\n  if (x) text = "Das Lernziel zeigt Planung.";\n  else text = "Das Lernziel zeigt Auswertung.";\n  rm.append(h("p", {}, text));\n}';
+var aR = Q.analysiere(wrapN('', SKR)), TR = 'Das Lernziel zeigt Planung.', kR = E.klassifiziere(aR, [TR], {})[0], oR = TR.indexOf('Lernziel');
+var hR = kR.art === 'l' ? R.huelleErz(aR, { eintraege: [{ k: kR, o0: oR, o1: oR + 8, text: TR, e: { html: false } }] }, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>') : kR;
+pruefe('R1 Text in einer Variable (zv3): Zeichenvorlage wirkt, die Zeichenkette bekommt die Marke, die Verwendung wird ein Fragment', typeof hR === 'string' && hR.indexOf('text = "Das <span class=\\"kstufe\\">Lernziel<\\/span> zeigt Planung."') > 0 && hR.indexOf('rm.append(h("p", {}, Object.assign(document.createElement("template"),{innerHTML:String(text)}).content));') > 0);
+pruefe('R1 Rückgängig = Original (sha256)', typeof hR === 'string' && sha(rueck(aR.src, hR)) === sha(aR.src));
+var SKR2 = SKR.replace('\n}', '\n  document.title = text;\n}');
+var aR2 = Q.analysiere(wrapN('', SKR2)), kR2 = E.klassifiziere(aR2, [TR], {})[0];
+var hR2 = kR2.art === 'l' ? R.huelleErz(aR2, { eintraege: [{ k: kR2, o0: oR, o1: oR + 8, text: TR, e: { html: false } }] }, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>') : kR2;
+pruefe('R2 Variable auch anders gebraucht (document.title): sichtbare Meldung mit Zeile, nichts geändert', hR2 && hR2.fehler === 'erz' && /Zeile/.test(hR2.satz));
+var SKR3 = 'const D = JSON.parse(document.getElementById("daten").textContent);\nD.ziele.forEach(l => rm.append(h("p", {}, l.text)));\nD.ziele.forEach(l => rm.append(h("li", {}, l.text)));';
+var aR3 = Q.analysiere(wrapN('{"ziele":[{"text":"Das Lernziel zeigt Planung."},{"text":"Das Ziel ist klar."}]}', SKR3)), kR3 = E.klassifiziere(aR3, [TR], {})[0];
+var hR3 = kR3.art === 'l' ? R.huelleErz(aR3, { eintraege: [{ k: kR3, o0: oR, o1: oR + 8, text: TR, e: { html: false } }] }, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>') : kR3;
+pruefe('R3 Text aus den Daten (zv2): Wert bekommt die Marke, beide Verwendungen l.text werden Fragmente', typeof hR3 === 'string' && hR3.indexOf('<span class=\\"kstufe\\">Lernziel<\\/span>') > 0 && (hR3.match(/innerHTML:String\(l\.text\)/g) || []).length === 2);
+pruefe('R3 Rückgängig = Original (sha256)', typeof hR3 === 'string' && sha(rueck(aR3.src, hR3)) === sha(aR3.src));
+var SKR4 = 'const MAT = ["Karten", "Raster"];\nMAT.forEach(t => rm.append(h("li", {}, t)));', aR4 = Q.analysiere(wrapN('', SKR4)), kR4 = E.klassifiziere(aR4, ['Raster'], {})[0];
+var hR4 = kR4.art === 'l' ? R.huelleErz(aR4, { eintraege: [{ k: kR4, o0: 0, o1: 3, text: 'Raster', e: { html: false } }] }, 'Die Zeichenvorlage', '<span class="kstufe">', '</span>') : kR4;
+pruefe('R4 Text in einer Liste: nur der Eintrag bekommt die Marke, der Laufparameter wird Fragment, Rückgängig = Original', typeof hR4 === 'string' && hR4.indexOf('"<span class=\\"kstufe\\">Ras<\\/span>ter"') > 0 && hR4.indexOf('"Karten"') > 0 && hR4.indexOf('innerHTML:String(t)') > 0 && sha(rueck(aR4.src, hR4)) === sha(aR4.src));
 
 /* ===== Teil E: Gegenprobe ===== */
 var LWa = umgebung(DATEIEN, true), Ra = LWa.hoBand.rein, Q2 = LWa.hoQuelle;
