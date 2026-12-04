@@ -407,7 +407,7 @@
         if (!r || !n.contains(r.startContainer)) { r = D.createRange(); r.selectNodeContents(n); r.collapse(false); }
         sel.removeAllRanges(); sel.addRange(r);
         /* Doppelklick ohne Wortauswahl des Browsers (z. B. user-select: none in der Datei): das Wort an der Stelle selbst markieren */
-        if (w && !wort && sel.modify) { sel.modify('move', 'backward', 'word'); sel.modify('extend', 'forward', 'word'); if (!sel.rangeCount || !n.contains(sel.getRangeAt(0).endContainer)) { sel.removeAllRanges(); sel.addRange(r); } }
+        if (w && !wort && sel.modify) { sel.modify('move', 'backward', 'word'); sel.modify('extend', 'forward', 'word'); if (!sel.rangeCount || !n.contains(sel.getRangeAt(0).endContainer) || !n.contains(sel.getRangeAt(0).startContainer)) { sel.removeAllRanges(); sel.addRange(r); } }   // nacht-svg: auch der Anfang muss im Element liegen (winzige Texte wie eine Ziffer: die Wortauswahl griff auf den Text davor)
         if (bearb.svg) { W.focus(); zeigeCaret(); }   // nacht-svg
       } catch (e) { /* Cursor bleibt, wo der Browser ihn setzt */ }
       punkt = null;
