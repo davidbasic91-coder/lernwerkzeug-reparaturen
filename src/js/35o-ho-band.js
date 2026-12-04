@@ -353,12 +353,16 @@
   R.hat = function (a, m, art) { return Q().hatHuelle(a, m.q, m.i0, m.o0, m.i1, m.o1, INLINE[art]) === true; };
   /* Mehrere Hüllen nacheinander (Format übertragen, Format löschen): Auswahl über Zeichen-Offsets nachführen, ein Ergebnis */
   R.kette = function (a, m, schritte) {
-    var c0 = R.zuZeichen(a, m.q, m.i0, m.o0), c1 = R.zuZeichen(a, m.q, m.i1, m.o1), src = a.src, ak = a;
+    /* nacht-cknoepfe: liegt die Auswahl ganz in einer Hülle (<b>, <span style>), verschwindet deren Element beim Entfernen; darum im umgebenden Block (wie «formatiere») rechnen.
+       Vorher meldete «Formatierung löschen» auf fettem Text «aufbau» (gemessen in «modell»: «Die Datei hat keinen head- und keinen body-Teil.»). */
+    var qb = vonTag(a, m.q, BLOCK) || elternQ(a, m.q) || m.q;
+    var c0 = zeichenIn(a, qb, m.q, m.i0, m.o0), c1 = zeichenIn(a, qb, m.q, m.i1, m.o1), src = a.src, ak = a;
+    if (c0 < 0 || c1 < 0) { qb = m.q; c0 = R.zuZeichen(a, m.q, m.i0, m.o0); c1 = R.zuZeichen(a, m.q, m.i1, m.o1); }
     for (var k = 0; k < schritte.length; k++) {
-      var mm = bereichNeu(ak, m.q, c0, c1); if (!mm) return fehl('bereich');
+      var mm = bereichNeu(ak, qb, c0, c1); if (!mm) return fehl('bereich');
       var r = schritte[k](ak, mm);
       if (istFehler(r)) return r;
-      if (r !== src) { src = r; ak = Q().analysiere(src); if (!knoten(ak, m.q) || knoten(ak, m.q).tagName !== knoten(a, m.q).tagName) return fehl('aufbau'); }
+      if (r !== src) { src = r; ak = Q().analysiere(src); if (!knoten(ak, qb) || knoten(ak, qb).tagName !== knoten(a, qb).tagName) return fehl('aufbau'); }
     }
     return src;
   };
@@ -565,6 +569,10 @@
       var L = elternQ(a, lis[0]);
       if (!L || !/^(ul|ol)$/.test(knoten(a, L).tagName)) return fehl('art');
       if (knoten(a, L).tagName !== art) return Q().benenneUm(a, L, art);
+      /* nacht-cknoepfe: Aufheben nimmt <ul>/<ol> samt Kennung weg. Braucht das Skript der Datei diese id (Lernbegleiter: <ul id="navliste">), bricht es danach mit
+         «Cannot read properties of null» (gemessen in ls107, «Aufzählung» auf «Verstehen» in der Navigation): dann lieber nicht aufheben. */
+      var lid = attr(knoten(a, L), 'id');
+      if (lid && a.el.some(function (n, i) { return n.tagName === 'script' && Q().ausschnitt(a, i + 1).indexOf(lid) >= 0; })) return fehl('listeId');
       return R.listeAuf(a, L);
     }
     if (lis.some(Boolean)) return fehl('gemischt');
@@ -2421,8 +2429,8 @@
     { oeffne: function (anker) { farbMenu(anker, 'Seitenfarbe (alle Seiten)', function (f) { B.fuehre('seite.farbe', f); }, 'Keine Farbe'); } });
   /* Ansicht und Überprüfen */
   def('zoom.100', function () { return true; }, function () { return zoom(1); });
-  def('zoom.einpassen', function () { return true; }, function () { var h = O().huelle(), b = h && h.querySelector('.lw-ho-buehne'), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!b || !f) return false; var w = f.contentDocument && f.contentDocument.documentElement ? f.contentDocument.documentElement.scrollWidth : 0; return zoom(w ? Math.max(0.3, Math.min(2, (b.clientWidth - 16) / w)) : 1); });
-  function zoom(z) { var h = O().huelle(), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!f) return false; B.zoom = z; f.style.zoom = z === 1 ? '' : String(Math.round(z * 100) / 100); toast('Zoom ' + Math.round(z * 100) + ' %'); return true; }
+  def('zoom.einpassen', function () { return true; }, function () { var h = O().huelle(), b = h && h.querySelector('.lw-ho-buehne'), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!b || !f) return false; var w = f.contentDocument && f.contentDocument.documentElement ? f.contentDocument.documentElement.scrollWidth : 0; return zoom(w ? Math.max(0.3, Math.min(2, (b.clientWidth - 16) / w)) : 1, 'Auf die Breite eingepasst: '); });   // nacht-cknoepfe: eigene Meldung
+  function zoom(z, vor) { var h = O().huelle(), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!f) return false; B.zoom = z; f.style.zoom = z === 1 ? '' : String(Math.round(z * 100) / 100); toast((vor || '') + 'Zoom ' + Math.round(z * 100) + ' %'); return true; }
   def('zaehlen.zeigen', function () { return true; }, function () {
     var a = O().analyse(), t = [];
     (function lauf(n) { (n.childNodes || []).forEach(function (k) { if (k.nodeName === '#text') t.push(k.value); else if (k.tagName && !/^(script|style|template|head)$/.test(k.tagName)) lauf(k); }); })(a.doc);
@@ -3052,12 +3060,13 @@
   });
 
   /* ---------- Block 3 (nacht-band): Seite (quer, Papier, Ränder, Titel, Seitenzahl), Fussnoten, Nummerierung ---------- */
+  TEXTE.listeId = 'Das Skript der Datei braucht diese Liste (Kennung im Skript genannt). Aufheben würde sie entfernen und die Seite bräche. Ändern im Code-Feld, wenn das gewollt ist.';   // nacht-cknoepfe
   TEXTE.ol = 'Zuerst in eine nummerierte Liste klicken.';
   TEXTE.liste = 'Zuerst in eine Liste klicken.';
   TEXTE.eins = 'Die Liste beginnt schon bei 1.';
   TEXTE.name = 'Bitte einen Namen ohne " < > & angeben.';
   TEXTE.fn = 'Diese Fussnote gibt es nicht mehr.';
-  if (!TEXTE.aufbau) TEXTE.aufbau = 'Die Datei hat keinen head- und keinen body-Teil.';
+  /* nacht-cknoepfe: der Satz «Die Datei hat keinen head- und keinen body-Teil.» stand für jeden Fehler 'aufbau' und stimmte fast nie; es gilt der Text von 35d (Diese Änderung würde den Aufbau der Datei verändern …) */
   /* Änderung im head (Stilblock, title, Regel) oder nur an Attributen: alles im body rückt um gleich viele Elemente (auch 0, aber an andere Stellen); die Wahl wandert mit */
   function wahlVerschoben(a, neu) {
     var w = O().wahl(); if (!w || !w.q || typeof neu !== 'string') return undefined;
@@ -3397,16 +3406,37 @@
     });
     return { gleich: !l.length, eintraege: l };
   };
-  def('vergleich.zeigen', function () { return LW.vergleich && LW.vergleich.woerter ? true : 'Vergleichen (93) fehlt.'; }, function () {
-    return B.dateiWaehlen('text/html,.html,.htm').then(function (d) {
-      if (!d) return false;
-      var m = /^data:[^,]*;base64,(.*)$/.exec(d); if (!m) { toast('Die Datei liess sich nicht lesen.'); return false; }
-      var bin = atob(m[1]), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-      var e = B.vergleiche(new TextDecoder('utf-8').decode(u));
-      ui.bericht('Vergleich mit der gewählten Datei', e.gleich ? [{ art: 'ok', text: 'Der Text ist gleich.' }] : e.eintraege.slice(0, 300), { einleitung: e.gleich ? 'Kein Unterschied im Text (nur lesen; Gestaltung wird nicht verglichen).' : e.eintraege.length + ' Unterschiede im Text (nur lesen; Gestaltung wird nicht verglichen). «Neu» steht im offenen Original, «Weg» nur in der gewählten Datei.' });
-      return true;
+  /* nacht-cknoepfe: «Vergleichen» zeigt einen sichtbaren Dialog: (1) mit der Fassung beim Öffnen (ohne Dateiwahl), (2) mit einer gewählten HTML-Datei (sichtbares Dateifeld,
+     keine Grössengrenze für Bilder). Ergebnis: Liste der Unterschiede im Text (nur lesen). */
+  B.ursprung = null;
+  LW.an('ho-offen', function () { B.ursprung = O().quelle(); });
+  LW.an('ho-zu', function () { B.ursprung = null; });
+  function zeigeVergleich(text, name) {
+    var e = B.vergleiche(text);
+    ui.bericht('Vergleich mit ' + name, e.gleich ? [{ art: 'ok', text: 'Der Text ist gleich.' }] : e.eintraege.slice(0, 300), { einleitung: e.gleich ? 'Kein Unterschied im Text (nur lesen; Gestaltung wird nicht verglichen).' : e.eintraege.length + ' Unterschiede im Text (nur lesen; Gestaltung wird nicht verglichen). «Neu» steht im offenen Original, «Weg» nur in ' + name + '.' });
+    return e;
+  }
+  B.vergleichDialog = function () {
+    var el = ui.el, datei = el('input', { type: 'file', accept: 'text/html,.html,.htm', 'data-ho': 'vergleich-datei', 'aria-label': 'HTML-Datei zum Vergleichen wählen' });
+    var meldung = el('p', { class: 'lw-text-leise', role: 'status' });
+    var feld = el('div', { class: 'lw-feldgruppe' }, [
+      el('p', { text: 'Vergleicht den Text des offenen Originals mit einer anderen Fassung. Es wird nichts geändert.' }),
+      el('p', null, [ui.knopf('Mit der Fassung beim Öffnen vergleichen', 'ghost', function () {
+        if (typeof B.ursprung !== 'string') { meldung.textContent = 'Die Fassung beim Öffnen ist nicht mehr da.'; return; }
+        zeigeVergleich(B.ursprung, 'der Fassung beim Öffnen');
+      })]),
+      el('p', { text: 'Oder mit einer HTML-Datei, zum Beispiel einer älteren Fassung:' }), datei, meldung]);
+    datei.addEventListener('change', function () {
+      var f = datei.files && datei.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { zeigeVergleich(String(r.result), '«' + f.name + '»'); };
+      r.onerror = function () { meldung.textContent = 'Die Datei liess sich nicht lesen.'; };
+      r.readAsText(f, 'utf-8');
     });
-  });
+    ui.dialog({ titel: 'Vergleichen', breite: 520, inhalt: feld, knoepfe: [{ text: 'Schliessen', art: 'ghost' }] });
+    return true;
+  };
+  def('vergleich.zeigen', function () { return LW.vergleich && LW.vergleich.woerter ? true : 'Vergleichen (93) fehlt.'; }, function () { return B.vergleichDialog(); });
 
   /* ---------- Block 7 (nacht-band): Claude-Hilfen im Original (Grammatik, Synonyme, Übersetzen, Kontext, Änderungen prüfen), eigene Wörter ---------- */
   var HI_FEHLT = 'Claude-Hilfen (90–92) fehlen.';

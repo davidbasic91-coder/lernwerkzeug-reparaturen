@@ -1582,3 +1582,6 @@ Davids Regel: «alle Funktionen, wie Word, nie verkürzen, nicht nochmals fragen
 6. Liste, Tabulator, Seitenumbruch, Einzug, Silbentrennung, «LS 1.07» auf Skript-Text → nacht/ls107b.
 8. W25 Fussnote auf Skript-Text bauen (nach derselben Regel) → nacht/ls107b.
 ls107b 429aee2 [selbst geprüft]: bauen 0, pruefen 0, 29 test-ho ohne Chrome grün, gepusht. Beleg Mac ausstehend.
+
+## Nachtrag 14:00 UTC – nacht/vorab
+nacht/vorab a258f1d = gesamt 07129d7 + kopffuss c483a91 (Beleg b455a3b) + timer 3ab0885 (Beleg läuft). [selbst gemessen] bauen 0, pruefen 0, test-ho ohne Chrome alle grün, alle-tests.sh GRÜN 122 Reihen 0 Fehler. Konflikt fettwort↔ls107b (35o Wortgrenzen) in Probe gelöst. Messwerkzeug nacht/endmessung 39781d6: --alle (Inventar je Klick), Schritt 8 Toast direkt abgefangen. Neu: nacht/ablehnungen (Prüferliste e24c78e, ohne Tabellen → mac-tabellen). Offen bei David: Nr. 56 HTML-Einfügen (Empfehlung A mit Warn-Dialog).

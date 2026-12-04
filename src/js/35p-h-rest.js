@@ -138,7 +138,7 @@
     var neu = R.baustein(a2, q, 'sprungkarten', wo);
     if (!neu || typeof neu !== 'string') { toast(O().fehlerText(neu || { fehler: 'art' })); return false; }
     var ok = O().aendere('Sprungkarten «Nachschlagen» einfügen', neu, { umbruch: true });
-    if (ok) toast(m.neu.length + ' Sprungziele (id) gesetzt. Alles ein Schritt.', 'ok');
+    if (ok) toast('Sprungkarten «Nachschlagen» eingefügt; ' + m.neu.length + ' Sprungziele (id) gesetzt. Alles ein Schritt.', 'ok');   // nacht-cknoepfe: sagt auch, was eingefügt wurde
     return ok;
   });
 
