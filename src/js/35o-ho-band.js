@@ -1352,7 +1352,9 @@
     return null;
   }
   R.tabsSetze = function (a, q, tabs, segs) {   // schreibt Inhalt, data-lw-tabs und die Rasterstile; ohne Tabs = Teile hintereinander, Stile weg
-    var n = knoten(a, q), L = ort(n); var f = tabsPruefe(tabs); if (f) return f;
+    var n = knoten(a, q), L = ort(n);
+    tabs = tabs.slice().sort(function (x, y) { return x.pos - y.pos; });   // abc-C1 2b-5: wie Word: die Stopps stehen nach Stelle, der n-te Tabulator geht zum n-ten Stopp (Ausrichtung und Füllzeichen wandern mit der Stelle)
+    var f = tabsPruefe(tabs); if (f) return f;
     var war = hatTab(n), inhalt = tabs.length ? R.tabsInnen(tabs, segs) : segs.join('');
     var src = a.src.slice(0, L.startTag.endOffset) + inhalt + a.src.slice(L.endTag.startOffset), b = Q().analysiere(src), st = attr(n, 'style') || '';
     if (tabs.length) {
@@ -4273,7 +4275,7 @@
 
   /* ---------- Tabstopps an festen Stellen (Block 15): setzen (Dialog), bearbeiten/löschen (Dialog), verschieben; Lineal in Block 16 ---------- */
   var TAB_ART_W = [['l', 'Links'], ['r', 'Rechts'], ['m', 'Zentriert'], ['d', 'Dezimal (Komma)']], TAB_FUELL_W = [['', 'Keine'], ['.', 'Punkte ……'], ['-', 'Striche ----'], ['_', 'Linie ____']];
-  TEXTE.reihenfolge = 'Die Tabstopps eines Absatzes stehen von links nach rechts: die Stelle muss zwischen dem Tab davor und dem Tab danach liegen.';
+  TEXTE.reihenfolge = 'Zwei Tabstopps eines Absatzes stehen an derselben Stelle. Jeder Tabstopp braucht eine eigene Stelle (die Stopps ordnet das Werkzeug selbst von links nach rechts).';
   // nacht/ablehnungen: TEXTE.fuellung entfällt, Füllzeichen gehen bei allen Tab-Arten (R.tabsInnen, tabPlatz)
   function tabZahl(v) { return Number(String(v == null ? '' : v).trim().replace(',', '.')); }
   def('tabs.setzen', zielGrund, function (arg) {
@@ -4317,7 +4319,8 @@
       if (!r) return false; var tabs = [], weg = [];
       for (var i = 0; i < l.tabs.length; i++) { var p = tabZahl(r['pos' + i]); if (!(p > 0 && p < 100)) { toast('Bitte jede Stelle in cm angeben.'); return false; } tabs.push({ pos: Math.round(p * 100) / 100, art: r['art' + i], fuell: r['fuell' + i] }); if (r['weg' + i]) weg.push(i); }
       var keep = tabs.filter(function (t, i) { return weg.indexOf(i) < 0; });
-      for (var j = 1; j < keep.length; j++) if (!(keep[j].pos > keep[j - 1].pos)) { toast(TEXTE.reihenfolge); return false; }
+      var srt = keep.map(function (t) { return t.pos; }).sort(function (x, y) { return x - y; });
+      for (var j = 1; j < srt.length; j++) if (!(srt[j] > srt[j - 1])) { toast(TEXTE.reihenfolge); return false; }
       return schreibe('Tabstopps bearbeiten', R.tabsAendern(O().analyse(), q, tabs, weg), { ansicht: 'struktur' });
     });
   };

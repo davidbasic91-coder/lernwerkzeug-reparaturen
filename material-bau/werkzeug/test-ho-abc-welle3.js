@@ -94,6 +94,21 @@ function rein(h) { S.laden(h); }
   gleich('N4 Lesen gibt die negativen Werte zurück', typeof z1 === 'string' ? R.zuschnittLies(Q.analysiere(z1), qi) : null, { oben: -10, rechts: 0, unten: 5, links: -2.5 });
   gleich('N4 zu stark negativ (≤ -100) bleibt abgelehnt mit Grund', R.zuschneiden(ab, qi, { oben: -100, rechts: 0, unten: 0, links: 0 }), { fehler: 'prozent' });
   gleich('N4 oben + unten ≥ 100 bleibt abgelehnt', R.zuschneiden(ab, qi, { oben: 60, rechts: 0, unten: 40, links: 0 }), { fehler: 'prozent' });
+  /* ===== C1 2b-5: Tabstopps werden nach Stelle sortiert statt abgelehnt (wie Word: n-ter Tabulator geht zum n-ten Stopp) ===== */
+  var HT = '<!DOCTYPE html><html><head><title>t</title></head><body><p id="p">Name</p></body></html>', at = Q.analysiere(HT), qp = 0; at.el.forEach(function (n, k) { if (n.tagName === 'p') qp = k + 1; });
+  var t1 = R.tabsSetze(at, qp, [{ pos: 4, art: 'l', fuell: '' }, { pos: 9, art: 'r', fuell: '.' }], ['A', 'B', 'C']), at1 = typeof t1 === 'string' ? Q.analysiere(t1) : null;
+  pruefe('N5 Ausgang: zwei Tabs gesetzt', !!at1);
+  var l0 = at1 && R.tabsLies(at1, qp);
+  var t2 = at1 ? R.tabsAendern(at1, qp, [{ pos: 9, art: 'l', fuell: '' }, { pos: 3, art: 'r', fuell: '.' }], []) : null;
+  pruefe('N5 Stellen vertauscht (9 und 3): Quelle statt Ablehnung (ist: ' + JSON.stringify(t2).slice(0, 60) + ')', typeof t2 === 'string');
+  var l2 = typeof t2 === 'string' ? R.tabsLies(Q.analysiere(t2), qp) : null;
+  gleich('N5 danach nach Stelle sortiert, Ausrichtung/Füllzeichen wandern mit der Stelle', l2 && l2.tabs.map(function (t) { return [t.pos, t.art, t.fuell]; }), [[3, 'r', '.'], [9, 'l', '']]);
+  gleich('N5 Textteile bleiben in ihrer Reihenfolge', l2 && l2.segs, l0 && l0.segs);
+  var t3 = at1 ? R.tabVerschieben(at1, qp, 12, 0) : null, l3 = typeof t3 === 'string' ? R.tabsLies(Q.analysiere(t3), qp) : null;
+  gleich('N5 Tab 1 hinter Tab 2 verschoben: sortiert', l3 && l3.tabs.map(function (t) { return t.pos; }), [9, 12]);
+  pruefe('N5 Rückgängig = Original-Bytes', typeof t2 === 'string' && sha(undo(t1, t2)) === sha(t1) && typeof t3 === 'string' && sha(undo(t1, t3)) === sha(t1));
+  var t4 = R.tabsAendern(at1, qp, [{ pos: 5, art: "l", fuell: "" }, { pos: 5, art: "r", fuell: "" }], []);
+  pruefe('N5 gleiche Stelle bleibt abgelehnt, mit wahrem Grund «zwei Tabstopps … derselben Stelle»', t4 && t4.fehler === 'reihenfolge' && /TEXTE\.reihenfolge = '[^']*derselben Stelle/.test(lesen('35o-ho-band')));
 //@@ENDE@@
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);

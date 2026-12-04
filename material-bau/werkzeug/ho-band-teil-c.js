@@ -431,7 +431,8 @@ module.exports = function (T) {
   enthaelt('C29 Dezimal: Komma an der Stelle', s2, '<span data-lw-tabanker="d" style="display:flex;width:0;white-space:nowrap"><span data-lw-tabteil="ganz" style="display:flex;width:0;justify-content:flex-end">12</span><span data-lw-tabteil="rest">,50</span></span>');
   enthaelt('C29 Spalten 6 + 8 cm', s2, 'grid-template-columns:6cm 8cm minmax(0,1fr)');
   var t2 = Q.analysiere(s2); gleich('C29 Teile wieder gelesen', R.tabsLies(t2, qT).segs, ['Name ', 'Datum ', '12,50']);
-  gleich('C29 Stelle davor abgelehnt (Reihenfolge)', R.tabEinfuegen(t1, m2, { pos: 5, art: 'l', fuell: '' }), { fehler: 'reihenfolge' });
+  gleich('C29 Stelle davor: sortiert statt abgelehnt (abc-C1 2b-5)', R.tabsLies(Q.analysiere(R.tabEinfuegen(t1, m2, { pos: 5, art: 'l', fuell: '' })), qT).tabs.map(function (t) { return t.pos; }), [5, 6]);
+  gleich('C29 gleiche Stelle abgelehnt (Reihenfolge)', R.tabEinfuegen(t1, m2, { pos: 6, art: 'l', fuell: '' }), { fehler: 'reihenfolge' });
   enthaelt('C29 Füllzeichen bei zentriert wie Word (nacht/ablehnungen)', R.tabEinfuegen(t0, mT(t0, 5), { pos: 6, art: 'm', fuell: '.' }), '<span data-lw-tabplatz="Datum 12,50" data-lw-halb="" aria-hidden="true"></span>');
   /* bearbeiten: Tab 1 rechtsbündig, Tab 2 zentriert */
   var s3 = R.tabsAendern(t2, qT, [{ pos: 6, art: 'r', fuell: '-' }, { pos: 14, art: 'm', fuell: '' }]); diff('C29 bearbeiten rechts/zentriert', s2, s3);
@@ -439,7 +440,8 @@ module.exports = function (T) {
   enthaelt('C29 Zentriert: Mitte an der Stelle', s3, '<span data-lw-tabanker="m" style="display:flex;width:0;justify-content:center;white-space:nowrap"><span data-lw-tabteil="">12,50</span></span>');
   gleich('C29 Tab 1 entfernen = nur Tab 2 (Teile zusammen)', R.tabsLies(Q.analysiere(R.tabsAendern(t2, qT, [{ pos: 6, art: 'l', fuell: '.' }, { pos: 14, art: 'd', fuell: '' }], [0])), qT).segs, ['Name Datum ', '12,50']);
   s = R.tabVerschieben(t2, qT, '7,5', 1); gleich('C29 verschieben Tab 2', R.tabStelle(Q.analysiere(s), qT, 1), 7.5);
-  gleich('C29 verschieben vor Tab 1 abgelehnt', R.tabVerschieben(t2, qT, '5', 1), { fehler: 'reihenfolge' });
+  gleich('C29 verschieben vor Tab 1: sortiert, Ausrichtung wandert mit (abc-C1 2b-5)', R.tabsLies(Q.analysiere(R.tabVerschieben(t2, qT, '5', 1)), qT).tabs.map(function (t) { return t.pos + t.art; }), ['5d', '6l']);
+  gleich('C29 verschieben auf Stelle von Tab 1 abgelehnt', R.tabVerschieben(t2, qT, '6', 1), { fehler: 'reihenfolge' });
   gleich('C29 falsche Zahl', R.tabVerschieben(t2, qT, 'x'), { fehler: 'zahl' });
   gleich('C29 alle löschen = Original', R.tabWeg(t2, R.mitTab(t2)), TH);
   gleich('C29 aus bearbeitetem: löschen = Original', R.tabWeg(Q.analysiere(s3), [qT]), TH);
