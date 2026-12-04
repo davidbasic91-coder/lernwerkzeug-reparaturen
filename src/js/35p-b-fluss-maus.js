@@ -534,6 +534,7 @@
       var units = [], orte = [];
       k.rahmen.forEach(function (r) { r.units.forEach(function (q) { var u = knotenVon(q); units.push(u); }); });
       if (units.some(function (x) { return !x; })) return { fehler: 'kopie' };
+      if (units.some(function (u) { var ps = W.getComputedStyle(u).position; return ps === 'absolute' || ps === 'fixed'; })) return { fehler: 'absolut' };   // nacht-par-b: Seiten mit fester Lage (left/top): dort fliesst nichts, nichts verschieben
       units.forEach(function (u) { orte.push({ p: u.parentNode, n: u.nextSibling }); });
       var anker = k.rahmen.map(function (r) { return r.anker ? knotenVon(r.anker) : null; });
       units.forEach(function (u) { u.parentNode.removeChild(u); });
@@ -667,6 +668,7 @@
     'keine-kette': 'Dieses Element ist mit keinem anderen verknüpft.', seiten: 'Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).', aus: 'Der Textfluss über die Seiten ist schon aus.',
     text: 'Im Rahmen steht Text ohne eigenes Element (Absatz). Der Fluss verteilt nur ganze Blöcke.', kommentar: 'Zwischen den Blöcken des Rahmens steht ein HTML-Kommentar; so lässt sich nicht verteilen.',
     anzahl: 'Die Messung passt nicht zur Datei.', ort: 'Die Stellen in der Datei passen nicht.', aufbau: 'Die Verteilung würde den Aufbau der Datei ändern; nichts geändert.', kopie: 'Ein Rahmen der Kette steht in der Ansicht mehrfach (Skript der Datei).', mess: 'Die Ansicht konnte nicht messen.',
+    absolut: 'Die Blöcke dieser Seiten haben eine feste Lage (absolut, left/top). Dort fliesst kein Text; die Verbindung wird geschrieben, die Aufteilung bleibt wie sie ist.',
     bild: 'Zuerst ein Bild anklicken.', prozent: 'Die Werte passen nicht (0 bis unter 100 %).' };
   function meldung(f) { return TEXT[f.fehler] || O().fehlerText(f); }
   function schreibe(titel, neu, opt) {
@@ -714,7 +716,7 @@
     return miss(plan).then(function (m) {
       if (!m) { toast('Die Ansicht hat nicht gemessen; die Aufteilung bleibt.'); return src === O().quelle() ? false : schreibe(titel, src, opt); }
       var f = m.ketten.filter(function (k) { return k && k.fehler; })[0];
-      if (f) { toast(TEXT[f.fehler] || 'Messen ging nicht.'); return src === O().quelle() ? false : schreibe(titel, src, opt); }
+      if (f) { if (!opt.still) toast(TEXT[f.fehler] || 'Messen ging nicht.'); return src === O().quelle() ? false : schreibe(titel, src, opt); }
       var neu = R.verteile(a, plan, m.ketten.map(function (k) { return k.anzahl; }));
       PB.letzteMessung = { plan: plan.map(function (k) { return { name: k.name, vorher: R.anzahlen(k) }; }), mass: m.ketten };
       var ueber = 0; m.ketten.forEach(function (k) { ueber += k.uebersatz || 0; });

@@ -124,6 +124,45 @@ const nur=process.argv.slice(2);
         await warte(600);const offen=await ev('!!document.querySelector(\'[data-sprache="autokorrektur-schalter"]\')');
         const t=await tipp();return Object.assign({dialog:d,nachKlick:danach,dialogNochOffen:offen},t);},autoMess);
     }
+    /* ---------- Textfluss (fluss.*) auf den Seiten div.page von lzk210-lernende ---------- */
+    const seitenMess=async()=>fev(`JSON.stringify([].slice.call(document.querySelectorAll('.page')).map(function(p){return [p.getAttribute('data-lw-kette'),p.children.length];}))`).then(JSON.parse);
+    const fuehre=async id=>ev(`Promise.resolve(LW.hoBand.fuehre(${JSON.stringify(id)})).then(function(x){return !!x;})`);
+    const klickMain=async(x,y)=>{for(const t of ['mouseMoved','mousePressed','mouseReleased'])await h.send('Input.dispatchMouseEvent',{type:t,x,y,button:t==='mouseMoved'?'none':'left',clickCount:1});};
+    const flussMess=async()=>({seiten:await seitenMess()});
+    const flussWirkung=async()=>{const s=await seitenMess();return {seiten:s,mitKette:s.filter(x=>x[0]).length,marken:s.map(x=>x[0])};};
+    if(lauf('fluss')){
+      await regel6('fluss.einschalten','lzk210-lernende.html',async()=>{const v=await flussMess();const ok=await fuehre('fluss.einschalten');await ruhe(1500);return {vorher:v,ergebnis:ok,nachher:await flussMess()};},flussWirkung);
+      await regel6('fluss.verbinden','lzk210-lernende.html',async()=>{const v=await flussMess();
+        await ev('window.__f=null;Promise.resolve(LW.hoBand.fuehre("fluss.verbinden")).then(function(x){window.__f=x;});1');await warte(2500);
+        const d=await ev(`(function(){var b=[].slice.call(document.querySelectorAll('#lw-dialoge button')).filter(function(x){return /Verbinden/.test(x.textContent);})[0];if(!b)return null;var r=b.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,text:(document.querySelector('#lw-dialoge')||{}).textContent.replace(/\s+/g,' ').slice(0,300)};})()`);
+        if(!d)throw new Error('Dialog «Verbinden» nicht da');await klickMain(d.x,d.y);await warte(2500);await ruhe(1500);
+        return {vorher:v,dialogText:d.text,nachher:await flussMess()};},flussWirkung);
+      await regel6('fluss.umschalten (aus zu an)','lzk210-lernende.html',async()=>{const v=await flussMess();const ok=await fuehre('fluss.umschalten');await ruhe(1500);return {vorher:v,ergebnis:ok,nachher:await flussMess()};},flussWirkung);
+    }
+    /* ausschalten und umschalten (an zu aus) auf einer Datei, die den Fluss schon hat (= Download von fluss.einschalten, Kopie lzk210-lernende-fluss.html) */
+    if(lauf('fluss2')){
+      await regel6('fluss.ausschalten','lzk210-lernende-fluss.html',async()=>{const v=await flussMess();const ok=await fuehre('fluss.ausschalten');await ruhe(1500);return {vorher:v,ergebnis:ok,nachher:await flussMess()};},flussWirkung);
+      await regel6('fluss.umschalten (an zu aus)','lzk210-lernende-fluss.html',async()=>{const v=await flussMess();const ok=await fuehre('fluss.umschalten');await ruhe(1500);return {vorher:v,ergebnis:ok,nachher:await flussMess()};},flussWirkung);
+    }
+    /* ---------- Kette (kette.*): zwei Rahmen der Seite 1 (q94, q104) ---------- */
+    const kettenWirkung=async()=>{const A=await ATTR();return fev(`(function(){return [94,104].map(function(q){var e=document.querySelector('[${A}="'+q+'"]');return e?[q,e.getAttribute('data-lw-kette'),e.children.length]:null;});})()`);};
+    const verkn=async(q1,q2)=>{await wahl(q1);await fuehre('kette.verknuepfen');await warte(500);const zw=await ev('LW.hoPB.zustand.kettenWahl');const p=await punkt(q2);await klick(p.x,p.y);await ruhe(1500);return zw;};
+    if(lauf('kette')){
+      await regel6('kette.verknuepfen','lzk210-lernende.html',async()=>{const v=await kettenWirkung();const zw=await verkn(94,104);return {vorher:v,wartetAufZiel:zw,nachher:await kettenWirkung()};},kettenWirkung);
+      await regel6('kette.trennen','lzk210-lernende.html',async()=>{await verkn(94,104);const k=await kettenWirkung();await wahl(104);const ok=await fuehre('kette.trennen');await ruhe(1500);return {nachVerknuepfen:k,ergebnis:ok,nachher:await kettenWirkung()};},kettenWirkung);
+      /* kette.zeigen ändert nur die Ansicht: Datei (sha) bleibt gleich, im Rahmen erscheint die Überlagerung */
+      {const id='kette.zeigen',b={id,datei:'lzk210-lernende.html'};b.shaOriginal=sha(fs.readFileSync(path.join(h.KOPIEN,b.datei)));b.oeffnen=await oeffne(b.datei);await ruhe();
+        const s0=await stand();await verkn(94,104);const dA=await dlSha();
+        const uebAus=await fev(`(function(){var k=document.querySelector('[data-lw-pb="ketten"]');return k?k.querySelectorAll('rect').length:0;})()`);
+        await fuehre('kette.zeigen');await warte(800);
+        const ueb=await fev(`(function(){var k=document.querySelector('[data-lw-pb="ketten"]');return k?{rect:k.querySelectorAll('rect').length,linien:k.querySelectorAll('line').length,texte:[].map.call(k.querySelectorAll('text'),function(t){return t.textContent;})}:null;})()`);
+        const dB=await dlSha();
+        await fuehre('kette.zeigen');await warte(800);
+        const uebWeg=await fev(`(function(){var k=document.querySelector('[data-lw-pb="ketten"]');return k?k.querySelectorAll('rect').length:0;})()`);
+        const s1=await stand();await rueck(s1.rueck-s0.rueck);const dC=await dlSha();
+        b.ergebnis={ueberlagerungVorZeigen:uebAus,ueberlagerungAn:ueb,ueberlagerungNachZweitemZeigen:uebWeg,schritte:s1.rueck-s0.rueck,download1:{sha:dA&&dA.sha,anders:!!dA&&dA.sha!==b.shaOriginal},downloadMitAnzeige:{sha:dB&&dB.sha,gleichWieDownload1:!!dB&&!!dA&&dB.sha===dA.sha},download2:{sha:dC&&dC.sha,gleichOriginal:!!dC&&dC.sha===b.shaOriginal}};
+        erg[id]=b;fs.writeFileSync(ERG,JSON.stringify(erg,null,1));log(id,b.ergebnis);}
+    }
   }catch(e){log('FEHLER',e.stack.slice(0,800));}
   log('Rahmen erreicht über',h.weg.art);log('Konsole',h.konsole.slice(0,12));
   log('Downloads-Ordner nachher','(Cloud: keine Zählung; Downloads nur in dl/)');

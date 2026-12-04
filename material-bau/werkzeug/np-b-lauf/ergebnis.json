@@ -420,5 +420,635 @@
    "q": 48,
    "text": "Aufgaben und vier können "
   }
+ },
+ "fluss.einschalten": {
+  "id": "fluss.einschalten",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "vorher": {
+    "seiten": [
+     [
+      null,
+      22
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      12
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      10
+     ]
+    ]
+   },
+   "ergebnis": true,
+   "nachher": {
+    "seiten": [
+     [
+      "haupt:1",
+      22
+     ],
+     [
+      "haupt:2",
+      8
+     ],
+     [
+      "haupt:3",
+      12
+     ],
+     [
+      "haupt:4",
+      8
+     ],
+     [
+      "haupt:5",
+      8
+     ],
+     [
+      "haupt:6",
+      10
+     ]
+    ]
+   }
+  },
+  "schritte": 1,
+  "letzter": "Textfluss einschalten",
+  "unterschied": {
+   "alt": "><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagr",
+   "neu": " data-lw-kette=\"haupt:1\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagramme. Der grosse Marker (#ah) ist auf die\n       Seitenpfeile ausgelegt und wird in einer Diagramm-viewBox so gross, dass er den\n       Text ueberdeckt. In kette_grafik.py wird",
+   "start": 4981
+  },
+  "download1": {
+   "datei": "224e7c61-d9d8-4055-9fc0-4d369a468cd3",
+   "sha": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+   "anders": true
+  },
+  "download2": {
+   "datei": "2e1b2bc7-bec3-44f3-a62f-842fea3577be",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "seiten": [
+    [
+     "haupt:1",
+     22
+    ],
+    [
+     "haupt:2",
+     8
+    ],
+    [
+     "haupt:3",
+     12
+    ],
+    [
+     "haupt:4",
+     8
+    ],
+    [
+     "haupt:5",
+     8
+    ],
+    [
+     "haupt:6",
+     10
+    ]
+   ],
+   "mitKette": 6,
+   "marken": [
+    "haupt:1",
+    "haupt:2",
+    "haupt:3",
+    "haupt:4",
+    "haupt:5",
+    "haupt:6"
+   ]
+  }
+ },
+ "fluss.verbinden": {
+  "id": "fluss.verbinden",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "vorher": {
+    "seiten": [
+     [
+      null,
+      22
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      12
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      10
+     ]
+    ]
+   },
+   "dialogText": "Seiten zu einem Text trom verbindenSeiten: 6. Die Blöcke die er Seiten haben eine fe te Lage (ab olut, left/top). Dort flie t kein Text; die Verbindung wird ge chrieben, die Aufteilung bleibt wie  ie i t. Die Verbindung  teht danach in der Datei (data-lw-kette).AbbrechenVerbinden",
+   "nachher": {
+    "seiten": [
+     [
+      "haupt:1",
+      22
+     ],
+     [
+      "haupt:2",
+      8
+     ],
+     [
+      "haupt:3",
+      12
+     ],
+     [
+      "haupt:4",
+      8
+     ],
+     [
+      "haupt:5",
+      8
+     ],
+     [
+      "haupt:6",
+      10
+     ]
+    ]
+   }
+  },
+  "schritte": 1,
+  "letzter": "Textfluss einschalten",
+  "unterschied": {
+   "alt": "><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagr",
+   "neu": " data-lw-kette=\"haupt:1\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagramme. Der grosse Marker (#ah) ist auf die\n       Seitenpfeile ausgelegt und wird in einer Diagramm-viewBox so gross, dass er den\n       Text ueberdeckt. In kette_grafik.py wird",
+   "start": 4981
+  },
+  "download1": {
+   "datei": "7ac255fb-6b14-462b-96e4-c1faefc5e945",
+   "sha": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+   "anders": true
+  },
+  "download2": {
+   "datei": "349af523-527a-44f3-8586-d760cee2355f",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "seiten": [
+    [
+     "haupt:1",
+     22
+    ],
+    [
+     "haupt:2",
+     8
+    ],
+    [
+     "haupt:3",
+     12
+    ],
+    [
+     "haupt:4",
+     8
+    ],
+    [
+     "haupt:5",
+     8
+    ],
+    [
+     "haupt:6",
+     10
+    ]
+   ],
+   "mitKette": 6,
+   "marken": [
+    "haupt:1",
+    "haupt:2",
+    "haupt:3",
+    "haupt:4",
+    "haupt:5",
+    "haupt:6"
+   ]
+  }
+ },
+ "fluss.umschalten (aus zu an)": {
+  "id": "fluss.umschalten (aus zu an)",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "vorher": {
+    "seiten": [
+     [
+      null,
+      22
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      12
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      10
+     ]
+    ]
+   },
+   "ergebnis": true,
+   "nachher": {
+    "seiten": [
+     [
+      "haupt:1",
+      22
+     ],
+     [
+      "haupt:2",
+      8
+     ],
+     [
+      "haupt:3",
+      12
+     ],
+     [
+      "haupt:4",
+      8
+     ],
+     [
+      "haupt:5",
+      8
+     ],
+     [
+      "haupt:6",
+      10
+     ]
+    ]
+   }
+  },
+  "schritte": 1,
+  "letzter": "Textfluss einschalten",
+  "unterschied": {
+   "alt": "><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagr",
+   "neu": " data-lw-kette=\"haupt:1\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagramme. Der grosse Marker (#ah) ist auf die\n       Seitenpfeile ausgelegt und wird in einer Diagramm-viewBox so gross, dass er den\n       Text ueberdeckt. In kette_grafik.py wird",
+   "start": 4981
+  },
+  "download1": {
+   "datei": "31aa3bb6-828f-483c-9cd1-f185a1d3e7dd",
+   "sha": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+   "anders": true
+  },
+  "download2": {
+   "datei": "ec97719b-5133-4b85-8797-08ed71cfe4f8",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "seiten": [
+    [
+     "haupt:1",
+     22
+    ],
+    [
+     "haupt:2",
+     8
+    ],
+    [
+     "haupt:3",
+     12
+    ],
+    [
+     "haupt:4",
+     8
+    ],
+    [
+     "haupt:5",
+     8
+    ],
+    [
+     "haupt:6",
+     10
+    ]
+   ],
+   "mitKette": 6,
+   "marken": [
+    "haupt:1",
+    "haupt:2",
+    "haupt:3",
+    "haupt:4",
+    "haupt:5",
+    "haupt:6"
+   ]
+  }
+ },
+ "fluss.ausschalten": {
+  "id": "fluss.ausschalten",
+  "datei": "lzk210-lernende-fluss.html",
+  "shaOriginal": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "vorher": {
+    "seiten": [
+     [
+      "haupt:1",
+      22
+     ],
+     [
+      "haupt:2",
+      8
+     ],
+     [
+      "haupt:3",
+      12
+     ],
+     [
+      "haupt:4",
+      8
+     ],
+     [
+      "haupt:5",
+      8
+     ],
+     [
+      "haupt:6",
+      10
+     ]
+    ]
+   },
+   "ergebnis": true,
+   "nachher": {
+    "seiten": [
+     [
+      null,
+      22
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      12
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      10
+     ]
+    ]
+   }
+  },
+  "schritte": 1,
+  "letzter": "Textfluss ausschalten",
+  "unterschied": {
+   "alt": " data-lw-kette=\"haupt:1\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine S",
+   "neu": "><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagramme. Der grosse Marker (#ah) ist auf die\n       Seitenpfeile ausgelegt und wird in einer Diagramm-viewBox so gross, dass er den\n       Text ueberdeckt. In kette_grafik.py wird darum immer #ahs verwen",
+   "start": 4981
+  },
+  "download1": {
+   "datei": "2272543b-8895-4d40-a7a9-1a0ee2210756",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "anders": true
+  },
+  "download2": {
+   "datei": "6cb90baf-6edf-469d-a33d-37ebbcad4ce6",
+   "sha": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "seiten": [
+    [
+     null,
+     22
+    ],
+    [
+     null,
+     8
+    ],
+    [
+     null,
+     12
+    ],
+    [
+     null,
+     8
+    ],
+    [
+     null,
+     8
+    ],
+    [
+     null,
+     10
+    ]
+   ],
+   "mitKette": 0,
+   "marken": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "fluss.umschalten (an zu aus)": {
+  "id": "fluss.umschalten (an zu aus)",
+  "datei": "lzk210-lernende-fluss.html",
+  "shaOriginal": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "vorher": {
+    "seiten": [
+     [
+      "haupt:1",
+      22
+     ],
+     [
+      "haupt:2",
+      8
+     ],
+     [
+      "haupt:3",
+      12
+     ],
+     [
+      "haupt:4",
+      8
+     ],
+     [
+      "haupt:5",
+      8
+     ],
+     [
+      "haupt:6",
+      10
+     ]
+    ]
+   },
+   "ergebnis": true,
+   "nachher": {
+    "seiten": [
+     [
+      null,
+      22
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      12
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      10
+     ]
+    ]
+   }
+  },
+  "schritte": 1,
+  "letzter": "Textfluss ausschalten",
+  "unterschied": {
+   "alt": " data-lw-kette=\"haupt:1\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine S",
+   "neu": "><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagramme. Der grosse Marker (#ah) ist auf die\n       Seitenpfeile ausgelegt und wird in einer Diagramm-viewBox so gross, dass er den\n       Text ueberdeckt. In kette_grafik.py wird darum immer #ahs verwen",
+   "start": 4981
+  },
+  "download1": {
+   "datei": "f37b288e-9272-4b82-ad0f-69330c7e2231",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "anders": true
+  },
+  "download2": {
+   "datei": "e1bc13d6-234e-4114-a3c1-f899357006ae",
+   "sha": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "seiten": [
+    [
+     null,
+     22
+    ],
+    [
+     null,
+     8
+    ],
+    [
+     null,
+     12
+    ],
+    [
+     null,
+     8
+    ],
+    [
+     null,
+     8
+    ],
+    [
+     null,
+     10
+    ]
+   ],
+   "mitKette": 0,
+   "marken": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
  }
 }
