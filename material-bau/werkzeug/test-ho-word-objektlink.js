@@ -53,9 +53,10 @@ function bild(id, link) { return { id: id, typ: 'form', form: 'rechteck', x: 40,
 function ausfuehren(d) {
   var kopie = LW.story && LW.story.kopie ? LW.story.kopie(d) : d;
   return LW.docxExport.erzeuge(kopie).then(function (b) { return b.arrayBuffer(); }).then(function (ab) { return JSZip.loadAsync(Buffer.from(ab)); })
-    .then(function (z) { return z.file('word/document.xml').async('string'); })
+    .then(function (z) { MEDIEN = Object.keys(z.files).filter(function (n) { return /^word\/media\//.test(n); }); return z.file('word/document.xml').async('string'); })
     .then(function (x) { return { xml: x, meldungen: (LW.docxExport.meldungen || []).slice() }; });
 }
+var MEDIEN = [];
 function anz(s, re) { return (s.match(re) || []).length; }
 // reine Funktion
 var lx = LW.docxExport.linkXml('<w:p><w:r><w:t>a</w:t></w:r><w:r><w:drawing><wp:docPr id="1" name="lw_b3Form"/></w:drawing></w:r></w:p>');
@@ -73,6 +74,10 @@ d.seiten[0].rahmen.push(bild('o4', '#gibtsnicht'));
 var s2 = JSON.parse(JSON.stringify(d.seiten[0])); s2.id = 's2x'; s2.rahmen = s2.rahmen.slice(0, 1); s2.rahmen[0].id = 'rz2'; s2.rahmen[0].bloecke = [];
 d.seiten.push(s2);
 d.seiten[0].animationen = [{ id: 'a1' }, { id: 'a2' }]; d.seiten[1].uebergang = 'blende';
+// GIF-Bild im Text (früher «Bildtyp image/gif wird nicht unterstützt» und Platzhalter): als GIF in word/media
+var GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
+LW.medien = Object.assign(LW.medien || {}, { hole: function (id) { return id === 'gif1' ? { typ: 'image/gif', name: 'g.gif', bpx: 1, hpx: 1, bytes: function () { return new Uint8Array(GIF); } } : null; } });
+d.seiten[0].rahmen[0].bloecke.push({ id: 'bg', typ: 'bild', medienId: 'gif1', b: 20, v: 1, alt: 'G' });
 ausfuehren(d).then(function (r) {
   var x = r.xml;
   pruefe('Sprung #b2: Link auf Textmarke lw_b2', /<w:hyperlink w:anchor="lw_b2" w:history="1"><w:r>(?:(?!<\/w:r>)[\s\S])*<w:drawing>/.test(x));
@@ -82,6 +87,7 @@ ausfuehren(d).then(function (r) {
   pruefe('keine Marke übrig', !/[]/.test(x));
   pruefe('Sprung ins Leere: Meldung', r.meldungen.some(function (m) { return m.indexOf('führt ins Leere') >= 0; }));
   pruefe('alte Ablehnung «in Word nicht möglich» weg', !r.meldungen.some(function (m) { return m.indexOf('in Word nicht möglich') >= 0; }));
+  pruefe('GIF als Bild in word/media (kein Platzhalter)', MEDIEN.some(function (n) { return /\.gif$/.test(n); }) && !r.meldungen.some(function (m) { return /Bildtyp/.test(m); }));
   pruefe('Animationen und Übergänge im Bericht', r.meldungen.some(function (m) { return m.indexOf('2 Animationen und ein Übergang fehlen in der Word-Datei') >= 0; }));
   require('fs').writeFileSync(process.env.LW_DOCX_AUS || '/dev/null', x);
 }).catch(function (e) { fehler++; console.log('FEHLER: Ausnahme ' + (e && e.stack || e)); }).then(function () {

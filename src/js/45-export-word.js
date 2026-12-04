@@ -269,9 +269,9 @@
       var w = Math.max(1, Math.round(SYM_HOEHE_PX * a)), S = 4;
       return LW.objekte.svgZuPng(svg, w * S, SYM_HOEHE_PX * S).then(function (q) { return { bytes: q.bytes, art: 'png', b: w, h: SYM_HOEHE_PX }; });
     }
-    var art = /jpe?g/i.test(typ) ? 'jpg' : /png/i.test(typ) ? 'png' : null;
-    if (!art) return Promise.reject(new Error('Bildtyp'));
+    var art = /jpe?g/i.test(typ) ? 'jpg' : /png/i.test(typ) ? 'png' : /gif/i.test(typ) ? 'gif' : /bmp/i.test(typ) ? 'bmp' : null;   // nacht/ablehnungen: GIF/BMP direkt
     var a2 = m.bpx > 0 && m.hpx > 0 ? m.bpx / m.hpx : 1;
+    if (!art) return rasterAlsPng(m).then(function (png) { return { bytes: png, art: 'png', b: Math.max(1, Math.round(SYM_HOEHE_PX * a2)), h: SYM_HOEHE_PX }; });   // WebP u. a. als PNG
     return Promise.resolve({ bytes: m.bytes(), art: art, b: Math.max(1, Math.round(SYM_HOEHE_PX * a2)), h: SYM_HOEHE_PX });
   }
   /* -> Promise { doc: Kopie mit Marken, tabelle: [ { bytes, art, b, h } | null ], verloren: Zahl } */
@@ -1065,7 +1065,9 @@
       if (!typ && istSvg(m)) {
         return svgAlsPng(m, wPx, hPx).then(function (png) { return mitBild(png.bytes, 'png'); }, function () { return fehlt('das SVG-Bild liess sich nicht in ein PNG umrechnen'); });
       }
-      if (!typ) return fehlt('Bildtyp ' + (m.typ || 'unbekannt') + ' wird nicht unterstützt');
+      if (!typ && /gif/i.test(m.typ || '')) return mitBild(m.bytes(), 'gif');   // nacht/ablehnungen: Word kennt GIF (docx ImageRun type 'gif')
+      if (!typ && /bmp/i.test(m.typ || '')) return mitBild(m.bytes(), 'bmp');
+      if (!typ) return rasterAlsPng(m).then(function (png) { return mitBild(png, 'png'); }, function () { return fehlt('der Bildtyp ' + (m.typ || 'unbekannt') + ' liess sich im Browser nicht in PNG umrechnen'); });   // WebP, AVIF u. a.: als PNG
       return mitBild(m.bytes(), typ);
       function mitBild(daten, art) {
       var o = { type: art, data: daten, transformation: { width: wPx, height: hPx } };
@@ -1085,6 +1087,22 @@
   }
   /* SVG-Medium (typ image/svg+xml) -> PNG-Bytes über LW.objekte.svgZuPng (Dreifachauflösung, damit es scharf bleibt) */
   function istSvg(m) { return /svg/i.test((m && m.typ) || ''); }
+  /* nacht/ablehnungen: Bild, das der Browser zeigt (WebP, AVIF, ICO …), über ein Canvas als PNG in Originalgrösse -> Promise<Uint8Array> */
+  function rasterAlsPng(m) {
+    return new Promise(function (ok, nein) {
+      var by = m.bytes(), s = '';
+      for (var i = 0; i < by.length; i += 0x8000) s += String.fromCharCode.apply(null, by.subarray ? by.subarray(i, i + 0x8000) : Array.prototype.slice.call(by, i, i + 0x8000));
+      var im = new Image();
+      im.onload = function () {
+        try {
+          var c = document.createElement('canvas'); c.width = Math.max(1, im.naturalWidth); c.height = Math.max(1, im.naturalHeight);
+          c.getContext('2d').drawImage(im, 0, 0); ok(bytesAusDataUrl(c.toDataURL('image/png')));
+        } catch (e) { nein(e); }
+      };
+      im.onerror = function () { nein(new Error('nicht lesbar')); };
+      im.src = 'data:' + (m.typ || 'image/png') + ';base64,' + btoa(s);
+    });
+  }
   function svgAlsPng(m, wPx, hPx) {
     return Promise.resolve().then(function () {
       var svg = new TextDecoder('utf-8').decode(m.bytes());
@@ -1569,9 +1587,12 @@
       if (p && p.bytes && /svg/i.test(String(p.mime || ''))) {
         return svgAlsPng({ bytes: function () { return p.bytes; } }, px(+r.b || 10), px(+r.h || 10)).then(function (q) { return { bytes: q.bytes, mime: 'image/png' }; });
       }
+      if (p && p.bytes && /^image\//i.test(String(p.mime || '')) && !/jpe?g|png|gif|bmp/i.test(String(p.mime))) {   // nacht/ablehnungen: WebP u. a. als PNG
+        return rasterAlsPng({ typ: p.mime, bytes: function () { return p.bytes; } }).then(function (b) { return { bytes: b, mime: 'image/png' }; });
+      }
       return p;
     }).then(function (p) {
-      var mime = String((p && p.mime) || ''), typ = /jpe?g/i.test(mime) ? 'jpg' : /png/i.test(mime) ? 'png' : null;
+      var mime = String((p && p.mime) || ''), typ = /jpe?g/i.test(mime) ? 'jpg' : /png/i.test(mime) ? 'png' : /gif/i.test(mime) ? 'gif' : /bmp/i.test(mime) ? 'bmp' : null;
       if (!p || !p.bytes || !typ) throw new Error('kein Bild');
       var bMm = +r.b || 10, hMm = +r.h || 10;
       if (opt.breiteMax && bMm > opt.breiteMax) { hMm = hMm * opt.breiteMax / bMm; bMm = opt.breiteMax; }
