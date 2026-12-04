@@ -1532,9 +1532,11 @@
     src = R.attrs(Q().analysiere(src), [q], 'data-lw-formel', latex);
     return R.stile(Q().analysiere(src), [q], { width: (Math.round(Math.max(1, +bMm || 0) * 10) / 10) + 'mm', height: 'auto' });
   };
-  R.mediumHtml = function (adresse) {   // Video oder Ton über eine Adresse (Datei neben der HTML oder https); keine eingebetteten Daten
-    adresse = String(adresse || '').trim(); if (!adresse || /^data:/i.test(adresse) || !R.urlGut(adresse)) return fehl('link');
-    var ton = /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus)(\?|#|$)/i.test(adresse);
+  R.mediumHtml = function (adresse) {   // Video oder Ton über eine Adresse (Datei neben der HTML oder https) oder eingebettet (data:video/…, data:audio/…; nacht/ablehnungen, wie Word)
+    adresse = String(adresse || '').trim();
+    var dm = /^data:(video|audio)\/[\w.+-]+[;,]/i.exec(adresse);
+    if (!adresse || (/^data:/i.test(adresse) && !dm) || (!dm && !R.urlGut(adresse))) return fehl('link');
+    var ton = dm ? dm[1].toLowerCase() === 'audio' : /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus)(\?|#|$)/i.test(adresse);
     return ton ? '<audio src="' + escA(adresse) + '" controls></audio>' : '<video src="' + escA(adresse) + '" controls style="max-width:100%"></video>';
   };
   /* Eigene HTML-Bausteine: Ausschnitt eines Elements; beim Einsetzen fallen id-Attribute weg (sonst doppelte Sprungziele) */
@@ -3006,9 +3008,18 @@
   });
   /* Video oder Ton einfügen (über eine Adresse) */
   def('medium.einfuegen', zielGrund, function (arg) {
-    var go = function (v) { var h = R.mediumHtml(v); if (R.istFehler(h)) { toast('Bitte eine Adresse angeben: eine Datei neben der HTML (z. B. film.mp4) oder https://…'); return false; } return einsetzen(/^<audio/.test(h) ? 'Ton einfügen' : 'Video einfügen', h, 'nach'); };
+    var go = function (v) { var h = R.mediumHtml(v); if (R.istFehler(h)) { toast('Bitte eine Video- oder Tondatei wählen oder eine Adresse angeben: eine Datei neben der HTML (z. B. film.mp4) oder https://…'); return false; } return einsetzen(/^<audio/.test(h) ? 'Ton einfügen' : 'Video einfügen', h, 'nach'); };
     if (typeof arg === 'string') return go(arg);
-    return ui.eingabe('Video oder Ton einfügen', 'Adresse der Datei: neben der HTML (z. B. film.mp4, ton.mp3) oder https://… Die Datei wird nicht eingebettet.', '', 'Einfügen').then(function (v) { return v ? go(v) : false; });
+    var adresse = function () { return ui.eingabe('Video oder Ton einfügen', 'Adresse der Datei: neben der HTML (z. B. film.mp4, ton.mp3) oder https://…', '', 'Einfügen').then(function (v) { return v ? go(v) : false; }); };
+    var einbetten = function () { return B.dateiWaehlen('video/*,audio/*').then(function (d) { return d ? go(d) : false; }); };   // nacht/ablehnungen: eingebettet in die HTML-Datei
+    return new Promise(function (ok) {
+      var gewaehlt = false;
+      ui.dialog({ titel: 'Video oder Ton einfügen', breite: 460, inhalt: ui.el('p', { text: 'Die Datei in die HTML einbetten (wie Word: die HTML wird um die Grösse der Datei grösser) oder über eine Adresse verknüpfen?' }),
+        knoepfe: [{ text: 'Abbrechen', art: 'ghost' },
+          { text: 'Adresse …', aktion: function () { gewaehlt = true; ok(adresse()); } },
+          { text: 'Datei einbetten …', art: 'haupt', aktion: function () { gewaehlt = true; ok(einbetten()); } }],
+        beimSchliessen: function () { if (!gewaehlt) ok(false); } });
+    });
   });
   /* Eigene HTML-Bausteine (Ablage «ho-bausteine», gelten in allen Originalen) */
   var HB = 'ho-bausteine', hbListe = [];
