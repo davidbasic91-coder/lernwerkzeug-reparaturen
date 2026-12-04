@@ -1,0 +1,635 @@
+{
+ "info": {
+  "attr": "data-lw-q-q9ndzvvq",
+  "sichtbareTextknoten": 84,
+  "stellen": 77,
+  "arten": {
+   "anders": 77
+  },
+  "beispiele": [
+   "Lernbegleiter",
+   "LS 1.07",
+   "Entwurf zur Durchsicht. Die Inhalte sind",
+   "LS 1.07 | Menschen mit Beeinträchtigung",
+   "Planen"
+  ]
+ },
+ "res": [
+  {
+   "i": 0,
+   "txt": "Lernbegleiter",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Lernbegleiter \",\"segs\":1},{\"a\":\"v\",\"w\":\"LS 1.07\"}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 1,
+   "txt": "LS 1.07",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[]}]",
+   "dg": false
+  },
+  {
+   "i": 2,
+   "txt": "Entwurf zur Durchsicht. Die Inhalte sind noch nich",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Entwurf zur Durchsicht. Die In\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 3,
+   "txt": "LS 1.07 | Menschen mit Beeinträchtigung",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"LS 1.07 | Menschen mit Beeintr\",\"segs\":4}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 4,
+   "txt": "Planen",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 5,
+   "txt": "Einzel- und Gruppenaktivitäten zielorientiert plan",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"v\",\"w\":\"Einzel- und Gruppenaktivitäten\"}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 6,
+   "txt": "42 Übungen warten auf Sie. Jeder Punkt ist eine Üb",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"42 Übungen warten auf Sie. Jed\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 7,
+   "txt": "offen",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 8,
+   "txt": "begonnen",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 9,
+   "txt": "sitzt",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 10,
+   "txt": "Wo stehen Sie?",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 11,
+   "txt": "Weiter üben",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 12,
+   "txt": "Wo stehen Sie?",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 13,
+   "txt": "Schätzen Sie jedes Lernziel ein. Dann sehen Sie, w",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Schätzen Sie jedes Lernziel ei\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 14,
+   "txt": "Die K-Stufe zeigt, wie anspruchsvoll ein Lernziel ",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Die K-Stufe zeigt, wie anspruc\",\"segs\":3}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 15,
+   "txt": "Planung und Aktivität",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Planung und Aktivität\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 16,
+   "txt": "Ich kann mich mit dem Thema Planung auseinanderset",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Ich kann mich mit dem Thema Pl\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 17,
+   "txt": "Neu für mich",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Neu für mich\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 18,
+   "txt": "Unsicher",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Unsicher\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 19,
+   "txt": "Sitzt",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 20,
+   "txt": "Ich kann den Begriff Planung definieren und versch",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Ich kann den Begriff Planung d\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 21,
+   "txt": "Neu für mich",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Neu für mich\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 22,
+   "txt": "Unsicher",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Unsicher\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 23,
+   "txt": "Sitzt",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 24,
+   "txt": "Ich kann den Begriff Aktivität (Einzelaktivität, G",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Ich kann den Begriff Aktivität\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 25,
+   "txt": "Neu für mich",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Neu für mich\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 26,
+   "txt": "Unsicher",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Unsicher\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 27,
+   "txt": "Sitzt",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 28,
+   "txt": "Ich kann in konkreten Praxisbeispielen die Vorteil",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Ich kann in konkreten Praxisbe\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 29,
+   "txt": "Neu für mich",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Neu für mich\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 30,
+   "txt": "Unsicher",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Unsicher\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 31,
+   "txt": "Sitzt",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 32,
+   "txt": "In sechs Schritten planen",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"In sechs Schritten planen\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 33,
+   "txt": "Ich kann mithilfe der 6-Schritte-Treppe eine bedür",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Ich kann mithilfe der 6-Schrit\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 34,
+   "txt": "Neu für mich",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Neu für mich\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 35,
+   "txt": "Unsicher",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Unsicher\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 36,
+   "txt": "Sitzt",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 37,
+   "txt": "Ich kann anhand der Checklisten der 6-Schritte-Met",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Ich kann anhand der Checkliste\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 38,
+   "txt": "Neu für mich",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Neu für mich\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 39,
+   "txt": "Unsicher",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Unsicher\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 40,
+   "txt": "Sitzt",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 41,
+   "txt": "Ziele formulieren und prüfen",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Ziele formulieren und prüfen\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 42,
+   "txt": "Ich kann die Bedeutung von Zielen für mich selbst ",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Ich kann die Bedeutung von Zie\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 43,
+   "txt": "Neu für mich",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Neu für mich\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 44,
+   "txt": "Unsicher",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Unsicher\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 45,
+   "txt": "Sitzt",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 46,
+   "txt": "Ich kann Ziele nach SMART und nach den W-Fragen fo",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Ich kann Ziele nach SMART und \",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 47,
+   "txt": "Neu für mich",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Neu für mich\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 48,
+   "txt": "Unsicher",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Unsicher\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 49,
+   "txt": "Sitzt",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 50,
+   "txt": "Ich kann formulierte Ziele (eigene oder fremde Zie",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Ich kann formulierte Ziele (ei\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 51,
+   "txt": "Neu für mich",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Neu für mich\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 52,
+   "txt": "Unsicher",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Unsicher\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 53,
+   "txt": "Sitzt",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 54,
+   "txt": "Ihr Vorschlag erscheint hier.",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Ihr Vorschlag erscheint hier.\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 55,
+   "txt": "Wählen Sie bei jedem Lernziel «Neu für mich», «Uns",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Wählen Sie bei jedem Lernziel \",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 56,
+   "txt": "Verstehen",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 57,
+   "txt": "Erklärungen und Begriffe. In Ruhe lesen.",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Erklärungen und Begriffe. In R\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 58,
+   "txt": "18 Erklärungen, 47 Begriffe",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"18 Erklärungen, 47 Begriffe\",\"segs\":2}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 59,
+   "txt": "Abrufen",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 60,
+   "txt": "Karten, Rätsel und Quiz. Kurz und oft.",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Karten, Rätsel und Quiz. Kurz \",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 61,
+   "txt": "47 Karteikarten, 12 Rätsel und Spiele",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"47 Karteikarten, 12 Rätsel und\",\"segs\":3}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 62,
+   "txt": "Üben",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 63,
+   "txt": "Aufgaben mit Tipps. So oft Sie wollen.",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Aufgaben mit Tipps. So oft Sie\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 64,
+   "txt": "25 Übungen",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 65,
+   "txt": "Am Fall",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 66,
+   "txt": "Die Praxissituation. Wissen anwenden.",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Die Praxissituation. Wissen an\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 67,
+   "txt": "5 Teile, 5 Übungen",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"5 Teile, 5 Übungen\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 68,
+   "txt": "Prüfungsnah",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 69,
+   "txt": "Aufgaben wie im QV. Mit Anleitung.",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Aufgaben wie im QV. Mit Anleit\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 70,
+   "txt": "2 Aufgaben im QV-Format",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"v\",\"w\":\"2 Aufgaben im QV-Format\"}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 71,
+   "txt": "Mein Stand",
+   "ce": false,
+   "nt": [],
+   "lg": "[]",
+   "dg": true
+  },
+  {
+   "i": 72,
+   "txt": "Was sitzt. Was Sie noch üben.",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Was sitzt. Was Sie noch üben.\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 73,
+   "txt": "Lernstand je Lernziel",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Lernstand je Lernziel\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 74,
+   "txt": "Lernbegleiter LS 1.07 | Einzel- und Gruppenaktivit",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Lernbegleiter LS 1.07 | Einzel\",\"segs\":4}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 75,
+   "txt": "FaBe EFZ verkürzte Grundbildung | Menschen mit Bee",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"FaBe EFZ verkürzte Grundbildun\",\"segs\":2}],\"ek\":0}]",
+   "dg": false
+  },
+  {
+   "i": 76,
+   "txt": "Ihre Antworten bleiben auf diesem Gerät. Nichts wi",
+   "ce": true,
+   "nt": [],
+   "lg": "[{\"art\":\"bearbeite\",\"erz\":[{\"a\":\"l\",\"w\":\"Ihre Antworten bleiben auf die\",\"segs\":1}],\"ek\":0}]",
+   "dg": false
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+Merge nacht/ls107b (c545b4a) in cloud/basis: Skript-Text ls107, Knoten ohne Zuordnung, durchlässiger Text
+
+Gemischt: origin/nacht/ls107b (c545b4a) auf origin/cloud/basis (7179d69).
+
+Konflikt 1: src/js/35c-ho-bruecke.js, erzeugtEintragen (Zuordnung je Textknoten)
+- Basis (mac-modell-skript, über nacht/mac-einbau-alles): neuer Zweig
+  «else if (z.art === 'v') erzL.set(...)» für Text mit mehreren möglichen Quellen.
+- nacht/ls107b: neuer Zweig «else if (z.art === 'x') erzX.set(...)» merkt
+  Knoten ohne Zuordnung, damit sie sich erst beim Ändern melden.
+- Lösung: beide Zweige hintereinander. Die Arten 'v' und 'x' schliessen sich
+  aus (ein Eintrag hat genau eine art), keine Seite verändert die andere.
+
+Konflikt 2: src/js/35c-ho-bruecke.js, flushKarte (Schreiben beim Verlassen)
+- Basis: Aufteilung in aeK/aeL/aeV; «v»-Knoten senden 'erztext' an das Werkzeug.
+- nacht/ls107b: vor jeder Aufteilung Prüfung, ob ein Knoten ohne Zuordnung
+  (erzX) geändert wurde -> sichtbare Meldung, nichts wird geschrieben.
+- Lösung: Basis-Fassung mit aeV übernommen und die erzX-Prüfung des
+  Nachtzweigs an den Anfang gesetzt, vor die aeV-Schleife. Grund: die Regel
+  des Nachtzweigs heisst «nichts wird geschrieben»; stünde sie nach der
+  aeV-Schleife, ginge bei einer gemischten Änderung (x und v im selben
+  Element) schon ein 'erztext' hinaus. So gilt: ein geänderter x-Knoten
+  verhindert jedes Schreiben, sonst läuft der Weg der Basis unverändert.
+
+src/js/35q-ho-erzeugt.js: von git ohne Konflikt gemischt; der Inhalt ist
+gleich dem Diff von c545b4a (nutzungen0: plain-Stellen, String(x).replace).
+Die Basis hat in 35q andere Funktionen geändert (skanne, Titel), nicht
+nutzungen0. Keine Handarbeit nötig.
+
+Weitere automatisch gemischte Stellen in 35c, nachgelesen:
+- erzeugtAblehnen: nur der angeklickte Knoten lehnt ab (Nachtzweig).
+- dblclick: durchsichtig() des Nachtzweigs vor gestempelt(); danach
+  wortAmPunkt() der Basis. wortAmPunkt lässt ein Wort, das ganz in einem
+  Textknoten liegt, unverändert; das Wort aus durchsichtig() liegt immer in
+  einem Knoten.
+
+Geprüft: python3 -I bauen.py 0; werkzeuge/q01/alle-tests.sh GRÜN 134 Reihen
+(darunter test-ho-ls107b 116, test-ho-erzeugt 118, test-ho-bruecke 199,
+Chrome-Tests skriptfett-echt, herkunft-echt, umbruch-echt, browser-ho);
+vergleich/ls107b/klopf.js an lernbegleiter-ls107 (sha 0405c26f):
+77 Stellen, 54 bearbeitbar, 23 Dialog, 0 still, 0 nicht erreichbar,
+Quelle unverändert. Bericht: docs/pruefung/bericht-ls107b.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
