@@ -340,12 +340,41 @@
        Vorlage mit ${…}: gleich, jeder Ausdruck wird dabei maskiert (String(…).replace(/[&<>]/g, …)), damit ein berechneter Wert nicht als HTML gelesen wird.
      Alle anderen Stellen des Skripts bleiben Byte für Byte gleich. Ob die Stelle eine solche ist, entscheidet E.stelle aus dem Quelltext um die Zeichenkette. */
   var KIND_AUFRUF = { h: 2, append: 0, prepend: 0, before: 0, after: 0, replaceChildren: 0, appendChild: -1 };
+  /* Eine Hilfsfunktion des Skripts (function name(a, b, c) { … }), die ihr Argument Nr. arg unverändert als Kindtext an h(…) oder append(…) weitergibt (der Parameter kommt im Rumpf genau einmal vor,
+     als ganzes Kind-Argument): ein Text, der ihr übergeben wird, wird dort als Kindtext eingesetzt, ein Fragment geht also ebenso durch. */
+  function rumpfNach(src, i) {   // i zeigt auf «{»; gibt den Rumpf ohne Klammern zurück oder null
+    var tief = 0, n = Math.min(src.length, i + 3000), q = '';
+    for (var j = i; j < n; j++) {
+      var c = src.charAt(j);
+      if (q) { if (c === '\\') j++; else if (c === q) q = ''; continue; }
+      if (c === '"' || c === "'" || c === '`') { q = c; continue; }
+      if (c === '{') tief++; else if (c === '}' && --tief === 0) return src.slice(i + 1, j);
+    }
+    return null;
+  }
+  var cacheW = Object.create(null);
+  E.leitetWeiter = function (src, name, arg) {
+    var key = name + ':' + arg + ':' + src.length;
+    if (key in cacheW) return cacheW[key];
+    var erg = false, m = new RegExp('function\\s+' + name.replace(/[^\w$]/g, '') + '\\s*\\(([^)]*)\\)\\s*\\{').exec(src);
+    if (m && name === name.replace(/[^\w$]/g, '')) {
+      var ps = m[1].split(',').map(function (x) { return x.trim(); }), p = ps[arg];
+      if (p && /^[A-Za-z_$][\w$]*$/.test(p)) {
+        var body = rumpfNach(src, m.index + m[0].length - 1);
+        if (body !== null && (body.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g, '""').match(new RegExp('\\b' + p.replace(/\$/g, '\\$') + '\\b', 'g')) || []).length === 1) {   // Vorkommen ausserhalb von Zeichenketten
+          erg = new RegExp('\\bh\\(\\s*(?:"[^"]*"|\'[^\']*\')\\s*,\\s*(?:\\{[^{}]*\\}|null)\\s*,\\s*(?:[^(),]*,\\s*)*' + p.replace(/\$/g, '\\$') + '\\s*[,)]').test(body);
+        }
+      }
+    }
+    return (cacheW[key] = erg);
+  };
   E.stelle = function (src, l) {
     var teil = !!(l.teil && l.vl), von = teil ? l.vl.s : l.s, bis = teil ? l.vl.e : l.e, vor = src.slice(Math.max(0, von - 60), von), nach = src.slice(bis, bis + 24), m;
     m = /(textContent|innerText)(\s*=\s*)$/.exec(vor);
     if (m && /^\s*(?:[;,)}\]]|$)/.test(nach) && !/^\s*[+?.\[(|&]/.test(nach)) return { art: 'inhalt', von: von, bis: bis, wort0: von - m[0].length, wort1: von - m[2].length, vl: teil ? l.vl : null };
     var c = l.ctx;
     if (c && c.ganz && c.aufruf && Object.prototype.hasOwnProperty.call(KIND_AUFRUF, c.aufruf) && c.arg >= KIND_AUFRUF[c.aufruf] && KIND_AUFRUF[c.aufruf] >= 0) return { art: 'kind', von: von, bis: bis, vl: teil ? l.vl : null, aufruf: c.aufruf };
+    if (c && c.ganz && c.aufruf && !Object.prototype.hasOwnProperty.call(KIND_AUFRUF, c.aufruf) && !l.json && E.leitetWeiter(src, c.aufruf, c.arg)) return { art: 'kind', von: von, bis: bis, vl: teil ? l.vl : null, aufruf: c.aufruf, via: true };   // Hilfsfunktion, die den Text als Kindtext weitergibt (z. B. knopf(text, …))
     return { art: null, grund: l.json ? 'daten' : c && c.aufruf ? 'aufruf' : /[+]\s*$/.test(vor) || /^\s*\+/.test(nach) ? 'verkettung' : /\?\s*$/.test(vor) || (/:\s*$/.test(vor) && !(c && c.rahmen === '{')) ? 'bedingung' : /(?:=|:)\s*$/.test(vor) || (c && (c.rahmen === '[' || c.rahmen === '{')) ? 'wert' : 'unbekannt', aufruf: c && c.aufruf || '' };
   };
   var STELLE_SATZ = {

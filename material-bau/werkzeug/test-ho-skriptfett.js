@@ -42,7 +42,10 @@ var Z = [
   /* 7 */ 'const b9 = knopf("Zurücksetzen", "btn klein line", fn);',
   /* 8 */ 'h("p", {class:"hinweis"}, "Rot & grün <3 und >4 Stellen");',
   /* 9 */ 'x.textContent = "Lösung" + zusatz;',
-  /* 10 */ 'h("p", {}, "Zwei Wörter hier");'
+  /* 10 */ 'h("p", {}, "Zwei Wörter hier");',
+  /* 11 */ 'function knopf(text, klasse, onclick){ return h("button", {type:"button", class:klasse, onclick}, text); }',
+  /* 12 */ 'function warne(text, titel){ alert(text); document.title = "Warnung: " + titel; }',
+  /* 13 */ 'warne("Achtung Eingabe prüfen", "Kopf");'
 ];
 var SKRIPT = Z.join('\n');
 var SC = '<!DOCTYPE html><html><head><title>t</title><style>p{margin:0}</style></head><body><main id="app"><p id="s">Statisch</p></main><script>\n' + SKRIPT + '\n</script></body></html>';
@@ -78,7 +81,8 @@ gleich('B4 append(Text) -> kind', stelleVon('Schreiben Sie zuerst Ihre eigene An
 gleich('B5 Bedingung (? :) -> nein, Grund', [stelleVon('Richtig.').art, stelleVon('Richtig.').grund], [null, 'bedingung']);
 gleich('B6 Verkettung (+) -> nein', [stelleVon('Nachlesen: ').art, stelleVon('Nachlesen: ').grund], [null, 'aufruf']);
 gleich('B7 Liste -> nein (wert)', [stelleVon('Karten').art, stelleVon('Karten').grund], [null, 'wert']);
-gleich('B8 Hilfsfunktion knopf("…") -> nein (aufruf)', [stelleVon('Zurücksetzen').art, stelleVon('Zurücksetzen').grund, stelleVon('Zurücksetzen').aufruf], [null, 'aufruf', 'knopf']);
+gleich('B8 Hilfsfunktion knopf("…", …), die den Text als Kindtext an h() weitergibt -> kind (via)', [stelleVon('Zurücksetzen').art, stelleVon('Zurücksetzen').via, stelleVon('Zurücksetzen').aufruf], ['kind', true, 'knopf']);
+gleich('B8b Hilfsfunktion warne("…"), die den Text anders verwendet -> nein (aufruf)', [stelleVon('Achtung Eingabe prüfen').art, stelleVon('Achtung Eingabe prüfen').grund, stelleVon('Achtung Eingabe prüfen').aufruf], [null, 'aufruf', 'warne']);
 gleich('B9 textContent = "…" + x -> nein', stelleVon('Lösung').art, null);
 
 /* ================= Teil C: Wort in reinem Text ================= */
@@ -101,6 +105,8 @@ var s5 = huelle(aC, mErz('Rot & grün <3 und >4 Stellen', 4, 5));
 pruefe('C5 & < > im übrigen Text als Verweise, Fett um «&»', typeof s5 === 'string' && s5.indexOf('innerHTML:"Rot <b>&amp;<\\/b> grün &lt;3 und &gt;4 Stellen"') > 0 && sha(rueck(SC, s5)) === sha(SC));
 var s6 = huelle(aC, mErz('Zwei Wörter hier', 0, 4), 'kursiv');
 pruefe('C6 Kursiv: <i>', typeof s6 === 'string' && s6.indexOf('innerHTML:"<i>Zwei<\\/i> Wörter hier"') > 0 && ausserhalbGleich(SC, s6, 10));
+var s7 = huelle(aC, mErz('Zurücksetzen', 0, 6));
+pruefe('C8 über knopf("…", …): Fragment als Text-Argument, Rückgängig = Original', typeof s7 === 'string' && s7.indexOf('const b9 = knopf(Object.assign(document.createElement("template"),{innerHTML:"<b>Zurück<\\/b>setzen"}).content, "btn klein line", fn);') > 0 && sha(rueck(SC, s7)) === sha(SC));
 var s6u = huelle(aC, mErz('Zwei Wörter hier', 5, 11), 'unterstrichen');
 pruefe('C6 Unterstrichen: <u>', typeof s6u === 'string' && s6u.indexOf('"Zwei <u>Wörter<\\/u> hier"') > 0);
 /* nach dem Umstellen ist der Text HTML: ein zweites Wort in derselben Stelle geht über den bekannten Weg (Hülle in HTML-Zeichenkette), Schalter entfernt die Tags */
@@ -112,11 +118,11 @@ pruefe('C7 Rückgängig der beiden Schritte = Original', sha(rueck(s6, s6b)) ===
 
 /* ================= Teil D: ehrliche Ablehnung ================= */
 function ablehnung(wert, o0, o1) { var r = huelle(aC, mErz(wert, o0, o1)); return r && r.fehler === 'erz' ? r.satz : r; }
-var d1 = ablehnung('Richtig.', 0, 4), d2 = ablehnung('Nachlesen: ', 0, 5), d3 = ablehnung('Raster', 0, 3), d4 = ablehnung('Zurücksetzen', 0, 3);
+var d1 = ablehnung('Richtig.', 0, 4), d2 = ablehnung('Nachlesen: ', 0, 5), d3 = ablehnung('Raster', 0, 3), d4 = ablehnung('Achtung Eingabe prüfen', 0, 7);
 pruefe('D1 Bedingung: abgelehnt, sagt «reiner Text» und «Bedingung»', typeof d1 === 'string' && /reiner Text/.test(d1) && /Bedingung/.test(d1));
 pruefe('D2 Verkettung/Hilfsaufruf: abgelehnt mit Grund', typeof d2 === 'string' && /reiner Text/.test(d2) && /Hilfsfunktion/.test(d2));
 pruefe('D3 Liste: abgelehnt mit Grund', typeof d3 === 'string' && /Liste/.test(d3));
-pruefe('D4 Hilfsfunktion knopf(): abgelehnt mit Grund', typeof d4 === 'string' && /Hilfsfunktion/.test(d4));
+pruefe('D4 Hilfsfunktion warne(), die den Text nicht als Kindtext weitergibt: abgelehnt mit Grund', typeof d4 === 'string' && /Hilfsfunktion/.test(d4));
 pruefe('D5 jede Ablehnung nennt, dass nichts geändert wird', [d1, d2, d3, d4].every(function (x) { return /lässt den Text, wie er ist/.test(x); }));
 gleich('D6 Text mit versteckter Escape-Folge für & (\\u0026): abgelehnt, nicht falsch maskiert', (function () {
   var s = '<!DOCTYPE html><html><body><main id="m"></main><script>\nh("p", {}, "Rot \\u0026 grün zusammen");\n</script></body></html>', a = Q.analysiere(s);
