@@ -1,0 +1,74 @@
+{
+ "dn": "ls105",
+ "fall": "wort",
+ "arg": "Gruppe",
+ "shaOrig": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "ziel": {
+  "x": 452.84375,
+  "y": 368.171875,
+  "innerW": 1508,
+  "sy": 992,
+  "wort": "Gruppe",
+  "knoten": "Eine Gruppe soll etwas gemeinsam entscheiden. Welche Form pa"
+ },
+ "vorKlick": {
+  "sy": 992,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": null
+ },
+ "nachKlick": {
+  "sy": 992,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": "Eine Gruppe soll etwas gemeinsam entsche"
+ },
+ "wahl": {
+  "q": 36,
+  "tag": "p",
+  "text": "Eine Gruppe soll etwas gemeinsam entscheiden. Welc"
+ },
+ "toastsVor": [
+  "HTML-Original geöffnet: ls105.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+ ],
+ "toasts": [
+  "HTML-Original geöffnet: ls105.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+ ],
+ "stand": {
+  "sy": 992,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": null
+ },
+ "geaendert": true,
+ "diff": {
+  "byteAlt": 5182637,
+  "byteNeu": 5182644,
+  "alt": "Gruppe",
+  "neu": "<b>Gruppe</b>",
+  "neuLaenge": 13,
+  "anzahlB": 1
+ },
+ "shaDl": "ebdb0574a0d25a5e69bbf61cf4cfc2975405dad352f4cb21b0cabbad8d792455",
+ "dl": "/tmp/claude-0/s/114070685768/scratchpad/arbeit/fettwort/dl/ls105-wort-Gruppe/nach/ls105.html",
+ "dlGeoeffnet": {
+  "anzahlB": 1546,
+  "beispiele": [
+   "BKU1 | LS 1.05:",
+   "HK c2:",
+   "Lernsituation",
+   "Gruppe",
+   "Wegweiser",
+   "Wissen",
+   "Auftrag",
+   "wählen"
+  ]
+ },
+ "klicksZurueck": 1,
+ "shaZurueck": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "rueckGleichOriginal": true,
+ "konsole": []
+}

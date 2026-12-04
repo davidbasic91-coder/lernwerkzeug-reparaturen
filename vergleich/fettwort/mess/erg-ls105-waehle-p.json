@@ -1,0 +1,55 @@
+{
+ "dn": "ls105",
+ "fall": "waehle",
+ "arg": "p",
+ "shaOrig": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "q": 36,
+ "wahl": {
+  "q": 36,
+  "tag": "p",
+  "text": "Eine Gruppe soll etwas gemeinsam entscheiden. Welc"
+ },
+ "toastsVor": [
+  "HTML-Original geöffnet: ls105.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+ ],
+ "toasts": [
+  "HTML-Original geöffnet: ls105.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+ ],
+ "stand": {
+  "sy": 0,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": null,
+  "ansicht": "",
+  "aktiv": ""
+ },
+ "geaendert": true,
+ "diff": {
+  "byteAlt": 5182637,
+  "byteNeu": 5182644,
+  "alt": "Eine Gruppe soll etwas gemeinsam entscheiden. Welche Form passt, wie moderieren Sie so, dass alle mitreden können, und wo endet, was Sie selbst entscheiden dürfen? Sie arbeiten dabei mit Beispielen aus Ihrem eigenen Betrieb.",
+  "neu": "<b>Eine Gruppe soll etwas gemeinsam entscheiden. Welche Form passt, wie moderieren Sie so, dass alle mitreden können, und wo endet, was Sie selbst entscheiden dürfen? Sie arbeiten dabei mit Beispielen aus Ihrem eigenen Betrieb.</b>",
+  "neuLaenge": 231,
+  "anzahlB": 1
+ },
+ "shaDl": "4000a1fcac848d41e97c28c8ca8ca1eced8fb4f09a2d9c9f1b1ed18b2faae1b5",
+ "dl": "/tmp/claude-0/s/114070685768/scratchpad/arbeit/fettwort/dl/ls105-waehle-p/nach/ls105.html",
+ "dlGeoeffnet": {
+  "anzahlB": 1546,
+  "beispiele": [
+   "BKU1 | LS 1.05:",
+   "HK c2:",
+   "Lernsituation",
+   "Eine Gruppe soll etwas gemeinsam entsche",
+   "Wegweiser",
+   "Wissen",
+   "Auftrag",
+   "wählen"
+  ]
+ },
+ "klicksZurueck": 1,
+ "shaZurueck": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "rueckGleichOriginal": true,
+ "konsole": []
+}

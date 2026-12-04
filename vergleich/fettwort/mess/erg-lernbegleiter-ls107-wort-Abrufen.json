@@ -1,0 +1,80 @@
+{
+ "dn": "lernbegleiter-ls107",
+ "fall": "wort",
+ "arg": "Abrufen",
+ "shaOrig": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "ziel": {
+  "x": 943.5703125,
+  "y": 21.5,
+  "innerW": 1508,
+  "sy": 0,
+  "wort": "Abrufen",
+  "knoten": "Abrufen"
+ },
+ "vorKlick": {
+  "sy": 0,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": null,
+  "ansicht": "start-standort,start-wege",
+  "aktiv": "Übersicht"
+ },
+ "nachKlick": {
+  "sy": 0,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": null,
+  "ansicht": "start-standort,start-wege",
+  "aktiv": "Übersicht"
+ },
+ "wahl": {
+  "q": 24,
+  "tag": "a",
+  "text": "Abrufen"
+ },
+ "toastsVor": [
+  "HTML-Original geöffnet: lernbegleiter-ls107.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+ ],
+ "toasts": [
+  "HTML-Original geöffnet: lernbegleiter-ls107.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+ ],
+ "stand": {
+  "sy": 0,
+  "hash": "",
+  "kollabiert": true,
+  "sel": "",
+  "anker": null,
+  "ansicht": "start-standort,start-wege",
+  "aktiv": "Übersicht"
+ },
+ "geaendert": true,
+ "diff": {
+  "byteAlt": 243291,
+  "byteNeu": 243298,
+  "alt": "Abrufen",
+  "neu": "<b>Abrufen</b>",
+  "neuLaenge": 14,
+  "anzahlB": 1
+ },
+ "shaDl": "dd5b72196027562f3eff9eaf9217933f1c8b001ca6896f3d4c4dd43259c88a02",
+ "dl": "/tmp/claude-0/s/114070685768/scratchpad/arbeit/fettwort/dl/lernbegleiter-ls107-wort-Abrufen/nach/lernbegleiter-ls107.html",
+ "dlGeoeffnet": {
+  "anzahlB": 122,
+  "beispiele": [
+   "Abrufen",
+   "Verstehen",
+   "Abrufen",
+   "Üben",
+   "Am Fall",
+   "Prüfungsnah",
+   "Mein Stand",
+   "47"
+  ]
+ },
+ "klicksZurueck": 1,
+ "shaZurueck": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "rueckGleichOriginal": true,
+ "konsole": []
+}
