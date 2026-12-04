@@ -3487,10 +3487,11 @@
   B.aktiv = function (id) {
     var b = BEF[id];
     if (b) { if (!O().analyse()) return 'Das Original lädt noch.'; try { var a = b.aktiv(); return a === undefined ? true : a; } catch (e) { return 'Das geht gerade nicht.'; } }
+    if (!B.betroffen(id)) return true;   // nacht-band: DURCH = Sache des Werkzeugs
     return GRUND[id] || 'Im Original-Modus noch nicht gebaut.';
   };
-  B.status = function (id) { return BEF[id] ? 'aktiv' : GRUND[id] ? (/noch nicht gebaut/.test(GRUND[id]) ? 'noch nicht gebaut' : 'deaktiviert') : 'noch nicht gebaut'; };
-  B.grundText = function (id) { return BEF[id] ? null : GRUND[id] || 'Im Original-Modus noch nicht gebaut.'; };
+  B.status = function (id) { return !B.betroffen(id) ? 'durch' : BEF[id] ? 'aktiv' : GRUND[id] ? (/noch nicht gebaut/.test(GRUND[id]) ? 'noch nicht gebaut' : 'deaktiviert') : 'noch nicht gebaut'; };
+  B.grundText = function (id) { return BEF[id] || !B.betroffen(id) ? null : GRUND[id] || 'Im Original-Modus noch nicht gebaut.'; };   // nacht-band: DURCH hat keinen Grund
   B.befehle = function () { return Object.keys(BEF); };
   B.fuehre = function (id, arg) {
     var g = B.aktivMit(id, arg);

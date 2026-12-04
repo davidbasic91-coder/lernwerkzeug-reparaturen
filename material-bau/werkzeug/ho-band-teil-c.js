@@ -448,7 +448,7 @@ module.exports = function (T) {
     vm.runInContext(fs.readFileSync(path.join(T.P, 'src', 'js', '35o-ho-band.js'), 'utf8'), c2, { filename: '35o-ho-band.js' });
     var HB = c2.LW.hoBand; HB.an = function () { return true; };
     'bibliothek.papierkorb bibliothek.filter-zuruecksetzen meine-bilder.verwalten dokument.papierkorb dokument.lernsituation pdfwerkstatt.zeigen'.split(' ').forEach(function (k) {
-      pruefe('C31 durch (nicht gesperrt): ' + k, HB.betroffen(k) === false && HB.grund({ b: k }) === undefined);
+      pruefe('C31 durch (nicht gesperrt): ' + k, HB.betroffen(k) === false && HB.grund({ b: k }) === undefined && HB.grundText(k) === null && HB.aktiv(k) === true && HB.status(k) === 'durch');
     });
     pruefe('C31 ähnliche Kennung bleibt betroffen', HB.betroffen('dokument.papierkorb-leeren') === true);
     'fassungen.zeigen dokument.klassenkopie import.docx import.pptx umfluss.ignorieren folien.layout folien.layout-zuruecksetzen ansicht.lernende'.split(' ').forEach(function (k) {
