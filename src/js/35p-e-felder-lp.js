@@ -488,6 +488,17 @@
   B.def('kopffuss.schliessen', function () { return B.kfModus ? true : 'Es ist keine Kopf- oder Fusszeile offen.'; }, function () { B.kfModus = false; auf(); toast('Kopf- und Fusszeile geschlossen.', 'ok'); return true; });
   LW.an && LW.an('ho-zu', function () { B.kfModus = false; });
   LW.an && LW.an('ho-offen', function () { B.kfModus = false; });
+  /* Kontextreiter «Lernpfad und Symbole»: im Original-Modus gab es für lp.*, symbol.* und schaubild.* keinen Knopf (nur über Strg+K, und symbol.aendern ist dort versteckt) */
+  (function reiterLp() {
+    var T = LW.bandO_T, G = LW.bandO_G; if (!T || !G || !LW.BAND_O || !LW.BAND_O.kontext || LW.BAND_O.kontext.some(function (r) { return r.id === 'k-ho-lernpfad'; })) return;
+    function K(b, kurz, sym, tipp) { return T({ b: b, kurz: kurz, sym: sym, gr: 'k', tipp: tipp }); }
+    function da() { var a = B.an() && O() && O().analyse(); return !!(a && (E.lp(a) || E.symbole(a).length || schaubildQs(a).length)); }
+    LW.BAND_O.kontext.push({ id: 'k-ho-lernpfad', name: 'Lernpfad und Symbole', kontext: true, wennDa: function () { return da(); }, gruppen: [
+      G('ho-lp-seite', [T({ b: 'lp.seite.neu', gr: 'g', kurz: 'Neue Seite', sym: 'seite-plus', tipp: 'Neue Lernpfad-Seite aus Vorlage' }),
+        { stapel: [K('lp.seite.eigenschaften', 'Eigenschaften', 'regler', 'Seite im Lernpfad: Zone und Beschriftung'), K('lp.zonen', 'Teile und Zonen', 'gliederung', 'Teile und Zonen bearbeiten')] }], { name: 'Seite', prio: 1 }),
+      G('ho-lp-symbol', [{ stapel: [K('symbol.aendern', 'Symbol ändern', 'formen', 'Das gewählte Symbol durch ein anderes ersetzen'), K('symbol.farbenNachfuehren', 'Symbolfarben', 'palette', 'Symbolfarben an die Farben der Datei binden')] }], { name: 'Symbole', prio: 2 }),
+      G('ho-lp-schaubild', [{ stapel: [K('schaubild.dossier', 'Schaubild einfügen', 'organigramm', 'Schaubild aus Formen einfügen (bearbeitbar)'), K('schaubild.farbenNachfuehren', 'Schaubildfarben', 'palette', 'Schaubilder in den Farben der Datei neu zeichnen')] }], { name: 'Schaubilder', prio: 3 })] });
+  })();
   (function reiter() {
     var T = LW.bandO_T, G = LW.bandO_G; if (!T || !G || !LW.BAND_O || !LW.BAND_O.kontext || LW.BAND_O.kontext.some(function (r) { return r.id === 'k-ho-kopffuss'; })) return;
     function K(b, kurz, sym) { return T({ b: b, kurz: kurz, sym: sym, gr: 'k' }); }
