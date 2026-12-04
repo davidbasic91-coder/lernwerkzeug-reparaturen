@@ -192,13 +192,15 @@
     }
     return { src: src, id: id };
   };
-  /* Seiten in neuer Reihenfolge (folge = Seiten-q in der neuen Ordnung); Text zwischen den Seiten bleibt an seiner Stelle */
+  /* Seiten in neuer Reihenfolge (folge = Seiten-q in der neuen Ordnung); Text zwischen den Seiten (auch Hüllen um sie) bleibt an seiner Stelle */
   E.sortiere = function (a, folge) {
     var seiten = R.seiten(a);
     if (folge.length !== seiten.length || folge.slice().sort(function (x, y) { return x - y; }).join() !== seiten.slice().sort(function (x, y) { return x - y; }).join()) return fehl('folge', 'Die neue Reihenfolge muss jede Seite genau einmal enthalten.');
-    var el0 = knoten(a, seiten[0]).parentNode;
-    if (!seiten.every(function (q) { return knoten(a, q).parentNode === el0; })) return fehl('eltern', 'Die Seiten stehen nicht nebeneinander im selben Element; so lassen sie sich nicht umstellen.');
-    var r = seiten.map(function (q) { return aussen(a, knoten(a, q)); }), aus = a.src.slice(0, r[0][0]);
+    /* Nr. 70: Die Seiten dürfen in verschiedenen Elementen stehen (z. B. je Seite ein Wrapper): jede Seite kommt an den Platz (Stelle in der
+       Datei) der Seite, deren Rang sie bekommt; die Hüllen und alles zwischen den Seiten bleiben, wo sie sind. Nur Seiten in Seiten gehen nicht. */
+    var r = seiten.map(function (q) { return aussen(a, knoten(a, q)); });
+    for (var j = 1; j < r.length; j++) if (r[j][0] < r[j - 1][1]) return fehl('verschachtelt', 'Eine Seite steht in einer anderen Seite; so lassen sich die Seiten nicht umstellen.');
+    var aus = a.src.slice(0, r[0][0]);
     seiten.forEach(function (q, k) { var f = r[seiten.indexOf(folge[k])]; aus += a.src.slice(f[0], f[1]) + (k + 1 < seiten.length ? a.src.slice(r[k][1], r[k + 1][0]) : ''); });
     return aus + a.src.slice(r[r.length - 1][1]);
   };

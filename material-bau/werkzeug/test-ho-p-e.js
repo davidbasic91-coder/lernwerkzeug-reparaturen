@@ -47,6 +47,16 @@ var S = R.seiten(a), s3 = E.sortiere(a, [S[4], S[0], S[1], S[2], S[3]]), a3 = gu
 gleich('E3 neue Reihenfolge', R.seiten(a3).map(function (q) { return at(a3.el[q - 1], 'id'); }), ['e', 'a', 'b', 'c', 'd']);
 gleich('E3 gleiche Länge', s3.length, H.length);
 gleich('E3 unvollständig = Fehler', E.sortiere(a, [S[0]]).fehler, 'folge');
+/* Nr. 70: Seiten in verschiedenen Elementen (je eine Hülle) lassen sich umstellen; die Hüllen bleiben an ihrem Platz */
+var HW = '<!DOCTYPE html><html><body>\n<div class="w" id="w1"><section class="page" id="p1"><p>1</p></section></div>\n<main><div class="w" id="w2"><section class="page" id="p2"><p>2</p></section></div></main>\n<section class="page" id="p3"><p>3</p></section>\n</body></html>';
+var aw = Q.analysiere(HW), SW = R.seiten(aw), sw = E.sortiere(aw, [SW[2], SW[0], SW[1]]), aw2 = gut('Nr. 70 sortieren über Hüllen', HW, sw);
+gleich('Nr. 70 neue Reihenfolge', aw2 && R.seiten(aw2).map(function (q) { return at(aw2.el[q - 1], 'id'); }), ['p3', 'p1', 'p2']);
+gleich('Nr. 70 Hüllen bleiben, Seiten wandern', sw, HW.replace('<section class="page" id="p1"><p>1</p></section>', 'X1').replace('<section class="page" id="p2"><p>2</p></section>', 'X2').replace('<section class="page" id="p3"><p>3</p></section>', 'X3')
+  .replace('X1', '<section class="page" id="p3"><p>3</p></section>').replace('X2', '<section class="page" id="p1"><p>1</p></section>').replace('X3', '<section class="page" id="p2"><p>2</p></section>'));
+var sz = E.sortiere(aw2, [R.seiten(aw2)[1], R.seiten(aw2)[2], R.seiten(aw2)[0]]);
+gleich('Nr. 70 zurück sortiert = Original', sz, HW);
+var HN = '<body><section class="page" id="n1"><section class="page" id="n2"></section></section></body>', an = Q.analysiere(HN);
+gleich('Nr. 70 Seite in Seite: Grund', E.sortiere(an, [R.seiten(an)[1], R.seiten(an)[0]]).fehler, 'verschachtelt');
 
 /* E4 Seiteneigenschaften: Zone wechseln, Beschriftung, Inhaltsverzeichnis */
 var s4 = E.seiteEigenschaften(a, S[1], { baustein: 'Wissen', lz: '2|Neu', zone: '#e' }), a4 = gut('E4 Eigenschaften', H, s4), l4 = E.lp(a4);
