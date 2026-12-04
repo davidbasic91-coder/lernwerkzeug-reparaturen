@@ -113,3 +113,13 @@ Vorher: «Geändert», geschrieben wurde aber ins RAIL-Literal (Seitenleiste). J
 - B4 Neu geöffnet: «Anfang» sichtbar, Quelle = Download A.
 
 Download-Weg: In Chrome 158.0.8127.108 headless wird der Download des Werkzeugs nach Empfang aller Bytes «canceled» (Browser.downloadProgress) [gemessen]; ein einzelner Blob-Download auf leerer Seite läuft durch [gemessen]. Ursache nicht gefunden. Die geprüften Bytes sind darum die, die das Werkzeug dem Browser zum Herunterladen übergibt (`LW.letzterDownload.blob`, 00-kern.js:800) [gemessen]. Ob ein echter Chrome (nicht headless) die Datei speichert, ist hier nicht gemessen.
+
+### 7.4 Klasse C und F (Text aus data-Attribut) [gemessen, beleg-C1/C2/F1-modell.json]
+Gleicher Ablauf wie D (Doppelklick, tippen, Esc, Download A/B/C, Neuöffnen). Der Unterschied A↔Original ist jeweils ein einziger zusammenhängender Bereich.
+| Fall | Stelle | Änderung landet in | B2 Rückgängig = SHA256SUMS | B4 neu geöffnet |
+|---|---|---|---|---|
+| C1 band-chip «Kapitel 1» → «Abschnitt» | Literal + `kap.dataset.num` | Z. 389 `'Kapitel '` → `'Abschnitt '` | ja | «Abschnitt 1» sichtbar (2) |
+| C2 band-t «Einordnung im EHB-…» → «Lage» | `kap.dataset.title` | Z. 172 `data-title` | ja | sichtbar (2: band-t und f-kap) |
+| F1 band-t «Arbeitsauftrag» (Text steht 10-mal in der Datei) → «Werkblatt» | `kap.dataset.title` | Z. 326 `data-title` von Kapitel 6 | ja | sichtbar (2) |
+Download-Weg wie 7.3 (LW.letzterDownload). B1b in C1 (Fusszeile «Kapitel 1») zählte 0 vor und 0 nach, ist also kein Beleg; dass nichts anderes geändert wurde, zeigt der einzelne Unterschiedsbereich in B1.
+Gemessen sind je ein Fall; die übrigen ~100 C-Stellen gehen denselben Weg (gleiche Skriptzeilen 389/392/495/496) [vermutet; Nachmessung 7.6].

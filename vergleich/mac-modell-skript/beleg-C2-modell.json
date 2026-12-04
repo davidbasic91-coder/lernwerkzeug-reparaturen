@@ -1,0 +1,297 @@
+{
+ "datei": "../testdateien/modell.html",
+ "shaOriginal": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+ "start": "2026-12-04T14:09:37.065Z",
+ "tests": {
+  "B1 Download A: sha ≠ Original, Unterschied genau «Einordnung» -> «Lage» an der erwarteten Stelle": {
+   "ok": true,
+   "info": {
+    "u": {
+     "ab": 12373,
+     "alt": "Einordnung",
+     "neu": "Lage",
+     "umfeld": "le=\"einstieg\" data-quer=\"0\" data-title=\"Lage im EHB-Qualifikationsverfahren\">\n<d"
+    },
+    "zeile": 172,
+    "zt": "<section class=\"kap\" data-num=\"1\" data-role=\"einstieg\" data-quer=\"0\" data-title=\"Einordnung im EHB-Qualifikationsverfahren\">"
+   }
+  },
+  "B2 Rückgängig (Knopf): Download B sha = Original": {
+   "ok": true,
+   "info": {
+    "rueckgaengig": {
+     "klicks": 1,
+     "knopfGesperrt": false,
+     "quelleGleichZiel": true
+    },
+    "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18"
+   }
+  },
+  "B3 Wiederholen (Knopf): Download C sha = Download A": {
+   "ok": true,
+   "info": {
+    "wiederholen": {
+     "klicks": 1,
+     "knopfGesperrt": false,
+     "quelleGleichZiel": true
+    },
+    "sha": "4d2ed0de2fe5b59183cbf191d3f30226fa09029cd86673bcf1b6620407492d05"
+   }
+  },
+  "B4 neu geöffnet: «Lage im EHB-Qualifikationsverfahren» sichtbar, Quelle = Download A": {
+   "ok": true,
+   "info": {
+    "sichtbar": 2
+   }
+  }
+ },
+ "beleg": {
+  "doppelklick": {
+   "ok": true,
+   "ce": "Einordnung im EHB-Qualifikationsverfahren",
+   "toasts": []
+  },
+  "markiert": "Einordnung",
+  "toastsNachEsc": [
+   "Geändert: Das Skript der Datei erzeugt den neuen Text."
+  ],
+  "quelleGeaendert": true,
+  "ansichtNachEsc": [
+   "Inhalt",
+   "Lage im EHB-Qualifikationsverfahren",
+   "Lage im EHB-Qualifikationsverfahren",
+   "Bedingungsanalyse (Kriterium 1)",
+   "Bedingungsanalyse (Kriterium 1)",
+   "Sachanalyse zu Merkmal 9 (Kriterium 1)",
+   "Sachanalyse zu Merkmal 9 (Kriterium 1)",
+   "Sachanalyse zu Merkmal 9 (Kriterium 1)",
+   "Sachanalyse zu Merkmal 9 (Kriterium 1)",
+   "Didaktische Analyse und didaktische Reduktion (Kriterium 2)",
+   "Didaktische Analyse und didaktische Reduktion (Kriterium 2)",
+   "Didaktische Analyse und didaktische Reduktion (Kriterium 2)",
+   "Didaktische Analyse und didaktische Reduktion (Kriterium 2)",
+   "Didaktische Analyse und didaktische Reduktion (Kriterium 2)",
+   "Verlaufsplanung nach AVIVA (Kriterium 3)",
+   "Verlaufsplanung nach AVIVA (Kriterium 3)",
+   "Verlaufsplanung nach AVIVA (Kriterium 3)",
+   "Verlaufsplanung nach AVIVA (Kriterium 3)",
+   "Verlaufsplanung nach AVIVA (Kriterium 3)",
+   "Verlaufsplanung nach AVIVA (Kriterium 3)",
+   "Arbeitsauftrag",
+   "Arbeitsauftrag",
+   "Differenzierung, Scaffolding und Streichkaskade",
+   "Materialliste und Plan B",
+   "Vorbereitung der Reflexion (Kriterium 5)",
+   "Stimmigkeitsprüfung (Schritt 18)"
+  ],
+  "downloadA": {
+   "datei": "../r2/C2-modell/dl/A-geaendert/modell.html",
+   "sha": "4d2ed0de2fe5b59183cbf191d3f30226fa09029cd86673bcf1b6620407492d05",
+   "ungleichOriginal": true,
+   "unterschied": {
+    "ab": 12373,
+    "alt": "Einordnung",
+    "neu": "Lage",
+    "umfeld": "le=\"einstieg\" data-quer=\"0\" data-title=\"Lage im EHB-Qualifikationsverfahren\">\n<d"
+   },
+   "zeile": 172,
+   "zeileText": "<section class=\"kap\" data-num=\"1\" data-role=\"einstieg\" data-quer=\"0\" data-title=\"Einordnung im EHB-Qualifikationsverfahren\">"
+  },
+  "rueckgaengig": {
+   "klicks": 1,
+   "knopfGesperrt": false,
+   "quelleGleichZiel": true
+  },
+  "downloadB": {
+   "datei": "../r2/C2-modell/dl/B-rueckgaengig/modell.html",
+   "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+   "gleichOriginal": true
+  },
+  "wiederholen": {
+   "klicks": 1,
+   "knopfGesperrt": false,
+   "quelleGleichZiel": true
+  },
+  "downloadC": {
+   "datei": "../r2/C2-modell/dl/C-wiederholt/modell.html",
+   "sha": "4d2ed0de2fe5b59183cbf191d3f30226fa09029cd86673bcf1b6620407492d05",
+   "gleichA": true
+  },
+  "bibliothek": [
+   "Modelllektion Transparente Leistungserwartungen"
+  ],
+  "wiederGeoeffnet": true,
+  "sichtbar": 2,
+  "quelleNachOeffnenGleichA": true
+ },
+ "fall": {
+  "name": "C2",
+  "sel": ".band-t",
+  "text": "Einordnung im EHB-Qualifikationsverfahren",
+  "tippe": "Lage",
+  "alt": "Einordnung",
+  "neu": "Lage",
+  "umfeld": "data-title=\"Einordnung im EHB",
+  "danach": {
+   "sel": ".band-t",
+   "text": "Lage im EHB-Qualifikationsverfahren"
+  }
+ },
+ "downloadWeg": {
+  "A-geaendert": "LW.letzterDownload (Chrome-Download abgebrochen)",
+  "B-rueckgaengig": "LW.letzterDownload (Chrome-Download abgebrochen)",
+  "C-wiederholt": "LW.letzterDownload (Chrome-Download abgebrochen)"
+ },
+ "ende": "2026-12-04T14:10:41.959Z",
+ "downloadEreignisse": [
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9843/1ad39348-d726-4f3f-b1c1-a9b0e79bf305",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92031
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92031
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92031
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92031
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9843/6573c07c-b801-4a7b-ba16-3252845a8def",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9843/96bb42ee-1621-4651-abcd-c6683311c086",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92031
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92031
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92031
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92031
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ]
+ ],
+ "konsolenFehler": 0,
+ "fehlerZahl": 0
+}

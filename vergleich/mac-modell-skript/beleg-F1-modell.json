@@ -1,0 +1,297 @@
+{
+ "datei": "../testdateien/modell.html",
+ "shaOriginal": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+ "start": "2026-12-04T14:10:42.168Z",
+ "tests": {
+  "B1 Download A: sha ≠ Original, Unterschied genau «Arbeitsauftrag» -> «Werkblatt» an der erwarteten Stelle": {
+   "ok": true,
+   "info": {
+    "u": {
+     "ab": 72347,
+     "alt": "Arbeitsauftrag",
+     "neu": "Werkblatt",
+     "umfeld": "ole=\"auftrag\" data-quer=\"0\" data-title=\"Werkblatt\">\n<div class=\"blk p\"><p>Der Ar"
+    },
+    "zeile": 326,
+    "zt": "</section><section class=\"kap\" data-num=\"6\" data-role=\"auftrag\" data-quer=\"0\" data-title=\"Arbeitsauftrag\">"
+   }
+  },
+  "B2 Rückgängig (Knopf): Download B sha = Original": {
+   "ok": true,
+   "info": {
+    "rueckgaengig": {
+     "klicks": 1,
+     "knopfGesperrt": false,
+     "quelleGleichZiel": true
+    },
+    "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18"
+   }
+  },
+  "B3 Wiederholen (Knopf): Download C sha = Download A": {
+   "ok": true,
+   "info": {
+    "wiederholen": {
+     "klicks": 1,
+     "knopfGesperrt": false,
+     "quelleGleichZiel": true
+    },
+    "sha": "b4d01551df6e05e9a531e523e1062029aeb3990c860dce9555ec76070fa8fde7"
+   }
+  },
+  "B4 neu geöffnet: «Werkblatt» sichtbar, Quelle = Download A": {
+   "ok": true,
+   "info": {
+    "sichtbar": 2
+   }
+  }
+ },
+ "beleg": {
+  "doppelklick": {
+   "ok": true,
+   "ce": "Arbeitsauftrag",
+   "toasts": []
+  },
+  "markiert": "Arbeitsauftrag",
+  "toastsNachEsc": [
+   "Geändert: Das Skript der Datei erzeugt den neuen Text."
+  ],
+  "quelleGeaendert": true,
+  "ansichtNachEsc": [
+   "Inhalt",
+   "Einordnung im EHB-Qualifikationsverfahren",
+   "Einordnung im EHB-Qualifikationsverfahren",
+   "Bedingungsanalyse (Kriterium 1)",
+   "Bedingungsanalyse (Kriterium 1)",
+   "Sachanalyse zu Merkmal 9 (Kriterium 1)",
+   "Sachanalyse zu Merkmal 9 (Kriterium 1)",
+   "Sachanalyse zu Merkmal 9 (Kriterium 1)",
+   "Sachanalyse zu Merkmal 9 (Kriterium 1)",
+   "Didaktische Analyse und didaktische Reduktion (Kriterium 2)",
+   "Didaktische Analyse und didaktische Reduktion (Kriterium 2)",
+   "Didaktische Analyse und didaktische Reduktion (Kriterium 2)",
+   "Didaktische Analyse und didaktische Reduktion (Kriterium 2)",
+   "Didaktische Analyse und didaktische Reduktion (Kriterium 2)",
+   "Verlaufsplanung nach AVIVA (Kriterium 3)",
+   "Verlaufsplanung nach AVIVA (Kriterium 3)",
+   "Verlaufsplanung nach AVIVA (Kriterium 3)",
+   "Verlaufsplanung nach AVIVA (Kriterium 3)",
+   "Verlaufsplanung nach AVIVA (Kriterium 3)",
+   "Verlaufsplanung nach AVIVA (Kriterium 3)",
+   "Werkblatt",
+   "Werkblatt",
+   "Differenzierung, Scaffolding und Streichkaskade",
+   "Materialliste und Plan B",
+   "Vorbereitung der Reflexion (Kriterium 5)",
+   "Stimmigkeitsprüfung (Schritt 18)"
+  ],
+  "downloadA": {
+   "datei": "../r2/F1-modell/dl/A-geaendert/modell.html",
+   "sha": "b4d01551df6e05e9a531e523e1062029aeb3990c860dce9555ec76070fa8fde7",
+   "ungleichOriginal": true,
+   "unterschied": {
+    "ab": 72347,
+    "alt": "Arbeitsauftrag",
+    "neu": "Werkblatt",
+    "umfeld": "ole=\"auftrag\" data-quer=\"0\" data-title=\"Werkblatt\">\n<div class=\"blk p\"><p>Der Ar"
+   },
+   "zeile": 326,
+   "zeileText": "</section><section class=\"kap\" data-num=\"6\" data-role=\"auftrag\" data-quer=\"0\" data-title=\"Arbeitsauftrag\">"
+  },
+  "rueckgaengig": {
+   "klicks": 1,
+   "knopfGesperrt": false,
+   "quelleGleichZiel": true
+  },
+  "downloadB": {
+   "datei": "../r2/F1-modell/dl/B-rueckgaengig/modell.html",
+   "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+   "gleichOriginal": true
+  },
+  "wiederholen": {
+   "klicks": 1,
+   "knopfGesperrt": false,
+   "quelleGleichZiel": true
+  },
+  "downloadC": {
+   "datei": "../r2/F1-modell/dl/C-wiederholt/modell.html",
+   "sha": "b4d01551df6e05e9a531e523e1062029aeb3990c860dce9555ec76070fa8fde7",
+   "gleichA": true
+  },
+  "bibliothek": [
+   "Modelllektion Transparente Leistungserwartungen"
+  ],
+  "wiederGeoeffnet": true,
+  "sichtbar": 2,
+  "quelleNachOeffnenGleichA": true
+ },
+ "fall": {
+  "name": "F1",
+  "sel": ".band-t",
+  "text": "Arbeitsauftrag",
+  "tippe": "Werkblatt",
+  "alt": "Arbeitsauftrag",
+  "neu": "Werkblatt",
+  "umfeld": "data-title=\"Arbeitsauftrag\"",
+  "danach": {
+   "sel": ".band-t",
+   "text": "Werkblatt"
+  }
+ },
+ "downloadWeg": {
+  "A-geaendert": "LW.letzterDownload (Chrome-Download abgebrochen)",
+  "B-rueckgaengig": "LW.letzterDownload (Chrome-Download abgebrochen)",
+  "C-wiederholt": "LW.letzterDownload (Chrome-Download abgebrochen)"
+ },
+ "ende": "2026-12-04T14:11:47.142Z",
+ "downloadEreignisse": [
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9843/0fb61f8f-5591-4099-a704-3da5296d89aa",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92032
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92032
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92032
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92032
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9843/40a6c6ba-eee2-43e3-9af1-76e15330063e",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9843/a04fa3a0-e8ac-4511-b7df-0a19b8664dd6",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92032
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92032
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92032
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92032
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ]
+ ],
+ "konsolenFehler": 0,
+ "fehlerZahl": 0
+}
