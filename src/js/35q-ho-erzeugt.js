@@ -1030,6 +1030,7 @@
   };
   /* nacht-ls107b: Änderungen am JS-Text (pos/del/ins) und am entschlüsselten Wert (rohPos/rohDel/rohIns) von hinten nach vorn anwenden, danach Gegenprobe: jede Zeichenkette liest sich wieder wie geplant */
   E.jsStelleVon = jsStelle;
+  E.jsTextVon = jsText;   // nacht-ls107b: Text als Quelltext einer Zeichenkette (für 35o)
   E.wendeEdits = function (a, ls, edits) {
     var i;
     edits.sort(function (p, q2) { return q2.pos - p.pos || p.art - q2.art; });   // von hinten nach vorn; an gleicher Stelle zuerst das Öffnen (steht danach hinter dem Schliessen)

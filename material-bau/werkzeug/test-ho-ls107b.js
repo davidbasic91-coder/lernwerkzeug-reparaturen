@@ -258,6 +258,14 @@ pruefe('L2 ungültige Stelle: sichtbarer Fehler, nichts geändert', l2 && l2.feh
 var aL3 = Q.analysiere(SL), zL3 = R.erzAuswahl(aL3, mErz('fette', 2, 2, true, true), { punkt: true }), l3 = zL3 && zL3.erz ? R.tabErz(aL3, zL3.erz, { sel: '#app', tag: 'main' }, { pos: 5, art: 'r', fuell: '.' }) : zL3;
 pruefe('L3 Tab in HTML-Zeichenkette, rechts mit Füllpunkten: Rückgängig = Original', typeof l3 === 'string' && l3.indexOf('data-lw-tabfuell=\\"." ') < 0 && sha(rueck(SL, l3)) === sha(SL));
 
+var aL4 = typeof l1 === 'string' ? Q.analysiere(l1) : null, zL4 = aL4 && R.erzAuswahl(aL4, mErz(' Muster Wert 12', 7, 7, false, true), { punkt: true }), l4 = zL4 && zL4.erz ? R.tabErz(aL4, zL4.erz, BL, { pos: 15, art: 'l', fuell: '' }) : zL4;
+pruefe('L4 zweiter Tab im selben Absatz (nach «Muster»): kein Ablehnen, Zellen in der Zeichenkette neu geschrieben, Angabe der Tabs in der ersten Zelle', typeof l4 === 'string' && /data-lw-tabs=\\"8:l: 15:l:\\"/.test(l4) && (l4.match(/data-lw-tabzelle/g) || []).length === 3);
+pruefe('L4 Raster mit allen Spalten: 8cm 7cm minmax; Rückgängig des zweiten Schritts = Stand nach dem ersten', typeof l4 === 'string' && /grid-template-columns:8cm 7cm minmax\(0,1fr\)/.test(regelText(l4) || '') && sha(rueck(l1, l4)) === sha(l1));
+var aL5 = typeof l4 === 'string' ? Q.analysiere(l4) : null, zL5 = aL5 && R.erzAuswahl(aL5, mErz(' Muster', 3, 3, false, true), { punkt: true }), l5 = zL5 && zL5.erz ? R.tabErz(aL5, zL5.erz, BL, { pos: 12, art: 'l', fuell: '' }) : zL5;
+pruefe('L5 Tab zwischen zwei Tabs (bei 12 cm, in «Muster»): Reihenfolge der Tabs 8, 12, 15 und Raster 8cm 4cm 3cm', typeof l5 === 'string' && /data-lw-tabs=\\"8:l: 12:l: 15:l:\\"/.test(l5) && /grid-template-columns:8cm 4cm 3cm minmax/.test(regelText(l5) || '') && sha(rueck(l4, l5)) === sha(l4));
+var l6 = aL5 && R.erzAuswahl(aL5, mErz(' Muster', 3, 3, false, true), { punkt: true }); l6 = l6 && l6.erz ? R.tabErz(aL5, l6.erz, BL, { pos: 20, art: 'l', fuell: '' }) : l6;
+pruefe('L6 Tab an falscher Stelle in der Reihenfolge (20 cm in der Zelle vor dem Tab bei 15): sichtbarer Fehler, nichts geändert', l6 && l6.fehler);
+
 /* ===== Teil M: zf-ls105: «LS 1.05» aus der Überschrift geschnitten, Brücke (Überschrift in summary, Knopf, Text unter dem Zeiger) ===== */
 var SKM = ['var m = /^\\s*LS\\s*(\\d+\\.\\d+)/.exec(text(h1)); var cl = document.createElement("span"); cl.textContent = "LS " + m[1]; chips.appendChild(cl);'].join('\n');
 var SM = '<!DOCTYPE html><html><head><title>LS 1.05: Fachliche Zusammenfassung</title></head><body><main><h1>LS 1.05: Selbstbestimmung ermöglichen</h1><p>Unterrichtsmaterial LS 1.05 (Word)</p><div id="chips"></div></main><script>\n' + SKM + '\n</script></body></html>';

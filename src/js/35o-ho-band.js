@@ -1126,14 +1126,44 @@
   /* nacht-ls107b: Tabstopp im Text, den das Skript erzeugt: der Absatz bekommt per Stilregel das Raster (display:grid, Spalten, align-items), der Text an der Schreibmarke wird in der Zeichenkette des Skripts
      in die Zellen geteilt (Zelle vor dem Tab, Füllung, Zelle danach). Reiner Text wird dazu an dieser einen Stelle auf HTML umgestellt. Die Angabe data-lw-tabs kann das Skript-Element nicht tragen:
      weitere Tabs im selben Absatz setzt das Werkzeug dort nicht (sichtbarer Satz). */
+  function tabsErsteZelle(inner, tabs) { return inner.replace('<span data-lw-tabzelle=""', '<span data-lw-tabzelle="" data-lw-tabs="' + R.tabsText(tabs) + '"'); }   // nacht-ls107b: die Angabe der Tabs steht in der ersten Zelle (das Skript-Element kann data-lw-tabs nicht tragen)
+  /* nacht-ls107b: weiterer Tab in einem Text vom Skript, der schon Tabs hat. Die Zellen stehen in der Zeichenkette (erste Zelle trägt data-lw-tabs). Das Werkzeug liest den Bereich der Zellen als Absatz,
+     fügt den Tab wie bei festem Text ein (R.tabsLies/tabsInnen), schreibt den Bereich zurück und setzt das Raster mit allen Spalten neu. */
+  R.tabErzWeiter = function (a, x, lit, blk, tab) {
+    var EZ = LW.hoErzeugt, w = lit.wert, start = w.indexOf('<span data-lw-tabzelle'), re = /<(\/?)span\b[^>]*>/g, m, tiefe = 0, ende = start;
+    if (start < 0 || x.k.segs[0].off == null) return fehl('art');
+    var kopfTag = /^<span[^>]*>/.exec(w.slice(start)), sp = kopfTag && /data-lw-tabs="([^"]*)"/.exec(kopfTag[0]);
+    if (!sp) return { fehler: 'erz', satz: 'In diesem Text stehen Tabs ohne Angabe ihrer Stellen. Das Werkzeug setzt keinen weiteren Tab und ändert nichts.' };
+    re.lastIndex = start;
+    while ((m = re.exec(w))) { tiefe += m[1] ? -1 : 1; if (tiefe === 0) { ende = m.index + m[0].length; if (w.indexOf('<span data-lw-tabzelle', ende) !== ende) break; } }
+    if (tiefe !== 0 || ende <= start) return { fehler: 'erz', satz: 'Die Tabs in diesem Text sind nicht zu Ende geschlossen. Das Werkzeug ändert nichts.' };
+    var caret = x.k.segs[0].off + x.o0 - start;
+    if (caret < 0 || caret > ende - start) return fehl('art');
+    var pre = '<!DOCTYPE html><html><body><p data-lw-tabs="' + sp[1] + '">', b = Q().analysiere(pre + w.slice(start, ende) + '</p></body></html>'), qp = 0;
+    b.el.forEach(function (n, i) { if (!qp && n.tagName === 'p') qp = i + 1; });
+    var l = qp ? R.tabsLies(b, qp) : null; if (!l) return fehl('art');
+    var s = pre.length + caret, k = -1, rel = 0;
+    for (var i = 0; i < l.stellen.length; i++) { var st = l.stellen[i]; if (s >= st[0] && s <= st[1]) { k = st[2]; rel = st[3] + s - st[0]; break; } }
+    if (k < 0) return fehl('art');
+    var tabs = l.tabs.slice(), segs = l.segs.slice(), h = segs[k];
+    segs.splice(k, 1, h.slice(0, rel), h.slice(rel)); tabs.splice(k, 0, { pos: Number(tab.pos), art: tab.art || 'l', fuell: tab.fuell || '' });
+    var f = tabsPruefe(tabs); if (f) return f;
+    var inner = tabsErsteZelle(R.tabsInnen(tabs, segs), tabs), ls = EZ.literale(a);
+    var r = EZ.wendeEdits(a, ls, [{ pos: EZ.jsStelleVon(lit, start), del: EZ.jsStelleVon(lit, ende) - EZ.jsStelleVon(lit, start), ins: EZ.jsTextVon(inner, lit.quote, false), art: 0, lit: lit.i, rohPos: start, rohDel: ende - start, rohIns: inner }]);
+    if (typeof r !== 'string') return r && r.fehler ? { fehler: 'erz', satz: 'Tabstopp: Der Text steht im Skript anders, als er erscheint. Das Werkzeug ändert nichts.' } : fehl('skript');
+    var spalten = tabs.map(function (t, j) { return cm(t.pos - (j ? tabs[j - 1].pos : 0)); }).join(' ') + ' minmax(0,1fr)';
+    return R.stilErzVirtuell(Q().analysiere(r), blk, function (b2, qs) { return R.stile(b2, qs, { display: 'grid', 'grid-template-columns': spalten, 'align-items': 'baseline' }); }, 'Tabstopp');
+  };
   R.tabErz = function (a, plan, blk, tab) {
     var ein = plan.eintraege, x = ein[0], T = x && x.text, EZ = LW.hoErzeugt;
     if (ein.length !== 1 || typeof T !== 'string') return { fehler: 'erz', satz: 'Tabstopp geht nur an einer Stelle in einem Text des Skripts, nicht über mehrere Texte.' };
     if (x.e && x.e.svg) return { fehler: 'erz', satz: 'Tabstopp geht in Text einer SVG-Grafik nicht.' };
     var f = tabsPruefe([tab]); if (f) return f;
-    if (/<[a-z]/i.test(T) || /\t|data-lw-tab/.test(T)) return { fehler: 'erz', satz: 'In diesem Absatz stehen schon Tabs oder Markup im Text. Weitere Tabs setzt das Werkzeug im Text des Skripts nicht.' };
+    var lit0 = x.k && x.k.segs && x.k.segs.length === 1 ? EZ.literale(a)[x.k.segs[0].lit] : null;
+    if (lit0 && typeof lit0.wert === 'string' && lit0.wert.indexOf('data-lw-tabzelle') >= 0) return R.tabErzWeiter(a, x, lit0, blk, tab);   // nacht-ls107b: schon Tabs in dieser Zeichenkette: weiterer Tab
+    if (/<[a-z]/i.test(T) || /\t|data-lw-tab/.test(T)) return { fehler: 'erz', satz: 'In diesem Absatz stehen Markup oder Tabs im Text, die das Werkzeug dort nicht lesen kann. Es setzt hier keinen Tab und ändert nichts.' };
     var o = x.o0, seg0 = T.slice(0, o), seg1 = T.slice(o);
-    var inner = R.tabsInnen([tab], [escT(seg0), escT(seg1)]), kopf = { k: x.k, o0: 0, o1: T.length, text: T }, r;
+    var inner = tabsErsteZelle(R.tabsInnen([tab], [escT(seg0), escT(seg1)]), [tab]), kopf = { k: x.k, o0: 0, o1: T.length, text: T }, r;
     var html = x.k.html || (x.e && x.e.html);
     if (!html) {   // 1. reiner Text: dieselbe Stelle auf HTML umstellen (Text bleibt gleich)
       r = EZ.umstellenErz(a, [kopf], '', '');
