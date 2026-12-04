@@ -1,0 +1,1306 @@
+{
+ "speicherVoll": false,
+ "antwort": "Nein, bei keiner der 14 Dateien (auch nicht ls208 und ls105): kein Toast, keine Konsolenfehler, keine QuotaExceededError (Beobachter auf localStorage.setItem und IDBObjectStore.put: 0 Fehler).",
+ "hauptlauf": [
+  {
+   "nr": 1,
+   "datei": "lernbegleiter-ls107",
+   "bytes": 243291,
+   "oeffnen": true,
+   "importMs": 105,
+   "bereitMs": 706,
+   "aenderung": "Doppelklick auf Wort «Übersicht», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 163,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 192512,
+   "quota": 10737610752,
+   "lsSumme": 168676,
+   "lsEintraege": 8,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 2,
+   "datei": "lzk210-lernende",
+   "bytes": 73924,
+   "oeffnen": true,
+   "importMs": 106,
+   "bereitMs": 274,
+   "aenderung": "Doppelklick auf Wort «ganze», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 171,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 192512,
+   "quota": 10737610752,
+   "lsSumme": 257331,
+   "lsEintraege": 12,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 3,
+   "datei": "lzk210-planung",
+   "bytes": 101510,
+   "oeffnen": true,
+   "importMs": 103,
+   "bereitMs": 321,
+   "aenderung": "Doppelklick auf Wort «Kette», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 158,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 192512,
+   "quota": 10737610752,
+   "lsSumme": 369078,
+   "lsEintraege": 16,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 4,
+   "datei": "lzk216-lernende",
+   "bytes": 64684,
+   "oeffnen": true,
+   "importMs": 108,
+   "bereitMs": 288,
+   "aenderung": "Doppelklick auf Wort «ganze», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 133,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 192512,
+   "quota": 10737610752,
+   "lsSumme": 447694,
+   "lsEintraege": 18,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 5,
+   "datei": "lzk216-planung",
+   "bytes": 70962,
+   "oeffnen": true,
+   "importMs": 105,
+   "bereitMs": 330,
+   "aenderung": "Doppelklick auf Wort «Kette», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 164,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 192512,
+   "quota": 10737610752,
+   "lsSumme": 527182,
+   "lsEintraege": 20,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 6,
+   "datei": "modell-folien",
+   "bytes": 66109,
+   "oeffnen": true,
+   "importMs": 105,
+   "bereitMs": 316,
+   "aenderung": "Ersatz (kein Text bearbeitbar): Klick auf Rand, Element div#stage gewählt, Marker im Feld «Klassen» getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 251,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 192512,
+   "quota": 10737610752,
+   "lsSumme": 604593,
+   "lsEintraege": 24,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 7,
+   "datei": "modell-original",
+   "bytes": 92041,
+   "oeffnen": true,
+   "importMs": 110,
+   "bereitMs": 405,
+   "aenderung": "Doppelklick auf Wort «Merkmal», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 139,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 192512,
+   "quota": 10737610752,
+   "lsSumme": 704589,
+   "lsEintraege": 28,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 8,
+   "datei": "modell",
+   "bytes": 92037,
+   "oeffnen": true,
+   "importMs": 103,
+   "bereitMs": 486,
+   "aenderung": "Doppelklick auf Wort «Merkmal», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 152,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 192512,
+   "quota": 10737610752,
+   "lsSumme": 804575,
+   "lsEintraege": 32,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 9,
+   "datei": "wissen-ls206",
+   "bytes": 168177,
+   "oeffnen": true,
+   "importMs": 104,
+   "bereitMs": 380,
+   "aenderung": "Doppelklick auf Wort «Bedeutung», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 154,
+   "markerOrt": "IndexedDB",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 229376,
+   "quota": 10737647616,
+   "lsSumme": 870690,
+   "lsEintraege": 35,
+   "idbEintraege": 2,
+   "idbZeichen": 227422,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 10,
+   "datei": "zf-ls105",
+   "bytes": 201904,
+   "oeffnen": true,
+   "importMs": 104,
+   "bereitMs": 571,
+   "aenderung": "Doppelklick auf Wort «betreuten», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 148,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 282624,
+   "quota": 10737700864,
+   "lsSumme": 968638,
+   "lsEintraege": 38,
+   "idbEintraege": 3,
+   "idbZeichen": 343756,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 11,
+   "datei": "zf-ls204-lp",
+   "bytes": 173672,
+   "oeffnen": true,
+   "importMs": 104,
+   "bereitMs": 480,
+   "aenderung": "Doppelklick auf Wort «Lernende», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 149,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 282624,
+   "quota": 10737700864,
+   "lsSumme": 1152741,
+   "lsEintraege": 43,
+   "idbEintraege": 3,
+   "idbZeichen": 343756,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 12,
+   "datei": "ls208-loesungen",
+   "bytes": 142240,
+   "oeffnen": true,
+   "importMs": 104,
+   "bereitMs": 260,
+   "aenderung": "Doppelklick auf Wort «ethischen», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 164,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 282624,
+   "quota": 10737700864,
+   "lsSumme": 1304655,
+   "lsEintraege": 48,
+   "idbEintraege": 3,
+   "idbZeichen": 343756,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 13,
+   "datei": "ls208",
+   "bytes": 1553210,
+   "oeffnen": true,
+   "importMs": 108,
+   "bereitMs": 646,
+   "aenderung": "Doppelklick auf Wort «Ethische», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 136,
+   "markerOrt": "IndexedDB",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 1679360,
+   "quota": 10739097600,
+   "lsSumme": 1428483,
+   "lsEintraege": 52,
+   "idbEintraege": 24,
+   "idbZeichen": 1802972,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 14,
+   "datei": "ls105",
+   "bytes": 5182637,
+   "oeffnen": true,
+   "importMs": 104,
+   "bereitMs": 1629,
+   "aenderung": "Doppelklick auf Wort «ermöglichen», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert."
+   ],
+   "speichernMs": 268,
+   "markerOrt": "IndexedDB",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 6635520,
+   "quota": 10744053760,
+   "lsSumme": 1429987,
+   "lsEintraege": 54,
+   "idbEintraege": 105,
+   "idbZeichen": 7088465,
+   "opfs": null,
+   "abbruch": null,
+   "gespeichertJa": true
+  }
+ ],
+ "zusatzlauf_fsa": [
+  {
+   "nr": 1,
+   "datei": "lernbegleiter-ls107",
+   "bytes": 243291,
+   "oeffnen": true,
+   "importMs": 103,
+   "bereitMs": 766,
+   "aenderung": "Doppelklick auf Wort «Übersicht», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 750,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 679896,
+   "quota": 10738098136,
+   "lsSumme": 168676,
+   "lsEintraege": 8,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": {
+    "testdateien": 243299,
+    "__dateien": 2,
+    "lw-sicherung": 243291
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 2,
+   "datei": "lzk210-lernende",
+   "bytes": 73924,
+   "oeffnen": true,
+   "importMs": 102,
+   "bereitMs": 328,
+   "aenderung": "Doppelklick auf Wort «ganze», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 790,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 828184,
+   "quota": 10738246424,
+   "lsSumme": 257331,
+   "lsEintraege": 12,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": {
+    "testdateien": 317223,
+    "__dateien": 4,
+    "lw-sicherung": 317215
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 3,
+   "datei": "lzk210-planung",
+   "bytes": 101510,
+   "oeffnen": true,
+   "importMs": 108,
+   "bereitMs": 319,
+   "aenderung": "Doppelklick auf Wort «Kette», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 809,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 1031640,
+   "quota": 10738449880,
+   "lsSumme": 369078,
+   "lsEintraege": 16,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": {
+    "testdateien": 418733,
+    "__dateien": 6,
+    "lw-sicherung": 418725
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 4,
+   "datei": "lzk216-lernende",
+   "bytes": 64684,
+   "oeffnen": true,
+   "importMs": 102,
+   "bereitMs": 316,
+   "aenderung": "Doppelklick auf Wort «ganze», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 766,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 1161448,
+   "quota": 10738579688,
+   "lsSumme": 447694,
+   "lsEintraege": 18,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": {
+    "testdateien": 483417,
+    "__dateien": 8,
+    "lw-sicherung": 483409
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 5,
+   "datei": "lzk216-planung",
+   "bytes": 70962,
+   "oeffnen": true,
+   "importMs": 102,
+   "bereitMs": 246,
+   "aenderung": "Doppelklick auf Wort «Kette», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 770,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 1303808,
+   "quota": 10738722048,
+   "lsSumme": 527182,
+   "lsEintraege": 20,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": {
+    "testdateien": 554379,
+    "__dateien": 10,
+    "lw-sicherung": 554371
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 6,
+   "datei": "modell-folien",
+   "bytes": 66109,
+   "oeffnen": true,
+   "importMs": 102,
+   "bereitMs": 251,
+   "aenderung": "Ersatz (kein Text bearbeitbar): Klick auf Rand, Element div#stage gewählt, Marker im Feld «Klassen» getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 800,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 1436472,
+   "quota": 10738854712,
+   "lsSumme": 604593,
+   "lsEintraege": 24,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": {
+    "testdateien": 620502,
+    "__dateien": 12,
+    "lw-sicherung": 620480
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 7,
+   "datei": "modell-original",
+   "bytes": 92041,
+   "oeffnen": true,
+   "importMs": 101,
+   "bereitMs": 465,
+   "aenderung": "Doppelklick auf Wort «Merkmal», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 761,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 1620992,
+   "quota": 10739039232,
+   "lsSumme": 704589,
+   "lsEintraege": 28,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": {
+    "testdateien": 712541,
+    "__dateien": 14,
+    "lw-sicherung": 712521
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 8,
+   "datei": "modell",
+   "bytes": 92037,
+   "oeffnen": true,
+   "importMs": 102,
+   "bereitMs": 472,
+   "aenderung": "Doppelklick auf Wort «Merkmal», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 777,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 1805468,
+   "quota": 10739223708,
+   "lsSumme": 804575,
+   "lsEintraege": 32,
+   "idbEintraege": 1,
+   "idbZeichen": 107722,
+   "opfs": {
+    "testdateien": 804576,
+    "__dateien": 16,
+    "lw-sicherung": 804558
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 9,
+   "datei": "wissen-ls206",
+   "bytes": 168177,
+   "oeffnen": true,
+   "importMs": 102,
+   "bereitMs": 337,
+   "aenderung": "Doppelklick auf Wort «Bedeutung», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 808,
+   "markerOrt": "IndexedDB",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 2179110,
+   "quota": 10739597350,
+   "lsSumme": 870690,
+   "lsEintraege": 35,
+   "idbEintraege": 2,
+   "idbZeichen": 227422,
+   "opfs": {
+    "testdateien": 972749,
+    "__dateien": 18,
+    "lw-sicherung": 972735
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 10,
+   "datei": "zf-ls105",
+   "bytes": 201904,
+   "oeffnen": true,
+   "importMs": 102,
+   "bereitMs": 424,
+   "aenderung": "Doppelklick auf Wort «betreuten», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 716,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 2636574,
+   "quota": 10740054814,
+   "lsSumme": 968638,
+   "lsEintraege": 38,
+   "idbEintraege": 3,
+   "idbZeichen": 343756,
+   "opfs": {
+    "testdateien": 1174649,
+    "__dateien": 20,
+    "lw-sicherung": 1174639
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 11,
+   "datei": "zf-ls204-lp",
+   "bytes": 173672,
+   "oeffnen": true,
+   "importMs": 102,
+   "bereitMs": 350,
+   "aenderung": "Doppelklick auf Wort «Lernende», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 814,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 2984339,
+   "quota": 10740402579,
+   "lsSumme": 1152741,
+   "lsEintraege": 43,
+   "idbEintraege": 3,
+   "idbZeichen": 343756,
+   "opfs": {
+    "testdateien": 1348318,
+    "__dateien": 22,
+    "lw-sicherung": 1348311
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 12,
+   "datei": "ls208-loesungen",
+   "bytes": 142240,
+   "oeffnen": true,
+   "importMs": 106,
+   "bereitMs": 405,
+   "aenderung": "Doppelklick auf Wort «ethischen», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 726,
+   "markerOrt": "localStorage",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 3269255,
+   "quota": 10740687495,
+   "lsSumme": 1304655,
+   "lsEintraege": 48,
+   "idbEintraege": 3,
+   "idbZeichen": 343756,
+   "opfs": {
+    "testdateien": 1490554,
+    "__dateien": 24,
+    "lw-sicherung": 1490551
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 13,
+   "datei": "ls208",
+   "bytes": 1553210,
+   "oeffnen": true,
+   "importMs": 104,
+   "bereitMs": 757,
+   "aenderung": "Doppelklick auf Wort «Ethische», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 780,
+   "markerOrt": "IndexedDB",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 7772817,
+   "quota": 10745191057,
+   "lsSumme": 1428483,
+   "lsEintraege": 52,
+   "idbEintraege": 24,
+   "idbZeichen": 1802972,
+   "opfs": {
+    "testdateien": 3043770,
+    "__dateien": 26,
+    "lw-sicherung": 3043761
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  },
+  {
+   "nr": 14,
+   "datei": "ls105",
+   "bytes": 5182637,
+   "oeffnen": true,
+   "importMs": 109,
+   "bereitMs": 1580,
+   "aenderung": "Doppelklick auf Wort «ermöglichen», Marker getippt, Enter",
+   "stand": "Gespeichert",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "speichernMs": 929,
+   "markerOrt": "IndexedDB",
+   "konsolenFehler": 0,
+   "lsFehler": 0,
+   "idbFehler": 0,
+   "usage": 23094644,
+   "quota": 10760512884,
+   "lsSumme": 1429987,
+   "lsEintraege": 54,
+   "idbEintraege": 105,
+   "idbZeichen": 7088465,
+   "opfs": {
+    "testdateien": 8226400,
+    "__dateien": 28,
+    "lw-sicherung": 8226398
+   },
+   "abbruch": null,
+   "gespeichertJa": true
+  }
+ ],
+ "nachpruefungNachNeuladen": [
+  {
+   "id": "d_mx8rya2d2yfl3",
+   "titel": "LS 1.05 Arbeitsdossier",
+   "laenge": 5224207,
+   "marker": [
+    "ZQ14x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 170
+  },
+  {
+   "id": "d_mx8rxyfu2ifv4",
+   "titel": "LS 2.08 Arbeitsdossier",
+   "laenge": 1566590,
+   "marker": [
+    "ZQ13x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 49
+  },
+  {
+   "id": "d_mx8rxn6v2yi7f",
+   "titel": "LS 2.08 Lösungen zum Arbeitsdossier",
+   "laenge": 147638,
+   "marker": [
+    "ZQ12x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 5
+  },
+  {
+   "id": "d_mx8rxbsa26ktk",
+   "titel": "LS 2.04 — Fachliche Zusammenfassung mit Lehrpersonen-Ebene",
+   "laenge": 178659,
+   "marker": [
+    "ZQ11x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 27
+  },
+  {
+   "id": "d_mx8rwxvu2fgsv",
+   "titel": "LS 1.05: Fachliche Zusammenfassung",
+   "laenge": 208293,
+   "marker": [
+    "ZQ10x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 18
+  },
+  {
+   "id": "d_mx8rwmk92892q",
+   "titel": "LS 2.06 Fachliche Zusammenfassung",
+   "laenge": 176282,
+   "marker": [
+    "ZQ09x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 15
+  },
+  {
+   "id": "d_mx8rwb7o23veu",
+   "titel": "Modelllektion Transparente Leistungserwartungen",
+   "laenge": 96477,
+   "marker": [
+    "ZQ08x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 15
+  },
+  {
+   "id": "d_mx8rvzxr2etiv",
+   "titel": "Modelllektion Transparente Leistungserwartungen",
+   "laenge": 96488,
+   "marker": [
+    "ZQ07x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 15
+  },
+  {
+   "id": "d_mx8rvh4e2oupg",
+   "titel": "Modelllektion Merkmal 9 – Folien",
+   "laenge": 71203,
+   "marker": [
+    "ZQ06x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 4
+  },
+  {
+   "id": "d_mx8rv5u42fx0o",
+   "titel": "lzk216-planung",
+   "laenge": 75552,
+   "marker": [
+    "ZQ05x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 12
+  },
+  {
+   "id": "d_mx8ruurw2xpnb",
+   "titel": "lzk216-lernende",
+   "laenge": 71237,
+   "marker": [
+    "ZQ04x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 11
+  },
+  {
+   "id": "d_mx8rujjw20evw",
+   "titel": "lzk210-planung",
+   "laenge": 106477,
+   "marker": [
+    "ZQ03x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 16
+  },
+  {
+   "id": "d_mx8ru8cx2euz1",
+   "titel": "lzk210-lernende",
+   "laenge": 80735,
+   "marker": [
+    "ZQ02x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 12
+  },
+  {
+   "id": "d_mx8rtwtv2bvzs",
+   "titel": "Lernbegleiter LS 1.07",
+   "laenge": 254983,
+   "marker": [
+    "ZQ01x"
+   ],
+   "fehler": null,
+   "korb": false,
+   "seiten": 8
+  }
+ ],
+ "verteilungEndeHauptlauf": {
+  "proDokument": [
+   {
+    "titel": "LS 1.05 Arbeitsdossier",
+    "id": "d_mx8rya2d2yfl3",
+    "lsEintraege": 2,
+    "lsZeichen": 1319,
+    "idbEintraege": 81,
+    "idbZeichen": 5285493,
+    "idbTeile": [
+     "-gmx8rya3iux1-t1:62419",
+     "-gmx8rya3iux1-t10:60057",
+     "-gmx8rya3iux1-t11:60057",
+     "-gmx8rya3iux1-t12:60056",
+     "-gmx8rya3iux1-t13:60057",
+     "-gmx8rya3iux1-t14:60056",
+     "-gmx8rya3iux1-t15:60056",
+     "-gmx8rya3iux1-t16:60057",
+     "-gmx8rya3iux1-t17:60057",
+     "-gmx8rya3iux1-t18:60057",
+     "-gmx8rya3iux1-t19:60057",
+     "-gmx8rya3iux1-t2:61822",
+     "-gmx8rya3iux1-t20:60056",
+     "-gmx8rya3iux1-t21:60056",
+     "-gmx8rya3iux1-t22:60057",
+     "-gmx8rya3iux1-t23:60057",
+     "-gmx8rya3iux1-t24:60056",
+     "-gmx8rya3iux1-t25:60055",
+     "-gmx8rya3iux1-t26:60056",
+     "-gmx8rya3iux1-t27:60057",
+     "-gmx8rya3iux1-t28:60057",
+     "-gmx8rya3iux1-t29:60056",
+     "-gmx8rya3iux1-t3:60055",
+     "-gmx8rya3iux1-t30:60057",
+     "-gmx8rya3iux1-t31:60057",
+     "-gmx8rya3iux1-t32:60057",
+     "-gmx8rya3iux1-t33:60056",
+     "-gmx8rya3iux1-t34:60057",
+     "-gmx8rya3iux1-t35:60057",
+     "-gmx8rya3iux1-t36:60056",
+     "-gmx8rya3iux1-t37:60056",
+     "-gmx8rya3iux1-t38:60056",
+     "-gmx8rya3iux1-t39:60057",
+     "-gmx8rya3iux1-t4:60055",
+     "-gmx8rya3iux1-t40:60057",
+     "-gmx8rya3iux1-t41:60056",
+     "-gmx8rya3iux1-t42:60074",
+     "-gmx8rya3iux1-t43:60057",
+     "-gmx8rya3iux1-t44:60057",
+     "-gmx8rya3iux1-t46:60056",
+     "-gmx8rya3iux1-t47:60056",
+     "-gmx8rya3iux1-t48:60056",
+     "-gmx8rya3iux1-t49:60056",
+     "-gmx8rya3iux1-t5:60056",
+     "-gmx8rya3iux1-t50:60057",
+     "-gmx8rya3iux1-t51:60056",
+     "-gmx8rya3iux1-t52:60056",
+     "-gmx8rya3iux1-t53:60056",
+     "-gmx8rya3iux1-t54:60057",
+     "-gmx8rya3iux1-t55:60056",
+     "-gmx8rya3iux1-t56:60056",
+     "-gmx8rya3iux1-t57:60056",
+     "-gmx8rya3iux1-t58:60056",
+     "-gmx8rya3iux1-t59:60056",
+     "-gmx8rya3iux1-t6:60056",
+     "-gmx8rya3iux1-t60:60057",
+     "-gmx8rya3iux1-t61:60056",
+     "-gmx8rya3iux1-t62:60056",
+     "-gmx8rya3iux1-t63:74517",
+     "-gmx8rya3iux1-t64:142761",
+     "-gmx8rya3iux1-t65:60907",
+     "-gmx8rya3iux1-t66:60055",
+     "-gmx8rya3iux1-t67:70402",
+     "-gmx8rya3iux1-t68:97033",
+     "-gmx8rya3iux1-t69:74347",
+     "-gmx8rya3iux1-t7:60055",
+     "-gmx8rya3iux1-t70:60056",
+     "-gmx8rya3iux1-t71:60056",
+     "-gmx8rya3iux1-t72:91160",
+     "-gmx8rya3iux1-t73:100000",
+     "-gmx8rya3iux1-t74:60057",
+     "-gmx8rya3iux1-t75:89768",
+     "-gmx8rya3iux1-t76:89956",
+     "-gmx8rya3iux1-t77:60057",
+     "-gmx8rya3iux1-t78:60057",
+     "-gmx8rya3iux1-t79:89227",
+     "-gmx8rya3iux1-t8:60056",
+     "-gmx8rya3iux1-t80:69644",
+     "-gmx8rya3iux1-t9:60055",
+     "-gmx8ryf9iy8v-t0:65645",
+     "-gmx8ryf9iy8v-t45:142207"
+    ]
+   },
+   {
+    "titel": "LS 2.08 Arbeitsdossier",
+    "id": "d_mx8rxyfu2ifv4",
+    "lsEintraege": 4,
+    "lsZeichen": 123570,
+    "idbEintraege": 21,
+    "idbZeichen": 1459216,
+    "idbTeile": [
+     "-gmx8rxygeo7d-t10:100856",
+     "-gmx8rxygeo7d-t11:84998",
+     "-gmx8rxygeo7d-t12:60056",
+     "-gmx8rxygeo7d-t13:60057",
+     "-gmx8rxygeo7d-t14:60056",
+     "-gmx8rxygeo7d-t15:60056",
+     "-gmx8rxygeo7d-t16:78681",
+     "-gmx8rxygeo7d-t17:60056",
+     "-gmx8rxygeo7d-t18:60057",
+     "-gmx8rxygeo7d-t19:60057",
+     "-gmx8rxygeo7d-t20:60057",
+     "-gmx8rxygeo7d-t21:90508",
+     "-gmx8rxygeo7d-t22:63922",
+     "-gmx8rxygeo7d-t3:95437",
+     "-gmx8rxygeo7d-t5:60056",
+     "-gmx8rxygeo7d-t6:60056",
+     "-gmx8rxygeo7d-t7:60056",
+     "-gmx8rxygeo7d-t8:60055",
+     "-gmx8rxygeo7d-t9:60056",
+     "-gmx8ry2zso6j-t0:65645",
+     "-gmx8ry2zso6j-t4:98438"
+    ]
+   },
+   {
+    "titel": "LS 2.08 Lösungen zum Arbeitsdossier",
+    "id": "d_mx8rxn6v2yi7f",
+    "lsEintraege": 5,
+    "lsZeichen": 151608,
+    "idbEintraege": 0,
+    "idbZeichen": 0,
+    "idbTeile": []
+   },
+   {
+    "titel": "LS 2.04 — Fachliche Zusammenfassung mit Lehrpersonen-Ebene",
+    "id": "d_mx8rxbsa26ktk",
+    "lsEintraege": 5,
+    "lsZeichen": 183774,
+    "idbEintraege": 0,
+    "idbZeichen": 0,
+    "idbTeile": []
+   },
+   {
+    "titel": "LS 1.05: Fachliche Zusammenfassung",
+    "id": "d_mx8rwxvu2fgsv",
+    "lsEintraege": 3,
+    "lsZeichen": 97717,
+    "idbEintraege": 1,
+    "idbZeichen": 116334,
+    "idbTeile": [
+     "-gmx8rwxway7a-t1:116334"
+    ]
+   },
+   {
+    "titel": "LS 2.06 Fachliche Zusammenfassung",
+    "id": "d_mx8rwmk92892q",
+    "lsEintraege": 3,
+    "lsZeichen": 65884,
+    "idbEintraege": 1,
+    "idbZeichen": 119700,
+    "idbTeile": [
+     "-gmx8rwqwa9mm-t1:119700"
+    ]
+   },
+   {
+    "titel": "Modelllektion Transparente Leistungserwartungen",
+    "id": "d_mx8rwb7o23veu",
+    "lsEintraege": 4,
+    "lsZeichen": 99705,
+    "idbEintraege": 0,
+    "idbZeichen": 0,
+    "idbTeile": []
+   },
+   {
+    "titel": "Modelllektion Transparente Leistungserwartungen",
+    "id": "d_mx8rvzxr2etiv",
+    "lsEintraege": 4,
+    "lsZeichen": 99715,
+    "idbEintraege": 0,
+    "idbZeichen": 0,
+    "idbTeile": []
+   },
+   {
+    "titel": "Modelllektion Merkmal 9 – Folien",
+    "id": "d_mx8rvh4e2oupg",
+    "lsEintraege": 4,
+    "lsZeichen": 77145,
+    "idbEintraege": 0,
+    "idbZeichen": 0,
+    "idbTeile": []
+   },
+   {
+    "titel": "lzk216-planung",
+    "id": "d_mx8rv5u42fx0o",
+    "lsEintraege": 2,
+    "lsZeichen": 79313,
+    "idbEintraege": 0,
+    "idbZeichen": 0,
+    "idbTeile": []
+   },
+   {
+    "titel": "lzk216-lernende",
+    "id": "d_mx8ruurw2xpnb",
+    "lsEintraege": 2,
+    "lsZeichen": 78441,
+    "idbEintraege": 0,
+    "idbZeichen": 0,
+    "idbTeile": []
+   },
+   {
+    "titel": "lzk210-planung",
+    "id": "d_mx8rujjw20evw",
+    "lsEintraege": 4,
+    "lsZeichen": 111498,
+    "idbEintraege": 0,
+    "idbZeichen": 0,
+    "idbTeile": []
+   },
+   {
+    "titel": "lzk210-lernende",
+    "id": "d_mx8ru8cx2euz1",
+    "lsEintraege": 4,
+    "lsZeichen": 88406,
+    "idbEintraege": 0,
+    "idbZeichen": 0,
+    "idbTeile": []
+   },
+   {
+    "titel": "Lernbegleiter LS 1.07",
+    "id": "d_mx8rtwtv2bvzs",
+    "lsEintraege": 4,
+    "lsZeichen": 168094,
+    "idbEintraege": 1,
+    "idbZeichen": 107722,
+    "idbTeile": [
+     "-gmx8ru1f73gg-t2:107722"
+    ]
+   }
+  ],
+  "lsAndere": [
+   "lw1-ui:bereiche2:161",
+   "lw1:index:1858",
+   "lw1-ui:bereiche:83",
+   "lw1-ui:zuletzt:17"
+  ],
+  "lsSumme": 1429990,
+  "idbSummeZeichen": 7088465,
+  "idbEintraege": 105,
+  "idbOhneDokument": []
+ },
+ "endstandHauptlauf": {
+  "usage": 6635520,
+  "quota": 10744053760,
+  "usageDetails": {
+   "indexedDB": 6635520
+  },
+  "opfsBytes": {},
+  "ls": {
+   "eintraege": 54,
+   "zeichenSchluessel": 1682,
+   "zeichenWerte": 1428308,
+   "summe": 1429990,
+   "davonLw1": 1429684
+  },
+  "idb": [
+   {
+    "name": "lw-ho-web",
+    "stores": {
+     "dateien": {
+      "eintraege": 0,
+      "zeichen": 0
+     }
+    }
+   },
+   {
+    "name": "lw1-ablage",
+    "stores": {
+     "kv": {
+      "eintraege": 105,
+      "zeichen": 7088465
+     }
+    }
+   }
+  ]
+ },
+ "endstandZusatzlauf": {
+  "usage": 23094644,
+  "quota": 10760512884,
+  "usageDetails": {
+   "fileSystem": 16459124,
+   "indexedDB": 6635520
+  },
+  "opfsBytes": {
+   "testdateien": 8226400,
+   "__dateien": 28,
+   "lw-sicherung": 8226398
+  },
+  "ls": {
+   "eintraege": 54,
+   "zeichenSchluessel": 1682,
+   "zeichenWerte": 1428308,
+   "summe": 1429990,
+   "davonLw1": 1429684
+  },
+  "idb": [
+   {
+    "name": "lw-ho-web",
+    "stores": {
+     "dateien": {
+      "eintraege": 14,
+      "zeichen": 1791
+     }
+    }
+   },
+   {
+    "name": "lw1-ablage",
+    "stores": {
+     "kv": {
+      "eintraege": 105,
+      "zeichen": 7088465
+     }
+    }
+   }
+  ]
+ },
+ "localStorageGrenze": {
+  "grenzeEinSchluesselZeichen": 3812882,
+  "fehlername": "QuotaExceededError"
+ },
+ "localStorageGesamtEnde": 1429990
+}
