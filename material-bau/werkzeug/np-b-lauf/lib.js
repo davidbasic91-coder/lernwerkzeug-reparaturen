@@ -47,6 +47,7 @@ exports.start=async function(){
   const oeffne=async(name,text)=>{text=text==null?fs.readFileSync(path.join(KOPIEN,name),'utf8'):text;
     const r=await ev(`(async function(){var w=function(f,ms){return new Promise(function(r){var t0=Date.now();(function x(){var v=f();if(v||Date.now()-t0>(ms||20000))r(v);else setTimeout(x,25);})();});};
       if(LW.hoOriginal.offen()&&LW.hoOriginal.schliessen){try{await Promise.resolve(LW.hoOriginal.schliessen(true));}catch(e){}}
+      try{localStorage.clear();}catch(e){}   /* Messlauf: der Browser-Speicher (5 MB) füllt sich sonst mit den Kopien früherer Öffnungen */
       var ein=null,alt=HTMLInputElement.prototype.click;HTMLInputElement.prototype.click=function(){if(this.type==="file"){ein=this;return;}return alt.apply(this,arguments);};
       LW.fuehreAus("import.html");HTMLInputElement.prototype.click=alt;if(!ein)return "keine Eingabe";
       var dt=new DataTransfer();dt.items.add(new File([${JSON.stringify(text)}],${JSON.stringify(name)},{type:"text/html"}));ein.files=dt.files;ein.dispatchEvent(new Event("change"));

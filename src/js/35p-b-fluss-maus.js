@@ -713,7 +713,9 @@
     if (R.istFehler(plan)) return Promise.resolve(schreibe(titel, opt.ohneFluss ? src : plan, opt));
     if (bauartA()) plan = plan.filter(function (k) { return !k.haupt; });   // Lernpfad: die Seiten verteilt der Umbruch (35g)
     if (!plan.length) return Promise.resolve(src === O().quelle() ? true : schreibe(titel, src, opt));
+    var quelle0 = O().quelle();   // nacht-par-b: ändert sich die Quelle während der Messung (z. B. Verknüpfung aufheben), ist die Messung veraltet
     return miss(plan).then(function (m) {
+      if (opt.still && O().quelle() !== quelle0) { PB.veraltet = true; return false; }
       if (!m) { toast('Die Ansicht hat nicht gemessen; die Aufteilung bleibt.'); return src === O().quelle() ? false : schreibe(titel, src, opt); }
       var f = m.ketten.filter(function (k) { return k && k.fehler; })[0];
       if (f) { if (!opt.still) toast(TEXT[f.fehler] || 'Messen ging nicht.'); return src === O().quelle() ? false : schreibe(titel, src, opt); }
@@ -743,7 +745,7 @@
       var k = R.ketten(a); if (!Object.keys(k).some(function (n) { return k[n].length > 1; })) return;
       if (++kette0 > 3) return;   // kein Pendeln
       laeuft = true;
-      PB.fliesse('Textfluss', O().quelle(), { anhaengen: true, still: true, ansicht: 'struktur' }).then(function () { laeuft = false; }, function () { laeuft = false; });
+      PB.fliesse('Textfluss', O().quelle(), { anhaengen: true, still: true, ansicht: 'struktur' }).then(function () { laeuft = false; if (PB.veraltet) { PB.veraltet = false; kette0 = 0; nachher(); } }, function () { laeuft = false; });
     }, 500);
   }
   PB.nachher = nachher;
