@@ -497,5 +497,47 @@ v12.port.onmessage({ data: { art: 'constructor', q: 1 } }); v12.port.onmessage({
 gleich('E12 (A7) Art constructor/toString über den Port: ungültig, nichts weitergegeben', [v12.got.length, v12.weg], [0, ['ungueltig', 'ungueltig']]);
 v12.k.trenne();
 
+/* A7 (Leitung): Wege der Brücke im Modus «Frei verschieben»: Taste/Klick -> Brücke -> geprüfte Botschaft -> Patch (35o R, Rückgängig sha256) */
+(function () {
+  var T7 = require('./test-ho-band.js');   // Q (35b) und Kontext; 35o dazuladen für R
+  vm.runInContext(fs.readFileSync(path.join(P, 'src', 'js', '35o-ho-band.js'), 'utf8'), T7.ctx, { filename: '35o-ho-band.js' });
+  var R7 = T7.ctx.LW.hoBand.rein, Q7 = T7.Q;
+  var H7 = '<!DOCTYPE html><html><head><title>t</title></head><body>\n<div id="k" style="width:10px;height:10px">Kasten</div>\n</body></html>', a7 = Q7.analysiere(H7);
+  var q7 = 0; a7.el.forEach(function (n, i) { if (n.tagName === 'div') q7 = i + 1; });
+  function patch(n, neu) { pruefe(n + ': Patch ohne Fehler', typeof neu === 'string'); pruefe(n + ': Rückgängig = Original (sha256)', T7.sha(T7.rueck(H7, neu)) === T7.sha(H7)); return neu; }
+  var w = welt(); w.c.getComputedStyle = function () { return { boxSizing: 'border-box' }; }; w.c.SVGElement = function () {};
+  var t = w.T('Kasten'), d = stempel(w, w.E('div', {}, [t]), q7); w.body.appendChild(d);
+  w.ereignis('click', t, { clientX: 5, clientY: 5 });
+  w.an({ art: 'ziehmodus', an: true });
+  function k(key, extra) { w.port.gesendet.length = 0; var e = w.ereignis('keydown', d, Object.assign({ key: key }, extra || {})); return { e: e, m: JSON.parse(JSON.stringify(w.port.gesendet)) }; }
+  /* Pfeiltasten verschieben */
+  var r1 = k('ArrowRight'), m1 = r1.m[0] || {};
+  gleich('A7 Pfeil rechts: Botschaft gezogen', [r1.e.verhindert, m1.art, m1.q, m1.dx, m1.dy], [true, 'gezogen', q7, 1, 0]);
+  var p1 = B.pruefe(m1, a7.el.length); gleich('A7 Pfeil rechts: Prüfung lässt durch', JSON.parse(JSON.stringify(p1)), { art: 'gezogen', dx: 1, dy: 0, q: q7 });
+  var s1 = patch('A7 Pfeil rechts', R7.verschiebeFrei(a7, p1.q, p1.dx, p1.dy)); pruefe('A7 Pfeil rechts: left:1px', /left:1px/.test(s1));
+  var r2 = k('ArrowUp', { shiftKey: true }), m2 = r2.m[0] || {};
+  gleich('A7 Umschalt+Pfeil hoch: 10 px', [m2.art, m2.dx, m2.dy], ['gezogen', 0, -10]);
+  var s2 = patch('A7 Umschalt+Pfeil hoch', R7.verschiebeFrei(a7, q7, m2.dx, m2.dy)); pruefe('A7 Umschalt+Pfeil hoch: top:-10px', /top:-10px/.test(s2));
+  /* gross (Alt+Pfeil) */
+  var r3 = k('ArrowRight', { altKey: true }), m3 = r3.m[0] || {};
+  gleich('A7 Alt+Pfeil rechts: Botschaft gross', [r3.e.verhindert, m3.art, m3.q, m3.b, m3.h], [true, 'gross', q7, 11, 10]);
+  var p3 = B.pruefe(m3, a7.el.length); gleich('A7 gross: Prüfung lässt durch', JSON.parse(JSON.stringify(p3)), { art: 'gross', b: 11, h: 10, q: q7 });
+  var s3 = patch('A7 gross', R7.groessePx(a7, p3.q, p3.b, p3.h)); pruefe('A7 gross: width:11px', /width:11px;height:10px/.test(s3));
+  gleich('A7 gross ungültig (0) abgelehnt', B.pruefe({ art: 'gross', q: q7, b: 0, h: 10 }, a7.el.length), null);
+  /* ohne Ziehmodus: Pfeile gehen an den Browser */
+  w.an({ art: 'ziehmodus', an: false }); var r4 = k('ArrowRight');
+  pruefe('A7 ohne Ziehmodus: Pfeil nicht abgefangen, nichts gesendet', !r4.e.verhindert && r4.m.length === 0);
+  /* F6 */
+  var r5 = k('F6'), r6 = k('F6', { shiftKey: true });
+  gleich('A7 F6: Botschaft taste f6', [r5.e.verhindert, r5.m[0] && r5.m[0].art, r5.m[0] && r5.m[0].taste, r6.m[0] && r6.m[0].shift], [true, 'taste', 'f6', true]);
+  gleich('A7 F6: Prüfung lässt durch', JSON.parse(JSON.stringify(B.pruefe(r5.m[0], a7.el.length))), { art: 'taste', taste: 'f6', shift: false });
+  /* kontext (Rechtsklick) */
+  w.port.gesendet.length = 0; var e7 = w.ereignis('contextmenu', t, { clientX: 40, clientY: 60 }), m7 = JSON.parse(JSON.stringify(w.port.gesendet)).filter(function (x) { return x.art === 'kontext'; })[0] || {};
+  gleich('A7 Rechtsklick: Botschaft kontext', [e7.verhindert, m7.q, m7.x, m7.y], [true, q7, 40, 60]);
+  gleich('A7 kontext: Prüfung lässt durch', JSON.parse(JSON.stringify(B.pruefe(m7, a7.el.length))), { art: 'kontext', x: 40, y: 60, q: q7 });
+  var e8 = w.ereignis('contextmenu', t, { clientX: 1, clientY: 1, isTrusted: false });
+  pruefe('A7 Rechtsklick vom Skript der Datei: nicht abgefangen', !e8.verhindert);
+})();
+
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 process.exit(fehler ? 1 : 0);
