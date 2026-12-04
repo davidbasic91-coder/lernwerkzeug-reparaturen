@@ -3662,13 +3662,20 @@
   TEXTE.formel = 'Zuerst eine Formel anklicken, die mit «Formel einfügen» entstanden ist (data-lw-formel).';
   TEXTE.autotext = 'Es gibt noch keine AutoText-Einträge. «AutoText verwalten» legt welche an.';
   /* AutoText: Einträge aus LW.autotext (gelten in allen Dokumenten) an der Schreibmarke einsetzen; Verwalten = Dialog des Werkzeugs (ändert nur die Einträge) */
-  def('autotext.einfuegen', function () { return LW.autotext ? (LW.autotext.liste().length ? true : TEXTE.autotext) : 'AutoText (82) fehlt.'; }, function (arg) {
+  /* abc-C1 2b-8: mitgelieferte Standardbausteine (gängige Brief-Formeln), solange das Kürzel nicht von einem eigenen Eintrag belegt ist. Eigene Einträge stehen zuerst. */
+  var AT_STANDARD = [{ kuerzel: 'sgdh', name: 'Anrede, förmlich', text: 'Sehr geehrte Damen und Herren' }, { kuerzel: 'fg', name: 'Grussformel', text: 'Freundliche Grüsse' }, { kuerzel: 'mfg', name: 'Grussformel, förmlich', text: 'Mit freundlichen Grüssen' },
+    { kuerzel: 'dank', name: 'Dank für die Nachricht', text: 'Besten Dank für Ihre Nachricht.' }, { kuerzel: 'anh', name: 'Hinweis auf den Anhang', text: 'Im Anhang finden Sie die Unterlagen.' }];
+  function atEigene() { try { return LW.autotext ? LW.autotext.liste() : []; } catch (e) { return []; } }
+  function atStandard() { var belegt = {}; atEigene().forEach(function (e) { belegt[String(e.kuerzel).toLowerCase()] = 1; }); return AT_STANDARD.filter(function (e) { return !belegt[e.kuerzel]; }); }
+  function atFinde(k) { var e = LW.autotext && LW.autotext.finde ? LW.autotext.finde(k) : null; return e || AT_STANDARD.filter(function (x) { return x.kuerzel === String(k).toLowerCase(); })[0] || null; }
+  def('autotext.einfuegen', function () { return true; }, function (arg) {
     var k = arg && (arg.kuerzel || arg);
     if (typeof k === 'string') {
-      var e = LW.autotext.finde(k); if (!e) { toast('Diesen AutoText gibt es nicht.'); return false; }
+      var e = atFinde(k); if (!e) { toast('Diesen AutoText gibt es nicht.'); return false; }
       return stelle().then(function (z) { return z.fehler ? schreibe('AutoText', z) : schreibe('AutoText «' + e.name + '»', R.textAnStelle(z.a, z.m, e.text), { ansicht: 'struktur' }); });
     }
-    menuBei(document.activeElement, LW.autotext.liste().map(function (e) { return { text: e.name + ' (' + e.kuerzel + ')', aktion: function () { B.fuehre('autotext.einfuegen', e.kuerzel); } }; }), 'AutoText einfügen');
+    var eig = atEigene(), std = atStandard(), it = function (e, mit) { return { text: e.name + ' (' + e.kuerzel + ')' + (mit ? ' · mitgeliefert' : ''), aktion: function () { B.fuehre('autotext.einfuegen', e.kuerzel); } }; };
+    menuBei(document.activeElement, eig.map(function (e) { return it(e, false); }).concat(eig.length && std.length ? ['trenner'] : [], std.map(function (e) { return it(e, true); })), 'AutoText einfügen');
     return true;
   });
   def('autotext.zeigen', function () { return LW.befehle && LW.befehle['autotext.zeigen'] ? true : 'AutoText (82) fehlt.'; }, function () { return LW.befehle['autotext.zeigen'].ausfuehren(); });

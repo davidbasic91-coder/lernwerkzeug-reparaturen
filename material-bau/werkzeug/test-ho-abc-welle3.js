@@ -122,6 +122,15 @@ function rein(h) { S.laden(h); }
   var f4 = R.vorlageNeuDefinieren(af, qf(af, 'd'));
   pruefe('N7 style-Attribut und Zeichenformat zusammen; style-Attribut fällt weg', typeof f4 === 'string' && /color: ?red/.test(f4) && /font-weight: ?700/.test(f4) && f4.indexOf('<p id="d">') > 0);
   pruefe('N7 Hinweistext nennt auch das Zeichenformat', /TEXTE\.direkt = '[^']*Zeichenformat/.test(lesen('35o-ho-band')));
+  /* ===== C1 2b-8: AutoText mit mitgelieferten Bausteinen: leere Galerie sagt nicht «keine Einträge», sondern bietet Standardbausteine an ===== */
+  var HA = '<!DOCTYPE html><html><head><title>t</title></head><body><p id="a">Brief</p></body></html>';
+  S.laden(HA); textwahl(S, 'a'); var tk0 = Q.textknoten(S.a, qId(S, 'a'))[0]; S.auswahl = { art: 'auswahl', q: qId(S, 'a'), i0: 0, o0: 5, i1: 0, o1: 5, anzahl: 1, texte: [tk0.wert], herk: [tk0.g], hoff: [0] }; B.sel = S.auswahl;
+  pruefe('A1 Befehl ist aktiv ohne eigene Einträge (Grund: ' + JSON.stringify(B.BEF['autotext.einfuegen'].aktiv()) + ')', B.BEF['autotext.einfuegen'].aktiv() === true);
+  var pa = tu(S, 'autotext.einfuegen'); await warte(10);
+  var ma = S.menus[S.menus.length - 1], ea = ma && ma.eintraege || [];
+  pruefe('A1 Menü mit mitgelieferten Bausteinen (' + ea.length + ' Einträge, Toasts ' + JSON.stringify(S.toasts) + ')', ea.filter(function (e) { return e && e.text; }).length >= 4);
+  var ersterA = ea.filter(function (e) { return e && e.aktion; })[0];
+  if (ersterA) { var vor = S.src; ersterA.aktion(); await warte(30); pruefe('A1 Wahl setzt den Baustein an der Schreibmarke ein (ein Schritt)', S.src !== vor && S.verlauf.length === 1); S.rueck(); pruefe('A1 Rückgängig = Original-Bytes', sha(S.src) === sha(HA)); }
 //@@ENDE@@
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);
