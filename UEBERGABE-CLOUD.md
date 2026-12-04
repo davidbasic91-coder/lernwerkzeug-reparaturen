@@ -11,58 +11,72 @@ Tests grün, alle 13 Dateien + ls105 nach Rückgängig per DOWNLOAD-sha byteglei
 ## Regeln
 Siehe REGELN-AGENTEN.md. Zusätzlich: jede Aussage [gemessen]/[gelesen]/[vermutet]; nie main oder html-original anfassen; nur unter nacht/… pushen, kein Force-Push; Davids Originale nie schreiben.
 
-## Zweige auf GitHub (Präfix nacht/) – Stand 11:30 UTC
-Dieselbe Tabelle steht in `STAND.md` (Abschnitt «Belegt») auf `nacht/gesamt`. Vorige Fassung dieser Datei (08:50): nacht/berichte 79359dd.
-Stand 04.12.2026, 11:30 UTC, geführt von der Leitung (Cloud-Hauptsitzung). Abgeglichen mit `git fetch origin` um 11:26 UTC. Nachgeführt nach jedem Mischen.
-Gemischt wird nur von der Leitung, in `nacht/gesamt`. Stand `nacht/gesamt`: **bc1d640** (3bad618 + Doku + PDF-Testfix).
+## Zweige auf GitHub (Präfix nacht/) – Stand 12:50 UTC
+Dieselbe Tabelle steht in `STAND.md` (Abschnitt «Belegt») auf `nacht/gesamt`.
+Stand 04.12.2026, 12:50 UTC, geführt von der Leitung (Cloud-Hauptsitzung), abgeglichen mit `git ls-remote origin` um 12:37 UTC. Nachgeführt nach jedem Mischen.
+Gemischt wird nur von der Leitung, in `nacht/gesamt`. Stand `nacht/gesamt`: **bc1d640** (Code). Bauzweige werden erst gemischt, wenn die Endmessung auf 92a28de durch ist (Messstand bleibt während der Läufe gleich); danach Nachmessung der betroffenen Knöpfe (David 13:33 Punkt 4).
+Last-Regel (David): Last ≤ 4 Kerne. Seit 12:45 startet die Leitung alle Messläufe aus einer Warteschlange (`scratchpad/em-schlange.sh`): höchstens 2 zugleich, Start nur bei load1 < 4. Bau-Agenten starten Chrome nur bei load1 < 4.
+Bauzweige werden alle 30 Min. auf GitHub gepusht (`scratchpad/push-bau.sh`, Leitung).
 
 ### Laufend
 | Zweig | Aufgabe | Wer | letzter Commit auf GitHub | in nacht/gesamt? |
 |---|---|---|---|---|
-| nacht/artb | Art b: Text aus Skripten bearbeitbar (Fett/Kursiv auf Skript-Text, A/B mehrfach, Moderationskarten, SVG-Text über Eingabe); Browser-Messung ls107 ganz, dann alle 13; modell-folien Folie 16 + Gesamt-Download-sha gegen 899e8849 | Opus A (Cloud-Sitzung, Entscheid David Variante 1: übernimmt ab 305a181/ef22f0c; mischt nicht) | b3bda0b (11:20) | nein (13 Commits). Probe-Merge der Leitung auf 3bad618: 2 Konflikte in 35c gelöst (svg + artb), Bau 0, pruefen 0, 31/31 test-ho grün [gemessen, Probe 43194d9, nicht gepusht]. Gemischt wird erst nach Browserbeleg. |
-| nacht/pruef-b2 | **Neu ab 11:45 (eine Messung je Datei):** die Messung aller 14 Dateien gilt auf `nacht/probe-final` (Endstand gesamt+artb). Opus B misst nicht mehr dasselbe, sondern ist **unabhängiger Prüfer**: rechnet aus `vergleich/endmessung-final/*/` die Download-sha nach (gegen SHA256SUMS der Testdateien), prüft die Einteilung A/B/C je Knopf an den JSON und wiederholt Stichproben im Browser. Seine laufenden Schritte-3/4-Läufe (aus3) bleiben als Beleg, Schritt 7 fährt er nicht mehr für alle 14. | Opus B (Cloud-Sitzung) mit 3 Sonnet-Agenten | eb0d3be (11:20) | nein (12 Commits; Messzweig, enthält gesamt 3bad618 als Merge 4155292) |
-| nacht/probe-final | Messstand der Endmessung: gesamt bc1d640 + artb b3bda0b (2 Konflikte nur STAND.md/Rundgang-Liste), Bau 0, pruefen 0, 31/31 test-ho [gemessen]; Endmessung je Datei 1 Sonnet-Agent, Welle 1 (11:39): ls105, ls208, ls208-loesungen, lernbegleiter-ls107, modell-folien, modell, modell-original; Welle 2 (11:44 gestartet, 11:50 pausiert wegen Last 45; startet versetzt neu, sobald ≤ 3 Läufe und load1 < 8): lzk210-lernende, lzk210-planung, lzk216-lernende, lzk216-planung, wissen-ls206, zf-ls105, zf-ls204-lp. Ergebnisse alle 10 Min. und nach jeder Datei nach `vergleich/endmessung-final/<datei>/` (BERICHT.md, JSON, Downloads, SHA256SUMS-downloads.txt) (Ergebnis scratchpad/em-final/<datei>/BERICHT.md, Gruppen A wirkt / B Dialog-Meldung / C nichts ohne Grund) | Leitung + 14 Sonnet-Agenten | 92a28de (11:38), Ergebnisse ab f407cc2 | nein (Messzweig) |
-| nacht/svg (wieder offen) | 42 SVG-<title> in ls107: «nicht baubar» war David nie vorgelegt → wieder offen. Herkunft [gelesen]: Template Zeile 526 aus `u.titel` im JSON `#daten` (Z. 394) + `STATUS_WORT` (Z. 402) – Daten im Skript wie modell-folien; gebaut wird im Zweig nacht/timer | Sonnet-Agent «timer» | ac6814a (fertiger Teil in gesamt) | Text in Grafiken ja; title-Teil offen |
-| nacht/timer | Entscheid David 1: berechnete Texte über ihre Skriptdaten bearbeitbar – modell-folien «12:00» ↔ `"timer": 12`; ls107 42 SVG-<title> ↔ `u.titel`/`STATUS_WORT` | Sonnet-Agent «timer» | Basis 92a28de | nein |
-| nacht/skriptfett | Entscheid David 2: Fett/Kursiv auf Skript-Text ls107 nicht ablehnen – ganzes Element über Stil, einzelne Wörter: Skript an der Stelle auf HTML umstellen, Rückgängig byte-gleich | Sonnet-Agent «skriptfett» | Basis 92a28de | nein |
-| nacht/fettwort | Entscheid David 3: Fett ohne Markierung wie Word – Schreibmarke im Wort → Wort; ganzes Element → alles, ohne Rückfrage | Sonnet-Agent «fettwort» | Basis 92a28de | nein |
-| nacht/endmessung | Messwerkzeug: Schritt-7-Hänger (Seriendruck-Dialog mit Eingabe, Vorführung «Lernende» blieben offen; evalJs wartete bis 600 s) | Leitung | **b674bd4** (11:3x): Hänger behoben, Test lzk210-lernende auf gesamt 3bad618: 41 Gruppen, 29 ändern die Datei, 29 × zurück, sha = Original [gemessen] | nein (Werkzeugzweig, wird nicht in gesamt gemischt) |
+| nacht/probe-final | Messstand 92a28de (gesamt bc1d640 + artb b3bda0b). Endmessung je Datei, Ergebnisse unter `vergleich/endmessung-final/<datei>/`. Fertig und von der Leitung aus der JSON nachgerechnet: ls208, lernbegleiter-ls107, ls105, modell, modell-original (Tabelle unten). Läuft: ls208-loesungen, modell-folien (Auswertung), Welle 2 in der Warteschlange: lzk216-planung (läuft), zf-ls204-lp, wissen-ls206, lzk216-lernende, lzk210-lernende, lzk210-planung, zf-ls105 | Leitung + je Datei 1 Sonnet-Agent | 32bb11e | nein (Messzweig) |
+| nacht/endmessung | Messwerkzeug: Hänger Schritt 7 (b674bd4); neu 10b16cd: abgelehnte Skript-Stellen mit Text und Meldung in die JSON (`abgelehntListe`), gilt ab den Läufen der Warteschlange nach 12:45 | Leitung | 10b16cd | nein (Werkzeugzweig) |
+| nacht/timer | Entscheid David 1: berechnete Texte über Skriptdaten (modell-folien «12:00» ↔ `"timer": 12`, belegt 12:00→15:00, Download-sha, Rückgängig = Original [vom Agenten gemessen]); ls107 42 SVG-<title> ↔ `u.titel`/`STATUS_WORT` | Sonnet-Agent «timer» (läuft) | ed07d7b | nein |
+| nacht/skriptfett | Entscheid David 2: Fett/Kursiv auf Skript-Text ls107; 30 Unit-Tests grün [Leitung gemessen]; **Browserbeleg nach Regel 5 fehlt noch** (Last) → nicht fertig | Sonnet-Agent «skriptfett» (fertig gemeldet ohne Browserbeleg); Browserbeleg übernimmt «ls107b» | 37cfcf0 | nein |
+| nacht/fettwort | Entscheid David 3: Fett ohne Markierung wie Word; test-ho-wort 40 grün; Belege ls105/ls208/ls107 (Wort, Absatz/Seite → alles, zwischen Wörtern → nichts; Rückgängig = Original) [Leitung nachgeprüft] | Sonnet-Agent «fettwort» (fertig) | 800aefc | nein (wird nach der Endmessung gemischt) |
+| nacht/ls107b | ls107 Skript-Text: 57 stille Ablehnungen (Schritt 8) und die Ablehnung «Dieser Text kommt vom Skript … lässt sich hier nicht ändern» bei 8 Knöpfen bauen; Browserbeleg skriptfett | Sonnet-Agent «ls107b» (ab 12:45) | Basis 37cfcf0 | nein |
+| nacht/kopffuss | David 13:33 Punkt 2: W22 Kopf-/Fusszeile lehnt bei dateieigenen CSS-Zählern ab («… darum hier nicht», ls105, ls208) → die Zähler der Datei nutzen statt überschreiben; ebenso TEXTE.lage | Sonnet-Agent «kopffuss» (ab 12:45) | Basis 92a28de | nein |
+| nacht/cknoepfe | David 13:33 Punkt 3: C-Knöpfe bauen bzw. Messlücke belegen: W11 Suchen, Bilder (einfuegen.panel), W14 Vergleichen, zoom.einpassen; dazu text.format-weg (ls105 C; modell falsche Meldung «keinen head- und keinen body-Teil»), stilsuche.zeigen, ls107 liste.nummer/absatz.abschnitt/absatz.zusammenhalten | Sonnet-Agent «cknoepfe» (ab 12:45) | Basis 92a28de | nein |
+| nacht/pdf107 | ls107 PDF: 66 Seiten, 0 Felder; 239 Felder in versteckten Reitern (D8) – **wartet auf Entscheid David** | Leitung | Basis 92a28de | nein |
+| nacht/artb | Art b (Opus A): in probe-final enthalten (b3bda0b); spätere Commits bis 79b0726 | Opus A (Cloud-Sitzung) | 79b0726 | nein (b3bda0b im Messstand) |
+| nacht/pruef-b2 | Unabhängiger Prüfer: sha nachrechnen, A/B/C an den JSON prüfen, Stichproben im Browser, Liste «Entscheid David vorhanden?» | Opus B (Cloud-Sitzung) | eb8dcb3 | nein (Prüfzweig) |
+| nacht/svg (wieder offen) | Text in Grafiken fertig (in gesamt); die 42 title in ls107 baut nacht/timer | – | ac6814a | ja (fertiger Teil) |
+
+### Endmessung, nachgerechnet von der Leitung (`node scratchpad/abc.js <json>`, A = Datei geändert, B = Dialog/Menü oder Meldung, C = nichts)
+| Datei | A | B Dialog | B Meldung | C | Gruppen ohne Versuch | Rückgängig-sha = Original | Schritt 8 Skript-Stellen | PDF |
+|---|---|---|---|---|---|---|---|---|
+| ls208 | 28 | 10 | 13 | 4 (W11, einfuegen.panel, W14, zoom.einpassen) | 1 | ja b80539fe | 0 | 37 S., 72 Felder |
+| lernbegleiter-ls107 | 17 | 9 | 21 | 6 (liste.nummer, W11, einfuegen.panel, absatz.abschnitt, absatz.zusammenhalten, W14) | 8 | ja 0405c26f | 77: 10 bearbeitbar, 66 abgelehnt (57 ohne Meldung), 1 nicht erreichbar | 66 S., **0 Felder** |
+| ls105 | 29 | 10 | 11 | 6 (text.format-weg, W11, einfuegen.panel, stilsuche.zeigen, W14, zoom.einpassen) | 1 | ja 1c4e01c1 | 0 | **kein PDF entstanden** [vom Agenten gemessen] |
+| modell | 21 | 11 | 13 | 4 (W11, einfuegen.panel, W14, zoom.einpassen) | 5 | ja 9c951431 | 485: 159 bearbeitbar, 326 abgelehnt (304 ohne Meldung) | 26 S., 0 Felder (Datei hat keine) |
+| modell-original | 25 | 12 | 16 | 3 (W11, einfuegen.panel, W14) | 0 | ja 4db774ab | 485: 158 bearbeitbar, 326 abgelehnt (304 ohne Meldung), 1 nicht erreichbar | 26 S., 0 Felder (Datei hat keine) |
+B-Meldungen, die eine Funktion ablehnen, gelten nicht als B, sondern als offene Lücke (David 13:33). Bisher gefunden: W22 «… darum hier nicht» (ls105, ls208) → nacht/kopffuss; ls107 «Dieser Text kommt vom Skript … lässt sich hier nicht ändern» (8 Knöpfe), «Fett/Kursiv geht hier nicht» → nacht/ls107b + skriptfett; modell text.format-weg «Die Datei hat keinen head- und keinen body-Teil.» (falsche Meldung) → nacht/cknoepfe.
 
 ### Fertig, Belegung aufgehoben (alle in nacht/gesamt enthalten [gemessen: git merge-base --is-ancestor])
 | Zweig | Aufgabe | Agent | letzter Commit |
 |---|---|---|---|
-| nacht/wort | Befunde «nur dieses Wort» / Fett: Messfehler (Enter teilt Absatz; Link-Navigation), Werkzeug unverändert; Patch fürs Messwerkzeug | Sonnet-Agent «wort» | 30b25d0 |
-| nacht/svg | Text in Grafiken (ls105 70/70, wissen-ls206 19/19, zf-ls204-lp 52/52), Textmarker, «Beschreibung …». **Nicht fertig:** 42 title in ls107 wieder offen (siehe oben, nacht/timer) | Sonnet-Agent «svg» | ac6814a |
-| nacht/par-h | 16 Lücken; Download direkt nach Einfügen wartet auf Umbruch (O.ruhig); «Speicher voll» war veralteter Aufbau | Sonnet-Agent «par-h» | 1d54cd1 |
+| nacht/wort | Befunde «nur dieses Wort» / Fett: Messfehler, Werkzeug unverändert; Patch fürs Messwerkzeug | Sonnet-Agent «wort» | 30b25d0 |
+| nacht/par-h | 16 Lücken; Download direkt nach Einfügen wartet auf Umbruch | Sonnet-Agent «par-h» | 1d54cd1 |
 | nacht/band | Band im Original, Kopfzeile ohne 40-px-Sprung, Ctrl+8 | Agent «band» | 62bed65 |
 | nacht/par-i | Panels, Kontextmenü, Tasten, Anordnen auf svg | Agent «par-i» | ac5d907 |
 | nacht/par-a … par-f, par-j, par-k, par-k2 | siehe Berichte vergleich/np-*.md | Agenten der Nacht, par-k2 Opus A | df32737, 2aa66dc, 43abf07, 52dbf2d, b0785a3, ff0a1fd, 7204fbd, 2dc3dd0, ab4df9e |
 | nacht/pruef-b | Speicher-Prüfung | Opus B | 87e3785 |
 | nacht/ablage, ho, pdf, speichern, par, messung | Grundlagen | – | ed94496, b4eefde, 260a87b, ab94435, 55c95d2, 3d49718 |
-| nacht/testdateien | 15 Testdatei-Kopien + SHA256SUMS (nur Daten, wird nicht gemischt) | – | 12172af |
-| nacht/berichte | Berichte der Leitung (wird nicht in gesamt gemischt) | Leitung | siehe GitHub |
+| nacht/testdateien | 15 Testdatei-Kopien + SHA256SUMS (nur Daten) | – | 12172af |
+| nacht/berichte | Berichte der Leitung (wird nicht gemischt) | Leitung | siehe GitHub |
 
 ### Offen zum Ziel (wer)
-1. **ls107 Skript-Text:** Probe der Leitung (gesamt+artb): 77 Stellen, 38 geprüft (Grenze `--skript-max 40` des Messwerkzeugs), 5 bearbeitbar, 33 abgelehnt, davon 24 ohne jede Meldung [gemessen]. Alle 77 messen und die 24 klären/bauen – **Opus A**.
-2. **Fett/Kursiv auf Skript-Text in ls107:** Werkzeug lehnt ab mit Grund «Skript setzt Text als reinen Text ein, `<b>` stünde als Zeichen» [gemessen]. Belege in den übrigen Dateien fehlen – **Opus A**; Grund liegt David vor.
-3. **modell-folien:** Folie 16 nicht geklopft (Zeitlimit 3600 s), Gesamt-Download-sha fehlt – **Opus A**, Zeitlimit jetzt 14400 s.
-4. **Messwerkzeug Schritt 7:** Hänger behoben in nacht/endmessung b674bd4 (Leitung, gemessen an lzk210); jetzt Schritt 7 für alle 14 – **Opus B**.
-5. **artb in gesamt mischen** nach Browserbeleg – **Leitung**.
-6. **test-ho-pdf** schwankte: Ursache gefunden (Marker-PDF-Name <id>m.pdf, zufällige id endet auf «m» → 1 von 36), behoben in bc1d640, 60× grün [gemessen] – erledigt.
-7. **alle-tests.sh auf dem Endstand** (zuletzt 119/120 auf 6dde762, test-kern unter Last) – **Leitung**.
-8. **Volle Endmessung** über alle 14 auf dem Endstand, Grund je Bandgruppe ohne Wirkung – **Opus B + Leitung**; **unabhängiger Prüfer** rechnet sha nach; dann **Upload** Artifact fa05d02c – **Leitung**.
-9. **Inventar im Browser** auf gesamt 3bad618: 477 IDs, 458 aktiv, 19 durch, 0 noch nicht gebaut, 0 Konsolenfehler [gemessen, Leitung] – nach jedem Mischen wiederholen.
+1. **Endmessung fertig fahren** (Warteschlange, max. 2 zugleich): ls208-loesungen, modell-folien, Welle 2 (7 Dateien) – **Leitung + Mess-Agenten**; je Datei nachrechnen und pushen – **Leitung**.
+2. **Lücken bauen:** nacht/ls107b, nacht/kopffuss, nacht/cknoepfe, nacht/timer (läuft) – **Sonnet-Agenten**; prüfen – **Leitung**.
+3. **PDF:** ls105 kein PDF entstanden; ls107 0 Felder (D8) – Entscheid David zu ls107, dann Bau; ls105 klären – **Leitung**.
+4. **Restliste** aus allen 14 Dateien (C, B-Ablehnungen, stille Skript-Stellen, Gruppen ohne Versuch, Konsolenfehler modell/modell-original 31/35 «Uncaught» in about:srcdoc, Hänger) mit Schätzung – **Leitung**, sobald die Endmessung durch ist.
+5. **Mischen** fettwort, skriptfett, timer, ls107b, kopffuss, cknoepfe (und artb ab b3bda0b) in gesamt; dann **Nachmessung** der betroffenen Knöpfe (David Punkt 4), alle-tests.sh, Inventar im Browser – **Leitung**.
+6. **Prüfer** (Opus B) kontrolliert die Liste Funktion × Datei mit «Entscheid David vorhanden?»; dann **Upload** Artifact fa05d02c – **Leitung**.
 
 ### Regel David (11:50)
 Nichts gilt als fertig, solange darin ein «nicht baubar / abgelehnt / bleibt so» steht, über das David nicht entschieden hat. Vor dem Hochladen liefert die Endmessung je Funktion × Datei A wirkt / B Dialog / C mit Davids Entscheid; der Prüfer kontrolliert diese Liste.
+Ergänzung David 13:33: Jede B-Meldung, die eine Funktion ablehnt, wird gebaut oder David mit Beleg vorgelegt, in allen 14 Dateien gleich.
 
-### Entscheide David (11:50)
-1. «12:00»: nicht ablehnen, `"timer"` ändern → nacht/timer.
-2. Fett/Kursiv auf Skript-Text ls107: nicht ablehnen, ganzes Element über Stil, Wörter über Skriptanpassung, Rückgängig byte-gleich → nacht/skriptfett.
-3. Fett ohne Markierung wie Word → nacht/fettwort.
+### Entscheide David (11:50) – alle drei gefallen, in Bau
+1. «12:00»: nicht ablehnen, `"timer"` ändern → nacht/timer (belegt an modell-folien, noch nicht gemischt).
+2. Fett/Kursiv auf Skript-Text ls107: nicht ablehnen → nacht/skriptfett (Unit-Tests grün, Browserbeleg offen) + nacht/ls107b.
+3. Fett ohne Markierung wie Word → nacht/fettwort (belegt, noch nicht gemischt).
 
 ### Entscheide für David (offen)
-- Import desselben Inhalts zweimal: fragen «vorhandenen öffnen / neu anlegen»? Meldung «voll» auch bei anderen IndexedDB-Fehlern ungenau.
+- ls107 PDF: 239 Felder liegen in versteckten Reitern, PDF hat 0 Felder (D8).
+- Import desselben Inhalts zweimal: fragen «vorhandenen öffnen / neu anlegen»?
 - SVG-Grösse in pt oder relativen Stufen (Band rechnet pt; Faktor 1.15).
 - weitere: Liste in `vergleich/cloud-leitung/LEITUNG-PLAN.md`.
 
