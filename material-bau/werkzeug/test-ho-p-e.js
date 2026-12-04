@@ -98,7 +98,16 @@ pruefe('E8 aria-label', s10.indexOf('<select data-feld="auswahl1" aria-label="Wa
 /* E9 Schaubild aus Formen als HTML */
 var geo = { art: 'kreis', name: 'Kreis', b: 100, h: 50, teile: [{ typ: 'form', form: 'rechteck', x: 0, y: 0, b: 40, h: 20, fuellung: '#8B4303', linie: '#000000', linienbreite: 1 },
   { typ: 'text', x: 50, y: 10, b: 40, h: 20, bloecke: [{ html: '<b>Hallo</b>', ausrichtung: 'mitte' }], stil: { fuellung: '#E8DED6', kontur: { farbe: '#391809', breite: 1 }, radius: 2, innen: [1, 1, 1, 1], vertikal: 'mitte' } }] };
+/* Entscheid C: wie 06b-story.js LW.rahmenBloecke für Rahmen mit eigenem Feld (dort Zeile «eigenes Feld») */
+if (!ctx.LW.rahmenBloecke) ctx.LW.rahmenBloecke = function (r) { var e = r && Object.getOwnPropertyDescriptor(r, 'bloecke'); return e && Array.isArray(e.value) ? e.value : []; };
 var h9 = E.schaubildHtml(geo, function (f, b, h) { return { teile: [{ art: 'form', d: 'M0 0 H' + b + ' V' + h + ' H0 Z' }] }; });
+/* Entscheid C: ohne bloeckeVon liest 35p-e über LW.rahmenBloecke (wie in der Oberfläche); fehlt es, kein Zugriff auf r.bloecke */
+var h9b = E.schaubildHtml(geo, function (f, b, h) { return { teile: [{ art: 'form', d: 'M0 0' }] }; }, function (r) { return r.bloecke; });
+pruefe('E9 bloeckeVon wird benutzt', h9b.indexOf('<b>Hallo</b>') > 0);
+var rbAlt = ctx.LW.rahmenBloecke; ctx.LW.rahmenBloecke = function (r) { return [{ html: 'ueberRB', ausrichtung: 'links' }]; };
+var h9c = E.schaubildHtml(geo, function (f, b, h) { return { teile: [{ art: 'form', d: 'M0 0' }] }; });
+pruefe('E9 ohne bloeckeVon: LW.rahmenBloecke', h9c.indexOf('ueberRB') > 0 && h9c.indexOf('<b>Hallo</b>') < 0);
+ctx.LW.rahmenBloecke = rbAlt;
 pruefe('E9 Behälter', h9.indexOf('<div data-lw-schaubild-dossier="kreis" role="img" aria-label="Kreis" style="position:relative;width:100mm;height:50mm') === 0);
 pruefe('E9 Form als SVG', h9.indexOf('<path d="M0 0 H40 V20 H0 Z" fill="#8B4303" stroke="#000000"') > 0);
 pruefe('E9 Text bearbeitbar als HTML', h9.indexOf('<p style="margin:0;text-align:center"><b>Hallo</b></p>') > 0);

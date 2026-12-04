@@ -462,6 +462,83 @@
     teile.push(a.src.slice(pos));
     return teile.join('');
   }
+  /* ---------- Art b: Text, den das Skript der Datei erzeugt (Zuordnung in 35q, Meldungen aus 35c) ---------- */
+  /* Ergänzt die Botschaft «bearbeite» um die Zuordnung der erzeugten Knoten. Nicht zuordenbare Knoten (art x) tragen ihre Meldung; die Brücke lehnt nur ab, wenn sie sie braucht. */
+  function erzeugtVorbereiten(m, erz, ek, hinweis) {
+    if (!Array.isArray(erz) || !erz.length || !LW.hoErzeugt) return true;
+    var kl = LW.hoErzeugt.klassifiziere(S.a, erz, hinweis), alle = null;
+    m.ek = ek;
+    m.erzeugt = kl.map(function (c, k) {
+      var o = { art: c.art, wert: erz[k] };
+      if (c.art === 'x') o.satz = c.satz;
+      if (c.art === 'k') {
+        alle = alle || Q().alleTexte(S.a); o.g = c.g; o.off = c.off;
+        m.quellen = (m.quellen || []).filter(function (x) { return x.g !== c.g; }).concat([{ g: c.g, wert: alle[c.g].wert }]);
+      } else if (c.art === 'l') { o.segs = c.segs; o.html = !!c.html; }
+      return o;
+    });
+    return true;
+  }
+  /* «skriptliteral»: geänderte Zeichenketten im Skript (lit = Nummer in LW.hoErzeugt.literale), von hinten nach vorn als Teilstücke auf die Quelle */
+  function literaleAnwenden(a, liste) {
+    if (!Array.isArray(liste) || !LW.hoErzeugt) return { fehler: 'ort' };
+    var lauf = a.src;
+    for (var k = liste.length - 1; k >= 0; k--) {
+      var r = LW.hoErzeugt.setzeLiteral(a, liste[k].lit, liste[k].vorher, liste[k].nachher);
+      if (typeof r !== 'string') return r;
+      var p = Q().patch(a.src, r), w = Q().wendePatch(lauf, p, false);
+      if (typeof w !== 'string') return w;
+      lauf = w;
+    }
+    return lauf;
+  }
+  /* Nach einer Bearbeitung mit erzeugtem Text: Ansicht aus der Quelle neu laden und prüfen, ob die neuen Wortlaute dort stehen; sonst Rückgängig */
+  function erzeugtPruefen(pr) {
+    var meinS = S;
+    if (!S || !S.kanal || S.verlauf[S.verlauf.length - 1] !== pr.eintrag) return;   // der Verlauf hat sich inzwischen geändert: nicht mehr prüfen
+    var bereit = erwarte('bereit', 20000);
+    ladeAnsicht(pr.q);
+    bereit.then(function (b) {
+      if (S !== meinS || !b) return null;
+      S.kanal.sende({ art: 'dumpe', texte: pr.texte });
+      return erwarte('dump', 5000);
+    }).then(function (d) {
+      if (S !== meinS || !d || S.verlauf[S.verlauf.length - 1] !== pr.eintrag) return;
+      if (d.da.every(Boolean)) { ui.toast('Geändert: Das Skript der Datei erzeugt den neuen Text.', 'ok'); return; }
+      ui.toast('Die Änderung ergibt nach dem Neuladen nicht den neuen Text (die Zuordnung zur Quelle war nicht richtig). Sie wird zurückgenommen.', 'hinweis');
+      O.rueckgaengig();
+    });
+  }
+  /* nacht-artb: Text in einer SVG-Grafik, den das Skript der Datei erzeugt (z. B. Beschriftung eines Rings). SVG-Elemente sind nicht contenteditable: das Werkzeug fragt nach dem
+     neuen Text und schreibt ihn in die Zeichenkette des Skripts (gleiche Zuordnung und gleiche Regeln wie beim Schreiben im Text: die Änderung muss ganz in einem Stück der
+     Zeichenkette liegen). Danach prüft erzeugtPruefen wie bei jedem Art-b-Text, ob die Ansicht den neuen Text zeigt (sonst Rückgängig). */
+  O.svgBearbeite = function (m) {
+    var E = LW.hoErzeugt, T = Array.isArray(m.erz) ? m.erz[m.ek] : null;
+    if (!S || !E || typeof T !== 'string') return;
+    var kl = E.klassifiziere(S.a, [T], { eltern: m.eltern, ziel: m.ziel, nachbarn: m.nachbarn && m.nachbarn[m.ek] ? [m.nachbarn[m.ek]] : undefined, umfeld: m.umfeld })[0];
+    if (kl.art === 'x') { ui.toast(kl.satz, 'hinweis'); return; }
+    if (kl.art !== 'l') { ui.toast(kl.art === 'k' ? 'Dieser Text in der Grafik ist eine Kopie von Text im Körper der Datei. Ändere ihn dort.' : 'Dieser Text in der Grafik lässt sich hier nicht ändern.', 'hinweis'); return; }
+    var q = m.q, sS = S;
+    ui.eingabe('Text in der Grafik ändern', 'Text', T, 'Übernehmen').then(function (v) {
+      if (S !== sS || v == null) return;
+      v = String(v).replace(/[\r\n]+/g, ' ');
+      if (v === T) return;
+      if (v === '') { ui.toast('Der Text darf nicht leer sein.', 'hinweis'); return; }
+      var vv = 0, h = 0, mm = Math.min(T.length, v.length);
+      while (vv < mm && T.charCodeAt(vv) === v.charCodeAt(vv)) vv++;
+      while (h < mm - vv && T.charCodeAt(T.length - 1 - h) === v.charCodeAt(v.length - 1 - h)) h++;
+      var a0 = vv, a1 = T.length - h, ins = v.slice(vv, v.length - h);
+      var c = kl.segs.filter(function (sg) { return sg.s <= a0 && a1 <= sg.e; });
+      if (c.length !== 1) { ui.toast('Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern.', 'hinweis'); return; }
+      var sg = c[0], o = sg.off + (a0 - sg.s), lv = sg.wert, neuW = lv.slice(0, o) + ins + lv.slice(o + (a1 - a0));
+      var rs = literaleAnwenden(S.a, [{ lit: sg.lit, vorher: lv, nachher: neuW }]);
+      if (typeof rs !== 'string') { ui.toast(rs && rs.fehler === 'skript' ? 'Dieser Text kommt vom Skript der Datei. Die Änderung wird nicht gespeichert.' : O.fehlerText(rs), 'hinweis'); return; }
+      if (rs === S.src) return;
+      O.aendere('Text ändern', rs, { ansicht: { was: 'text', q: q } });
+      var pr = { texte: [v], q: q, eintrag: S.anhang };
+      setTimeout(function () { erzeugtPruefen(pr); }, 0);
+    });
+  };
   function empfange(m) {
     if (!S) return;
     switch (m.art) {
@@ -480,9 +557,10 @@
         if (m.q && !m.von && S.bearbeitet) S.bearbeitet = false;
         LW.melde('ho-wahl', S.wahl);
         break;
-      case 'wunsch': O.bearbeite(m.q, m.gs); break;
+      case 'wunsch': if (m.svg && Array.isArray(m.erz)) O.svgBearbeite(m); else O.bearbeite(m.q, m.gs, m.erz, m.ek, { eltern: m.eltern, ziel: m.ziel, nachbarn: m.nachbarn, umfeld: m.umfeld }); break;   // nacht-artb: umfeld, SVG-Text
+      case 'inventarListe': break;   // nacht-artb: Antwort auf O.artbInventar (erfuelle unten)
       case 'bearbeitet': S.bearbeitet = true; S.anhang = null; S.bearbQ = m.q; break;
-      case 'abgelehnt': S.bearbeitet = false; ui.toast(GRUND_TEXT[m.grund] || 'Das lässt sich hier nicht ändern.', 'hinweis'); break;
+      case 'abgelehnt': S.bearbeitet = false; ui.toast(m.grund === 'erz' && m.satz ? m.satz : GRUND_TEXT[m.grund] || 'Das lässt sich hier nicht ändern.', 'hinweis'); break;
       case 'text': {
         if (!S.bearbeitet || m.q !== S.bearbQ) break;   // nur während einer Bearbeitung, die das Werkzeug selbst begonnen hat
         var r = Q().ersetzeText(S.a, m.q, m.i, m.vorher, m.nachher);
@@ -516,9 +594,23 @@
         if (rg !== S.src) O.aendere('Text ändern', rg, { ansicht: { was: 'text', q: m.q }, anhaengen: true });
         break;
       }
-      case 'aufbau': S.bearbeitet = false; ui.toast(FEHLER_TEXT.aufbau, 'hinweis'); ladeAnsicht(m.q); break;
+      case 'skriptliteral': {   // Art b: Zeichenketten im Skript ändern, ein Schritt
+        if (!S.bearbeitet || m.q !== S.bearbQ) break;
+        var rs = literaleAnwenden(S.a, m.liste);
+        if (typeof rs !== 'string') {
+          ui.toast(rs && rs.fehler === 'skript' ? 'Dieser Text kommt vom Skript der Datei. Die Änderung wird nicht gespeichert.' : O.fehlerText(rs), 'hinweis');
+          S.kanal.sende({ art: 'beende' }); ladeAnsicht(m.q);
+          break;
+        }
+        if (rs !== S.src) O.aendere('Text ändern', rs, { ansicht: { was: 'text', q: m.q }, anhaengen: true });
+        break;
+      }
+      case 'erwartet': if (S.bearbeitet && m.q === S.bearbQ) S.erwartet = (S.erwartet || []).concat(m.texte); break;   // Art b: neue Wortlaute, nach «fertig» geprüft
+      case 'aufbau': S.bearbeitet = false; ui.toast(m.satz || FEHLER_TEXT.aufbau, 'hinweis'); ladeAnsicht(m.q); break;
       case 'ruhe': if (S.bauart === 'A') O.umbrechen(true); break;
-      case 'fertig': S.bearbeitet = false; if ((S.bauart === 'A' && S.anhang) || S.bauart === 'A-L' || S.bauart === 'C') O.umbrechen(true); LW.melde('ho-fertig', m); break;   // nacht-par-b: ho-fertig (Textfluss)
+      case 'fertig': S.bearbeitet = false; if (S.erwartet && S.erwartet.length) { var pr = { texte: S.erwartet, q: S.bearbQ, eintrag: S.anhang }; S.erwartet = null; setTimeout(function () { erzeugtPruefen(pr); }, 0); }
+        else if (m.neuladen) { var qn = S.bearbQ, sn = S; setTimeout(function () { if (S === sn) ladeAnsicht(qn); }, 0); }   // nacht-artb: Kopien des geänderten Textes neu bilden lassen
+        if ((S.bauart === 'A' && S.anhang) || S.bauart === 'A-L' || S.bauart === 'C') O.umbrechen(true); LW.melde('ho-fertig', m); break;   // nacht-par-b: ho-fertig (Textfluss); zusammengeführt mit nacht-artb
       case 'taste': taste(m); break;
       case 'drucke': hinweis('drucke', 'Die Datei möchte drucken. In der Ansicht geht das nicht: Lade das HTML herunter und drucke es im Browser.'); break;
       case 'link': hinweis('link', 'Links öffnen sich in der Ansicht nicht: ' + m.href); break;
@@ -574,7 +666,20 @@
     if (q) meldeWahlNeu(q); else meldeWahlNeu(0);
     O.sende({ art: 'markiere', q: q, rollen: !!rollen });
   };
-  O.bearbeite = function (q, gs) {
+  /* nacht-artb: Bestand der Stellen mit Text vom Skript der Datei in der offenen Ansicht. Waisen: Stücke eines entfernten Quellknotens (S1);
+     erz: Text ohne Quelle, hier mit LW.hoErzeugt zugeordnet (k Kopie, l Zeichenkette im Skript, x nicht änderbar mit Grund). */
+  O.artbInventar = function () {
+    if (!S || !S.kanal) return Promise.resolve(null);
+    var w = erwarte('inventarListe', 15000);
+    S.kanal.sende({ art: 'inventar' });
+    return w.then(function (m) {
+      if (!m || !S) return null;
+      var E = LW.hoErzeugt;
+      m.erz.forEach(function (x) { var c = E ? E.klassifiziere(S.a, [x.wert], { eltern: x.eltern, ziel: x.ziel })[0] : { art: 'x', grund: 'fehlt' }; x.art = c.art; x.grund = c.grund || null; });
+      return m;
+    });
+  };
+  O.bearbeite = function (q, gs, erz, ek, hinweis) {   // hinweis (nacht-artb): { eltern, ziel } für die Zuordnung in 35q
     if (!S || !(q >= 1 && q <= S.a.el.length)) return;
     var n = S.a.el[q - 1];
     if (/^(script|style|template|xmp|noscript|iframe|noembed|noframes|plaintext|textarea|title)$/.test(n.tagName)) { ui.toast(GRUND_TEXT.rohtext, 'hinweis'); return; }
@@ -583,6 +688,7 @@
       var alle = Q().alleTexte(S.a);
       m.quellen = gs.filter(function (g) { return alle[g] && alle[g].q && alle[g].s != null; }).map(function (g) { return { g: g, wert: alle[g].wert }; });   // nur Knoten, die sich in der Quelle ändern lassen
     }
+    if (!erzeugtVorbereiten(m, erz, ek, hinweis)) return;
     O.sende(m);
   };
 

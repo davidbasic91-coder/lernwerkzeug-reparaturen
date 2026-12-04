@@ -1,0 +1,10 @@
+BESTAND modell-folien {"stellen":202,"woerter":1007,"sichtbarStellen":34,"sichtbarWoerter":242,"bearbStellen":148,"bearbWoerter":902,"sichtbarBearbStellen":32,"sichtbarBearbWoerter":239,"je":{"l":{"stellen":148,"woerter":902,"bearb":148},"x-mehrfach":{"stellen":53,"woerter":104,"bearb":0},"x-berechnet":{"stellen":1,"woerter":1,"bearb":0}},"gruende":{},"quelleKnoten":19}
+modell-folien l-14 nummer {"gleich":true}
+modell-folien l-14 ziel {"wert":"Transparente Leistungs­erwartungen.","wort":"Transparente","rect":{"x":459.90155029296875,"y":189.47579956054688,"w":587.8031005859375,"h":111.29998779296875},"innerH":756,"innerW":1508,"zu":false,"summary":null,"el":"H1."}
+modell-folien l-14 doppelklick {"nach":{"ce":{"tag":"h1","cls":"","text":"Transparente Leistungs­erwartungen."},"auswahl":"Transparente"},"toasts":[]}
+modell-folien l-14 nach-enter {"toasts":["Geändert: Das Skript der Datei erzeugt den neuen Text."]}
+modell-folien l-14 ansicht-nach-enter {"treffer":["H1.: ZQb Leistungs­erwartungen."]}
+modell-folien l-14 download1 {"bytes":66100,"sha":"3278d063d94cb2a3ec6d579aa88adf918e745875f15a6fb5aeb87cd202fc94c4","vergleich":"Kopie 66109 Bytes, sha 899e8849a939fa17\nDownload 66100 Bytes, sha 3278d063d94cb2a3\nerste Abweichung Byte 11616 | gemeinsames Ende ab Byte (Kopie) 11628 (Down
+modell-folien l-14 neu-geoeffnet {"treffer":["H1.: ZQb Leistungs­erwartungen."],"sichtbar":true}
+modell-folien l-14 rueckgaengig {"quelleGleichOriginal":true}
+modell-folien l-14 download2 {"sha":"899e8849a939fa17e8a45fbe9951c405e09a72519f7012f90bd9dccb5845d607","gleichKopie":true}

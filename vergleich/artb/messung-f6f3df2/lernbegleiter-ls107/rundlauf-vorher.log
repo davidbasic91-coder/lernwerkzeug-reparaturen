@@ -1,0 +1,16 @@
+10:58:56.830 Umgebung {"sicher":true,"oben":true,"moeglich":true,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36","url":"http://127.0.0.1:9731/neu/index.html"}
+10:58:57.099 OPFS-Kopie angelegt: handle 0405c26f7b4e (243291 B), Platte 0405c26f7b4e <profil>/Default/File System/000/t/00/00000001 Treffer 1
+10:58:57.275 Klick: Befehle suchen @1742,31
+10:58:59.161 Öffnen 1 Suchtreffer: ["HTML-Dossier übernehmen","HTML-Dossier übernehmen"]
+10:58:59.269 Öffnen 1 Dialog: {"titel":"HTML-Datei übernehmen","knoepfe":["Abbrechen","In Bausteine umwandeln","Original bearbeiten"]}
+10:58:59.327 Klick: Original bearbeiten @1119,609
+10:58:59.709 Ziel angehängt: iframe about:srcdoc
+10:59:01.671 Öffnen 1 Meldungen: ["HTML-Datei wird gelesen …","HTML-Original geöffnet: lernbegleiter-ls107.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."]
+10:59:01.698 nach Öffnen: handle 0405c26f7b4e (243291 B), Platte 0405c26f7b4e <profil>/Default/File System/000/t/00/00000001 Treffer 1
+10:59:01.700 verbunden=true quelle==Original: true
+10:59:01.975 Ziel {"nr":143,"art":"l","grund":null,"wert":"Ich kann formulierte Ziele (eigene oder fremde Ziele) auf methodische Korrektheit nach SMART und W-Fragen prüfen.","sichtbar":true,"gestempelt":true,"eltern":{"tag":"p","cls":""}}
+10:59:01.982 Knoten {"wert":"Ich kann formulierte Ziele (eigene oder fremde Ziele) auf methodische Korrektheit nach SMART und W-Fragen prüfen.","wort":"Ich","rect":{"x":377.671875,"y":2307.703125,"w":24.34375,"h":20},"innerH":756,"innerW":1508,"zu":false,"summary":null,"el":"P."}
+10:59:03.635 nach Rollen {"x":377.671875,"y":507.703125,"w":24.34375,"h":20} ok=true
+10:59:05.221 Doppelklick: {"ce":{"tag":"p","cls":"","text":"Ich kann formulierte Ziele (eigene oder fremde Ziele) auf methodische Korrektheit nach SMART und W-Fragen prüfen."},"auswahl":"Ich"} Meldungen []
+10:59:06.699 nach Enter: {"nachEnter":{"toasts":["Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern."],"ansichtTreffer":[],"quelleEnthaeltWort":false,"ungespeichert":false}}
+10:59:07.209 FERTIG, Konsolenfehler: 0
