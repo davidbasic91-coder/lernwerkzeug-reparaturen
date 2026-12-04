@@ -40,7 +40,7 @@ module.exports=async function setup(FILE,name){
   if(!await bereit())throw new Error('Ansicht nicht bereit; Toasts: '+JSON.stringify(await toasts()));
   await sleep(1500);
  }catch(e){W.setupFehler=e.message;try{W.setupToasts=await toasts();}catch(x){}}
- W.lade=async(sub)=>{const dir=B+'/dl/'+name+'/'+sub;fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:dir});await knopf('HTML herunterladen');for(let i=0;i<120;i++){await sleep(500);const l=fs.readdirSync(dir).filter(x=>!x.endsWith('.crdownload'));if(l.length){await sleep(500);return path.join(dir,l[0]);}}throw new Error('kein Download');};
+ W.lade=async(sub)=>{const dir=B+'/dl/'+name+'/'+sub;fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:dir});await knopf('HTML herunterladen');let vor='';for(let i=0;i<120;i++){await sleep(500);const alle=fs.readdirSync(dir);const l=alle.filter(x=>!x.endsWith('.crdownload'));if(l.length&&alle.length===l.length){const f=path.join(dir,l[0]);let g='';try{g=l[0]+':'+fs.statSync(f).size;}catch(e){continue;}if(g===vor)return f;vor=g;}}throw new Error('kein Download');};
  W.rueck=async(ziel)=>{let n=0;for(let i=0;i<12;i++){const q=await evalJs('LW.hoOriginal.quelle()');if(q===ziel)break;const dis=await evalJs(`(()=>{const b=document.querySelector('[data-ho=zurueck]');return !b||b.disabled||b.getAttribute('aria-disabled')==='true'})()`);if(dis)break;await evalJs('window.__bereit.length=0');await klick(`document.querySelector('[data-ho=zurueck]')`,'Rückgängig');n++;await bereit();await sleep(800);}return n;};
  return W;
 };
