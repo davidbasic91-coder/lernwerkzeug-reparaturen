@@ -2388,10 +2388,20 @@
       return mitText(x[2], function (a, m) { return R.formatiere(a, m, x[1], wahl); }, { ansicht: 'struktur' }, function (a, plan) { return R.formatiereErz(a, plan, x[1], wahl, x[2]); }, function (a, st) { return R.stilErz(a, st, x[1], x[2]); });   // nacht-artb: Text vom Skript; nacht-skriptfett: ganzes Element vom Skript
     }, { gedrueckt: function () { return formatSel(x[1]); } });
   });
+  /* Textmarker: dieselben fünf Farben wie im Werkzeug (--mk-* in src/css/00-werte.css; Menü 14-band.js schickt die Namen). Eigene Farbe: '#…'. Ohne Angabe (Hauptklick):
+     die zuletzt gewählte Farbe, sonst gelb (wie LW.markerFarbe im Werkzeug, 12-text.js). */
+  var MARKERWERTE = { gelb: '#FFE066', gruen: '#A9E5A0', blau: '#A6D3F7', rosa: '#F8B3D1', orange: '#FFC078' }, markerLetzte = 'gelb';
+  function markerFarbe(arg) {
+    if (typeof arg === 'string' && /^#/.test(arg)) return arg;
+    if (typeof arg === 'string' && Object.prototype.hasOwnProperty.call(MARKERWERTE, arg)) { markerLetzte = arg; return MARKERWERTE[arg]; }
+    return MARKERWERTE[markerLetzte];
+  }
+  B.MARKERWERTE = MARKERWERTE;
   def('text.marker', zielGrund, function (arg) {
-    return mitText('Textmarker', function (a, m) { return arg === 'keine' ? R.stilText(a, m, 'background-color', null) : R.stilText(a, m, 'background-color', /^#/.test(arg || '') ? arg : '#FFF59D'); }, undefined, function (a, plan) {   // nacht-artb: Text vom Skript
+    var farbe = arg === 'keine' ? null : markerFarbe(arg);
+    return mitText('Textmarker', function (a, m) { return arg === 'keine' ? R.stilText(a, m, 'background-color', null) : R.stilText(a, m, 'background-color', farbe); }, undefined, function (a, plan) {   // nacht-artb: Text vom Skript
       if (arg === 'keine') return { fehler: 'erz', satz: 'Den Textmarker entfernt das Werkzeug in Text, den das Skript der Datei erzeugt, nicht.' };
-      var of = '<span style="background-color:' + (/^#/.test(arg || '') ? arg : '#FFF59D') + '">';
+      var of = '<span style="background-color:' + farbe + '">';
       return R.huelleErz(a, plan, 'Der Textmarker', of, '</span>', { varianten: [[of, '</span>']] });
     });
   });
