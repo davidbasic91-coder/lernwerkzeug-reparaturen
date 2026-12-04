@@ -426,5 +426,21 @@ module.exports = function (T) {
   /* Ebene löschen mit Inhalt: 1 Schritt, Rückgängig bytegleich */
   var eh = R.attrs(a, [qZ, qD], R.MARKER.ebene, 'Bilder'), eA = Q.analysiere(eh), el2 = R.loeschen(eA, R.inEbene(eA, 'Bilder'));
   diff('C29 Ebene löschen mit Inhalt', eh, el2); pruefe('C29 Inhalt weg', el2.indexOf('Zwei') < 0 && el2.indexOf('data-lw-ebene') < 0); pruefe('C29 Rest bleibt', el2.indexOf('fettes') > 0);
+
+  /* C31 Leitung 04.12.: 6 Werkzeug-Befehle laufen im Original-Modus durch (nicht gesperrt); 8 werden gebaut; D7 wartet */
+  (function () {
+    var c2 = { console: console, document: {}, setTimeout: setTimeout }; c2.window = c2; c2.LW = { ui: {}, an: function () {}, hoQuelle: Q }; vm.createContext(c2);   // UI-Teil mit Attrappen (nur Kennungen, kein Lauf)
+    vm.runInContext(fs.readFileSync(path.join(T.P, 'src', 'js', '35o-ho-band.js'), 'utf8'), c2, { filename: '35o-ho-band.js' });
+    var HB = c2.LW.hoBand; HB.an = function () { return true; };
+    'bibliothek.papierkorb bibliothek.filter-zuruecksetzen meine-bilder.verwalten dokument.papierkorb dokument.lernsituation pdfwerkstatt.zeigen'.split(' ').forEach(function (k) {
+      pruefe('C31 durch (nicht gesperrt): ' + k, HB.betroffen(k) === false && HB.grund({ b: k }) === undefined);
+    });
+    pruefe('C31 ähnliche Kennung bleibt betroffen', HB.betroffen('dokument.papierkorb-leeren') === true);
+    'fassungen.zeigen dokument.klassenkopie import.docx import.pptx umfluss.ignorieren folien.layout folien.layout-zuruecksetzen ansicht.lernende'.split(' ').forEach(function (k) {
+      gleich('C31 noch nicht gebaut: ' + k, HB.status(k), 'noch nicht gebaut');
+    });
+    gleich('C31 D7 Auswahl', HB.grundText('felder.einfuegen.auswahl'), 'Wartet auf Davids Entscheid (D7).');
+    gleich('C31 D7 Liste', HB.grundText('felder.einfuegen.liste'), 'Wartet auf Davids Entscheid (D7).');
+  })();
   T.fehler = (T.fehler || 0) + fehler0; T.ok = (T.ok || 0) + ok0;
 };
