@@ -51,7 +51,7 @@ function tab(a, tdNr) { var q = qVon(a, 'td', tdNr); return R.tabelle(a, q); }
   var H2 = doc('<table><tr><th>K</th><th>W</th></tr><tr><td colspan="2">Zwischentitel b</td></tr><tr><td>a</td><td>1</td></tr></table>'), a2 = Q.analysiere(H2);
   gut('AB2 Kopfzeile aus th erkannt, waagrecht verbundene Zeile sortiert mit', H2, R.sortieren(a2, tab(a2, 1), false), '<table><tr><th>K</th><th>W</th></tr><tr><td>a</td><td>1</td></tr><tr><td colspan="2">Zwischentitel b</td></tr></table>');
   var H3 = doc('<table><tr><td rowspan="2">x</td><td>b</td></tr><tr><td>a</td></tr></table>'), a3 = Q.analysiere(H3);
-  gleich('AB2 senkrecht verbunden: wie Word abgelehnt', R.sortieren(a3, tab(a3, 1), false), { fehler: 'senkrecht' });
+  gleich('AB2 senkrecht verbunden: wie Word abgelehnt (mit Satz zu Zeile/Spalte, abc-C2)', (function (r) { return [r.fehler, /^Sortieren geht hier nicht: Die Zelle in Zeile \d+, Spalte \d+ ist über \d+ Zeilen verbunden/.test(r.satz)]; })(R.sortieren(a3, tab(a3, 1), false)), ['senkrecht', true]);
 })();
 
 /* AB3 Spalten gleich breit */

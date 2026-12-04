@@ -1205,8 +1205,9 @@
     if (l.some(function (tr) { return !ort(tr); })) return fehl('ort');
     var g = R.raster(a, t.tabelle), e = g.zellen.filter(function (x) { return x.q === t.zelle; })[0], sp = e ? e.c : t.spalte;
     var rIdx = l.map(function (tr) { return g.zeilen.indexOf(tr.lwQ); });
-    var senk = g.zellen.some(function (z) { return z.rs > 1 && rIdx.some(function (r) { return r >= z.r && r < z.r + z.rs; }); });
-    if (senk) return fehl('senkrecht');
+    var senk = g.zellen.filter(function (z) { return z.rs > 1 && rIdx.some(function (r) { return r >= z.r && r < z.r + z.rs; }); })[0];
+    /* abc-C2: Word lehnt das auch ab (Microsoft Answers «how sort table containing merged cells», Word 2010: Meldung, dass Sortieren bei verbundenen Zellen nicht geht; MVP: nur nach dem Trennen der Zellen) [gelesen, Forum]. Wir lehnen ab und sagen, welche Zelle es ist. */
+    if (senk) return { fehler: 'senkrecht', satz: 'Sortieren geht hier nicht: Die Zelle in Zeile ' + (senk.r + 1) + ', Spalte ' + (senk.c + 1) + ' ist über ' + senk.rs + ' Zeilen verbunden, dann bleiben die Zeilen nicht zusammen. Word lehnt das Sortieren bei verbundenen Zellen ebenfalls ab. Zuerst diese Zelle teilen.' };
     var coll = typeof Intl !== 'undefined' ? new Intl.Collator('de', { numeric: true, sensitivity: 'base' }) : null;
     var schl = l.map(function (tr, i) { var r = rIdx[i], z = g.belegt[r] && g.belegt[r][sp], c = z && z.r === r ? knoten(a, z.q) : null; return { i: i, k: c ? textliste(c, []).map(function (x) { return x.value; }).join('').replace(/\s+/g, ' ').trim() : '' }; });
     var neu = schl.slice().sort(function (x, y) { var v = coll ? coll.compare(x.k, y.k) : (x.k < y.k ? -1 : x.k > y.k ? 1 : 0); return (ab ? -v : v) || x.i - y.i; });
@@ -2305,7 +2306,7 @@
     tabelle: 'Zuerst in eine Tabellenzelle klicken.', absatz: 'Ein neuer Absatz geht hier nicht: Der Text steht nicht in einem Absatz (p, h1–h6, li, dt, dd).',   // absatz: nacht-par-f (nacht/ablehnungen: tritt nicht mehr auf, teileLauf)
     seite: 'Die Datei hat keine Seiten (section/div mit Klasse «page»).', leer: 'Nichts gefunden.' };
   function hatKopf() { var a = O() && O().analyse(); return !!a && a.el.some(function (n) { return n.tagName === 'head'; }) && a.el.some(function (n) { return n.tagName === 'body'; }); }   // mac-cknoepfe
-  function meldung(f) { if (f.fehler === 'aufbau' && !TEXTE.aufbau) return hatKopf() ? O().fehlerText(f) : TEXTE.kopf; return (f.fehler === 'erz' && f.satz) || TEXTE[f.fehler] || O().fehlerText(f); }   // aufbau: mac-cknoepfe   // nacht-artb: erz = eigener Satz (Text vom Skript)
+  function meldung(f) { if (f.fehler === 'aufbau' && !TEXTE.aufbau) return hatKopf() ? O().fehlerText(f) : TEXTE.kopf; return ((f.fehler === 'erz' || f.fehler === 'senkrecht') && f.satz) || TEXTE[f.fehler] || O().fehlerText(f); }   // aufbau: mac-cknoepfe   // nacht-artb: erz = eigener Satz (Text vom Skript)
   function toast(t, art) { ui.toast(t, art || 'hinweis'); }
   /* Schreibt eine neue Quelle als einen Schritt; Fehler als Hinweis */
   function schreibe(titel, neu, opt) {

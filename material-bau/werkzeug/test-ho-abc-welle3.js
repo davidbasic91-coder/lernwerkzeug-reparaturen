@@ -131,6 +131,16 @@ function rein(h) { S.laden(h); }
   pruefe('A1 Menü mit mitgelieferten Bausteinen (' + ea.length + ' Einträge, Toasts ' + JSON.stringify(S.toasts) + ')', ea.filter(function (e) { return e && e.text; }).length >= 4);
   var ersterA = ea.filter(function (e) { return e && e.aktion; })[0];
   if (ersterA) { var vor = S.src; ersterA.aktion(); await warte(30); pruefe('A1 Wahl setzt den Baustein an der Schreibmarke ein (ein Schritt)', S.src !== vor && S.verlauf.length === 1); S.rueck(); pruefe('A1 Rückgängig = Original-Bytes', sha(S.src) === sha(HA)); }
+  /* ===== C2: Sortieren bei senkrecht verbundenen Zellen: lehnt ab wie Word, sagt aber WO und WARUM (Quelle: Microsoft-Answers-Frage «how sort table containing merged cells», Word 2010: Sortieren meldet, dass es bei verbundenen Zellen nicht geht; Antwort des MVP: nur nach Trennen der Zellen) ===== */
+  var HS = '<!DOCTYPE html><html><head><title>t</title></head><body><table><tr><th id="k1">Name</th><th>Wert</th></tr><tr><td id="g" rowspan="2">Gruppe</td><td>b</td></tr><tr><td>a</td></tr><tr><td>c</td><td>d</td></tr></table></body></html>';
+  S.laden(HS); waehle(S, 'g'); var rs = await tu(S, 'tabelle.sortieren-auf');
+  pruefe('S1 Sortieren abgelehnt, Datei unverändert (Antwort ' + JSON.stringify(rs) + ')', rs === false && sha(S.src) === sha(HS));
+  var ts = S.toasts[S.toasts.length - 1] || '';
+  pruefe('S1 Toast nennt Zeile 2 und Spalte 1 und die Verbindung über 2 Zeilen (Toast: ' + ts + ')', /Zeile 2/.test(ts) && /Spalte 1/.test(ts) && /2 Zeilen/.test(ts));
+  pruefe('S1 Toast sagt, dass Word das auch ablehnt, und was zu tun ist (Zellen teilen)', /Word/.test(ts) && /teilen|trennen/.test(ts));
+  var HS2 = HS.replace(' rowspan="2"', '').replace('<td>b</td></tr><tr><td>a</td></tr>', '<td>b</td></tr><tr><td>x</td><td>a</td></tr>');
+  S.laden(HS2); waehle(S, 'g'); var rs2 = await tu(S, 'tabelle.sortieren-auf');
+  pruefe('S1 Gegenprobe: ohne senkrechte Verbindung wird sortiert (ein Schritt)', rs2 === true && S.verlauf.length === 1 && S.src.indexOf('<td>c</td>') < S.src.indexOf('Gruppe') && S.src.indexOf('Gruppe') < S.src.indexOf('<td>x</td>'));
 //@@ENDE@@
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);
