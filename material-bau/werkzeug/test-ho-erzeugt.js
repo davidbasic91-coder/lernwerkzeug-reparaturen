@@ -65,7 +65,7 @@ gleich('B12 nirgends -> berechnet', [kl('Zahl 4711 Quelle').art, kl('Zahl 4711 Q
 gleich('B13 Leerraum -> w', kl('  \n').art, 'w');
 gleich('B14 Kopie mehrfach im Körper -> mehrfach', (function () { var a3 = Q.analysiere('<p>Doppelter Text hier</p><div>Doppelter Text hier</div>'); var c = E.klassifiziere(a3, ['Doppelter Text hier'])[0]; return [c.grund, c.anzahl]; })(), ['mehrfach', 2]);
 gleich('B15 keine Wörter einer bestimmten Datei: leere Liste', E.klassifiziere(a, []), []);
-gleich('B16 script mit src oder type=json wird nicht gelesen', E.literale(Q.analysiere('<script src="x.js">var a="nein";</script><script type="application/json">{"k":"nein"}</script><script>var b="ja";</script>')).map(function (l) { return l.wert; }), ['ja']);
+gleich('B16 script mit src wird nicht gelesen; der JSON-Block liefert seine Werte (nacht-timer), nicht die Feldnamen', E.literale(Q.analysiere('<script src="x.js">var a="nein";</script><script type="application/json">{"k":"nein"}</script><script>var b="ja";</script>')).map(function (l) { return l.wert; }), ['nein', 'ja']);
 
 /* ---------- Teil C ---------- */
 function setze(html, i, v, n) { var aa = Q.analysiere(html); return E.setzeLiteral(aa, i, v, n); }
@@ -144,6 +144,97 @@ var kN1 = E.klassifiziere(aN, ['A'], { eltern: { tag: 'b', cls: '' }, nachbarn: 
 pruefe('F2 mit dem Text danach: die zweite Zeichenkette', kN1.art === 'l' && kN1.segs[0].lit === 3);
 var kN2 = E.klassifiziere(aN, ['A'], { eltern: { tag: 'b', cls: '' }, nachbarn: [{ vor: null, nach: 'Erste Zeile' }] })[0];
 pruefe('F3 mit dem anderen Text danach: die erste Zeichenkette', kN2.art === 'l' && kN2.segs[0].lit === 1);
+
+/* ---------- nacht-timer: Text aus Werten der Daten (Vorlage, Zeit) ---------- */
+var LBJSON = '{"uebungen":[{"id":"u1","lz":"L3","titel":"Was hätte ein Plan geklärt?"},{"id":"u2","lz":"L4","titel":"Ziele prüfen, nicht raten"}],"gruppen":[{"titel":"Planung und Aktivität"}]}';
+var LB = '<!DOCTYPE html><html><body><svg id="ring"></svg><script type="application/json" id="daten">' + LBJSON + '</script><script>\n' +
+  'const D = JSON.parse(document.getElementById("daten").textContent);\n' +
+  'const STAND_WORT = {neu:"Neu für mich", sitzt:"Sitzt"};\n' +
+  'const STATUS_WORT = {offen:"Offen", begonnen:"Begonnen", sitzt:"Sitzt"};\n' +
+  'D.uebungen.forEach(u => { const st = "offen"; const t = s("title", {}); t.textContent = `Lernziel ${nr(u.lz)}, ${u.titel.replace(/<[^>]+>/g,"")}: ${STATUS_WORT[st]}`; });\n' +
+  'function kopf(u){ return h("span", {class:"tag"}, "Lernziel " + nr(u.lz)) + u.titel; }\n' +
+  'function chip(e){ chip.textContent = STATUS_WORT[e.s]; }\n' +
+  '</script></body></html>';
+var aL = Q.analysiere(LB), dL = E.daten(aL);
+gleich('G1 JSON-Block: nur Werte (keine Feldnamen) werden Literale', E.literale(aL).filter(function (l) { return l.d && l.d.objekt === 'json:daten'; }).map(function (l) { return l.d.pfad + '=' + l.wert; }),
+  ['uebungen[0].id=u1', 'uebungen[0].lz=L3', 'uebungen[0].titel=Was hätte ein Plan geklärt?', 'uebungen[1].id=u2', 'uebungen[1].lz=L4', 'uebungen[1].titel=Ziele prüfen, nicht raten', 'gruppen[0].titel=Planung und Aktivität']);
+gleich('G2 Objekt im Skript (unquotierte Schlüssel): STATUS_WORT.sitzt', dL.filter(function (e) { return e.objekt === 'STATUS_WORT'; }).map(function (e) { return e.pfad + '=' + e.wert; }), ['STATUS_WORT.offen=Offen', 'STATUS_WORT.begonnen=Begonnen', 'STATUS_WORT.sitzt=Sitzt']);
+var TT = 'Lernziel 3, Was hätte ein Plan geklärt?: Offen', kT = E.klassifiziere(aL, [TT])[0], litW = function (aa, i) { return E.literale(aa)[i]; };
+pruefe('G3 Tooltip: Vorlage erkannt, art l, zusammengesetzt, kein Dialog', kT.art === 'l' && kT.vorlage === true && kT.zusammengesetzt === true && !kT.dialog);
+gleich('G3b Stücke: festes «Lernziel », ", ", Titel (JSON), ": ", Statuswort (STATUS_WORT.offen); die Nummer bleibt ohne Stück',
+  kT.segs.map(function (sg) { var l = litW(aL, sg.lit); return [sg.s, sg.e, l.d ? l.d.pfad : 'vorlage:' + l.wert]; }),
+  [[0, 9, 'vorlage:Lernziel '], [10, 12, 'vorlage:, '], [12, 39, 'uebungen[0].titel'], [39, 41, 'vorlage:: '], [41, 46, 'STATUS_WORT.offen']]);
+var kT2 = E.klassifiziere(aL, ['Lernziel 4, Ziele prüfen, nicht raten: Offen'])[0];
+gleich('G3c Titel mit Komma: die Daten entscheiden, wo geteilt wird (zweiter Eintrag)', kT2.segs.map(function (sg) { var l = litW(aL, sg.lit); return l.d ? l.d.pfad : 'v'; }), ['v', 'v', 'uebungen[1].titel', 'v', 'STATUS_WORT.offen']);
+var kS = E.klassifiziere(aL, ['Lernziel 3, Was hätte ein Plan geklärt?: Sitzt'])[0], sSit = kS.segs[4];
+gleich('G4 «Sitzt» steht auch in STAND_WORT: die Vorlage nimmt STATUS_WORT[…]', litW(aL, sSit.lit).d.pfad, 'STATUS_WORT.sitzt');
+var tsrc = E.setzeLiteral(aL, kT.segs[2].lit, 'Was hätte ein Plan geklärt?', 'Was hätte der Plan geklärt?');
+pruefe('G5 Titel ändern: nur dieser Wert im JSON ändert sich, JSON bleibt gültig', typeof tsrc === 'string' && tsrc === LB.replace('Was hätte ein Plan geklärt?', 'Was hätte der Plan geklärt?') && (function () { try { JSON.parse(/<script type="application\/json" id="daten">([\s\S]*?)<\/script>/.exec(tsrc)[1]); return true; } catch (e) { return false; } })());
+var tsrc2 = E.setzeLiteral(aL, kT.segs[2].lit, 'Was hätte ein Plan geklärt?', 'Titel mit "Zitat", \\ und\tTab');
+var j2 = JSON.parse(/<script type="application\/json" id="daten">([\s\S]*?)<\/script>/.exec(tsrc2)[1]);
+pruefe('G5b Anführungszeichen, Rückstrich und Tab: gültiges JSON mit genau diesem Wert', j2.uebungen[0].titel === 'Titel mit "Zitat", \\ und\tTab' && j2.uebungen[1].titel === 'Ziele prüfen, nicht raten');
+var tsrc3 = E.setzeLiteral(aL, kT.segs[2].lit, 'Was hätte ein Plan geklärt?', 'Titel <b>fett');
+pruefe('G5c «<» im JSON-Titel wird abgelehnt (Meldung)', tsrc3.fehler === 'erz' && /Daten der Datei/.test(tsrc3.satz));
+var ssrc = E.setzeLiteral(aL, kT.segs[4].lit, 'Offen', 'Frei');
+pruefe('G6 Statuswort ändern: nur STATUS_WORT.offen ändert sich', ssrc === LB.replace('offen:"Offen"', 'offen:"Frei"'));
+var hs = E.hinweisLit(aL, kT.segs[4].lit);
+pruefe('G7 Hinweis zum Statuswort nennt die Daten und die Stellen im Skript (Zeilen 5 und 8 des Blocks)', /«STATUS_WORT\.offen»/.test(hs) && /an 2 Stellen gelesen/.test(hs) && /überall dort/.test(hs));
+var ht = E.hinweisLit(aL, kT.segs[2].lit);
+pruefe('G7b Hinweis zum Titel nennt JSON-Block und das Lesen von «titel» an weiteren Stellen', /uebungen\[0\]\.titel/.test(ht) && /JSON-Block «daten»/.test(ht) && /an 2 Stellen gelesen/.test(ht));
+pruefe('G7c festes Stück der Vorlage hat keinen Datenhinweis', E.hinweisLit(aL, kT.segs[0].lit) === null);
+gleich('G8 ohne Treffer in den Daten bleibt es berechnet', [E.klassifiziere(aL, ['Völlig frei berechnet 42'])[0].art, E.klassifiziere(aL, ['Völlig frei berechnet 42'])[0].grund], ['x', 'berechnet']);
+gleich('G8b nur ein Teil stammt aus den Daten (Statuswort): die Stücke sind die festen und das Statuswort, der Rest bleibt berechnet', E.klassifiziere(aL, ['Lernziel 3, Anderer Titel: Offen'])[0].segs.map(function (sg) { return [sg.s, sg.e]; }), [[0, 9], [10, 12], [25, 27], [27, 32]]);
+/* Zeit: Minuten × 60 */
+var FO = '<!DOCTYPE html><html><body><span data-timer></span><script>\n' +
+  'const DATA = {"slides": [{"step": 1, "timer": 0, "html": "<p>Titel</p>"}, {"step": 2, "timer": 12, "html": "<p>Tandem</p>"}, {"step": 3, "timer": 2.5, "html": "<p>Kurz</p>"}, {"step": 4, "timer": 12, "html": "<p>Doppelt</p>"}]};\n' +
+  '(function(){ const slides = DATA.slides; let idx = 0, timer = {};\n' +
+  'const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };\n' +
+  'function resetTimer(){ const d = (slides[idx].timer || 0) * 60; timer = {dur:d, left:d}; }\n' +
+  '})();</script></body></html>';
+var aF = Q.analysiere(FO);
+var kZ = E.klassifiziere(aF, ['2:30'])[0];
+pruefe('H1 Zeit 2:30 aus «timer» (Beleg: × 60 im Skript): art l, Dialog, Format minss, Zahl 2.5', kZ.art === 'l' && kZ.dialog === true && kZ.segs.length === 1 && kZ.segs[0].fmt === 'minss' && E.literale(aF)[kZ.segs[0].lit].d.pfad === 'DATA.slides[2].timer' && kZ.segs[0].wert === '2.5');
+var kZ12 = E.klassifiziere(aF, ['12:00'])[0];
+gleich('H2 12:00 kommt aus zwei Einträgen: ohne Umfeld mehrfach (mit Anzahl)', [kZ12.art, kZ12.grund, kZ12.anzahl], ['x', 'mehrfach', 2]);
+var kZ12u = E.klassifiziere(aF, ['12:00'], { umfeld: ['Tandem', 'Titel', 'Kurz'] })[0];
+pruefe('H2b mit Umfeld (Text der Folie «Tandem») entscheidet der nächste Eintrag', kZ12u.art === 'l' && E.literale(aF)[kZ12u.segs[0].lit].d.pfad === 'DATA.slides[1].timer');
+var zs = E.setzeLiteral(aF, kZ.segs[0].lit, '2.5', '15');
+pruefe('H3 Zahl ändern: nur diese Zahl in der Datei ändert sich', zs === FO.replace('"timer": 2.5', '"timer": 15'));
+var rueck = E.setzeLiteral(Q.analysiere(zs), E.literale(Q.analysiere(zs)).filter(function (l) { return l.zahl && l.d.pfad === 'DATA.slides[2].timer'; })[0].i, '15', '2.5');
+pruefe('H3b zurückgesetzt: byte-gleich mit dem Original', rueck === FO);
+gleich('H4 Eingaben: 15 | 15:00 | 05:00 | 2:30 | 2:20', ['15', '15:00', '05:00', '2:30', '2:20'].map(function (t) { var r = E.lesen('minss', t); return r.token || r.fehler; }), ['15', '15', '5', '2.5', '2.33']);
+gleich('H4b Round-Trip: angezeigt wie eingegeben', ['15', '2.5', '2.33'].map(function (t) { return E.zeigen('minss', t); }), ['15:00', '2:30', '2:20']);
+gleich('H5 unzulässig: leer, Text, 0, 0:00, 1000, 2:75, -3, 2,5', ['', 'abc', '0', '0:00', '1000', '2:75', '-3', '2,5'].map(function (t) { return !!E.lesen('minss', t).fehler; }), [true, true, true, true, true, true, true, true]);
+pruefe('H5b Meldung nennt die erlaubten Formen', /Minuten:Sekunden \(z\. B\. 2:30\)/.test(E.lesen('minss', 'abc').fehler) && /nicht 0/.test(E.fmt.minss.hilfe) && /nicht 0|0 sein/.test(E.lesen('minss', '0').fehler));
+var FO2 = FO.replace('(slides[idx].timer || 0) * 60', 'slides[idx].timer');
+gleich('H6 Gegenprobe: ohne «× 60» im Skript keine Zuordnung (berechnet)', (function () { var c = E.klassifiziere(Q.analysiere(FO2), ['2:30'])[0]; return [c.art, c.grund]; })(), ['x', 'berechnet']);
+gleich('H6b Gegenprobe: eine Zeit, die in den Daten nicht vorkommt (13:00) -> berechnet', E.klassifiziere(aF, ['13:00'])[0].grund, 'berechnet');
+gleich('H7 Zahl aus der Datei als Vorlagenwert (zahlk, mit Komma)', (function () {
+  var aN = Q.analysiere('<script>const D = {"preis": 2.5, "name": "Heft"};\nel.textContent = `Preis ${D.preis} Franken`;</script>');
+  var c = E.klassifiziere(aN, ['Preis 2,5 Franken'])[0], c2 = E.klassifiziere(aN, ['Preis 2.5 Franken'])[0];
+  return [c.art, c.dialog, c.segs.filter(function (x) { return x.fmt; }).map(function (x) { return x.fmt; }), c2.segs.filter(function (x) { return x.fmt; }).map(function (x) { return x.fmt; })];
+})(), ['l', true, ['zahlk'], ['zahl']]);
+/* Tooltip im Rechtsklick (Brücke) */
+var kt1 = B.pruefe({ art: 'kontext', q: 1, x: 5, y: 6, tip: { erz: ['Lernziel 3, X: Offen'], ek: 0, svg: true, eltern: { tag: 'title', cls: '' }, nachbarn: [{ vor: 'a', nach: null }], umfeld: ['x', 'y'] } }, 3);
+pruefe('I1 kontext mit Tooltip: erz, ek, svg, eltern kommen durch', kt1 && kt1.tip && kt1.tip.erz[0] === 'Lernziel 3, X: Offen' && kt1.tip.ek === 0 && kt1.tip.svg === true && kt1.tip.eltern.tag === 'title' && kt1.q === 1);
+var kt2 = B.pruefe({ art: 'kontext', q: 1, x: 5, y: 6, tip: { erz: [5], ek: 0 } }, 3), kt3 = B.pruefe({ art: 'kontext', q: 1, x: 5, y: 6 }, 3), kt4 = B.pruefe({ art: 'kontext', q: 1, x: 5, y: 6, tip: { erz: ['a', 'b'], ek: 0 } }, 3);
+pruefe('I2 kontext: ungültiger Tooltip (Zahl, zwei Texte) wird weggelassen, ohne Tooltip bleibt es wie vorher', kt2 && !kt2.tip && kt3 && !kt3.tip && kt4 && !kt4.tip);
+pruefe('I3 wunsch prüft die Felder weiter wie vorher (erz, ek, svg)', (function () { var w = B.pruefe({ art: 'wunsch', q: 1, erz: ['a'], ek: 0, svg: true }, 3); return w && w.erz[0] === 'a' && w.svg === true; })());
+pruefe('I4 Rahmen-Skript kennt den Tooltip (tooltipVon)', /tooltipVon/.test(B.skript({ nonce: 'abcdefgh', attr: 'data-lw-q-x', rolle: 0, farbe: '' })));
+/* echte Dateien (wenn die Testdateien da sind): LW_TESTDATEIEN=<Ordner> */
+var TD = process.env.LW_TESTDATEIEN || '/tmp/claude-0/s/114070685768/scratchpad/testdateien';
+if (fs.existsSync(path.join(TD, 'modell-folien.html')) && fs.existsSync(path.join(TD, 'lernbegleiter-ls107.html'))) {
+  var aMF = Q.analysiere(fs.readFileSync(path.join(TD, 'modell-folien.html'), 'utf8')), kMF = E.klassifiziere(aMF, ['12:00'])[0];
+  pruefe('R1 modell-folien: 12:00 -> DATA.slides[10].timer, Format minss', kMF.art === 'l' && kMF.dialog && E.literale(aMF)[kMF.segs[0].lit].d.pfad === 'DATA.slides[10].timer');
+  var sMF = E.setzeLiteral(aMF, kMF.segs[0].lit, '12', '15');
+  pruefe('R1b nur die Zahl ändert sich: "timer": 12 -> "timer": 15, Länge gleich', typeof sMF === 'string' && sMF === aMF.src.replace('"timer": 12,', '"timer": 15,') && sMF.length === aMF.src.length);
+  var aLB = Q.analysiere(fs.readFileSync(path.join(TD, 'lernbegleiter-ls107.html'), 'utf8')), u0 = E.daten(aLB).filter(function (e) { return e.pfad === 'uebungen[0].titel'; })[0];
+  var kLB = E.klassifiziere(aLB, ['Lernziel 3, ' + u0.wert + ': Offen'])[0];
+  pruefe('R2 lernbegleiter: Tooltip -> Titel in uebungen[0].titel und STATUS_WORT.offen', kLB.art === 'l' && kLB.vorlage && E.literale(aLB)[kLB.segs[2].lit].d.pfad === 'uebungen[0].titel' && E.literale(aLB)[kLB.segs[4].lit].d.pfad === 'STATUS_WORT.offen');
+  var rLB = E.setzeLiteral(aLB, kLB.segs[2].lit, u0.wert, u0.wert + ' (neu)');
+  pruefe('R2b JSON bleibt gültig, genau ein Wert ändert sich', typeof rLB === 'string' && (function () { var j0 = JSON.parse(/<script type="application\/json" id="daten">([\s\S]*?)<\/script>/.exec(aLB.src)[1]), j1 = JSON.parse(/<script type="application\/json" id="daten">([\s\S]*?)<\/script>/.exec(rLB)[1]); j0.uebungen.forEach(function (u, i) { if (i) { if (JSON.stringify(u) !== JSON.stringify(j1.uebungen[i])) throw 1; } else if (j1.uebungen[0].titel !== u.titel + ' (neu)') throw 2; }); return JSON.stringify(j0.meta) === JSON.stringify(j1.meta) && rLB.length === aLB.src.length + 6; })());
+  console.log('Echte Dateien: ' + TD);
+}
 
 /* ---------- Teil E ---------- */
 var sk = B.skript({ nonce: 'abcdefgh', attr: 'data-lw-q-x', rolle: 0, farbe: '' });
