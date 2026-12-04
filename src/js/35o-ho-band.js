@@ -85,7 +85,7 @@
   /* nacht-artb: Wie kommt jeder Textknoten der Auswahl zu seiner Stelle in der Quelle? Die Brücke meldet je Knoten den Quellknoten (herk, hoff) oder, für Text vom Skript,
      die Angaben zur Zuordnung (erz). Ergebnis je Knoten: q (Quellknoten g, Offset), l (Zeichenkette im Skript, Ergebnis von hoErzeugt), w (nur Leerraum), x (nicht änderbar, satz),
      n (keine Angabe). */
-  R.stuecke = function (a, m) {
+  R.stuecke = function (a, m, wahl) {   // wahl (nacht-ls107b): { k: Nummer der Fundstelle | 'alle' } nach dem Dialog «Welche Stelle ändern?»
     var E = LW.hoErzeugt, n = m.texte.length, aus = [];
     for (var k = 0; k < n; k++) {
       var t = m.texte[k], e, kl;
@@ -97,6 +97,13 @@
       if (kl.art === 'k') aus.push({ art: 'q', g: kl.g, off: kl.off });
       else if (kl.art === 'l') aus.push({ art: 'l', k: kl, e: e, wert: e.wert });
       else if (kl.art === 'w') aus.push({ art: 'w' });
+      else if (kl.art === 'x' && kl.grund === 'mehrfach' && Array.isArray(kl.stellen) && kl.stellen.length > 1) {   // nacht-ls107b: gleicher Wortlaut mehrfach: nie raten, der Nutzer wählt
+        if (wahl && wahl[k] !== undefined) {
+          var gew = wahl[k] === 'alle' ? kl.stellen : [kl.stellen[wahl[k]]].filter(Boolean), ks = gew.map(function (st) { return { art: 'l', segs: st.segs, html: /<[a-zA-Z\/!][^>]*>/.test(st.segs[0].wert) }; });
+          if (ks.length) { aus.push({ art: 'l', k: ks[0], ks: ks, e: e, wert: e.wert }); continue; }
+        }
+        aus.push({ art: 'x', satz: kl.satz, stellen: kl.stellen, nr: k });
+      }
       else aus.push({ art: 'x', satz: kl.satz });
     }
     return aus;
@@ -128,14 +135,14 @@
     return true;
   };
   /* nacht-artb: Auswahl in Text, den das Skript aus Zeichenketten erzeugt (Art b, Zeichenkette mit HTML). Ergebnis { a, m, erz: { eintraege } } oder { fehler, satz? } oder null (nichts zu tun). */
-  R.erzAuswahl = function (a, m) {
+  R.erzAuswahl = function (a, m, opt) {   // opt.punkt (nacht-ls107b): die Schreibmarke selbst, nicht das Wort (Sonderzeichen)
     if (!m || !Array.isArray(m.texte) || !Array.isArray(m.erz) || !m.erz.length) return null;
-    var st = R.stuecke(a, m), n = st.length, k, ein = [], hatL = false, hatQ = false;
-    for (k = 0; k < n; k++) { if (st[k].art === 'x') return { fehler: 'erz', satz: st[k].satz }; if (st[k].art === 'n') return fehl('skript'); if (st[k].art === 'l') hatL = true; if (st[k].art === 'q') hatQ = true; }
+    var st = R.stuecke(a, m, opt && opt.wahl), n = st.length, k, ein = [], hatL = false, hatQ = false;
+    for (k = 0; k < n; k++) { if (st[k].art === 'x') return st[k].stellen ? { fehler: 'erz', satz: st[k].satz, mehrfach: { nr: st[k].nr, stellen: st[k].stellen } } : { fehler: 'erz', satz: st[k].satz }; if (st[k].art === 'n') return fehl('skript'); if (st[k].art === 'l') hatL = true; if (st[k].art === 'q') hatQ = true; }
     if (!hatL) return null;
     if (hatQ) return { fehler: 'erz', satz: 'Die Markierung umfasst Text aus der Datei und Text, den das Skript erzeugt. Das geht nicht in einem Schritt: einzeln markieren.' };
     var o0 = m.o0, o1 = m.o1;
-    if (m.stelle) {   // Schreibmarke ohne Markierung: das Wort an der Stelle (wie bei Text aus der Datei)
+    if (m.stelle && !(opt && opt.punkt)) {   // Schreibmarke ohne Markierung: das Wort an der Stelle (wie bei Text aus der Datei)
       var w = m.texte[0] || '', s1 = o0, e1 = o0;
       while (s1 > 0 && WORTZ.test(w.charAt(s1 - 1))) s1--;
       while (e1 < w.length && WORTZ.test(w.charAt(e1))) e1++;
@@ -145,19 +152,141 @@
     for (k = 0; k < n; k++) {
       if (st[k].art !== 'l') continue;
       var a0 = k === 0 ? o0 : 0, a1 = k === n - 1 ? o1 : m.texte[k].length;
-      if (a1 > a0) ein.push({ k: st[k].k, o0: a0, o1: a1, text: st[k].wert, e: st[k].e });
+      if (a1 > a0 || (opt && opt.punkt && a1 === a0)) (st[k].ks || [st[k].k]).forEach(function (kk) { ein.push({ k: kk, o0: a0, o1: a1, text: st[k].wert, e: st[k].e, alle: !!st[k].ks && st[k].ks.length > 1 }); });
     }
     if (!ein.length) return fehl('keine');
     return { a: a, m: m, erz: { eintraege: ein } };
   };
   /* Hülle in Text vom Skript: nur in HTML-Zeichenketten (sonst wäre das Tag sichtbar) und nicht in SVG-Text. offen/zu: die Tags; bez: Name der Formatierung für die Meldung */
   R.huelleErz = function (a, plan, bez, offen, zu, opt) {
-    var ein = plan.eintraege, i;
+    var ein = plan.eintraege, i, reinN = 0;
     for (i = 0; i < ein.length; i++) {
       if (ein[i].e && ein[i].e.svg) return { fehler: 'erz', satz: bez + ' geht in Text einer SVG-Grafik nicht: ein HTML-Tag würde dort die Grafik zerstören. Der Text lässt sich in der Grafik nur ersetzen (Doppelklick).' };
-      if (!ein[i].k.html && !(ein[i].e && ein[i].e.html)) return { fehler: 'erz', satz: bez + ' geht hier nicht: Dieser Text steht im Skript als reiner Text, das Skript setzt ihn nicht als HTML ein. Ein Tag wie ' + offen.replace(/ [^>]*/, '') + ' würde in der Datei als Zeichen sichtbar.' };
+      if (!ein[i].k.html && !(ein[i].e && ein[i].e.html)) reinN++;
     }
-    return LW.hoErzeugt.huelleErz(a, ein.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), offen, zu, opt);
+    if (reinN) {   // nacht-skriptfett: reiner Text im Skript: die Ausgabe genau dieser Stelle wird auf HTML umgestellt (E.umstellenErz), alles andere bleibt
+      if (reinN !== ein.length) return { fehler: 'erz', satz: 'Die Markierung umfasst Text, den das Skript als HTML einsetzt, und Text, den es als reinen Text einsetzt. Das geht nicht in einem Schritt: einzeln markieren.' };
+      var ur = LW.hoErzeugt.umstellenErz(a, ein.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), offen, zu);
+      if (ur && ur.fehler === 'erz' && ur.satz) ur.satz = bez + ' geht hier nicht: ' + ur.satz;
+      return ur;
+    }
+    var hr = LW.hoErzeugt.huelleErz(a, ein.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), offen, zu, opt);
+    if (hr && hr.fehler === 'aufbau') return { fehler: 'erz', satz: bez + ' lässt sich hier nicht in die Zeichenkette des Skripts setzen: Der Text steht dort anders aufgebaut, als er erscheint. Das Werkzeug ändert nichts.' };   // nacht-ls107b: nicht «Die Datei hat keinen head- und keinen body-Teil»
+    return hr;
+  };
+  /* nacht-ls107b: Format löschen in Text vom Skript: Hüllen (b, strong, i, em, u, s, …), die in einer HTML-Zeichenkette des Skripts genau um den Text stehen, fallen weg; reiner Text hat keine. */
+  R.formatWegErz = function (a, plan) {
+    var ein = plan.eintraege, html = [], i;
+    for (i = 0; i < ein.length; i++) {
+      if (ein[i].e && ein[i].e.svg) return { fehler: 'erz', satz: 'Formatierung löschen geht in Text einer SVG-Grafik nicht: Die Darstellung kommt aus dem Skript der Datei.' };
+      if (ein[i].k.html || (ein[i].e && ein[i].e.html)) html.push(ein[i]);
+    }
+    if (!html.length) return a.src;
+    return LW.hoErzeugt.huelleErz(a, html.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), '', '', { nurWeg: true, varianten: FORMAT_WEG.map(function (t) { return ['<' + t + '>', '</' + t + '>']; }) });
+  };
+  /* nacht-ls107b: Link entfernen in Text vom Skript: das <a href="…"> … </a>, das in der Zeichenkette des Skripts genau um den Text steht (Adresse beliebig), fällt weg */
+  R.linkWegErz = function (a, plan) {
+    var ein = plan.eintraege, html = ein.filter(function (x) { return x.k.html || (x.e && x.e.html); }), r = null, i, lit;
+    var kein = { fehler: 'erz', satz: 'Link entfernen: Im Skript steht kein Link (<a>) um diesen Text. Der Text ist kein Link.' };
+    if (html.length) {   // 1. ein <a …> … </a> in der HTML-Zeichenkette (auch bei Teilmarkierung oder Schreibmarke im Link: das ganze <a> fällt weg, der Text bleibt)
+      r = LW.hoErzeugt.huelleErz(a, html.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), '', '', { nurWeg: true, anker: true, varianten: [['<\u0000>', '</\u0000>']] });
+      if (typeof r === 'string' && r !== a.src) return r;
+      if (r && r.fehler) return r;
+    }
+    for (i = 0; i < ein.length; i++) {   // 2. das Skript baut das <a> erst im Browser: h("a", {href:…}, "Text") wird h("span", {…}, "Text")
+      var sg = ein[i].k && ein[i].k.segs && ein[i].k.segs[0]; if (!sg) continue;
+      lit = sg.lit; var w = LW.hoErzeugt.linkWegSkript(a, lit);
+      if (w) return w;
+    }
+    return kein;
+  };
+  /* nacht-skriptfett: ganzes Element, das das Skript der Datei erzeugt hat (kein Stempel in der Quelle): Fett/Kursiv/Unterstrichen als Stilregel im <style data-lw-erzstil> der Datei, mit dem
+     Selektor des Elements (Kette von Tag-Namen ab der nächsten Id). Das Skript wird nicht angefasst; was es beim Laden aufbaut, bekommt die Regel. Ein zweites Mal entfernt sie wieder (Schalter). */
+  var ERZSTIL = { fett: ['font-weight', '700'], kursiv: ['font-style', 'italic'], unterstrichen: ['text-decoration', 'underline'], durchgestrichen: ['text-decoration', 'line-through'] };
+  function erzRegeln(text) { return String(text).split('\n').map(function (z) { return z.trim(); }).filter(Boolean).map(function (z) { var m = /^(.*?)\{(.*)\}$/.exec(z); return m ? { sel: m[1].trim(), dekl: m[2].split(';').map(function (d) { return d.trim(); }).filter(Boolean) } : null; }).filter(Boolean); }
+  function erzText(regeln) { return regeln.filter(function (r) { return r.dekl.length; }).map(function (r) { return r.sel + '{' + r.dekl.join(';') + '}'; }).join('\n'); }
+  R.stilErz = function (a, st, art, bez) {
+    var spec = ERZSTIL[art]; if (!spec) return fehl('art');
+    if (!st || typeof st.sel !== 'string' || !st.sel.length || st.sel.length > 600 || !/^[A-Za-z0-9_\-#>:()\\ .\u00a0-\uffff]+$/.test(st.sel)) return fehl('skript');   // nur Namen, #id, >, :nth-of-type(n), Escapes: nichts, was eine Regel verlässt
+    var wert = spec[1], prop = spec[0], bl = null, i, tx = '', r, alt;
+    for (i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'style' && attr(a.el[i], 'data-lw-erzstil') != null) { bl = i + 1; break; }
+    if (bl) { var ro = Q().rohtext(a, bl); if (ro.fehler) return fehl('aufbau'); tx = ro.text; }
+    var regeln = erzRegeln(tx), reg = regeln.filter(function (x) { return x.sel === st.sel; })[0];
+    function tokens(d) { return d ? d.replace(/\s*!important\s*$/, '').split(/\s+/).filter(Boolean) : []; }
+    var dIdx = reg ? reg.dekl.findIndex(function (d) { return d.slice(0, d.indexOf(':')).trim() === prop; }) : -1;
+    if (reg && dIdx >= 0) {
+      var ist = tokens(reg.dekl[dIdx].slice(reg.dekl[dIdx].indexOf(':') + 1)), hat = ist.indexOf(wert) >= 0;
+      if (hat) ist = ist.filter(function (t) { return t !== wert; }); else ist.push(wert);
+      if (ist.length) reg.dekl[dIdx] = prop + ':' + ist.join(' ') + '!important'; else reg.dekl.splice(dIdx, 1);
+    } else if (reg) reg.dekl.push(prop + ':' + wert + '!important');
+    else regeln.push({ sel: st.sel, dekl: [prop + ':' + wert + '!important'] });
+    var neuTx = erzText(regeln);
+    if (bl) {
+      var ro2 = Q().rohtext(a, bl);
+      return neuTx === '' ? Q().entferne(a, bl) : Q().ersetzeBereich(a, ro2.s, ro2.e, '\n' + neuTx + '\n');
+    }
+    var html = '<style data-lw-erzstil>\n' + neuTx + '\n</style>';
+    for (i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
+    for (var j = 0; j < a.el.length; j++) if (a.el[j].tagName === 'body') return Q().fuegeEin(a, j + 1, html, 'anfang');
+    return fehl('aufbau');
+  };
+  /* nacht-ls107b: Absatz-Befehle (Ausrichtung, Liste, Seitenumbruch, Einzug, Abstand, Silbentrennung …) auf ein Element, das das Skript der Datei erzeugt hat: gleiche Stilregel im
+     <style data-lw-erzstil> wie bei Fett (Selektor aus der Brücke). Die Befehle rechnen auf einem Stellvertreter <p style="…">x</p> mit den Angaben der Regel, das Ergebnis geht als Regel zurück;
+     das Skript der Datei bleibt unverändert. Befehle, die den Aufbau ändern würden (Umbenennen, Klasse), lehnen sichtbar mit Satz ab. */
+  var SEL_ERZ = /^[A-Za-z0-9_\-#>:()\\ . -￿]+$/;
+  function erzSelOk(sel) { return typeof sel === 'string' && sel.length > 0 && sel.length <= 600 && SEL_ERZ.test(sel); }
+  function erzBlock(a) { for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'style' && attr(a.el[i], 'data-lw-erzstil') != null) return i + 1; return 0; }
+  function erzLiesRegeln(a) { var bl = erzBlock(a); if (!bl) return { bl: 0, regeln: [] }; var ro = Q().rohtext(a, bl); return ro.fehler ? null : { bl: bl, regeln: erzRegeln(ro.text) }; }
+  function erzSchreibeRegeln(a, bl, regeln) {
+    var neuTx = erzText(regeln);
+    if (bl) { var ro2 = Q().rohtext(a, bl); return neuTx === '' ? Q().entferne(a, bl) : Q().ersetzeBereich(a, ro2.s, ro2.e, '\n' + neuTx + '\n'); }
+    if (neuTx === '') return a.src;
+    var html = '<style data-lw-erzstil>\n' + neuTx + '\n</style>';
+    for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
+    for (var j = 0; j < a.el.length; j++) if (a.el[j].tagName === 'body') return Q().fuegeEin(a, j + 1, html, 'anfang');
+    return fehl('aufbau');
+  }
+  function erzDeklZuStil(dekl) { return dekl.map(function (d) { return d.replace(/\s*!important\s*$/, ''); }).join(';'); }
+  R.stilErzWeg = function (a, st) {   // Format löschen am ganzen Element: die Regel des Elements entfällt
+    if (!st || !erzSelOk(st.sel)) return fehl('skript');
+    var L = erzLiesRegeln(a); if (!L) return fehl('aufbau');
+    var rest = L.regeln.filter(function (x) { return x.sel !== st.sel; });
+    if (rest.length === L.regeln.length) return a.src;
+    return erzSchreibeRegeln(a, L.bl, rest);
+  };
+  R.stilErzVirtuell = function (a, st, fn, bez) {
+    if (!st || !erzSelOk(st.sel)) return fehl('skript');
+    var L = erzLiesRegeln(a); if (!L) return fehl('aufbau');
+    var reg = L.regeln.filter(function (x) { return x.sel === st.sel; })[0], alt = reg ? erzDeklZuStil(reg.dekl) : '';
+    function stellvertreter(stil) { return '<p' + (stil ? ' style="' + stil.replace(/"/g, '&quot;') + '"' : '') + '>x</p>'; }
+    var va = Q().analysiere(stellvertreter(alt)), vq = 0, i;
+    for (i = 0; i < va.el.length; i++) if (va.el[i].tagName === 'p') { vq = i + 1; break; }
+    if (!vq) return fehl('aufbau');
+    var r = fn(va, [vq]);
+    if (istFehler(r)) return r;
+    if (typeof r !== 'string') return fehl('aufbau');
+    var vb = Q().analysiere(r), pq = 0;
+    for (i = 0; i < vb.el.length; i++) if (vb.el[i].tagName === 'p') { pq = i + 1; break; }
+    var neuStil = pq ? (attr(vb.el[pq - 1], 'style') || '') : '';
+    var kontrolle = r.replace(/^<p( style="[^"]*")?>/, '<p>');
+    if (!pq || kontrolle !== '<p>x</p>' || (vb.el[pq - 1].attrs || []).some(function (x) { return x.name !== 'style'; })) return { fehler: 'erz', satz: (bez || 'Das') + ' geht an diesem Text nicht: Er wird vom Skript der Datei erzeugt, und dieser Befehl müsste den Aufbau ändern, nicht nur die Darstellung.' };
+    if (neuStil === alt) return a.src;
+    var dekl = [], o = R.stilDekl(neuStil);
+    Object.keys(o).forEach(function (k) { if (o[k] !== '') dekl.push(k + ':' + o[k] + '!important'); });
+    var regeln = L.regeln.filter(function (x) { return x.sel !== st.sel; });
+    if (reg) regeln = L.regeln.map(function (x) { return x.sel === st.sel ? { sel: x.sel, dekl: dekl } : x; });
+    else if (dekl.length) regeln.push({ sel: st.sel, dekl: dekl });
+    return erzSchreibeRegeln(a, L.bl, regeln);
+  };
+  /* Liste am Skript-Element: Aufzählung/Nummerierung als Stilregel (display:list-item), Schalter */
+  R.listeErz = function (a, st, art) {
+    var typ = art === 'ol' ? 'decimal' : 'disc';
+    return R.stilErzVirtuell(a, st, function (va, qs) {
+      var q = qs[0], d = R.stilDekl(attr(knoten(va, q), 'style') || ''), s = attr(knoten(va, q), 'style') || '', k;
+      if (d.display === 'list-item' && d['list-style-type'] === typ) { ['display', 'list-style-type', 'list-style-position'].forEach(function (n) { s = Q().stilSetze(s, n, null); }); if (d['margin-left'] === '1cm') s = Q().stilSetze(s, 'margin-left', null); }
+      else { s = Q().stilSetze(s, 'display', 'list-item'); s = Q().stilSetze(s, 'list-style-type', typ); s = Q().stilSetze(s, 'list-style-position', 'outside'); if (!d['margin-left']) s = Q().stilSetze(s, 'margin-left', '1cm'); }
+      return Q().setzeAttribut(va, q, 'style', s === '' ? null : s);
+    }, 'Die Liste');
   };
   R.formatiereErz = function (a, plan, art, wahl, bez) {
     var tags = INLINE[art]; if (!tags) return fehl('art');
@@ -303,6 +432,25 @@
     if (m.i0 !== m.i1) return fehl('bereich');
     var w = Q().textknoten(a, m.q)[m.i0].wert;
     return Q().ersetzeText(a, m.q, m.i0, w, w.slice(0, m.o0) + zeichen + w.slice(m.o1));
+  };
+
+  /* nacht-ls107b: Sonderzeichen in Text vom Skript: das Zeichen kommt an der Stelle in die Zeichenkette des Skripts (JSON, Literal, Vorlagenstück) */
+  R.setzeZeichenErz = function (a, plan, zeichen) {
+    var ein = plan.eintraege;
+    if (ein.length > 1 && ein.every(function (x) { return x.alle; })) {   // nacht-ls107b: «Alle Stellen»: von hinten nach vorn, jede an ihrer Zeichenkette (die vorderen Stellen bleiben dabei, wo sie sind)
+      var src = a.src, ls = LW.hoErzeugt.literale(a), reihe = ein.slice().sort(function (p, q) { return ls[q.k.segs[0].lit].s - ls[p.k.segs[0].lit].s; });
+      for (var ri = 0; ri < reihe.length; ri++) {
+        var b2 = Q().analysiere(src), r2 = LW.hoErzeugt.huelleErz(b2, [{ k: reihe[ri].k, o0: reihe[ri].o0, o1: reihe[ri].o1, text: reihe[ri].text }], '', '', { ersatz: zeichen });
+        if (typeof r2 !== 'string') return r2 && r2.fehler === 'aufbau' ? { fehler: 'erz', satz: 'Das Sonderzeichen lässt sich hier nicht an die Zeichenkette des Skripts setzen (der Text ist dort anders aufgebaut, als er erscheint).' } : r2;
+        src = r2;
+      }
+      return src;
+    }
+    if (ein.length !== 1) return { fehler: 'erz', satz: 'Das Sonderzeichen geht nur an einer Stelle, nicht über mehrere Texte des Skripts.' };
+    if (ein[0].e && ein[0].e.svg) { /* in SVG-Text ist ein Zeichen reiner Text: erlaubt */ }
+    var r = LW.hoErzeugt.huelleErz(a, [{ k: ein[0].k, o0: ein[0].o0, o1: ein[0].o1, text: ein[0].text }], '', '', { ersatz: zeichen });
+    if (r && r.fehler === 'aufbau') return { fehler: 'erz', satz: 'Das Sonderzeichen lässt sich hier nicht an die Zeichenkette des Skripts setzen (der Text ist dort anders aufgebaut, als er erscheint).' };
+    return r;
   };
 
   /* ---------- Links ---------- */
@@ -993,6 +1141,60 @@
     for (var i = 0; i < l.stellen.length; i++) { var x = l.stellen[i]; if (s >= x[0] && s <= x[1]) return { q: p, k: x[2], rel: x[3] + s - x[0], l: l }; }
     return fehl('art');
   };
+  /* nacht-ls107b: Tabstopp im Text, den das Skript erzeugt: der Absatz bekommt per Stilregel das Raster (display:grid, Spalten, align-items), der Text an der Schreibmarke wird in der Zeichenkette des Skripts
+     in die Zellen geteilt (Zelle vor dem Tab, Füllung, Zelle danach). Reiner Text wird dazu an dieser einen Stelle auf HTML umgestellt. Die Angabe data-lw-tabs kann das Skript-Element nicht tragen:
+     weitere Tabs im selben Absatz setzt das Werkzeug dort nicht (sichtbarer Satz). */
+  function tabsErsteZelle(inner, tabs) { return inner.replace('<span data-lw-tabzelle=""', '<span data-lw-tabzelle="" data-lw-tabs="' + R.tabsText(tabs) + '"'); }   // nacht-ls107b: die Angabe der Tabs steht in der ersten Zelle (das Skript-Element kann data-lw-tabs nicht tragen)
+  /* nacht-ls107b: weiterer Tab in einem Text vom Skript, der schon Tabs hat. Die Zellen stehen in der Zeichenkette (erste Zelle trägt data-lw-tabs). Das Werkzeug liest den Bereich der Zellen als Absatz,
+     fügt den Tab wie bei festem Text ein (R.tabsLies/tabsInnen), schreibt den Bereich zurück und setzt das Raster mit allen Spalten neu. */
+  R.tabErzWeiter = function (a, x, lit, blk, tab) {
+    var EZ = LW.hoErzeugt, w = lit.wert, start = w.indexOf('<span data-lw-tabzelle'), re = /<(\/?)span\b[^>]*>/g, m, tiefe = 0, ende = start;
+    if (start < 0 || x.k.segs[0].off == null) return fehl('art');
+    var kopfTag = /^<span[^>]*>/.exec(w.slice(start)), sp = kopfTag && /data-lw-tabs="([^"]*)"/.exec(kopfTag[0]);
+    if (!sp) return { fehler: 'erz', satz: 'In diesem Text stehen Tabs ohne Angabe ihrer Stellen. Das Werkzeug setzt keinen weiteren Tab und ändert nichts.' };
+    re.lastIndex = start;
+    while ((m = re.exec(w))) { tiefe += m[1] ? -1 : 1; if (tiefe === 0) { ende = m.index + m[0].length; if (w.indexOf('<span data-lw-tabzelle', ende) !== ende) break; } }
+    if (tiefe !== 0 || ende <= start) return { fehler: 'erz', satz: 'Die Tabs in diesem Text sind nicht zu Ende geschlossen. Das Werkzeug ändert nichts.' };
+    var caret = x.k.segs[0].off + x.o0 - start;
+    if (caret < 0 || caret > ende - start) return fehl('art');
+    var pre = '<!DOCTYPE html><html><body><p data-lw-tabs="' + sp[1] + '">', b = Q().analysiere(pre + w.slice(start, ende) + '</p></body></html>'), qp = 0;
+    b.el.forEach(function (n, i) { if (!qp && n.tagName === 'p') qp = i + 1; });
+    var l = qp ? R.tabsLies(b, qp) : null; if (!l) return fehl('art');
+    var s = pre.length + caret, k = -1, rel = 0;
+    for (var i = 0; i < l.stellen.length; i++) { var st = l.stellen[i]; if (s >= st[0] && s <= st[1]) { k = st[2]; rel = st[3] + s - st[0]; break; } }
+    if (k < 0) return fehl('art');
+    var tabs = l.tabs.slice(), segs = l.segs.slice(), h = segs[k];
+    segs.splice(k, 1, h.slice(0, rel), h.slice(rel)); tabs.splice(k, 0, { pos: Number(tab.pos), art: tab.art || 'l', fuell: tab.fuell || '' });
+    var f = tabsPruefe(tabs); if (f) return f;
+    var inner = tabsErsteZelle(R.tabsInnen(tabs, segs), tabs), ls = EZ.literale(a);
+    var r = EZ.wendeEdits(a, ls, [{ pos: EZ.jsStelleVon(lit, start), del: EZ.jsStelleVon(lit, ende) - EZ.jsStelleVon(lit, start), ins: EZ.jsTextVon(inner, lit.quote, false), art: 0, lit: lit.i, rohPos: start, rohDel: ende - start, rohIns: inner }]);
+    if (typeof r !== 'string') return r && r.fehler ? { fehler: 'erz', satz: 'Tabstopp: Der Text steht im Skript anders, als er erscheint. Das Werkzeug ändert nichts.' } : fehl('skript');
+    var spalten = tabs.map(function (t, j) { return cm(t.pos - (j ? tabs[j - 1].pos : 0)); }).join(' ') + ' minmax(0,1fr)';
+    return R.stilErzVirtuell(Q().analysiere(r), blk, function (b2, qs) { return R.stile(b2, qs, { display: 'grid', 'grid-template-columns': spalten, 'align-items': 'baseline' }); }, 'Tabstopp');
+  };
+  R.tabErz = function (a, plan, blk, tab) {
+    var ein = plan.eintraege, x = ein[0], T = x && x.text, EZ = LW.hoErzeugt;
+    if (ein.length !== 1 || typeof T !== 'string') return { fehler: 'erz', satz: 'Tabstopp geht nur an einer Stelle in einem Text des Skripts, nicht über mehrere Texte.' };
+    if (x.e && x.e.svg) return { fehler: 'erz', satz: 'Tabstopp geht in Text einer SVG-Grafik nicht.' };
+    var f = tabsPruefe([tab]); if (f) return f;
+    var lit0 = x.k && x.k.segs && x.k.segs.length === 1 ? EZ.literale(a)[x.k.segs[0].lit] : null;
+    if (lit0 && typeof lit0.wert === 'string' && lit0.wert.indexOf('data-lw-tabzelle') >= 0) return R.tabErzWeiter(a, x, lit0, blk, tab);   // nacht-ls107b: schon Tabs in dieser Zeichenkette: weiterer Tab
+    if (/<[a-z]/i.test(T) || /\t|data-lw-tab/.test(T)) return { fehler: 'erz', satz: 'In diesem Absatz stehen Markup oder Tabs im Text, die das Werkzeug dort nicht lesen kann. Es setzt hier keinen Tab und ändert nichts.' };
+    var o = x.o0, seg0 = T.slice(0, o), seg1 = T.slice(o);
+    var inner = tabsErsteZelle(R.tabsInnen([tab], [escT(seg0), escT(seg1)]), [tab]), kopf = { k: x.k, o0: 0, o1: T.length, text: T }, r;
+    var html = x.k.html || (x.e && x.e.html);
+    if (!html) {   // 1. reiner Text: dieselbe Stelle auf HTML umstellen (Text bleibt gleich)
+      r = EZ.umstellenErz(a, [kopf], '', '');
+      if (typeof r !== 'string') return r && r.fehler === 'erz' && r.satz ? { fehler: 'erz', satz: 'Tabstopp geht hier nicht: ' + r.satz } : (r || fehl('skript'));
+      var a1 = Q().analysiere(r), kl = EZ.klassifiziere(a1, [T], { eltern: x.e && x.e.eltern, nachbarn: x.e && x.e.nachbar ? [x.e.nachbar] : undefined })[0];
+      if (!kl || kl.art !== 'l') return { fehler: 'erz', satz: 'Tabstopp: Nach der Umstellung auf HTML fand das Werkzeug den Text im Skript nicht wieder. Es ändert nichts.' };
+      a = a1; kopf = { k: kl, o0: 0, o1: T.length, text: T };
+    }
+    r = EZ.huelleErz(a, [kopf], '', '', { ersatz: inner });
+    if (typeof r !== 'string') return r && r.fehler === 'aufbau' ? { fehler: 'erz', satz: 'Tabstopp: Der Text steht im Skript anders, als er erscheint. Das Werkzeug ändert nichts.' } : (r || fehl('skript'));
+    var spalten = cm(tab.pos) + ' minmax(0,1fr)';
+    return R.stilErzVirtuell(Q().analysiere(r), blk, function (b, qs) { return R.stile(b, qs, { display: 'grid', 'grid-template-columns': spalten, 'align-items': 'baseline' }); }, 'Tabstopp');
+  };
   R.tabEinfuegen = function (a, m, tab) {   // Tab an der Schreibmarke: Teil k wird geteilt, der neue Tab steht zwischen Tab k-1 und Tab k
     var z = R.tabStelleIm(a, m); if (istFehler(z)) return z;
     var tabs = z.l.tabs.slice(), segs = z.l.segs.slice(), h = segs[z.k];
@@ -1298,16 +1500,50 @@
     });
     return l;
   };
-  R.fussnotenNummern = function (a) {   // Nummern 1, 2, 3 … in der Reihenfolge der Verweise; Verweis und Notiz bekommen dieselbe
-    var nr = {}, z = 0, aend = [];
+  /* nacht-ls107b: Fussnoten-Verweise, die das Skript in einer HTML-Zeichenkette trägt (<sup data-lw-fnref="N"><a …>N</a></sup>): [{id, lit, von, bis}] mit der Stelle der angezeigten Nummer im Wert der Zeichenkette */
+  R.fnSkriptVerweise = function (a) {
+    var aus = [], re = /<sup[^>]*data-lw-fnref="(\d+)"[^>]*><a[^>]*>(\d*)<\/a><\/sup>/g;
+    if (!LW.hoErzeugt) return aus;
+    LW.hoErzeugt.literale(a).forEach(function (l) { var m; re.lastIndex = 0; if (typeof l.wert !== 'string' || l.wert.indexOf('data-lw-fnref') < 0) return; while ((m = re.exec(l.wert))) { var von = m.index + m[0].length - '</a></sup>'.length - m[2].length; aus.push({ id: m[1], lit: l.i, von: von, bis: von + m[2].length, s0: m.index, s1: m.index + m[0].length }); } });
+    return aus;
+  };
+  R.fussnotenNummern = function (a, ordnung) {   // Nummern 1, 2, 3 … in der Reihenfolge der Verweise; Verweis und Notiz bekommen dieselbe. ordnung (nacht-ls107b): Ids in der Reihenfolge der Ansicht (Position im Dokument wie in Word), gilt zuerst
+    var nr = {}, z = 0, aend = [], sv = R.fnSkriptVerweise(a);
+    if (Array.isArray(ordnung)) ordnung.forEach(function (id) { id = String(id); if (!nr[id]) nr[id] = String(++z); });
     a.el.forEach(function (n) { var id = attr(n, 'data-lw-fnref'); if (id != null && !nr[id]) nr[id] = String(++z); });
+    sv.forEach(function (v) { if (!nr[v.id]) nr[v.id] = String(++z); });   // nacht-ls107b: Verweise im Skript zählen nach den festen weiter
     function setze(n, wert) { if (!n) return; var L = ort(n); if (!L.endTag) return; if (a.src.slice(L.startTag.endOffset, L.endTag.startOffset) !== wert) aend.push([L.startTag.endOffset, L.endTag.startOffset, wert]); }
     a.el.forEach(function (n, i) {
       var id = attr(n, 'data-lw-fnref'); if (id != null) setze(kinder(n).filter(function (x) { return x.tagName === 'a'; })[0], nr[id]);
       id = attr(n, 'data-lw-fn'); if (id != null && nr[id]) setze(fnTeile(a, i + 1).nr, nr[id]);
     });
     var src = a.src; aend.sort(function (x, y) { return y[0] - x[0]; }).forEach(function (e) { src = src.slice(0, e[0]) + e[2] + src.slice(e[1]); });
+    var ed = [], b = sv.length ? Q().analysiere(src) : null, ls = b ? LW.hoErzeugt.literale(b) : [], EZ = LW.hoErzeugt;   // nacht-ls107b: die Nummern im Skript-Text nachführen (am neuen Stand gelesen)
+    if (b) R.fnSkriptVerweise(b).forEach(function (v) { var l = ls[v.lit], neu = nr[v.id]; if (l && neu && l.wert.slice(v.von, v.bis) !== neu) ed.push({ pos: EZ.jsStelleVon(l, v.von), del: EZ.jsStelleVon(l, v.bis) - EZ.jsStelleVon(l, v.von), ins: neu, art: 0, lit: v.lit, rohPos: v.von, rohDel: v.bis - v.von, rohIns: neu }); });
+    if (ed.length) { var r2 = EZ.wendeEdits(b, ls, ed); if (typeof r2 === 'string') src = r2; }
     return src;
+  };
+  /* nacht-ls107b: Fussnote an Text vom Skript: der Verweis kommt in die Zeichenkette des Skripts (hinter das Wort oder die Markierung, reiner Text wird dort auf HTML umgestellt), die Notiz in den Fussnotenkasten der Datei.
+     Nummer = Zahl der Verweise + 1 (fest, im Skript-Text gespeichert, bleibt beim Neuaufbau); fussnotenNummern führt sie bei späteren Änderungen nach. */
+  R.fussnoteErz = function (a, plan, text, ordnung) {   // ordnung = { ids[], vor } aus der Ansicht: Verweise in der Reihenfolge der Ansicht und wie viele vor der Schreibmarke stehen
+    text = String(text || '').trim(); if (!text) return fehl('leer');
+    var ids = R.fussnoten(a).map(function (f) { return +f.id || 0; }).concat(R.fnSkriptVerweise(a).map(function (v) { return +v.id || 0; })), id = String((ids.length ? Math.max.apply(null, ids) : 0) + 1);
+    var gleiche = {}; a.el.forEach(function (n) { var x = attr(n, 'data-lw-fnref'); if (x != null) gleiche[x] = 1; }); R.fnSkriptVerweise(a).forEach(function (v) { gleiche[v.id] = 1; });
+    var nr = Object.keys(gleiche).length + 1;
+    var marker = '<sup data-lw-fnref="' + id + '"><a href="#lw-fn-' + id + '" id="lw-fnref-' + id + '">' + nr + '</a></sup>';
+    var src = R.huelleErz(a, plan, 'Die Fussnote', '', marker, { varianten: [['<\u0000>', '</\u0000>']] });
+    if (!src || src.fehler || typeof src !== 'string') return src || fehl('keine');
+    if (src === a.src) return fehl('keine');
+    var b = Q().analysiere(src), note = '<p data-lw-fn="' + id + '" id="lw-fn-' + id + '"><span data-lw-fnnr="">' + nr + '</span> ' + escT(text) + ' <a href="#lw-fnref-' + id + '" aria-label="zurück zum Text">↩</a></p>';
+    var aside = 0, letzte = 0; b.el.forEach(function (n, i) { if (attr(n, 'data-lw-fussnoten') != null) aside = i + 1; });
+    if (aside) { R.fussnoten(b).forEach(function (f) { if (knoten(b, f.note).parentNode === knoten(b, aside)) letzte = f.note; }); src = letzte ? Q().fuegeEin(b, letzte, note, 'nach') : Q().fuegeEin(b, aside, note, 'anfang'); }
+    else { var ziel = 0; b.el.forEach(function (n, i) { if (n.tagName === 'body') ziel = i + 1; }); if (!ziel) return fehl('aufbau'); src = Q().fuegeEin(b, ziel, '<aside data-lw-fussnoten="">' + note + '</aside>', 'ende'); }
+    if (istFehler(src)) return src;
+    if (ordnung && Array.isArray(ordnung.ids) && ordnung.vor >= 0 && ordnung.vor <= ordnung.ids.length) {   // nacht-ls107b: Nummern nach Position im Dokument über feste und Skript-Fussnoten hinweg
+      var ids0 = ordnung.ids.filter(function (x) { return x !== id; }), vo = Math.min(ordnung.vor, ids0.length);
+      src = R.fussnotenNummern(Q().analysiere(src), ids0.slice(0, vo).concat([id], ids0.slice(vo)));
+    }
+    return R.stilBlock(Q().analysiere(src), 'fussnoten');
   };
   R.fussnoteEin = function (a, m, text) {   // m = Textstelle (wie htmlAnStelle); Notiz auf derselben Seite in der Reihenfolge der Verweise
     text = String(text || '').trim(); if (!text) return fehl('leer');
@@ -1342,7 +1578,19 @@
     var aside = knoten(a, f.note).parentNode, rest = kinder(aside).filter(function (x) { return x.tagName && x !== knoten(a, f.note); }).length;
     var qs = [!rest && attr(aside, 'data-lw-fussnoten') != null && aside.lwQ ? aside.lwQ : f.note]; if (f.ref) qs.push(f.ref);
     var src = a.src; absteigend(a, qs).forEach(function (q) { src = Q().entferne(mitSrc(a, src), q); });
-    return R.fussnotenNummern(Q().analysiere(src));
+    var b2 = Q().analysiere(src), sv2 = R.fnSkriptVerweise(b2), ord = null;
+    var weg = sv2.filter(function (v) { return v.id === String(id); });
+    if (weg.length) {   // nacht-ls107b: der Verweis steht im Skript-Text: dort herausnehmen (der Rest der Zeichenkette bleibt)
+      var EZ2 = LW.hoErzeugt, ls2 = EZ2.literale(b2), ed2 = weg.map(function (v) { var l = ls2[v.lit]; return { pos: EZ2.jsStelleVon(l, v.s0), del: EZ2.jsStelleVon(l, v.s1) - EZ2.jsStelleVon(l, v.s0), ins: '', art: 0, lit: v.lit, rohPos: v.s0, rohDel: v.s1 - v.s0, rohIns: '' }; });
+      var r3 = EZ2.wendeEdits(b2, ls2, ed2); if (typeof r3 !== 'string') return fehl('aufbau');
+      src = r3; b2 = Q().analysiere(src); sv2 = R.fnSkriptVerweise(b2);
+    }
+    if (sv2.length) {   // nacht-ls107b: bleiben Skript-Verweise, gilt die bisherige Reihenfolge der angezeigten Nummern (nicht «feste zuerst»)
+      var anz = {}; b2.el.forEach(function (n) { var id = attr(n, 'data-lw-fnref'); if (id == null) return; var ak = kinder(n).filter(function (x) { return x.tagName === 'a'; })[0]; anz[id] = ak ? +Q().textknoten(b2, b2.el.indexOf(ak) + 1).map(function (t) { return t.wert; }).join('') || 0 : 0; });
+      sv2.forEach(function (v) { var l = LW.hoErzeugt.literale(b2)[v.lit]; if (l) anz[v.id] = +l.wert.slice(v.von, v.bis) || 0; });
+      ord = Object.keys(anz).sort(function (x, y) { return anz[x] - anz[y]; });
+    }
+    return R.fussnotenNummern(b2, ord);
   };
   /* Nummerierung: Liste bearbeiten (Format, Start), neu beginnen, benannte Listen (data-lw-liste + Stilblock je Name) */
   R.LISTENFORMAT = { '1': 'decimal', a: 'lower-alpha', A: 'upper-alpha', i: 'lower-roman', I: 'upper-roman' };
@@ -1824,25 +2072,41 @@
     return { q: q, i0: 0, o0: 0, i1: alle.length - 1, o1: alle[alle.length - 1].wert.length, anzahl: alle.length, texte: alle.map(function (t) { return t.wert; }) };
   }
   /* Text: Markierung, sonst Wort an der Schreibmarke, sonst der ganze Text des gewählten Elements */
+  /* nacht-ls107b: Text vom Skript, der an mehreren Stellen steht: der Dialog «Welche Stelle ändern?» (35d) fragt, danach läuft der Befehl an der gewählten Stelle (oder an allen). Nie raten. */
+  function erzMitWahl(a, m, opt) {
+    var ze = R.erzAuswahl(a, m, opt);
+    if (ze && ze.mehrfach && O().stellenWahl) {
+      return O().stellenWahl({ stellen: ze.mehrfach.stellen }).then(function (w) {
+        if (!w) return { fehler: 'erz', satz: 'Abgebrochen. Es wurde nichts geändert.' };
+        var wahl = Object.assign({}, opt && opt.wahl), o2 = Object.assign({}, opt); wahl[ze.mehrfach.nr] = w.alle ? 'alle' : w.i; o2.wahl = wahl;
+        return erzMitWahl(a, m, o2);
+      });
+    }
+    return Promise.resolve(ze);
+  }
   function texte(erzOk) {   // erzOk (nacht-artb): der Befehl kann Text vom Skript (Zeichenkette mit HTML) formatieren; dann kommt { a, m, erz }
     return O().holeAuswahl().then(function (m) {
       var a = O().analyse();
       if (m && m.q && m.grund === 'kopie') return { fehler: 'kopie' };
       if (m && m.q && m.i0 != null && !m.grund) {
         var f = R.pruefeAuswahl(a, m);
-        if (f) { var ze = erzOk && f.fehler === 'skript' ? R.erzAuswahl(a, m) : null; return ze || f; }
+        if (f && erzOk && erzOk.stil && f.fehler === 'skript' && m.ganz && !m.stelle) return { a: a, stil: m.ganz };   // nacht-skriptfett: Markierung füllt den ganzen Text eines Elements vom Skript: Stilregel, Skript bleibt
+        if (f) { return (erzOk && f.fehler === 'skript' ? erzMitWahl(a, m) : Promise.resolve(null)).then(function (ze) { return ze || f; }); }
         if (m.stelle) { var w = R.wort(a, m); if (!w.fehler) { merkeWahl(a, w); return { a: a, m: w }; } }   // merkeWahl: nacht-par-f
         else { merkeWahl(a, m); return { a: a, m: m }; }
       }
       var wq = O().wahl() && O().wahl().q, g = wq && ganzesElement(a, wq);
+      if (erzOk && erzOk.stil && O().wahl() && O().wahl().sel) return { a: a, stil: { sel: O().wahl().sel, tag: O().wahl().selTag } };   // nacht-skriptfett: gewählt ist ein Element, das das Skript erzeugt hat
       return g ? { a: a, m: g } : { fehler: wq ? 'skript' : 'keine' };
     });
   }
-  function stelle() {   // Schreibmarke/Markierung für Einsetzen
+  function stelle(erzOk) {   // Schreibmarke/Markierung für Einsetzen; erzOk (nacht-ls107b): auch Text vom Skript, dann { a, erz }
     return O().holeAuswahl().then(function (m) {
       var a = O().analyse();
       if (!m || !m.q || m.i0 == null || m.grund) return { fehler: 'keine' };
-      var f = R.pruefeAuswahl(a, m); if (!f) merkeWahl(a, m); return f || { a: a, m: m };   // merkeWahl: nacht-par-f
+      var f = R.pruefeAuswahl(a, m); if (!f) merkeWahl(a, m);
+      if (f && erzOk && f.fehler === 'skript') return erzMitWahl(a, m, { punkt: true }).then(function (ze) { if (ze && ze.erz) return { a: a, erz: ze.erz }; return ze || f; });
+      return f || { a: a, m: m };   // merkeWahl: nacht-par-f
     });
   }
   function bloecke(tags) {
@@ -1855,7 +2119,8 @@
          wäre die Wahl nur der nächste gestempelte Vorfahre (z. B. main). Den nicht umbauen, sondern ehrlich ablehnen.
          Gilt nur, wenn die Wahl genau dieser Vorfahre ist, nicht ein anderes, selbst gewähltes Element. */
       var pf = m && m.q && m.i0 != null && !m.grund ? R.pruefeAuswahl(a, m) : null;   // «skript»: Textknoten der Seite passen nicht zur Quelle
-      if (m && m.q && ((pf && pf.fehler === 'skript') || m.grund === 'leer') && (!w || w.q === m.q)) return { fehler: 'skript' };
+      if (m && m.q && ((pf && pf.fehler === 'skript') || m.grund === 'leer') && (!w || w.q === m.q)) return m.blk ? { a: a, stilBlk: m.blk } : { fehler: 'skript' };   // nacht-ls107b: das Absatz-Element des Skript-Textes (Stilregel)
+      if (w && w.sel && (w.blk || w.sel)) return { a: a, stilBlk: w.blk || { sel: w.sel, tag: w.selTag } };   // nacht-ls107b: gewählt ist ein Element, das das Skript erzeugt hat
       if (w && w.q) return { a: a, qs: [(tags && R.vonTag(a, w.q, tags)) || w.q] };
       return { fehler: 'keine' };
     });
@@ -1875,8 +2140,8 @@
   function zielGrund() { return hatZiel() ? true : TEXTE.keine; }
   function wahlGrund() { return hatWahl() ? true : TEXTE.wahl; }
   /* Ablauf: Ziel holen -> rein -> schreiben */
-  function mitText(titel, fn, opt, erzFn) { return texte(!!erzFn).then(function (z) { return z.fehler ? schreibe(titel, z) : z.erz ? schreibe(titel, erzFn(z.a, z.erz), opt) : schreibe(titel, fn(z.a, z.m), opt); }); }   // nacht-artb: erzFn für Text vom Skript
-  function mitBloecken(titel, fn, tags) { return bloecke(tags).then(function (z) { return z.fehler ? schreibe(titel, z) : schreibe(titel, fn(z.a, z.qs, z.m), { ansicht: 'struktur' }); }); }
+  function mitText(titel, fn, opt, erzFn, stilFn) { return texte(erzFn ? { stil: !!stilFn } : false).then(function (z) { return z.fehler ? schreibe(titel, z) : z.stil ? schreibe(titel, stilFn(z.a, z.stil), opt) : z.erz ? schreibe(titel, erzFn(z.a, z.erz), opt) : schreibe(titel, fn(z.a, z.m), opt); }); }   // nacht-skriptfett: stilFn = ganzes Element vom Skript über eine Stilregel   // nacht-artb: erzFn für Text vom Skript
+  function mitBloecken(titel, fn, tags, stilFn) { return bloecke(tags).then(function (z) { return z.fehler ? schreibe(titel, z) : z.stilBlk ? schreibe(titel, stilFn ? stilFn(z.a, z.stilBlk) : R.stilErzVirtuell(z.a, z.stilBlk, fn, titel), { ansicht: 'struktur' }) : schreibe(titel, fn(z.a, z.qs, z.m), { ansicht: 'struktur' }); }); }   // nacht-ls107b: stilBlk = Element, das das Skript erzeugt hat (Stilregel, Skript bleibt)
   function mitObjekten(titel, fn, opt) { return objekte().then(function (z) { return z.fehler ? schreibe(titel, z) : schreibe(titel, fn(z.a, z.qs), opt); }); }
   function einsetzen(titel, html, wo) {   // neues HTML nach dem gewählten Element (oder nach dem Block der Schreibmarke)
     var a = O().analyse(), w = O().wahl(), q = w && w.q;
@@ -1909,7 +2174,7 @@
   }
   function zeichenMenu(anker) {
     var Z = ['–', '—', '«', '»', '‹', '›', '„', '“', '…', '•', '·', '→', '←', '↑', '↓', '✓', '✗', '§', '©', '°', '±', '×', '÷', '≈', '≠', '≤', '≥', '€', ' ', '­'];
-    menuBei(anker, Z.map(function (c) { return { text: c === ' ' ? 'Geschütztes Leerzeichen' : c === '­' ? 'Bedingter Trennstrich' : c, aktion: function () { stelle().then(function (z) { return z.fehler ? schreibe('Sonderzeichen', z) : schreibe('Sonderzeichen', R.setzeZeichen(z.a, z.m, c), { ansicht: 'struktur' }); }); } }; }), 'Sonderzeichen');
+    menuBei(anker, Z.map(function (c) { return { text: c === ' ' ? 'Geschütztes Leerzeichen' : c === '­' ? 'Bedingter Trennstrich' : c, aktion: function () { stelle(true).then(function (z) { return z.fehler ? schreibe('Sonderzeichen', z) : z.erz ? schreibe('Sonderzeichen', R.setzeZeichenErz(z.a, z.erz, c), { ansicht: 'struktur' }) : schreibe('Sonderzeichen', R.setzeZeichen(z.a, z.m, c), { ansicht: 'struktur' }); }); } }; }), 'Sonderzeichen');
   }
 
   /* ---------- Befehle ---------- */
@@ -1921,7 +2186,7 @@
   [['text.fett', 'fett', 'Fett'], ['text.kursiv', 'kursiv', 'Kursiv'], ['text.unterstrichen', 'unterstrichen', 'Unterstrichen'], ['text.durchgestrichen', 'durchgestrichen', 'Durchgestrichen'], ['text.tief', 'tief', 'Tiefgestellt'], ['text.hoch', 'hoch', 'Hochgestellt']].forEach(function (x) {
     def(x[0], zielGrund, function () {
       var wahl = x[1] === 'fett' ? B.vorschlag.fettTag : x[1] === 'kursiv' ? B.vorschlag.kursivTag : 'mehrheit';
-      return mitText(x[2], function (a, m) { return R.formatiere(a, m, x[1], wahl); }, { ansicht: 'struktur' }, function (a, plan) { return R.formatiereErz(a, plan, x[1], wahl, x[2]); });   // nacht-artb: Text vom Skript
+      return mitText(x[2], function (a, m) { return R.formatiere(a, m, x[1], wahl); }, { ansicht: 'struktur' }, function (a, plan) { return R.formatiereErz(a, plan, x[1], wahl, x[2]); }, function (a, st) { return R.stilErz(a, st, x[1], x[2]); });   // nacht-artb: Text vom Skript; nacht-skriptfett: ganzes Element vom Skript
     }, { gedrueckt: function () { return formatSel(x[1]); } });
   });
   def('text.marker', zielGrund, function (arg) {
@@ -1937,7 +2202,7 @@
   def('text.groesse', zielGrund, function (arg) { var v = arg && typeof arg === 'object' ? arg.wert : arg; return mitText('Schriftgrösse', function (a, m) { return R.stilText(a, m, 'font-size', v ? (+v) + 'pt' : null); }); });
   BEF['vorlage.schrift'] = BEF['text.schrift']; BEF['vorlage.groesse'] = BEF['text.groesse'];
   def('text.grossklein', zielGrund, function (arg) { var art = arg === 'wechsel' ? 'umkehren' : arg || 'gross'; return mitText('Gross-/Kleinschreibung', function (a, m) { return R.grossKlein(a, m, art); }, { ansicht: 'struktur' }); });
-  def('text.format-weg', zielGrund, function () { return mitText('Formatierung löschen', function (a, m) { return R.formatWeg(a, m); }); });
+  def('text.format-weg', zielGrund, function () { return mitText('Formatierung löschen', function (a, m) { return R.formatWeg(a, m); }, undefined, function (a, plan) { return R.formatWegErz(a, plan); }, function (a, st) { return R.stilErzWeg(a, st); }); });   // nacht-ls107b: Text vom Skript
   def('fuellung.setzen', zielGrund, function (arg) { if (arg === undefined) return false; return mitBloecken('Füllfarbe', function (a, qs) { return R.stile(a, qs, { 'background-color': arg }); }); },
     { oeffne: function (anker) { farbMenu(anker, 'Füllfarbe (Absatz oder Element)', function (f) { B.fuehre('fuellung.setzen', f); }, 'Keine Füllung'); } });
   def('format.uebertragen', zielGrund, function () {
@@ -1971,8 +2236,8 @@
     var w = arg || 'unten', s = '1px solid currentColor';
     return mitBloecken('Rahmen', function (a, qs) { return R.stile(a, qs, w === 'kein' ? { border: null, 'border-top': null, 'border-bottom': null } : w === 'oben' ? { 'border-top': s } : w === 'beide' ? { 'border-top': s, 'border-bottom': s } : w === 'aussen' ? { border: s } : { 'border-bottom': s }); });
   }, { menu: function () { return [['unten', 'Rahmen unten'], ['oben', 'Rahmen oben'], ['beide', 'Oben und unten'], ['aussen', 'Rahmen aussen'], ['kein', 'Kein Rahmen']].map(function (x) { return { text: x[1], aktion: function () { B.fuehre('absatz.rahmen-unten', x[0]); } }; }); } });
-  def('liste.punkt', zielGrund, function () { return mitBloecken('Aufzählung', function (a, qs) { return R.liste(a, qs, 'ul'); }); });
-  def('liste.nummer', zielGrund, function () { return mitBloecken('Nummerierung', function (a, qs) { return R.liste(a, qs, 'ol'); }); });
+  def('liste.punkt', zielGrund, function () { return mitBloecken('Aufzählung', function (a, qs) { return R.liste(a, qs, 'ul'); }, undefined, function (a, st) { return R.listeErz(a, st, 'ul'); }); });
+  def('liste.nummer', zielGrund, function () { return mitBloecken('Nummerierung', function (a, qs) { return R.liste(a, qs, 'ol'); }, undefined, function (a, st) { return R.listeErz(a, st, 'ol'); }); });
   def('liste.einruecken', zielGrund, function () { return mitBloecken('Einzug vergrössern', function (a, qs) { return R.einzug(a, qs, 1); }); });
   def('liste.ausruecken', zielGrund, function () { return mitBloecken('Einzug verkleinern', function (a, qs) { return R.einzug(a, qs, -1); }); });
   def('absatz.seitenumbruch', zielGrund, function () { return mitBloecken('Seitenumbruch davor', function (a, qs) { return R.stilUm(a, qs.slice(0, 1), 'break-before', 'page'); }); });
@@ -1989,10 +2254,19 @@
     toast('Diese Formatvorlage gibt es in der Datei nicht.'); return false;
   });
   def('zeichenvorlage.setzen', zielGrund, function (id) {
-    if (id === 'keine') return mitText('Zeichenvorlage', function (a, m) { return R.formatWeg(a, m); });
+    if (id === 'keine') return mitText('Zeichenvorlage', function (a, m) { return R.formatWeg(a, m); }, undefined, function (a, plan) {   // nacht-ls107b: Text vom Skript: <span class="…"> um genau diesen Text fällt weg, dazu die Hüllen von «Format löschen»
+      var ein = plan.eintraege, html = ein.filter(function (x) { return x.k.html || (x.e && x.e.html); });
+      if (!html.length) return a.src;
+      var vs = FORMAT_WEG.map(function (t) { return ['<' + t + '>', '</' + t + '>']; });
+      klassen().forEach(function (c) { vs.push(['<span class="' + c.id.replace(/^klasse:/, '') + '">', '</span>']); });
+      return LW.hoErzeugt.huelleErz(a, html.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), '', '', { nurWeg: true, varianten: vs });
+    });
     var k = String(id || '').replace(/^klasse:/, '');
     if (!/^[\w-]+$/.test(k)) return false;
-    return mitText('Zeichenvorlage', function (a, m) { return Q().umschliesse(a, m.q, m.i0, m.o0, m.i1, m.o1, 'span', { immer: true, attrs: { 'class': k } }); });
+    return mitText('Zeichenvorlage', function (a, m) { return Q().umschliesse(a, m.q, m.i0, m.o0, m.i1, m.o1, 'span', { immer: true, attrs: { 'class': k } }); }, undefined, function (a, plan) {   // nacht-ls107b: Text vom Skript: <span class="k"> um den markierten Text in der Zeichenkette des Skripts
+      var o = '<span class="' + k + '">';
+      return R.huelleErz(a, plan, 'Zeichenvorlage', o, '</span>', { varianten: [[o, '</span>']] });
+    });
   }, { menu: function () { return klassen().map(function (k) { return { text: k.name, aktion: function () { B.fuehre('zeichenvorlage.setzen', k.id); } }; }).concat(['trenner', { text: 'Keine (Format löschen)', aktion: function () { B.fuehre('zeichenvorlage.setzen', 'keine'); } }]); } });
   function klassen() {
     var a = O() && O().analyse(), C = LW.hoCss; if (!a || !C) return [];
@@ -2086,17 +2360,27 @@
   BEF['verzeichnis.zeigen'] = { aktiv: zielGrund, tun: function () { return B.fuehre('verzeichnis.einfuegen', 'inhalt'); } };
   /* Links und Verweise */
   function linkDialog(titel, nurIntern) {
-    return texte().then(function (z) {
+    return texte({ stil: false }).then(function (z) {   // nacht-ls107b: Text vom Skript mit HTML-Hülle <a href>
       if (z.fehler) return schreibe(titel, z);
-      var alt = R.linkVon(z.a, z.m) || '', ziele = R.ziele(z.a).slice(0, 40);
+      var ziele = R.ziele(z.a).slice(0, 40);
+      var alt = z.m && !z.erz ? R.linkVon(z.a, z.m) || '' : '';
+      function setze(href) {
+        if (z.erz) {
+          if (!R.urlGut(href)) return schreibe(titel, fehl('link'));
+          var of = '<a href="' + String(href).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') + '">';
+          return schreibe(titel, R.huelleErz(z.a, z.erz, titel === 'Verweis' ? 'Der Verweis' : 'Der Link', of, '</a>', { varianten: [[of, '</a>']], namen: ['a'] }));
+        }
+        return schreibe(titel, R.link(z.a, z.m, href));
+      }
       if (nurIntern) {
         if (!ziele.length) { toast('Die Datei hat keine Sprungziele (Elemente mit id).'); return false; }
-        return new Promise(function (ok) { menuBei(document.activeElement, ziele.map(function (x) { return { text: '#' + x.id + (x.text ? ' · ' + x.text : ''), aktion: function () { ok(schreibe(titel, R.link(z.a, z.m, '#' + x.id))); } }; }), 'Sprungziel wählen'); });
+        return new Promise(function (ok) { menuBei(document.activeElement, ziele.map(function (x) { return { text: '#' + x.id + (x.text ? ' · ' + x.text : ''), aktion: function () { ok(setze('#' + x.id)); } }; }), 'Sprungziel wählen'); });
       }
-      return ui.eingabe(titel, 'Adresse (https://… oder #ziel)', alt || 'https://', 'Verknüpfen').then(function (v) { return v ? schreibe(titel, R.link(z.a, z.m, v.trim())) : false; });
+      return ui.eingabe(titel, 'Adresse (https://… oder #ziel)', alt || 'https://', 'Verknüpfen').then(function (v) { return v ? setze(v.trim()) : false; });
     });
   }
-  def('link.einfuegen', zielGrund, function () { return linkDialog('Link', false); }, { menu: function () { return [{ text: 'Link …', aktion: function () { linkDialog('Link', false); } }, { text: 'Verweis auf Sprungziel …', aktion: function () { linkDialog('Verweis', true); } }, 'trenner', { text: 'Link entfernen', aktion: function () { mitText('Link entfernen', R.linkWeg); } }]; } });
+  def('link.einfuegen', zielGrund, function () { return linkDialog('Link', false); }, { menu: function () { return [{ text: 'Link …', aktion: function () { linkDialog('Link', false); } }, { text: 'Verweis auf Sprungziel …', aktion: function () { linkDialog('Verweis', true); } }, 'trenner', { text: 'Link entfernen', aktion: function () { B.fuehre('link.entfernen'); } }]; } });
+  def('link.entfernen', zielGrund, function () { return mitText('Link entfernen', R.linkWeg, undefined, function (a, plan) { return R.linkWegErz(a, plan); }); });   // nacht-ls107b
   def('verweis.einfuegen', zielGrund, function () { return linkDialog('Verweis', true); });
   BEF['sprungknopf.einfuegen'] = BEF['verweis.einfuegen'];
   /* Kommentare (Vorschlag: data-lw-kommentar; anders: HTML-Kommentar) */
@@ -2186,7 +2470,7 @@
   def('lp.baustein.einfuegen', function () { return K() && K().htmlDialog ? zielGrund() : 'Einfügen (35k) fehlt.'; }, function () { K().htmlDialog('nach'); return true; });
   [['plus', 1], ['minus', -1]].forEach(function (x) { def('text.groesse-' + x[0], zielGrund, function () { var g = B.sel && B.sel.groesse ? +B.sel.groesse : 11; return BEF['text.groesse'].tun(Math.max(6, Math.round(g + x[1]))); }); });
   def('sprache.trennen', zielGrund, function () { return BEF['sprache.silbentrennung'].tun(); });
-  def('sprache.pruefsprache', zielGrund, function () { return ui.eingabe('Sprache', 'Sprachcode (z. B. de-CH, fr, en)', 'de-CH', 'Setzen').then(function (v) { if (!v) return false; if (!/^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$/.test(v.trim())) { toast('Bitte einen Sprachcode wie de-CH angeben.'); return false; } return mitBloecken('Sprache', function (a, qs) { return R.attrs(a, qs, 'lang', v.trim()); }); }); });
+  def('sprache.pruefsprache', zielGrund, function () { return ui.eingabe('Sprache', 'Sprachcode (z. B. de-CH, fr, en)', 'de-CH', 'Setzen').then(function (v) { if (!v) return false; if (!/^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$/.test(v.trim())) { toast('Bitte einen Sprachcode wie de-CH angeben.'); return false; } var lg = v.trim(); return texte({}).then(function (z) { if (z && z.erz) { var o = '<span lang="' + lg + '">'; return schreibe('Sprache', R.huelleErz(z.a, z.erz, 'Sprache', o, '</span>', { varianten: [[o, '</span>']] })); } return mitBloecken('Sprache', function (a, qs) { return R.attrs(a, qs, 'lang', lg); }); }); }); });   // nacht-ls107b: Text vom Skript: <span lang> um den Text in der Zeichenkette
   def('vorlage.abweichungen-loeschen', zielGrund, function () { return mitBloecken('Direkte Formatierung am Absatz löschen', function (a, qs) { return R.attrs(a, qs, 'style', null); }); });
   def('objekt.alles-waehlen', function () { return hatWahl() ? true : TEXTE.wahl; }, function () { var a = O().analyse(); B.mehr = R.geschwister(a, O().wahl().q); toast(B.mehr.length + ' Elemente auf dieser Ebene gewählt (für Gruppieren, Löschen, Ausrichten …).'); auf(); return true; });
 
@@ -2823,7 +3107,10 @@
   /* Fussnoten */
   function fnBei() { var a = O().analyse(), w = O().wahl(); if (!w || !w.q) return null; for (var n = kn(a, w.q); n && n.tagName; n = n.parentNode) { var id = at(n, 'data-lw-fnref'); if (id == null) id = at(n, 'data-lw-fn'); if (id != null) return id; } return null; }
   def('fussnote.einfuegen', function () { return true; }, function () {
-    return stelle().then(function (z) {
+    return stelle(true).then(function (z) {
+      if (z.erz) return (O().fnOrdnung ? O().fnOrdnung() : Promise.resolve(null)).then(function (ord) {   // nacht-ls107b: Position der Schreibmarke unter den Verweisen der Ansicht (vor dem Dialog gemessen)
+        return ui.eingabe('Fussnote einfügen', 'Text der Fussnote (der Verweis kommt in den Text des Skripts, die Notiz in den Fussnotenkasten der Datei)', '', 'Einfügen').then(function (v) { return v && v.trim() ? schreibe('Fussnote einfügen', R.fussnoteErz(z.a, z.erz, v, ord), { umbruch: true }) : false; });
+      });   // nacht-ls107b
       if (z.fehler) return schreibe('Fussnote', z);
       return ui.eingabe('Fussnote einfügen', 'Text der Fussnote', '', 'Einfügen').then(function (v) { return v && v.trim() ? schreibe('Fussnote einfügen', R.fussnoteEin(O().analyse(), z.m, v), { umbruch: true }) : false; });
     });
@@ -3619,6 +3906,18 @@
   TEXTE.fuellung = 'Füllzeichen gibt es hier nur bei linken und rechten Tabs (bei zentriert und dezimal liefen sie unter den Text).';
   function tabZahl(v) { return Number(String(v == null ? '' : v).trim().replace(',', '.')); }
   def('tabs.setzen', zielGrund, function (arg) {
+    return tabQ(true).then(function (zt) { return zt.erzTab ? stelle(true).then(function (zs) { return tabErzDialog(zt, zs, arg); }) : tabsSetzenNormal(arg); });
+  });
+  function tabErzDialog(zt, zs, arg) {   // nacht-ls107b: Tabstopp im Text vom Skript
+    if (zs.fehler || !zs.erz) return schreibe('Tabstopp', zs.fehler ? zs : { fehler: 'erz', satz: 'Tabstopp: Die Schreibmarke in den Text setzen, an dem der Tab stehen soll.' });
+    var go = function (t) { return schreibe('Tabstopp setzen', R.tabErz(zs.a, zs.erz, zt.stilBlk, t), { ansicht: 'struktur' }); };
+    if (arg && typeof arg === 'object' && arg.pos) return go(arg);
+    return B.formular('Tabstopp an der Schreibmarke', [{ name: 'pos', label: 'Stelle in cm vom linken Rand des Absatzes', wert: '8' }, { name: 'art', label: 'Ausrichtung', art: 'wahl', optionen: TAB_ART_W, wert: 'l' }, { name: 'fuell', label: 'Füllzeichen', art: 'wahl', optionen: TAB_FUELL_W, wert: '' }], 'Setzen').then(function (r) {
+      if (!r) return false; var p = tabZahl(r.pos); if (!(p > 0 && p < 100)) { toast('Bitte eine Stelle in cm angeben (z. B. 8 oder 12,5).'); return false; }
+      return go({ pos: Math.round(p * 100) / 100, art: r.art, fuell: r.fuell });
+    });
+  }
+  function tabsSetzenNormal(arg) {
     return stelle().then(function (z) {
       if (z.fehler) return schreibe('Tabstopp', z);
       var o = R.tabStelleIm(z.a, z.m); if (R.istFehler(o)) return schreibe('Tabstopp', o);
@@ -3632,9 +3931,10 @@
         return go({ pos: Math.round(p * 100) / 100, art: r.art, fuell: r.fuell });
       });
     });
-  });
-  function tabQ() { return bloecke(['p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'td', 'th', 'div', 'dt', 'dd']).then(function (z) {
-    if (z.fehler) return z; var mit = R.mitTab(z.a), qs = z.qs.map(function (q) { return R.tabAbsatz(z.a, q) || q; }).filter(function (q) { return mit.indexOf(q) >= 0; });
+  }
+  function tabQ(erzOk) { return bloecke(['p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'td', 'th', 'div', 'dt', 'dd']).then(function (z) {
+    if (z.fehler) return z; if (z.stilBlk && erzOk) return { erzTab: true, a: z.a, stilBlk: z.stilBlk }; if (z.stilBlk) return { fehler: 'erz', satz: 'Tabstopps gehen hier nicht: Dieser Text wird vom Skript der Datei erzeugt, und ein Tabstopp wirkt nur mit Tabulatorzeichen im Text, die das Skript hier nicht setzt.' };   // nacht-ls107b
+    var mit = R.mitTab(z.a), qs = z.qs.map(function (q) { return R.tabAbsatz(z.a, q) || q; }).filter(function (q) { return mit.indexOf(q) >= 0; });
     if (!qs.length && z.m) { var o = R.tabStelleIm(z.a, z.m); if (!R.istFehler(o) && mit.indexOf(o.q) >= 0) qs = [o.q]; }
     return { a: z.a, qs: qs, m: z.m }; }); }
   def('tabs.loeschen', zielGrund, function () { return tabQ().then(function (z) { if (z.fehler) return schreibe('Tabstopps löschen', z); return z.qs.length ? schreibe('Tabstopps im Absatz löschen', R.tabWeg(z.a, z.qs)) : (toast('Hier ist kein Tabstopp.'), false); }); });
@@ -3650,7 +3950,7 @@
       return schreibe('Tabstopps bearbeiten', R.tabsAendern(O().analyse(), q, tabs, weg), { ansicht: 'struktur' });
     });
   };
-  def('tabs.dialog', zielGrund, function () { return tabQ().then(function (z) { if (z.fehler) return schreibe('Tabstopps', z); if (z.qs.length) return B.tabsBearbeiten(z.qs[0]); return B.fuehre('tabs.setzen'); }); });
+  def('tabs.dialog', zielGrund, function () { return tabQ(true).then(function (z) { if (z.erzTab) return stelle(true).then(function (zs) { return tabErzDialog(z, zs); }); if (z.fehler) return schreibe('Tabstopps', z); if (z.qs.length) return B.tabsBearbeiten(z.qs[0]); return B.fuehre('tabs.setzen'); }); });
   def('tabs.verschieben', zielGrund, function (arg) {
     return tabQ().then(function (z) {
       if (z.fehler) return schreibe('Tabstopp verschieben', z);

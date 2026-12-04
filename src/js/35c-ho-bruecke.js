@@ -244,17 +244,47 @@
     /* A5-3: aufgehaltene oder durchgelassene, aber nie angekommene Tasten nie still verwerfen. Bei «abgelehnt» meldet das Werkzeug schon (35d), dort nicht. */
     function tastenWeg(w, alle) { var n = w ? (alle ? w.tasten.length : 0) + w.weg : 0; if (n) sende({ art: 'tastenweg', q: w.q, anzahl: n }); }
     function zeichenTaste(e) { return !e.metaKey && !(e.ctrlKey && !e.altKey); }   // A5-2: Option (Mac) und AltGr (Windows: Ctrl+Alt) sind Zeichen, ⌘/Ctrl-Kürzel nicht
-    function info(n, von) {
+    /* nacht-skriptfett: Ein Element, das das Skript der Datei erzeugt hat (ohne Stempel), lässt sich über einen Selektor ansprechen: Kette von Tag-Namen mit Stelle unter gleichen Geschwistern,
+       von der nächsten Id (oder body) bis zum Element. Gilt nur, wenn er genau dieses eine Element trifft; sonst null. */
+    function cssEsc(x) { try { return W.CSS && W.CSS.escape ? W.CSS.escape(x) : String(x).replace(/[^a-zA-Z0-9_-]/g, '\\$&'); } catch (e) { return String(x); } }
+    function selektorVon(el) {
+      if (!el || el.nodeType !== 1 || el === D.documentElement) return null;
+      var segs = [], p = el;
+      try {
+        for (; p && p.nodeType === 1 && p !== D.documentElement; p = p.parentNode) {
+          if (p.id && /^[^\s]+$/.test(p.id) && qsa('#' + cssEsc(p.id)).length === 1) { segs.unshift('#' + cssEsc(p.id)); break; }
+          var tag = p.localName, k = 0, gleich = 0;
+          if (!tag) return null;
+          if (tag === 'body' || tag === 'head') { segs.unshift(tag); break; }
+          for (var sb = p.parentNode ? p.parentNode.firstElementChild : null; sb; sb = sb.nextElementSibling) if (sb.localName === tag) { gleich++; if (sb === p) k = gleich; }
+          segs.unshift(tag + (gleich > 1 ? ':nth-of-type(' + k + ')' : ''));
+        }
+        var sel = segs.join(' > '), tr = qsa(sel);
+        return tr.length === 1 && tr[0] === el && sel.length <= 600 ? sel : null;
+      } catch (e) { return null; }
+    }
+    /* nacht-ls107b: Absatz-Element (Anzeige nicht inline) eines Skript-Elements: für Befehle wie Liste, Seitenumbruch, Einzug (Stilregel im Werkzeug) */
+    function blockSelektor(el, grenze) {
+      try {
+        for (var p = el; p && p.nodeType === 1 && p !== grenze && !qVon(p); p = p.parentNode) {
+          var d = W.getComputedStyle(p).display;
+          if (d && d.indexOf('inline') !== 0 && d !== 'contents') { var sb = selektorVon(p); return sb ? { sel: sb, tag: name(p) } : null; }
+        }
+      } catch (e) { /* ohne blk */ }
+      return null;
+    }
+    function info(n, von, ziel) {
       var q = qVon(n), r = n.getBoundingClientRect(), kette = [];
       for (var p = n; p && p.nodeType === 1; p = p.parentNode) { var x = qVon(p); if (x) kette.unshift(x); }
       var m = { art: 'wahl', q: q, tag: name(n), kette: kette, text: String(n.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120), anzahl: alle(q).length,
         rechteck: { x: r.left + W.pageXOffset, y: r.top + W.pageYOffset, b: r.width, h: r.height } };
       if (von) m.von = true;
+      if (ziel && ziel !== n && ziel.nodeType === 1 && !qVon(ziel) && n.contains(ziel)) { var sl0 = selektorVon(ziel); if (sl0) { m.sel = sl0; m.selTag = name(ziel); } var bk0 = blockSelektor(ziel, n); if (bk0) m.blk = bk0; }   // nacht-skriptfett: das angeklickte Element hat das Skript erzeugt; nacht-ls107b: blk = sein Absatz-Element
       return m;
     }
-    function waehle(n, von) {
+    function waehle(n, von, ziel) {
       gewaehlt = n; zeigeMarke(n);
-      sende(n ? info(n, von) : von ? { art: 'wahl', q: 0, kette: [], von: true } : { art: 'wahl', q: 0, kette: [] });   // von ohne Gegenstück (style, script, head): 35d behält die Wahl aus der Quelle
+      sende(n ? info(n, von, ziel) : von ? { art: 'wahl', q: 0, kette: [], von: true } : { art: 'wahl', q: 0, kette: [] });   // von ohne Gegenstück (style, script, head): 35d behält die Wahl aus der Quelle
     }
     function rolleZu(ziel) {
       try { ziel = decodeURIComponent(ziel); } catch (e) { /* roh */ }
@@ -289,7 +319,11 @@
       var qu = quellwerte(quellen), t = null, r;
       if (w && w.wort && w.wort.startContainer && w.wort.startContainer.nodeType === 3) t = w.wort.startContainer;
       else if (punkt && D.caretRangeFromPoint && (r = D.caretRangeFromPoint(punkt.x, punkt.y)) && r.startContainer.nodeType === 3) t = r.startContainer;
+      else if (punkt) t = textAmPunkt();   // nacht-ls107b
       if (!t && !w && !punkt) { var tl = texte(n, []); for (var ki = 0; ki < tl.length; ki++) if (herkunft.get(tl[ki]) && geprueft(tl[ki], qu)) { t = tl[ki]; break; } }   // nacht-par-i: «Text bearbeiten» vom Werkzeug aus (kein Doppelklick): erster geprüfter Textknoten
+      /* nacht-ls107b: Bei user-select:none (Überschriften in <summary>, Knöpfe) springt die Wortauswahl des Doppelklicks in einen anderen Text der Seite. Liegt das Wort nicht am Punkt,
+         gilt der Textknoten unter dem Punkt, und die falsche Wortauswahl wird verworfen (gemessen zf-ls105: h2#t2 bis h2#t5 nahmen den Text einer anderen Stelle). */
+      if (punkt && t && D.elementFromPoint) { var ep = D.elementFromPoint(punkt.x, punkt.y), t2; if (ep && ep.nodeType === 1 && !ep.contains(t) && !(t.parentNode && t.parentNode.contains && t.parentNode.contains(ep)) && (t2 = textAmPunkt()) && t2 !== t) { t = t2; if (w) w.wort = null; } }   // der Text unter dem Zeiger, nicht ein anderer Text der Seite
       if (!t || !n.contains(t) || !geprueft(t, qu)) return null;
       if (!getroffen(w && w.wort && w.wort.startContainer === t ? w.wort : null, t)) return null;   // nacht-artb (m11 C): das Wort unter dem Mauszeiger muss in diesem Knoten liegen
       return hostFuer(t, n, qu);
@@ -391,9 +425,23 @@
          w  nur Leerraum.
        «erwartet» nennt dem Werkzeug die neuen Wortlaute; es lädt die Ansicht aus der Quelle neu und fragt mit «dumpe», ob sie dort stehen (sonst Rückgängig). */
     var erzL = new WeakMap(), erzK = new WeakSet(), litw = Object.create(null);
+    /* nacht-ls107b: Knöpfe und Links mit user-select:none geben keine Wortauswahl, und caretRangeFromPoint liefert dort das Element statt des Textknotens:
+       dann der Textknoten unter dem Punkt (sein Rechteck trifft), sonst der einzige Text des Elements unter dem Punkt */
+    function textAmPunkt() {
+      if (!punkt || !D.elementFromPoint) return null;
+      try {
+        var el = D.elementFromPoint(punkt.x, punkt.y); if (!el || el.nodeType !== 1) return null;
+        var tl = texte(el, []).filter(function (x) { return /\S/.test(x.data); }), k, rr, rs, i;
+        for (k = 0; k < tl.length; k++) { rr = D.createRange(); rr.selectNodeContents(tl[k]); rs = rr.getClientRects(); for (i = 0; i < rs.length; i++) if (punkt.x >= rs[i].left - 3 && punkt.x <= rs[i].right + 3 && punkt.y >= rs[i].top - 3 && punkt.y <= rs[i].bottom + 3) return tl[k]; }
+        return tl.length === 1 ? tl[0] : null;
+      } catch (e) { return null; }
+    }
+    function auswahlAmPunkt(r, x, y) {
+      try { var l = r.getClientRects(); if (!l.length) return true; for (var i = 0; i < l.length; i++) if (x >= l[i].left - 3 && x <= l[i].right + 3 && y >= l[i].top - 3 && y <= l[i].bottom + 3) return true; return false; } catch (e) { return true; }
+    }
     function klickKnoten(w) {
       var r = w && w.wort && w.wort.startContainer && w.wort.startContainer.nodeType === 3 ? w.wort : (punkt && D.caretRangeFromPoint ? D.caretRangeFromPoint(punkt.x, punkt.y) : null);
-      return r && r.startContainer.nodeType === 3 ? r.startContainer : null;
+      return r && r.startContainer.nodeType === 3 ? r.startContainer : textAmPunkt();
     }
     function ohneHerkunft(el) { return texte(el, []).filter(function (x) { return !herkunft.get(x) && !erzL.get(x); }); }
     /* nacht-artb: Texte um den Knoten in der Reihenfolge der Seite (bis 12 davor und danach, ohne Leerraum): das Werkzeug sucht die Stelle, in deren Umgebung in der Datei dieselben Texte stehen */
@@ -422,7 +470,7 @@
       if (!l.length || l.length > 40) return;
       wm.erz = l.map(function (x) { return x.data.slice(0, 20000); });
       wm.ek = l.indexOf(t);
-      wm.eltern = elternVon(t); var z = linkZiel(t); if (z) wm.ziel = z;   // nacht-artb
+      wm.eltern = elternVon(t); wm.elternN = l.map(function (x) { return elternVon(x); }); var z = linkZiel(t); if (z) wm.ziel = z;   // nacht-artb; nacht-ls107b: elternN = Elternelement je Knoten
       var alleT = texte(D, []).filter(function (x) { return /\S/.test(x.data); });   // nacht-artb: Text davor und danach in der Reihenfolge der Seite (für die Zuordnung bei mehrfachem Wortlaut)
       wm.nachbarn = l.map(function (x) { return nachbarVon(alleT, x); });
       wm.umfeld = umfeldVon(alleT, t);   // nacht-artb
@@ -440,6 +488,12 @@
             var wm = {}; erzFelder(wm, n, null, tk);
             if (Array.isArray(wm.erz)) return wm;
           }
+        }
+        /* nacht-ls107b: HTML-Attribut title, das das Skript gesetzt hat (Element ohne Stempel): der Wert ist der Tooltip; Zuordnung wie beim SVG-Tooltip über die Zeichenketten des Skripts */
+        for (var e2 = t && t.nodeType === 1 ? t : t && t.parentNode; e2 && e2.nodeType === 1 && n && n.contains(e2); e2 = e2.parentNode) {
+          if (imSvg({ parentNode: e2 }) || qVon(e2)) continue;
+          var tv = e2.getAttribute('title');
+          if (tv && /\S/.test(tv) && tv.length < 2000) { var ei = { tag: name(e2), cls: String(e2.getAttribute('class') || '').slice(0, 300) }; return { erz: [tv], ek: 0, eltern: ei, elternN: [ei], nachbarn: [{ vor: null, nach: null }], umfeld: [], svg: true, attr: true }; }
         }
       } catch (x) { /* ohne Tooltip */ }
       return null;
@@ -670,6 +724,7 @@
         n.focus();
         var sel = W.getSelection(), wort = w && w.wort && n.contains(w.wort.startContainer) && n.contains(w.wort.endContainer) ? w.wort : null;
         var r = wort || (punkt && D.caretRangeFromPoint ? D.caretRangeFromPoint(punkt.x, punkt.y) : null);
+        if (!wort && punkt && (!r || r.startContainer.nodeType !== 3)) { var tp = textAmPunkt(); if (tp && n.contains(tp)) { r = D.createRange(); r.setStart(tp, 0); r.collapse(true); } }   // nacht-ls107b: Knopf/Link ohne Wortauswahl
         if (m.anfang === true) { var t0 = texte(n, [])[0]; r = D.createRange(); if (t0) r.setStart(t0, 0); else r.selectNodeContents(n); r.collapse(true); }   // nacht-par-f: nach Enter am Anfang des neuen Absatzes
         if (!r || !n.contains(r.startContainer)) { r = D.createRange(); r.selectNodeContents(n); r.collapse(false); }
         sel.removeAllRanges(); sel.addRange(r);
@@ -700,15 +755,16 @@
       if (!e.isTrusted) { if (e === nachgereicht) e.preventDefault(); return; }   // nachgereichter Klick: das Skript der Datei sieht ihn, der Browser folgt dem Link nicht
       if (hk.klick && hk.klick(e)) return;   // nacht-par-b: Klick nach einer Geste (Griff, Gummiband) gehört der Geste
       var t = e.target; if (t && t.nodeType !== 1) t = t.parentNode;
-      var a = t && t.closest ? t.closest('a[href]') : null, drin = bearb && t && bearb.n.contains(t);
-      if (a) {
+      try { if (t && t.closest && t.closest('summary')) e.preventDefault(); } catch (es) { /* ohne */ }   // nacht-ls107b: ein Klick auf eine Überschrift in <summary> klappt das Kapitel nicht auf/zu (der Doppelklick verschob sonst den Text unter dem Zeiger: zf-ls105 h2#t2 bis t5)
+      var a = t && t.closest ? t.closest('a[href]') : null, bt = !a && t && t.closest ? t.closest('button') : null, drin = bearb && t && bearb.n.contains(t);   // nacht-ls107b: bt = Knopf: gleiche Verzögerung wie beim Link, sonst verschiebt seine Aktion den Text unter dem Zeiger vor dem Bearbeiten (zf-ls105 «Alle aufklappen»)
+      if (a || bt) {
         e.preventDefault();
         if (!drin) {
           e.stopImmediatePropagation(); linkStopp();
           if (e.detail <= 1) {
             var ziel = e.target, x0 = e.clientX, y0 = e.clientY;
             linkZeit = setTimeout(function () {
-              linkZeit = 0; linkAus(a);
+              linkZeit = 0; if (a) linkAus(a);
               var ev; try { ev = new MouseEvent('click', { bubbles: true, cancelable: true, composed: true, view: W, detail: 1, clientX: x0, clientY: y0, button: 0 }); } catch (e5) { ev = null; }
               if (ev && ziel && ziel.isConnected) { nachgereicht = ev; try { ziel.dispatchEvent(ev); } catch (e6) { /* Fehler der Datei */ } nachgereicht = null; }
             }, LINK_WARTEN);
@@ -719,7 +775,7 @@
       if (drin) return;   // Klick im bearbeiteten Element: Cursor setzen
       if (e.shiftKey && !bearb) { var nd = gestempelt(t); if (nd) { dazuMarke(nd); var md = info(nd); md.dazu = true; sende(md); } return; }   // nacht-band: Shift-Klick wählt dazu
       if (bearb) beende('klick');
-      dazuWeg(); waehle(gestempelt(t));
+      dazuWeg(); waehle(gestempelt(t), false, t);   // nacht-skriptfett: t = das angeklickte Element
     }, true);
     /* nacht-band: freies Verschieben. Nur wenn das Werkzeug es einschaltet (ziehmodus) und nur das gewählte Element; während des Ziehens
        verschiebt die Ansicht das Element nur sichtbar (translate), beim Loslassen kommt «gezogen {q, dx, dy}», die Quelle ändert das Werkzeug */
@@ -760,7 +816,7 @@
       if (!n) return;
       gewaehlt = n; punkt = { x: e.clientX, y: e.clientY };
       var wort = null;
-      try { var sl = W.getSelection(); if (sl.rangeCount && !sl.isCollapsed) { var r0 = sl.getRangeAt(0); if (n.contains(r0.startContainer) && n.contains(r0.endContainer)) wort = r0.cloneRange(); } } catch (x) { /* ohne Wort */ }
+      try { var sl = W.getSelection(); if (sl.rangeCount && !sl.isCollapsed) { var r0 = sl.getRangeAt(0); if (n.contains(r0.startContainer) && n.contains(r0.endContainer) && auswahlAmPunkt(r0, e.clientX, e.clientY)) wort = r0.cloneRange(); } } catch (x) { /* ohne Wort */ }   // nacht-ls107b: nur eine Auswahl unter dem Mauszeiger (bei Knöpfen mit user-select:none blieb die alte Auswahl eines anderen Textes stehen)
       tastenWeg(warteEnde(), true);
       var svgK = svgKnoten(e.target); if (svgK && herkunft.get(svgK)) svgK = null;   // nacht-artb: Text in einer SVG-Grafik, den das Skript erzeugt hat
       if (!svgK) warte = { q: qVon(n), wort: wort, tasten: [], zu: false, weg: 0, zeit: setTimeout(function () { var w = warte; warte = null; tastenWeg(w, true); }, 3000) };   // lehnt das Werkzeug ab, kommt kein Start: nach 3 s nichts mehr aufhalten
@@ -1136,6 +1192,16 @@
       var res = { art: 'auswahl', q: q, i0: i0, o0: o0, i1: i1, o1: o1, anzahl: tk.length, texte: tk.slice(i0, i1 + 1).map(function (x) { return x.data; }), ausrichtung: aus,
         schrift: schrift.slice(0, 60), groesse: groesse, formate: formate, herk: hh.herk, hoff: hh.hoff, erz: hh.erz, umfeld: hh.umfeld };   // nacht-artb: Herkunft/Skript-Text der Auswahl
       if (svg) res.svg = true;   // nacht-svg: 35p-s-svgtext schreibt dann <tspan style> statt <b>/<span>
+      if (hh.erz) {   // nacht-skriptfett: füllt die Markierung den ganzen Text eines Elements, das das Skript erzeugt hat, kennt das Werkzeug dessen Selektor (ganzes Element über eine Stilregel)
+        try {
+          var ce = tk[i0].parentNode; while (ce && ce.nodeType === 1 && !ce.contains(tk[i1])) ce = ce.parentNode;   // kleinstes Element um den ersten und letzten markierten Text (ein Dreifachklick reicht in den nächsten Absatz, commonAncestor wäre zu gross)
+          var bk1 = blockSelektor(tk[i0].parentNode, n); if (bk1) res.blk = bk1;   // nacht-ls107b: Absatz-Element der Markierung
+          if (ce && ce.nodeType === 1 && !qVon(ce) && n.contains(ce)) {
+            var tE = texte(ce, []).filter(function (x) { return /\S/.test(x.data); });
+            if (tE.length && tE.every(function (x) { return r.comparePoint(x, 0) !== -1 && r.comparePoint(x, x.data.length) !== 1; })) { var sg0 = selektorVon(ce); if (sg0) res.ganz = { sel: sg0, tag: name(ce) }; }
+          }
+        } catch (eg) { /* ohne ganz */ }
+      }
       return res;
     }
     function meldeAuswahl(antwort) {
@@ -1247,8 +1313,13 @@
       else if (m.art === 'messe') messe();
       else if (m.art === 'wende') wende(m);
       else if (m.art === 'regeln') regeln(m);
-      else if (m.art === 'dumpe') sende({ art: 'dump', da: (Array.isArray(m.texte) ? m.texte : []).map(function (t) { return texte(D, []).some(function (x) { return x.data.indexOf(t) >= 0 && !herkunft.get(x); }); }) });   // Art b: steht der Text nach dem Neuladen wirklich in der Ansicht?
+      else if (m.art === 'dumpe') sende({ art: 'dump', da: (Array.isArray(m.texte) ? m.texte : []).map(function (t) { return texte(D, []).some(function (x) { return x.data.indexOf(t) >= 0 && !herkunft.get(x); }) || [].slice.call(qsa('[title]')).some(function (e) { return String(e.getAttribute('title')).indexOf(t) >= 0; }); }) });   // nacht-ls107b: auch title-Attribut   // Art b: steht der Text nach dem Neuladen wirklich in der Ansicht?
       else if (m.art === 'inventar') inventar();   // nacht-artb
+      else if (m.art === 'fnordnung') {   // nacht-ls107b: Fussnoten-Verweise in der Reihenfolge der Ansicht (feste und vom Skript erzeugte) und wie viele davor stehen, wo die Schreibmarke ist (-1: unbekannt)
+        var fr = [].slice.call(qsa('[data-lw-fnref]')), fs0 = D.getSelection ? D.getSelection() : null, fa = fs0 && fs0.rangeCount ? fs0.getRangeAt(0).startContainer : null, fv = -1;
+        if (fa) { fv = 0; fr.forEach(function (r) { var cp = r.compareDocumentPosition(fa); if ((cp & 4) && !(cp & 16)) fv++; }); }
+        sende({ art: 'fnOrdnungListe', ids: fr.map(function (r) { return String(r.getAttribute('data-lw-fnref')); }).slice(0, 2000), vor: fv });
+      }
       else if (m.art === 'frageauswahl') { if (bearb) flush(); meldeAuswahl(true); }   // nacht-band
       else if (m.art === 'textwahl') textwahl(m);   // nacht-par-f
       else if (m.art === 'ziehmodus') ziehAn = !!m.an;   // nacht-band: freies Verschieben ein/aus
@@ -1314,6 +1385,7 @@
   /* ---------- Prüfen jeder Botschaft (K3) ---------- */
   var LAGEN = { static: 1, relative: 1, absolute: 1, fixed: 1, sticky: 1 };
   function eigen(t, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(t, k); }   // A6/A7: nur eigene Schlüssel (kein constructor, toString, __proto__)
+  var SEL_OK = /^[A-Za-z0-9_\-#>:()\\ .\u00a0-\uffff]+$/;   // nacht-skriptfett: Selektor aus Namen, #id, >, :nth-of-type(n), Escapes; keine Klammern { } und kein Anführungszeichen (kein Einschleusen von CSS)
   var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1, erz: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1, b: 1, i: 1, u: 1, k: 1, f6: 1, kz: 1 };   // b, i, u, k, f6: nacht-band; kz: nacht-par-i; erz: nacht-artb
   var MAX_TEXT = 200000, MAX_KNOTEN = 20000, MAX_SUMME = 2000000;
   function ganz(x, lo, hi) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi; }
@@ -1324,6 +1396,7 @@
   function erzAus(m, w0) {
         if (w0 && Array.isArray(m.erz) && m.erz.length <= 40 && m.erz.every(function (t) { return typeof t === 'string'; }) && ganz(m.ek, -1, 40)) { w0.erz = m.erz.slice(); w0.ek = m.ek; }   // Art b
         if (w0 && w0.erz && m.eltern && typeof m.eltern === 'object' && TAG.test(String(m.eltern.tag || ''))) w0.eltern = { tag: String(m.eltern.tag), cls: kurz(m.eltern.cls, 300) };   // nacht-artb
+        if (w0 && w0.erz && Array.isArray(m.elternN) && m.elternN.length === w0.erz.length && m.elternN.every(function (x) { return x && typeof x === 'object' && TAG.test(String(x.tag || '')); })) w0.elternN = m.elternN.map(function (x) { return { tag: String(x.tag), cls: kurz(x.cls, 300) }; });   // nacht-ls107b
         if (w0 && w0.erz && Array.isArray(m.nachbarn) && m.nachbarn.length === w0.erz.length && m.nachbarn.every(function (x) { return x && typeof x === 'object' && (x.vor == null || typeof x.vor === 'string') && (x.nach == null || typeof x.nach === 'string'); })) w0.nachbarn = m.nachbarn.map(function (x) { return { vor: x.vor == null ? null : kurz(x.vor, 300), nach: x.nach == null ? null : kurz(x.nach, 300) }; });   // nacht-artb
         if (w0 && w0.erz && Array.isArray(m.umfeld) && m.umfeld.length <= 30 && m.umfeld.every(function (x) { return typeof x === 'string'; })) w0.umfeld = m.umfeld.map(function (x) { return kurz(x, 200); });   // nacht-artb
         if (w0 && w0.erz && wahr(m.svg)) w0.svg = true;   // nacht-artb: SVG-Text
@@ -1345,6 +1418,8 @@
           rechteck: { x: zahl(r.x) ? r.x : 0, y: zahl(r.y) ? r.y : 0, b: zahl(r.b) ? r.b : 0, h: zahl(r.h) ? r.h : 0 } };
         if (wahr(m.von)) o.von = true;
         if (wahr(m.dazu)) o.dazu = true;   // nacht-band: Shift-Klick
+        if (typeof m.sel === 'string' && SEL_OK.test(m.sel) && m.sel.length <= 600 && TAG.test(String(m.selTag || ''))) { o.sel = m.sel; o.selTag = String(m.selTag); }   // nacht-skriptfett
+        if (m.blk && typeof m.blk === 'object' && typeof m.blk.sel === 'string' && SEL_OK.test(m.blk.sel) && m.blk.sel.length <= 600 && TAG.test(String(m.blk.tag || ''))) o.blk = { sel: m.blk.sel, tag: String(m.blk.tag) };   // nacht-ls107b
         return o;
       }
       case 'gezogen': return zahl(m.dx) && zahl(m.dy) && Math.abs(m.dx) <= 20000 && Math.abs(m.dy) <= 20000 ? mitQ({ art: 'gezogen', dx: Math.round(m.dx), dy: Math.round(m.dy) }) : null;   // nacht-band
@@ -1391,6 +1466,7 @@
       }
       case 'abgelehnt': { var ab = eigen(GRUENDE, m.grund) ? mitQ({ art: 'abgelehnt', grund: m.grund }) : null; if (ab && m.grund === 'erz') ab.satz = kurz(m.satz, 400); return ab; }
       case 'fertig': { var fe = mitQ({ art: 'fertig', grund: kurz(m.grund, 20) }); if (fe && wahr(m.neuladen)) fe.neuladen = true; return fe; }   // nacht-artb: neuladen
+      case 'fnOrdnungListe': return Array.isArray(m.ids) && m.ids.length <= 2000 && ganz(m.vor, -1, 1e5) ? { art: 'fnOrdnungListe', ids: m.ids.map(function (x) { return kurz(x, 20); }), vor: m.vor } : null;   // nacht-ls107b
       case 'inventarListe': {   // nacht-artb: Bestand der Stellen mit Text vom Skript
         if (!Array.isArray(m.waisen) || !Array.isArray(m.erz) || m.waisen.length > 5000 || m.erz.length > 5000) return null;
         var el0 = function (x) { x = x || {}; return { tag: TAG.test(String(x.tag || '')) ? String(x.tag) : 'x', cls: kurz(x.cls, 300) }; };
@@ -1456,6 +1532,8 @@
             au.umfeld = Array.isArray(m.umfeld) && m.umfeld.length <= 30 && m.umfeld.every(function (x) { return typeof x === 'string'; }) ? m.umfeld.map(function (x) { return kurz(x, 200); }) : [];
           }
         }
+        if (m.ganz && typeof m.ganz === 'object' && typeof m.ganz.sel === 'string' && SEL_OK.test(m.ganz.sel) && m.ganz.sel.length <= 600 && TAG.test(String(m.ganz.tag || ''))) au.ganz = { sel: m.ganz.sel, tag: String(m.ganz.tag) };   // nacht-skriptfett
+        if (m.blk && typeof m.blk === 'object' && typeof m.blk.sel === 'string' && SEL_OK.test(m.blk.sel) && m.blk.sel.length <= 600 && TAG.test(String(m.blk.tag || ''))) au.blk = { sel: m.blk.sel, tag: String(m.blk.tag) };   // nacht-ls107b
         return au;
       }
       case 'anzeige': return typeof B.pruefeAnzeige === 'function' ? B.pruefeAnzeige(m, n) : null;   // nacht-band-g (35p-g)

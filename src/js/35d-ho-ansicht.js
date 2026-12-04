@@ -514,6 +514,19 @@
      Zeichenkette liegen). Danach prüft erzeugtPruefen wie bei jedem Art-b-Text, ob die Ansicht den neuen Text zeigt (sonst Rückgängig). */
   function zeileVon(a, lit) { var l = LW.hoErzeugt.literale(a)[lit]; return l ? a.src.slice(0, l.s).split('\n').length : 0; }
   /* nacht-timer: Eingabe im Dialog. kl = Zuordnung (art l, segs); Änderungen müssen ganz in einem Stück liegen (Zeichenkette im Skript oder Zahl in den Daten, dann mit Format fmt). */
+  function zeilenListe(a, liste) { var z = []; liste.forEach(function (x) { var n = zeileVon(a, x.lit); if (n && z.indexOf(n) < 0) z.push(n); }); return z.length ? (z.length === 1 ? 'Zeile ' : 'Zeilen ') + z.join(', ') : ''; }
+  /* nacht-ls107b: gleicher Wortlaut an mehreren Stellen: nie raten. Der Dialog nennt jede Fundstelle mit ihrer Zeile und lässt wählen: «nur diese» oder «alle» (wie «Ersetzen» in Word).
+     -> Promise von null (abgebrochen), { i } (nur diese) oder { alle: true } */
+  function stellenWahl(kl, T) {
+    return new Promise(function (ok) {
+      var entschieden = false, st = kl.stellen || [], el = ui.el, zeig = st.slice(0, 8);
+      var liste = el('ul', { class: 'lw-liste' }, zeig.map(function (x, i) { return el('li', { text: 'Zeile ' + x.zeile + (x.vermutet ? ' (vermutet: passt zum Umfeld der Stelle in der Ansicht)' : '') + (x.auszug ? ': ' + x.auszug : '') }); }));
+      var knoepfe = [{ text: 'Abbrechen', art: 'ghost' }];
+      zeig.forEach(function (x, i) { knoepfe.push({ text: 'Nur Zeile ' + x.zeile, art: 'ghost', aktion: function () { entschieden = true; ok({ i: i }); } }); });
+      knoepfe.push({ text: 'Alle ' + st.length + ' Stellen', art: 'haupt', aktion: function () { entschieden = true; ok({ alle: true }); } });
+      ui.dialog({ titel: 'Welche Stelle ändern?', breite: 520, inhalt: el('div', { class: 'lw-feldgruppe' }, [el('p', { text: 'Dieser Text steht an ' + st.length + ' Stellen der Datei. Das Werkzeug kann nicht sagen, welche gemeint ist, und rät nicht.' }), liste, el('p', { class: 'lw-text-leise', text: 'Wähle «Nur Zeile …» für eine Stelle oder «Alle Stellen» für alle (wie «Ersetzen» in Word). Rückgängig macht es wieder.' })]), knoepfe: knoepfe, beimSchliessen: function () { if (!entschieden) ok(null); } });
+    });
+  }
   function erzDialog(q, T, kl, o) {
     var E = LW.hoErzeugt, sS = S, a0 = S.a, fm = null;
     kl.segs.forEach(function (sg) { if (sg.fmt && E.fmt[sg.fmt]) fm = E.fmt[sg.fmt]; });
@@ -529,28 +542,54 @@
       var d0 = vv, d1 = T.length - h, ins = v.slice(vv, v.length - h);
       var c = kl.segs.filter(function (sg) { return sg.s <= d0 && d1 <= sg.e; });
       if (c.length > 1) { var cd = c.filter(function (sg) { return sg.daten; }); if (cd.length === 1) c = cd; }   // an der Grenze zwischen festem Stück und Wert aus den Daten gehört die Änderung dem Wert
-      if (c.length !== 1) { ui.toast(kl.vorlage ? 'Dieser Text ist aus mehreren Teilen zusammengesetzt. Ändere einen Teil nach dem anderen; Teile, die das Skript berechnet (z. B. eine Nummer), lassen sich hier nicht ändern.' : 'Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern.', 'hinweis'); return; }
-      var sg = c[0], lv = sg.wert, neuW, h1 = E.hinweisLit(a0, sg.lit), z1 = sg.vorlage ? zeileVon(a0, sg.lit) : 0;
+      var fertig = function (sg, gruppe) {   // nacht-ls107b: gruppe = die Stücke aller gewählten Fundstellen («alle»), sonst nur sg
+      var lv = sg.wert, neuW, h1 = E.hinweisLit(a0, sg.lit), z1 = sg.vorlage ? zeileVon(a0, sg.lit) : 0;
       if (sg.fmt) {
         var rd = E.lesen(sg.fmt, v.slice(sg.s, sg.e + (v.length - T.length)));
         if (rd.fehler) { ui.toast(rd.fehler, 'hinweis'); return; }
         neuW = rd.token;
         if (neuW === lv) { ui.toast('Der Wert in den Daten bleibt gleich.', 'hinweis'); return; }
       } else { var oo = sg.off + (d0 - sg.s); neuW = lv.slice(0, oo) + ins + lv.slice(oo + (d1 - d0)); }
-      var rs = literaleAnwenden(S.a, [{ lit: sg.lit, vorher: lv, nachher: neuW }]);
+      var liste = [], gesehen = Object.create(null);
+      (gruppe || [sg]).forEach(function (g) {
+        if (gesehen[g.lit]) return; gesehen[g.lit] = 1;
+        var nw = neuW;
+        if (!sg.fmt && g !== sg) { var o2 = g.off + (d0 - g.s); nw = g.wert.slice(0, o2) + ins + g.wert.slice(o2 + (d1 - d0)); }
+        liste.push({ lit: g.lit, vorher: g.wert, nachher: nw });
+      });
+      var rs = literaleAnwenden(S.a, liste);
       if (typeof rs !== 'string') { ui.toast(rs && rs.fehler === 'skript' ? 'Dieser Text kommt vom Skript der Datei. Die Änderung wird nicht gespeichert.' : rs && rs.fehler === 'erz' && rs.satz ? rs.satz : O.fehlerText(rs), 'hinweis'); return; }
       if (rs === S.src) return;
       var hint = h1 || (z1 ? 'Dieses Stück steht in der Vorlage im Skript (Zeile ' + z1 + '); nur diese Vorlage ändert sich.' : '');
+      if (liste.length > 1) hint = 'Geändert an ' + liste.length + ' Stellen' + (zeilenListe(a0, liste) ? ' (' + zeilenListe(a0, liste) + ')' : '') + '. ' + hint;
       O.aendere(o.undo || 'Text ändern', rs, { ansicht: { was: 'text', q: q } });
       if (sg.fmt) { ui.toast('Geändert. ' + (hint || 'Der Wert steht in den Daten der Datei.'), 'hinweis'); return; }
       var pr = { texte: [v], q: q, eintrag: S.anhang, hinweis: hint };
       setTimeout(function () { erzeugtPruefen(pr); }, 0);
+      };
+      if (kl.alle && c.length === 1) { fertig(c[0], kl.alle.map(function (ss) { return ss.filter(function (x) { return x.s <= d0 && d1 <= x.e; })[0]; }).filter(Boolean)); return; }
+      if (c.length === 0 && Array.isArray(kl.unklar)) {   // nacht-ls107b: der Teil kommt aus gleichen Werten in den Daten: wählen lassen, nie raten
+        var un = kl.unklar.filter(function (u) { return u.s <= d0 && d1 <= u.e; })[0];
+        if (un) { stellenWahl(un, T).then(function (w) { if (!w || S !== sS) return; fertig(w.alle ? un.stellen[0].segs[0] : un.stellen[w.i].segs[0], w.alle ? un.stellen.map(function (st) { return st.segs[0]; }) : null); }); return; }
+      }
+      if (c.length !== 1) { ui.toast(kl.vorlage ? 'Dieser Text ist aus mehreren Teilen zusammengesetzt. Ändere einen Teil nach dem anderen; Teile, die das Skript berechnet (z. B. eine Nummer), lassen sich hier nicht ändern.' : 'Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern.', 'hinweis'); return; }
+      fertig(c[0], null);
+    });
+  }
+  O.stellenWahl = stellenWahl;   // nacht-ls107b: auch für die Befehle des Bands (Sonderzeichen, Zeichenvorlage, Sprache, Format …)
+  function mehrfachWaehlen(q, T, kl, o) {
+    var sS = S;
+    stellenWahl(kl, T).then(function (w) {
+      if (!w || S !== sS) return;
+      var st = kl.stellen, wahl = w.alle ? st : [st[w.i]], dlg = st.some(function (x) { return x.dialog; });
+      erzDialog(q, T, { art: 'l', segs: wahl[0].segs, alle: w.alle ? st.map(function (x) { return x.segs; }) : null, html: false, dialog: dlg, daten: dlg }, o);
     });
   }
   O.svgBearbeite = function (m) {
     var E = LW.hoErzeugt, T = Array.isArray(m.erz) ? m.erz[m.ek] : null;
     if (!S || !E || typeof T !== 'string') return;
     var kl = E.klassifiziere(S.a, [T], { eltern: m.eltern, ziel: m.ziel, nachbarn: m.nachbarn && m.nachbarn[m.ek] ? [m.nachbarn[m.ek]] : undefined, umfeld: m.umfeld })[0];
+    if (kl.art === 'x' && kl.grund === 'mehrfach' && kl.stellen && kl.stellen.length > 1) { mehrfachWaehlen(m.q, T, kl, m.tip ? { titel: 'Tooltip bearbeiten', label: 'Tooltip (erscheint, wenn man mit der Maus über der Grafik verweilt)', undo: 'Tooltip ändern' } : { titel: 'Text in der Grafik ändern', label: 'Text' }); return; }
     if (kl.art === 'x') { ui.toast(kl.satz, 'hinweis'); return; }
     if (kl.art !== 'l') { ui.toast(kl.art === 'k' ? 'Dieser Text in der Grafik ist eine Kopie von Text im Körper der Datei. Ändere ihn dort.' : 'Dieser Text in der Grafik lässt sich hier nicht ändern.', 'hinweis'); return; }
     erzDialog(m.q, T, kl, m.tip ? { titel: 'Tooltip bearbeiten', label: 'Tooltip (erscheint, wenn man mit der Maus über der Grafik verweilt)', undo: 'Tooltip ändern' } : { titel: 'Text in der Grafik ändern', label: 'Text' });
@@ -573,8 +612,8 @@
         if (m.q && !m.von && S.bearbeitet) S.bearbeitet = false;
         LW.melde('ho-wahl', S.wahl);
         break;
-      case 'wunsch': if (m.svg && Array.isArray(m.erz)) O.svgBearbeite(m); else O.bearbeite(m.q, m.gs, m.erz, m.ek, { eltern: m.eltern, ziel: m.ziel, nachbarn: m.nachbarn, umfeld: m.umfeld }); break;   // nacht-artb: umfeld, SVG-Text
-      case 'inventarListe': break;   // nacht-artb: Antwort auf O.artbInventar (erfuelle unten)
+      case 'wunsch': if (m.svg && Array.isArray(m.erz)) O.svgBearbeite(m); else O.bearbeite(m.q, m.gs, m.erz, m.ek, { eltern: m.eltern, elternN: m.elternN, ziel: m.ziel, nachbarn: m.nachbarn, umfeld: m.umfeld }); break;   // nacht-artb: umfeld, SVG-Text
+      case 'inventarListe': case 'fnOrdnungListe': break;   // nacht-artb: Antwort auf O.artbInventar (erfuelle unten)
       case 'bearbeitet': S.bearbeitet = true; S.anhang = null; S.bearbQ = m.q; break;
       case 'abgelehnt': S.bearbeitet = false; ui.toast(m.grund === 'erz' && m.satz ? m.satz : GRUND_TEXT[m.grund] || 'Das lässt sich hier nicht ändern.', 'hinweis'); break;
       case 'text': {
@@ -685,6 +724,13 @@
   };
   /* nacht-artb: Bestand der Stellen mit Text vom Skript der Datei in der offenen Ansicht. Waisen: Stücke eines entfernten Quellknotens (S1);
      erz: Text ohne Quelle, hier mit LW.hoErzeugt zugeordnet (k Kopie, l Zeichenkette im Skript, x nicht änderbar mit Grund). */
+  /* nacht-ls107b: Reihenfolge der Fussnoten-Verweise, wie die Ansicht sie zeigt (Position im Dokument wie in Word): { ids[], vor } oder null */
+  O.fnOrdnung = function () {
+    if (!S || !S.kanal) return Promise.resolve(null);
+    var w = erwarte('fnOrdnungListe', 4000);
+    S.kanal.sende({ art: 'fnordnung' });
+    return w;
+  };
   O.artbInventar = function () {
     if (!S || !S.kanal) return Promise.resolve(null);
     var w = erwarte('inventarListe', 15000);
@@ -707,6 +753,7 @@
     }
     var ev = erzeugtVorbereiten(m, erz, ek, hinweis);
     if (!ev) return;
+    if (ev !== true && ev.kl[ek] && ev.kl[ek].art === 'x' && ev.kl[ek].grund === 'mehrfach' && ev.kl[ek].stellen && ev.kl[ek].stellen.length > 1) { mehrfachWaehlen(q, erz[ek], ev.kl[ek], { titel: 'Text ändern' }); return; }   // nacht-ls107b: gleicher Wortlaut mehrfach: wählen lassen
     if (ev !== true && ev.kl[ek] && ev.kl[ek].art === 'l' && ev.kl[ek].dialog) { erzDialog(q, erz[ek], ev.kl[ek], { titel: 'Wert aus den Daten ändern' }); return; }   // nacht-timer: Zahl aus den Daten (Uhr): Eingabe statt Schreiben im Text (die Datei überschreibt die Anzeige laufend)
     O.sende(m);
   };
