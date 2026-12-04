@@ -363,6 +363,13 @@ pruefe('R4 Text in einer Liste: nur der Eintrag bekommt die Marke, der Laufparam
 
 pruefe('S1 Brücke: Doppelklick auf durchlässigen Text (pointer-events:none, «Planen» unter der Grafik) und ein Knoten ohne Zuordnung lehnt nicht das ganze Element ab, meldet sich erst bei einer Änderung', /function durchsichtig\(/.test(lesen('35c-ho-bruecke')) && /erzX\.set\(x,/.test(lesen('35c-ho-bruecke')) && /erzX\.has\(K\.knoten/.test(lesen('35c-ho-bruecke')) && !/filter\(function \(z\) \{ return z && z\.art === 'x'; \}\)\[0\]/.test(lesen('35c-ho-bruecke')));
 
+/* S1b: Reihenfolge in flushKarte (Vorsicht): die Prüfung auf Knoten ohne Zuordnung (erzX) mit return steht VOR der Schleife über «v» und vor dem Senden von «erztext».
+   Der gemischte Fall ist über hostFuer nicht erreichbar (x nie geprueft, gemessen in test-ho-ls107b-echt.js); dieser Test hält nur die Reihenfolge fest. */
+pruefe('S1b flushKarte: erzX-Prüfung mit return steht vor der aeV-Schleife und vor dem Senden von erztext', (function () {
+  var s = lesen('35c-ho-bruecke'), f = s.indexOf('function flushKarte('), ex = s.indexOf('erzX.has(', f), rt = s.indexOf('return; }', ex), sch = s.indexOf('for (var iv = 0; iv < aeV.length', f), se = s.indexOf("sende({ art: 'erztext'", f);
+  return f > 0 && ex > f && rt > ex && sch > rt && se > sch;
+})());
+
 /* ===== Teil E: Gegenprobe ===== */
 var LWa = umgebung(DATEIEN, true), Ra = LWa.hoBand.rein, Q2 = LWa.hoQuelle;
 var Ea = LWa.hoErzeugt, ca = Ea.klassifiziere(Q2.analysiere(SF), ['Sitzt'], { umfeld: ['Neu für mich', 'Unsicher'] })[0];

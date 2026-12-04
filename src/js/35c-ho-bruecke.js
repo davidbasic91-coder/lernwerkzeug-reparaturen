@@ -558,7 +558,7 @@
     }
     function flushKarte(ae) {
       var K = bearb.karte, aeK = [], aeL = [], aeV = [], erwartet = [], vorab = [];
-      var xm = ae.filter(function (x) { return erzX.has(K.knoten[x.i]); })[0];   // nacht-ls107b: ein Knoten ohne Zuordnung wurde geändert: sichtbare Meldung, nichts wird geschrieben (vor «v», damit kein erztext gesendet wird)
+      var xm = ae.filter(function (x) { return erzX.has(K.knoten[x.i]); })[0];   // nicht erreichbar über hostFuer (x nie geprueft); Vorsicht, Test S1b. nacht-ls107b: ein Knoten ohne Zuordnung wurde geändert: sichtbare Meldung, nichts wird geschrieben (vor «v», damit kein erztext gesendet wird)
       if (xm) { aufbau(erzX.get(K.knoten[xm.i]) + ' Die Änderung wurde nicht übernommen.'); return; }
       ae.forEach(function (x) { var en = erzL.get(K.knoten[x.i]); (en ? (en.v ? aeV : aeL) : aeK).push(x); });
       for (var iv = 0; iv < aeV.length; iv++) {   // mac-modell-skript: «v» meldet nur alt/neu und den Ort; die Quelle wählt das Werkzeug (Versuch mit Neuladen)
