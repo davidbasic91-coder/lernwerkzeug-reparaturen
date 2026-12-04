@@ -2778,10 +2778,11 @@
     });
   }
   [['text', 'text', 'feld', 'Textfeld'], ['luecke', 'luecke', 'luecke', 'Lücke'], ['linie', 'linie', 'linie', 'Schreiblinie'], ['zahl', 'zahl', 'zahl', 'Zahlfeld'], ['datum', 'datum', 'datum', 'Datumsfeld'],
-   ['ankreuz', 'ankreuz', 'kreuz', 'Ankreuzfeld'], ['check', 'ankreuz', 'kreuz', 'Kontrollkästchen'], ['kasten', 'ankreuz', 'kreuz', 'Kästchen'], ['radio', 'radio', 'option', 'Optionsfeld']].forEach(function (x) {
+   ['ankreuz', 'ankreuz', 'kreuz', 'Ankreuzfeld'], ['check', 'ankreuz', 'kreuz', 'Kontrollkästchen'], ['radio', 'radio', 'option', 'Optionsfeld']].forEach(function (x) {
     def('felder.einfuegen.' + x[0], zielGrund, function () { return feldAnStelle(x[3], x[1], x[2]); });
   });
   def('felder.einfuegen.mehrzeilig', zielGrund, function () { return einsetzen('Mehrzeiliges Feld', R.FELD.mehrzeilig(R.feldName(O().analyse(), 'text')), 'nach'); });
+  BEF['felder.einfuegen.kasten'] = BEF['felder.einfuegen.mehrzeilig'];   // F6 Welle 1: im Werkzeug ist «kasten» das mehrzeilige Schreibfeld (36-felder.js:276), nicht das Ankreuz-Kästchen
   def('felder.einfuegen', zielGrund, function () { menuBei(document.activeElement, [['text', 'Textfeld'], ['mehrzeilig', 'Mehrzeilig'], ['luecke', 'Lücke'], ['linie', 'Schreiblinie'], ['zahl', 'Zahl'], ['datum', 'Datum'], ['ankreuz', 'Ankreuzfeld'], ['radio', 'Optionsfeld']].map(function (x) { return { text: x[1], aktion: function () { B.fuehre('felder.einfuegen.' + x[0]); } }; }), 'Formularfeld'); return true; });
   /* ---------- Listen als Menü (Panels im Werkzeug): Notizen, Fassung, Schutz, Animation, Übergang, Verweise ---------- */
   function listeMenu(titel, name, leer) {
