@@ -74,7 +74,7 @@ module.exports = function (T) {
   s = R.liste(a, [qZ, qD], 'ul'); diff('C9 Liste aus zwei Absätzen', H, s); enthaelt('C9 Liste: Inhalt', s, '<ul><li>Zwei</li>\n<li>Drei</li></ul>');
   var la2 = Q.analysiere(s); s2 = R.liste(la2, [qVon(la2, 'li', 0)], 'ul'); gleich('C9 Liste aufheben = Original', s2, H);
   s2 = R.liste(la2, [qVon(la2, 'li', 0)], 'ol'); enthaelt('C9 Liste umbenennen', s2, '<ol><li>Zwei</li>\n<li>Drei</li></ol>');
-  gleich('C9 nicht folgend abgelehnt', R.liste(a, [qA, qZ], 'ul'), { fehler: 'folge' });
+  s = R.liste(a, [qA, qZ], 'ul'); diff('C9 nicht folgend: je Gruppe eine Liste (nacht/ablehnungen)', H, s); enthaelt('C9 nicht folgend: Inhalt', s, '<ul><li>Zwei</li></ul>'); enthaelt('C9 nicht folgend: erster', s, '<ul><li><p id="a">Ein <b>fettes</b> Wort</p></li></ul>');
   /* C10 Objekte */
   diff('C10 Löschen', H, R.loeschen(a, [qZ]), { alt: '<p>Zwei</p>', neu: '' });
   s = R.loeschen(a, [qZ, qD, qVon(a, 'b')]); diff('C10 Löschen mehrere', H, s); enthaelt('C10 mehrere: Inhalt', s, 'Ein  Wort</p>');

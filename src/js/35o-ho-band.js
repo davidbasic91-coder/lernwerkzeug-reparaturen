@@ -330,7 +330,7 @@
     return s.map(function (i) { return g[i]; });
   }
   R.folgen = folgen;
-  R.liste = function (a, qs, art) {
+  R.liste = function (a, qs, art, ohneTeile) {
     var lis = qs.map(function (q) { return vonTag(a, q, ['li']); });
     if (lis.every(Boolean)) {   // schon in einer Liste: gleiche Art = aufheben, andere Art = umbenennen
       var L = elternQ(a, lis[0]);
@@ -338,8 +338,8 @@
       if (knoten(a, L).tagName !== art) return Q().benenneUm(a, L, art);
       return R.listeAuf(a, L);
     }
-    if (lis.some(Boolean)) return fehl('gemischt');
-    var f = folgen(a, qs); if (!f) return fehl('folge');
+    if (lis.some(Boolean)) return ohneTeile ? fehl('gemischt') : R.listeTeile(a, qs, art);   // nacht/ablehnungen: teils Liste (früher 'gemischt') -> alles wird Liste dieser Art, wie Word
+    var f = folgen(a, qs); if (!f) return ohneTeile ? fehl('folge') : R.listeTeile(a, qs, art);   // nicht direkt folgend (früher 'folge') -> jede zusammenhängende Gruppe wird eine Liste
     var src = a.src, s0 = ort(knoten(a, f[0])).startOffset, e1 = ort(knoten(a, f[f.length - 1])).startOffset + Q().ausschnitt(a, f[f.length - 1]).length, teile = [];
     f.forEach(function (q, k) {
       var n = knoten(a, q), roh = Q().ausschnitt(a, q), L = ort(n);
@@ -350,6 +350,36 @@
     var neu = src.slice(0, s0) + '<' + art + '>' + teile.join('') + '</' + art + '>' + src.slice(e1);
     var erw = 1 + f.filter(function (q) { var n = knoten(a, q); return !(n.tagName === 'p' && !(n.attrs || []).length && ort(n).endTag); }).length;
     return Q().pruefeAufbau(a, neu, erw);
+  };
+  /* nacht/ablehnungen: Liste auf eine gemischte oder nicht zusammenhängende Auswahl. Gruppen: Listenpunkte je Liste (andere Art -> Liste umbenennen,
+     gleiche Art bleibt), übrige Blöcke je Folge von Geschwistern (-> neue Liste). Von hinten nach vorn, damit die Stellen davor gelten. */
+  R.listeTeile = function (a, qs, art) {
+    var gruppen = [], beiL = {}, rest = [];
+    qs.forEach(function (q) {
+      var li = vonTag(a, q, ['li']);
+      if (li) { var L = elternQ(a, li); if (!L || !/^(ul|ol)$/.test(knoten(a, L).tagName)) return; if (!beiL[L]) { beiL[L] = { art: 'liste', q: L }; gruppen.push(beiL[L]); } }
+      else rest.push(q);
+    });
+    rest.sort(function (x, y) { return ort(knoten(a, x)).startOffset - ort(knoten(a, y)).startOffset; });
+    var lauf = [];
+    rest.forEach(function (q) {
+      if (lauf.length && folgen(a, lauf.concat([q]))) lauf.push(q);
+      else { if (lauf.length) gruppen.push({ art: 'bloecke', qs: lauf }); lauf = [q]; }
+    });
+    if (lauf.length) gruppen.push({ art: 'bloecke', qs: lauf });
+    if (!gruppen.length) return fehl('art');
+    gruppen.forEach(function (g) { g.s = ort(knoten(a, g.q || g.qs[0])).startOffset; g.n = g.qs ? g.qs.map(function (q) { return ort(knoten(a, q)).startOffset; }) : null; });
+    gruppen.sort(function (x, y) { return y.s - x.s; });
+    var cur = a;
+    for (var i = 0; i < gruppen.length; i++) {
+      var g = gruppen[i], qBei = function (st) { for (var k = 0; k < cur.el.length; k++) if (ort(cur.el[k]) && ort(cur.el[k]).startOffset === st) return k + 1; return 0; };
+      var r;
+      if (g.art === 'liste') { var lq = qBei(g.s); if (!lq) return fehl('ort'); if (knoten(cur, lq).tagName === art) continue; r = Q().benenneUm(cur, lq, art); }
+      else { var bq = g.n.map(qBei); if (bq.some(function (x) { return !x; })) return fehl('ort'); r = R.liste(cur, bq, art, true); }
+      if (istFehler(r)) return r;
+      cur = Q().analysiere(typeof r === 'string' ? r : r.src);
+    }
+    return cur === a ? fehl('art') : cur.src;
   };
   /* ---------- nacht-par-f (P1): Auswahl über einen Schritt hinweg; Enter teilt den Absatz ---------- */
   /* Auswahl m (Regel der Brücke) -> Zeichen-Offsets im Text des ganzen Dokuments (Q.alleTexte) und der markierte Text; null = nicht abbildbar */

@@ -124,6 +124,14 @@ function tab(a, tdNr) { var q = qVon(a, 'td', tdNr); return R.tabelle(a, q); }
   gut('AB9 Klasse «gr:n» um «Wort»', alt, neu, null);
   pruefe('AB9 class-Attribut', /<span class="gr:n">Wort<\/span>/.test(koerper(typeof neu === 'string' ? neu : (neu && neu.src) || '')));
 })();
+/* AB10 Liste auf teils Liste, teils Absatz (früher 'gemischt') und auf nicht folgende Absätze (früher 'folge') */
+(function () {
+  var alt = doc('<ul><li>a</li></ul>\n<p>b</p>\n<p>c</p>\n<h2>x</h2>\n<p>d</p>'), a = Q.analysiere(alt);
+  var neu = R.liste(a, [qVon(a, 'li'), qVon(a, 'p', 0), qVon(a, 'p', 1), qVon(a, 'p', 2)], 'ol');
+  gut('AB10 gemischt -> alles Nummerierung', alt, neu, '<ol><li>a</li></ol>\n<ol><li>b</li>\n<li>c</li></ol>\n<h2>x</h2>\n<ol><li>d</li></ol>');
+  var neu2 = R.liste(a, [qVon(a, 'li'), qVon(a, 'p', 0)], 'ul');
+  gut('AB10 gemischt gleiche Art: Liste bleibt, Absatz wird Liste', alt, neu2, '<ul><li>a</li></ul>\n<ul><li>b</li></ul>\n<p>c</p>\n<h2>x</h2>\n<p>d</p>');
+})();
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 if (require.main === module) process.exit(fehler ? 1 : 0);
 module.exports = { fehler: fehler };
