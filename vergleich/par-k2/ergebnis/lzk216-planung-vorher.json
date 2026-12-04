@@ -1,0 +1,140 @@
+{
+ "datei": "lzk216-planung",
+ "modus": "vorher",
+ "chrome": "Chrome/158.0.8127.88",
+ "schritte": {
+  "kopie": {
+   "sha": "f747b28afce7e97c2565d7e907b22b8a1e9c50079cf6920911b6d65a1c4af2f8",
+   "gleichOriginal": true,
+   "platte": true
+  },
+  "oeffnen": {
+   "verbunden": true,
+   "rahmenBereit": true,
+   "doc": {
+    "id": "d_mx8rt9uw2peaa",
+    "zs": "utf-8",
+    "bom": false,
+    "bauart": "C",
+    "dateiname": "lzk216-planung.html"
+   },
+   "pickerAufrufe": 1,
+   "dialogKnoepfe": [
+    "Abbrechen",
+    "In Bausteine umwandeln",
+    "Original bearbeiten"
+   ],
+   "meldungen": [
+    "HTML-Datei wird gelesen …",
+    "HTML-Original geöffnet: lzk216-planung.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+   ],
+   "dateiShaGleichOriginal": true,
+   "plattenShaGleichOriginal": true,
+   "quelleGleichOriginal": true,
+   "quelleLaenge": 70420
+  },
+  "aendern": {
+   "gelungen": true,
+   "versuche": 1,
+   "altWort": "ZUSATZ",
+   "meldungenAbgelehnt": []
+  },
+  "speichern1": {
+   "meldung": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ],
+   "dauerMs": 1264,
+   "zeitueberschreitung": false,
+   "datei": {
+    "handleSha": "4492881a03f5d715fc0e59e8b4cf65a9d49370649cc3ed2b841fd235577ef43e",
+    "handleBytes": 70963,
+    "plattenSha": "4492881a03f5d715fc0e59e8b4cf65a9d49370649cc3ed2b841fd235577ef43e",
+    "plattenDatei": "<profil>/Default/File System/000/t/00/00000004",
+    "plattenTreffer": 1,
+    "gleich": true
+   },
+   "shaGleichOriginal": false,
+   "diff": {
+    "laengeAlt": 70962,
+    "laengeNeu": 70963,
+    "praefix": 12528,
+    "suffix": 58429,
+    "entfernt": "USATZ",
+    "eingefuegt": "Qprobe",
+    "exaktOriginalMitErsetztemWort": true,
+    "stelle": 12527,
+    "ersetzungenMoeglich": 1,
+    "nurEinKleinerBereich": true
+   },
+   "quelleGleichPlatte": true
+  },
+  "download1": {
+   "name": "lzk216-planung.html",
+   "bytes": 70963,
+   "sha": "4492881a03f5d715fc0e59e8b4cf65a9d49370649cc3ed2b841fd235577ef43e",
+   "gleichDatei": true,
+   "gleichHandle": true
+  },
+  "rueckgaengig": {
+   "klicks": 1,
+   "quelleGleichOriginal": true,
+   "ungespeichertVorSpeichern": true,
+   "meldung": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [],
+   "dateiSha": "f747b28afce7e97c2565d7e907b22b8a1e9c50079cf6920911b6d65a1c4af2f8",
+   "plattenSha": "f747b28afce7e97c2565d7e907b22b8a1e9c50079cf6920911b6d65a1c4af2f8",
+   "plattenDatei": "<profil>/Default/File System/000/t/00/00000007",
+   "gleichOriginal": true,
+   "handleGleichOriginal": true,
+   "download": {
+    "name": "lzk216-planung.html",
+    "sha": "f747b28afce7e97c2565d7e907b22b8a1e9c50079cf6920911b6d65a1c4af2f8",
+    "gleichOriginal": true,
+    "bytes": 70962
+   }
+  }
+ },
+ "meldungen": [
+  {
+   "schritt": "Speichern 1",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ]
+  }
+ ],
+ "fehler": [],
+ "konsole": [],
+ "versuche": [
+  {
+   "nr": 1,
+   "wort": "ZUSATZ",
+   "tag": "SPAN",
+   "seite": [
+    412,
+    486
+   ],
+   "ergebnis": "Bearbeiten gestartet",
+   "meldung": null,
+   "auswahl": "ZUSATZ",
+   "imRahmen": "ZQprobe",
+   "quelleEnthaeltWort": true,
+   "ungespeichert": true,
+   "altWortAuswahl": "ZUSATZ"
+  }
+ ],
+ "bytes": 70962,
+ "shaOrig": "f747b28afce7e97c2565d7e907b22b8a1e9c50079cf6920911b6d65a1c4af2f8",
+ "umgebung": "{\"sicher\":true,\"oben\":true,\"moeglich\":true,\"ua\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",\"url\":\"http://localhost:9311/neu/index.html\"}",
+ "konsolenfehler": 0,
+ "sitzungen": [
+  "iframe about:srcdoc"
+ ]
+}

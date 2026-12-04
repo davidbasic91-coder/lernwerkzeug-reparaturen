@@ -1,0 +1,140 @@
+{
+ "datei": "modell",
+ "modus": "vorher",
+ "chrome": "Chrome/158.0.8127.88",
+ "schritte": {
+  "kopie": {
+   "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+   "gleichOriginal": true,
+   "platte": true
+  },
+  "oeffnen": {
+   "verbunden": true,
+   "rahmenBereit": true,
+   "doc": {
+    "id": "d_mx8rvf852ph0l",
+    "zs": "utf-8",
+    "bom": false,
+    "bauart": "B",
+    "dateiname": "modell.html"
+   },
+   "pickerAufrufe": 1,
+   "dialogKnoepfe": [
+    "Abbrechen",
+    "In Bausteine umwandeln",
+    "Original bearbeiten"
+   ],
+   "meldungen": [
+    "HTML-Datei wird gelesen …",
+    "HTML-Original geöffnet: modell.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+   ],
+   "dateiShaGleichOriginal": true,
+   "plattenShaGleichOriginal": true,
+   "quelleGleichOriginal": true,
+   "quelleLaenge": 91300
+  },
+  "aendern": {
+   "gelungen": true,
+   "versuche": 1,
+   "altWort": "Leistungserwartungen",
+   "meldungenAbgelehnt": []
+  },
+  "speichern1": {
+   "meldung": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ],
+   "dauerMs": 1241,
+   "zeitueberschreitung": false,
+   "datei": {
+    "handleSha": "d0373d712f144b9b4f183b5e67b900992f01ab5ffeb0145f85da3d0b99335183",
+    "handleBytes": 92024,
+    "plattenSha": "d0373d712f144b9b4f183b5e67b900992f01ab5ffeb0145f85da3d0b99335183",
+    "plattenDatei": "<profil>/Default/File System/000/t/00/00000004",
+    "plattenTreffer": 1,
+    "gleich": true
+   },
+   "shaGleichOriginal": false,
+   "diff": {
+    "laengeAlt": 92037,
+    "laengeNeu": 92024,
+    "praefix": 9579,
+    "suffix": 82438,
+    "entfernt": "Leistungserwartungen",
+    "eingefuegt": "ZQprobe",
+    "exaktOriginalMitErsetztemWort": true,
+    "stelle": 9579,
+    "ersetzungenMoeglich": 1,
+    "nurEinKleinerBereich": true
+   },
+   "quelleGleichPlatte": true
+  },
+  "download1": {
+   "name": "modell.html",
+   "bytes": 92024,
+   "sha": "d0373d712f144b9b4f183b5e67b900992f01ab5ffeb0145f85da3d0b99335183",
+   "gleichDatei": true,
+   "gleichHandle": true
+  },
+  "rueckgaengig": {
+   "klicks": 1,
+   "quelleGleichOriginal": true,
+   "ungespeichertVorSpeichern": true,
+   "meldung": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [],
+   "dateiSha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+   "plattenSha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+   "plattenDatei": "<profil>/Default/File System/000/t/00/00000007",
+   "gleichOriginal": true,
+   "handleGleichOriginal": true,
+   "download": {
+    "name": "modell.html",
+    "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+    "gleichOriginal": true,
+    "bytes": 92037
+   }
+  }
+ },
+ "meldungen": [
+  {
+   "schritt": "Speichern 1",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ]
+  }
+ ],
+ "fehler": [],
+ "konsole": [],
+ "versuche": [
+  {
+   "nr": 1,
+   "wort": "Leistungserwartungen",
+   "tag": "H1",
+   "seite": [
+    476,
+    564
+   ],
+   "ergebnis": "Bearbeiten gestartet",
+   "meldung": null,
+   "auswahl": "Leistungserwartungen",
+   "imRahmen": "Modelllektion Transparente ZQprobe",
+   "quelleEnthaeltWort": true,
+   "ungespeichert": true,
+   "altWortAuswahl": "Leistungserwartungen"
+  }
+ ],
+ "bytes": 92037,
+ "shaOrig": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+ "umgebung": "{\"sicher\":true,\"oben\":true,\"moeglich\":true,\"ua\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",\"url\":\"http://localhost:9311/neu/index.html\"}",
+ "konsolenfehler": 0,
+ "sitzungen": [
+  "iframe about:srcdoc"
+ ]
+}
