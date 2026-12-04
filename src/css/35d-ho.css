@@ -58,3 +58,19 @@
 .lw-pe-felder th,.lw-pe-felder td{border:1px solid rgba(255,255,255,.22);padding:3px 8px;text-align:left;vertical-align:middle;color:inherit}
 .lw-pe-felder th{position:sticky;top:0;background:rgba(128,100,80,.55);font-weight:700}
 .lw-pe-felder-neu{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+
+/* nacht-par-i: Reiter der Bereiche in der Spalte (35p-i-panels.js); Abschnitte ohne data-b gehören zu «Eigenschaften» */
+.lw-ho-reiter{display:flex;flex-wrap:wrap;gap:2px}
+.lw-ho-reiter button{font:inherit;font-size:var(--fs-mini);padding:2px 6px;border:0;border-radius:var(--r1);background:none;color:var(--text-2);cursor:pointer}
+.lw-ho-reiter button[aria-selected="true"]{background:var(--auswahl);color:var(--text);font-weight:600}
+.lw-ho-spalte > section[data-b]{display:none}
+.lw-ho-spalte[data-bereich="absatz"] > section[data-b="absatz"],.lw-ho-spalte[data-bereich="formate"] > section[data-b="formate"],.lw-ho-spalte[data-bereich="farben"] > section[data-b="farben"],
+.lw-ho-spalte[data-bereich="ebenen"] > section[data-b="ebenen"],.lw-ho-spalte[data-bereich="tabelle"] > section[data-b="tabelle"],.lw-ho-spalte[data-bereich="bild"] > section[data-b="bild"],
+.lw-ho-spalte[data-bereich="seiten"] > section[data-b="seiten"],.lw-ho-spalte[data-bereich="verlauf"] > section[data-b="verlauf"],.lw-ho-spalte[data-bereich="auswahl"] > section[data-b="auswahl"],
+.lw-ho-spalte[data-bereich="hinweise"] > section[data-b="hinweise"]{display:flex}
+.lw-ho-spalte[data-bereich]:not([data-bereich="eigenschaften"]) > section:not([data-b]){display:none}
+.lw-ho-gruppe{display:flex;flex-direction:column;gap:var(--a1)}
+.lw-ho-gruppe > h4,.lw-ho-abschnitt > h4{margin:0;font-size:var(--fs-mini);font-weight:600;color:var(--text-3)}
+.lw-ho-farben{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.lw-ho-farbe{width:20px;height:20px;border-radius:50%;border:1px solid var(--feld-rand);cursor:pointer;padding:0}
+.lw-ho-aus{opacity:.55}
