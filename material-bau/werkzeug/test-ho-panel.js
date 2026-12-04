@@ -149,7 +149,7 @@ function umgebung(mitCss, echtesCss) {
   gleich('B9 Pfeil hoch im Pfad wählt den Vorfahr', mk && mk.q, sec2);
   await warte(60);
   spalte.querySelector('.lw-ho-pfad').feuer('keydown', { key: 'Enter', preventDefault: function () {} });
-  pruefe('B10 Enter im Pfad = Text bearbeiten', w.gesendet.some(function (m) { return m.art === 'bearbeite' && m.q === sec2; }));
+  pruefe('B10 Enter im Pfad = Text bearbeiten', w.gesendet.some(function (m) { return (m.art === 'bearbeite' || m.art === 'wunschan') && m.q === sec2; }));   // nacht-par-i: Enter fragt jetzt zuerst die Herkunft (wunschan)
   /* Herkunft */
   w.rahmen({ art: 'wahl', q: h2, tag: 'h2', kette: [h2], text: 'Woher kommt das Wasser?', anzahl: 1, rechteck: {} }); await warte(60);
   spalte.querySelectorAll('button').filter(function (b) { return b.textContent === 'Herkunft suchen'; })[0].click();

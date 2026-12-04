@@ -1,0 +1,432 @@
+{
+ "datei": "modell-folien",
+ "modus": "vorher",
+ "chrome": "Chrome/158.0.8127.88",
+ "schritte": {
+  "kopie": {
+   "sha": "899e8849a939fa17e8a45fbe9951c405e09a72519f7012f90bd9dccb5845d607",
+   "gleichOriginal": true,
+   "platte": true
+  },
+  "oeffnen": {
+   "verbunden": true,
+   "rahmenBereit": true,
+   "doc": {
+    "id": "d_mx8rx8mi2phx8",
+    "zs": "utf-8",
+    "bom": false,
+    "bauart": "D",
+    "dateiname": "modell-folien.html"
+   },
+   "pickerAufrufe": 1,
+   "dialogKnoepfe": [
+    "Abbrechen",
+    "In Bausteine umwandeln",
+    "Original bearbeiten"
+   ],
+   "meldungen": [
+    "HTML-Datei wird gelesen …",
+    "HTML-Original geöffnet: modell-folien.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+   ],
+   "dateiShaGleichOriginal": true,
+   "plattenShaGleichOriginal": true,
+   "quelleGleichOriginal": true,
+   "quelleLaenge": 65439
+  },
+  "aendern": {
+   "gelungen": false,
+   "versuche": 24,
+   "altWort": null,
+   "meldungenAbgelehnt": [
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ],
+    [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ]
+   ]
+  }
+ },
+ "meldungen": [],
+ "fehler": [],
+ "konsole": [],
+ "versuche": [
+  {
+   "nr": 1,
+   "wort": "beobachten",
+   "tag": "P",
+   "seite": [
+    764,
+    601
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 2,
+   "wort": "Wochen",
+   "tag": "LI",
+   "seite": [
+    258,
+    585
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 3,
+   "wort": "Lehrpersonen",
+   "tag": "P",
+   "seite": [
+    462,
+    601
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 4,
+   "wort": "Merkmal",
+   "tag": "P",
+   "seite": [
+    1020,
+    601
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 5,
+   "wort": "erfüllt",
+   "tag": "LI",
+   "seite": [
+    921,
+    530
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 6,
+   "wort": "Erläutern",
+   "tag": "H3",
+   "seite": [
+    176,
+    673
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 7,
+   "wort": "später",
+   "tag": "LI",
+   "seite": [
+    363,
+    585
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 8,
+   "wort": "selbst",
+   "tag": "P",
+   "seite": [
+    137,
+    641
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 9,
+   "wort": "lernen",
+   "tag": "P",
+   "seite": [
+    189,
+    601
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 10,
+   "wort": "umsetze",
+   "tag": "P",
+   "seite": [
+    242,
+    641
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 11,
+   "wort": "Erläutern",
+   "tag": "SPAN",
+   "seite": [
+    257,
+    727
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 12,
+   "wort": "erwartungen",
+   "tag": "H1",
+   "seite": [
+    740,
+    515
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 13,
+   "wort": "benotet",
+   "tag": "LI",
+   "seite": [
+    465,
+    585
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 14,
+   "wort": "Zeigen",
+   "tag": "SPAN",
+   "seite": [
+    483,
+    727
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 15,
+   "wort": "Transparente",
+   "tag": "H1",
+   "seite": [
+    362,
+    431
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 16,
+   "wort": "Leistungs",
+   "tag": "H1",
+   "seite": [
+    291,
+    515
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 17,
+   "wort": "Hilbert",
+   "tag": "P",
+   "seite": [
+    525,
+    364
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 18,
+   "wort": "Offenlegen",
+   "tag": "SPAN",
+   "seite": [
+    719,
+    727
+   ],
+   "ergebnis": "keine Reaktion",
+   "meldung": null,
+   "auswahl": null
+  },
+  {
+   "nr": 19,
+   "wort": "Rückmelden",
+   "tag": "SPAN",
+   "seite": [
+    983,
+    727
+   ],
+   "ergebnis": "keine Reaktion",
+   "meldung": null,
+   "auswahl": null
+  },
+  {
+   "nr": 20,
+   "wort": "Merkmal",
+   "tag": "P",
+   "seite": [
+    341,
+    364
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 21,
+   "wort": "Achten",
+   "tag": "P",
+   "seite": [
+    132,
+    789
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 22,
+   "wort": "Karten",
+   "tag": "P",
+   "seite": [
+    338,
+    789
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 23,
+   "wort": "Modelllektion",
+   "tag": "P",
+   "seite": [
+    184,
+    364
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  },
+  {
+   "nr": 24,
+   "wort": "Plakat",
+   "tag": "P",
+   "seite": [
+    441,
+    789
+   ],
+   "ergebnis": "abgelehnt",
+   "meldung": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  }
+ ],
+ "bytes": 66109,
+ "shaOrig": "899e8849a939fa17e8a45fbe9951c405e09a72519f7012f90bd9dccb5845d607",
+ "umgebung": "{\"sicher\":true,\"oben\":true,\"moeglich\":true,\"ua\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",\"url\":\"http://localhost:9311/neu/index.html\"}",
+ "konsolenfehler": 0,
+ "sitzungen": [
+  "iframe about:srcdoc"
+ ]
+}

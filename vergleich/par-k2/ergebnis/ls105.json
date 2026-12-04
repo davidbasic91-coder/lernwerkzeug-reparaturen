@@ -1,0 +1,179 @@
+{
+ "datei": "ls105",
+ "modus": "neu",
+ "chrome": "Chrome/158.0.8127.88",
+ "schritte": {
+  "kopie": {
+   "sha": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+   "gleichOriginal": true,
+   "platte": true
+  },
+  "oeffnen": {
+   "verbunden": true,
+   "rahmenBereit": true,
+   "doc": {
+    "id": "d_mx8s30dh2nmyi",
+    "zs": "utf-8",
+    "bom": false,
+    "bauart": "A",
+    "dateiname": "ls105.html"
+   },
+   "pickerAufrufe": 1,
+   "dialogKnoepfe": [
+    "Abbrechen",
+    "In Bausteine umwandeln",
+    "Bearbeitbar übernehmen",
+    "Frei gestalten",
+    "Original bearbeiten"
+   ],
+   "meldungen": [
+    "HTML-Datei wird gelesen …",
+    "HTML-Original geöffnet: ls105.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+   ],
+   "dateiShaGleichOriginal": true,
+   "plattenShaGleichOriginal": true,
+   "quelleGleichOriginal": true,
+   "quelleLaenge": 5179733
+  },
+  "aendern": {
+   "gelungen": true,
+   "versuche": 1,
+   "altWort": "unterstützen",
+   "meldungenAbgelehnt": []
+  },
+  "speichern1": {
+   "meldung": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ],
+   "dauerMs": 1470,
+   "zeitueberschreitung": false,
+   "datei": {
+    "handleSha": "9d78eb3b39c4f923584b5472e03c7acf7bece531a4ec29d0ae75e8852fa2bb87",
+    "handleBytes": 5182631,
+    "plattenSha": "9d78eb3b39c4f923584b5472e03c7acf7bece531a4ec29d0ae75e8852fa2bb87",
+    "plattenDatei": "<profil>/Default/File System/000/t/00/00000004",
+    "plattenTreffer": 1,
+    "gleich": true
+   },
+   "shaGleichOriginal": false,
+   "diff": {
+    "laengeAlt": 5182637,
+    "laengeNeu": 5182631,
+    "praefix": 2746415,
+    "suffix": 2436209,
+    "entfernt": "unterstÃ¼tzen",
+    "eingefuegt": "ZQprobe",
+    "exaktOriginalMitErsetztemWort": true,
+    "stelle": 2746415,
+    "ersetzungenMoeglich": 1,
+    "nurEinKleinerBereich": true
+   },
+   "quelleGleichPlatte": true
+  },
+  "download1": {
+   "name": "ls105.html",
+   "bytes": 5182631,
+   "sha": "9d78eb3b39c4f923584b5472e03c7acf7bece531a4ec29d0ae75e8852fa2bb87",
+   "gleichDatei": true,
+   "gleichHandle": true
+  },
+  "neuOeffnen": {
+   "verbunden": true,
+   "rahmenBereit": true,
+   "doc": {
+    "id": "d_mx8s3b08pnf3b",
+    "zs": "utf-8",
+    "bom": false,
+    "bauart": "A",
+    "dateiname": "ls105.html"
+   },
+   "dateiSha": "9d78eb3b39c4f923584b5472e03c7acf7bece531a4ec29d0ae75e8852fa2bb87",
+   "plattenSha": "9d78eb3b39c4f923584b5472e03c7acf7bece531a4ec29d0ae75e8852fa2bb87",
+   "gleichGespeichert": true,
+   "ZQprobeImRahmen": {
+    "vorkommen": 1
+   },
+   "ZQprobeSichtbar": {
+    "sichtbar": 1,
+    "unsichtbar": 0,
+    "beispiel": "Selbstbestimmung ermöglichen und Entscheidungsfindung ZQprobe"
+   },
+   "quelleGleichPlatte": true,
+   "quelleEnthaeltWort": true,
+   "meldungen": [
+    "HTML-Datei wird gelesen …",
+    "HTML-Original geöffnet: ls105.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+   ],
+   "dialogKnoepfe": [
+    "Abbrechen",
+    "In Bausteine umwandeln",
+    "Bearbeitbar übernehmen",
+    "Frei gestalten",
+    "Original bearbeiten"
+   ]
+  },
+  "undoNachNeuOeffnen": {
+   "knopfZustand": {
+    "da": true,
+    "aria": null,
+    "dis": true
+   },
+   "quelleVeraendert": false,
+   "quelleEnthaeltWortDanach": true,
+   "ungespeichertDanach": false,
+   "letzteMeldungen": "[\"«ls105.html» wurde gespeichert.\",\"HTML-Datei wird gelesen …\",\"HTML-Original geöffnet: ls105.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt).\"]",
+   "moeglich": false
+  }
+ },
+ "meldungen": [
+  {
+   "schritt": "Speichern 1",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ]
+  }
+ ],
+ "fehler": [],
+ "konsole": [],
+ "versuche": [
+  {
+   "nr": 1,
+   "wort": "unterstützen",
+   "tag": "DIV",
+   "seite": [
+    792,
+    608
+   ],
+   "ergebnis": "Bearbeiten gestartet",
+   "meldung": null,
+   "auswahl": "unterstützen",
+   "imRahmen": "Selbstbestimmung ermöglichen und Entscheidungsfindung ZQprobe",
+   "quelleEnthaeltWort": true,
+   "ungespeichert": true,
+   "altWortAuswahl": "unterstützen"
+  }
+ ],
+ "bytes": 5182637,
+ "shaOrig": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "umgebung": "{\"sicher\":true,\"oben\":true,\"moeglich\":true,\"ua\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",\"url\":\"http://localhost:9311/neu/index.html\"}",
+ "konsolenfehler": 0,
+ "sitzungen": [
+  "iframe about:srcdoc"
+ ],
+ "nachpruefung": {
+  "wortInQuelle": "unterstützen",
+  "wortAngezeigt": "unterstützen",
+  "ersetztDurch": "ZQprobe",
+  "nurDiesesWortGeaendert": true,
+  "laengeDiff": -6,
+  "nachAenderungNeuGleichVorher": true,
+  "nachRueckgaengigGleichOriginal": true,
+  "geaendertesWortBytePosition": 2746415
+ }
+}

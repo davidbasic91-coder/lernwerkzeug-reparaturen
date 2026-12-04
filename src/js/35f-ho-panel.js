@@ -90,6 +90,7 @@
     var a = O().analyse(), n = a && knoten(a, q);
     merk.code = n && n.tagName === tag ? Q().ausschnitt(a, q) : null;
   }
+  function bearbeiteQ(q) { if (O().bearbeiteVon) O().bearbeiteVon(q); else O().bearbeite(q); }   // nacht-par-i: über die Herkunft (wie Doppelklick)
   var NAME_OK = /^[A-Za-z_:][-A-Za-z0-9_:.]*$/;
 
   /* ---------- weitere Abschnitte (35k Einfügen, 35l Suchen) ---------- */
@@ -130,6 +131,8 @@
   }
   function knopf(text, aktion, symbol) { return ui.knopf(text, 'ghost', aktion, symbol); }
   function abschnitt(titel, kinder, extra) { return el('section', Object.assign({ class: 'lw-ho-abschnitt' }, extra || {}), [el('h3', { text: titel })].concat(kinder)); }
+  P.neu = function () { zeichneBald(true); };   // nacht-par-i
+  P.abschnittEl = abschnitt;   // nacht-par-i
 
   function zeichne() {
     if (!spalte || !O().offen()) return;
@@ -139,6 +142,7 @@
     while (spalte.firstChild) spalte.removeChild(spalte.firstChild);
     if (!live) live = el('div', { class: 'lw-ho-live', role: 'status', 'aria-live': 'polite' });   // bleibt dasselbe Element, damit Ansagen nicht verloren gehen
     spalte.appendChild(live);
+    if (P.kopf) { var kt = P.kopf(); if (kt) spalte.appendChild(kt); }   // nacht-par-i: Reiter der Bereiche (35p-i)
     abschnitte.filter(function (x) { return x.id === 'suchen'; }).forEach(function (x) { var t = x.fn(a, q); if (t) spalte.appendChild(t); });
     spalte.appendChild(teilElement(a, q, w));
     if (q) {
@@ -162,7 +166,7 @@
     pfad.addEventListener('keydown', function (e) {
       var r = { ArrowUp: 'vorfahr', ArrowDown: 'kind', ArrowLeft: 'vor', ArrowRight: 'nach' }[e.key];
       if (r) { e.preventDefault(); var z = P.nachbar(a, q, r); if (z) { O().waehle(z, true); P.fokusPfad = true; } else ansage('Dort gibt es kein Element.'); return; }
-      if (e.key === 'Enter') { e.preventDefault(); O().bearbeite(q); }
+      if (e.key === 'Enter') { e.preventDefault(); bearbeiteQ(q); }
     });
     if (P.fokusPfad) { P.fokusPfad = false; setTimeout(function () { pfad.focus(); }, 0); }
     var teile = [pfad];
@@ -193,7 +197,7 @@
     neuWert.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); neuesAttribut(); } });
     liste.appendChild(el('li', null, [neuName, neuWert, ui.knopf('Hinzufügen', 'ghost', neuesAttribut, 'plus')]));
     teile.push(liste);
-    var kn = [knopf('Text bearbeiten', function () { O().bearbeite(q); }, 'stift'),
+    var kn = [knopf('Text bearbeiten', function () { bearbeiteQ(q); }, 'stift'),
       knopf('Duplizieren', function () { var a = frisch(q, tag, merk); if (!a) return; var s = Q().ausschnitt(a, q).length; aendere('Duplizieren', P.dupliziere(a, q), { waehle: knoten(a, q).sourceCodeLocation.startOffset + s, umbruch: true }); }, 'kopie'),
       knopf('Nach oben', function () { var a = frisch(q, tag, merk); if (a) aendere('Verschieben', P.schiebe(a, q, 'hoch'), { waehle: P.schiebeStelle(a, q, 'hoch'), umbruch: true }); }, 'hoch'),
       knopf('Nach unten', function () { var a = frisch(q, tag, merk); if (a) aendere('Verschieben', P.schiebe(a, q, 'runter'), { waehle: P.schiebeStelle(a, q, 'runter'), umbruch: true }); }, 'runter'),

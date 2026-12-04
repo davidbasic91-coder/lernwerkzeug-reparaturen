@@ -1,0 +1,175 @@
+{
+ "datei": "lzk210-lernende",
+ "modus": "neu",
+ "chrome": "Chrome/158.0.8127.88",
+ "schritte": {
+  "kopie": {
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true,
+   "platte": true
+  },
+  "oeffnen": {
+   "verbunden": true,
+   "rahmenBereit": true,
+   "doc": {
+    "id": "d_mx8rtljs2xonh",
+    "zs": "utf-8",
+    "bom": false,
+    "bauart": "C",
+    "dateiname": "lzk210-lernende.html"
+   },
+   "pickerAufrufe": 1,
+   "dialogKnoepfe": [
+    "Abbrechen",
+    "In Bausteine umwandeln",
+    "Original bearbeiten"
+   ],
+   "meldungen": [
+    "HTML-Datei wird gelesen …",
+    "HTML-Original geöffnet: lzk210-lernende.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+   ],
+   "dateiShaGleichOriginal": true,
+   "plattenShaGleichOriginal": true,
+   "quelleGleichOriginal": true,
+   "quelleLaenge": 73696
+  },
+  "aendern": {
+   "gelungen": true,
+   "versuche": 1,
+   "altWort": "erschwert",
+   "meldungenAbgelehnt": []
+  },
+  "speichern1": {
+   "meldung": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ],
+   "dauerMs": 1282,
+   "zeitueberschreitung": false,
+   "datei": {
+    "handleSha": "bb5ef6de3bbb5d09a8cdf39aca7c6c9b18ec6a6c58ad1bd55bee34dbfb473b3f",
+    "handleBytes": 73922,
+    "plattenSha": "bb5ef6de3bbb5d09a8cdf39aca7c6c9b18ec6a6c58ad1bd55bee34dbfb473b3f",
+    "plattenDatei": "<profil>/Default/File System/000/t/00/00000004",
+    "plattenTreffer": 1,
+    "gleich": true
+   },
+   "shaGleichOriginal": false,
+   "diff": {
+    "laengeAlt": 73924,
+    "laengeNeu": 73922,
+    "praefix": 13585,
+    "suffix": 60330,
+    "entfernt": "erschwert",
+    "eingefuegt": "ZQprobe",
+    "exaktOriginalMitErsetztemWort": true,
+    "stelle": 13585,
+    "ersetzungenMoeglich": 1,
+    "nurEinKleinerBereich": true
+   },
+   "quelleGleichPlatte": true
+  },
+  "download1": {
+   "name": "lzk210-lernende.html",
+   "bytes": 73922,
+   "sha": "bb5ef6de3bbb5d09a8cdf39aca7c6c9b18ec6a6c58ad1bd55bee34dbfb473b3f",
+   "gleichDatei": true,
+   "gleichHandle": true
+  },
+  "neuOeffnen": {
+   "verbunden": true,
+   "rahmenBereit": true,
+   "doc": {
+    "id": "d_mx8rtthnpeq0a",
+    "zs": "utf-8",
+    "bom": false,
+    "bauart": "C",
+    "dateiname": "lzk210-lernende.html"
+   },
+   "dateiSha": "bb5ef6de3bbb5d09a8cdf39aca7c6c9b18ec6a6c58ad1bd55bee34dbfb473b3f",
+   "plattenSha": "bb5ef6de3bbb5d09a8cdf39aca7c6c9b18ec6a6c58ad1bd55bee34dbfb473b3f",
+   "gleichGespeichert": true,
+   "ZQprobeImRahmen": {
+    "vorkommen": 1
+   },
+   "ZQprobeSichtbar": {
+    "sichtbar": 1,
+    "unsichtbar": 0,
+    "beispiel": " auf den Zugang, offen oder ZQprobe. Ihre Fachrichtung sagt Ihnen, welchen Ausgang Sie lesen."
+   },
+   "quelleGleichPlatte": true,
+   "quelleEnthaeltWort": true,
+   "meldungen": [
+    "HTML-Datei wird gelesen …",
+    "HTML-Original geöffnet: lzk210-lernende.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+   ],
+   "dialogKnoepfe": [
+    "Abbrechen",
+    "In Bausteine umwandeln",
+    "Original bearbeiten"
+   ]
+  },
+  "undoNachNeuOeffnen": {
+   "knopfZustand": {
+    "da": true,
+    "aria": null,
+    "dis": true
+   },
+   "quelleVeraendert": false,
+   "quelleEnthaeltWortDanach": true,
+   "ungespeichertDanach": false,
+   "letzteMeldungen": "[\"«lzk210-lernende.html» wurde gespeichert.\",\"HTML-Datei wird gelesen …\",\"HTML-Original geöffnet: lzk210-lernende.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt).\"]",
+   "moeglich": false
+  }
+ },
+ "meldungen": [
+  {
+   "schritt": "Speichern 1",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ]
+  }
+ ],
+ "fehler": [],
+ "konsole": [],
+ "versuche": [
+  {
+   "nr": 1,
+   "wort": "erschwert",
+   "tag": "DIV",
+   "seite": [
+    800,
+    467
+   ],
+   "ergebnis": "Bearbeiten gestartet",
+   "meldung": null,
+   "auswahl": "erschwert",
+   "imRahmen": "Weiche 1 · Blatt 3 · zwischen Schritt 2 und 3   Worauf achten Sie bei dieser Person zuerst? Kind: auf die Altersstufe. MmB: auf den Zugang, offen oder ZQprobe. Ihre Fachrichtung sagt Ihnen, welchen Au",
+   "quelleEnthaeltWort": true,
+   "ungespeichert": true,
+   "altWortAuswahl": "erschwert"
+  }
+ ],
+ "bytes": 73924,
+ "shaOrig": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+ "umgebung": "{\"sicher\":true,\"oben\":true,\"moeglich\":true,\"ua\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",\"url\":\"http://localhost:9311/neu/index.html\"}",
+ "konsolenfehler": 0,
+ "sitzungen": [
+  "iframe about:srcdoc"
+ ],
+ "nachpruefung": {
+  "wortInQuelle": "erschwert",
+  "wortAngezeigt": "erschwert",
+  "ersetztDurch": "ZQprobe",
+  "nurDiesesWortGeaendert": true,
+  "laengeDiff": -2,
+  "nachAenderungNeuGleichVorher": true,
+  "nachRueckgaengigGleichOriginal": true,
+  "geaendertesWortBytePosition": 13585
+ }
+}
