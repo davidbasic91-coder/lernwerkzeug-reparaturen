@@ -359,7 +359,7 @@
     }
     /* ---------- Art b: Text, den das Skript der Datei selbst erzeugt ----------
        Ein Textknoten ohne Herkunft (kein Stück des Quelltexts) wird beim Doppelklick samt den gleichartigen Knoten seines Elternelements gemeldet (wunsch.erz).
-       Das Werkzeug (35n) ordnet jeden einer Stelle zu und schickt das Ergebnis mit «bearbeite» zurück (erzeugt):
+       Das Werkzeug (35q) ordnet jeden einer Stelle zu und schickt das Ergebnis mit «bearbeite» zurück (erzeugt):
          k  Kopie eines Quellknotens g ab Offset off: der Knoten wird wie ein Stück von g behandelt (herkunft, stuecke); die Änderung geht als «quelltexte» an die Quelle,
             gleich lange Stücke von g in der Ansicht ziehen mit (gleiche).
          l  Zeichenketten im Skript (Segmente des Wortlauts): die Änderung muss ganz in einem Segment liegen und geht als «skriptliteral» an die Quelle.
@@ -510,7 +510,7 @@
       for (k = 0; k < el.length; k++) for (i = 0; i < el[k].attributes.length; i++) { var a = el[k].attributes[i]; if (KOPIE_ATTR.test(a.name) && a.name.indexOf(ATTR) !== 0 && trifft(a.value)) return true; }
       return false;
     }
-    /* nacht-artb: Angaben für die Zuordnung im Werkzeug (35n): Elternelement (Name, Klassen) und, für Text in einem Sprung-Link, die Quellknoten des Ziels */
+    /* nacht-artb: Angaben für die Zuordnung im Werkzeug (35q): Elternelement (Name, Klassen) und, für Text in einem Sprung-Link, die Quellknoten des Ziels */
     function linkZiel(t) {
       var p = t.parentNode, a = p && p.closest ? p.closest('a[href^="#"]') : null, id, z;
       if (!a) return null;

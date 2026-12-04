@@ -462,7 +462,7 @@
     teile.push(a.src.slice(pos));
     return teile.join('');
   }
-  /* ---------- Art b: Text, den das Skript der Datei erzeugt (Zuordnung in 35n, Meldungen aus 35c) ---------- */
+  /* ---------- Art b: Text, den das Skript der Datei erzeugt (Zuordnung in 35q, Meldungen aus 35c) ---------- */
   /* Ergänzt die Botschaft «bearbeite» um die Zuordnung der erzeugten Knoten. Nicht zuordenbare Knoten (art x) tragen ihre Meldung; die Brücke lehnt nur ab, wenn sie sie braucht. */
   function erzeugtVorbereiten(m, erz, ek, hinweis) {
     if (!Array.isArray(erz) || !erz.length || !LW.hoErzeugt) return true;
@@ -629,7 +629,7 @@
       return m;
     });
   };
-  O.bearbeite = function (q, gs, erz, ek, hinweis) {   // hinweis (nacht-artb): { eltern, ziel } für die Zuordnung in 35n
+  O.bearbeite = function (q, gs, erz, ek, hinweis) {   // hinweis (nacht-artb): { eltern, ziel } für die Zuordnung in 35q
     if (!S || !(q >= 1 && q <= S.a.el.length)) return;
     var n = S.a.el[q - 1];
     if (/^(script|style|template|xmp|noscript|iframe|noembed|noframes|plaintext|textarea|title)$/.test(n.tagName)) { ui.toast(GRUND_TEXT.rohtext, 'hinweis'); return; }

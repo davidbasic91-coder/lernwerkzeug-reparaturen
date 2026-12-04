@@ -1,4 +1,4 @@
-/* == 35n-ho-erzeugt.js: Text, den das Skript der Datei selbst erzeugt (Probe «Art b»). LW.hoErzeugt ==
+/* == 35q-ho-erzeugt.js: Text, den das Skript der Datei selbst erzeugt (Probe «Art b»). LW.hoErzeugt ==
    Läuft im Werkzeug, nichts hier fasst das DOM an. Die Brücke (35c) meldet den Wortlaut eines Textknotens, der nicht aus dem Quelltext stammt;
    hier wird er einer Stelle der Quelle zugeordnet:
      'k'  Kopie: der Wortlaut steht genau einmal als Text im Körper der Datei (der Ursprung); die Änderung geht dorthin.

@@ -1,4 +1,4 @@
-/* test-ho-erzeugt.js: Art b (Text, den das Skript der Datei erzeugt), reine Logik ohne Browser: LW.hoErzeugt (35n) und die neuen Botschaften in 35c.
+/* test-ho-erzeugt.js: Art b (Text, den das Skript der Datei erzeugt), reine Logik ohne Browser: LW.hoErzeugt (35q) und die neuen Botschaften in 35c.
    Teil A: skanne (Zeichenketten, Kommentare, Regex, Vorlagen, Escapes). Teil B: klassifiziere (k, l, zusammengesetzt, mehrfach, mehrdeutig, berechnet, Attribut, Leerraum).
    Teil C: setzeLiteral (Maskierung, Rückweg über skanne, nur die Stelle ändert sich). Teil D: pruefe für erwartet, dump, skriptliteral, wunsch.erz, abgelehnt erz, aufbau satz.
    Teil E: Rahmen-Skript bleibt gültiges JS ohne «</script». Das Verhalten im Rahmen prüft der Browser (Probe artb).
@@ -12,7 +12,7 @@ function gleich(n, a, b) { var x = JSON.stringify(sort(a)), y = JSON.stringify(s
 var ctx = { console: console, TextEncoder: TextEncoder, Date: Date, Math: Math, JSON: JSON, WeakMap: WeakMap, WeakSet: WeakSet }; ctx.window = ctx; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(P, 'lib-neu', 'parse5.js'), 'utf8'), ctx);
 ctx.LW = {};
-['35b-ho-quelle', '35c-ho-bruecke', '35n-ho-erzeugt'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(P, 'src', 'js', f + '.js'), 'utf8'), ctx); });
+['35b-ho-quelle', '35c-ho-bruecke', '35q-ho-erzeugt'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(P, 'src', 'js', f + '.js'), 'utf8'), ctx); });
 var Q = ctx.LW.hoQuelle, B = ctx.LW.hoBruecke, E = ctx.LW.hoErzeugt;
 function werte(t) { return E.skanne(t).map(function (l) { return l.wert; }); }
 
