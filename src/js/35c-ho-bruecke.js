@@ -23,7 +23,8 @@
      · drucke · weg (pagehide: neu laden/wegnavigieren) · link {href} · rolle {y} · messung {seiten, schriftFehlt} (Kinder mit lage = position) · gewendet {ok, nr} · treffer {q, nrn}
      · auswahl {q, i0, o0, i1, o1, anzahl, texte, ausrichtung, schrift, groesse, formate, stelle (Schreibmarke), grund?, antwort?} (nacht-band; taste auch b|i|u|k; wahl mit dazu = Shift-Klick)
      · gezogen {q, dx, dy} (nacht-band: freies Verschieben, nur im ziehmodus)
-   Werkzeug -> Rahmen: markiere {q|0, rollen} · bearbeite {q, texte[]} · beende · messe · wende {was: attr|style|texte, nr, …} · regeln {q, liste} · frageauswahl · ziehmodus {an} (nacht-band)
+     · taste {taste:'kz', kz} (nacht-par-i: übrige Kürzel, Kennung c/a/s + «-» + Taste) · ablage {q, typ: bild|html|text, name, daten, vor} (nacht-par-i: Datei in den Rahmen gezogen)
+   Werkzeug -> Rahmen: markiere {q|0, rollen} · bearbeite {q, texte[]} · beende · messe · wende {was: attr|style|texte, nr, …} · regeln {q, liste} · frageauswahl · ziehmodus {an} (nacht-band) · wunschan {q} (nacht-par-i: Antwort wunsch {q, gs})
 
    Im Rahmen gilt dieselbe Textknoten-Regel wie in LW.hoQuelle: alle Textknoten im Teilbaum, ohne Inhalt von script, style, template.
    Bearbeiten nur, wenn die Kennung genau einmal im DOM steht (sonst «Kopie», M3, K2) und die Texte im DOM genau denen der Quelle entsprechen
