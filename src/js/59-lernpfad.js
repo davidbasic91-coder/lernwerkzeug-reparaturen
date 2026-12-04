@@ -118,9 +118,9 @@
       var titel = (r.doc && r.doc.meta && r.doc.meta.titel) || titelAusName || 'Lernpfad-Dossier';
       return L.ausStudio(r.doc, r.assets, titel, { css: r.css }).then(function (d) {
         return LW.ablage.speichern(d).then(function () {
-          if (opt.oeffnen === false) return null;
-          return LW.oeffne(d.id);
-        }).then(function () { return { docId: d.id, bericht: r.bericht, doc: d }; }, function (e) {
+          if (opt.oeffnen === false) return undefined;
+          return LW.oeffne(d.id).then(function (doc) { return !!doc; });   // M-03 M7: false, wenn das Dokument nicht aufging
+        }).then(function (geoeffnet) { return { docId: d.id, bericht: r.bericht, doc: d, geoeffnet: geoeffnet }; }, function (e) {
           return LW.ablage.loeschen(d.id).catch(function () {}).then(function () { throw e; });
         });
       });

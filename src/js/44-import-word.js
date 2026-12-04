@@ -1772,9 +1772,9 @@
           bilderOhneAlt: ctx.bilderOhneAlt, zuVoll: v.zuVoll, endnoten: ctx.endnoten, notenOhneZiffer: ctx.notenOhneZiffer, verzeichnisse: ctx.verzeichnisse,
           beschriftungen: ctx.beschriftungen, ankerGut: ctx.ankerGut, ankerWeg: ctx.ankerWeg });
         return LW.ablage.speichern(d).then(function () {
-          if (opt.oeffnen === false) return null;
-          return LW.oeffne(d.id);
-        }).then(function () { return { docId: d.id, bericht: bericht }; }, function (e) {
+          if (opt.oeffnen === false) return undefined;
+          return LW.oeffne(d.id).then(function (doc) { return !!doc; });   // M-03 M7: false, wenn das Dokument nicht aufging (z. B. Wechsel abgebrochen)
+        }).then(function (geoeffnet) { return { docId: d.id, bericht: bericht, geoeffnet: geoeffnet }; }, function (e) {
           return LW.ablage.loeschen(d.id).catch(function () {}).then(function () { console.error('LW Word-Import', e); throw fehler(LW.fehlerText ? LW.fehlerText(e, 'Das Dokument konnte nicht gespeichert werden') : 'Das Dokument konnte nicht gespeichert werden. Versuche es noch einmal.'); });
         });
       }, function (e) {
@@ -1786,6 +1786,11 @@
   W._t = { kfAbstandUebernehmen: kfAbstandUebernehmen, dokumentPlan: dokumentPlan, stileLesen: stileLesen, absatzHtml: absatzHtml, tabsLesen: tabsLesen, tabsKette: tabsKette, absatzLeer: absatzLeer, nummerierungLesen: nummerierungLesen, listenPlanen: listenPlanen, formatAus: formatAus, ebeneAus: ebeneAus, istStandardListe: istStandardListe, slug: slug, stileZuordnen: stileZuordnen, vorlagenBauen: vorlagenBauen, seitenSchaetzung: seitenSchaetzung, relsLesen: relsLesen, bildPfad: bildPfad, bildMedienAnlegen: bildMedienAnlegen, bilderSetzen: bilderSetzen };   // für material-bau/werkzeug/test-word-import.js
 
   /* ---------- 7. Oberfläche ---------- */
+  /* M-03 M7 (wie 46-import-pptx.js): «übernommen» nur, wenn das Dokument auch aufging; sonst steht es in der Bibliothek */
+  W.meldung = function (r, name) {
+    var offen = !r || r.geoeffnet !== false;
+    return { text: offen ? 'Word-Datei übernommen: ' + name : '«' + name + '» liegt in der Bibliothek. Öffnen ging nicht, siehe Meldung.', art: offen ? 'ok' : 'hinweis', zeigeBericht: offen };
+  };
   function zeigeBericht(r, name) {
     function liste(l) { return el('ul', { class: 'lw-text-leise' }, l.map(function (t) { return el('li', { text: t }); })); }
     var teile = [el('h3', { text: 'Übernommen' }), liste(r.uebernommen)];
@@ -1807,8 +1812,9 @@
         var fort = ui.fortschritt ? ui.fortschritt('Word-Datei wird gelesen …') : null;
         if (!fort) ui.toast('Word-Datei wird gelesen …', 'hinweis');
         return f.arrayBuffer().then(function (ab) { return W.ausBytes(new Uint8Array(ab), f.name); }).then(function (r) {
-          if (fort) fort.fertig('Word-Datei übernommen: ' + f.name, 'ok');
-          zeigeBericht(r.bericht, f.name);
+          var m = W.meldung(r, f.name);
+          if (fort) fort.fertig(m.text, m.art); else if (!m.zeigeBericht) ui.toast(m.text, m.art);
+          if (m.zeigeBericht) zeigeBericht(r.bericht, f.name);
         }).catch(function (e) {
           console.error('LW Word-Import', e);
           if (e && e.klar && e.message) {

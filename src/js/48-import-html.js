@@ -683,14 +683,21 @@
         return LW.ablage.speichern(d);
       });
     }).then(function () {
-      if (opt.oeffnen === false) return null;
-      return LW.oeffne(d.id);
-    }).then(function () { return { docId: d.id, bericht: res.bericht, doc: d }; }, function (e) {
+      if (opt.oeffnen === false) return undefined;
+      return LW.oeffne(d.id).then(function (doc) { return !!doc; });   // M-03 M7: false, wenn das Dokument nicht aufging
+    }).then(function (geoeffnet) { return { docId: d.id, bericht: res.bericht, doc: d, geoeffnet: geoeffnet }; }, function (e) {
       return LW.ablage.loeschen(d.id).catch(function () {}).then(function () { throw e; });
     });
   };
 
   /* ---------- 6. Oberfläche ---------- */
+  /* M-03 M7 (wie 46-import-pptx.js): «übernommen» nur, wenn das Dokument auch aufging (r.geoeffnet !== false); sonst steht es in der Bibliothek */
+  H.meldung = function (r, name) {
+    var offen = !r || r.geoeffnet !== false;
+    return { text: offen ? 'HTML-Datei übernommen: ' + name : '«' + name + '» liegt in der Bibliothek. Öffnen ging nicht, siehe Meldung.', art: offen ? 'ok' : 'hinweis', zeigeBericht: offen };
+  };
+  /* HTML-Original: offen ist es, wenn die Ansicht dieses Dokument zeigt (35d: bei abgebrochenem Wechsel bleibt das alte stehen) */
+  function hoOffen(r) { var O = LW.hoOriginal; return !(r && r.doc && O && typeof O.offen === 'function') || (!!O.offen() && O.offen().id === r.doc.id); }
   function zeigeBericht(r, name) {
     function liste(l) { return el('ul', { class: 'lw-text-leise' }, l.map(function (t) { return el('li', { text: t }); })); }
     var teile = [el('h3', { text: 'Übernommen' }), liste(r.uebernommen), el('h3', { text: 'Nicht übernommen' })];
@@ -778,7 +785,7 @@
             ui.toast('Wähle «' + f.name + '» jetzt noch einmal, damit «Speichern» die Datei am Ort ersetzen kann.', 'hinweis');
             var alsKopie = function () { return LW.hoOriginal.ausText(text, f.name, { bom: info.bom, zeichensatz: info.zeichensatz }).then(function () { if (fort) fort.fertig('HTML-Original als Kopie im Werkzeug geöffnet: ' + f.name, 'ok'); return null; }); };
             return LW.hoOriginal.oeffneAmOrt().then(function (r) {
-              if (r) { if (fort) fort.fertig('HTML-Original geöffnet: ' + f.name, 'ok'); return null; }
+              if (r) { if (!hoOffen(r)) { var t0 = '«' + f.name + '» liegt in der Bibliothek. Öffnen ging nicht, siehe Meldung.'; if (fort) fort.fertig(t0, 'hinweis'); else ui.toast(t0, 'hinweis'); return null; } if (fort) fort.fertig('HTML-Original geöffnet: ' + f.name, 'ok'); return null; }
               return alsKopie();
             }, function (e) {
               if (!e || e.code !== 'kein-utf8') throw e;   // Prüfliste Nr. 19: nicht UTF-8 → am Ort nicht (nichts verfälschen), aber als Kopie wie im Browser
@@ -790,12 +797,13 @@
             /* 35n: Handle an das neue Dokument binden; ab jetzt schreibt «Speichern» auch in die Datei (nach einmaliger Rückfrage) */
             var an = handle && r && r.doc && LW.hoWeb ? LW.hoWeb.verbinde(r.doc, handle, bytes).catch(function (e2) { console.warn('LW hoWeb: verbinden', e2); }) : Promise.resolve();
             return an.then(function () {
+              if (!hoOffen(r)) { var t1 = '«' + f.name + '» liegt in der Bibliothek. Öffnen ging nicht, siehe Meldung.'; if (fort) fort.fertig(t1, 'hinweis'); else ui.toast(t1, 'hinweis'); return null; }
               var hinweis = handle && r && r.doc ? ' «Speichern» schreibt in die Datei (du wirst einmal gefragt).' : '';
               if (fort) fort.fertig('HTML-Original geöffnet: ' + f.name + '.' + hinweis, 'ok'); else ui.toast('HTML-Original geöffnet.' + hinweis, 'ok'); return null;
             });
           });
           if (w === 'bearbeitbar') return LW.lernpfad.uebernimm(text, f.name).then(function (r) {
-            var t = 'Dossier übernommen: ' + r.doc.seiten.length + ' Seiten, bearbeitbar.';
+            var t = r.geoeffnet === false ? '«' + f.name + '» liegt in der Bibliothek. Öffnen ging nicht, siehe Meldung.' : 'Dossier übernommen: ' + r.doc.seiten.length + ' Seiten, bearbeitbar.';
             if (fort) fort.weg();
             fort = null;
             if (r.bericht && LW.lpImport && LW.lpImport.textBericht && ui.bericht) ui.toast(t, 'ok', { dauer: 15000, knoepfe: [{ text: 'Bericht zeigen', aktion: function () { zeigeLpBericht(r.bericht, f.name); } }] });
@@ -803,7 +811,7 @@
             return null;
           });
           if (w === 'frei') return LW.lpFrei.uebernimm(text, f.name, { fortschritt: function (t, x) { if (fort) { fort.text(t); if (x != null) fort.anteil(x); } } }).then(function (r) {
-            var t = 'Dossier frei übernommen: ' + r.doc.seiten.length + ' Seiten, jedes Element ein eigener Rahmen.';
+            var t = r.geoeffnet === false ? '«' + f.name + '» liegt in der Bibliothek. Öffnen ging nicht, siehe Meldung.' : 'Dossier frei übernommen: ' + r.doc.seiten.length + ' Seiten, jedes Element ein eigener Rahmen.';
             if (fort) fort.weg();
             fort = null;
             if (r.bericht && LW.lpFrei.berichtZeilen && ui.bericht) ui.toast(t, 'ok', { dauer: 15000, knoepfe: [{ text: 'Bericht zeigen', aktion: function () { ui.bericht('Bericht zur freien Übernahme', LW.lpFrei.berichtZeilen(r.bericht), { einleitung: '«' + f.name + '» ist übernommen. Das hat das Werkzeug in der Datei gefunden und umgesetzt:' }); } }] });
@@ -813,7 +821,7 @@
           return H.ausText(text, f.name);
         });
       }).then(function (r) {
-        if (r) { if (fort) fort.fertig('HTML-Datei übernommen: ' + f.name, 'ok'); zeigeBericht(r.bericht, f.name); }
+        if (r) { var m = H.meldung(r, f.name); if (fort) fort.fertig(m.text, m.art); else if (!m.zeigeBericht) ui.toast(m.text, m.art); if (m.zeigeBericht) zeigeBericht(r.bericht, f.name); }
         else if (fort) fort.weg();
       }).catch(function (e) {
         console.error('LW HTML-Import', e);
