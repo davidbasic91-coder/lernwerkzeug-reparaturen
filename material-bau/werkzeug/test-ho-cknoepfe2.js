@@ -96,6 +96,27 @@ if (FV) {
     pruefe('F9 ' + d[0] + ': Löschen ' + s0.sel + ' + Rückgängig = Original', typeof n3 === 'string' && sha(rueck(h, n3)) === sha(h));
   });
 }
+/* F11 (Entscheid David): neue Vorlage gegen spezifischere Regel: Selektor erhöhen, nie !important */
+if (FV && FV.spezifitaet) {
+  var sp = function (x) { return JSON.stringify(FV.spezifitaet(x)); };
+  pruefe('F11 Spezifität .nav ul a[aria-current="page"] = 0,2,2', sp('.nav ul a[aria-current="page"]') === '[0,2,2]');
+  pruefe('F11 Spezifität #a .b = 1,1,0; :where zählt 0; :not zählt Argument', sp('#a .b') === '[1,1,0]' && sp('.x:where(#y)') === '[0,1,0]' && sp('.x:not(#y)') === '[1,1,0]');
+  pruefe('F11 lose: Attribut/Zustand weg (Skript setzt aria-current erst später)', FV.lose('.nav ul a[aria-current="page"]') === '.nav ul a' && FV.lose('li:nth-child(2) > a') === 'li > a' && FV.lose('a::before') === null);
+  var NH = '<!DOCTYPE html><html><head><style>\n.nav ul a[aria-current="page"]{color:brown;font-weight:700}\n#kopf a{font-style:italic}\n</style></head><body><div class="nav"><ul><li><a href="#x">Eins</a></li></ul></div></body></html>';
+  var na = Q.analysiere(NH), nq = qVon(na, 'a', 0);
+  var passt = function (sel) { return sel === '.nav ul a' || sel === 'a'; };   // Ersatz für DOMParser: was im Browser am Link zutrifft
+  var nn = FV.neu(na, nq, 'pv', { color: '#00aa00' }, passt);
+  pruefe('F11 neue Vorlage: Selektor .pv.pv.pv (0,3,0 > 0,2,2), kein !important', typeof nn === 'string' && /\.pv\.pv\.pv ?\{[^}]*color: ?#00aa00/.test(nn) && nn.indexOf('!important') < 0);
+  pruefe('F11 Klasse pv am Link', typeof nn === 'string' && /<a href="#x" class="pv">/.test(nn));
+  pruefe('F11 Liste erkennt .pv.pv.pv als Vorlage .pv (Zeichen)', typeof nn === 'string' && FV.liste(Q.analysiere(nn)).some(function (v) { return v.klasse === 'pv' && v.sel === '.pv.pv.pv'; }));
+  pruefe('F11 Rückgängig = Original', typeof nn === 'string' && sha(rueck(NH, nn)) === sha(NH));
+  var nl = typeof nn === 'string' ? FV.loeschen(Q.analysiere(nn), '.pv.pv.pv') : null;
+  pruefe('F11 Löschen der erhöhten Vorlage: Regel und Klasse weg = Original', nl === NH);
+  pruefe('F11 ID-Gewicht: :not(#lw-vorrang)', FV.vorrangSel('pv', [{ spez: [1, 0, 1] }]) === '.pv:not(#lw-vorrang)' && sp('.pv:not(#lw-vorrang)') === '[1,1,0]');
+  pruefe('F11 nur Tags: .pv genügt', FV.vorrangSel('pv', [{ spez: [0, 0, 3] }]) === '.pv');
+  var nk = FV.neu(na, nq, 'pw', { 'font-size': '13pt' }, passt);
+  pruefe('F11 Eigenschaft ohne Gegenregel: .pw einfach', typeof nk === 'string' && /\n\.pw ?\{/.test(nk));
+}
 /* ---------- V Vergleichen (35p-l) ---------- */
 (function () { try { vm.runInContext(fs.readFileSync(path.join(P, 'src', 'js', '93-vergleich.js'), 'utf8'), ctx, { filename: '93-vergleich.js' }); } catch (e) { /* Teil 2 braucht die Oberfläche; Teil 1 (woerter) ist dann schon da */ } })();
 lade('35p-l-vergleich');
