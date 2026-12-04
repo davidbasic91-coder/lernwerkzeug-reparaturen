@@ -62,6 +62,19 @@ pruefe('C4 Bild steht am Ende der letzten Seite', !r.fehler && r.src.indexOf('<p
 pruefe('C4 Rückgängig = Original (sha256)', !r.fehler && sha(rueck(BH, r.src)) === sha(BH));
 pruefe('C4 Ergebnis lesbar, ein Element mehr', (function () { try { return Q.analysiere(r.src).el.length === ba.el.length + 1; } catch (e) { return false; } })());
 
+/* ---------- E Liste aufheben, wenn das Skript die Liste braucht ---------- */
+var LH = '<!DOCTYPE html><html><head></head><body><ul id="navliste"><li><a href="#v">Verstehen</a></li><li>Zwei</li></ul><ul id="frei"><li>Eins</li></ul><script>document.getElementById("navliste").classList.remove("offen");</script></body></html>';
+var la = Q.analysiere(LH);
+function liWahl(q) { var tk = Q.textknoten(la, q); return [q]; }
+var liA = qVon(la, 'li', 0), liF = qVon(la, 'li', 2);
+gleich('E1 Aufzählung auf «Verstehen» (Liste mit id im Skript): abgelehnt statt aufgehoben', R.liste(la, [liA], 'ul'), { fehler: 'listeId' });
+var lr = R.liste(la, [liF], 'ul');
+pruefe('E2 Liste mit id, die kein Skript nennt: Aufheben geht', typeof lr === 'string' && lr.indexOf('id="frei"') < 0 && lr.indexOf('Eins') > 0);
+pruefe('E2 Rückgängig = Original', typeof lr === 'string' && sha(rueck(LH, lr)) === sha(LH));
+var ln = R.liste(la, [liA], 'ol');
+pruefe('E3 Umbenennen ul -> ol bleibt erlaubt (id bleibt)', typeof ln === 'string' && ln.indexOf('<ol id="navliste">') > 0);
+pruefe('E4 Meldungstext für listeId da', /TEXTE\.listeId = /.test(fs.readFileSync(path.join(S, '35o-ho-band.js'), 'utf8')));
+
 /* ---------- D Texte und Rahmen ---------- */
 var band = fs.readFileSync(path.join(S, '35o-ho-band.js'), 'utf8'), anz = fs.readFileSync(path.join(S, '35p-g-anzeige.js'), 'utf8');
 pruefe('D1 falsche Meldung «keinen head- und keinen body-Teil» ist weg', band.indexOf('keinen head- und keinen body-Teil.\'') < 0);

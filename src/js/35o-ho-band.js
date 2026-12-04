@@ -421,6 +421,10 @@
       var L = elternQ(a, lis[0]);
       if (!L || !/^(ul|ol)$/.test(knoten(a, L).tagName)) return fehl('art');
       if (knoten(a, L).tagName !== art) return Q().benenneUm(a, L, art);
+      /* nacht-cknoepfe: Aufheben nimmt <ul>/<ol> samt Kennung weg. Braucht das Skript der Datei diese id (Lernbegleiter: <ul id="navliste">), bricht es danach mit
+         «Cannot read properties of null» (gemessen in ls107, «Aufzählung» auf «Verstehen» in der Navigation): dann lieber nicht aufheben. */
+      var lid = attr(knoten(a, L), 'id');
+      if (lid && a.el.some(function (n, i) { return n.tagName === 'script' && Q().ausschnitt(a, i + 1).indexOf(lid) >= 0; })) return fehl('listeId');
       return R.listeAuf(a, L);
     }
     if (lis.some(Boolean)) return fehl('gemischt');
@@ -2711,6 +2715,7 @@
   });
 
   /* ---------- Block 3 (nacht-band): Seite (quer, Papier, Ränder, Titel, Seitenzahl), Fussnoten, Nummerierung ---------- */
+  TEXTE.listeId = 'Das Skript der Datei braucht diese Liste (Kennung im Skript genannt). Aufheben würde sie entfernen und die Seite bräche. Ändern im Code-Feld, wenn das gewollt ist.';   // nacht-cknoepfe
   TEXTE.ol = 'Zuerst in eine nummerierte Liste klicken.';
   TEXTE.liste = 'Zuerst in eine Liste klicken.';
   TEXTE.eins = 'Die Liste beginnt schon bei 1.';
