@@ -339,5 +339,23 @@ module.exports = function (T) {
   gleich('C22 Baustein von Element', R.bausteinVon(bx, bd1), '<div id="d1" class="k"><p id="p2">A <b>fett</b></p></div>'); gleich('C22 Baustein: nicht body', R.bausteinVon(bx, qVon(bx, 'body', 0)), { fehler: 'wahl' });
   gleich('C22 Baustein ohne ids', R.ohneIds('<div id="d1" class="k"><p id=\'p2\' data-id="x">A</p><a href="#id=1">l</a></div>'), '<div class="k"><p data-id="x">A</p><a href="#id=1">l</a></div>');
   gleich('C22 Text eines Elements', R.textVon(bx, qVon(bx, 'section', 0)), 'Hallo Welt A fett');
+
+  /* C23 Block 7: Textstücke, Ersetzen im Element, Wort an der Schreibmarke, Übersetzen als reiner Text */
+  var HX = '<!DOCTYPE html><html><head><title>T</title><style>p{}</style></head><body>\n<section class="page"><h2 id="h">Titel</h2><p id="a">Das ist ein Fehlr im Satz.</p><ul><li>Punkt <b>fett</b> eins</li></ul><div><p>Im&nbsp;Kasten</p></div><script>var x="<p>nein</p>";</script></section>\n</body></html>';
+  var hx = Q.analysiere(HX), hp = qVon(hx, 'p', 0), hli = qVon(hx, 'li', 0), hp2 = qVon(hx, 'p', 1);
+  gleich('C23 Textstücke', R.textEinheiten(hx).map(function (u) { return u.text; }), ['Titel', 'Das ist ein Fehlr im Satz.', 'Punkt fett eins', 'Im Kasten']);
+  gleich('C23 Textstücke im Element', R.textEinheiten(hx, qVon(hx, 'ul', 0)).map(function (u) { return u.q; }), [hli]);
+  s = R.textErsetzenIn(hx, hp, 'Fehlr', 'Fehler'); diff('C23 Ersetzen im Element', HX, s, { alt: '', neu: 'e' });
+  gleich('C23 Ersetzen mit Leerzeichen trifft &nbsp;', R.textErsetzenIn(hx, hp2, 'Im Kasten', 'Im Rahmen'), HX.replace('Im&nbsp;Kasten', 'Im Rahmen'));
+  gleich('C23 Ersetzen über Formatierung: Fehler', R.textErsetzenIn(hx, hli, 'Punkt fett', 'X'), { fehler: 'stelle' });
+  s = R.textErsetzenIn(hx, hli, 'fett', 'kräftig'); enthaelt('C23 Ersetzen im fetten Teil', s, '<li>Punkt <b>kräftig</b> eins</li>');
+  var st = R.wortAnStelle(hx, { q: hp, i0: 0, o0: 14, i1: 0, o1: 14 }); gleich('C23 Wort an der Schreibmarke', [st.wort, st.o0, st.o1, st.satz], ['Fehlr', 12, 17, 'Das ist ein Fehlr im Satz.']);
+  gleich('C23 Wort aus Markierung über zwei Wörter', R.wortAnStelle(hx, { q: hp, i0: 0, o0: 4, i1: 0, o1: 11 }), { fehler: 'wort' });
+  gleich('C23 Wort ersetzen', R.wortErsetzen(hx, st, 'Irrtum'), HX.replace('Fehlr', 'Irrtum'));
+  s = R.einheitenTexte(hx, [{ q: hp, text: 'This is <an> error.' }, { q: hli, text: 'Point bold one' }]); diff('C23 Übersetzen', HX, s);
+  enthaelt('C23 Übersetzen: ein Textknoten', s, '<p id="a">This is &lt;an> error.</p>'); enthaelt('C23 Übersetzen: Formatierung wird reiner Text', s, '<li>Point bold one</li>');
+  gleich('C23 Formatierung im Element', [R.mitFormat(hx, hp), R.mitFormat(hx, hli)], [false, true]);
+  gleich('C23 Objekt im Element', [R.hatObjekt(hx, hp), R.hatObjekt(hx, hli), (function () { var o = Q.analysiere('<p>a <img src=x> b</p>'); return R.hatObjekt(o, qVon(o, 'p', 0)); })()], [false, false, true]);
+  gleich('C23 Kasten mit Text zählt', R.textEinheiten(Q.analysiere('<div class=k>Hallo <b>du</b></div><div><p>x</p></div>')).map(function (u) { return u.text; }), ['Hallo du', 'x']);
   T.fehler = (T.fehler || 0) + fehler0; T.ok = (T.ok || 0) + ok0;
 };

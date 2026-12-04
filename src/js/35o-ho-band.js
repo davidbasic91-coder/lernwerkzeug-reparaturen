@@ -1288,6 +1288,56 @@
     return t.join('').replace(/\s+/g, ' ').trim();
   };
 
+  /* ---------- Block 7 (nacht-band): Textstücke für die Claude-Hilfen, Ersetzen im Text eines Elements, Wort an der Schreibmarke ---------- */
+  var EINHEIT = /^(p|li|h[1-6]|td|th|dt|dd|figcaption|caption|blockquote|summary|legend)$/, NICHT_IN = /^(script|style|template|noscript|head|svg|math|textarea|select)$/;
+  var KASTEN = /^(div|section|article|aside|header|footer)$/;
+  function hatEinheitInnen(n) { return kinder(n).some(function (k) { return k.tagName && (EINHEIT.test(k.tagName) || /^(div|section|article|table|ul|ol|dl|figure|aside|nav|header|footer|main)$/.test(k.tagName) || hatEinheitInnen(k)); }); }
+  R.textEinheiten = function (a, imQ) {   // [{q, text}] in Dokumentreihenfolge; nur innerste Textblöcke; imQ: nur in diesem Element (oder es selbst)
+    var l = [], wurzel = imQ ? knoten(a, imQ) : null;
+    a.el.forEach(function (n, i) {
+      if (!(EINHEIT.test(n.tagName) || (KASTEN.test(n.tagName) && kinder(n).some(function (k) { return k.nodeName === '#text' && /\S/.test(k.value); }))) || hatEinheitInnen(n)) return;   // Kasten mit Text direkt darin zählt auch
+      for (var p = n, drin = !wurzel; p && p.tagName; p = p.parentNode) { if (NICHT_IN.test(p.tagName)) return; if (p === wurzel) drin = true; }
+      if (!drin) return;
+      var t = R.textVon(a, i + 1); if (t) l.push({ q: i + 1, text: t });
+    });
+    return l;
+  };
+  function textMuster(s) { return new RegExp(String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '[ \\u00A0]')); }
+  R.textErsetzenIn = function (a, q, falsch, richtig) {   // erste Stelle in einem Textknoten des Elements; über Formatierungsgrenzen hinweg: Fehler 'stelle'
+    falsch = String(falsch || ''); if (!falsch) return fehl('leer');
+    var tk = Q().textknoten(a, q), re = textMuster(falsch);
+    for (var i = 0; i < tk.length; i++) {
+      var m = re.exec(tk[i].wert); if (!m) continue;
+      return Q().ersetzeText(a, q, i, tk[i].wert, tk[i].wert.slice(0, m.index) + String(richtig == null ? '' : richtig) + tk[i].wert.slice(m.index + m[0].length));
+    }
+    return fehl('stelle');
+  };
+  R.wortAnStelle = function (a, m) {   // {q, i, o0, o1, wort, satz} aus der Markierung (ein Textknoten) oder dem Wort an der Schreibmarke
+    if (!m || !m.q || m.i0 == null) return fehl('keine');
+    if (m.i1 != null && m.i1 !== m.i0) return fehl('wort');
+    var tk = Q().textknoten(a, m.q)[m.i0]; if (!tk) return fehl('keine');
+    var w = tk.wert, o0 = m.o0, o1 = m.o1 == null ? m.o0 : m.o1, B_ = /[\p{L}\p{N}'’-]/u;
+    if (o0 === o1) { while (o0 > 0 && B_.test(w.charAt(o0 - 1))) o0--; while (o1 < w.length && B_.test(w.charAt(o1))) o1++; }
+    var wort = w.slice(o0, o1).trim(); if (!wort || /\s/.test(wort) || wort.length > 60) return fehl('wort');
+    var blk = m.q; for (var n = knoten(a, m.q); n && n.tagName; n = n.parentNode) if (EINHEIT.test(n.tagName) && n.lwQ) { blk = n.lwQ; break; }
+    return { q: m.q, i: m.i0, o0: o0, o1: o1, wort: wort, vorher: w, satz: R.textVon(a, blk).slice(0, 600) };
+  };
+  R.wortErsetzen = function (a, st, neu) {
+    var tk = Q().textknoten(a, st.q)[st.i]; if (!tk || tk.wert !== st.vorher) return fehl('stelle');
+    return Q().ersetzeText(a, st.q, st.i, st.vorher, st.vorher.slice(0, st.o0) + String(neu) + st.vorher.slice(st.o1));
+  };
+  R.einheitenTexte = function (a, liste) {   // [{q, text}] -> Inhalt jedes Elements durch reinen Text ersetzen; ein Textknoten: nur dieser
+    var src = a.src, fehler = null;
+    liste.slice().sort(function (x, y) { return y.q - x.q; }).forEach(function (z) {
+      if (fehler) return; var b = Q().analysiere(src), n = knoten(b, z.q), ks = kinder(n);
+      var r = ks.length === 1 && ks[0].nodeName === '#text' ? Q().ersetzeText(b, z.q, 0, ks[0].value, z.text) : Q().ersetzeInnen(b, z.q, escT(z.text));
+      if (istFehler(r)) fehler = r; else src = r;
+    });
+    return fehler || src;
+  };
+  R.hatObjekt = function (a, q) { var ja = false; (function geh(n) { kinder(n).forEach(function (k) { if (!k.tagName) return; if (/^(img|svg|video|audio|iframe|object|embed|canvas|input|select|textarea|button|math|picture)$/.test(k.tagName)) ja = true; else geh(k); }); })(knoten(a, q)); return ja; };
+  R.mitFormat = function (a, q) { return kinder(knoten(a, q)).some(function (k) { return !!k.tagName; }); };
+
 })();
 
 /* =====================================================================================
@@ -2591,7 +2641,8 @@
     var alt = htmlText(andereHtml), neu = htmlText(O().quelle()), teile = LW.vergleich.woerter(alt, neu), l = [];
     teile.forEach(function (t, i) {
       if (t.art === 'gleich') return;
-      var vor = i > 0 && teile[i - 1].art === 'gleich' ? teile[i - 1].text.slice(-40) : '', nach = teile[i + 1] && teile[i + 1].art === 'gleich' ? teile[i + 1].text.slice(0, 40) : '';
+      var j = i - 1, k = i + 1; while (j >= 0 && teile[j].art !== 'gleich') j--; while (k < teile.length && teile[k].art !== 'gleich') k++;
+      var vor = j >= 0 ? teile[j].text.slice(-40) : '', nach = k < teile.length ? teile[k].text.slice(0, 40) : '';
       l.push({ art: t.art === 'neu' ? 'ok' : 'hinweis', text: (t.art === 'neu' ? 'Neu: «' : t.art === 'weg' ? 'Weg: «' : 'Geändert: «') + t.text.trim().slice(0, 200) + '»' + (vor || nach ? ' (… ' + vor.trim() + ' ▸ ' + nach.trim() + ' …)' : '') });
     });
     return { gleich: !l.length, eintraege: l };
@@ -2606,6 +2657,136 @@
       return true;
     });
   });
+
+  /* ---------- Block 7 (nacht-band): Claude-Hilfen im Original (Grammatik, Synonyme, Übersetzen, Kontext, Änderungen prüfen), eigene Wörter ---------- */
+  var HI_FEHLT = 'Claude-Hilfen (90–92) fehlen.';
+  function HI() { return LW.hilfe; }
+  function hiA() { return LW.hilfe && LW.hilfe.auftraege; }
+  function hiGrund() { return HI() && hiA() ? (HI().grund() || true) : HI_FEHLT; }
+  function hiStill() { /* Abbruch und Fehler zeigt der Sende-Dialog */ }
+  function einheitenJetzt() { var a = O().analyse(), w = O().wahl(); return R.textEinheiten(a, w && w.q || 0).map(function (u) { return { q: u.q, text: hiA().glatt(u.text), html: escHt(hiA().glatt(u.text)) }; }); }
+  function escHt(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  var STELLE_TEXT = 'Die Stelle steht nicht mehr so im Text oder geht über eine Formatierung (fett, Link …). Bitte von Hand ändern.';
+  /* Liste mit Übernehmen/Verwerfen je Eintrag; uebernimm(e) -> true, wenn geschrieben */
+  function hiListe(titel, eintraege, zeile, uebernimm, kopf) {
+    var el = ui.el, liste = eintraege.slice(), halter = el('div', { class: 'lw-hilfe-liste', 'data-hilfe': 'ho-liste' });
+    function zeichne() {
+      halter.textContent = '';
+      if (!liste.length) { halter.appendChild(el('p', { text: 'Alle Vorschläge sind erledigt.' })); return; }
+      liste.forEach(function (e) {
+        halter.appendChild(el('div', { class: 'lw-hilfe-zeile', 'data-hilfe': 'vorschlag' }, [el('div', { class: 'lw-hilfe-inhalt' }, zeile(e)), el('div', { class: 'lw-hilfe-knoepfe' }, [
+          ui.knopf('Übernehmen', 'klein', function () { if (uebernimm(e)) { liste = liste.filter(function (x) { return x !== e; }); zeichne(); } }),
+          ui.knopf('Verwerfen', 'klein', function () { liste = liste.filter(function (x) { return x !== e; }); zeichne(); })])]));
+      });
+    }
+    zeichne();
+    return ui.dialog({ titel: titel, breite: 640, inhalt: el('div', { class: 'lw-feldgruppe' }, (kopf ? [el('p', { class: 'lw-text-leise', text: kopf })] : []).concat([halter])), knoepfe: [{ text: 'Schliessen', art: 'ghost' }] });
+  }
+  function ersetzeSchritt(titel, q, falsch, richtig) {
+    var neu = R.textErsetzenIn(O().analyse(), q, falsch, richtig);
+    if (R.istFehler(neu)) { toast(STELLE_TEXT); return false; }
+    schreibe(titel, neu, { ansicht: 'struktur' }); return true;
+  }
+  function zeileMitStelle(text, falsch, richtig, grund) {
+    var el = ui.el, i = text.indexOf(falsch), vor = i > 0 ? text.slice(Math.max(0, i - 30), i) : '', nach = i >= 0 ? text.slice(i + falsch.length, i + falsch.length + 30) : '';
+    return [el('div', {}, [(i > 30 ? '…' : '') + vor, el('s', { text: falsch }), ' ', el('ins', { text: richtig || '(löschen)' }), nach]), grund ? el('div', { class: 'lw-text-leise', text: grund }) : null];
+  }
+  def('hilfe.grammatik', hiGrund, function () {
+    var us = einheitenJetzt(); if (!us.length) { toast('Kein Text zum Prüfen.', 'hinweis'); return false; }
+    var A = hiA(), w = O().wahl();
+    HI().senden({ titel: 'Grammatik prüfen' + (w && w.q ? ' (gewähltes Element)' : ' (ganze Datei)'), wozu: 'die Grammatik prüft', text: us.map(function (u) { return u.text; }).join('\n'), auftrag: A.grammatik.baue(us), json: true, schweiz: false }).then(function (r) {
+      var erg = A.grammatik.lies(r.daten, us);
+      if (!erg) { toast('Die Antwort von Claude war nicht lesbar. Versuch es noch einmal.', 'fehler'); return; }
+      if (!erg.vorschlaege.length) { toast('Claude hat keine Fehler gefunden. Das ist keine Garantie: Lies den Text trotzdem selbst.', 'ok'); return; }
+      hiListe('Grammatik prüfen', erg.vorschlaege, function (v) { return zeileMitStelle(us[v.u].text, v.falsch, v.richtig, v.grund); }, function (v) { return ersetzeSchritt('Grammatik', us[v.u].q, v.falsch, v.richtig); }, 'Claude kann sich irren. Jede Übernahme ist ein Schritt (Rückgängig).');
+    }, hiStill);
+    return true;
+  });
+  def('hilfe.synonyme', hiGrund, function () {
+    return O().holeAuswahl().then(function (m) {
+      var st = R.wortAnStelle(O().analyse(), m);
+      if (R.istFehler(st)) { toast(st.fehler === 'wort' ? 'Bitte ein einzelnes Wort markieren oder die Schreibmarke in ein Wort setzen.' : 'Zuerst die Schreibmarke in ein Wort setzen (Doppelklick in den Text).', 'hinweis'); return false; }
+      var A = hiA();
+      HI().senden({ titel: 'Synonyme für «' + st.wort + '»', wozu: 'Synonyme für das Wort «' + st.wort + '» vorschlägt', text: st.satz, auftrag: A.synonyme.baue(st.wort, st.satz), json: true, stufe: 'schnell' }).then(function (r) {
+        var liste = A.synonyme.lies(r.daten, st.wort);
+        if (!liste) { toast('Die Antwort von Claude war nicht lesbar. Versuch es noch einmal.', 'fehler'); return; }
+        if (!liste.length) { toast('Claude kennt kein passendes Synonym für «' + st.wort + '».', 'hinweis'); return; }
+        var dlg = hiListe('Synonyme für «' + st.wort + '»', liste, function (s) { return [ui.el('strong', { text: s.wort }), s.hinweis ? ui.el('span', { class: 'lw-text-leise', text: ' ' + s.hinweis }) : null]; }, function (s) {
+          var neu = R.wortErsetzen(O().analyse(), st, s.wort); if (R.istFehler(neu)) { toast(STELLE_TEXT); return false; }
+          schreibe('Synonym', neu, { ansicht: 'struktur' }); if (dlg && dlg.schliessen) dlg.schliessen(); return true;
+        });
+      }, hiStill);
+      return true;
+    });
+  });
+  def('hilfe.uebersetzen', hiGrund, function (arg) {
+    var us = einheitenJetzt(); if (!us.length) { toast('Kein Text zum Übersetzen.', 'hinweis'); return false; }
+    var A = hiA();
+    var go = function (sprache) {
+      HI().senden({ titel: 'Übersetzen: ' + sprache.name, wozu: 'den Text übersetzt (' + sprache.name + ')', text: us.map(function (u) { return u.text; }).join('\n'), auftrag: A.uebersetzen.baue(us, sprache), json: true, schweiz: false }).then(function (r) {
+        var erg = A.uebersetzen.lies(r.daten, us, sprache);
+        if (!erg || !erg.zeilen.length) { toast('Die Antwort von Claude war nicht brauchbar. Versuch es noch einmal.', 'fehler'); return; }
+        var a = O().analyse(), obj = erg.zeilen.filter(function (z) { return R.hatObjekt(a, us[z.u].q); }).length;
+        erg.zeilen = erg.zeilen.filter(function (z) { return !R.hatObjekt(a, us[z.u].q); });
+        if (!erg.zeilen.length) { toast('Alle übersetzten Stücke enthalten Bilder oder Objekte; sie bleiben unverändert.', 'hinweis'); return; }
+        var mitF = erg.zeilen.filter(function (z) { return R.mitFormat(a, us[z.u].q); }).length;
+        ui.frage('Übersetzung übernehmen', erg.zeilen.length + ' Textstücke werden ersetzt' + (erg.fehlend ? ', ' + erg.fehlend + ' fehlen in der Antwort und bleiben' : '') + '. ' + (mitF ? mitF + ' davon haben Formatierung im Text (fett, Link …); sie werden zu reinem Text. ' : '') + (obj ? obj + ' mit Bild oder Objekt darin bleiben unverändert. ' : '') + 'Alles ist ein Schritt (Rückgängig).', 'Übernehmen').then(function (ja) {
+          if (ja) schreibe('Übersetzen: ' + sprache.name, R.einheitenTexte(O().analyse(), erg.zeilen.map(function (z) { return { q: us[z.u].q, text: z.text }; })), { ansicht: 'struktur' });
+        });
+      }, hiStill);
+      return true;
+    };
+    var id = arg && (arg.sprache || arg);
+    var s0 = A.SPRACHEN.filter(function (s) { return s.id === id; })[0]; if (s0) return go(s0);
+    menuBei(document.activeElement, A.SPRACHEN.map(function (s) { return { text: s.name, aktion: function () { B.fuehre('hilfe.uebersetzen', s.id); } }; }), 'Übersetzen in …');
+    return true;
+  });
+  /* Kontext für Claude: nummerierte Textstücke + Antwortform; «Änderungen von Claude prüfen» liest die Antwort (nichts geht an einen Server) */
+  B.kontextText = function () {
+    var us = einheitenJetzt(), a = O().analyse(), t = '';
+    for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'title') { t = R.textVon(a, i + 1); break; }
+    return ['Kontext aus dem Lernwerkzeug: Text der HTML-Datei «' + (t || 'ohne Titel') + '», in nummerierten Absätzen.', 'Wenn du Änderungen vorschlägst, antworte mit einer JSON-Liste in dieser Form:',
+      '[{"absatz":1,"alt":"wörtlicher Ausschnitt aus dem Absatz","neu":"neuer Text für diesen Ausschnitt"}]', 'Der Ausschnitt «alt» muss im Absatz genau so vorkommen und darf nicht über fett, kursiv oder Links hinweggehen.', '',
+      us.map(function (u, i) { return '[' + (i + 1) + '] ' + u.text; }).join('\n')].join('\n');
+  };
+  B.kontextLies = function (text) {   // -> {liste:[{u, q, alt, neu}], verworfen} | null
+    var us = einheitenJetzt(), roh; try { roh = JSON.parse(String(text).trim().replace(/^```(json)?|```$/g, '')); } catch (e) { return null; }
+    if (roh && Array.isArray(roh.aenderungen)) roh = roh.aenderungen; if (!Array.isArray(roh)) return null;
+    var l = [], v = 0;
+    roh.forEach(function (x) { var nr = x && Number(x.absatz), u = us[nr - 1]; if (!u || typeof x.alt !== 'string' || typeof x.neu !== 'string' || !x.alt || u.text.indexOf(hiA().glatt(x.alt)) < 0) { v++; return; } l.push({ u: nr - 1, q: u.q, alt: hiA().glatt(x.alt), neu: x.neu, text: u.text }); });
+    return { liste: l, verworfen: v };
+  };
+  def('hilfe.kontext', function () { return hiA() ? true : HI_FEHLT; }, function () {
+    var text = B.kontextText(), fertig = function () { toast('Der Kontext ist kopiert. Füge ihn bei Claude ein. Entferne vorher Namen und Angaben von Lernenden.', 'ok'); };
+    var zeige = function () { var f = ui.el('textarea', { class: 'lw-eingabe', rows: '12', readonly: 'readonly', 'aria-label': 'Kontext für Claude', 'data-hilfe': 'kontext-text' }); f.value = text; ui.dialog({ titel: 'Kontext für Claude', breite: 640, inhalt: ui.el('div', { class: 'lw-feldgruppe' }, [ui.el('p', { text: 'Das Kopieren ging nicht von selbst. Der Text ist markiert: Kopiere ihn mit ⌘C und füge ihn bei Claude ein.' }), f]), knoepfe: [{ text: 'Schliessen', art: 'ghost' }] }); f.focus(); f.select(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(fertig, zeige); else zeige();
+    return true;
+  });
+  B.vorschlaegeZeigen = function (text) {
+    var erg = B.kontextLies(text); if (!erg) { toast('Das ist keine lesbare Antwort (erwartet: JSON-Liste mit absatz, alt, neu).', 'fehler'); return false; }
+    if (!erg.liste.length) { toast('Keine Änderung passt zum Text' + (erg.verworfen ? ' (' + erg.verworfen + ' verworfen)' : '') + '.', 'hinweis'); return false; }
+    hiListe('Änderungen von Claude prüfen', erg.liste, function (x) { return zeileMitStelle(x.text, x.alt, x.neu, ''); }, function (x) { return ersetzeSchritt('Änderung von Claude', x.q, x.alt, x.neu); }, erg.verworfen ? erg.verworfen + ' Einträge passten nicht zum Text und fehlen hier.' : 'Jede Übernahme ist ein Schritt (Rückgängig).');
+    return true;
+  };
+  def('hilfe.vorschlaege', function () { return hiA() ? true : HI_FEHLT; }, function (arg) {
+    if (typeof arg === 'string') return B.vorschlaegeZeigen(arg);
+    var f = ui.el('textarea', { class: 'lw-eingabe', rows: '10', 'aria-label': 'Antwort von Claude', 'data-hilfe': 'antwort', placeholder: '[{"absatz":1,"alt":"…","neu":"…"}]' });
+    ui.dialog({ titel: 'Änderungen von Claude prüfen', breite: 640, eingabe: true, inhalt: ui.el('div', { class: 'lw-feldgruppe' }, [ui.el('p', { text: 'Füge hier die Antwort von Claude ein (nach «Kontext für Claude kopieren»). Du siehst danach jede Änderung einzeln. Es geht nichts an Claude.' }), f]),
+      knoepfe: [{ text: 'Abbrechen', art: 'ghost' }, { text: 'Prüfen', art: 'haupt', aktion: function () { B.vorschlaegeZeigen(f.value); } }] });
+    return true;
+  });
+  def('hilfe.fenster', function () { return HI() ? true : HI_FEHLT; }, function () {
+    menuBei(document.activeElement, [['Grammatik prüfen (mit Claude)', 'hilfe.grammatik'], ['Synonyme (mit Claude)', 'hilfe.synonyme'], ['Übersetzen (mit Claude) …', 'hilfe.uebersetzen'], ['Kontext für Claude kopieren', 'hilfe.kontext'], ['Änderungen von Claude prüfen …', 'hilfe.vorschlaege'], ['Claude-Hilfen ein oder aus …', 'hilfe.schalter']].map(function (x) {
+      var g = B.aktiv(x[1]); return { text: x[0], gesperrt: g === true ? undefined : g, aktion: function () { B.fuehre(x[1]); } };
+    }), 'Claude-Hilfen');
+    return true;
+  });
+  alias('panel:claude-hilfen', 'hilfe.fenster');
+  /* Einstellungen ohne Dokument: Dialoge des Werkzeugs (ändern nur Einstellungen bzw. Wortlisten, nie die Datei) */
+  function werkzeugDialog(id) { def(id, function () { var b = LW.befehle && LW.befehle[id]; if (!b) return 'Fehlt in dieser Fassung.'; try { var g = b.aktiv ? b.aktiv() : true; return g === undefined ? true : g; } catch (e) { return 'Das geht gerade nicht.'; } }, function () { return LW.befehle[id].ausfuehren(); }); }
+  werkzeugDialog('hilfe.schalter');
+  /* Eigene Wörter gelten für alle Dokumente (Ablage), nicht für ein Werkzeug-Dokument: der Werkzeug-Grund «Öffne zuerst ein Dokument» gilt hier nicht */
+  def('sprache.eigene-woerter', function () { return LW.befehle && LW.befehle['sprache.eigene-woerter'] ? true : 'Fehlt in dieser Fassung.'; }, function () { return LW.befehle['sprache.eigene-woerter'].ausfuehren(); });
 
   /* ---------- Gründe für alles, was (noch) nicht gebaut ist ---------- */
   var NUR_WERKZEUG = 'Gilt nur für Dokumente im Werkzeug. Im Original-Modus gibt es dafür kein Gegenstück in der HTML.';
@@ -2630,7 +2811,7 @@
     'vorlagenpaket.zeigen': NUR_WERKZEUG, 'blattdesign.zeigen': NUR_WERKZEUG, 'design.zeigen': 'Designs: gelten für Werkzeug-Dokumente; im Original die Stilregeln rechts (35j).', 'design.anwenden': 'Designs: gelten für Werkzeug-Dokumente.',
     'seite.doppelseiten': 'Im Original nicht übertragbar: Die HTML hat einzelne Seiten; Chrome druckt keine Doppelseiten (Druckbogen). Für Druckbogen das PDF in einem Programm mit Broschürendruck drucken (z. B. Acrobat Reader: Drucken > Broschüre).',
     'tabs.dialog': 'Tabstopps: noch nicht gebaut (Davids Ja: Annäherung mit Füllpunkten folgt).',
-    'verweise.zeigen': 'Verweise: «Verweis» setzt Links auf Sprungziele; eine Liste ist noch nicht gebaut.', 'spruenge.zeigen': 'Sprünge: noch nicht gebaut.', 'verzeichnis.kuerzel': 'Verzeichnis-Kürzel: noch nicht gebaut.', 'hilfe.grammatik': 'Grammatik: noch nicht gebaut.', 'hilfe.synonyme': 'Synonyme: noch nicht gebaut.',     'hilfe.uebersetzen': 'Übersetzen: noch nicht gebaut.', 'sprache.pruefsprache': 'Prüfsprache: noch nicht gebaut (lang-Attribut).',
+    'verweise.zeigen': 'Verweise: «Verweis» setzt Links auf Sprungziele; eine Liste ist noch nicht gebaut.', 'spruenge.zeigen': 'Sprünge: noch nicht gebaut.', 'verzeichnis.kuerzel': 'Verzeichnis-Kürzel: noch nicht gebaut.',        'sprache.pruefsprache': 'Prüfsprache: noch nicht gebaut (lang-Attribut).',
     'schutz.zeigen': 'Schutz: «Sperren» im Reiter Element setzt data-lw-gesperrt; ein Dialog ist noch nicht gebaut.', 'fassung.zeigen': 'Fassung: «Fassung» im Reiter Element setzt data-lw-fassung; die Umschaltung ist noch nicht gebaut.',
     'notizen.zeigen': 'Notizen: «Notiz» im Reiter Element setzt data-lw-notiz; die Ansicht ist noch nicht gebaut.', 'zeichnen.zeigen': 'Zeichnen: noch nicht gebaut.', 'aufnahme.zeigen': 'Aufnahme: nur Ansicht; noch nicht gebaut.',
     'pdfwerkstatt.zeigen': 'PDF-Werkstatt: für das Original «PDF» oben im Kopf (35i/35m).', 'import.docx': NUR_WERKZEUG, 'randreiter.zeigen': 'Randreiter: noch nicht gebaut.', 'randreiter.umschalten': 'Randreiter: noch nicht gebaut.',
@@ -2640,7 +2821,7 @@
     'animation.effekt.ausblenden': 'Ausgangs-Effekte lassen den Inhalt in der HTML danach unsichtbar; sinnvoll erst in einer Bildschirmpräsentation (Schau), die im Original-Modus noch nicht gebaut ist.', 'animation.effekt.hinausfliegen': 'Ausgangs-Effekte lassen den Inhalt in der HTML danach unsichtbar; noch nicht gebaut (braucht die Schau).',
     'objekt.einfuegen': 'Objekt einfügen: «Einfügen» → HTML (35k).', 'objekt.einfuegen-original': 'Objekt einfügen: «Einfügen» → HTML (35k).'
   };
-  var DURCH = /^(ho\.|befehlsfeld|einstellungen|hilfe\.(zeigen|tasten|ueber)|app\.|band\.|anzeige\.|export\.pdf|export\.broschuere)/;
+  var DURCH = /^(ho\.|befehlsfeld|einstellungen|hilfe\.(zeigen|tasten|ueber)(?![\w-])|app\.|band\.|anzeige\.|export\.pdf|export\.broschuere)/;
   B.betroffen = function (id) { return !!id && !DURCH.test(id); };
   B.aktiv = function (id) {
     var b = BEF[id];
