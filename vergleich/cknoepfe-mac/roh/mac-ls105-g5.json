@@ -1,0 +1,202 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/ls105.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls105-g5",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/mac-ls105-g5",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 5 Formatierung l\\u00f6schen auf fettem Wort\""
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "wort",
+    "wort": "Abgrenzen"
+   },
+   {
+    "art": "eval",
+    "js": "JSON.stringify(LW.hoOriginal.wahl()).slice(0,200)"
+   },
+   {
+    "art": "klick",
+    "befehl": "text.format-weg"
+   },
+   {
+    "art": "download",
+    "name": "fett-nach"
+   },
+   {
+    "art": "oeffneTab",
+    "url": "@dl",
+    "js": "({fettMitWort:[...document.querySelectorAll('b,strong')].filter(e=>e.textContent.trim()===\"Abgrenzen\").length,wortDa:document.body.innerText.indexOf(\"Abgrenzen\")>=0})"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "rueck",
+    "max": 20
+   },
+   {
+    "art": "download",
+    "name": "fett-rueck"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:54:12.699Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 102,
+    "pickerAufrufe": 1,
+    "bereitMs": 974
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 5 Formatierung l\\u00f6schen auf fettem Wort\"",
+   "wert": "=== 5 Formatierung löschen auf fettem Wort"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "wort",
+   "wort": "Abgrenzen",
+   "r1": {
+    "ok": true,
+    "eltern": "<b data-lw-q-qcyzep9c=\"738\">Abgrenzen</b>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<b data-lw-q-qcyzep9c=\"738\">Abgrenzen</b>"
+   },
+   "auswahl": "Abgrenzen",
+   "ce": true
+  },
+  {
+   "schritt": "eval",
+   "js": "JSON.stringify(LW.hoOriginal.wahl()).slice(0,200)",
+   "wert": "{\"art\":\"wahl\",\"q\":738,\"tag\":\"b\",\"text\":\"Abgrenzen\",\"anzahl\":1,\"kette\":[1,7,680,720,733,738],\"rechteck\":{\"x\":894.1875,\"y\":6613.390625,\"b\":197.078125,\"h\":19.796875}}"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "text.format-weg",
+   "info": {
+    "label": "Formatierung löschen",
+    "disabled": null,
+    "titel": "Direkte Formatierung entfernen (Schrift, Grösse, Farbe, Zeilenabstand)"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Formatierung löschen"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Formatierung löschen"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Formatierung löschen"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": true,
+   "quelleGleichOriginal": false,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "download",
+   "name": "fett-nach",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls105-g5/fett-nach/ls105.html",
+   "sha": "83128f1cf2738c41972ecd6fa3c06fba246e7daaa6c3a3911880ca1c49a6fd84",
+   "gleichOriginal": false,
+   "bytes": 5182630,
+   "quelleGleichDownload": true
+  },
+  {
+   "schritt": "oeffneTab",
+   "url": "http://127.0.0.1:9901/b-ckbeleg-tmp/dl/mac-ls105-g5/fett-nach/ls105.html",
+   "wert": {
+    "fettMitWort": 0,
+    "wortDa": true
+   },
+   "ausnahme": null,
+   "bild": null
+  },
+  {
+   "schritt": "rueck",
+   "klicks": 1,
+   "quelleGleichOriginal": true
+  },
+  {
+   "schritt": "download",
+   "name": "fett-rueck",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls105-g5/fett-rueck/ls105.html",
+   "sha": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+   "gleichOriginal": true,
+   "bytes": 5182637,
+   "quelleGleichDownload": true
+  }
+ ],
+ "shaOriginal": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "letzterDl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls105-g5/fett-rueck/ls105.html",
+ "ende": "2026-12-04T13:54:45.472Z",
+ "konsolenFehler": [
+  "Log.entryAdded {\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1796392476823.408,\"url\":\"http://127.0.0.1:9901/favicon.ico\",\"networkRequestId\":\"8842.198\"}}"
+ ]
+}

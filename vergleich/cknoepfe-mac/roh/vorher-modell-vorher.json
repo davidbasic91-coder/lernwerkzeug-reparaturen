@@ -1,0 +1,147 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/modell.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/dl/modell-vorher",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/profil/9900",
+  "schritte": [
+   {
+    "art": "wort",
+    "wort": "David"
+   },
+   {
+    "art": "eval",
+    "js": "LW.hoOriginal.holeAuswahl().then(m=>{const a=LW.hoOriginal.analyse();const R=LW.hoBand.rein;const f=R.pruefeAuswahl(a,m);let r=null;try{r=f||R.formatWeg(a,m.stelle?R.wort(a,m):m)}catch(e){r=\"EXC \"+e.message}return {m:JSON.stringify(m).slice(0,400),pruef:f,wahl:JSON.stringify(LW.hoOriginal.wahl()).slice(0,200),erg:typeof r===\"string\"?(r===a.src?\"gleich\":\"neu \"+r.length):r,tag:a.el[m.q-1]&&a.el[m.q-1].tagName}})"
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "klick",
+    "befehl": "text.format-weg"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:02:15.303Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 103,
+    "pickerAufrufe": 1,
+    "bereitMs": 134
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "wort",
+   "wort": "David",
+   "r1": {
+    "ok": true,
+    "eltern": "<span data-lw-q-qfxxjlsm=\"19\">David Basic</span>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<span data-lw-q-qfxxjlsm=\"19\">David Basic</span>"
+   },
+   "auswahl": "David",
+   "ce": true
+  },
+  {
+   "schritt": "eval",
+   "js": "LW.hoOriginal.holeAuswahl().then(m=>{const a=LW.hoOriginal.analyse();const R=LW.hoBand.rein;const f=R.pruefeAuswahl(a,m);let r=null;try{r=f||R.formatWeg(a,m.stelle?R.wort(a,m):m)}catch(e){r=\"EXC \"+e.m",
+   "wert": {
+    "m": "{\"art\":\"auswahl\",\"q\":19,\"i0\":0,\"o0\":0,\"i1\":0,\"o1\":5,\"anzahl\":1,\"texte\":[\"David Basic\"],\"ausrichtung\":\"start\",\"antwort\":true,\"schrift\":\"Century Gothic\",\"groesse\":9,\"formate\":\"\",\"stelle\":false,\"herk\":[17],\"hoff\":[0]}",
+    "pruef": null,
+    "wahl": "{\"art\":\"wahl\",\"q\":19,\"tag\":\"span\",\"text\":\"David Basic\",\"anzahl\":1,\"kette\":[1,6,7,8,14,18,19],\"rechteck\":{\"x\":440.28125,\"y\":1048.78125,\"b\":67.640625,\"h\":17.03125}}",
+    "erg": "gleich",
+    "tag": "span"
+   }
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "text.format-weg",
+   "info": {
+    "label": "Formatierung löschen",
+    "disabled": null,
+    "titel": "Direkte Formatierung entfernen (Schrift, Grösse, Farbe, Zeilenabstand)"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "39ms Keine Änderung nötig."
+     ],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "39ms Keine Änderung nötig."
+     ],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [
+      "39ms Keine Änderung nötig."
+     ],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "konsolenFehler": []
+  }
+ ],
+ "shaOriginal": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+ "ende": "2026-12-04T13:02:30.998Z",
+ "konsolenFehler": []
+}

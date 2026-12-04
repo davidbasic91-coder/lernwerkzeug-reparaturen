@@ -1,0 +1,268 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/ls208.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls208-g1",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/mac-ls208-g1",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 1 Bilder\""
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "wort",
+    "wort": "Definition"
+   },
+   {
+    "art": "reiter",
+    "name": "Einfügen"
+   },
+   {
+    "art": "klick",
+    "befehl": "einfuegen.panel",
+    "name": "Bilder",
+    "gruppe": "illustrationen",
+    "proben": [
+     300,
+     1500
+    ]
+   },
+   {
+    "art": "bild",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls208-1-bild-dialog.png"
+   },
+   {
+    "art": "datei",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/material/probe-rot.png"
+   },
+   {
+    "art": "setzeDatei",
+    "sel": ".lw-dialog input[data-ho=bild-datei]",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/material/probe-rot.png"
+   },
+   {
+    "art": "knopfText",
+    "text": "Bild einfügen",
+    "in": ".lw-dialog"
+   },
+   {
+    "art": "bild",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls208-1-bild-fertig.png"
+   },
+   {
+    "art": "download",
+    "name": "bild-nach"
+   },
+   {
+    "art": "oeffneTab",
+    "url": "@dl",
+    "js": "({img:[...document.querySelectorAll('img')].filter(i=>i.src.startsWith('data:image/png')&&i.naturalWidth===60&&i.naturalHeight===40).map(i=>({alt:i.alt,w:i.naturalWidth,h:i.naturalHeight}))})"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "rueck",
+    "max": 20
+   },
+   {
+    "art": "download",
+    "name": "bild-rueck"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:39:26.864Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 103,
+    "pickerAufrufe": 1,
+    "bereitMs": 395
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 1 Bilder\"",
+   "wert": "=== 1 Bilder"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "wort",
+   "wort": "Definition",
+   "r1": {
+    "ok": true,
+    "eltern": "<p data-lw-q-qmtfwf3m=\"1730\" class=\"ww-p\">Die Achtung vor der Menschenwürde ist nicht nur ein moralisches Gebot, sondern auch eine rechtliche Forderung. Eine eindeutige, allgemein gültige Definition d"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<p data-lw-q-qmtfwf3m=\"1730\" class=\"ww-p\">Die Achtung vor der Menschenwürde ist nicht nur ein moralisches Gebot, sondern auch eine rechtliche Forderung. Eine eindeutige, allgemein gültige Definition d"
+   },
+   "auswahl": "Definition",
+   "ce": true
+  },
+  {
+   "schritt": "reiter",
+   "name": "Einfügen",
+   "id": "einfuegen"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "einfuegen.panel",
+   "name": "Bilder",
+   "info": {
+    "label": "Bilder",
+    "disabled": null,
+    "titel": "Bilder und Material im Einfüge-Panel"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    }
+   ],
+   "dateiwahl": [
+    {
+     "frameId": "764B159E46090D5871BBC5AEE3F7B07A",
+     "mode": "selectSingle",
+     "backendNodeId": 150
+    }
+   ],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "bild",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls208-1-bild-dialog.png"
+  },
+  {
+   "schritt": "datei",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/material/probe-rot.png",
+   "chooser": {
+    "frameId": "764B159E46090D5871BBC5AEE3F7B07A",
+    "mode": "selectSingle",
+    "backendNodeId": 150
+   },
+   "proben": [
+    {
+     "ms": 1500,
+     "overlays": [],
+     "toasts": []
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "toasts": []
+    }
+   ],
+   "quelleGeaendert": true,
+   "diffLaenge": 215
+  },
+  {
+   "schritt": "setzeDatei",
+   "sel": ".lw-dialog input[data-ho=bild-datei]",
+   "fehler": "Feld fehlt",
+   "overlays": []
+  },
+  {
+   "schritt": "knopfText",
+   "text": "Bild einfügen",
+   "in": ".lw-dialog",
+   "fehler": "Knopf nicht gefunden",
+   "overlays": []
+  },
+  {
+   "schritt": "bild",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls208-1-bild-fertig.png"
+  },
+  {
+   "schritt": "download",
+   "name": "bild-nach",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls208-g1/bild-nach/ls208.html",
+   "sha": "1e8f99139444d195fd23cbae07af591187134a9298871fc7bf38c7d1b91fa59c",
+   "gleichOriginal": false,
+   "bytes": 1553425,
+   "quelleGleichDownload": true
+  },
+  {
+   "schritt": "oeffneTab",
+   "url": "http://127.0.0.1:9901/b-ckbeleg-tmp/dl/mac-ls208-g1/bild-nach/ls208.html",
+   "wert": {
+    "img": [
+     {
+      "alt": "probe-rot",
+      "w": 60,
+      "h": 40
+     }
+    ]
+   },
+   "ausnahme": null,
+   "bild": null
+  },
+  {
+   "schritt": "rueck",
+   "klicks": 1,
+   "quelleGleichOriginal": true
+  },
+  {
+   "schritt": "download",
+   "name": "bild-rueck",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls208-g1/bild-rueck/ls208.html",
+   "sha": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+   "gleichOriginal": true,
+   "bytes": 1553210,
+   "quelleGleichDownload": true
+  }
+ ],
+ "shaOriginal": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+ "letzterDl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls208-g1/bild-rueck/ls208.html",
+ "ende": "2026-12-04T13:39:57.779Z",
+ "konsolenFehler": [
+  "Log.entryAdded {\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1796391590166.95,\"url\":\"http://127.0.0.1:9901/favicon.ico\",\"networkRequestId\":\"83859.46\"}}"
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/ls105.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls105-g7",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/mac-ls105-g7",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 7 Stilsuche\""
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "wort",
+    "wort": "ermöglichen"
+   },
+   {
+    "art": "reiter",
+    "name": "Überprüfen"
+   },
+   {
+    "art": "klick",
+    "befehl": "stilsuche.zeigen",
+    "proben": [
+     300,
+     1500,
+     4000,
+     10000,
+     20000
+    ]
+   },
+   {
+    "art": "bild",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls105-7-stilsuche.png"
+   },
+   {
+    "art": "escape"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:36:38.503Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 102,
+    "pickerAufrufe": 1,
+    "bereitMs": 780
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 7 Stilsuche\"",
+   "wert": "=== 7 Stilsuche"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "wort",
+   "wort": "ermöglichen",
+   "r1": {
+    "ok": true,
+    "eltern": "<div data-lw-q-qe0o2f0l=\"13\" class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<div data-lw-q-qe0o2f0l=\"13\" class=\"sub\">Selbstbestimmung ermöglichen und Entscheidungsfindung unterstützen</div>"
+   },
+   "auswahl": "ermöglichen",
+   "ce": true
+  },
+  {
+   "schritt": "reiter",
+   "name": "Überprüfen",
+   "id": "ueberpruefen"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "stilsuche.zeigen",
+   "info": {
+    "label": "Stilsuche",
+    "disabled": null,
+    "titel": "Stilsuche"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [
+      "lw-dialog: Stilsuche (nur lesen) 2 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist hier nicht gebaut. H"
+     ],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [
+      "lw-dialog: Stilsuche (nur lesen) 2 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist hier nicht gebaut. H"
+     ],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [
+      "lw-dialog: Stilsuche (nur lesen) 2 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist hier nicht gebaut. H"
+     ],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 10000,
+     "overlays": [
+      "lw-dialog: Stilsuche (nur lesen) 2 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist hier nicht gebaut. H"
+     ],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 20000,
+     "overlays": [
+      "lw-dialog: Stilsuche (nur lesen) 2 Fundstellen. Ändern im Original: mit Suchen und Ersetzen (⌘F) oder direkt im Text; ein Knopf «Alle korrigieren» ist hier nicht gebaut. H"
+     ],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "bild",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-ls105-7-stilsuche.png"
+  }
+ ],
+ "shaOriginal": "1c4e01c1b5040e612b8973de1988f86bf92f7fe5c855f2b15da8c63e6355585a",
+ "ende": "2026-12-04T13:37:13.855Z",
+ "konsolenFehler": []
+}

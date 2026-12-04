@@ -1,0 +1,185 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/wissen-ls206.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-wissen-ls206-g2",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/mac-wissen-ls206-g2",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 2 Vergleichen\""
+   },
+   {
+    "art": "reiter",
+    "name": "Überprüfen"
+   },
+   {
+    "art": "klick",
+    "befehl": "W14",
+    "proben": [
+     300,
+     1500
+    ]
+   },
+   {
+    "art": "bild",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-wissen-ls206-2-vergleich-dialog.png"
+   },
+   {
+    "art": "datei",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/material/wissen-ls206-geaendert.html",
+    "proben": [
+     1500,
+     5000
+    ]
+   },
+   {
+    "art": "setzeDatei",
+    "sel": ".lw-dialog input[data-ho=vergleich-datei]",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/material/wissen-ls206-geaendert.html",
+    "proben": [
+     1500,
+     5000
+    ]
+   },
+   {
+    "art": "bild",
+    "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-wissen-ls206-2-vergleich-liste.png"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "escape"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:47:02.292Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 103,
+    "pickerAufrufe": 1,
+    "bereitMs": 222
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 2 Vergleichen\"",
+   "wert": "=== 2 Vergleichen"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Überprüfen",
+   "id": "ueberpruefen"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "W14",
+   "info": {
+    "label": "Vergleichen",
+    "disabled": null,
+    "titel": "Vergleichen"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 0,
+       "vor": 0,
+       "letzter": null
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 1
+    }
+   ],
+   "dateiwahl": [
+    {
+     "frameId": "46BC9979321290BD58458C429D52C325",
+     "mode": "selectSingle",
+     "backendNodeId": 74
+    }
+   ],
+   "quelleGeaendert": false,
+   "quelleGleichOriginal": true,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "bild",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-wissen-ls206-2-vergleich-dialog.png"
+  },
+  {
+   "schritt": "datei",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/material/wissen-ls206-geaendert.html",
+   "chooser": {
+    "frameId": "46BC9979321290BD58458C429D52C325",
+    "mode": "selectSingle",
+    "backendNodeId": 74
+   },
+   "proben": [
+    {
+     "ms": 1500,
+     "overlays": [
+      "lw-dialog: Vergleich mit der gewählten Datei 1 Unterschiede im Text (nur lesen; Gestaltung wird nicht verglichen). «Neu» steht im offenen Original, «Weg» nur in der gewähl"
+     ],
+     "toasts": []
+    },
+    {
+     "ms": 5000,
+     "overlays": [
+      "lw-dialog: Vergleich mit der gewählten Datei 1 Unterschiede im Text (nur lesen; Gestaltung wird nicht verglichen). «Neu» steht im offenen Original, «Weg» nur in der gewähl"
+     ],
+     "toasts": []
+    }
+   ],
+   "quelleGeaendert": false,
+   "diffLaenge": 0
+  },
+  {
+   "schritt": "setzeDatei",
+   "sel": ".lw-dialog input[data-ho=vergleich-datei]",
+   "fehler": "Feld fehlt",
+   "overlays": [
+    "lw-dialog: Vergleich mit der gewählten Datei 1 Unterschiede im Text (nur lesen; Gestaltung wird nicht verglichen). «Neu» steht im offenen Original, «Weg» nur in der gewähl"
+   ]
+  },
+  {
+   "schritt": "bild",
+   "pfad": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/bilder/mac-wissen-ls206-2-vergleich-liste.png"
+  }
+ ],
+ "shaOriginal": "42009028049e090408b04b39a538927204b7e459499ae016021847f51de58f99",
+ "ende": "2026-12-04T13:47:21.148Z",
+ "konsolenFehler": []
+}

@@ -1,0 +1,181 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/wissen-ls206.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-wissen-ls206-g6",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/mac-wissen-ls206-g6",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 6 Aufz\\u00e4hlung\""
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "wort",
+    "wort": "Definition"
+   },
+   {
+    "art": "klick",
+    "befehl": "liste.punkt",
+    "proben": [
+     300,
+     1500,
+     4000
+    ]
+   },
+   {
+    "art": "download",
+    "name": "punkt-nach"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "rueck",
+    "max": 20
+   },
+   {
+    "art": "download",
+    "name": "punkt-rueck"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:56:58.058Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 103,
+    "pickerAufrufe": 1,
+    "bereitMs": 228
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 6 Aufz\\u00e4hlung\"",
+   "wert": "=== 6 Aufzählung"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "wort",
+   "wort": "Definition",
+   "r1": {
+    "ok": true,
+    "eltern": "<b data-lw-q-q7i5nte5=\"751\">Definition</b>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<b data-lw-q-q7i5nte5=\"751\">Definition</b>"
+   },
+   "auswahl": "DEFINITION",
+   "ce": true
+  },
+  {
+   "schritt": "klick",
+   "befehl": "liste.punkt",
+   "info": {
+    "label": "Aufzählung",
+    "disabled": null,
+    "titel": "Aufzählung"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Aufzählung"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Aufzählung"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Aufzählung"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": true,
+   "quelleGleichOriginal": false,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "download",
+   "name": "punkt-nach",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-wissen-ls206-g6/punkt-nach/wissen-ls206.html",
+   "sha": "05c7801afa99b48334cd99d48983248dc6f093a34240806d935fc4264cc1a1d5",
+   "gleichOriginal": false,
+   "bytes": 168195,
+   "quelleGleichDownload": true
+  },
+  {
+   "schritt": "rueck",
+   "klicks": 1,
+   "quelleGleichOriginal": true
+  },
+  {
+   "schritt": "download",
+   "name": "punkt-rueck",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-wissen-ls206-g6/punkt-rueck/wissen-ls206.html",
+   "sha": "42009028049e090408b04b39a538927204b7e459499ae016021847f51de58f99",
+   "gleichOriginal": true,
+   "bytes": 168177,
+   "quelleGleichDownload": true
+  }
+ ],
+ "shaOriginal": "42009028049e090408b04b39a538927204b7e459499ae016021847f51de58f99",
+ "letzterDl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-wissen-ls206-g6/punkt-rueck/wissen-ls206.html",
+ "ende": "2026-12-04T13:57:22.307Z",
+ "konsolenFehler": []
+}

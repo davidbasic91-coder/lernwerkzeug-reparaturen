@@ -1,0 +1,49 @@
+{
+ "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/lernbegleiter-ls107.html",
+ "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+ "chromePort": 9900,
+ "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/dl/lernbegleiter-ls107-vorher",
+ "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-cknoepfe-tmp/profil/9900",
+ "schritte": [
+  {
+   "art": "wort",
+   "wort": "Verstehen"
+  },
+  {
+   "art": "eval",
+   "js": "LW.hoOriginal.holeAuswahl().then(m=>({m:JSON.stringify(m).slice(0,600),wahl:JSON.stringify(LW.hoOriginal.wahl()).slice(0,300),sel:JSON.stringify(LW.hoBand.sel).slice(0,300),mehr:LW.hoBand.mehr.length}))"
+  },
+  {
+   "art": "reiter",
+   "name": "Start"
+  },
+  {
+   "art": "klick",
+   "befehl": "liste.nummer"
+  },
+  {
+   "art": "wort",
+   "wort": "Verstehen"
+  },
+  {
+   "art": "reiter",
+   "name": "Layout"
+  },
+  {
+   "art": "klick",
+   "befehl": "absatz.abschnitt"
+  },
+  {
+   "art": "wort",
+   "wort": "Verstehen"
+  },
+  {
+   "art": "reiter",
+   "name": "Layout"
+  },
+  {
+   "art": "klick",
+   "befehl": "absatz.zusammenhalten"
+  }
+ ]
+}

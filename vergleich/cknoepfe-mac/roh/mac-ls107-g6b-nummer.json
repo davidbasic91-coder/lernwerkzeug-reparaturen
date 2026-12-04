@@ -1,0 +1,190 @@
+{
+ "plan": {
+  "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/lernbegleiter-ls107.html",
+  "url": "http://127.0.0.1:9901/b-cknoepfe/neu/index.html",
+  "chromePort": 9900,
+  "dl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls107-g6b-nummer",
+  "profil": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/profil/mac-ls107-g6b-nummer",
+  "dlBasis": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/",
+  "dlBasisUrl": "http://127.0.0.1:9901/",
+  "schritte": [
+   {
+    "art": "eval",
+    "js": "\"=== 6b-nummer liste.nummer\""
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "wort",
+    "wort": "Verstehen"
+   },
+   {
+    "art": "reiter",
+    "name": "Start"
+   },
+   {
+    "art": "klick",
+    "befehl": "liste.nummer",
+    "proben": [
+     300,
+     1500,
+     4000
+    ]
+   },
+   {
+    "art": "download",
+    "name": "liste.nummer-nach"
+   },
+   {
+    "art": "escape"
+   },
+   {
+    "art": "rueck",
+    "max": 20
+   },
+   {
+    "art": "download",
+    "name": "liste.nummer-rueck"
+   }
+  ]
+ },
+ "start": "2026-12-04T13:38:23.853Z",
+ "schritte": [
+  {
+   "schritt": "import",
+   "T": {
+    "importMs": 103,
+    "pickerAufrufe": 1,
+    "bereitMs": 466
+   },
+   "konsolenFehler": 0
+  },
+  {
+   "schritt": "eval",
+   "js": "\"=== 6b-nummer liste.nummer\"",
+   "wert": "=== 6b-nummer liste.nummer"
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "wort",
+   "wort": "Verstehen",
+   "r1": {
+    "ok": true,
+    "eltern": "<a data-lw-q-qcn8bc38=\"22\" href=\"#verstehen\" data-v=\"verstehen\">Verstehen</a>"
+   },
+   "r2": {
+    "ok": true,
+    "eltern": "<a data-lw-q-qcn8bc38=\"22\" href=\"#verstehen\" data-v=\"verstehen\">Verstehen</a>"
+   },
+   "auswahl": "Verstehen",
+   "ce": true
+  },
+  {
+   "schritt": "reiter",
+   "name": "Start",
+   "id": "start"
+  },
+  {
+   "schritt": "klick",
+   "befehl": "liste.nummer",
+   "info": {
+    "label": "Nummerierung",
+    "disabled": null,
+    "titel": "Nummerierung (Pfeil: Zahlenformat, Neu beginnen, Liste bearbeiten)"
+   },
+   "proben": [
+    {
+     "ms": 300,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Nummerierung"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 1500,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Nummerierung"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    },
+    {
+     "ms": 4000,
+     "overlays": [],
+     "zustand": {
+      "zoomStil": "",
+      "bZoom": 1,
+      "suchfeld": false,
+      "suchfeldFokus": false,
+      "suchspalte": null,
+      "verlauf": {
+       "rueck": 1,
+       "vor": 0,
+       "letzter": "Nummerierung"
+      }
+     },
+     "toasts": [],
+     "dateiwahl": 0
+    }
+   ],
+   "dateiwahl": [],
+   "quelleGeaendert": true,
+   "quelleGleichOriginal": false,
+   "neueKonsolenFehler": []
+  },
+  {
+   "schritt": "download",
+   "name": "liste.nummer-nach",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls107-g6b-nummer/liste.nummer-nach/lernbegleiter-ls107.html",
+   "sha": "4762ae7318436b7a885dec7ee31436e293602d4be1ba97b410faee7a445aa3a1",
+   "gleichOriginal": false,
+   "bytes": 243291,
+   "quelleGleichDownload": true
+  },
+  {
+   "schritt": "rueck",
+   "klicks": 1,
+   "quelleGleichOriginal": true
+  },
+  {
+   "schritt": "download",
+   "name": "liste.nummer-rueck",
+   "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls107-g6b-nummer/liste.nummer-rueck/lernbegleiter-ls107.html",
+   "sha": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+   "gleichOriginal": true,
+   "bytes": 243291,
+   "quelleGleichDownload": true
+  }
+ ],
+ "shaOriginal": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "letzterDl": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-ckbeleg-tmp/dl/mac-ls107-g6b-nummer/liste.nummer-rueck/lernbegleiter-ls107.html",
+ "ende": "2026-12-04T13:38:47.297Z",
+ "konsolenFehler": []
+}
