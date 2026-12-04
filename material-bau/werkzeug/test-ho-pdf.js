@@ -38,6 +38,7 @@ var QUELLE_QUELLE = fs.readFileSync(path.join(P, 'src', 'js', '35b-ho-quelle.js'
 var PDF_QUELLE = fs.readFileSync(path.join(P, 'src', 'js', '35i-ho-pdf.js'), 'utf8');
 
 async function pdfBauen(n) { var d = await L.PDFDocument.create(); for (var i = 0; i < n; i++) d.addPage(paar(595.28, 841.89)); return await d.save(); }
+var VA = '<style>@page{size:A4}@media print{#app>div[id^="ansicht-"][hidden]{display:block!important}#app>div[id^="ansicht-"]:not(:first-child){break-before:page}}</style>';   // nacht-par-j: A4 + alle Reiter im Druck sichtbar
 var PX_B = 595.28 / 0.75, PX_H = 841.89 / 0.75;
 function dom(lage) { return '<html><body><p>x</p><pre id="@MARKE@">' + lage + '</pre></body></html>'; }
 function lageJson(o) { return JSON.stringify(o).replace(/[<>&]/g, function (c) { return '\\u' + ('0000' + c.charCodeAt(0).toString(16)).slice(-4); }); }
@@ -73,7 +74,7 @@ function bauen(opt) {
       return { stdout: '', stderr: 'rauschen', code: 0 };
     }
     var pf = t.filter(function (x) { return x.indexOf('--print-to-pdf=') === 0; })[0];
-    if (pf && !opt.keinPdf) map[pf.slice(15)] = Buffer.from(await pdfBauen(opt.pdfSeiten || 2));
+    if (pf && !opt.keinPdf) map[pf.slice(15)] = Buffer.from(/m\.pdf$/.test(pf) && opt.markerPdf ? await opt.markerPdf() : await pdfBauen(opt.pdfSeiten || 2));   // nacht-par-j: Marker-PDF
     return { stdout: '', stderr: 'CVDisplayLink', code: opt.keinPdf ? 1 : 0 };
   };
   var D = { fs: fsA, os: { homedir: function () { return Promise.resolve('/Users/x'); } }, childProcess: { exec: exec } };
@@ -302,7 +303,7 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   pruefe('Lauf 1: Messskript drin', w.inhalte[0].text.indexOf('BSLAGE') > 0 && w.inhalte[0].text.indexOf('<script>') > 0);
   pruefe('Lauf 2: kein Messskript', w.inhalte[1].text.indexOf('BSLAGE') < 0 && w.inhalte[1].text.indexOf('<script>') < 0);
   // nacht-par-j: Lauf 2 = Quelle mit A4-Vorgabe gleich nach <head> (sonst unverändert)
-  pruefe('Lauf 2: Quelle unverändert ausser A4-Vorgabe (nach BOM)', w.inhalte[1].text === '\uFEFF' + doc().html.replace('<head>', '<head><style>@page{size:A4}</style>'));
+  pruefe('Lauf 2: Quelle unverändert ausser A4-Vorgabe (nach BOM)', w.inhalte[1].text === '\uFEFF' + doc().html.replace('<head>', '<head>' + VA));
   pruefe('kein <base>', w.inhalte[0].text.indexOf('<base') < 0 && w.inhalte[1].text.indexOf('<base') < 0);
   pruefe('Arbeitsdatei mit BOM', w.inhalte[1].bytes[0] === 0xEF && w.inhalte[1].bytes[1] === 0xBB && w.inhalte[1].bytes[2] === 0xBF);
   gleich('nach dem Lauf: nichts übrig', spuren(w), []);
@@ -360,13 +361,13 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   /* ---- D8: Bauart ohne Seiten ---- */
   var wd = bauen({ chromeOrt: [CHROME] });
   r = await wd.H.erzeuge(doc({ bauart: 'D' }));
-  pruefe('D: PDF ohne Felder, Hinweis', r.mitFelder === false && r.meldungen.length === 1 && /keine festen Seiten/.test(r.meldungen[0]));
-  pruefe('D: keine Messung (nur ein Chrome-Lauf, ohne Messskript)', wd.befehle.filter(function (b) { return b.t[0] !== 'rm'; }).length === 1 && wd.inhalte[0].text.indexOf('BSLAGE') < 0);
+  pruefe('D: PDF ohne Felder, Hinweis (Eingabestellen nicht lesbar: Mock liefert keine Markerliste)', r.mitFelder === false && r.meldungen.length === 1 && /Eingabestellen liessen sich nicht lesen/.test(r.meldungen[0]));
+  pruefe('D (nacht-par-j): Markierlauf M mit Markierskript, danach Druck ohne Skript', wd.befehle.filter(function (b) { return b.t[0] !== 'rm'; }).length === 2 && wd.inhalte[0].text.indexOf('markieren') > 0 && wd.inhalte[1].text.indexOf('<script>') < 0);
   gleich('D: nichts übrig', spuren(wd), []);
   var wd2 = bauen({ chromeOrt: [CHROME], lage: dom(lageJson({ seiten: [], felder: [] })) });
   r = await wd2.H.erzeuge(doc());
-  pruefe('Messung ohne Seiten (E/F): PDF ohne Felder, Hinweis', r.mitFelder === false && r.ohneSeiten === true && /keine festen Seiten/.test(r.meldungen[0]));
-  pruefe('E/F: zwei Läufe (Messung zeigt es)', wd2.befehle.filter(function (b) { return b.t[0] !== 'rm'; }).length === 2);
+  pruefe('Messung ohne Seiten (E/F): PDF ohne Felder, Hinweis', r.mitFelder === false && r.ohneSeiten === true && /nicht lesen|keine Felder/.test(r.meldungen[0]));
+  pruefe('E/F: drei Läufe (Messung, Markierlauf, Druck)', wd2.befehle.filter(function (b) { return b.t[0] !== 'rm'; }).length === 3);
 
   /* ---- BSLAGE fehlt, Messfehler, keine Felder ---- */
   var wl = bauen({ chromeOrt: [CHROME], lage: '<html><body>nix</body></html>' });
@@ -399,7 +400,7 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   pruefe('ohne Dateipfad: Arbeitsdatei im Temp-Ordner', /\/Temp\/\.dokument\.html\.lw-druck\.html$/.test(wn.inhalte[0].datei));
   /* ---- nacht-par-j: A4-Vorgabe für den Druck (Chrome headless druckt ohne @page-Grösse US Letter) ---- */
   (function () {
-    var H2 = bauen().H, V = '<style>@page{size:A4}</style>';
+    var H2 = bauen().H, V = VA;
     gleich('A4: gleich nach <head>', H2.a4Vorgabe('<!DOCTYPE html><html><head><title>t</title></head><body>x</body></html>'),
       '<!DOCTYPE html><html><head>' + V + '<title>t</title></head><body>x</body></html>');
     gleich('A4: <head> mit Attributen', H2.a4Vorgabe('<!doctype html>\n<html lang="de"><head data-x="1">\n<style>@page{size:A4 landscape}</style></head></html>'),
@@ -412,10 +413,48 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   })();
   var wa = bauen({ chromeOrt: [CHROME] });
   await wa.H.erzeuge(doc({ bauart: 'D' }));
-  pruefe('A4: auch beim Druck ohne Felder (Bauart D)', wa.inhalte[0].text.indexOf('@page{size:A4}') > 0);
+  pruefe('A4: auch beim Druck ohne Felder (Bauart D)', wa.inhalte[wa.inhalte.length - 1].text.indexOf('@page{size:A4}') > 0);
   var wm = bauen({ chromeOrt: [CHROME] });
   await wm.H.erzeuge(doc());
   pruefe('A4: nicht im Messlauf', wm.inhalte[0].text.indexOf('@page{size:A4}') < 0 && wm.inhalte[1].text.indexOf('@page{size:A4}') > 0);
+
+  /* ---- nacht-par-j: Dossiers ohne feste Seiten (Reiter, Lernbegleiter): Felder über Farbmarken ---- */
+  (function () {
+    var ms = bauen().H.markierskript('BSLAGE-x', true), ms0 = bauen().H.markierskript('BSLAGE-x', false), syn2 = null;
+    try { new vm.Script(ms); new vm.Script(ms0); } catch (x) { syn2 = x; }
+    pruefe('Markierskript: Syntax gültig, kein </script, mit und ohne Farbe', !syn2 && ms.toLowerCase().indexOf('</script') < 0 && ms.indexOf('true);') > 0 && ms0.indexOf('false);') > 0);
+  })();
+  async function markerPdf() {
+    var d = await L.PDFDocument.create(), p1 = d.addPage(paar(595.28, 841.89)), p2 = d.addPage(paar(595.28, 841.89));
+    p1.drawRectangle({ x: 75, y: 700, width: 150, height: 30, color: L.rgb(1 / 255, 0, 1 / 255) });          // n = 1 (Text)
+    p2.drawRectangle({ x: 75, y: 600, width: 12, height: 12, color: L.rgb(1 / 255, 0, 2 / 255) });           // n = 2 (Kästchen)
+    p2.drawRectangle({ x: 75, y: 500, width: 120, height: 20, color: L.rgb(1 / 255, 0, 3 / 255) });          // n = 3 (Auswahl)
+    p2.drawRectangle({ x: 300, y: 300, width: 50, height: 50, color: L.rgb(0.2, 0.2, 0.2) });                // kein Marker
+    return await d.save();
+  }
+  var mliste = { marker: true, felder: [{ n: 1, typ: 'text', tu: 'Frage 1' }, { n: 2, typ: 'kaestchen', name: 'k-eins' }, { n: 3, typ: 'auswahl', optionen: ['Bitte wählen', 'Wer?', 'Wo?'], wert: 'Wo?' }, { n: 4, typ: 'radio', gruppe: 'g', option: 'x' }] };
+  var wr = bauen({ chromeOrt: [CHROME], lage: dom(lageJson(mliste)), markerPdf: markerPdf });
+  r = await wr.H.erzeuge(doc({ bauart: 'D' }));
+  pruefe('Reiter: PDF mit Feldern, 1 Text, 1 Kästchen, 1 Auswahlliste', r.mitFelder === true && r.anzahl.text === 1 && r.anzahl.kaestchen === 1 && r.anzahl.auswahl === 1);
+  pruefe('Reiter: Meldung «1 von 4 Eingabestellen nicht sichtbar»', r.meldungen.some(function (m) { return /^1 von 4 Eingabestellen/.test(m); }));
+  var fo = (await L.PDFDocument.load(r.pdf)).getForm();
+  gleich('Reiter: Feldnamen', fo.getFields().map(function (f) { return f.getName(); }).sort(), ['f001', 'f003', 'k-eins']);
+  pruefe('Reiter: Arten Text, Auswahlliste (Optionen, Wert), Kästchen', fo.getTextField('f001') && fo.getCheckBox('k-eins') && fo.getDropdown('f003').getOptions().length === 3 && fo.getDropdown('f003').getSelected()[0] === 'Wo?');
+  var lm = await wr.H.markerLage(await markerPdf());
+  gleich('markerLage: Seite, Lage in px, Teile', [lm.felder[1], lm.felder[2], lm.felder[3]].map(function (f) { return [f.seite, f.x, f.y, f.b, f.h, f.teile]; }),
+    [[1, 100, 149.19, 200, 40, 1], [2, 100, 306.52, 16, 16, 1], [2, 100, 429.19, 160, 26.67, 1]]);
+  pruefe('Reiter: Arbeitsdatei im Markierlauf mit Farbskript, Druck ohne Skript, alles gelöscht', wr.inhalte[1].text.indexOf('true);') > 0 && wr.inhalte[2].text.indexOf('<script>') < 0 && spuren(wr).length === 0);
+  var wr2 = bauen({ chromeOrt: [CHROME], lage: dom(lageJson(mliste)), markerPdf: markerPdf, pdfSeiten: 3 });
+  r = await wr2.H.erzeuge(doc({ bauart: 'D' }));
+  pruefe('Reiter: Seitenzahl Marker-PDF ≠ Druck-PDF: ohne Felder, Meldung', r.mitFelder === false && r.meldungen.some(function (m) { return /3 Seiten/.test(m); }));
+  /* Foliensatz */
+  var H3 = bauen().H, folie = '<!DOCTYPE html><html><head></head><body><div id="stage"></div><script>.slide{x} const DATA = {"slides": []}<\/script></body></html>';
+  pruefe('Foliensatz: A4 quer, jede Folie eine Seite', H3.a4Vorgabe(folie).indexOf('@page{size:A4 landscape;margin:0}') > 0 && H3.a4Vorgabe(folie).indexOf('break-after:page') > 0);
+  pruefe('kein Foliensatz: keine Folienregel', H3.a4Vorgabe(doc().html).indexOf('landscape') < 0);
+  /* Auswahlliste in 35h */
+  var HF = bauen().LW.hoFelder, pdf2 = await HF.setze(await pdfBauen(1), { seiten: [{ i: 1, id: 's', b: PX_B, h: PX_H }], felder: [{ seite: 1, typ: 'auswahl', name: 'a1', optionen: ['x', 'y'], x: 50, y: 50, b: 120, h: 24 }] });
+  var dd = (await L.PDFDocument.load(pdf2)).getForm().getDropdown('a1');
+  gleich('Auswahlliste: /Ch mit Optionen', dd.getOptions(), ['x', 'y']);
 
   /* ---- dateitext hat Vorrang vor html ---- */
   var wt = bauen({ chromeOrt: [CHROME] });

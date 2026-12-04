@@ -52,6 +52,7 @@
       zeilen.push(el('li', { text: zahl(r.seiten || 0, 'Seite', 'Seiten') }));
       zeilen.push(el('li', { text: zahl(a.text || 0, 'Textfeld', 'Textfelder') }));
       zeilen.push(el('li', { text: zahl(a.kaestchen || 0, 'Kästchen', 'Kästchen') }));
+      if (a.auswahl) zeilen.push(el('li', { text: zahl(a.auswahl, 'Auswahlliste', 'Auswahllisten') }));   // nacht-par-j
     } else if (r.seiten) {
       zeilen.push(el('li', { text: zahl(r.seiten, 'Seite', 'Seiten') }));
     }
