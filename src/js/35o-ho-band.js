@@ -2412,8 +2412,16 @@
   BEF['vorlage.schrift'] = BEF['text.schrift']; BEF['vorlage.groesse'] = BEF['text.groesse'];
   def('text.grossklein', zielGrund, function (arg) { var art = arg === 'wechsel' ? 'umkehren' : arg || 'gross'; return mitText('Gross-/Kleinschreibung', function (a, m) { return R.grossKlein(a, m, art); }, { ansicht: 'struktur' }); });
   def('text.format-weg', zielGrund, function () { return mitText('Formatierung löschen', function (a, m) { return R.formatWeg(a, m); }, undefined, function (a, plan) { return R.formatWegErz(a, plan); }, function (a, st) { return R.stilErzWeg(a, st); }); });   // nacht-ls107b: Text vom Skript
-  def('fuellung.setzen', zielGrund, function (arg) { if (arg === undefined) return false; return mitBloecken('Füllfarbe', function (a, qs) { return R.stile(a, qs, { 'background-color': arg }); }); },
-    { oeffne: function (anker) { farbMenu(anker, 'Füllfarbe (Absatz oder Element)', function (f) { B.fuehre('fuellung.setzen', f); }, 'Keine Füllung'); } });
+  /* Füllfarbe: wie im Werkzeug (63h-fuellung-menue.js): Hauptklick ohne Angabe wendet die zuletzt gewählte Farbe an; gibt es noch keine, öffnet das Farbmenü.
+     'keine', '' oder null nimmt die Füllung weg. */
+  var fuellungLetzte = null;
+  function fuellungMenue(anker) { farbMenu(anker, 'Füllfarbe (Absatz oder Element)', function (f) { B.fuehre('fuellung.setzen', f); }, 'Keine Füllung'); }
+  def('fuellung.setzen', zielGrund, function (arg) {
+    if (arg === undefined) { if (fuellungLetzte) arg = fuellungLetzte; else { fuellungMenue(document.activeElement); return false; } }
+    var wert = arg === null || arg === 'keine' || arg === '' ? null : String(arg);
+    return mitBloecken('Füllfarbe', function (a, qs) { return R.stile(a, qs, { 'background-color': wert }); }).then(function (ok) { if (ok && wert) fuellungLetzte = wert; return ok; });
+  },
+    { oeffne: function (anker) { fuellungMenue(anker); } });
   def('format.uebertragen', zielGrund, function () {
     return texte().then(function (z) {
       if (z.fehler) return schreibe('Format übertragen', z);
