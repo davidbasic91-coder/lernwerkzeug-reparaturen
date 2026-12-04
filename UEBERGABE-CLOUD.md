@@ -21,7 +21,7 @@ Gemischt wird nur von der Leitung, in `nacht/gesamt`. Stand `nacht/gesamt`: **3b
 |---|---|---|---|---|
 | nacht/artb | Art b: Text aus Skripten bearbeitbar (Fett/Kursiv auf Skript-Text, A/B mehrfach, Moderationskarten, SVG-Text über Eingabe); Browser-Messung ls107 ganz, dann alle 13; modell-folien Folie 16 + Gesamt-Download-sha gegen 899e8849 | Opus A (Cloud-Sitzung, Entscheid David Variante 1: übernimmt ab 305a181/ef22f0c; mischt nicht) | b3bda0b (11:20) | nein (13 Commits). Probe-Merge der Leitung auf 3bad618: 2 Konflikte in 35c gelöst (svg + artb), Bau 0, pruefen 0, 31/31 test-ho grün [gemessen, Probe 43194d9, nicht gepusht]. Gemischt wird erst nach Browserbeleg. |
 | nacht/pruef-b2 | Vorab-Endmessung: Schritte 3/4 aller 14 Dateien mit `EM_BIS=4` in `aus3`, danach Schritt 7 ganz für alle 14 | Opus B (Cloud-Sitzung) mit 3 Sonnet-Agenten | eb0d3be (11:20) | nein (12 Commits; Messzweig, enthält gesamt 3bad618 als Merge 4155292) |
-| nacht/endmessung | Messwerkzeug: Schritt-7-Hänger (Seriendruck-Dialog mit Eingabe, Vorführung «Lernende» blieben offen; evalJs wartete bis 600 s) | Leitung | 8ce2054 (10:56); Fix im Test an lzk210, noch nicht committet | nein (Werkzeugzweig, wird nicht in gesamt gemischt) |
+| nacht/endmessung | Messwerkzeug: Schritt-7-Hänger (Seriendruck-Dialog mit Eingabe, Vorführung «Lernende» blieben offen; evalJs wartete bis 600 s) | Leitung | **b674bd4** (11:3x): Hänger behoben, Test lzk210-lernende auf gesamt 3bad618: 41 Gruppen, 29 ändern die Datei, 29 × zurück, sha = Original [gemessen] | nein (Werkzeugzweig, wird nicht in gesamt gemischt) |
 
 ### Fertig, Belegung aufgehoben (alle in nacht/gesamt enthalten [gemessen: git merge-base --is-ancestor])
 | Zweig | Aufgabe | Agent | letzter Commit |
@@ -41,7 +41,7 @@ Gemischt wird nur von der Leitung, in `nacht/gesamt`. Stand `nacht/gesamt`: **3b
 1. **ls107 Skript-Text:** Probe der Leitung (gesamt+artb): 77 Stellen, 38 geprüft (Grenze `--skript-max 40` des Messwerkzeugs), 5 bearbeitbar, 33 abgelehnt, davon 24 ohne jede Meldung [gemessen]. Alle 77 messen und die 24 klären/bauen – **Opus A**.
 2. **Fett/Kursiv auf Skript-Text in ls107:** Werkzeug lehnt ab mit Grund «Skript setzt Text als reinen Text ein, `<b>` stünde als Zeichen» [gemessen]. Belege in den übrigen Dateien fehlen – **Opus A**; Grund liegt David vor.
 3. **modell-folien:** Folie 16 nicht geklopft (Zeitlimit 3600 s), Gesamt-Download-sha fehlt – **Opus A**, Zeitlimit jetzt 14400 s.
-4. **Messwerkzeug Schritt 7:** Hänger beheben, Commit melden – **Leitung**; danach Schritt 7 für alle 14 – **Opus B**.
+4. **Messwerkzeug Schritt 7:** Hänger behoben in nacht/endmessung b674bd4 (Leitung, gemessen an lzk210); jetzt Schritt 7 für alle 14 – **Opus B**.
 5. **artb in gesamt mischen** nach Browserbeleg – **Leitung**.
 6. **test-ho-pdf** «Reiter: Seitenzahl Marker-PDF ≠ Druck-PDF» 2× rot, 4× grün einzeln; Ursache unbekannt – **Leitung**.
 7. **alle-tests.sh auf dem Endstand** (zuletzt 119/120 auf 6dde762, test-kern unter Last) – **Leitung**.
