@@ -77,6 +77,14 @@ pruefe('C2 Rahmen: Anordnen, Gruppieren, Sperren', ['objekt.vorn', 'objekt.hinte
 pruefe('C2 Form: vorn, hinten, spiegeln', ['objekt.vorn', 'objekt.hinten', 'ausrichten.drehen90'].every(function (i) { return ids('form').indexOf(i) >= 0; }));
 pruefe('C2 Text hat keine Tabellenbefehle, Tabelle keine Bildbefehle', ids('text').indexOf('tabelle.loeschen') < 0 && ids('tabelle').indexOf('bild.ersetzen') < 0);
 ['text', 'tabelle', 'bild', 'rahmen', 'form'].forEach(function (art) { var d = PI.kontextListe(art); pruefe('C3 ' + art + ': jede Kennung ist ein Befehl des Bands oder bekannt', ids(art).every(function (i) { return /^[a-z0-9:.-]+$/.test(i); }) && !!d.titel); });
+/* nacht-par-i: Anordnen wirkt auf das äusserste svg */
+pruefe('C6 R.svgWurzel ist da', typeof R.svgWurzel === 'function');
+if (typeof R.svgWurzel === 'function') {
+  gleich('C6 rect in svg -> svg', R.svgWurzel(a, qVon('rect')), qVon('svg')); gleich('C6 svg -> svg', R.svgWurzel(a, qVon('svg')), qVon('svg')); gleich('C6 p bleibt p', R.svgWurzel(a, qVon('p', 0)), qVon('p', 0));
+  var a2 = Q.analysiere('<html><body><div><svg><g><svg><rect/></svg></g></svg></div></body></html>'); var qs2 = 0; a2.el.forEach(function (n, i) { if (n.tagName === 'svg' && !qs2) qs2 = i + 1; }); var qr = 0; a2.el.forEach(function (n, i) { if (n.tagName === 'rect') qr = i + 1; });
+  gleich('C6 verschachtelt -> äusserstes svg', R.svgWurzel(a2, qr), qs2);
+  var ne = R.ebene(a, [R.svgWurzel(a, qVon('rect'))], 'vorn'); pruefe('C6 vorn auf svg setzt z-index am svg', typeof ne === 'string' && /<svg[^>]*z-index/.test(ne) && !/<rect[^>]*z-index/.test(ne));
+}
 Bd.q0 = qVon('img'); var ke = Bd.kontextEintraege(); gleich('C4 kontextEintraege Bild', [ke.art, ke.titel], ['bild', 'Bild']); pruefe('C4 liefert Einträge mit Kennung', ke.liste.some(function (x) { return x.id === 'bild.ersetzen'; }));
 Bd.q0 = qVon('td'); gleich('C4 kontextEintraege Tabelle', Bd.kontextEintraege().art, 'tabelle');
 var s35o = lies('35o-ho-band.js'); pruefe('C5 35o ruft B.kontextEintraege', /B\.kontextEintraege/.test(s35o));
