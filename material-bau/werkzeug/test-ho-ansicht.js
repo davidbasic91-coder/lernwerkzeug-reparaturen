@@ -764,6 +764,25 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     e9c.O.wegnehmen();
   }
 
+  /* nacht-par-h: Download und Speichern schreiben nie den Stand VOR dem Umbruch (Änderung mit umbruch:true, Rahmen noch nicht bereit) */
+  {
+    var th = probe('a-lernpfad.html'), eh = await oeffne(th), nh = th.replace('Lernpfad', 'Lernpfad-ZQh');
+    eh.O.aendere('Test', nh, { umbruch: true });
+    var pd = eh.O.herunterladen(), ps = eh.O.speichern();
+    await warte(80);
+    pruefe('par-h Umbruch offen: Download schreibt noch nichts', eh.dateien.length === 0);
+    pruefe('par-h Umbruch offen: Speichern schreibt noch nichts', eh.gespeichert.length === 0);
+    eh.rahmen({ art: 'bereit', seiten: 3, hoehe: 3000 }); await warte(80);
+    eh.rahmen({ art: 'messung', seiten: [], schriftFehlt: [] });   // nichts zu tun: der Umbruch ist fertig
+    await pd; await ps;
+    pruefe('par-h nach dem Umbruch: Download geschrieben, enthält die Änderung', eh.dateien.length === 1 && eh.dateien[0].text.indexOf('Lernpfad-ZQh') > 0);
+    pruefe('par-h nach dem Umbruch: Speichern geschrieben, Stand = Quelle', eh.gespeichert.length === 1 && eh.O.textAus(eh.gespeichert[0]) === eh.O.quelle());
+    /* ohne offenen Umbruch bleibt es sofort */
+    var vorD = eh.dateien.length; await eh.O.herunterladen();
+    pruefe('par-h ohne offenen Umbruch: Download ohne Wartezeit', eh.dateien.length === vorD + 1);
+    eh.O.wegnehmen();
+  }
+
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);
 })().catch(function (e) { console.log('ABBRUCH: ' + (e && e.stack || e)); process.exit(1); });
