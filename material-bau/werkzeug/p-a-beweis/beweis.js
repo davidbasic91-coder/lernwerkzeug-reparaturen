@@ -16,7 +16,8 @@ vor:(()=>{const e=document.querySelector('.page');if(!e)return null;const c=getC
 nr:(()=>{const e=document.querySelector('.nr');if(!e)return null;const c=getComputedStyle(e);return {bg:c.backgroundColor,radius:c.borderRadius,farbe:c.color,w:c.minWidth}})(),
 h1Nach:(()=>{const e=document.querySelector('h1');if(!e)return null;const c=getComputedStyle(e,'::after');return {content:c.content,w:c.width,h:c.height,bg:c.backgroundColor}})(),
 kasten:['.merken','.bridgebox','.qbox','.box'].map(s=>{const e=document.querySelector(s);if(!e)return null;const c=getComputedStyle(e);return [s,c.backgroundColor,c.borderLeftWidth+' '+c.borderLeftStyle+' '+c.borderLeftColor,c.borderRadius]}).filter(Boolean),
-seitenStil:(document.querySelectorAll('.page')[1]||{}).getAttribute?.('style')}})()`;
+seitenStil:(document.querySelectorAll('.page')[1]||{}).getAttribute?.('style'),
+elem:['th','tbody td','.foot','.f-nr','.bridgebox','.box > ul','.box > b:first-child','.box > strong:first-child','.box','.merken > b:first-child','ul','li'].map(s=>{const e=document.querySelector(s);if(!e)return null;const c=getComputedStyle(e);return [s,c.backgroundColor,c.color,c.borderTopWidth+' '+c.borderTopStyle,c.borderLeftStyle,c.columnCount,c.listStyleType,c.fontSize]}).filter(Boolean)}})()`;
 const ABSCHN=`JSON.stringify(LW.hoBand.master.rein.abschnitte(LW.hoOriginal.analyse()).map(x=>x.art+':'+x.name))`;
 process.on('exit',c=>{if(!E.fertig){E.fehler=(E.fehler||'')+' vorzeitig beendet (Ereignisschleife leer, Chrome weg?)';try{fs.mkdirSync(B+'/erg',{recursive:true});fs.writeFileSync(B+'/erg/'+name+'.json',JSON.stringify(E,null,1));}catch(e){}console.log(JSON.stringify({fall:E.fall,modus:E.modus,fehler:E.fehler,schritte:E.schritte}));}});
 (async()=>{
@@ -85,6 +86,8 @@ process.on('exit',c=>{if(!E.fertig){E.fehler=(E.fehler||'')+' vorzeitig beendet 
   case 'vorlagenpaket.zeigen': { await fuehre('vorlagenpaket.zeigen');await klick(`document.querySelector('[data-mu=raender]')`,'Ränder');log('Klick Ränder übernehmen');await karte('basix-pro');await warte();break;}
   case 'vorlagenpaket.anwenden': { await fuehre('vorlagenpaket.anwenden','ls101-praesentation');await warte();break;}
   case 'vorlagenpaket.kaesten': { await fuehre('vorlagenpaket.anwenden','basix-tanne');await warte();break;}
+  case 'vorlagenpaket.stil': { await fuehre('vorlagenpaket.anwenden','basix-pro');await warte();break;}
+  case 'blattdesign.kaesten': { await fuehre('blattdesign.anwenden','blatt-bauhaus');await warte();break;}
   case 'blattdesign.zeigen': { await fuehre('blattdesign.zeigen');await karte('blatt-vektor');await warte();break;}
   case 'blattdesign.anwenden': { await fuehre('blattdesign.anwenden','blatt-bauhaus');await warte();break;}
   case 'blattdesign.entfernen': { await fuehre('blattdesign.entfernen');await warte();break;}

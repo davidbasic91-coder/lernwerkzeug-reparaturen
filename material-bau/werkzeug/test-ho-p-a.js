@@ -250,9 +250,43 @@ gleich('12 Rückgängig bis zum Anfang = Original', sha(z), sha(H));
   var z4 = S4.src; while (S4.verlauf.length) z4 = S4.verlauf.pop()[1]; gleich('15 Rückgängig = Original', sha(z4), sha(H4));
 }
 
+/* ========== 16 stil.tabelle, liste, kopfFuss, folie, Kasten-Spalten und -Titel ========== */
+{
+  var c5 = kontext(); c5.LW.befehl = function () {}; vm.runInContext(js('68c-vorlagenpakete-daten.js'), c5, { filename: '68c' });
+  var PK5 = c5.LW.vorlagenpakete.daten || [], Q5 = c5.LW.hoQuelle, M5 = c5.LW.hoBand.master.rein;
+  pruefe('16 Pakete geladen (' + PK5.length + ')', PK5.length >= 66);
+  var H5 = '<!DOCTYPE html>\n<html>\n  <head>\n    <style>.page{background:#fff}</style>\n  </head>\n  <body>\n<section class="page"><h1>T</h1><table><thead><tr><th>a</th></tr></thead><tr><td>b</td></tr></table><ul><li>x</li></ul><div class="box"><b>Titel</b><ul><li>y</li></ul></div><div class="foot"><span class="f-nr">1</span></div></section>\n  </body>\n</html>\n', A5 = Q5.analysiere(H5);
+  var PX = { id: 'px', name: 'px', fuer: 'dokument', farben: { text: '#111111' }, stil: { toene: { rot: '#AA0000' }, tabelle: { kopf: '~rot', kopfText: '#FFFFFF', band: '#EEEEEE', linie: '#999999', linienbreite: 0.5, nurWaagrecht: true, glossar: { begriff: '#000000' } }, liste: { zeichen: ['▪', '–'], farbe: '~rot', nummerFett: true },
+    kopfFuss: { groesse: 8, farbe: '#333333', linie: { wo: 'oben', breite: 0.5, farbe: '#AA0000' }, seitenzahl: { kasten: '#0B3D91', text: '#FFFFFF', fett: true } }, kaesten: { '*': { flaeche: '#F0F0F0', titel: '#AA0000', spalten: 2 } },
+    folie: { hintergrund: '#F4EEE7', layouts: { 'titel-inhalt': { titelFarbe: '#112233', textFarbe: '#445566', elemente: [{}, {}] } } } } };
+  var T5 = M5.paketText(A5, PX, 'paket', {}), z5 = T5.text;
+  enthaelt('16 Tabelle Kopf', z5, 'html:not(#lw-paket) th { background-color: #AA0000; color: #FFFFFF; }');
+  enthaelt('16 Tabelle Band', z5, 'html:not(#lw-paket) tr:nth-child(even) > td { background-color: #EEEEEE; }');
+  enthaelt('16 Tabelle nur waagrecht', z5, 'border-left-style: none; border-right-style: none;');
+  enthaelt('16 Liste Zeichen Ebene 2', z5, 'html:not(#lw-paket) ul ul { list-style-type: "–  "; }');
+  enthaelt('16 Liste Marker Farbe', z5, 'html:not(#lw-paket) li::marker { color: #AA0000; }');
+  enthaelt('16 Fusszeile Linie oben', z5, 'border-top: 0.5pt solid #AA0000');
+  enthaelt('16 Seitenzahl', z5, 'html:not(#lw-paket) .f-nr { background-color: #0B3D91; color: #FFFFFF; font-weight: 700; display: inline-block; padding: 0 1.2mm; }');
+  enthaelt('16 Kasten Titel', z5, 'html:not(#lw-paket) .box > b:first-child');
+  enthaelt('16 Kasten Spalten (Liste im Kasten)', z5, 'html:not(#lw-paket) .box > ul, html:not(#lw-paket) .box > ol { column-count: 2; column-gap: 7mm; }');
+  enthaelt('16 Folie Hintergrund', z5, 'html:not(#lw-paket) .page { background-color: #F4EEE7; }');
+  enthaelt('16 Folie Titelfarbe', z5, 'html:not(#lw-paket) h1, html:not(#lw-paket) h2 { color: #112233; }');
+  gleich('16 Ohne-Gegenstück: Glossar und Folienelemente', T5.stilOhne.map(function (x) { return x.split(':')[0]; }), ['Glossartabelle', 'Folienlayouts']);
+  var H6 = '<!DOCTYPE html><html><head></head><body><p>a</p></body></html>', T6 = M5.paketText(Q5.analysiere(H6), PX, 'paket', {});
+  pruefe('16 Datei ohne Elemente: Gründe genannt', /keine <table>/.test(T6.stilOhne.join()) && /keine <ul>/.test(T6.stilOhne.join()) && /weder header\/footer/.test(T6.stilOhne.join()));
+  pruefe('16 Kasten-Spalten ohne Liste gemeldet', M5.paketText(Q5.analysiere(H5.replace(/<div class="box"><b>Titel<\/b><ul><li>y<\/li><\/ul><\/div>/, '<div class="box"><b>T</b><p>y</p></div>')), PX, 'paket', {}).spaltenOhne.join() === '*');
+  var n16 = 0; PK5.forEach(function (pk) {
+    var t = M5.paketText(A5, pk, 'paket', { raender: true }), x = M5.setzeAbschnitt(A5, 'paket', pk.id, t.text);
+    if (!x || typeof x !== 'string') { pruefe('16 ' + pk.id + ' schreibt', false); return; }
+    var ok16 = (t.text.match(/\{/g) || []).length === (t.text.match(/\}/g) || []).length && sha(M5.setzeAbschnitt(Q5.analysiere(x), 'paket', null, null)) === sha(H5);
+    if (!ok16) pruefe('16 ' + pk.id + ': Klammern ausgeglichen, entfernen = Original', false); else n16++;
+  });
+  pruefe('16 alle ' + PK5.length + ' Pakete: anwenden, Klammern, entfernen = Original (' + n16 + ')', n16 === PK5.length);
+}
+
 /* ========== 13 Echte Dateien (Kopien, nur gelesen) ========== */
-var DIR = process.env.LW_TESTDATEIEN || path.resolve(P, '..', 'm1b', 'dateien');   // Kopien der Testdateien (nur lesen); Cloud: LW_TESTDATEIEN=<Ordner>
-if (fs.existsSync(DIR)) fs.readdirSync(DIR).filter(function (f) { return /\.html$/.test(f); }).forEach(function (f) {
+var DIR = process.env.LW_TESTDATEIEN || [path.resolve(P, '..', 'm1b', 'dateien'), path.resolve(P, '..', '..', 'testdateien')].filter(function (d) { return fs.existsSync(d); })[0] || '';   // Kopien der Testdateien (nur lesen); Cloud: LW_TESTDATEIEN=<Ordner>
+if (DIR && fs.existsSync(DIR)) fs.readdirSync(DIR).filter(function (f) { return /\.html$/.test(f); }).forEach(function (f) {
   var src = fs.readFileSync(path.join(DIR, f), 'utf8'), ar = Q.analysiere(src), arten = MR.arten(ar).filter(function (x) { return x.gueltig; });
   if (!arten.length) { pruefe('13 ' + f + ': eine Seitenart', false); return; }
   var x = MR.setzeAbschnitt(ar, 'design', D.name, MR.designText(ar, D)); var ax = schritt('13 ' + f + ' Design', src, x); if (!ax) return;
