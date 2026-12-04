@@ -8,7 +8,7 @@
    Messkette je Probe und Runde, so wie Craft (Zweig origin/craft-ho-stand1, 35c/35d) es tut:
      Quelle -> LW.hoQuelle.analysiere -> LW.hoQuelle.stempel(a, 'q' + 7 Zeichen) [35d ladeAnsicht Z. 305: Q().stempel(aAnsicht, S.praefix)]
      -> im Chromium laden (Viewport = Seitenbreite, Schriften warten wie 35c «load»/fonts.ready)
-     -> messe() aus 35c (wörtlich, ho-proben/umbruch-messe.js) -> fuer35g() aus 35d (wörtlich, unten) -> LW.hoUmbruch.plane
+     -> messe() aus 35c (wörtlich, ho-proben/umbruch-messe.js) -> O.fuer35g des ECHTEN 35d (geladen, nicht kopiert) -> LW.hoUmbruch.plane
      -> wende -> neue Quelle, wiederholen, höchstens 5 Runden mit Änderung (35d O.umbrechen: ++runde > 5 bricht ab).
    Gestempelt wird im Node mit dem echten 35b (stempel ist dort die einzige Stelle, die Kennungen setzt; Craft stempelt auch ausserhalb des Rahmens und
    setzt dann nur die Brücke ein). Die Brücke (Kanal, Markierungen) wird nicht geladen: sie fügt keine Seiten-Kinder hinzu und beeinflusst die Masse nicht.
@@ -34,29 +34,47 @@ vm.createContext(kontext);
 });
 var LW = kontext.LW, Q = LW.hoQuelle, U = LW.hoUmbruch;
 
-/* --- aus 35d: attr (Z. 51); S ist hier ein Halter mit a und doc --- */
+/* --- attr (wie 35d) und das ECHTE 35d: fuer35g ist O.fuer35g des geladenen src/js/35d-ho-ansicht.js, keine Kopie mehr --- */
 function attr(n, name) { var l = n.attrs || []; for (var i = 0; i < l.length; i++) if (l[i].name === name) return l[i].value; return null; }
-var S = { a: null, doc: { verteilt: false } };
-var fuer35g = (function (S, attr, U) {
-/* ---- wörtlich aus 35d-ho-ansicht.js (origin/craft-ho-stand1, Z. 391–405), nur eingerückt wie dort ---- */
-  function fuer35g(m) {
-    var ids = [];
-    S.a.el.forEach(function (n) { var i = attr(n, 'id'); if (i) ids.push(i); });
-    var ohneQ = false;
-    var seiten = m.seiten.map(function (s) {
-      var rollen = U().rollen(s.kinder), erste = null;
-      s.kinder.forEach(function (k, i) { if (!erste && rollen[i] === 'fluss') erste = k; if (!k.q) ohneQ = true; });
-      var o = { q: s.q, id: s.id, klassen: s.klassen, auto: s.auto, faden2: s.faden2, platz: s.faden2 ? s.faden2Top - (erste ? erste.top : s.top) : 0,
-        kinder: s.kinder.map(function (k) { return { q: k.q, tag: k.tag, klassen: k.klassen, h: k.h, felder: k.felder }; }) };
-      if (!s.faden2) { var unten = s.unten; s.kinder.forEach(function (k) { if (k.sichtbar && k.unten > unten) unten = k.unten; }); if (unten - s.unten > 0.5) o.ueberlauf = unten - s.unten; }
-      if (!s.q) ohneQ = true;
-      return o;
-    });
-    return { messung: { seiten: seiten, ids: ids, verteilt: !!S.doc.verteilt }, ohneQ: ohneQ };
+/* --- echtes 35d: laedt src/js/35d-ho-ansicht.js im vm mit kleinen Attrappen; O.zeige laeuft synchron (ladeSkript liefert ein synchrones then) --- */
+function echt35d() {
+  function E(tag, attrs, kinder) {
+    var e = { tag: tag, attrs: {}, children: [], parentNode: null, textContent: '', srcdoc: '', listeners: {} };
+    e.setAttribute = function (k, v) { e.attrs[k] = String(v); }; e.getAttribute = function (k) { return k in e.attrs ? e.attrs[k] : null; };
+    e.removeAttribute = function (k) { delete e.attrs[k]; };
+    e.appendChild = function (c) { if (c) { c.parentNode = e; e.children.push(c); } return c; }; e.removeChild = function (c) { e.children = e.children.filter(function (x) { return x !== c; }); return c; };
+    e.insertBefore = function (c) { return e.appendChild(c); }; e.addEventListener = function () {}; e.querySelector = function () { return null; }; e.querySelectorAll = function () { return []; };
+    e.classList = { add: function () {}, remove: function () {}, toggle: function () {}, contains: function () { return false; } };
+    Object.defineProperty(e, 'lastChild', { get: function () { return e.children[e.children.length - 1]; } });
+    Object.keys(attrs || {}).forEach(function (k) { var v = attrs[k]; if (v == null || v === false) return; if (k === 'text') e.textContent = v; else if (k !== 'on') e.setAttribute(k, v); });
+    (Array.isArray(kinder) ? kinder : kinder == null ? [] : [kinder]).forEach(function (c) { if (c != null && c !== false) e.appendChild(c); });
+    return e;
   }
-/* ---- Ende wörtlich ---- */
-  return fuer35g;
-})(S, attr, function () { return U; });
+  var ctx = { console: console, TextEncoder: TextEncoder, Promise: Promise, setTimeout: setTimeout, clearTimeout: clearTimeout, Blob: function (t) { this.teile = t; },
+    btoa: function (s) { return Buffer.from(s, 'binary').toString('base64'); }, getComputedStyle: function () { return { getPropertyValue: function () { return ''; } }; } };
+  ctx.window = ctx; ctx.addEventListener = function () {};
+  ctx.document = { addEventListener: function () {}, body: E('body'), documentElement: E('html') };
+  vm.createContext(ctx);
+  ['lib-neu/parse5.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(P, f), 'utf8'), ctx, { filename: f }); });
+  var hoerer = {};
+  var LW = ctx.LW = { an: function (n, f) { (hoerer[n] = hoerer[n] || []).push(f); }, melde: function () {}, jetzt: function () { return 'x'; }, neueId: function (p) { return p + 'x1'; },
+    ladeSkript: function () { return { then: function (ok) { return ok(); } }; },   // synchron: O.zeige setzt S sofort
+    oeffne: function () { return Promise.resolve(); }, zeigeAnsicht: function () {}, herunterladen: function () {},
+    ablage: { art: 'konto', speichern: function () { return Promise.resolve(); } },
+    ui: { el: E, knopf: function (t) { return E('button', { text: t }); }, symbolknopf: function (s, t) { return E('button', { 'aria-label': t }); },
+      toast: function () {}, fehler: function () {}, frage: function () { return Promise.resolve(true); }, dialogOffen: function () { return false; } } };
+  ['src/js/35b-ho-quelle.js', 'src/js/35c-ho-bruecke.js', 'src/js/35g-ho-umbruch.js', 'src/js/35d-ho-ansicht.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(P, f), 'utf8'), ctx, { filename: f }); });
+  LW.hoBruecke.verbinde = function () { return { sende: function () {}, verbunden: function () { return true; }, trenne: function () {} }; };
+  return { LW: LW, O: LW.hoOriginal, U: LW.hoUmbruch, Q: LW.hoQuelle };
+}
+var ECHT35D = echt35d();
+function fuer35g(src, m, verteilt) {   // O.zeige setzt S.a (Analyse der Quelle, daraus die Ids) und S.doc.verteilt, O.fuer35g rechnet wie in der App
+  ECHT35D.O.wegnehmen();
+  ECHT35D.O.zeige({ v: 2, id: 'echt', art: 'htmloriginal', titel: 'E', dateitext: src, seiten: [], verteilt: !!verteilt });
+  var f = ECHT35D.O.fuer35g(m);
+  ECHT35D.O.wegnehmen();
+  return f;
+}
 
 /* --- Hilfen --- */
 function klassen(n) { return (attr(n, 'class') || '').split(/\s+/).filter(Boolean); }
@@ -87,8 +105,11 @@ function beschreibe(a, s) {
 /* Masse der Proben (aus dem CSS der Proben, unabhängig von der Messung): Seite 1123 px, oben 40, Band 46, h1 46, .faden2 unten 24 + 30 */
 function platzSoll(a, s) {
   var kinder = elKinder(s), f2 = kinder.some(function (k) { return klassen(k).indexOf('faden2') >= 0; });
-  if (!f2) return 0;
   var h1 = kinder.some(function (k) { return k.tagName === 'h1'; });
+  if (!f2) {   // seit nacht/ablehnungen (35d fuer35g): ohne .faden2 reicht der Platz bis zum Seitenende (1123), ab Oberkante des ersten Fluss-Blocks
+    var band = kinder.some(function (k) { return klassen(k).indexOf('band') >= 0; });
+    return 1123 - (40 + (band ? 46 : 0) + (h1 ? 46 : 0));
+  }
   return (1123 - 24 - 30) - (40 + 46 + (h1 ? 46 : 0));
 }
 
@@ -211,8 +232,7 @@ async function starteBrowser(exe) {
 async function lade(page, src, verteilt) {
   var a = Q.analysiere(src), pf = praefix(), html = Q.stempel(a, pf);
   var m = await page.messe(html, 'data-lw-q-' + pf);
-  S.a = a; S.doc.verteilt = !!verteilt;
-  return { a: a, m: m, f: fuer35g(m), stempel: html };
+  return { a: a, m: m, f: fuer35g(src, m, verteilt), stempel: html };
 }
 async function lauf(page, pr, name, src0) {
   var src = src0, runden = [], r, stabil = false;
@@ -334,16 +354,16 @@ var PRO = [
     ende: [['titel', ['h1', 'Tz']], ['k1', ['thumbs', 'band', 'h1', 'A', 'B', 'C', 'faden2']], ['k1b', ['thumbs', 'band', 'D', 'E', 'G', 'faden2']],
       ['k1c', ['thumbs', 'band', 'F', 'faden2']], ['t2', ['thumbs', 'band', 'h1', 'U1', 'U2', 'faden2']]], neu: [] },
   { n: '8c Davids leere Seite wird nicht entfernt', d: 'umbruch-8c-david-leer.html', erste: 'titel', betroffen: [], unveraendert: ['titel', 'k1', 'k1b', 't2'],
-    r1: [], runden: 0, gleichBleibt: true, platzAus: ['k1b'] /* bekannte Lücke: platz leerer Seiten, siehe 8d */,
+    r1: [], runden: 0, gleichBleibt: true,
     ende: [['titel', ['h1', 'Tz']], ['k1', ['thumbs', 'band', 'h1', 'A', 'B', 'faden2']], ['k1b', ['thumbs', 'band', 'faden2']],
       ['t2', ['thumbs', 'band', 'h1', 'U1', 'U2', 'faden2']]], neu: [] },
-  { n: '8d Zurückziehen in Davids leere Seite (bekannte Lücke 35d fuer35g: platz leerer Seiten)', d: 'umbruch-8d-david-leer-nimmt.html', bekannt: true, erste: 'k1b', betroffen: ['k1b', 'k1c'], unveraendert: ['titel', 'k1'],
+  { n: '8d Zurückziehen in Davids leere Seite (platz leerer Seiten: ab Unterkante des letzten Kopf-Blocks, 35d 413f21a)', d: 'umbruch-8d-david-leer-nimmt.html', erste: 'k1b', betroffen: ['k1b', 'k1c'], unveraendert: ['titel', 'k1'],
     r1: ['verschiebe G1 k1c>k1b anfang', 'meldung loesung'], runden: 1,
     ende: [['titel', ['h1', 'Tz']], ['k1', ['thumbs', 'band', 'h1', 'A', 'B', 'C', 'faden2']], ['k1b', ['thumbs', 'band', 'G1', 'faden2']],
       ['k1c', ['thumbs', 'band', 'G2', 'faden2']], ['t2', ['thumbs', 'band', 'h1', 'U1', 'U2', 'faden2']]], neu: [] },
-  { n: '9 Seite ohne .faden2 läuft über', d: 'umbruch-9-ohne-faden.html', erste: 'titel', betroffen: [], unveraendert: ['titel', 't1'],
-    r1: ['meldung ueberlauf titel'], runden: 0, gleichBleibt: true, endMeld: ['meldung ueberlauf titel'], ausnahme: ['titel'],
-    ende: [['titel', ['h1', 'Tz', 'Ty', 'Tx']], ['t1', ['thumbs', 'band', 'h1', 'A', 'B', 'faden2']]], neu: [],
+  { n: '9 Seite ohne .faden2 läuft über (seit nacht/ablehnungen: bricht um wie Word, Seite hat Id)', d: 'umbruch-9-ohne-faden.html', erste: 'titel', betroffen: ['titel', 'titelb'], unveraendert: ['t1'],
+    r1: ['meldung loesung', 'neueSeite titelb nach titel vorlage titel', 'nummern {"2":3} [["titel","titelb"]]', 'verschiebe Tx titel>titelb anfang'], runden: 1,
+    ende: [['titel', ['h1', 'Tz', 'Ty']], ['titelb', ['Tx']], ['t1', ['thumbs', 'band', 'h1', 'A', 'B', 'faden2']]], neu: [],
     extra: function (name, R) { var s = R.runden[0].L.f.messung.seiten[0]; pruefe(name + ': ueberlauf gemessen (' + Math.round(s.ueberlauf) + ' px)', s.ueberlauf > 0.5 && !s.faden2); } },
   { n: '10 Seitenzahlen über zwei Ketten', d: 'umbruch-10-nummern.html', erste: 't1', betroffen: ['t1', 't3'], unveraendert: ['titel'],
     r1: ['neueSeite t1b nach t1 vorlage t1', 'neueSeite t3b nach t3 vorlage t3', 'verschiebe D t1>t1b anfang', 'verschiebe C3 t3>t3b anfang',

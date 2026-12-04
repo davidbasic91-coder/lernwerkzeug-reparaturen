@@ -100,17 +100,24 @@
     var kopf = bloecke.filter(function (b, i) { return rollen[i] === 'kopf'; });
     return kopf.filter(function (b) { return hat(b, ['band']); })[0] || kopf.filter(function (b) { return hat(b, ['kopf']); })[0] || null;
   }
-  function zustand(s) {
-    var r = U.rollen(s.kinder), kopf = [], schluss = [], wahl = kopfWahl(s.kinder, r), fremd = 0;
+  /* Kopf einer Werkzeug-Seite in einer Kette: nur der Block, den neueSeite aus der Grundseite kopiert hat (schablone = deren Kopf-Wahl, null = keiner;
+     tag und Klassen gleich). Jeder andere Block mit Kopf-Klasse auf so einer Seite wurde vom Umbruch dorthin verschoben: Inhalt, nie Kopf (T3.10).
+     schablone undefined: wie bisher (Davids Seiten, Grundseite). */
+  function schluessel(b) { return String(b.tag) + '|' + kl(b.klassen).slice().sort().join(' '); }
+  function schabloneWahl(bloecke, rollen, schablone) {
+    if (!schablone) return null;
+    return bloecke.filter(function (b, i) { return rollen[i] === 'kopf' && schluessel(b) === schluessel(schablone); })[0] || null;
+  }
+  function zustand(s, schablone) {
+    var r = U.rollen(s.kinder), kopf = [], schluss = [], wahl = schablone === undefined ? kopfWahl(s.kinder, r) : schabloneWahl(s.kinder, r, schablone), fremd = 0;
     s.kinder.forEach(function (b, i) {
       if (r[i] === 'kopf') { kopf.push(b); if (b !== wahl) fremd++; }   // fremd: Kopf-Block, den neueSeite nicht kopiert hätte (z. B. gewanderter lzbar): ist Inhalt, nie entfernen
       if (r[i] === 'schluss') schluss.push(b);
     });
-    return { s: s, id: s.id, q: s.q, auto: !!s.auto, neu: false, platz: +s.platz || 0, rollen: r,
+    return { s: s, id: s.id, q: s.q, auto: !!s.auto, neu: false, platz: +s.platz || 0, rollen: r, wahl: wahl,
       kopfH: summe(kopf), schlussH: summe(schluss), schlussN: schluss.length, fremdN: fremd, gruppen: U.gruppen(s.kinder, r) };
   }
   function benutzt(z) { var h = z.schlussH; z.gruppen.forEach(function (g) { h += g.h; }); return h; }
-  function kopfVorlage(s) { return kopfWahl(s.kinder, U.rollen(s.kinder)); }   // was die neue Seite vom Kopf übernimmt
 
   /* simuliere: wie plane, liefert zusätzlich die Messung nach dem Umbruch (gleiche Höhen, neue Seiten geschätzt) */
   /* 35g:127: Schnitte für den letzten Block der (einzigen) Gruppe, der nicht passt. frei1 = Platz auf dieser Seite, frei = Platz einer Folgeseite */
@@ -142,24 +149,26 @@
       if (!s.faden2 && s.ueberlauf && !ohneFadenTeilbar(s)) meld.push(meldung('ueberlauf', 'Seite «' + (s.id || '?') + '» läuft über. ' + (!s.id ? 'Sie hat keine Id; ohne Id lässt sich keine Fortsetzungsseite benennen.' : 'Ihr Seitenende liess sich nicht messen.'), s.id));
     });
     var ergebnis = U.ketten(seiten).map(function (k) {
-      var Z = k.seiten.map(function (i) { return zustand(seiten[i]); }), vorher = Z.length;
+      var Z = [zustand(seiten[k.seiten[0]])], vorher = k.seiten.length;
+      var schablone = Z[0].wahl || null;   // was neueSeite aus der Grundseite als Kopf kopiert
+      k.seiten.slice(1).forEach(function (i) { Z.push(zustand(seiten[i], seiten[i].auto ? schablone : undefined)); });
       for (var j = 0; j < Z.length; j++) {
         var z = Z[j];
         while (benutzt(z) > z.platz + TOL && z.gruppen.length > 1) {
           var ziel = Z[j + 1];
           if (!ziel) {
-            var vl = Z.filter(function (x) { return !x.neu; }).pop(), kb = kopfVorlage(vl.s);
+            var vl = Z.filter(function (x) { return !x.neu; }).pop(), kb = vl.wahl;
             var id = U.neueId(k.grund, Z.map(function (x) { return x.id; }), alle);
             if (!id) { meld.push(meldung('keineId', 'Für die Fortsetzung von «' + k.grund + '» ist kein Buchstabe mehr frei.', k.grund)); break; }
             alle.push(id);
-            ziel = { id: id, neu: true, auto: true, vorlage: vl, kopfBlock: kb, platz: vl.platz + vl.kopfH - (kb ? +kb.h || 0 : 0),
+            ziel = { id: id, neu: true, auto: true, vorlage: vl, kopfBlock: kb, platz: vl.platz + vl.kopfH - (kb ? +kb.h || 0 : 0), rollen: null,
               kopfH: kb ? +kb.h || 0 : 0, schlussH: 0, schlussN: 0, gruppen: [] };
             Z.push(ziel);
           }
           ziel.gruppen.unshift(z.gruppen.pop());
         }
         if (benutzt(z) > z.platz + TOL) {
-          var vt = Z.filter(function (x) { return !x.neu; }).pop(), kbt = kopfVorlage(vt.s);
+          var vt = Z.filter(function (x) { return !x.neu; }).pop(), kbt = vt.wahl;
           var tp = teilPlan(z, vt.platz + vt.kopfH - (kbt ? +kbt.h || 0 : 0));
           if (tp) teilen.push(tp);
           else meld.push(meldung('zuGross', 'Seite «' + z.id + '»: Der Inhalt passt nicht auf eine Seite und lässt sich nicht weiter teilen.', z.id));
@@ -204,11 +213,10 @@
     aenderung = schritte.length > 0;
 
     /* Seitenreihenfolge danach, Nummernkarte (ein Durchgang) und Familien */
-    var reihe = [], wegIds = {};
-    weg.forEach(function (z) { wegIds[z.id] = true; });
+    var reihe = [], wegS = weg.map(function (z) { return z.s; });   // über das Objekt der Seite, nicht über die Id: Seiten ohne Id (id leer) dürfen nicht kollidieren
     schritte.forEach(function (x) { if (x.art === 'neueSeite') neueSeiten.forEach(function (z) { if (z.id === x.id) z.nachId = x.nach; }); });
-    seiten.forEach(function (s) {
-      if (!wegIds[s.id] || !(s.faden2 || s.auto)) reihe.push({ s: s });
+    seiten.forEach(function (s, i) {
+      if (wegS.indexOf(s) < 0 || !(s.faden2 || s.auto)) reihe.push({ s: s, i: i });
       var kette = [s.id], weiter = true;
       while (weiter) {
         weiter = false;
@@ -216,10 +224,10 @@
       }
     });
     var nr0 = seiten.length ? (seiten[0].nr || 1) : 1, karte = {}, neuNr = {}, letzte = nr0;
-    reihe.forEach(function (x, i) { if (x.s) neuNr[x.s.id] = nr0 + i; });
+    reihe.forEach(function (x, i) { if (x.s) neuNr[x.i] = nr0 + i; });
     seiten.forEach(function (s, i) {
       var alt = s.nr || i + 1;
-      if (neuNr[s.id] !== undefined) { letzte = neuNr[s.id]; if (letzte !== alt) karte[alt] = letzte; }
+      if (neuNr[i] !== undefined) { letzte = neuNr[i]; if (letzte !== alt) karte[alt] = letzte; }
       else if (letzte !== alt) karte[alt] = letzte;     // entfernte Seite: auf die Seite davor
     });
     var familien = ergebnis.filter(function (e) { return e.geaendert; }).map(function (e) { return e.Z.map(function (z) { return z.id; }); });
@@ -228,11 +236,11 @@
     if (aenderung) meld.push(meldung('loesung', 'Seiten wurden umbrochen: Seitenzahlen in der Lösungsdatei prüfen.'));
 
     /* Messung danach (für die Wiederholungsprobe) */
-    var nachher = [], zuAlt = {};
-    ergebnis.forEach(function (e) { e.Z.forEach(function (z) { if (!z.neu) zuAlt[z.id] = z; }); });
+    var nachher = [], zuAlt = [];
+    ergebnis.forEach(function (e) { e.Z.forEach(function (z) { if (!z.neu) zuAlt.push(z); }); });
     reihe.forEach(function (x) {
       if (x.s) {
-        var z = zuAlt[x.s.id];
+        var z = zuAlt.filter(function (y) { return y.s === x.s; })[0];
         if (!z) { nachher.push(x.s); return; }
         var bl = x.s.kinder, r = z.rollen, vorne = [], i = 0;
         while (i < bl.length && (r[i] === 'fest' || r[i] === 'kopf')) vorne.push(bl[i++]);
@@ -267,13 +275,24 @@
   function text(x) { if (typeof x !== 'string') throw new Error('hoQuelle: ' + (x && x.fehler || 'kein Text')); return x; }
 
   /* neue Seite aus der Vorlage: section-Starttag, .thumbs, .band (sonst .kopf, .ref → «Fortsetzung»), Blöcke, .faden2 */
+  /* Kopf-Schablone einer Werkzeug-Seite (wie in simuliere): Kopf-Wahl der Grundseite (Id ohne letzten Buchstaben); undefined = normale Seite oder keine Grundseite */
+  function schabloneVon(a, sn) {
+    var id = attr(sn, 'id'), gid = id && id.slice(0, -1), grund = null;
+    if (attr(sn, 'data-lw-auto') !== '1' || !id || !fortsetzung(gid, id)) return undefined;
+    a.el.forEach(function (n) { if (!grund && n.tagName === 'section' && attr(n, 'id') === gid) grund = n; });
+    if (!grund) return undefined;
+    var k = kinderEl(grund).map(alsBlock), w = kopfWahl(k, U.rollen(k));
+    return w ? { tag: w.tag, klassen: w.klassen } : null;
+  }
   function neueSeiteHtml(a, vorlageQ, id, inhalt) {
+    var sch = schabloneVon(a, a.el[vorlageQ - 1]);
     var q = Q(), b = q.analysiere(text(q.ausschnitt(a, vorlageQ)));
     function sec(b) { return b.el.filter(function (n) { return ort(n).startOffset === 0; })[0]; }
     var kinder = kinderEl(sec(b)), r = U.rollen(kinder.map(alsBlock));
     var kopf = kinder.filter(function (n, i) { return r[i] === 'kopf'; });
-    var behalte = [kinder.filter(function (n) { return klassen(n).indexOf('thumbs') >= 0; })[0],
-      kopf.filter(function (n) { return klassen(n).indexOf('band') >= 0; })[0] || kopf.filter(function (n) { return klassen(n).indexOf('kopf') >= 0; })[0]]
+    var kopfN0 = sch === undefined ? kopf.filter(function (n) { return klassen(n).indexOf('band') >= 0; })[0] || kopf.filter(function (n) { return klassen(n).indexOf('kopf') >= 0; })[0]
+      : sch && kopf.filter(function (n) { return schluessel(alsBlock(n)) === schluessel(sch); })[0];   // Werkzeug-Seite: nur die Kopie der Grundseite, nie ein verschobener Block
+    var behalte = [kinder.filter(function (n) { return klassen(n).indexOf('thumbs') >= 0; })[0], kopfN0]
       .concat(kinder.filter(function (n) { return klassen(n).indexOf('faden2') >= 0; })).filter(Boolean);
     var starts = kinder.filter(function (n) { return behalte.indexOf(n) < 0; }).map(function (n) { return ort(n).startOffset; }).sort(function (x, y) { return y - x; });
     starts.forEach(function (s) { b = q.analysiere(text(q.entferne(b, qBeiStart(b, s)))); });
@@ -287,6 +306,35 @@
     b = q.analysiere(text(q.setzeAttribut(b, qVon(b, sec(b)), 'id', id)));
     b = q.analysiere(text(q.setzeAttribut(b, qVon(b, sec(b)), 'data-lz', null)));
     return text(q.setzeAttribut(b, qVon(b, sec(b)), 'data-lw-auto', '1'));
+  }
+
+  /* Schutz (T3.10): U.sicher(a, schritte) lässt kein entferneSeite durch, das Inhalt löschen würde (wende selbst bleibt unverändert). Die Seite darf nur noch enthalten: feste Teile (thumbs, faden2), die Kopf-Kopie der Grundseite
+     und Blöcke, die in diesem Zug wegverschoben werden (weg: q -> true). Alles andere (auch ein Block mit Kopf-Klasse) hält die Seite am Leben. */
+  function seiteOhneInhalt(a, q, weg) {
+    var sn = a.el[q - 1]; if (!sn) return true;
+    var kinder = kinderEl(sn), bl = kinder.map(alsBlock), r = U.rollen(bl), sch = schabloneVon(a, sn);
+    var wahl = sch === undefined ? kopfWahl(bl, r) : sch && bl.filter(function (b, i) { return r[i] === 'kopf' && schluessel(b) === schluessel(sch); })[0] || null;
+    return kinder.every(function (n, i) { return r[i] === 'fest' || bl[i] === wahl || weg[qVon(a, n)]; });
+  }
+
+  U.sicher = function (a, schritte) {
+    var weg = {};
+    (schritte || []).forEach(function (s) { if (s && s.art === 'verschiebe') (s.kinder || []).forEach(function (x) { weg[x] = true; }); });
+    return (schritte || []).filter(function (s) { return !(s && s.art === 'entferneSeite' && a.el[s.q - 1] && !seiteOhneInhalt(a, s.q, weg)); });
+  };
+
+  /* T2: Ein <p> ohne </p> endet erst am nächsten Block. Wandert dieser Block weg und folgt ihm loser Text (oder ein Inline-Element), gehört der Text danach zum <p>.
+     Darum steht an der Stelle des weggewanderten Blocks ein </p> (nur dort; sonst unverändert): Der Text bleibt, was er war, Kind der Seite.
+     Nur wenn das <p> selbst bleibt (nicht ebenfalls wegwandert: wegStart = Startpositionen aller wegwandernden Blöcke), sonst entstünde ein leeres <p></p>. */
+  var P_ENDET = /^(address|article|aside|blockquote|details|dialog|div|dl|fieldset|figcaption|figure|footer|form|h[1-6]|header|hgroup|hr|main|menu|nav|ol|p|pre|search|section|table|ul)$/;
+  function wegHtml(a, n, wegStart) {
+    var par = n.parentNode, sib = par ? kinderEl(par) : [], i = sib.indexOf(n), prev = i > 0 ? sib[i - 1] : null, nx = i >= 0 ? sib[i + 1] : null;
+    if (!prev || prev.tagName !== 'p' || ort(prev).endTag || wegStart[ort(prev).startOffset]) return '';
+    var dazwischen = '', cursor = ort(n).endOffset;   // Folge hintereinander wegwandernder Blöcke: Text zwischen ihnen und hinter dem letzten zählt
+    while (nx && wegStart[ort(nx).startOffset]) { dazwischen += a.src.slice(cursor, ort(nx).startOffset); cursor = ort(nx).endOffset; i++; nx = sib[i + 1]; }
+    dazwischen = (dazwischen + a.src.slice(cursor, nx ? ort(nx).startOffset : (ort(par).endTag ? ort(par).endTag.startOffset : ort(par).endOffset))).replace(/<!--[\s\S]*?-->/g, '');
+    if (/[^\t\n\f\r ]/.test(dazwischen) || (nx && !P_ENDET.test(nx.tagName))) return '</p>';
+    return '';
   }
 
   function phaseStruktur(a, schritte) {
@@ -339,10 +387,12 @@
     var cur = a;   // Rückfall (verschachtelte Aufträge, die sich nicht sauber trennen lassen): Schritt für Schritt mit Neu-Analyse
     auftraege.forEach(function (t) {
       var qq = qBeiStart(cur, t.start);
-      cur = q.analysiere(text(t.art === 'weg' ? q.entferne(cur, qq) : q.fuegeEin(cur, qq, t.html, t.wo)));
+      cur = q.analysiere(text(t.art === 'weg' ? q.ersetzeAussen(cur, qq, wegHtml(cur, cur.el[qq - 1], wegStartVon(cur, auftraege))) : q.fuegeEin(cur, qq, t.html, t.wo)));
     });
     return cur.src;
   }
+
+  function wegStartVon(a, auftraege) { var w = {}; auftraege.forEach(function (t) { if (t.art === 'weg') w[t.start] = true; }); return w; }
 
   /* Alle Aufträge in einem Zug auf die Bytes der ursprünglichen Analyse (B1a, Laufzeit): gleiche Reihenfolge wie Schritt für Schritt
      (absteigend, bei gleicher Stelle zuerst entfernen), Bereiche aus der Analyse vor der Änderung. Was innerhalb eines entfernten
@@ -350,6 +400,7 @@
   function inEinemZug(a, auftraege) {
     var q = Q(), st = {}, i;
     for (i = 0; i < a.el.length; i++) if (!(ort(a.el[i]).startOffset in st)) st[ort(a.el[i]).startOffset] = i + 1;
+    var wegStart = wegStartVon(a, auftraege);
     var entfernt = [], eingefuegt = [], unklar = false;   // schon abgearbeitete Aufträge (Reihenfolge wie beim schrittweisen Weg), für die Prüfung der Stelle
     var teile = auftraege.map(function (t) {
       var qq = st[t.start]; if (!qq) throw new Error('Stelle bei ' + t.start + ' nicht gefunden');
@@ -359,7 +410,7 @@
          zum schrittweisen Weg zurück (null), der genau wie früher abbricht (oder, wenn dort zufällig ein Nachbar an die Stelle rückt, gleich baut). */
       if (entfernt.some(function (w) { return w.s <= t.start && t.start < w.e; }) ||
           eingefuegt.some(function (x) { return x.at === t.start && x.html.charAt(0) !== '<'; })) unklar = true;
-      if (t.art === 'weg') { entfernt.push({ s: s0, e: e0 }); return { s: s0, e: e0, html: '' }; }
+      if (t.art === 'weg') { entfernt.push({ s: s0, e: e0 }); return { s: s0, e: e0, html: wegHtml(a, n, wegStart) }; }
       var at;
       if (t.wo === 'vor') at = s0;
       else if (t.wo === 'nach') at = e0;
