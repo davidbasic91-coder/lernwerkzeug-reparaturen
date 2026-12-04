@@ -288,5 +288,137 @@
    "style": "object-view-box:inset(10% 10% 10% 10%)",
    "objectViewBox": "inset(10%)"
   }
+ },
+ "sprache.autokorrektur-schalten": {
+  "id": "sprache.autokorrektur-schalten",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "schalterVorher": true,
+   "schalterNachher": false,
+   "q": 48,
+   "vorher": "Aufgaben und vier Nutzergruppen",
+   "nachTippen": "Aufgaben und vier koennen "
+  },
+  "schritte": 1,
+  "letzter": "Text ändern",
+  "unterschied": {
+   "alt": "Nutzergruppen",
+   "neu": "koennen ",
+   "start": 9420
+  },
+  "download1": {
+   "datei": "3d787ebc-4d02-4e6d-b040-ee60be04fc2b",
+   "sha": "51228efd33c35bac9a445317db8530e53d92dde212e8f2b0bfc84ce849e80824",
+   "anders": true
+  },
+  "download2": {
+   "datei": "f08fbca7-ea66-452a-97c7-3b0fd5cd09d7",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 48,
+   "text": "Aufgaben und vier koennen "
+  }
+ },
+ "sprache.autokorrektur-schalten (aus zu an)": {
+  "id": "sprache.autokorrektur-schalten (aus zu an)",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "schalterVorher": false,
+   "schalterNachher": true,
+   "q": 48,
+   "vorher": "Aufgaben und vier Nutzergruppen",
+   "nachTippen": "Aufgaben und vier können "
+  },
+  "schritte": 1,
+  "letzter": "Text ändern",
+  "unterschied": {
+   "alt": "Nutzergruppen",
+   "neu": "können ",
+   "start": 9420
+  },
+  "download1": {
+   "datei": "7a327658-5686-495b-8dd0-0e4a0b5015b3",
+   "sha": "89c012478ef8cf91f8e0f6dd636f475032398ee037a3021bd7d03b92d00e5abc",
+   "anders": true
+  },
+  "download2": {
+   "datei": "d3c5dea6-376c-42b7-ae1e-849fa7c69076",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 48,
+   "text": "Aufgaben und vier können "
+  }
+ },
+ "sprache.autokorrektur": {
+  "id": "sprache.autokorrektur",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "dialog": {
+    "x": 523,
+    "y": 106,
+    "zeilen": 52,
+    "an": false
+   },
+   "nachKlick": {
+    "gehakt": true,
+    "flag": true
+   },
+   "dialogNochOffen": true,
+   "q": 48,
+   "vorher": "Aufgaben und vier Nutzergruppen",
+   "nachTippen": "Aufgaben und vier können "
+  },
+  "schritte": 1,
+  "letzter": "Text ändern",
+  "unterschied": {
+   "alt": "Nutzergruppen",
+   "neu": "können ",
+   "start": 9420
+  },
+  "download1": {
+   "datei": "5669e62f-c405-47d0-a448-4d177af4a5ba",
+   "sha": "89c012478ef8cf91f8e0f6dd636f475032398ee037a3021bd7d03b92d00e5abc",
+   "anders": true
+  },
+  "download2": {
+   "datei": "199f0960-5117-4d49-8799-c475dbe920e0",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 48,
+   "text": "Aufgaben und vier können "
+  }
  }
 }

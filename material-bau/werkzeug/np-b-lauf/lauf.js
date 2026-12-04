@@ -94,6 +94,36 @@ const nur=process.argv.slice(2);
       await taste('Enter','Enter');await warte(1200);
       return {q,vorher:vor,zuschnittAn:an,ebeneTeile:zeigt};
     },async(t,u)=>{const A=await ATTR();return fev(`(function(){var e=document.querySelector('img[${A}="${u.q}"]');if(!e)return null;return {q:${u.q},style:e.getAttribute('style'),objectViewBox:getComputedStyle(e).objectViewBox};})()`);});
+    /* ---------- Autokorrektur: im Original tippen «koennen» + Leerzeichen (Wort in q48 durch Doppelklick gewählt) ---------- */
+    const tipp=async()=>{const A=await ATTR();const q=48;
+      const p=await fev(`(function(){var e=document.querySelector('[${A}="${q}"]');e.scrollIntoView({block:'center'});var r=e.getBoundingClientRect();return {x:r.left+Math.min(20,r.width/2),y:r.top+r.height/2,vorher:e.textContent};})()`);
+      await klick(p.x,p.y,1);await warte(400);await klick(p.x,p.y,2);await warte(1500);
+      await tippe('koennen');await taste(' ','Space',' ');await warte(900);
+      const im=await fev(`document.querySelector('[${A}="${q}"]').textContent`);
+      await taste('Escape','Escape');await warte(1200);
+      return {q,vorher:p.vorher,nachTippen:im};};
+    const autoMess=async(t,u)=>{const A=await ATTR();return fev(`(function(){var e=document.querySelector('[${A}="${u.q}"]');return e?{q:${u.q},text:e.textContent}:null;})()`);};
+    const autoZust=()=>ev('!!LW.sprache.autokorrekturAn');
+    const autoSetze=async an=>{for(let i=0;i<3&&(await autoZust())!==an;i++){await ev('LW.hoBand.fuehre("sprache.autokorrektur-schalten");1');await warte(500);}if((await autoZust())!==an)throw new Error('Zustand nicht erreichbar');};
+    if(lauf('auto')){
+      /* Schalter: an -> Befehl -> aus: das Wort bleibt wie getippt */
+      await regel6('sprache.autokorrektur-schalten','lzk210-lernende.html',async()=>{await autoSetze(true);const vor=await autoZust();
+        await ev('LW.hoBand.fuehre("sprache.autokorrektur-schalten");1');await warte(600);const nach=await autoZust();const t=await tipp();return Object.assign({schalterVorher:vor,schalterNachher:nach},t);},autoMess);
+      /* Schalter: aus -> Befehl -> an: das Wort wird beim Leerzeichen zu «können» */
+      await regel6('sprache.autokorrektur-schalten (aus zu an)','lzk210-lernende.html',async()=>{await autoSetze(false);const vor=await autoZust();
+        await ev('LW.hoBand.fuehre("sprache.autokorrektur-schalten");1');await warte(600);const nach=await autoZust();const t=await tipp();return Object.assign({schalterVorher:vor,schalterNachher:nach},t);},autoMess);
+      /* Dialog: aus -> Befehl öffnet den Dialog -> Schalter per Maus anklicken -> Schliessen -> tippen */
+      await regel6('sprache.autokorrektur','lzk210-lernende.html',async()=>{await autoSetze(false);await ev('LW.hoPB.sendeStand();1');
+        await ev('LW.hoBand.fuehre("sprache.autokorrektur");1');await warte(800);
+        const d=await ev(`(function(){var c=document.querySelector('[data-sprache="autokorrektur-schalter"]');if(!c)return null;var r=c.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,zeilen:document.querySelectorAll('.lw-tabelle-ui tbody tr').length,an:c.checked};})()`);
+        if(!d)throw new Error('Dialog nicht da');
+        for(const t of ['mouseMoved','mousePressed','mouseReleased'])await h.send('Input.dispatchMouseEvent',{type:t,x:d.x,y:d.y,button:t==='mouseMoved'?'none':'left',clickCount:1});
+        await warte(500);const danach=await ev('(function(){var c=document.querySelector(\'[data-sprache="autokorrektur-schalter"]\');return {gehakt:c.checked,flag:!!LW.sprache.autokorrekturAn};})()');
+        const k=await ev(`(function(){var b=[].slice.call(document.querySelectorAll('#lw-dialoge button')).filter(function(x){return /Schliessen/.test(x.textContent);})[0];if(!b)return null;var r=b.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})()`);
+        if(k)for(const t of ['mouseMoved','mousePressed','mouseReleased'])await h.send('Input.dispatchMouseEvent',{type:t,x:k.x,y:k.y,button:t==='mouseMoved'?'none':'left',clickCount:1});
+        await warte(600);const offen=await ev('!!document.querySelector(\'[data-sprache="autokorrektur-schalter"]\')');
+        const t=await tipp();return Object.assign({dialog:d,nachKlick:danach,dialogNochOffen:offen},t);},autoMess);
+    }
   }catch(e){log('FEHLER',e.stack.slice(0,800));}
   log('Rahmen erreicht über',h.weg.art);log('Konsole',h.konsole.slice(0,12));
   log('Downloads-Ordner nachher','(Cloud: keine Zählung; Downloads nur in dl/)');
