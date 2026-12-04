@@ -1,4 +1,4 @@
-SUMME 363
+SUMME 362
 00-kern.js 13
 06-modell.js 10
 06d-migrationen.js 5
@@ -12,7 +12,6 @@ SUMME 363
 13-objekte.js 12
 13d-ketten.js 8
 15-schau.js 1
-17c-bereich-formatvorlagen.js 1
 17g-varianten.js 1
 17k-bs-a.js 2
 18-befehlsfeld.js 1
