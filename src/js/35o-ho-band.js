@@ -2211,6 +2211,7 @@
     return true;
   }
   B.schauEnde = schauEnde; B.schauTaste = taste;
+  B.schauStart = schauStart; // nacht-par-d
   LW.an('ho-zu', function () { schauEnde(true); });
   function immer() { return true; }
   def('schau.start', kfGrund, function () { return schauStart({ ab: 'anfang' }); });
@@ -3476,9 +3477,9 @@
     var ZURUECK = 'fluss.verbinden fluss.einschalten fluss.ausschalten fluss.umschalten kette.verknuepfen kette.trennen kette.zeigen seiten.sortieren objekt.einrasten hilfslinie.neu hilfslinie.setze hilfslinie.loeschen hilfslinien.zeigen hilfslinien.sperren hilfslinien.loeschen raster.zeigen raster.ausrichten raster.einstellen grundlinie.zeigen grundlinie.einstellen auswahlbereich.zeigen felder.zeigen kopffuss.schliessen navigation.zeigen lp.seite.neu lp.seite.eigenschaften lp.zonen ansicht.absatzmarken symbol.aendern symbol.farbenNachfuehren schaubild.farbenNachfuehren schaubild.dossier master.dialog muster.ueberschreiben muster.loesen muster.zuruecksetzen master.zeigen muster.anwenden design.zeigen design.anwenden design.entfernen vorlagenpaket.zeigen vorlagenpaket.anwenden blattdesign.zeigen blattdesign.anwenden blattdesign.entfernen seitenvorlage.zeigen lineal.zeigen sprache.wellen band:katalog:designs'.split(' ');
     ZURUECK.forEach(function (k) { GRUND[k] = 'Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).'; });
     /* nacht-band Leitung 04.12.: 8 weitere werden gebaut; 2 warten auf Davids Entscheid D7 */
-    'fassungen.zeigen dokument.klassenkopie import.docx import.pptx umfluss.ignorieren folien.layout folien.layout-zuruecksetzen ansicht.lernende'.split(' ').forEach(function (k) { GRUND[k] = 'Im Original-Modus noch nicht gebaut (wird gebaut).'; });
+    'fassungen.zeigen dokument.klassenkopie import.docx import.pptx umfluss.ignorieren folien.layout folien.layout-zuruecksetzen ansicht.lernende ablage.migration-pruefen seite.doppelseiten rahmen.autofit-text projekt.speichern projekt.speichern-v2 projekt.speichern-geschuetzt projekt.laden ablage.sicherung-datei serie.zeigen import.html verzeichnis.kuerzel panel:folien-layout'.split(' ').forEach(function (k) { delete GRUND[k]; });   // nacht-par-d: 8 + 12 in 35p-d gebaut
     /* nacht-band David 04.12.: «Trotzdem versuchen» (12 werkzeuginterne) und «Auswahlfelder bauen» (D7): alle werden gebaut oder mit Beleg gemeldet */
-    'ablage.migration-pruefen seite.doppelseiten rahmen.autofit-text projekt.speichern projekt.speichern-v2 ablage.sicherung-datei projekt.speichern-geschuetzt projekt.laden serie.zeigen import.html verzeichnis.kuerzel panel:folien-layout felder.einfuegen.auswahl felder.einfuegen.liste'.split(' ').forEach(function (k) { GRUND[k] = 'Im Original-Modus noch nicht gebaut (wird gebaut).'; });
+    'felder.einfuegen.auswahl felder.einfuegen.liste'.split(' ').forEach(function (k) { GRUND[k] = 'Im Original-Modus noch nicht gebaut (wird gebaut).'; });
     'bibliothek.papierkorb bibliothek.filter-zuruecksetzen meine-bilder.verwalten dokument.papierkorb dokument.lernsituation pdfwerkstatt.zeigen'.split(' ').forEach(function (k) { delete GRUND[k]; });   // laufen durch (DURCH)
     GRUND['bild.zuschneiden'] = 'Zuschneiden mit der Maus: noch nicht gebaut (Brücke im Rahmen folgt). Zuschneiden in Prozent geht schon.';
   })();
