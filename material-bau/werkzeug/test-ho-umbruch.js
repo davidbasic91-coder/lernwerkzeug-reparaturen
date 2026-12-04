@@ -94,7 +94,16 @@ function miss(src, opt) {
   a.el.forEach(function (n, i) {
     if (n.tagName !== 'section' || klassen(n).indexOf('page') < 0) return;
     var bl = elKinder(n).map(function (k) {
-      return { q: a.el.indexOf(k) + 1, tag: k.tagName, klassen: klassen(k), h: +(attr(k, 'data-h') || 0), felder: +(attr(k, 'data-felder') || 0) };
+      var o = { q: a.el.indexOf(k) + 1, tag: k.tagName, klassen: klassen(k), h: +(attr(k, 'data-h') || 0), felder: +(attr(k, 'data-felder') || 0) };
+      var art = attr(k, 'data-teile');   // nacht/ablehnungen (35g:127): Teile wie die Brücke sie misst; Blockhöhe = data-rest + Summe der Teile
+      if (art === 'zeilen') o.teile = { art: art, liste: attr(k, 'data-zeilen').split(',').map(function (z) { var x = z.split(':'); return { i: +x[0], o: +x[1], h: +x[2] }; }) };
+      else if (art) {
+        var teile = [];
+        (function lauf(e) { elKinder(e).forEach(function (c) { if (art === 'reihen' && (c.tagName === 'thead' || c.tagName === 'tfoot')) return; if (art === 'reihen' ? c.tagName === 'tr' : true) teile.push({ q: a.el.indexOf(c) + 1, h: +(attr(c, 'data-h') || 0) }); else if (art === 'reihen') lauf(c); }); })(k);
+        o.teile = { art: art, liste: teile };
+        o.h = +(attr(k, 'data-rest') || 0) + teile.reduce(function (x, t) { return x + t.h; }, 0);
+      }
+      return o;
     });
     var r = U.rollen(bl), kopf = 0;
     bl.forEach(function (x, j) { if (r[j] === 'kopf') kopf += x.h; });
@@ -325,6 +334,62 @@ var S8 = datei([seite('k1', 110, [TH, band(10), b('h3', '', 10, 'H'), p(200, 'A1
 var s8 = U.plane(miss(S8));
 gleich('zu gross: nur Meldung', arten(s8), ['meldung']);
 gleich('zu gross: Typ', s8[0].typ, 'zuGross');
+
+/* 11b (nacht/ablehnungen, 35g:127): ein Block, der nicht auf eine Seite passt, wird geteilt wie in Word (Tabelle nach Zeilen, Liste nach Punkten,
+   Kasten nach Kindern, Absatz nach Zeilen), die nächste Runde verteilt die Teile. Rückgängig über Q.patch = Original (sha256). */
+(function () {
+  var sha = function (x) { return require('crypto').createHash('sha256').update(x).digest('hex'); };
+  function runden(src) {
+    var cur = src, n = 0, alle = [];
+    for (; n < 6; n++) { var st = U.plane(miss(cur)), w = struktur(st); alle.push(st); if (!w.length) break; cur = U.wende(Q.analysiere(cur), st); }
+    return { neu: cur, runden: n, schritte: alle };
+  }
+  function zurueck(name, alt, neu) { var pt = Q.patch(alt, neu), z = Q.wendePatch(neu, pt, true); gleich(name + ': Rückgängig = Original (sha256)', z == null ? null : sha(z), sha(alt)); }
+  function tr(m) { return '<tr data-h="20" data-m="' + m + '"><td>' + m + '</td><td><b>x</b></td></tr>'; }
+  var zeilen = []; for (var i = 1; i <= 8; i++) zeilen.push(tr('R' + i));
+  var TAB = '<table class="tw" id="tab1" data-m="T" data-teile="reihen" data-rest="4"><colgroup><col style="width:30%"><col></colgroup><thead><tr data-h="0"><th>Kopf</th><th>K2</th></tr></thead><tbody>' +
+    zeilen.slice(0, 5).join('') + '</tbody><tbody>' + zeilen.slice(5).join('') + '</tbody><tfoot><tr data-h="0"><td>Fuss</td><td></td></tr></tfoot></table>';
+  var S = datei([seite('k1', 110, [TH, band(10), b('h3', '', 10, 'H'), TAB, F2])]);
+  var r1 = U.plane(miss(S));
+  gleich('11b Tabelle: Runde 1 teilt (kein «zu gross»)', arten(r1), ['teile']);
+  gleich('11b Tabelle: Schnitt nach 4 Zeilen', [r1[0].wie, r1[0].schnitte.length], ['reihen', 1]);
+  var n1 = U.wende(Q.analysiere(S), r1);
+  var tabs = (n1.match(/<table[\s\S]*?<\/table>/g) || []);
+  gleich('11b Tabelle: zwei Tabellen', tabs.length, 2);
+  pruefe('11b Tabelle: id nur am ersten Teil', /id="tab1"/.test(tabs[0]) && !/id="tab1"/.test(tabs[1]));
+  pruefe('11b Tabelle: Kopf (colgroup, thead) in beiden Teilen', tabs.every(function (t) { return /<colgroup>/.test(t) && /<thead>/.test(t); }));
+  pruefe('11b Tabelle: tfoot nur im letzten Teil', !/<tfoot>/.test(tabs[0]) && /<tfoot>/.test(tabs[1]));
+  gleich('11b Tabelle: Zeilen R1–R4 / R5–R8', tabs.map(function (t) { return (t.match(/data-m="R\d"/g) || []).join(' '); }), ['data-m="R1" data-m="R2" data-m="R3" data-m="R4"', 'data-m="R5" data-m="R6" data-m="R7" data-m="R8"']);
+  pruefe('11b Tabelle: kein Text verloren oder doppelt (ohne Kopf/Fuss)', (n1.match(/<td>R\d<\/td>/g) || []).length === 8);
+  zurueck('11b Tabelle', S, n1);
+  var rr = runden(S);
+  gleich('11b Tabelle: nach dem Teilen verteilt die nächste Runde', bild(rr.neu), { k1: ['thumbs', 'band', 'H', 'T', 'faden2'], k1b: ['thumbs', 'band', 'T', 'faden2'] });
+  pruefe('11b Tabelle: zur Ruhe in höchstens 3 Runden', rr.runden <= 3);
+  gleich('11b Tabelle: keine Meldung «zu gross»', [].concat.apply([], rr.schritte).filter(function (x) { return x.typ === 'zuGross'; }).length, 0);
+  zurueck('11b Tabelle, alle Runden', S, rr.neu);
+  /* Liste (ol: start wird weitergezählt) */
+  var li = []; for (i = 1; i <= 6; i++) li.push('<li data-h="30" data-m="L' + i + '">Punkt ' + i + '</li>');
+  var SL = datei([seite('k1', 110, [TH, band(10), '<ol class="x" id="liste" start="3" data-m="O" data-teile="punkte" data-rest="0">' + li.join('') + '</ol>', F2])]);
+  var nl = U.wende(Q.analysiere(SL), U.plane(miss(SL)));
+  var ols = nl.match(/<ol[^>]*>/g) || [];
+  gleich('11b Liste: zwei Teile, Nummern laufen weiter (start 3, 6)', ols, ['<ol class="x" id="liste" start="3" data-m="O" data-teile="punkte" data-rest="0">', '<ol class="x" start="6" data-m="O" data-teile="punkte" data-rest="0">']);
+  zurueck('11b Liste', SL, nl);
+  gleich('11b Liste: verteilt auf zwei Seiten', bild(runden(SL).neu), { k1: ['thumbs', 'band', 'O', 'faden2'], k1b: ['thumbs', 'band', 'O', 'faden2'] });
+  /* Kasten mit Kindern */
+  var SK = datei([seite('k1', 110, [TH, band(10), '<div class="kasten" id="k" data-m="K" data-teile="kinder" data-rest="2"><p data-h="40">a</p><p data-h="40">b</p><p data-h="40">c</p></div>', F2])]);
+  var nk = U.wende(Q.analysiere(SK), U.plane(miss(SK)));
+  gleich('11b Kasten: zwei Kästen, Kinder a b | c', (nk.match(/<div class="kasten"[^>]*>[\s\S]*?<\/div>/g) || []).map(function (t) { return t.replace(/<[^>]+>/g, ''); }), ['ab', 'c']);
+  zurueck('11b Kasten', SK, nk);
+  /* Absatz nach Zeilen: Inline-Hülle über die Schnittstelle */
+  var SP = datei([seite('k1', 110, [TH, band(10), '<p class="ww-p" id="lang" data-h="120" data-m="P" data-teile="zeilen" data-zeilen="0:0:30,0:6,30,1:2:30,2:0:30">Alpha <b>Beta Gamma</b> Delta Epsilon</p>'.replace('0:6,30', '0:6:30'), F2])]);
+  var rp = U.plane(miss(SP));
+  gleich('11b Absatz: Schnitt nach drei Zeilen (zwei passen nicht: Absatzkontrolle hält zwei am Ende)', rp[0] && [rp[0].wie, rp[0].schnitte], ['zeilen', [{ i: 1, o: 2 }]]);
+  var np = U.wende(Q.analysiere(SP), rp);
+  pruefe('11b Absatz: <b> geschlossen und ohne id wieder geöffnet', np.indexOf('<p class="ww-p" id="lang" data-h="120" data-m="P" data-teile="zeilen" data-zeilen="0:0:30,0:6:30,1:2:30,2:0:30">Alpha <b>Be</b></p>\n<p class="ww-p" data-h="120" data-m="P" data-teile="zeilen" data-zeilen="0:0:30,0:6:30,1:2:30,2:0:30"><b>ta Gamma</b> Delta Epsilon</p>') > 0);
+  zurueck('11b Absatz', SP, np);
+  /* ohne Teile bleibt die Meldung (Bild, feste Höhe) */
+  gleich('11b Block ohne messbare Teile: weiter «zu gross»', U.plane(miss(datei([seite('k1', 110, [TH, band(10), p(200, 'A1'), F2])]))).map(function (x) { return x.typ; }), ['zuGross']);
+})();
 
 /* 12 Nummern: ein Durchgang, S./Seite, a.pl, Familien, Literatur bleibt */
 var S9 = datei([
