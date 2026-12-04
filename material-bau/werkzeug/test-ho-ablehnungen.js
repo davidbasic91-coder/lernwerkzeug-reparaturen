@@ -103,6 +103,16 @@ function tab(a, tdNr) { var q = qVon(a, 'td', tdNr); return R.tabelle(a, q); }
   gleich('AB7 keine Meldung «fuellung» mehr', R.istFehler(R.tabsSetze(a, q, [{ pos: 6, art: 'd', fuell: '_' }], ['a', 'b'])), false);
 })();
 
+/* AB8 Zauberstab: sehr grosses Bild wird verkleinert bearbeitet statt abgelehnt (59c, reine Rechnung) */
+(function () {
+  var c = { console: console, Math: Math }; c.window = c; c.LW = {}; vm.createContext(c);
+  vm.runInContext(fs.readFileSync(path.join(T.P, 'src', 'js', '59c-zauberstab-bild.js'), 'utf8'), c);
+  var g = c.LW.zauberstabBildLogik.arbeitsGroesse(20000, 10000, 100e6);
+  pruefe('AB8 200 MP -> höchstens 100 MP, Seitenverhältnis 2:1', g.w * g.h <= 100e6 && g.w * g.h > 99e6 && Math.abs(g.w / g.h - 2) < 0.001 && g.verkleinert.w === 20000);
+  gleich('AB8 kleines Bild bleibt', JSON.parse(JSON.stringify(c.LW.zauberstabBildLogik.arbeitsGroesse(400, 200, 100e6))), { w: 400, h: 200, verkleinert: null });
+  pruefe('AB8 Meldung «zu gross für den Zauberstab» ist weg', fs.readFileSync(path.join(T.P, 'src', 'js', '59c-zauberstab-bild.js'), 'utf8').indexOf('zu gross für den Zauberstab') < 0);
+})();
+
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 if (require.main === module) process.exit(fehler ? 1 : 0);
 module.exports = { fehler: fehler };
