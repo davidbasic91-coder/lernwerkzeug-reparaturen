@@ -316,7 +316,7 @@ module.exports = function (T) {
   s = R.ankerUeber(an, aimg); diff('C21 Anker über dem Text', AN, s); enthaelt('C21 Anker über: Bild vor dem Absatz', s, '<img src="a.png" alt="A" style="display:block"><p>Text  weiter.</p>');
   s = R.ankerEigen(an, aimg); diff('C21 Anker am Absatz', AN, s); enthaelt('C21 Anker am Absatz: Werte', s, '<p style="position:relative">Text <img src="a.png" alt="A" style="position:absolute;left:0;top:0"> weiter.</p>');
   gleich('C21 Anker lösen nach Anker am Absatz', R.ankerLoesen(Q.analysiere(s), aimg), AN.replace('<p>', '<p style="position:relative">'));
-  gleich('C21 Anker: Objekt nicht im Absatz', R.ankerUeber(an, abox), { fehler: 'anker' }); gleich('C21 Anker lösen ohne Anker', R.ankerLoesen(an, aimg), { fehler: 'anker' });
+  pruefe('C21 Anker: Objekt nicht im Absatz -> eigene Zeile an seiner Stelle (nacht/ablehnungen Nr. 44)', /<div class="box" style="height:20mm;display:block">Box<\/div>/.test(R.ankerUeber(an, abox))); gleich('C21 Anker lösen ohne Anker', R.ankerLoesen(an, aimg), { fehler: 'anker' });
   s = R.baustein(an, ap, 'glossar', 'nach'); diff('C21 Glossar einfügen', AN, s); enthaelt('C21 Glossar', s, '<table data-lw-baustein="glossar"><thead><tr><th>Begriff</th><th>Erklärung</th></tr></thead>');
   s = R.baustein(an, ap, 'literatur', 'nach'); diff('C21 Literatur einfügen', AN, s); enthaelt('C21 Literatur', s, '<section data-lw-baustein="literatur"><h2>Literatur</h2><ul>');
   s = R.baustein(an, ap, 'sprungkarten', 'nach'); diff('C21 Sprungkarten einfügen', AN, s); enthaelt('C21 Sprungkarten', s, '<nav data-lw-baustein="sprungkarten" aria-label="Nachschlagen"><ul><li><a href="#z1">Ziel eins</a></li><li><a href="#z2">Ziel zwei</a></li></ul></nav>');
@@ -443,7 +443,9 @@ module.exports = function (T) {
   gleich('C29 falsche Zahl', R.tabVerschieben(t2, qT, 'x'), { fehler: 'zahl' });
   gleich('C29 alle löschen = Original', R.tabWeg(t2, R.mitTab(t2)), TH);
   gleich('C29 aus bearbeitetem: löschen = Original', R.tabWeg(Q.analysiere(s3), [qT]), TH);
-  var tkB = Q.textknoten(t0, qB); gleich('C29 Schreibmarke in <b> abgelehnt', R.tabEinfuegen(t0, { q: qB, i0: 1, o0: 2, i1: 1, o1: 2, anzahl: tkB.length, texte: ['hier'], stelle: true }, { pos: 5, art: 'l', fuell: '' }), { fehler: 'art' });
+  var tkB = Q.textknoten(t0, qB), sB = R.tabEinfuegen(t0, { q: qB, i0: 1, o0: 2, i1: 1, o1: 2, anzahl: tkB.length, texte: ['hier'], stelle: true }, { pos: 5, art: 'l', fuell: '' });   // nacht/ablehnungen Nr. 31: wie Word
+  diff('C29 Schreibmarke in <b>: <b> am Tab geschlossen und wieder geöffnet', TH, sB);
+  gleich('C29 Schreibmarke in <b>: Teile', sB && R.tabsLies(Q.analysiere(sB), qB).segs, ['Fett <b>hi</b>', '<b>er</b> ok']);
   gleich('C29 Tab ohne Tabs: nichts', R.tabWeg(t0, [qT]), TH);
   /* Ebene löschen mit Inhalt: 1 Schritt, Rückgängig bytegleich */
   var eh = R.attrs(a, [qZ, qD], R.MARKER.ebene, 'Bilder'), eA = Q.analysiere(eh), el2 = R.loeschen(eA, R.inEbene(eA, 'Bilder'));

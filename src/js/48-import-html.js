@@ -30,6 +30,9 @@
   H.dekodiere = function (bytes, info) {
     info = info || {};
     info.bom = bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF;
+    /* Nr. 61: UTF-16 (mit BOM, oder eindeutig am Muster) wie Word und Browser; gleiche Erkennung wie 35e (LW.hoDatei.liesUtf16) */
+    var u16 = LW.hoDatei && LW.hoDatei.liesUtf16 ? LW.hoDatei.liesUtf16(bytes) : null;
+    if (u16) { info.bom = u16.bom; info.zeichensatz = u16.zeichensatz; return u16.text; }
     var utf;
     /* Gültigkeit entscheidet der strenge Dekoder, nicht ein Zeichen U+FFFD im Text (das darf in gültigem UTF-8 stehen) */
     try { utf = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); } catch (e0) { utf = null; }

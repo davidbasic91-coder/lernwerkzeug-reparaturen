@@ -140,6 +140,51 @@ function tab(a, tdNr) { var q = qVon(a, 'td', tdNr); return R.tabelle(a, q); }
   var alt2 = doc('<p>a</p><p>b</p><p>c</p>'), a2 = Q.analysiere(alt2);
   gleich('AB11 Absätze im Fluss, nicht nebeneinander: wie Word nicht gruppierbar', R.gruppieren(a2, [qVon(a2, 'p', 0), qVon(a2, 'p', 2)]), { fehler: 'folge' });
 })();
+/* AB12 (Nr. 7) Sonderzeichen über eine Markierung, die über mehrere Textknoten geht (früher 'bereich'): ersetzt wie Word */
+(function () {
+  var alt = doc('<p id="p">Alpha <b>Beta <i>Gamma</i> Delta</b> Epsilon <a href="#x">Zeta</a> Eta</p>'), a = Q.analysiere(alt), q = qVon(a, 'p');
+  var tk = Q.textknoten(a, q).map(function (t) { return t.wert; });   // ['Alpha ', 'Beta ', 'Gamma', ' Delta', ' Epsilon ', 'Zeta', ' Eta']
+  var m = { q: q, i0: 1, o0: 2, i1: 5, o1: 2 };
+  gut('AB12 von «Be|ta» bis «Ze|ta»: <b> und <a> behalten ihre Teile, <i> fällt weg', alt, R.setzeZeichen(a, m, '§'), '<p id="p">Alpha <b>Be§</b><a href="#x">ta</a> Eta</p>');
+  gut('AB12 innerhalb <b> über <i>: <i> geschlossen und offen', alt, R.setzeZeichen(a, { q: q, i0: 1, o0: 0, i1: 2, o1: 3 }, '–'), '<p id="p">Alpha <b>–<i>ma</i> Delta</b> Epsilon <a href="#x">Zeta</a> Eta</p>');
+  gut('AB12 ganze <b> markiert: fällt weg; Zeichen mit & und < werden maskiert', alt, R.setzeZeichen(a, { q: q, i0: 0, o0: 6, i1: 4, o1: 0 }, '<&'), '<p id="p">Alpha &lt;&amp; Epsilon <a href="#x">Zeta</a> Eta</p>');
+  pruefe('AB12 Meldung «bereich» kommt nicht mehr', tk.length === 7 && !R.istFehler(R.setzeZeichen(a, m, 'x')));
+})();
+/* AB13 (Nr. 4) Format ausschalten, wenn eine Grenze in einem Kind der Hülle liegt oder Hüllen verschachtelt sind (früher 'verschachtelt'): wie Word */
+(function () {
+  var alt = doc('<p>Al<b>pha <i id="k">Beta Gamma</i> Delta</b> Eps</p>'), a = Q.analysiere(alt), q = qVon(a, 'p');
+  // Textknoten: 'Al', 'pha ', 'Beta Gamma', ' Delta', ' Eps'
+  gut('AB13 Fett aus «ta Gam» (Grenzen im <i>): <i> wird geteilt, id nur am ersten Teil', alt, Q.entferneHuelle(a, q, 2, 2, 2, 7, ['b', 'strong']),
+    '<p>Al<b>pha <i id="k">Be</i></b><i>ta Ga</i><b><i>mma</i> Delta</b> Eps</p>');
+  gut('AB13 Fett aus von «pha» bis «Be|ta»: Grenze rechts im <i>', alt, Q.entferneHuelle(a, q, 1, 0, 2, 2, ['b', 'strong']),
+    '<p>Alpha <i id="k">Be</i><b><i>ta Gamma</i> Delta</b> Eps</p>');
+  var alt2 = doc('<p>A <strong>B <b>C D</b> E</strong> F</p>'), a2 = Q.analysiere(alt2), q2 = qVon(a2, 'p');
+  // 'A ', 'B ', 'C D', ' E', ' F'
+  gut('AB13 verschachtelt <strong><b>: «C D» ganz entfettet', alt2, Q.entferneHuelle(a2, q2, 2, 0, 2, 3, ['b', 'strong']), '<p>A <strong>B </strong>C D<strong> E</strong> F</p>');
+  gut('AB13 verschachtelt, Teil: «D E»', alt2, Q.entferneHuelle(a2, q2, 2, 2, 3, 2, ['b', 'strong']), '<p>A <strong>B <b>C </b></strong>D E F</p>');
+  pruefe('AB13 über R.formatiere (Band «Fett» als Schalter)', typeof R.formatiere(a, { q: q, i0: 2, o0: 2, i1: 2, o1: 7 }, 'fett') === 'string');
+})();
+/* AB14 (Nr. 31) Tabstopp mit Schreibmarke in <a> in <b> (früher 'art'): beide Hüllen am Tab geschlossen, danach ohne id wieder geöffnet */
+(function () {
+  var alt = doc('<p>Vor <b id="f">fett <a href="#z">Link text</a></b> nach</p>'), a = Q.analysiere(alt), q = qVon(a, 'p'), qa = qVon(a, 'a');
+  var neu = gut('AB14 Tab in <a> in <b>', alt, R.tabEinfuegen(a, { q: qa, i0: 0, o0: 4, i1: 0, o1: 4 }, { pos: 4, art: 'l', fuell: '' }));
+  gleich('AB14 Teile', neu && R.tabsLies(Q.analysiere(neu), q).segs, ['Vor <b id="f">fett <a href="#z">Link</a></b>', '<b><a href="#z"> text</a></b> nach']);
+})();
+/* AB15 (Nr. 40) Umfluss passend bei Bildadresse mit Leerzeichen, Klammern, Anführungszeichen (früher 'art') */
+(function () {
+  var alt = doc('<p>T<img src="Bild (1) &quot;neu&quot;.png" alt="x">t</p><p><img alt="ohne"></p>'), a = Q.analysiere(alt);
+  var neu = gut('AB15 src mit Leerzeichen/Klammern/"', alt, R.umflussKontur(a, qVon(a, 'img', 0)));
+  var b = neu && Q.analysiere(neu);
+  pruefe('AB15 Wert im style lesbar als CSS-Zeichenkette', b && R.stilWert(b, qVon(b, 'img', 0), 'shape-outside') === 'url("Bild (1) \\"neu\\".png")');
+  var neu2 = gut('AB15 Bild ohne src: Rand', alt, R.umflussKontur(a, qVon(a, 'img', 1)));
+  pruefe('AB15 ohne src: border-box', neu2 && /shape-outside: ?border-box/.test(neu2));
+})();
+/* AB16 (Nr. 44) Verankern, wenn das Objekt nicht in einem Absatz steht (früher 'anker') */
+(function () {
+  var alt = doc('<section class="page"><p>Text</p><img src="a.png" style="float:left;position:absolute;left:5px"><p>mehr</p></section>'), a = Q.analysiere(alt), qi = qVon(a, 'img');
+  gut('AB16 über dem Text: eigene Zeile an seiner Stelle', alt, R.ankerUeber(a, qi), '<section class="page"><p>Text</p><img src="a.png" style="display:block"><p>mehr</p></section>');
+  gut('AB16 an Absatz: bezogen auf die Seite', alt, R.ankerEigen(a, qi), '<section class="page" style="position:relative"><p>Text</p><img src="a.png" style="position:absolute;left:5px;top:0"><p>mehr</p></section>');
+})();
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 if (require.main === module) process.exit(fehler ? 1 : 0);
 module.exports = { fehler: fehler };

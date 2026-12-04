@@ -1067,7 +1067,14 @@
   /* Mac-App (D4): die Originaldatei ersetzen, je Datei einmal bestätigen; Sicherung und Prüfung macht LW.hoDatei */
   function amOrt(meinS, quelle) {
     var doc = meinS.doc;
-    if (LW.hoWeb && !(LW.app && LW.app.da && LW.app.da())) return LW.hoWeb.speichere(doc, quelle);   // nacht-par-k: Browser, Datei am Ort über File System Access (35n, Patch aus n5); true, wenn keine Datei verbunden
+    if (LW.hoWeb && !(LW.app && LW.app.da && LW.app.da())) {
+      var zs = doc.zeichensatz;
+      return LW.hoWeb.speichere(doc, quelle).then(function (r) {   // Nr. 60: als UTF-8 geschrieben → im Werkzeug mit dem neuen Zeichensatz ablegen
+        if (doc.zeichensatz === zs) return r;
+        var k2 = O.persistent(doc);
+        return LW.ablage.speichern(k2).then(function () { doc.v = k2.v; return r; });
+      });
+    }   // nacht-par-k: Browser, Datei am Ort über File System Access (35n, Patch aus n5); true, wenn keine Datei verbunden
     if (!doc.dateiPfad || !LW.hoDatei || !(LW.app && LW.app.da && LW.app.da())) return Promise.resolve(true);
     var frage = doc.dateiErlaubt ? Promise.resolve(true)
       : ui.frage('Originaldatei ersetzen?', '«Speichern» schreibt ab jetzt direkt in die Datei «' + doc.dateiPfad + '». Vorher legt das Werkzeug eine Sicherung an.', 'Ersetzen');
@@ -1099,13 +1106,17 @@
   };
   function herunterladenJetzt() {
     var t = (S.doc.bom ? '﻿' : '') + S.src, name = S.doc.dateiname || (S.doc.titel + '.html');
-    /* windows-1252 (Entscheid David 03.12.2026): wieder als windows-1252, <meta charset> bleibt; Zeichen ausserhalb als &#N;, in Skript/Stil/Kommentar: nicht, Meldung */
+    /* windows-1252 (Entscheid David 03.12.2026): wieder als windows-1252, <meta charset> bleibt; Zeichen ausserhalb als &#N;.
+       Nr. 60/b12: in Skript/Stil/Kommentar fragt LW.hoDatei.kodiereMitFrage wie Word, ob als UTF-8 (mit BOM) heruntergeladen wird; Abbrechen: nichts, Meldung.
+       Fehlt 35e (kann im Bau nicht vorkommen), wird als UTF-8 mit BOM heruntergeladen: der BOM geht <meta charset> vor, nichts geht verloren. */
     if (S.doc.zeichensatz === 'windows-1252') {
-      var k = LW.hoDatei && LW.hoDatei.kodiere ? LW.hoDatei.kodiere(S.src, 'windows-1252', !!S.doc.bom) : null;
-      if (!k) { ui.toast('Die Datei ist windows-1252, das Werkzeug kann sie hier nicht so schreiben. Heruntergeladen wurde nichts.', 'fehler'); return Promise.resolve(false); }
-      if (!k.bytes) { ui.toast(k.text, 'hinweis'); return Promise.resolve(false); }
-      return LW.herunterladen(name, new Blob([k.bytes], { type: 'text/html' }));
+      if (!(LW.hoDatei && LW.hoDatei.kodiereMitFrage)) { ui.toast('Als UTF-8 heruntergeladen (mit BOM, der vor <meta charset> gilt).', 'hinweis'); return LW.herunterladen(name, new Blob(['\ufeff' + S.src], { type: 'text/html' })); }
+      return LW.hoDatei.kodiereMitFrage(S.src, 'windows-1252', !!S.doc.bom).then(function (k) {
+        if (!k.bytes) { ui.toast(k.text, 'hinweis'); return false; }
+        return LW.herunterladen(name, new Blob([k.bytes], { type: 'text/html' }));
+      });
     }
+    if (/^utf-16/.test(S.doc.zeichensatz || '') && LW.hoDatei && LW.hoDatei.kodiere) return LW.herunterladen(name, new Blob([LW.hoDatei.kodiere(S.src, S.doc.zeichensatz, !!S.doc.bom).bytes], { type: 'text/html' }));   // Nr. 61: UTF-16 bleibt UTF-16
     return LW.herunterladen(name, new Blob([t], { type: 'text/html' }));
   };
   function abbauen() {
