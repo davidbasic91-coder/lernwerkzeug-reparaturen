@@ -367,5 +367,46 @@ module.exports = function (T) {
   gleich('C24 Statistik', R.statistik(h8, qVon(h8, 'section', 1)), { seiten: 2, seite: 2, woerter: 6, zeichen: 31, ohneLeer: 26, absaetze: 3 });
   s = R.groessePx(h8, qVon(h8, 'img', 0), 120.4, 80); enthaelt('C24 Grösse per Taste', s, 'style="width:120px;height:80px"');
   gleich('C24 Grösse ungültig', R.groessePx(h8, qVon(h8, 'img', 0), 0, 80), { fehler: 'wert' });
+  /* C25 Block 10/11: Material frei mit Breite; Diagramm/Schaubild als Bild mit Daten */
+  var PNG = 'data:image/png;base64,iVBORw0KGgo=';
+  var H9 = '<!DOCTYPE html><html><head></head><body><section class="page" id="p1"><p id="a">Text</p></section></body></html>', h9 = Q.analysiere(H9);
+  enthaelt('C25 Bild frei mit Breite', R.bildFrei(h9, qVon(h9, 'section', 0), PNG, 'Stern', 20), 'width:20mm;height:auto');
+  enthaelt('C25 Bild frei ohne Breite (50)', R.bildFrei(h9, qVon(h9, 'section', 0), PNG, 'Stern'), 'width:50mm;height:auto');
+  var gh = R.grafikHtml(PNG, 'diagramm', { art: 'saeulen', titel: 'A "B" & C' }, 'Säulen', 120);
+  gleich('C25 Grafik-HTML', gh, '<img src="' + PNG + '" alt="Säulen" data-lw-grafik="diagramm" data-lw-daten="{&quot;art&quot;:&quot;saeulen&quot;,&quot;titel&quot;:&quot;A \\&quot;B\\&quot; &amp; C&quot;}" style="width:120mm;height:auto">');
+  gleich('C25 Grafik falsche Art', R.grafikHtml(PNG, 'skript', {}, '', 10), { fehler: 'art' });
+  gleich('C25 Grafik kein PNG', R.grafikHtml('data:text/html;base64,AA==', 'diagramm', {}, '', 10), { fehler: 'art' });
+  var H10 = H9.replace('<p id="a">Text</p>', '<p id="a">Text</p>' + gh), h10 = Q.analysiere(H10), qg = qVon(h10, 'img', 0);
+  gleich('C25 Grafik lesen', R.grafikVon(h10, qg), { feld: 'diagramm', daten: { art: 'saeulen', titel: 'A "B" & C' }, b: 120, alt: 'Säulen' });
+  gleich('C25 Grafik lesen: kein Grafik-Bild', R.grafikVon(h10, qVon(h10, 'p', 0)), null);
+  s = R.grafikErsetzen(h10, qg, PNG.replace('=', 'A='), 'diagramm', { art: 'linien' }, 'Linien', 90);
+  var g2 = R.grafikVon(Q.analysiere(s), qg);
+  gleich('C25 Grafik ersetzen', [g2.daten, g2.b, g2.alt], [{ art: 'linien' }, 90, 'Linien']);
+  gleich('C25 Grafik ersetzen: andere Art', R.grafikErsetzen(h10, qg, PNG, 'schaubild', {}, '', 90), { fehler: 'grafik' });
+  /* C26 Block 12: Folienformat */
+  var H11 = '<!DOCTYPE html><html><head></head><body><section class="page" id="p1"><p>x</p></section></body></html>', h11 = Q.analysiere(H11);
+  s = R.papier(h11, 'F169'); enthaelt('C26 Folie 16:9 Breite', s, 'width:338.7mm!important;height:190.5mm!important'); enthaelt('C26 Folie 16:9 @page', s, '@page{size:338.7mm 190.5mm}');
+  gleich('C26 Folienformat lesen', R.papierLies(Q.analysiere(s)), 'F169');
+  enthaelt('C26 A5 bleibt', R.papier(h11, 'A5'), '@page{size:A5}');
+  /* C27 Block 13: Rand-Reiter */
+  var H12 = '<!DOCTYPE html><html><head></head><body><section class="page" id="p1"><h2>Eins</h2><h3>Eins a</h3><p>x</p></section><section class="page" id="p2"><h2>Zwei</h2><p>y</p></section></body></html>', h12 = Q.analysiere(H12);
+  var ixs = R.randreiterIndex(h12); gleich('C27 Kapitel aus h2/h3', ixs.ueberschriften.map(function (x) { return x.ebene + x.text + x.si; }).join(','), '1Eins0,2Eins a0,1Zwei1');
+  var rrB = function (ix, si, pf, cfg) { return '<div class="lw-rr" style="width:' + pf.b + 'mm"><span class="lw-rr-tab">' + si + '</span></div>'; };
+  s = R.randreiter(h12, { stil: 'rund', an: true }, rrB); enthaelt('C27 Reiter je Seite', s, '<div data-lw-randreiter="{&quot;stil&quot;:&quot;rund&quot;,&quot;an&quot;:true}" aria-hidden="true" class="lw-rr" style="width:210mm"><span class="lw-rr-tab">1</span></div></section>');
+  enthaelt('C27 Stilblock', s, '<style data-lw-stil="randreiter">');
+  gleich('C27 Einstellungen lesen', R.randreiterVon(Q.analysiere(s)).stil, 'rund');
+  var s2 = R.randreiter(Q.analysiere(s), { stil: 'eckig', an: true }, rrB); gleich('C27 neu übernehmen ersetzt', (s2.match(/data-lw-randreiter=/g) || []).length, 2);
+  gleich('C27 aus = Ausgangsdatei', R.randreiter(Q.analysiere(s2), null, rrB), H12);
+  gleich('C27 aus ohne Reiter = Fehler', R.istFehler(R.randreiter(h12, null, rrB)), true);
+  gleich('C27 ohne Überschriften = Fehler', R.istFehler(R.randreiter(Q.analysiere('<html><body><section class="page"><p>x</p></section></body></html>'), { stil: 'rund' }, rrB)), true);
+  /* C28 Block 14: Zeichnungen aus der Vorführung */
+  var H13 = '<!DOCTYPE html><html><head></head><body><section class="page" id="p1"><p>x</p></section><section class="page" id="p2"><p>y</p></section></body></html>', h13 = Q.analysiere(H13);
+  var pz = R.seiten(h13);
+  s = R.zeichnungen(h13, [{ q: pz[0], b: 210, h: 297, striche: [{ farbe: '#d62828', breite: 1.2, deck: 1, punkte: [10, 10, 20.456, 30] }] }, { q: pz[1], b: 210, h: 297, striche: [{ farbe: '#F5C400', breite: 7.2, deck: 0.4, punkte: [5, 5] }] }]);
+  enthaelt('C28 Strich Seite 1', s, '<svg data-lw-zeichnung="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" style="width:210mm;height:297mm" aria-hidden="true"><path d="M10 10L20.46 30" fill="none" stroke="#D62828" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></section>');
+  enthaelt('C28 Leuchtstift Deckkraft, Punkt', s, '<path d="M5 5l0 0.01" fill="none" stroke="#F5C400" stroke-width="7.2" stroke-opacity="0.4"');
+  enthaelt('C28 Stilblock', s, '<style data-lw-stil="zeichnung">');
+  gleich('C28 ungültige Striche = Fehler', R.istFehler(R.zeichnungen(h13, [{ q: pz[0], b: 210, h: 297, striche: [{ farbe: 'red', breite: 1, punkte: [1, 2] }, { farbe: '#000000', breite: 1, punkte: [1] }] }])), true);
+  gleich('C28 nur Seiten', R.istFehler(R.zeichnungen(h13, [{ q: 1, b: 210, h: 297, striche: [{ farbe: '#000000', breite: 1, punkte: [1, 2, 3, 4] }] }])), true);
   T.fehler = (T.fehler || 0) + fehler0; T.ok = (T.ok || 0) + ok0;
 };

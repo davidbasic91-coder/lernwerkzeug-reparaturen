@@ -953,14 +953,15 @@
   /* Seite quer: Kennzeichen an der Seite, Masse getauscht; Druck über eine benannte Seite (@page lw-quer) */
   R.STIL.quer = ':is(section,div,article).page[data-lw-seite="quer"]{width:297mm!important;height:210mm!important;min-height:210mm!important;page:lw-quer}@page lw-quer{size:A4 landscape}';
   R.seiteQuer = function (a, p) { var quer = attr(knoten(a, p), 'data-lw-seite') === 'quer'; return quer ? R.attrs(a, [p], 'data-lw-seite', null) : R.attrsMitStil(a, [p], 'data-lw-seite', 'quer', 'quer'); };
-  R.PAPIER = { A4: [210, 297], A5: [148, 210], A3: [297, 420], Letter: [216, 279] };
+  R.PAPIER = { A4: [210, 297], A5: [148, 210], A3: [297, 420], Letter: [216, 279], F169: [338.7, 190.5], F43: [254, 190.5] };   // F169/F43: Folien wie PowerPoint (nacht-band Block 12)
+  function papierGroesse(name) { var m = R.PAPIER[name]; return name === 'Letter' ? 'letter' : /^F/.test(name) ? m[0] + 'mm ' + m[1] + 'mm' : name; }
   R.papier = function (a, name) {   // alle Seiten: Breite/Höhe und @page; A4 hoch = Block weg (die Datei bestimmt wieder)
     if (!R.PAPIER[name]) return fehl('art');
     if (name === 'A4') return R.stilBlockMit(a, 'papier', null);
     var m = R.PAPIER[name];
-    return R.stilBlockMit(a, 'papier', ':is(section,div,article).page:not([data-lw-seite="quer"]){width:' + m[0] + 'mm!important;height:' + m[1] + 'mm!important;min-height:' + m[1] + 'mm!important}@page{size:' + (name === 'Letter' ? 'letter' : name) + '}');
+    return R.stilBlockMit(a, 'papier', ':is(section,div,article).page:not([data-lw-seite="quer"]){width:' + m[0] + 'mm!important;height:' + m[1] + 'mm!important;min-height:' + m[1] + 'mm!important}@page{size:' + papierGroesse(name) + '}');
   };
-  R.papierLies = function (a) { var c = R.stilBlockLies(a, 'papier'); var m = c && /@page\{size:([^}]+)\}/.exec(c); return m ? (m[1] === 'letter' ? 'Letter' : m[1]) : 'A4'; };
+  R.papierLies = function (a) { var c = R.stilBlockLies(a, 'papier'); var m = c && /@page\{size:([^}]+)\}/.exec(c); if (!m) return 'A4'; var k = Object.keys(R.PAPIER).filter(function (n) { return papierGroesse(n) === m[1]; })[0]; return k || m[1]; };
   R.raender = function (a, w) {   // w = {oben, rechts, unten, links} in mm; alles leer = Block weg
     var v = ['oben', 'rechts', 'unten', 'links'].map(function (k) { var x = String(w[k] == null ? '' : w[k]).trim().replace(',', '.'); return x === '' ? '' : (/^\d+(\.\d+)?$/.test(x) && +x <= 100 ? x : NaN); });
     if (v.some(function (x) { return x !== x; })) return fehl('zahl');
@@ -1361,6 +1362,98 @@
     return R.stile(a, [q], { width: Math.round(b) + 'px', height: Math.round(h) + 'px' });
   };
 
+  /* ---------- Block 11 (nacht-band): Diagramm, Diagramm aus Text, Schaubild als Bild mit Daten (data-lw-grafik = Art, data-lw-daten = JSON zum Bearbeiten) ---------- */
+  R.GRAFIK = /^(diagramm|mermaid|schaubild)$/;
+  function grafikB(bMm) { return Math.round(Math.max(5, Math.min(+bMm || 100, 400)) * 10) / 10; }
+  R.grafikHtml = function (daten, feld, d, alt, bMm) {
+    if (!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(String(daten)) || !R.GRAFIK.test(String(feld)) || !d || typeof d !== 'object') return fehl('art');
+    return '<img src="' + daten + '" alt="' + escA(alt || '') + '" data-lw-grafik="' + feld + '" data-lw-daten="' + escA(JSON.stringify(d)) + '" style="width:' + grafikB(bMm) + 'mm;height:auto">';
+  };
+  R.grafikVon = function (a, q) {   // {feld, daten, b, alt} oder null
+    var n = knoten(a, q); if (!n) return null;
+    var feld = attr(n, 'data-lw-grafik'), roh = attr(n, 'data-lw-daten'), d; if (!R.GRAFIK.test(String(feld)) || !roh) return null;
+    try { d = JSON.parse(roh); } catch (e) { return null; }
+    return d && typeof d === 'object' ? { feld: feld, daten: d, b: parseFloat(R.stilWert(a, q, 'width')) || 100, alt: attr(n, 'alt') || '' } : null;
+  };
+  R.grafikErsetzen = function (a, q, daten, feld, d, alt, bMm) {
+    var g = R.grafikVon(a, q); if (!g || g.feld !== feld) return fehl('grafik');
+    if (!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(String(daten)) || !d || typeof d !== 'object') return fehl('art');
+    var src = R.attrs(a, [q], 'src', daten);
+    src = R.attrs(Q().analysiere(src), [q], 'alt', alt || '');
+    src = R.attrs(Q().analysiere(src), [q], 'data-lw-daten', JSON.stringify(d));
+    return R.stile(Q().analysiere(src), [q], { width: grafikB(bMm) + 'mm', height: 'auto' });
+  };
+  /* ---------- Block 13 (nacht-band): Rand-Reiter im Original. Je Seite ein <div data-lw-randreiter> (absolut, am Ende der Seite),
+     gezeichnet vom Werkzeug (LW.randreiter.baue, über bauer); Einstellungen als JSON am Element; Gestaltung im Block <style data-lw-stil="randreiter">.
+     Kapitel = höchste Überschriftenebene der Datei, Unterkapitel = die nächste. Nach Änderungen an Überschriften: «Rand-Reiter» neu übernehmen. ---------- */
+  R.RR_CSS = ':is(section,div,article).page:has(>[data-lw-randreiter]){position:relative}[data-lw-randreiter]{position:absolute;box-sizing:border-box;pointer-events:none;overflow:visible;z-index:4;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+    + '[data-lw-randreiter] .lw-rr-tab{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box;overflow:hidden;white-space:nowrap;line-height:1;font-weight:700;letter-spacing:.08em;text-align:center}'
+    + '[data-lw-randreiter] .lw-rr-dreh{writing-mode:vertical-rl;transform:rotate(180deg);text-transform:uppercase}';
+  R.randreiterVon = function (a) {   // Einstellungen der vorhandenen Rand-Reiter oder null
+    for (var i = 0; i < a.el.length; i++) { var v = attr(a.el[i], 'data-lw-randreiter'); if (v != null) { try { var c = JSON.parse(v); return c && typeof c === 'object' ? c : {}; } catch (e) { return {}; } } }
+    return null;
+  };
+  R.randreiterIndex = function (a) {   // { ab:[], ueberschriften:[{ebene, text, blockId, si, ab}] } wie im Werkzeug
+    var seiten = R.seiten(a), stufen = [];
+    a.el.forEach(function (n) { var m = /^h([1-6])$/.exec(n.tagName); if (m && stufen.indexOf(+m[1]) < 0) stufen.push(+m[1]); });
+    stufen.sort(); var u = [];
+    a.el.forEach(function (n, i) {
+      var m = /^h([1-6])$/.exec(n.tagName); if (!m) return; var e = stufen.indexOf(+m[1]) + 1; if (e > 2) return;
+      var p = R.seiteVon(a, i + 1), si = seiten.indexOf(p); if (si < 0) return;
+      if (n.parentNode && attr(n.parentNode, 'data-lw-randreiter') != null) return;
+      u.push({ ebene: e, text: R.textVon(a, i + 1), blockId: 'q' + (i + 1), si: si, ab: 0 });
+    });
+    return { ab: seiten.map(function () { return 0; }), ueberschriften: u };
+  };
+  function rrWeg(src) {   // alle Rand-Reiter entfernen (von hinten)
+    for (var g = 0; g < 2000; g++) {
+      var a = Q().analysiere(src), q = 0;
+      for (var i = a.el.length - 1; i >= 0 && !q; i--) if (attr(a.el[i], 'data-lw-randreiter') != null) q = i + 1;
+      if (!q) return src; src = Q().entferne(a, q); if (istFehler(src)) return src;
+    }
+    return src;
+  }
+  R.randreiter = function (a, cfg, bauer) {   // cfg null = alle weg; sonst je Seite neu (ein Schritt)
+    var da = R.randreiterVon(a) != null, src = rrWeg(a.src); if (istFehler(src)) return src;
+    if (!cfg) { if (!da) return fehl('leer'); return R.stilBlockMit(Q().analysiere(src), 'randreiter', null); }
+    var b = Q().analysiere(src), ix = R.randreiterIndex(b);
+    if (!ix.ueberschriften.some(function (x) { return x.ebene === 1; })) return fehl('ziele');
+    var k = R.papierLies(b), m = R.PAPIER[k] || R.PAPIER.A4, seiten = R.seiten(b), json = escA(JSON.stringify(cfg)), n = 0;
+    for (var si = seiten.length - 1; si >= 0; si--) {
+      var c = Q().analysiere(src), p = R.seiten(c)[si], quer = attr(knoten(c, p), 'data-lw-seite') === 'quer';
+      var pf = quer ? { b: Math.max(m[0], m[1]), h: Math.min(m[0], m[1]) } : { b: m[0], h: m[1] };
+      var html = bauer(ix, si, pf, cfg); if (!html) continue;
+      html = String(html).replace(/^<div\b/, '<div data-lw-randreiter="' + json + '" aria-hidden="true"');
+      src = Q().fuegeEin(c, p, html, 'ende'); if (istFehler(src)) return src; n++;
+    }
+    if (!n) return fehl('ziele');
+    return R.stilBlockMit(Q().analysiere(src), 'randreiter', R.RR_CSS);
+  };
+
+  /* ---------- Block 14 (nacht-band): Zeichnungen aus der Vorführung behalten. Je Seite ein <svg data-lw-zeichnung> über der ganzen Seite
+     (viewBox in mm, absolut, ohne Mausereignisse), Striche als <path>; Seite position:relative über den Block <style data-lw-stil="zeichnung">. ---------- */
+  R.ZEICHNUNG_CSS = ':is(section,div,article).page:has(>svg[data-lw-zeichnung]){position:relative}svg[data-lw-zeichnung]{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:5}';
+  function zStrich(s) {   // nur wohlgeformte Striche
+    if (!s || !/^#[0-9a-fA-F]{6}$/.test(s.farbe) || !(s.breite > 0 && s.breite <= 50) || !Array.isArray(s.punkte) || s.punkte.length < 2 || s.punkte.length % 2) return null;
+    if (!s.punkte.every(function (v) { return typeof v === 'number' && isFinite(v) && Math.abs(v) < 5000; })) return null;
+    var r = function (v) { return Math.round(v * 100) / 100; }, p = s.punkte, d = 'M' + r(p[0]) + ' ' + r(p[1]);
+    for (var i = 2; i < p.length; i += 2) d += 'L' + r(p[i]) + ' ' + r(p[i + 1]);
+    if (p.length === 2) d += 'l0 0.01';
+    return '<path d="' + d + '" fill="none" stroke="' + s.farbe.toUpperCase() + '" stroke-width="' + r(s.breite) + '"' + (s.deck && s.deck < 1 ? ' stroke-opacity="' + r(s.deck) + '"' : '') + ' stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  R.zeichnungen = function (a, liste) {   // liste = [{ q (Seite), b, h (mm), striche: [{ farbe, breite (mm), deck, punkte: [x0,y0,…] in mm }] }]; ein Schritt
+    var src = a.src, n = 0;
+    (liste || []).slice().sort(function (x, y) { return y.q - x.q; }).forEach(function (z) {
+      if (istFehler(src)) return; var b = Q().analysiere(src), p = knoten(b, z.q); if (!p || !istSeite(p)) return;
+      var teile = (z.striche || []).map(zStrich).filter(Boolean); if (!teile.length || !(z.b > 0) || !(z.h > 0)) return;
+      var svg = '<svg data-lw-zeichnung="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + z.b + ' ' + z.h + '" style="width:' + z.b + 'mm;height:' + z.h + 'mm" aria-hidden="true">' + teile.join('') + '</svg>';
+      src = Q().fuegeEin(b, z.q, svg, 'ende'); n++;
+    });
+    if (istFehler(src)) return src;
+    if (!n) return fehl('leer');
+    return R.stilBlockMit(Q().analysiere(src), 'zeichnung', R.ZEICHNUNG_CSS);
+  };
+
 })();
 
 /* =====================================================================================
@@ -1627,6 +1720,9 @@
     if (arg === 'seiten') return B.fuehre('seite.neu');
     if (arg === 'nachschlagen') return B.fuehre('nachschlagen.einfuegen');   // nacht-band Block 5
     if (arg === 'bausteine') return B.fuehre('bausteine.zeigen');   // nacht-band Block 6
+    if (arg === 'schaubilder') return B.fuehre('schaubild.einfuegen');   // nacht-band Block 11
+    if (arg === 'diagramme') return B.fuehre('diagramm.einfuegen');
+    if (arg === 'piktogramme') return B.fuehre('material.zeigen', 'piktogramme');   // nacht-band Block 10
     if (K().htmlDialog) { K().htmlDialog('nach'); return true; }
     return false;
   });
@@ -1934,12 +2030,13 @@
     'var weg=akt&&akt!==p&&!m.still?[].slice.call(akt.querySelectorAll("[data-lw-animation=ausblenden],[data-lw-animation=hinausfliegen]")):[];' +
     'if(weg.length&&weg[0].animate){weg.forEach(function(x){x.animate(x.getAttribute("data-lw-animation")==="ausblenden"?[{opacity:1},{opacity:0}]:[{transform:"none",opacity:1},{transform:"translateY(2em)",opacity:0}],{duration:600,easing:"ease-in",fill:"forwards"});});' +
     'parent.postMessage({lw:"schau",art:"ausgang",n:weg.length},"*");setTimeout(function(){weg.forEach(function(x){x.getAnimations().forEach(function(a){a.cancel();});});zeige2(m,l,i,p);},650);return;}zeige2(m,l,i,p);}' +
-    'function zeige2(m,l,i,p){akt=p;l.forEach(function(s){s.style.visibility=s===p?"":"hidden";});passe(p);neu(p);var u=m.uebergang,k=u&&u.art?bew(u.art,u.richtung):null;' +
-    'if(k&&p.animate&&!m.still)p.animate(k,{duration:Math.max(50,(u.dauer||0.7)*1000),easing:"ease-out"});parent.postMessage({lw:"schau",art:"gezeigt",i:i,n:l.length},"*");}' +
+    'function lage(p){var r=p.getBoundingClientRect();return {r:[r.left,r.top,r.width,r.height],w:p.offsetWidth,h:p.offsetHeight};}' +   // nacht-band (B14): Lage der Seite für das Zeichnen
+    'function zeige2(m,l,i,p){akt=p;l.forEach(function(s){s.style.visibility=s===p?"":"hidden";});passe(p);var LG=lage(p);neu(p);var u=m.uebergang,k=u&&u.art?bew(u.art,u.richtung):null;' +
+    'if(k&&p.animate&&!m.still)p.animate(k,{duration:Math.max(50,(u.dauer||0.7)*1000),easing:"ease-out"});parent.postMessage({lw:"schau",art:"gezeigt",i:i,n:l.length,r:LG.r,w:LG.w,h:LG.h},"*");}' +
     'addEventListener("message",function(e){if(e.source!==parent||!e.data||e.data.lw!=="schau")return;if(e.data.art==="zeige")zeige(e.data);});' +
     'addEventListener("keydown",function(e){parent.postMessage({lw:"schau",art:"taste",key:e.key},"*");if(/^(Arrow|Page|Home|End| |Escape)/.test(e.key))e.preventDefault();},true);' +
     'addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a,button,input,textarea,select,label,[contenteditable]"))return;parent.postMessage({lw:"schau",art:"taste",key:"Klick"},"*");},true);' +
-    'addEventListener("resize",function(){if(akt)passe(akt);});function bereit(){parent.postMessage({lw:"schau",art:"bereit",n:L().length},"*");}if(document.readyState==="complete")bereit();else addEventListener("load",bereit);})();';
+    'addEventListener("resize",function(){if(akt){passe(akt);var g=lage(akt);parent.postMessage({lw:"schau",art:"lage",r:g.r,w:g.w,h:g.h},"*");}});function bereit(){parent.postMessage({lw:"schau",art:"bereit",n:L().length},"*");}if(document.readyState==="complete")bereit();else addEventListener("load",bereit);})();';
   function schauText(src) { var s = '<script data-lw-schau>' + SCHAU_SKRIPT + '<\/script>', m = /<\/body\s*>/i.exec(src); return m ? src.slice(0, m.index) + s + src.slice(m.index) : src + s; }
   var SCH = null;   // { box, ansichten: [{ frames: [{ f, versatz, bereit }], notiz, naechste, uhr }], seiten, i, n, start, auto, beamer, quelle, modus }
   B.schauLaeuft = function () { return SCH ? { i: SCH.i, n: SCH.n, modus: SCH.modus, rolle: SCH.rolle, beamer: !!(SCH.beamer && !SCH.beamer.closed), ausgang: SCH.ausgang || 0 } : null; };
@@ -1967,6 +2064,7 @@
   }
   function taste(k) {
     if (!SCH) return;
+    if (zTaste(k)) return;   // nacht-band (B14): S, H, E, L, Esc beim Zeichnen
     if (k === 'Escape') schauEnde();
     else if (SCH.modus === 'alle') return;
     else if (/^(ArrowRight|ArrowDown|PageDown|Enter| |Klick|n)$/.test(k)) gehe(1);
@@ -1979,10 +2077,11 @@
     var fr = null; SCH.ansichten.forEach(function (v) { v.frames.forEach(function (x) { if (x.f.contentWindow === e.source) fr = x; }); }); if (!fr) return;
     if (e.data.art === 'bereit') { fr.bereit = true; if (!SCH.n) SCH.n = e.data.n; schickeAlle(true); }
     else if (e.data.art === 'taste') taste(e.data.key);
-    else if (e.data.art === 'gezeigt') { SCH.gezeigt = (SCH.gezeigt || 0) + 1; }
+    else if (e.data.art === 'gezeigt') { SCH.gezeigt = (SCH.gezeigt || 0) + 1; if (!fr.versatz && e.data.r) { SCH.mm = SCH.mm || {}; fr.lage = { r: e.data.r, w: e.data.w, h: e.data.h }; SCH.mm[e.data.i] = zMm(fr); zLage(fr, e.data); } }   // nacht-band (B14)
+    else if (e.data.art === 'lage') { zLage(fr, e.data); }
     else if (e.data.art === 'ausgang') { SCH.ausgang = (SCH.ausgang || 0) + (+e.data.n || 0); }   // nacht-band (B8): Ausgangs-Effekte gespielt (Zähler für Tests)
   }
-  function tasteDoc(e) { if (!SCH || e.defaultPrevented) return; if (/^(Arrow|Page|Home|End|Escape|Enter|Backspace)| /.test(e.key)) { e.preventDefault(); e.stopPropagation(); taste(e.key); } }
+  function tasteDoc(e) { if (!SCH || e.defaultPrevented) return; if (/^(Arrow|Page|Home|End|Escape|Enter|Backspace)| /.test(e.key) || /^[shelSHEL]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); e.stopPropagation(); taste(e.key); } }
   function ansichtBauen(dok, rolle, quelle) {
     var el = function (t, css, txt) { var x = dok.createElement(t); if (css) x.style.cssText = css; if (txt != null) x.textContent = txt; return x; };
     var box = el('div', 'position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;color:#eee;font:14px/1.4 system-ui,sans-serif');
@@ -2040,9 +2139,10 @@
     win.addEventListener('beforeunload', function () { if (SCH) SCH.ansichten = SCH.ansichten.filter(function (x) { return x !== v; }); });
     return true;
   }
-  function schauEnde() {
+  function schauEnde(ohneFrage) {
     if (!SCH) return false;
     var s = SCH; SCH = null;
+    if (!ohneFrage) setTimeout(function () { zBehalten(s); }, 0);   // nacht-band (B14): Zeichnungen behalten?
     clearTimeout(s.auto); clearInterval(s.uhrT);
     window.removeEventListener('message', nachricht); document.removeEventListener('keydown', tasteDoc, true);
     if (s.box && s.box.parentNode) s.box.parentNode.removeChild(s.box);
@@ -2050,7 +2150,7 @@
     return true;
   }
   B.schauEnde = schauEnde; B.schauTaste = taste;
-  LW.an('ho-zu', function () { schauEnde(); });
+  LW.an('ho-zu', function () { schauEnde(true); });
   function immer() { return true; }
   def('schau.start', kfGrund, function () { return schauStart({ ab: 'anfang' }); });
   def('schau.start-aktuell', kfGrund, function () { return schauStart({ ab: 'aktuell' }); });
@@ -2976,6 +3076,207 @@
   if (typeof LW.einfuegenHtml === 'function') { var einH = LW.einfuegenHtml; LW.einfuegenHtml = function (html, opt) { return B.an() ? einsetzen(opt && opt.vorlage === 'zitat' ? 'Zitat aus dem Vault' : 'Text aus dem Vault', html, 'nach') : einH.apply(this, arguments); }; }   // nacht-band
 
 
+  /* ---------- Block 10 (nacht-band): Material im Original (Fotos, Illustrationen, Icons, Piktogramme, Emojis, Figuren, Muster; Formen über «Form einfügen») ---------- */
+  def('material.zeigen', function () { return LW.material && LW.material.zeige ? true : 'Das Material-Fenster fehlt in dieser Fassung.'; }, function (arg) { return LW.material.zeige(arg); });
+  var MAT_TYP = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml' };
+  B.materialSperre = function () { return hatZiel() || aktSeite() ? false : 'Zuerst im Original etwas anklicken: Das Material kommt danach (im Text) bzw. auf dieselbe Seite (frei).'; };
+  B.material = function (e, wahl, holeDatei) {   // aus 98b (nacht-band): Bild-Material als <img> mit data-URL, ein Schritt
+    var g = B.materialSperre(); if (g) { toast(g, 'hinweis'); return Promise.resolve(false); }
+    return holeDatei().then(function (dat) {
+      return new Promise(function (ok) { var r = new FileReader(); r.onload = function () { ok({ url: String(r.result), name: dat.name }); }; r.onerror = function () { ok(null); }; r.readAsDataURL(dat.blob); });
+    }).then(function (d) {
+      if (!d) return false;
+      var url = d.url, m = /\.(\w+)$/.exec(d.name || ''), typ = m && MAT_TYP[m[1].toLowerCase()];
+      if (typ && !/^data:image\//.test(url)) url = url.replace(/^data:[^;,]*/, 'data:' + typ);   // Blob ohne Typ
+      var mm = Math.max(5, Math.min(+wahl.mm || 40, 400)), alt = e.alt || e.n || '';
+      if (wahl.ort === 'frei') { var p = aktSeite(); if (!p) { toast(TEXTE.seite); return false; } return schreibe('Material einfügen', R.bildFrei(O().analyse(), p, url, alt, mm), { umbruch: true }); }
+      return einsetzen('Material einfügen', '<img src="' + url + '" alt="' + R.escA(alt) + '" style="width:' + mm + 'mm;height:auto">', 'nach');
+    });
+  };
+  /* ---------- Block 11 (nacht-band): Diagramm, Diagramm aus Text, Schaubild im Original.
+     Die Dialoge des Werkzeugs (84, 84b, 65) laufen unverändert; nur ihr Unterbau LW.grafik (83) schreibt im Original-Modus in die HTML:
+     ein <img> (PNG) mit data-lw-grafik (Art) und data-lw-daten (JSON), ein Schritt. Platz für die Breite: fest 170 × 250 mm (A4 mit Rand). ---------- */
+  TEXTE.grafik = 'Zuerst ein Diagramm oder Schaubild anklicken, das hier eingefügt wurde (data-lw-grafik).';
+  var GF = null, GF_PLATZ = { b: 170, h: 250, typ: 'text', bloecke: [] };
+  function gfQ(id) { var m = /^ho:(\d+)$/.exec(String(id || '')); return m ? +m[1] : 0; }
+  function gfBlock(a, q) { var g = R.grafikVon(a, q); if (!g) return null; var bl = { id: 'ho:' + q, typ: 'bild', b: g.b, alt: g.alt }; bl[g.feld] = g.daten; return bl; }
+  function gfDaten(bl) { var k = ['diagramm', 'mermaid', 'schaubild'].filter(function (f) { return bl[f] && typeof bl[f] === 'object'; })[0]; return k ? { feld: k, daten: bl[k] } : null; }
+  function gfUrl(blob) { return new Promise(function (ok, nein) { var r = new FileReader(); r.onload = function () { ok(String(r.result).replace(/^data:[^;,]*/, 'data:image/png')); }; r.onerror = nein; r.readAsDataURL(blob); }); }
+  function gfWahl(feld) { var w = O().wahl(), a = O().analyse(); if (!w || !w.q || !a) return 0; var g = R.grafikVon(a, w.q); return g && g.feld === feld ? w.q : 0; }
+  function gfEinbauen() {   // 83-grafik lädt nach 35o: beim ersten Gebrauch bzw. beim Start einbauen
+    if (GF || !LW.grafik) return !!GF; GF = LW.grafik;
+    var gfAlt = {};
+    ['bearbeitenOk', 'merkeOrt', 'zielRahmen', 'finde', 'einfuegen', 'ersetzen', 'loeschen', 'alle'].forEach(function (k) { gfAlt[k] = GF[k]; });
+    GF.bearbeitenOk = function () { return B.an() ? true : gfAlt.bearbeitenOk.apply(this, arguments); };
+    GF.merkeOrt = function () { return B.an() ? { ho: true, seitenId: null, rahmenId: null, nachBlock: null, inTabelle: null } : gfAlt.merkeOrt.apply(this, arguments); };
+    GF.zielRahmen = function () { return B.an() ? GF_PLATZ : gfAlt.zielRahmen.apply(this, arguments); };
+    GF.finde = function (id) {
+      if (!B.an()) return gfAlt.finde.apply(this, arguments);
+      var q = gfQ(id), a = O().analyse(), bl = q && a ? gfBlock(a, q) : null;
+      return bl ? { block: bl, rahmen: GF_PLATZ, seite: null, index: 0 } : null;   // seite null: die Dialoge springen danach nicht im Werkzeug
+    };
+    GF.einfuegen = function (titel, blob, name, ort, setze) {
+      if (!B.an()) return gfAlt.einfuegen.apply(this, arguments);
+      var bl = { id: 'ho:neu', typ: 'bild' }; setze(bl, GF_PLATZ, { id: 'ho' });
+      var g = gfDaten(bl); if (!g) return Promise.reject(new Error('Es fehlen die Daten.'));
+      return gfUrl(blob).then(function (url) { var h = R.grafikHtml(url, g.feld, g.daten, bl.alt, bl.b); if (R.istFehler(h)) throw new Error('Das Bild liess sich nicht einsetzen.'); return einsetzen(titel, h, 'nach'); })
+        .then(function (ok) { if (ok === false) throw new Error('Das Einfügen ging nicht.'); return 'ho:fertig'; });
+    };
+    GF.ersetzen = function (titel, id, blob, name, setze) {
+      if (!B.an()) return gfAlt.ersetzen.apply(this, arguments);
+      var q = gfQ(id), f = GF.finde(id); if (!f) return Promise.reject(new Error('Diesen Inhalt gibt es nicht mehr.'));
+      setze(f.block, GF_PLATZ, { id: 'ho' }); var g = gfDaten(f.block);
+      return gfUrl(blob).then(function (url) { var neu = R.grafikErsetzen(O().analyse(), q, url, g.feld, g.daten, f.block.alt, f.block.b); return neu === O().quelle() ? true : schreibe(titel, neu); })   // unverändert: kein Schritt, kein Fehler
+        .then(function (ok) { if (ok === false) throw new Error('Das Ändern ging nicht.'); return 'ho:fertig'; });
+    };
+    GF.loeschen = function (titel, id) { if (!B.an()) return gfAlt.loeschen.apply(this, arguments); var q = gfQ(id); return q ? schreibe(titel, Q().entferne(O().analyse(), q)) : false; };
+    GF.alle = function (feld) {
+      if (!B.an()) return gfAlt.alle.apply(this, arguments);
+      var a = O().analyse(), l = []; if (!a) return l;
+      for (var i = 1; i <= a.el.length; i++) { var bl = gfBlock(a, i); if (bl && bl[feld]) l.push({ block: bl, seite: null, nr: 0, rahmen: GF_PLATZ }); }
+      return l;
+    };
+    return true;
+  }
+  LW.an('start', gfEinbauen);
+  function gfBefehl(id) { gfEinbauen(); return LW.befehle && LW.befehle[id] ? LW.befehle[id] : null; }
+  [['diagramm', 'Diagramme (84)'], ['mermaid', 'Diagramme aus Text (84b)'], ['schaubild', 'Schaubilder (65)']].forEach(function (x) {
+    var feld = x[0], fehlt = x[1] + ' fehlen in dieser Fassung.';
+    def(feld + '.einfuegen', function () { return gfBefehl(feld + '.einfuegen') && GF ? (gfWahl(feld) ? true : zielGrund()) : fehlt; }, function (arg) {
+      var q = gfWahl(feld); return gfBefehl(feld + '.einfuegen').ausfuehren(q && (arg == null || typeof arg !== 'object') ? 'ho:' + q : (arg && typeof arg === 'object' ? arg : (feld === 'mermaid' ? undefined : {})));
+    });
+    def(feld + '.bearbeiten', function () { return gfBefehl(feld + '.bearbeiten') && GF ? (gfWahl(feld) ? true : TEXTE.grafik) : fehlt; }, function () { return gfBefehl(feld + '.bearbeiten').ausfuehren('ho:' + gfWahl(feld)); });
+  });
+
+  /* ---------- Block 12 (nacht-band): Hinweise, Folienformat, Foliennummern, Kasten bearbeiten ---------- */
+  alias('panel:hinweise', 'pruefregeln.zeigen');
+  def('folien.format', seitenGrund, function (arg) {
+    var name = arg && (arg.papier || arg); if (typeof name === 'string') return B.fuehre('seite.format', name);
+    var jetzt = R.papierLies(O().analyse()), l = [['F169', 'Breitbild 16:9 (338,7 × 190,5 mm, wie PowerPoint)'], ['F43', 'Standard 4:3 (254 × 190,5 mm)'], ['A4', 'A4 hoch (wie die Datei)']];
+    menuBei(document.activeElement, l.map(function (x) { return { text: (x[0] === jetzt ? '✓ ' : '') + x[1], aktion: function () { B.fuehre('seite.format', x[0]); } }; }), 'Folienformat (alle Seiten)');
+    return true;
+  });
+  alias('folien.nummern', 'kopffuss.seitenzahl');
+  alias('kasten.bearbeiten', 'rahmen.gestalten');
+
+  /* ---------- Block 13 (nacht-band): Rand-Reiter (Zeichnung aus dem Werkzeug, 51b) ---------- */
+  function rrBauer(ix, si, pf, cfg) {
+    var e = LW.randreiter.baue({ art: 'dokument', seiten: [] }, ix, si, pf, cfg, false, {}); if (!e) return null;
+    e.removeAttribute('contenteditable'); e.classList.remove('lw-zusatz'); return e.outerHTML;
+  }
+  function rrGrund() {
+    if (!LW.randreiter || !LW.randreiter.baue) return 'Rand-Reiter (51b) fehlen in dieser Fassung.';
+    var a = O().analyse(); if (!a || !R.seiten(a).length) return TEXTE.seite;
+    return R.randreiterIndex(a).ueberschriften.some(function (x) { return x.ebene === 1; }) ? true : 'Die Seiten haben keine Überschriften. Die Rand-Reiter zeigen die Kapitel, also die Überschriften der Datei.';
+  }
+  B.rrLetzte = null;
+  function rrAus(a) { B.rrLetzte = R.randreiterVon(a) || B.rrLetzte; return schreibe('Rand-Reiter aus', R.randreiter(a, null, rrBauer)); }
+  def('randreiter.zeigen', rrGrund, function () {
+    var a = O().analyse(), da = R.randreiterVon(a), alt = da || B.rrLetzte || {}, S = LW.randreiter.STILE;
+    return B.formular('Rand-Reiter (Kapitel am Seitenrand; Kapitel = oberste Überschriftenebene der Datei)', [
+      { name: 'an', label: 'Rand-Reiter zeigen', art: 'check', wert: true },
+      { name: 'stil', label: 'Stil', art: 'wahl', optionen: LW.randreiter.STIL_IDS.map(function (id) { return [id, S[id].name]; }), wert: alt.stil || 'original' },
+      { name: 'ebene2', label: 'Unterkapitel (nächste Überschriftenebene) beim aktiven Kapitel zeigen', art: 'check', wert: !!alt.ebene2 },
+      { name: 'farbe', label: 'Farbe des aktiven Reiters (#RRGGBB; leer = Farbe des Stils)', wert: alt.farbe || '' }
+    ], 'Übernehmen').then(function (r) {
+      if (!r) return false;
+      var b = O().analyse();
+      if (!r.an) return R.randreiterVon(b) ? rrAus(b) : true;
+      var f = String(r.farbe || '').trim(); if (f && !/^#[0-9a-fA-F]{6}$/.test(f)) { toast('Die Farbe bitte als #RRGGBB angeben (z. B. #8B4303).'); return false; }
+      var cfg = { an: true, stil: S[r.stil] ? r.stil : 'original', ebene2: !!r.ebene2 }; if (f) cfg.farbe = f.toUpperCase();
+      return schreibe('Rand-Reiter', R.randreiter(b, cfg, rrBauer));
+    });
+  });
+  def('randreiter.umschalten', rrGrund, function () {
+    var a = O().analyse(); if (R.randreiterVon(a)) return rrAus(a);
+    return schreibe('Rand-Reiter ein', R.randreiter(a, B.rrLetzte || { an: true, stil: 'original', ebene2: false }, rrBauer));
+  }, { gedrueckt: function () { var a = O().analyse(); return !!(a && R.randreiterVon(a)); } });
+
+  /* ---------- Block 14 (nacht-band): Zeichnen in der Vorführung des Originals (wie 75-zeichnen: Stift, Leuchtstift, Radierer, Laserpunkt).
+     Tasten S, H, E, L; Esc = Zeiger. Die Leiste erscheint erst, wenn ein Werkzeug gewählt ist. Striche in mm der Seite, je Seite im Speicher;
+     am Ende «Zeichnungen behalten?»: je Seite ein <svg data-lw-zeichnung> (ein Schritt). ---------- */
+  var ZF = [['#1A1A1A', 'Schwarz'], ['#D62828', 'Rot'], ['#1D4ED8', 'Blau'], ['#15803D', 'Grün'], ['#F5C400', 'Gelb'], ['#FFFFFF', 'Weiss']];
+  var ZW = [[null, 'Zeiger', ''], ['stift', 'Stift', 'S'], ['leucht', 'Leuchtstift', 'H'], ['radierer', 'Radierer', 'E'], ['laser', 'Laserpunkt', 'L']], ZT = { s: 'stift', h: 'leucht', e: 'radierer', l: 'laser' };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function zMm(fr) { var l = fr.lage; return { b: Math.round(l.w * 25.4 / 96 * 10) / 10, h: Math.round(l.h * 25.4 / 96 * 10) / 10 }; }
+  function zWerkzeug(w) {
+    if (!SCH) return false; SCH.werkzeug = w || null; if (w) SCH.leiste = true;
+    if (!SCH.farbe) SCH.farbe = '#D62828';
+    if (w !== 'laser') SCH.laser = null; zMalen(); return true;
+  }
+  B.schauWerkzeug = function (w) { return zWerkzeug(w); };
+  B.schauTinte = function () { return SCH ? JSON.parse(JSON.stringify(SCH.tinte || {})) : null; };
+  function zLeiste(v, dok) {
+    if (v.zl || v.beamer && v.rolle === 'folie') return v.zl;
+    var bar = dok.createElement('div'); bar.setAttribute('data-lw-ho-zeichnen', ''); bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Zeichnen');
+    bar.style.cssText = 'position:absolute;left:12px;bottom:12px;z-index:3;display:flex;gap:4px;padding:4px;background:rgba(30,30,30,.85);border-radius:8px';
+    var knopf = function (t, titel, fn) { var b = dok.createElement('button'); b.type = 'button'; b.textContent = t; b.title = titel; b.style.cssText = 'background:#333;color:#eee;border:1px solid #666;border-radius:6px;padding:3px 8px;cursor:pointer;font:13px system-ui,sans-serif'; b.addEventListener('click', function (e) { e.stopPropagation(); fn(); }); bar.appendChild(b); return b; };
+    v.zk = ZW.map(function (w) { var b = knopf(w[1], w[1] + (w[2] ? ' (' + w[2] + ')' : ' (Esc)'), function () { zWerkzeug(w[0]); }); b.dataset.w = w[0] || ''; return b; });
+    v.zf = knopf('Farbe', 'Farbe des Stifts wechseln', function () { var i = ZF.map(function (f) { return f[0]; }).indexOf(SCH.farbe); SCH.farbe = ZF[(i + 1) % ZF.length][0]; zMalen(); });
+    knopf('Seite leeren', 'Alle Striche auf dieser Seite löschen', function () { if (SCH.tinte) delete SCH.tinte[SCH.i]; zMalen(); });
+    v.box.appendChild(bar); v.zl = bar; return bar;
+  }
+  function zPunkt(v, fr, e) { var r = v.zsvg.getBoundingClientRect(), m = zMm(fr); return [Math.round((e.clientX - r.left) / r.width * m.b * 100) / 100, Math.round((e.clientY - r.top) / r.height * m.h * 100) / 100]; }
+  function zOverlay(v, fr) {
+    if (v.zsvg) return v.zsvg;
+    var dok = v.box.ownerDocument, s = dok.createElementNS(SVGNS, 'svg'); s.setAttribute('data-lw-ho-tinte', ''); s.style.cssText = 'position:absolute;z-index:2;overflow:visible;touch-action:none';
+    s.addEventListener('pointerdown', function (e) {
+      if (!SCH || !SCH.werkzeug || SCH.werkzeug === 'laser') return; e.preventDefault(); try { s.setPointerCapture(e.pointerId); } catch (x) { /* egal */ }
+      var p = zPunkt(v, fr, e), l = SCH.tinte[SCH.i] = SCH.tinte[SCH.i] || [];
+      if (SCH.werkzeug === 'radierer') { SCH.zug = { radiert: true }; zRadiere(p); return; }
+      var leucht = SCH.werkzeug === 'leucht'; SCH.zug = { farbe: leucht && SCH.farbe === '#D62828' ? '#F5C400' : SCH.farbe, breite: leucht ? 7.2 : 1.2, deck: leucht ? 0.4 : 1, punkte: p.slice() }; l.push(SCH.zug); zMalen();
+    });
+    s.addEventListener('pointermove', function (e) {
+      if (!SCH) return; var p = zPunkt(v, fr, e);
+      if (SCH.werkzeug === 'laser') { SCH.laser = p; zMalen(); return; }
+      if (!SCH.zug) return; if (SCH.zug.radiert) { zRadiere(p); return; }
+      var z = SCH.zug.punkte, dx = p[0] - z[z.length - 2], dy = p[1] - z[z.length - 1]; if (dx * dx + dy * dy < 0.25) return; z.push(p[0], p[1]); zMalen();
+    });
+    var aus = function () { if (SCH) { SCH.zug = null; } };
+    s.addEventListener('pointerup', aus); s.addEventListener('pointercancel', aus); s.addEventListener('pointerleave', function () { if (SCH && SCH.werkzeug === 'laser') { SCH.laser = null; zMalen(); } });
+    v.box.appendChild(s); v.zsvg = s; return s;
+  }
+  function zRadiere(p) { var l = SCH.tinte[SCH.i]; if (!l) return; var vorher = l.length; SCH.tinte[SCH.i] = l.filter(function (z) { for (var i = 0; i < z.punkte.length; i += 2) { var dx = z.punkte[i] - p[0], dy = z.punkte[i + 1] - p[1]; if (dx * dx + dy * dy < 16) return false; } return true; }); if (SCH.tinte[SCH.i].length !== vorher) zMalen(); }
+  function zMalen() {
+    if (!SCH) return; SCH.tinte = SCH.tinte || {};
+    SCH.ansichten.forEach(function (v) {
+      var fr = v.frames.filter(function (x) { return !x.versatz; })[0]; if (!fr || !fr.lage || SCH.modus === 'alle') return;
+      var hatTinte = (SCH.tinte[SCH.i] || []).length || SCH.laser || SCH.werkzeug; if (!hatTinte && !v.zsvg) return;
+      var s = zOverlay(v, fr), m = zMm(fr), fb = fr.f.getBoundingClientRect(), bb = v.box.getBoundingClientRect(), l = fr.lage.r;
+      s.style.left = (fb.left - bb.left + l[0]) + 'px'; s.style.top = (fb.top - bb.top + l[1]) + 'px'; s.style.width = l[2] + 'px'; s.style.height = l[3] + 'px';
+      s.setAttribute('viewBox', '0 0 ' + m.b + ' ' + m.h); s.style.pointerEvents = SCH.werkzeug && !v.beamer ? 'auto' : 'none';
+      s.style.cursor = SCH.werkzeug === 'laser' ? 'none' : SCH.werkzeug ? 'crosshair' : '';
+      while (s.firstChild) s.removeChild(s.firstChild);
+      (SCH.tinte[SCH.i] || []).forEach(function (z) {
+        var p = z.punkte, d = 'M' + p[0] + ' ' + p[1]; for (var i = 2; i < p.length; i += 2) d += 'L' + p[i] + ' ' + p[i + 1]; if (p.length === 2) d += 'l0 0.01';
+        var e = s.ownerDocument.createElementNS(SVGNS, 'path'); e.setAttribute('d', d); e.setAttribute('fill', 'none'); e.setAttribute('stroke', z.farbe); e.setAttribute('stroke-width', z.breite); e.setAttribute('stroke-opacity', z.deck); e.setAttribute('stroke-linecap', 'round'); e.setAttribute('stroke-linejoin', 'round'); s.appendChild(e);
+      });
+      if (SCH.laser) { var c = s.ownerDocument.createElementNS(SVGNS, 'circle'); c.setAttribute('cx', SCH.laser[0]); c.setAttribute('cy', SCH.laser[1]); c.setAttribute('r', 2.2); c.setAttribute('fill', '#FF1A1A'); c.setAttribute('fill-opacity', '0.85'); s.appendChild(c); }
+      var bar = SCH.leiste ? zLeiste(v, v.box.ownerDocument) : null;
+      if (bar) { (v.zk || []).forEach(function (b) { var an = (b.dataset.w || null) === SCH.werkzeug; b.style.background = an ? '#8B4303' : '#333'; b.setAttribute('aria-pressed', an ? 'true' : 'false'); }); if (v.zf) v.zf.style.borderColor = SCH.farbe; }
+    });
+  }
+  function zLage(fr, d) { if (fr.versatz || !d.r) return; fr.lage = { r: d.r, w: d.w, h: d.h }; zMalen(); }
+  function zTaste(k) {   // true: von der Zeichnung verbraucht
+    if (!SCH || SCH.modus === 'alle') return false;
+    if (k === 'Escape' && SCH.werkzeug) { zWerkzeug(null); return true; }
+    var w = ZT[String(k).toLowerCase()]; if (w && String(k).length === 1) { zWerkzeug(SCH.werkzeug === w ? null : w); return true; }
+    return false;
+  }
+  function zBehalten(s) {   // nach dem Ende: fragen, dann ein Schritt
+    var t = s.tinte || {}, liste = [];
+    Object.keys(t).forEach(function (i) { var st = (t[i] || []).filter(function (z) { return z.punkte && z.punkte.length >= 2; }), sd = s.seiten[+i]; if (st.length && sd && s.mm && s.mm[i]) liste.push({ q: sd.q, b: s.mm[i].b, h: s.mm[i].h, striche: st }); });
+    if (!liste.length) return;
+    var n = liste.reduce(function (x, z) { return x + z.striche.length; }, 0);
+    ui.frage('Zeichnungen behalten?', n + (n === 1 ? ' Strich' : ' Striche') + ' auf ' + liste.length + (liste.length === 1 ? ' Seite' : ' Seiten') + '. «Behalten» legt sie als Zeichnung (SVG) auf die Seiten, ein Schritt; Rückgängig nimmt sie wieder weg.', 'Behalten', 'haupt').then(function (ja) {
+      if (ja) schreibe('Zeichnungen behalten', R.zeichnungen(O().analyse(), liste));
+    });
+  }
+  def('zeichnen.zeigen', kfGrund, function () { if (SCH) return zWerkzeug('stift'); var ok = schauStart({ ab: 'aktuell' }); if (ok) zWerkzeug('stift'); return ok; });
+
+  /* schwebe.laser: Laserpunkt über dem ganzen Bildschirm hängt nicht am Dokument; die Funktion des Werkzeugs (78) gilt unverändert (nur in der App) */
+  def('schwebe.laser', function () { var b = LW.befehle && LW.befehle['schwebe.laser']; if (!b) return 'Laserpunkt (78) fehlt in dieser Fassung.'; var g = typeof b.aktiv === 'function' ? b.aktiv() : true; return g === undefined ? true : g; }, function (arg) { return LW.befehle['schwebe.laser'].ausfuehren(arg); });
+
   /* ---------- Gründe für alles, was (noch) nicht gebaut ist ---------- */
   var NUR_WERKZEUG = 'Gilt nur für Dokumente im Werkzeug. Im Original-Modus gibt es dafür kein Gegenstück in der HTML.';
   var NUR_ANSICHT = 'Nur Ansicht im Werkzeug-Modell; die Vorschau des Originals zeigt die Datei, wie der Browser sie druckt.';
@@ -2991,8 +3292,8 @@
    
     'fluss.umschalten': 'Textfluss zwischen Rahmen: das Original hat keine verketteten Rahmen (CSS kennt das nicht).', 'fluss.verbinden': 'Textfluss zwischen Rahmen: das Original hat keine verketteten Rahmen (CSS kennt das nicht).',
     'auswahlbereich.zeigen': 'Auswahlbereich: rechts die Spalte «Aufbau» listet alle Elemente; Shift-Klick wählt mehrere.',
-    'schaubild.einfuegen': 'Schaubild: noch nicht gebaut (Aufwand gross).', 'schaubild.dossier': 'Schaubild: noch nicht gebaut (Aufwand gross).',
-    'diagramm.einfuegen': 'Diagramm: noch nicht gebaut (Aufwand gross).', 'mermaid.einfuegen': 'Mermaid: noch nicht gebaut (braucht ein Skript in der Datei).',
+    'schaubild.dossier': 'Schaubild: noch nicht gebaut (Aufwand gross).',
+    
     'varianten.zeigen': 'Varianten: noch nicht gebaut.',
     'felder.zeigen': 'Felder: oben «Felder» im Kopf des Original-Modus (35h).',
     'serie.zeigen': 'Seriendruck gibt es für HTML nicht (nicht übertragbar).',     
@@ -3001,13 +3302,37 @@
     'tabs.dialog': 'Tabstopps: noch nicht gebaut (Davids Ja: Annäherung mit Füllpunkten folgt).',
     'verweise.zeigen': 'Verweise: «Verweis» setzt Links auf Sprungziele; eine Liste ist noch nicht gebaut.', 'spruenge.zeigen': 'Sprünge: noch nicht gebaut.', 'verzeichnis.kuerzel': 'Verzeichnis-Kürzel: noch nicht gebaut.',        'sprache.pruefsprache': 'Prüfsprache: noch nicht gebaut (lang-Attribut).',
     'schutz.zeigen': 'Schutz: «Sperren» im Reiter Element setzt data-lw-gesperrt; ein Dialog ist noch nicht gebaut.', 'fassung.zeigen': 'Fassung: «Fassung» im Reiter Element setzt data-lw-fassung; die Umschaltung ist noch nicht gebaut.',
-    'notizen.zeigen': 'Notizen: «Notiz» im Reiter Element setzt data-lw-notiz; die Ansicht ist noch nicht gebaut.', 'zeichnen.zeigen': 'Zeichnen: noch nicht gebaut.', 'aufnahme.zeigen': 'Aufnahme: nur Ansicht; noch nicht gebaut.',
-    'pdfwerkstatt.zeigen': 'PDF-Werkstatt: für das Original «PDF» oben im Kopf (35i/35m).', 'import.docx': NUR_WERKZEUG, 'randreiter.zeigen': 'Randreiter: noch nicht gebaut.', 'randreiter.umschalten': 'Randreiter: noch nicht gebaut.',
+    'notizen.zeigen': 'Notizen: «Notiz» im Reiter Element setzt data-lw-notiz; die Ansicht ist noch nicht gebaut.', 'aufnahme.zeigen': 'Aufnahme: nur Ansicht; noch nicht gebaut.',
+    'pdfwerkstatt.zeigen': 'PDF-Werkstatt: für das Original «PDF» oben im Kopf (35i/35m).', 'import.docx': NUR_WERKZEUG,
     'projekt.speichern-v2': NUR_WERKZEUG, 'projekt.speichern-geschuetzt': NUR_WERKZEUG, 'ablage.sicherung-datei': 'Sicherung der Werkzeug-Ablage; das Original speichert «Speichern» als HTML-Datei.', 'ablage.migration-pruefen': NUR_WERKZEUG,
     'bibliothek.papierkorb': NUR_WERKZEUG, 'bibliothek.filter-zuruecksetzen': NUR_WERKZEUG, 'dokument.papierkorb': NUR_WERKZEUG, 'dokument.klassenkopie': NUR_WERKZEUG, 'dokument.lernsituation': NUR_WERKZEUG, 'meine-bilder.verwalten': NUR_WERKZEUG,
     'import.pptx': NUR_WERKZEUG, 'felder.einfuegen.auswahl': 'Auswahlliste gibt es im PDF nicht (Entscheid D7: nur Text, Kästchen, Optionsfeld). Optionsfelder nehmen.', 'felder.einfuegen.liste': 'Auswahlliste gibt es im PDF nicht (Entscheid D7). Optionsfelder nehmen.',
     'objekt.einfuegen': 'Objekt einfügen: «Einfügen» → HTML (35k).', 'objekt.einfuegen-original': 'Objekt einfügen: «Einfügen» → HTML (35k).'
   };
+  /* nacht-band Block 12: Gründe für den Rest (ehrlich: «nicht übertragbar» = deaktiviert; was ginge, aber fehlt, heisst «noch nicht gebaut») */
+  (function () {
+    var MASTER = 'Folienmaster und Muster gibt es nur im Werkzeug-Modell. Im Original übernehmen die Stilregeln der Datei diese Rolle (rechts «Stilregeln»; «Formatvorlage neu definieren» ändert eine Regel für alle Elemente).';
+    var DESIGN = 'Designs, Blatt-Designs und Vorlagenpakete gelten für Werkzeug-Dokumente. Im Original bestimmen die Stilregeln der Datei das Aussehen (rechts «Stilregeln»).';
+    var LAYOUT = 'Folienlayouts und Seitenvorlagen sind Platzhalter im Werkzeug-Modell; die HTML hat keine. Neue Seite im Original: «Neue Seite» bzw. «Seite duplizieren».';
+    var LP = 'Teile, Zonen und Seitenvorlagen des Lernpfads sind Daten im Werkzeug-Modell; im Original gibt es sie nicht. Neue Seite: «Neue Seite» bzw. «Seite duplizieren».';
+    var FARBEN = 'Die Farben folgen im Werkzeug dem Design des Dokuments; das Original hat kein Design. Farbe ändern: das Bild bzw. Schaubild bearbeiten.';
+    var g = {
+      'hilfslinie.neu': NUR_ANSICHT, 'hilfslinie.setze': NUR_ANSICHT, 'hilfslinie.loeschen': NUR_ANSICHT, 'hilfslinien.loeschen': NUR_ANSICHT, 'grundlinie.einstellen': NUR_ANSICHT, 'raster.einstellen': NUR_ANSICHT,
+      'master.dialog': MASTER, 'master.zeigen': MASTER, 'muster.ueberschreiben': MASTER, 'muster.loesen': MASTER, 'muster.zuruecksetzen': MASTER, 'muster.anwenden': MASTER,
+      'design.entfernen': DESIGN, 'vorlagenpaket.anwenden': DESIGN, 'blattdesign.anwenden': DESIGN, 'blattdesign.entfernen': DESIGN, 'band:katalog:designs': DESIGN,
+      'folien.layout': LAYOUT, 'folien.layout-zuruecksetzen': LAYOUT, 'panel:folien-layout': LAYOUT, 'seitenvorlage.zeigen': LAYOUT,
+      'lp.zonen': LP, 'lp.seite.eigenschaften': LP, 'lp.seite.neu': LP,
+      'schaubild.farbenNachfuehren': FARBEN, 'symbol.farbenNachfuehren': FARBEN,
+      'symbol.aendern': 'Bild-Symbole des Werkzeugs gibt es im Original nicht; «Symbol» fügt dort ein Zeichen ein. Ändern: das Zeichen überschreiben, ein Bild über «Bild ersetzen».',
+      'schaubild.dossier': 'Schaubild aus einzelnen Formen gibt es nur im Werkzeug. Im Original: «Schaubild einfügen» (als Bild mit Daten, im Dialog bearbeitbar).',
+      'verzeichnis.kuerzel': 'Verzeichnis-Kürzel sind Werkzeug-Daten; im Original nicht übertragbar. Einträge ins Verzeichnis kommen dort aus den Überschriften.',
+      'aufnahme.zeigen': 'Sprachaufnahme je Folie: noch nicht gebaut (die Aufnahme müsste als Tondatei neben der HTML liegen).', 'aufnahme.video': 'Video der Vorführung: noch nicht gebaut.',
+      'schwebe.fenster': 'Schwebendes Fenster mit Notizen und Uhr: noch nicht gebaut (die Vorführung des Originals hat die Referentenansicht).',
+      'sprache.autokorrektur': 'Autokorrektur: noch nicht gebaut (beim Tippen im Original greift sie nicht; die Liste gehört zum Werkzeug).', 'sprache.autokorrektur-schalten': 'Autokorrektur: noch nicht gebaut (beim Tippen im Original greift sie nicht).',
+      'varianten.zeigen': 'Bausteine aus deinen Dossiers: noch nicht gebaut (die Bausteine sind Werkzeug-Daten und müssten erst zu HTML werden).', 'varianten.einfuegen': 'Bausteine aus deinen Dossiers: noch nicht gebaut.', 'bereich:bausteine-galerie': 'Bausteine-Galerie: noch nicht gebaut.'
+    };
+    Object.keys(g).forEach(function (k) { GRUND[k] = g[k]; });
+  })();
   var DURCH = /^(ho\.|befehlsfeld|einstellungen|hilfe\.(zeigen|tasten|ueber)(?![\w-])|app\.|band\.|anzeige\.|export\.pdf|export\.broschuere)/;
   B.betroffen = function (id) { return !!id && !DURCH.test(id); };
   B.aktiv = function (id) {
@@ -3029,8 +3354,7 @@
   function befehlVon(t) { return t.f ? (LW.echt && LW.echt[t.f]) || ('funktion:' + t.f) : (t.b || t.haken); }
   B.befehlVon = befehlVon;
   /* Gründe je Argument (ein Befehl, mehrere Knöpfe) */
-  var ARG_GRUND = { 'einfuegen.panel|schaubilder': GRUND['schaubild.einfuegen'], 'einfuegen.panel|diagramme': GRUND['diagramm.einfuegen'], 'einfuegen.panel|piktogramme': 'Piktogramme: noch nicht gebaut (Aufwand klein: Bild einfügen nutzen).',
-    'einfuegen.panel|felder': GRUND['felder.zeigen'] };
+  var ARG_GRUND = { 'einfuegen.panel|felder': GRUND['felder.zeigen'] };
   B.aktivMit = function (id, arg) { var g = B.aktiv(id); return g === true && arg != null && ARG_GRUND[id + '|' + arg] ? ARG_GRUND[id + '|' + arg] : g; };
   B.grund = function (t) { var id = befehlVon(t); if (!id || !B.betroffen(id)) return undefined; var g = B.aktivMit(id, t.arg); return g === true ? null : g; };
   B.gedrueckt = function (t) { var b = BEF[befehlVon(t)]; return b && b.gedrueckt ? !!b.gedrueckt() : null; };
