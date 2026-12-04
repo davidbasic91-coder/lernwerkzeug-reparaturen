@@ -211,7 +211,7 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   var w = bauen({ chromeOrt: [CHROME] });
   var r = await w.H.erzeuge(doc());
   pruefe('Ergebnis: mit Feldern, Prüfung grün', r.mitFelder === true && r.pruefung && r.pruefung.ok === true && r.meldungen.length === 0);
-  gleich('Anzahl Felder', r.anzahl, { text: 2, kaestchen: 1 });
+  gleich('Anzahl Felder', r.anzahl, { text: 2, kaestchen: 1, auswahl: 0 });   // nacht-par-e: auswahl
   var pd = await L.PDFDocument.load(r.pdf);
   gleich('PDF: Felder', pd.getForm().getFields().map(function (f) { return f.getName(); }).sort(), ['cover-f01', 't1-f01', 't1-f02']);
   var tus = [];
@@ -344,6 +344,36 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   wq.map[PF] = Buffer.from('<html><body><section class="page" id="t1">Q</section></body></html>');
   r = await wq.H.erzeuge(doc({ html: undefined }));
   pruefe('Quelle aus der Datei gelesen', wq.inhalte[0].text.indexOf('>Q<') > 0);
+
+  /* ---- nacht-par-e: <select> -> Auswahlfeld (Choice /Ch mit /Opt) ---- */
+  (function () {
+    function el2(o) { o.getAttribute = function (n) { return o.attrs && o.attrs[n] !== undefined ? o.attrs[n] : null; }; o.hasAttribute = function (n) { return !!(o.attrs && o.attrs[n] !== undefined); };
+      o.classList = { contains: function () { return false; } }; o.getBoundingClientRect = function () { return { left: o.l, top: o.t, width: o.w, height: o.h }; }; o.children = o.children || []; return o; }
+    var sp = el2({ id: 'p1', l: 0, t: 0, w: 800, h: 1200, offsetWidth: 800, offsetHeight: 1200, tagName: 'SECTION' });
+    var o1 = el2({ text: 'Ja', value: 'Ja', attrs: {} }), o2 = el2({ text: '  Nein ', value: 'Nein', attrs: { selected: '' } });
+    var se = el2({ tagName: 'SELECT', type: 'select-one', l: 100, t: 50, w: 120, h: 20, parentElement: sp, attrs: { 'data-feld': 'auswahl1', 'aria-label': 'Wahl' }, options: [o1, o2], selectedIndex: 1 });
+    var sl = el2({ tagName: 'SELECT', type: 'select-one', l: 100, t: 100, w: 120, h: 60, parentElement: sp, attrs: { 'data-feld': 'liste1', size: '3' }, options: [o1], selectedIndex: 0 });
+    var aus = [], fd = { readyState: 'complete', fonts: { ready: { then: function (f) { f(); } } }, body: { appendChild: function (n) { aus.push(n); } }, createElement: function () { return {}; }, querySelector: function () { return null; },
+      querySelectorAll: function (sel) { if (sel.indexOf('section.page') === 0) return [sp]; return [se, sl]; } };
+    var mc = { document: fd, window: { addEventListener: function () {} }, setTimeout: function (f) { f(); }, JSON: JSON, Array: Array, String: String, Math: Math };
+    vm.createContext(mc); vm.runInContext(ms, mc);
+    var lg = aus.length ? JSON.parse(aus[0].textContent) : { felder: [] };
+    pruefe('Auswahl: Messskript fragt select ab', ms.indexOf('div.ampelpick, select') > 0);
+    gleich('Auswahl: Klappliste gemessen', sortiert(lg.felder[0] || {}), sortiert({ seite: 1, typ: 'auswahl', x: 100, y: 50, b: 120, h: 20, name: 'auswahl1', tu: 'Wahl', optionen: ['Ja', 'Nein'], liste: false, wert: 'Nein' }));
+    gleich('Auswahl: Liste (size 3) gemessen', sortiert(lg.felder[1] || {}), sortiert({ seite: 1, typ: 'auswahl', x: 100, y: 100, b: 120, h: 60, name: 'liste1', optionen: ['Ja'], liste: true }));
+  })();
+  var MESSUNG3 = { seiten: [{ i: 1, id: 't1', b: PX_B, h: PX_H }], felder: [{ seite: 1, typ: 'auswahl', name: 'auswahl1', x: 60, y: 100, b: 160, h: 24, optionen: ['Ja', 'Nein', 'Teilweise'], liste: false, wert: 'Nein', tu: 'Wahl' },
+    { seite: 1, typ: 'auswahl', name: 'liste1', x: 60, y: 200, b: 160, h: 80, optionen: ['A', 'B'], liste: true }, { seite: 1, typ: 'text', name: 'feld1', x: 60, y: 300, b: 200, h: 40 }] };
+  var w3 = bauen({ chromeOrt: [CHROME], lage: dom(lageJson(MESSUNG3)), pdfSeiten: 1 });
+  var r3 = await w3.H.erzeuge(doc());
+  pruefe('Auswahl: PDF mit Feldern, Prüfung grün' + (r3.pruefung ? ' ' + JSON.stringify(r3.pruefung.befunde.filter(function (b) { return !b.bestanden; })) : '') + ' ' + JSON.stringify(r3.meldungen), r3.mitFelder === true && r3.pruefung && r3.pruefung.ok === true);
+  gleich('Auswahl: Anzahl', r3.anzahl, { text: 1, kaestchen: 0, auswahl: 2 });
+  var pd3 = await L.PDFDocument.load(r3.pdf), ch = [];
+  pd3.getPages().forEach(function (pg) { var an = pg.node.Annots(); for (var i = 0; an && i < an.size(); i++) { var d = pd3.context.lookup(an.get(i)), ft = d.get(L.PDFName.of('FT')); if (ft && ft.toString() === '/Ch') { var op = pd3.context.lookup(d.get(L.PDFName.of('Opt'))).asArray().map(function (x) { return pd3.context.lookup(x).decodeText(); }); var ff = d.get(L.PDFName.of('Ff')); ch.push([pd3.context.lookup(d.get(L.PDFName.of('T'))).decodeText(), op, ff ? pd3.context.lookup(ff).asNumber() : 0]); } } });
+  gleich('Auswahl: /FT /Ch mit /Opt, Klappliste mit Combo-Flag', ch.sort(), [['auswahl1', ['Ja', 'Nein', 'Teilweise'], 131072], ['liste1', ['A', 'B'], 0]]);
+  var fx = pd3.getForm().getFields().map(function (f) { return f.getName() + ':' + (f instanceof L.PDFDropdown ? 'PDFDropdown' : f instanceof L.PDFOptionList ? 'PDFOptionList' : f instanceof L.PDFTextField ? 'PDFTextField' : '?'); }).sort();
+  gleich('Auswahl: pdf-lib liest Dropdown und Liste', fx, ['auswahl1:PDFDropdown', 'feld1:PDFTextField', 'liste1:PDFOptionList']);
+  gleich('Auswahl: vorgewählter Wert', pd3.getForm().getDropdown('auswahl1').getSelected(), ['Nein']);
 
   /* ---- zwei Läufe gleichzeitig ---- */
   var wg = bauen({ chromeOrt: [CHROME] });

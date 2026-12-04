@@ -74,7 +74,7 @@
     var fest = {}, doppelt = [], plan = [];
     felder.forEach(function (f, n) {
       var wer = 'Feld ' + (n + 1) + (f && f.name ? ' «' + f.name + '»' : '');
-      if (!f || (f.typ !== 'text' && f.typ !== 'kaestchen' && f.typ !== 'radio' && f.typ !== 'auswahl'))   // nacht-par-e: auswahl throw fehlerMit(wer + ': unbekannter Typ ' + JSON.stringify(f && f.typ) + '.', 'messung');
+      if (!f || (f.typ !== 'text' && f.typ !== 'kaestchen' && f.typ !== 'radio' && f.typ !== 'auswahl')) throw fehlerMit(wer + ': unbekannter Typ ' + JSON.stringify(f && f.typ) + '.', 'messung');   // nacht-par-e: auswahl
       var k = nachI[f.seite];
       if (k === undefined) throw fehlerMit(wer + ': Seite ' + JSON.stringify(f.seite) + ' gibt es nicht.', 'messung');
       ['x', 'y', 'b', 'h'].forEach(function (a) { if (typeof f[a] !== 'number' || !isFinite(f[a])) throw fehlerMit(wer + ': ' + a + ' ist keine Zahl.', 'messung'); });
