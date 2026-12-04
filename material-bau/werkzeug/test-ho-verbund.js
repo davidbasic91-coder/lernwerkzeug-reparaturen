@@ -2,7 +2,7 @@
    Teil 1 Kette: analysiere -> ersetzeText -> hoCss.setze/neueRegel -> setzeAttribut -> hoUmbruch.wende (Schritte aus simuliere einer Messung) -> Text;
           nach jedem Schritt neu analysiert; alle Unterschiede (Q.patch) rückwärts mit wendePatch = Original byte-gleich.
    Teil 2 35i (LW.hoPdf): einspritzen (Messskript genau einmal, Quelle ausserhalb der Einfügestelle byte-gleich), leseLage, Lage -> 35h (setze/pruefe).
-   Teil 3 Messform: was 35g erwartet gegen das, was 35c (messe) und der Rahmen 35d (fuer35g) daraus machen (feste Tabelle, gelesen aus craft-ho-stand1).
+   Teil 3 Messform: was 35g erwartet gegen das, was 35c (messe) und der Rahmen 35d (fuer35g) daraus machen (35d fuer35g läuft als echter Code, O.fuer35g des geladenen Moduls).
           Unterschiede sind BEFUNDE (zählen nicht als Fehler); Ablationsprobe: welche Felder 35g wirklich liest.
    Teil 4 Zufall: Saaten x N gemischte Änderungen (Text, CSS, Attribut, Umbruch) an allen ho-proben/*.html (ausser schwer-*) und einem aus
           ls208-geruest.json gebauten Dossier; nach jeder Änderung Bytes ausserhalb der geänderten Stellen = 0, am Ende rückwärts = Original.
@@ -98,7 +98,7 @@ function miss(src, opt) {
     bl.forEach(function (b, j) {
       var dh = attr(b.k, 'data-h');
       if (dh !== null) b.h = +dh; else if (b.klassen.indexOf('thumbs') >= 0 || b.klassen.indexOf('faden2') >= 0) b.h = 0;
-      else if (b.klassen.some(function (c) { return KOPFNAMEN.indexOf(c) >= 0; })) b.h = 10; else b.h = 8 + hash(Q.ausschnitt(a, b.q).replace(/\s+/g, ' ').trim()) % 53;
+      else if (b.klassen.some(function (c) { return KOPFNAMEN.indexOf(c) >= 0; })) b.h = 10; else b.h = 8 + hash(Q.ausschnitt(a, b.q).replace(/\s+/g, ' ').replace(/\d+/g, '#').trim()) % 53;   // ohne Ziffern: die Nummernkarte schreibt Seitenzahlen um, das ändert keine Blockhöhe (Modell-Artefakt, sonst plant die Wiederholung scheinbar neu)
     });
     var s = { q: i + 1, id: id, klassen: klassen(n), auto: attr(n, 'data-lw-auto') === '1', faden2: bl.some(function (x) { return x.klassen.indexOf('faden2') >= 0; }),
       platz: 0, kinder: bl.map(function (b) { return { q: b.q, tag: b.tag, klassen: b.klassen, h: b.h, felder: b.felder }; }) };
@@ -207,7 +207,7 @@ function kette(name, orig, o) {
       var neu = U.wende(a, s.schritte);
       schritt('Umbruch (' + arten(st).join(',') + ')', neu, function (b) {
         var w = struktur(U.plane(miss(cur, { raum: o.raum || 70, streu: 20, salz: 'k' })));
-        if (o.wiederholungBefund && w.length) befund(name + ': Wiederholung nach dem Umbruch plant wieder ' + arten(w).join(',') + ' (siehe «Inhaltsverlust»: Rollen hängen von der Stelle ab). Gemessen im Modell.');
+        if (o.wiederholungBefund) gleich(name + ': Wiederholung nach dem Umbruch plant nichts mehr', arten(w), []);
         else gleich(name + ': Wiederholung ohne Schritte', arten(w), []);
       });
     } else uebersprungen.push('Umbruch (keine Schritte)');
@@ -326,20 +326,61 @@ try {
 pruefe('35h geladen (mit pdf-lib aus original/lib)' + felderHinweis, felderGeladen);
 ende2();
 
+/* --- echtes 35d: laedt src/js/35d-ho-ansicht.js im vm mit kleinen Attrappen; O.zeige laeuft synchron (ladeSkript liefert ein synchrones then) --- */
+function echt35d() {
+  function E(tag, attrs, kinder) {
+    var e = { tag: tag, attrs: {}, children: [], parentNode: null, textContent: '', srcdoc: '', listeners: {} };
+    e.setAttribute = function (k, v) { e.attrs[k] = String(v); }; e.getAttribute = function (k) { return k in e.attrs ? e.attrs[k] : null; };
+    e.removeAttribute = function (k) { delete e.attrs[k]; };
+    e.appendChild = function (c) { if (c) { c.parentNode = e; e.children.push(c); } return c; }; e.removeChild = function (c) { e.children = e.children.filter(function (x) { return x !== c; }); return c; };
+    e.insertBefore = function (c) { return e.appendChild(c); }; e.addEventListener = function () {}; e.querySelector = function () { return null; }; e.querySelectorAll = function () { return []; };
+    e.classList = { add: function () {}, remove: function () {}, toggle: function () {}, contains: function () { return false; } };
+    Object.defineProperty(e, 'lastChild', { get: function () { return e.children[e.children.length - 1]; } });
+    Object.keys(attrs || {}).forEach(function (k) { var v = attrs[k]; if (v == null || v === false) return; if (k === 'text') e.textContent = v; else if (k !== 'on') e.setAttribute(k, v); });
+    (Array.isArray(kinder) ? kinder : kinder == null ? [] : [kinder]).forEach(function (c) { if (c != null && c !== false) e.appendChild(c); });
+    return e;
+  }
+  var ctx = { console: console, TextEncoder: TextEncoder, Promise: Promise, setTimeout: setTimeout, clearTimeout: clearTimeout, Blob: function (t) { this.teile = t; },
+    btoa: function (s) { return Buffer.from(s, 'binary').toString('base64'); }, getComputedStyle: function () { return { getPropertyValue: function () { return ''; } }; } };
+  ctx.window = ctx; ctx.addEventListener = function () {};
+  ctx.document = { addEventListener: function () {}, body: E('body'), documentElement: E('html') };
+  vm.createContext(ctx);
+  ['lib-neu/parse5.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(P, f), 'utf8'), ctx, { filename: f }); });
+  var hoerer = {};
+  var LW = ctx.LW = { an: function (n, f) { (hoerer[n] = hoerer[n] || []).push(f); }, melde: function () {}, jetzt: function () { return 'x'; }, neueId: function (p) { return p + 'x1'; },
+    ladeSkript: function () { return { then: function (ok) { return ok(); } }; },   // synchron: O.zeige setzt S sofort
+    oeffne: function () { return Promise.resolve(); }, zeigeAnsicht: function () {}, herunterladen: function () {},
+    ablage: { art: 'konto', speichern: function () { return Promise.resolve(); } },
+    ui: { el: E, knopf: function (t) { return E('button', { text: t }); }, symbolknopf: function (s, t) { return E('button', { 'aria-label': t }); },
+      toast: function () {}, fehler: function () {}, frage: function () { return Promise.resolve(true); }, dialogOffen: function () { return false; } } };
+  ['src/js/35b-ho-quelle.js', 'src/js/35c-ho-bruecke.js', 'src/js/35g-ho-umbruch.js', 'src/js/35d-ho-ansicht.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(P, f), 'utf8'), ctx, { filename: f }); });
+  LW.hoBruecke.verbinde = function () { return { sende: function () {}, verbunden: function () { return true; }, trenne: function () {} }; };
+  return { LW: LW, O: LW.hoOriginal, U: LW.hoUmbruch, Q: LW.hoQuelle };
+}
+var ECHT35D = echt35d();
+/* O.fuer35g des heutigen 35d (nicht eine Kopie): die Datei wird mit O.zeige geoeffnet (S.a = Analyse der Quelle), dann gemessen */
+function echtFuer35g(src, m35c, verteilt) {
+  ECHT35D.O.wegnehmen();
+  ECHT35D.O.zeige({ v: 2, id: 'verbund', art: 'htmloriginal', titel: 'V', dateitext: src, seiten: [], verteilt: !!verteilt });
+  var f = ECHT35D.O.fuer35g(m35c);
+  ECHT35D.O.wegnehmen();
+  return f;
+}
+
 /* ================= Teil 3: Messform ================= */
 var ende3 = teil('Teil 3 Messform');
 console.log('--- Teil 3: Messform 35g <-> 35c/35d ---');
-/* gelesen aus craft-ho-stand1 79ea88e73b2ec7aab7922fda381d3cf372e778a0:
-   35c-ho-bruecke.js Z. 267-283 (messe, sendet {art:'messung', seiten, schriftFehlt}) und Z. 419-434 (Prüfung im Rahmen: nimmt genau diese Felder an, lässt Unbekanntes weg);
-   35d-ho-ansicht.js Z. 391-405 (fuer35g: macht aus der 35c-Messung die Form von 35g) und Z. 410-428 (umbrechen: messe -> Prüfung -> fuer35g -> plane -> wende). */
-var SHA35C = '79ea88e73b2ec7aab7922fda381d3cf372e778a0';
+/* 35c-ho-bruecke.js messe() sendet {art:'messung', seiten, schriftFehlt}, die Prüfung im Rahmen nimmt genau diese Felder an;
+   35d fuer35g macht daraus die Form von 35g. Ab hier läuft fuer35g als echter Code (O.fuer35g des geladenen 35d, echtFuer35g oben), nicht als Kopie. */
 var H35C = { oben: ['art', 'seiten', 'schriftFehlt'],
   seite: ['q', 'id', 'klassen', 'auto', 'faden2', 'faden2Top', 'top', 'unten', 'kinder'],
   kind: ['q', 'tag', 'klassen', 'h', 'top', 'unten', 'sichtbar', 'felder'],
   typen: { klassen: 'string (class-Attribut)', id: 'string', faden2Top: 'Zahl|null (px, Seitenkoordinate)', h: 'Zahl (px, Höhe + margin-bottom)' } };
-var H35D = { oben: ['seiten', 'ids', 'verteilt'],                                    // was fuer35g aus der 35c-Messung macht (35d Z. 391-405)
-  seite: ['q', 'id', 'klassen', 'auto', 'faden2', 'platz', 'kinder', 'ueberlauf'],   // ueberlauf nur bei Seiten ohne .faden2 und wenn Inhalt über die Seite hinausreicht
-  kind: ['q', 'tag', 'klassen', 'h', 'felder'] };
+var H35D = (function () {   // was das echte fuer35g liefert: Schlüssel aus einer Probe (Seite ohne .faden2 mit Überlauf, damit auch «ueberlauf» vorkommt)
+  var ks = [{ q: 2, tag: 'p', klassen: '', h: 10, top: 5, unten: 2500, sichtbar: true, felder: 0 }];
+  var f = echtFuer35g('<!DOCTYPE html><html><body><section class="page" id="s"><p>x</p></section></body></html>', { seiten: [{ q: 1, id: 's', klassen: 'page', auto: false, faden2: false, faden2Top: null, top: 0, unten: 1123, kinder: ks }] }).messung;
+  return { oben: Object.keys(f), seite: Object.keys(f.seiten[0]), kind: Object.keys(f.seiten[0].kinder[0]) };
+})();
 var H35G = { oben: ['seiten', 'ids', 'verteilt'], seite: ['q', 'id', 'klassen', 'auto', 'faden2', 'platz', 'ueberlauf', 'nr', 'kinder'], kind: ['q', 'tag', 'klassen', 'h', 'felder'] };   // Kopf von 35g Z. 5-10
 // a) Tabelle gegen die Quellen prüfen, soweit sie lesbar sind
 var kopf35g = fs.readFileSync(path.join(P, 'src', 'js', '35g-ho-umbruch.js'), 'utf8').split('\n').slice(0, 12).join('\n');
@@ -359,11 +400,10 @@ var fehltInGeliefert = unterschied(H35G.seite.concat(H35G.kind), H35D.seite.conc
 var nurGemessen = unterschied(H35C.seite.concat(H35C.kind), H35G.seite.concat(H35G.kind));
 console.log('  35g erwartet, Rahmen (35d fuer35g) liefert nicht: ' + fehltInGeliefert.join(', '));
 console.log('  35c misst, 35g liest nicht: ' + nurGemessen.join(', '));
-befund('Messform 35c -> 35g, Namen: 35c liefert faden2Top/top/unten (Seite) und top/unten/sichtbar (Kind); 35g erwartet «platz». Die Umrechnung steht im Rahmen 35d fuer35g (Z. 398): platz = faden2Top - (top des ersten Fluss-Blocks, sonst top der Seite). Gelesen (craft-ho-stand1 ' + SHA35C.slice(0, 7) + ').');
+befund('Messform 35c -> 35g, Namen: 35c liefert faden2Top/top/unten (Seite) und top/unten/sichtbar (Kind); 35g erwartet «platz». Die Umrechnung steht im Rahmen (35d fuer35g, echter Code): platz = faden2Top - Oberkante des ersten Fluss-Blocks, ohne Fluss Unterkante des letzten Kopf-Blocks (413f21a). Gemessen am echten fuer35g.');
 befund('Messform, fehlendes Feld: «nr» (gedruckte Seitenzahl, 35g Z. 7 und Z. 176 `s.nr || i + 1`) wird weder von 35c gemessen noch von 35d gesetzt. 35g nimmt Index + 1 an; Seiten ohne Zahl (Titel, Verzeichnis ohne Nummer) verschieben dann die Nummernkarte. Gelesen.');
 befund('Messform, Typ: 35c liefert klassen als String (class-Attribut), 35g-Kopf und test-ho-umbruch.js nutzen Arrays. 35g verarbeitet beides (kl() Z. 20); unten geprüft: gleiches Ergebnis. Gelesen, gemessen.');
 befund('Messform, Einheiten: 35c h = getBoundingClientRect().height + margin-bottom (CSS-px), top/unten mit Scroll-Offset; 35g erwartet px inkl. margin-bottom. Einheiten und Bezug stimmen. Gelesen (35c Z. 273-275).');
-befund('Rahmen 35d Z. 391-405: Wenn eine Seite keinen Fluss-Block hat (nur Kopf/fest), nimmt fuer35g «top der Seite» als Bezug. platz enthält dann die Kopf-Höhe zusätzlich; 35g rechnet mit platz OHNE Kopf (Kopf = Raum bis erster Fluss-Block). Folge siehe unten (Probe «leere Seite»). Gelesen, gemessen im Modell.');
 
 // c) Szenarien (aus test-ho-umbruch.js übernommen, kleiner)
 function b(tag, kl, h, m, extra) { return '<' + tag + (kl ? ' class="' + kl + '"' : '') + ' data-h="' + h + '"' + (extra || '') + '>' + (m || '') + '</' + tag + '>'; }
@@ -411,7 +451,7 @@ gleich('35c-Zusatzfelder (faden2Top, top, unten, sichtbar, schriftFehlt, art) ä
 // f) Probe 3: klassen als String (35c-Form) = klassen als Array
 function alsString(m) { var c = kopie(m); c.seiten.forEach(function (s) { s.klassen = s.klassen.join(' '); s.kinder.forEach(function (k) { k.klassen = k.klassen.join(' '); }); }); return c; }
 Object.keys(SZ).forEach(function (k) { gleich('klassen als String = Array («' + k + '»)', planNur(alsString(SZ[k].m)), planNur(SZ[k].m)); });
-// g) Probe 4: Rahmen-Weg. Geometrie in der Form von 35c, Umrechnung wie fuer35g (Kopie aus 35d Z. 391-405), Plan gleich dem Plan der Direktmessung?
+// g) Probe 4: Rahmen-Weg. Geometrie in der Form von 35c, Umrechnung durch das echte fuer35g (35d), Plan gleich dem Plan der Direktmessung?
 function von35c(m) {
   return { art: 'messung', schriftFehlt: [], seiten: m.seiten.map(function (s, k) {
     var top = k * 2000, y = top;
@@ -419,20 +459,11 @@ function von35c(m) {
     return { q: s.q, id: s.id || '', klassen: s.klassen.join(' '), auto: s.auto, faden2: s.faden2, faden2Top: s.faden2 ? top + m.raeume[k] : null, top: top, unten: top + 1100, kinder: kinder };
   }) };
 }
-function fuer35g(m, ids, verteilt) {   // Kopie von 35d-ho-ansicht.js Z. 391-405 (craft-ho-stand1 79ea88e)
-  var seiten = m.seiten.map(function (s) {
-    var rollen = U.rollen(s.kinder), erste = null;
-    s.kinder.forEach(function (k, i) { if (!erste && rollen[i] === 'fluss') erste = k; });
-    var o = { q: s.q, id: s.id, klassen: s.klassen, auto: s.auto, faden2: s.faden2, platz: s.faden2 ? s.faden2Top - (erste ? erste.top : s.top) : 0,
-      kinder: s.kinder.map(function (k) { return { q: k.q, tag: k.tag, klassen: k.klassen, h: k.h, felder: k.felder }; }) };
-    if (!s.faden2) { var unten = s.unten; s.kinder.forEach(function (k) { if (k.sichtbar && k.unten > unten) unten = k.unten; }); if (unten - s.unten > 0.5) o.ueberlauf = unten - s.unten; }
-    return o;
-  });
-  return { seiten: seiten, ids: ids, verteilt: !!verteilt };
-}
+function fuer35g(src, m, verteilt) { return echtFuer35g(src, m, verteilt).messung; }   // echtes O.fuer35g (Kopie von 35d entfernt)
 function planJ(m) { try { return JSON.stringify(U.plane(kopie(m))); } catch (e) { return 'AUSNAHME ' + e.message; } }
 ['wandern', 'neueSeite', 'zurueck', 'felder', 'nummern', 'ids'].forEach(function (k) {
-  var s = SZ[k], r = von35c(s.m), f = fuer35g(r, s.m.ids, s.m.verteilt);
+  var s = SZ[k], r = von35c(s.m), f = fuer35g(s.src, r, s.m.verteilt);
+  if (s.extraIds) f.ids = f.ids.concat(s.extraIds);
   if (s.m.seiten[0].nr) f.seiten.forEach(function (x, i) { x.nr = s.m.seiten[i].nr; });
   gleich('Rahmen-Weg 35c -> fuer35g -> plane = Direktmessung («' + k + '»)', planJ(f), planJ(s.m));
 });
@@ -441,10 +472,11 @@ if (roh !== planJ(SZ.wandern.m)) befund('Misst man in der Form von 35c und gibt 
 pruefe('35c-Form ohne Umrechnung stürzt 35g.plane nicht ab', roh.indexOf('AUSNAHME') !== 0);
 // h) Probe 5: Seite ohne Fluss-Block (Davids leere Seite) vor einer Werkzeug-Seite
 var LEER_SRC = datei([seite('k1', 110, [TH, band(), p(30, 'A1'), F2]), seite('k1b', 110, [TH, band(), F2]), seite('k1c', 110, [TH, band(), p(105, 'C1'), F2], ' data-lw-auto="1"')]);
-var mL = miss(LEER_SRC), fL = fuer35g(von35c(mL), mL.ids, false);
+var mL = miss(LEER_SRC), fL = fuer35g(LEER_SRC, von35c(mL), false);
 var planDirekt = U.plane(kopie(mL)), planRahmen = U.plane(kopie(fL));
 console.log('  leere Seite k1b: platz direkt ' + mL.seiten[1].platz + ', über fuer35g ' + fL.seiten[1].platz + '; Plan direkt: ' + arten(planDirekt).join(',') + ' | über Rahmen: ' + arten(planRahmen).join(','));
-if (JSON.stringify(planDirekt) !== JSON.stringify(planRahmen)) befund('Rahmen 35d fuer35g (Z. 398) vs 35g: Seite ohne Fluss-Block (k1b: Thumbs, Band, faden2) bekommt platz ' + fL.seiten[1].platz + ' statt ' + mL.seiten[1].platz + ' (Kopf-Höhe 10 zu viel). Dann zieht 35g einen 105 px hohen Block aus der Werkzeug-Seite k1c dorthin zurück (Plan direkt: ' + arten(planDirekt).join(',') + '; über Rahmen: ' + arten(planRahmen).join(',') + '), obwohl er 5 px zu hoch ist. Kleinstes Beispiel: k1 (A1), k1b (leer, raum 110), k1c auto (ein Block h 105), alle Kopf = band h 10. Gemessen im Modell, nicht im Browser.');
+gleich('leere Seite k1b (Davids Seite ohne Fluss): platz über das echte fuer35g = Direktmessung', fL.seiten[1].platz, mL.seiten[1].platz);
+gleich('leere Seite k1b: Plan über das echte fuer35g = Plan der Direktmessung', planRahmen, planDirekt);
 // i) Probe 6: wende mit q = 0 (Rahmen 35d verwirft das vorher: «ohneQ») und Seiten ohne Id
 var sq = U.plane(kopie(SZ.wandern.m)), sq0 = kopie(sq); sq0.forEach(function (x) { if (x.art === 'verschiebe') x.kinder = x.kinder.map(function () { return 0; }); });
 var ausn = null; try { U.wende(Q.analysiere(SZ.wandern.src), sq0); } catch (e) { ausn = e; }
@@ -537,12 +569,13 @@ function zufallsDatei(name, orig, saat, nAend, stat) {
         regionen = null;    // oben schon geprüft (Seiten), Nummern über die Ziffern
         umbrueche++;
         var weg1 = verloren(blockMenge(cur), blockMenge(neu));
-        weg1.forEach(function (x) { if (x.kopf) { zaehle1('inhaltsverlust-kopfklasse'); stat.beispielVerlust = stat.beispielVerlust || x.text.slice(0, 100); } else { fehl('Umbruch verliert Inhalt: ' + x.text.slice(0, 100)); if (process.env.VB_DBG) console.log('VOR:\n' + cur + '\nNACH:\n' + neu + '\nSCHRITTE ' + JSON.stringify(stp)); } });
+        var nachM = blockMenge(neu);
+        weg1.forEach(function (x) { if (x.kopf && nachM[x.text]) zaehle1('kopf-kopie-entfernt'); else if (x.kopf) { fehl('Umbruch verliert Block mit Kopf-Klasse (Text kommt nirgends mehr vor): ' + x.text.slice(0, 100)); } else { fehl('Umbruch verliert Inhalt: ' + x.text.slice(0, 100)); if (process.env.VB_DBG) console.log('VOR:\n' + cur + '\nNACH:\n' + neu + '\nSCHRITTE ' + JSON.stringify(stp)); } });
         var plan2 = struktur(U.plane(miss(neu, par)));
         if (plan2.length) {
-          zaehle1('wiederholung-nicht-leer');
-          var neu2 = U.wende(Q.analysiere(neu), plan2);
-          if (typeof neu2 === 'string') verloren(blockMenge(neu), blockMenge(neu2)).forEach(function (x) { if (x.kopf) { zaehle1('inhaltsverlust-kopfklasse'); stat.beispielVerlust = stat.beispielVerlust || x.text.slice(0, 100); } else fehl('Zweiter Umbruch verliert Inhalt: ' + x.text.slice(0, 100)); });
+          zaehle1('wiederholung-nicht-leer'); fehl('Wiederholung nach dem Umbruch plant wieder ' + arten(plan2).join(','));
+          var neu2 = U.wende(Q.analysiere(neu), plan2), nachM2 = typeof neu2 === 'string' ? blockMenge(neu2) : {};
+          if (typeof neu2 === 'string') verloren(blockMenge(neu), blockMenge(neu2)).forEach(function (x) { if (x.kopf && nachM2[x.text]) zaehle1('kopf-kopie-entfernt'); else if (x.kopf) fehl('Zweiter Umbruch verliert Block mit Kopf-Klasse: ' + x.text.slice(0, 100)); else fehl('Zweiter Umbruch verliert Inhalt: ' + x.text.slice(0, 100)); });
         }
         zaehle1('umbruch:' + stp.map(function (x) { return x.art; }).join('+'));
       }
@@ -580,8 +613,6 @@ dateien4.forEach(function (d) {
 });
 console.log('  Dateien ' + dateien4.length + ', Änderungen angewendet ' + gesamt4.aenderungen + '; abgelehnt/übersprungen: ' + JSON.stringify(Object.keys(gesamt4.stat).filter(function (k) { return /:|-/.test(k) && k.indexOf('umbruch:') !== 0; }).reduce(function (o, k) { o[k] = gesamt4.stat[k]; return o; }, {})));
 console.log('  Umbruch-Arten: ' + JSON.stringify(Object.keys(gesamt4.stat).filter(function (k) { return k.indexOf('umbruch:') === 0; }).reduce(function (o, k) { o[k.slice(8)] = gesamt4.stat[k]; return o; }, {})));
-if (gesamt4.stat['inhaltsverlust-kopfklasse']) befund('35g Umbruch, INHALTSVERLUST: ' + gesamt4.stat['inhaltsverlust-kopfklasse'] + 'x ging Inhalt verloren (Zufallslauf, Modellmessung): ein Block mit Kopf-Klasse (lzbar, opener, kopf, ww-top, band, h1), der mitten auf einer Seite steht (Fluss), wandert an den Anfang einer neuen Werkzeug-Seite, wird dort durch seine Stelle zum Kopf (35g rollen: Kopf = Folge ganz oben); im nächsten Durchlauf zählt die Seite als leer (gruppen leer, auto) und entferneSeite löscht sie samt Block. Beispiel-Block: ' + JSON.stringify(gesamt4.stat.beispielVerlust) + '. Kleinstes Beispiel (gemessen): section k1 [thumbs, band, p (h 50), div.lzbar (h 40), faden2], raum 90 -> 1. Durchlauf: neueSeite k1b mit band + lzbar; 2. Durchlauf: entferneSeite k1b, lzbar weg. Zählt hier nicht als Fehler.');
-if (gesamt4.stat['wiederholung-nicht-leer']) befund('Umbruch-Wiederholung: nach ' + gesamt4.stat['wiederholung-nicht-leer'] + ' Umbrüchen (Zufallsmessung, Modell) plant 35g bei erneuter Messung des Ergebnisses wieder Schritte (Wiederholungsprobe nicht leer). Ursache gelesen: Rollen hängen von der Stelle ab (siehe Inhaltsverlust), verschobene Kopf-Klassen-Blöcke ändern ihre Rolle. Gemessen im Modell.');
 ende4();
 
 /* ================= Teil 5: Schwere Dateien ================= */
