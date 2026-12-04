@@ -1071,6 +1071,97 @@
     if (n.tagName !== vorbild.tagName) { var r = Q().benenneUm(Q().analysiere(src), lq, vorbild.tagName); if (istFehler(r)) return r; src = r; }
     return src;
   };
+  /* ---------- Block 4 (nacht-band): Rahmen gestalten, Gestaltung kopieren/einfügen/entfernen, Objektformate, Umfluss Kontur, Ebene ausblenden, Formatvorlage neu definieren ---------- */
+  R.GESTALTUNG = ['background-color', 'border', 'border-radius', 'opacity', 'padding', 'box-shadow'];
+  R.gestaltungWert = function (name, v) {   // Eingabe -> CSS-Wert; '' = weg (null); ungültig = undefined
+    v = String(v == null ? '' : v).trim(); if (v === '') return null;
+    if (/[;{}<>"\\]/.test(v) || v.length > 120) return undefined;
+    if (name === 'opacity') { var z = parseFloat(v.replace(',', '.').replace('%', '')); return isFinite(z) && z >= 0 && z <= 100 ? String(Math.round(z) / 100) : undefined; }
+    if (name === 'border-radius' || name === 'padding') { var l = v.replace(/,/g, '.').split(/\s+/).map(R.laenge); return l.length <= 4 && l.every(function (x) { return typeof x === 'string'; }) ? l.join(' ') : undefined; }
+    if (name === 'box-shadow' && /^(ja|an|1)$/i.test(v)) return '0 1mm 3mm rgba(0,0,0,.25)';
+    if (name === 'border' && /^(keine?|nein|0)$/i.test(v)) return 'none';
+    return v;
+  };
+  R.gestaltungLies = function (a, q) { var d = stilDekl(attr(knoten(a, q), 'style')), o = {}; R.GESTALTUNG.forEach(function (n) { if (d[n] != null) o[n] = d[n]; }); return o; };
+  R.gestalten = function (a, qs, w) {   // w = {name: Eingabe}; nur genannte Eigenschaften ändern sich
+    var o = {}, falsch = false;
+    Object.keys(w).forEach(function (n) { if (R.GESTALTUNG.indexOf(n) < 0) return; var v = R.gestaltungWert(n, w[n]); if (v === undefined) falsch = n; else o[n] = v; });
+    if (falsch) return fehl('wert');
+    return R.stile(a, qs, o);
+  };
+  R.gestaltungEinsetzen = function (a, qs, g) {   // genau die kopierte Gestaltung: fehlende Eigenschaften des Vorbilds fallen am Ziel weg
+    var o = {}; R.GESTALTUNG.forEach(function (n) { o[n] = g[n] != null ? g[n] : null; }); return R.stile(a, qs, o);
+  };
+  R.gestaltungWeg = function (a, qs) { var o = {}; R.GESTALTUNG.forEach(function (n) { o[n] = null; }); return R.stile(a, qs, o); };
+  /* Objektformate: data-lw-objektformat="Name" + eine Regel je Format im Stilblock «objektformate».
+     Selektor mit zwei :not(#…) wiegt mehr als die Regeln der Datei, aber weniger als das style-Attribut (= Abweichung). */
+  function ofSel(name) { return '[data-lw-objektformat="' + name + '"]:not(#lw-0):not(#lw-1)'; }
+  R.objektformate = function (a) {   // [{name, werte:{}}] in der Reihenfolge des Blocks
+    var c = R.stilBlockLies(a, 'objektformate') || '', l = [], re = /\[data-lw-objektformat="([^"]+)"\]:not\(#lw-0\):not\(#lw-1\)\{([^}]*)\}/g, m;
+    while ((m = re.exec(c))) l.push({ name: m[1], werte: stilDekl(m[2]) });
+    return l;
+  };
+  function ofSchreib(a, l) { return R.stilBlockMit(a, 'objektformate', l.length ? l.map(function (f) { return ofSel(f.name) + '{' + R.GESTALTUNG.filter(function (n) { return f.werte[n] != null; }).map(function (n) { return n + ':' + f.werte[n]; }).join(';') + '}'; }).join('') : null); }
+  function ofName(name) { name = String(name || '').trim(); return name && name.length <= 40 && !/["<>&\\{};]/.test(name) ? name : null; }
+  R.objektformatNeu = function (a, q, name) {   // Format aus der Gestaltung des Elements; das Element bekommt das Format, die Werte wandern aus dem style-Attribut in die Regel
+    name = ofName(name); if (!name) return fehl('name');
+    var l = R.objektformate(a); if (l.some(function (f) { return f.name === name; })) return fehl('schon');
+    var g = R.gestaltungLies(a, q); l.push({ name: name, werte: g });
+    var src = R.stile(a, [q], (function () { var o = {}; Object.keys(g).forEach(function (n) { o[n] = null; }); return o; })());
+    src = R.attrs(Q().analysiere(src), [q], 'data-lw-objektformat', name);
+    var b = Q().analysiere(src); return ofSchreib(b, l);
+  };
+  R.objektformatAnwenden = function (a, qs, name) {   // Abweichungen (style) bleiben, wie in InDesign
+    if (!R.objektformate(a).some(function (f) { return f.name === name; })) return fehl('leer');
+    return R.attrs(a, qs, 'data-lw-objektformat', name);
+  };
+  R.objektformatLoesen = function (a, qs) {   // Verbindung lösen, Aussehen bleibt: Werte des Formats ins style-Attribut (vorhandene Abweichungen gehen vor)
+    var l = R.objektformate(a), src = a.src;
+    absteigend(a, qs).forEach(function (q) {
+      var f = l.filter(function (x) { return x.name === attr(knoten(a, q), 'data-lw-objektformat'); })[0]; if (!f) return;
+      var d = stilDekl(attr(knoten(a, q), 'style')), o = {};
+      Object.keys(f.werte).forEach(function (k) { if (d[k] == null) o[k] = f.werte[k]; });
+      src = R.stile(Q().analysiere(src), [q], o); src = R.attrs(Q().analysiere(src), [q], 'data-lw-objektformat', null);
+    });
+    return src;
+  };
+  R.objektformatBearbeiten = function (a, name, w) {   // w wie bei R.gestalten; leer = Eigenschaft aus dem Format nehmen
+    var l = R.objektformate(a), f = l.filter(function (x) { return x.name === name; })[0]; if (!f) return fehl('leer');
+    var falsch = false;
+    Object.keys(w).forEach(function (n) { if (R.GESTALTUNG.indexOf(n) < 0) return; var v = R.gestaltungWert(n, w[n]); if (v === undefined) falsch = true; else if (v === null) delete f.werte[n]; else f.werte[n] = v; });
+    return falsch ? fehl('wert') : ofSchreib(a, l);
+  };
+  /* Umfluss passend: Bild folgt seinem Umriss (shape-outside mit dem Bild selbst; braucht durchsichtige Stellen im Bild), sonst dem Rand mit Ecken */
+  R.umflussKontur = function (a, q) {
+    var n = knoten(a, q); if (!n) return fehl('wahl');
+    var fl = R.stilWert(a, q, 'float'), o = { 'float': fl === 'right' ? 'right' : 'left', 'shape-margin': R.stilWert(a, q, 'shape-margin') || '6pt' };
+    if (n.tagName === 'img') { var s = attr(n, 'src') || ''; if (!s || /["()\\\s]/.test(s) && !/^data:/.test(s)) return fehl('art'); o['shape-outside'] = 'url("' + s.replace(/"/g, '%22') + '")'; }
+    else o['shape-outside'] = 'border-box';
+    return R.stile(a, [q], o);
+  };
+  /* Ebene ausblenden: Platz bleibt (visibility), wie eine ausgeblendete Ebene; gilt auch im Druck */
+  R.STIL.ausgeblendet = '[data-lw-ausgeblendet]{visibility:hidden!important}';
+  /* Formatvorlage (Tag oder Klasse mit Regel) neu definieren / Zeilenabstand der Vorlage: über die Stilregeln der Datei (35j) */
+  R.vorlageVon = function (a, q) {   // {selektor, nr|0}
+    var n = knoten(a, q), C = LW.hoCss; if (!n || !C) return null;
+    var regeln = C.regeln(a).filter(function (r) { return !r.media && r.bearbeitbar; }), kl = String(attr(n, 'class') || '').split(/\s+/).filter(Boolean);
+    function finde(sel) { var t = regeln.filter(function (r) { return String(r.selektor).trim() === sel; }); return t.length ? t[t.length - 1].nr : 0; }
+    for (var i = 0; i < kl.length; i++) { var s1 = '.' + kl[i], s2 = n.tagName + '.' + kl[i], nr = finde(s1) || finde(s2); if (nr) return { selektor: finde(s1) ? s1 : s2, nr: nr }; }
+    return { selektor: n.tagName, nr: finde(n.tagName) };
+  };
+  R.vorlageSetze = function (a, q, werte) {   // werte {name: wert|null} in die Regel der Vorlage (fehlt sie, neue Regel)
+    var v = R.vorlageVon(a, q), C = LW.hoCss; if (!v) return fehl('art');
+    var src = a.src, b = a, nr = v.nr;
+    if (!nr) { src = C.neueRegel(a, v.selektor); if (istFehler(src)) return src; b = Q().analysiere(src); nr = R.vorlageVon(b, q + (b.el.length - a.el.length)).nr; if (!nr) return fehl('art'); }
+    var namen = Object.keys(werte);
+    for (var i = 0; i < namen.length; i++) { var r = C.setze(b, nr, namen[i], werte[namen[i]]); if (istFehler(r)) return r; src = r; b = Q().analysiere(src); }
+    return src;
+  };
+  R.vorlageNeuDefinieren = function (a, q) {   // direkte Formatierung (style) wird zur Vorlage; das style-Attribut fällt weg
+    var d = stilDekl(attr(knoten(a, q), 'style')); if (!Object.keys(d).length) return fehl('direkt');
+    var src = R.vorlageSetze(a, q, d); if (istFehler(src)) return src;
+    var b = Q().analysiere(src); return R.attrs(b, [q + (b.el.length - a.el.length)], 'style', null);
+  };
 })();
 
 /* =====================================================================================
@@ -2042,10 +2133,10 @@
   TEXTE.name = 'Bitte einen Namen ohne " < > & angeben.';
   TEXTE.fn = 'Diese Fussnote gibt es nicht mehr.';
   if (!TEXTE.aufbau) TEXTE.aufbau = 'Die Datei hat keinen head- und keinen body-Teil.';
-  /* Änderung nur im head (Stilblock, title): alles im body rückt um gleich viele Elemente; die Wahl wandert mit */
+  /* Änderung im head (Stilblock, title, Regel) oder nur an Attributen: alles im body rückt um gleich viele Elemente (auch 0, aber an andere Stellen); die Wahl wandert mit */
   function wahlVerschoben(a, neu) {
     var w = O().wahl(); if (!w || !w.q || typeof neu !== 'string') return undefined;
-    try { var b = Q().analysiere(neu), d = b.el.length - a.el.length; if (!d) return undefined; return { waehle: b.el[w.q + d - 1].sourceCodeLocation.startOffset }; } catch (e) { return undefined; }
+    try { var b = Q().analysiere(neu), d = b.el.length - a.el.length; return { waehle: b.el[w.q + d - 1].sourceCodeLocation.startOffset }; } catch (e) { return undefined; }
   }
   B.wahlVerschoben = wahlVerschoben;
   function kn(a, q) { return q >= 1 && q <= a.el.length ? a.el[q - 1] : null; }
@@ -2144,16 +2235,93 @@
     return true;
   });
 
+  /* ---------- Block 4 (nacht-band): Rahmen gestalten, Gestaltung kopieren/einfügen/entfernen, Objektformate, Umfluss Kontur, Ebene ausblenden, Formatvorlagen ---------- */
+  TEXTE.wert = 'Ein Wert ist ungültig (keine ; { } < > " erlaubt; Deckkraft 0 bis 100; Ecken und Innenabstand als Längen wie 2mm oder 4px).';
+  TEXTE.direkt = 'Der Absatz hat keine direkte Formatierung (style); es gibt nichts zu übernehmen.';
+  var GEST_FELDER = [['background-color', 'Füllung (z. B. #f3ece4; leer = wie in der Datei)'], ['border', 'Kontur (z. B. 1px solid #8a6a4a; «keine»)'], ['border-radius', 'Ecken (z. B. 3mm)'],
+    ['opacity', 'Deckkraft in % (leer = 100)'], ['padding', 'Innenabstand (z. B. 4mm oder 2mm 4mm)'], ['box-shadow', 'Schatten («ja» = leichter Schatten, oder CSS-Wert)']];
+  function gestFelder(werte) { return GEST_FELDER.map(function (x) { var v = werte[x[0]]; if (x[0] === 'opacity' && v != null) v = String(Math.round(parseFloat(v) * 100)); return { name: x[0], label: x[1], wert: v == null ? '' : v }; }); }
+  def('rahmen.gestalten', wahlGrund, function () {
+    var a = O().analyse(), q = O().wahl().q || B.mehr[0];
+    return B.formular('Rahmen gestalten', gestFelder(R.gestaltungLies(a, q)), 'Übernehmen').then(function (r) { return r ? mitObjekten('Rahmen gestalten', function (b, qs) { return R.gestalten(b, qs, r); }, { umbruch: true }) : false; });
+  });
+  alias('panel:rahmenstil', 'rahmen.gestalten');
+  B.gestaltung = null;
+  def('rahmen.stil-kopieren', wahlGrund, function () {
+    var a = O().analyse(), g = R.gestaltungLies(a, O().wahl().q || B.mehr[0]), n = Object.keys(g).length;
+    B.gestaltung = g;
+    toast(n ? 'Gestaltung kopiert (' + Object.keys(g).join(', ') + '). Jetzt das Ziel anklicken und «Gestaltung einfügen».' : 'Das Element hat keine eigene Gestaltung im style-Attribut (sein Aussehen kommt aus den Regeln der Datei). «Gestaltung einfügen» nimmt am Ziel die eigene Gestaltung weg.', 'hinweis');
+    return true;
+  }, { gedrueckt: function () { return !!B.gestaltung; } });
+  def('rahmen.stil-einfuegen', function () { var g = wahlGrund(); if (g !== true) return g; return B.gestaltung ? true : 'Zuerst «Gestaltung kopieren» an einem Element.'; }, function () {
+    var g = B.gestaltung; return mitObjekten('Gestaltung einfügen', function (a, qs) { return R.gestaltungEinsetzen(a, qs, g); }, { umbruch: true });
+  });
+  def('rahmen.stil-entfernen', wahlGrund, function () { return mitObjekten('Gestaltung entfernen', R.gestaltungWeg, { umbruch: true }); });
+  /* Objektformate */
+  function ofNamen() { return R.objektformate(O().analyse()).map(function (f) { return f.name; }); }
+  function ofGrund() { var g = wahlGrund(); if (g !== true) return g; return ofNamen().length ? true : 'Es gibt noch kein Objektformat. «Neues Format aus Auswahl» legt eines an.'; }
+  function ofVon() { var a = O().analyse(), w = O().wahl(); return w && w.q ? R.attr(a, w.q, 'data-lw-objektformat') : null; }
+  function mitOfStil(titel, fn) { return objekte().then(function (z) { if (z.fehler) return schreibe(titel, z); var neu = fn(z.a, z.qs); return schreibe(titel, neu, wahlVerschoben(z.a, neu)); }); }
+  def('objektformat.neu', wahlGrund, function () {
+    return ui.eingabe('Neues Objektformat', 'Name (die Gestaltung des Elements wird zum Format)', 'Format ' + (ofNamen().length + 1), 'Anlegen').then(function (v) {
+      if (!v) return false; var a = O().analyse(), neu = R.objektformatNeu(a, O().wahl().q || B.mehr[0], v); return schreibe('Neues Objektformat', neu, wahlVerschoben(a, neu));
+    });
+  });
+  function ofMenu(titel, fn) { var jetzt = ofVon(); menuBei(document.activeElement, ofNamen().map(function (n) { return { text: (n === jetzt ? '✓ ' : '') + n, aktion: function () { fn(n); } }; }), titel); return true; }
+  def('objektformat.anwenden', ofGrund, function (arg) {
+    var name = arg && (arg.name || arg);
+    if (typeof name === 'string') return mitObjekten('Objektformat anwenden', function (a, qs) { return R.objektformatAnwenden(a, qs, name); });
+    return ofMenu('Objektformat anwenden', function (n) { B.fuehre('objektformat.anwenden', n); });
+  });
+  alias('objektformat.schnell', 'objektformat.anwenden');
+  def('objektformat.loesen', function () { var g = wahlGrund(); if (g !== true) return g; return ofVon() ? true : 'Das gewählte Element hat kein Objektformat.'; }, function () { return mitObjekten('Objektformat lösen', R.objektformatLoesen); });
+  def('objektformat.abweichungenLoeschen', function () { var g = wahlGrund(); if (g !== true) return g; return ofVon() ? true : 'Das gewählte Element hat kein Objektformat.'; }, function () { return mitObjekten('Abweichungen löschen', R.gestaltungWeg); });
+  def('objektformat.bearbeiten', function () { return ofNamen().length ? true : 'Es gibt noch kein Objektformat. «Neues Format aus Auswahl» legt eines an.'; }, function (arg) {
+    var name = (arg && (arg.name || arg)) || ofVon();
+    if (typeof name !== 'string') return ofMenu('Objektformat bearbeiten', function (n) { B.fuehre('objektformat.bearbeiten', n); });
+    var f = R.objektformate(O().analyse()).filter(function (x) { return x.name === name; })[0]; if (!f) { toast(TEXTE.leer); return false; }
+    return B.formular('Objektformat «' + name + '» bearbeiten (gilt für alle Elemente mit diesem Format)', gestFelder(f.werte), 'Übernehmen').then(function (r) {
+      if (!r) return false; var a = O().analyse(), neu = R.objektformatBearbeiten(a, name, r); return schreibe('Objektformat bearbeiten', neu, wahlVerschoben(a, neu));
+    });
+  });
+  /* Umfluss passend; Ebene ein-/ausblenden */
+  def('umfluss.kontur', wahlGrund, function () { return mitObjekten('Umfluss: passend', function (a, qs) { return R.umflussKontur(a, qs[0]); }, { umbruch: true }); });
+  def('ebene.sichtbar', hatEbenen, function () {
+    return ebeneWaehlen('Ebene ein-/ausblenden', function (n) {
+      var a = O().analyse(), qs = R.inEbene(a, n), aus = qs.every(function (q) { return R.attr(a, q, 'data-lw-ausgeblendet') != null; });
+      var neu = R.attrsMitStil(a, qs, 'data-lw-ausgeblendet', aus ? null : '', 'ausgeblendet'), o = wahlVerschoben(a, neu) || {}; o.ansicht = 'struktur';
+      schreibe(aus ? 'Ebene einblenden' : 'Ebene ausblenden', neu, o);
+    });
+  });
+  /* Formatvorlage aus dem Absatz neu definieren; Zeilenabstand der Vorlage */
+  function absatzQ() { var w = O().wahl(); return w && w.q ? w.q : 0; }
+  function cssGrund() { if (!LW.hoCss) return 'Stilregeln (35j) fehlen.'; return absatzQ() ? true : TEXTE.wahl; }
+  def('vorlage.neu-definieren', cssGrund, function () {
+    var a = O().analyse(), q = absatzQ(), v = R.vorlageVon(a, q), neu = R.vorlageNeuDefinieren(a, q);
+    if (!R.istFehler(neu)) toast('Die Regel «' + v.selektor + '» hat jetzt die Formatierung dieses Elements; sie gilt für alle Elemente mit dieser Vorlage.', 'hinweis');
+    return schreibe('Formatvorlage neu definieren', neu, wahlVerschoben(a, neu));
+  });
+  def('text.zeilenabstand-vorlage', cssGrund, function (arg) {
+    var go = function (v) {
+      v = String(v || '').trim().replace(',', '.'); if (!/^(normal|\d+(\.\d+)?(px|pt|em|rem|%)?)$/.test(v)) { toast('Bitte eine Zahl (z. B. 1.4) oder eine Länge (z. B. 14pt) angeben.'); return false; }
+      var a = O().analyse(), neu = R.vorlageSetze(a, absatzQ(), { 'line-height': v }); return schreibe('Zeilenabstand der Formatvorlage', neu, wahlVerschoben(a, neu));
+    };
+    if (arg != null && typeof arg !== 'object') return go(arg);
+    var v0 = R.vorlageVon(O().analyse(), absatzQ());
+    return ui.eingabe('Zeilenabstand der Formatvorlage', 'Zeilenabstand für «' + (v0 ? v0.selektor : '?') + '» (z. B. 1.4 oder 14pt)', '1.4', 'Übernehmen').then(function (v) { return v ? go(v) : false; });
+  });
+
   /* ---------- Gründe für alles, was (noch) nicht gebaut ist ---------- */
   var NUR_WERKZEUG = 'Gilt nur für Dokumente im Werkzeug. Im Original-Modus gibt es dafür kein Gegenstück in der HTML.';
   var NUR_ANSICHT = 'Nur Ansicht im Werkzeug-Modell; die Vorschau des Originals zeigt die Datei, wie der Browser sie druckt.';
   var GRUND = {
+    'umfluss.ignorieren': 'Im Original nicht übertragbar: In CSS weicht Text schwebenden Elementen (float) immer aus; ein Absatz kann den Umfluss nicht übergehen. Ersatz: am schwebenden Element «Kein Umfluss» oder «Oben und unten».',
     'kopffuss.schliessen': 'Kopf- und Fusszeile haben im Original keinen eigenen Bearbeitungsmodus: «Kopf- und Fusszeile» ändert sie in einem Schritt, danach ist nichts offen.',
     'ansicht.absatzmarken': NUR_ANSICHT, 'lineal.zeigen': NUR_ANSICHT, 'navigation.zeigen': 'Gliederung: rechts die Spalte «Aufbau» zeigt die Elemente der Datei.', 'objekt.einrasten': NUR_ANSICHT,
     'hilfslinien.zeigen': NUR_ANSICHT, 'hilfslinien.sperren': NUR_ANSICHT, 'raster.zeigen': NUR_ANSICHT, 'raster.ausrichten': NUR_ANSICHT, 'grundlinie.zeigen': NUR_ANSICHT, 'sprache.wellen': NUR_ANSICHT,
     'ansicht.lernende': 'Die Lernenden-Ansicht gilt für Werkzeug-Dokumente; im Original den Knopf «Vorschau» oben nutzen.', 'seiten.sortieren': 'Seiten verschieben: Seite anklicken, dann «Nach oben/unten» im Reiter Element.',
     'projekt.speichern': NUR_WERKZEUG, 'projekt.laden': NUR_WERKZEUG, 'import.html': 'Ein HTML-Original ist schon offen.', 'fassungen.zeigen': NUR_WERKZEUG,
-    'objektformat.neu': 'Objektformate: noch nicht gebaut (Aufwand mittel: Klasse + 35j-Regel aus dem gewählten Element).', 'objektformat.schnell': 'Objektformate: noch nicht gebaut.',
+   
     'fluss.umschalten': 'Textfluss zwischen Rahmen: das Original hat keine verketteten Rahmen (CSS kennt das nicht).', 'fluss.verbinden': 'Textfluss zwischen Rahmen: das Original hat keine verketteten Rahmen (CSS kennt das nicht).',
     'auswahlbereich.zeigen': 'Auswahlbereich: rechts die Spalte «Aufbau» listet alle Elemente; Shift-Klick wählt mehrere.',
     'formel.einfuegen': 'Formel: noch nicht gebaut (Aufwand mittel: MathML-Dialog).', 'schaubild.einfuegen': 'Schaubild: noch nicht gebaut (Aufwand gross).', 'schaubild.dossier': 'Schaubild: noch nicht gebaut (Aufwand gross).',

@@ -271,5 +271,31 @@ module.exports = function (T) {
   gleich('C19 Name doppelt', R.listeDefinieren(Q.analysiere(s), ol1, 'Punkte'), { fehler: 'schon' });
   var s5 = R.listeAnwenden(Q.analysiere(s), ol1, 'Punkte'); diff('C19 Liste anwenden', s, s5); enthaelt('C19 Liste anwenden: wie das Vorbild', s5, '<ul data-lw-liste="Punkte" class="pk"><li>a</li></ul>');
   gleich('C19 Liste anwenden: unbekannter Name', R.listeAnwenden(pg, ol1, 'Nichts'), { fehler: 'leer' });
+
+  /* C20 Block 4: Rahmen gestalten, Gestaltung kopieren/einfügen/entfernen, Objektformate, Umfluss passend, Formatvorlage neu definieren */
+  if (!ctx.LW.hoCss) vm.runInContext(fs.readFileSync(path.join(T.P, 'src', 'js', '35j-ho-css.js'), 'utf8'), ctx, { filename: '35j-ho-css.js' });
+  var RG = '<!DOCTYPE html><html><head><title>R</title><style>\n.kasten { color: #333; }\np { margin: 0; }\n</style></head><body>\n<div class="kasten" style="background-color:#eee;border-radius:2mm;color:red">A</div>\n<div class="kasten">B</div>\n<img src="data:image/png;base64,iVBORw0KGgo=" alt="x">\n<p style="font-size:14pt;line-height:1.5">Absatz</p>\n</body></html>';
+  var rg = Q.analysiere(RG), d0 = qVon(rg, 'div', 0), d1 = qVon(rg, 'div', 1), im = qVon(rg, 'img', 0), p0 = qVon(rg, 'p', 0);
+  s = R.gestalten(rg, [d1], { 'background-color': '#f3ece4', border: '1px solid #8a6a4a', 'border-radius': '3', opacity: '80', padding: '', 'box-shadow': 'ja' }); diff('C20 Rahmen gestalten', RG, s, { alt: '', neu: ' style="background-color:#f3ece4;border:1px solid #8a6a4a;border-radius:3px;opacity:0.8;box-shadow:0 1mm 3mm rgba(0,0,0,.25)"' });
+  gleich('C20 Rahmen gestalten: ungültig', R.gestalten(rg, [d1], { border: 'x;y' }), { fehler: 'wert' });
+  gleich('C20 Gestaltung lesen (nur Gestaltung, nicht color)', R.gestaltungLies(rg, d0), { 'background-color': '#eee', 'border-radius': '2mm' });
+  s = R.gestaltungEinsetzen(rg, [d1], R.gestaltungLies(rg, d0)); diff('C20 Gestaltung einfügen', RG, s, { alt: '', neu: ' style="background-color:#eee;border-radius:2mm"' });
+  s = R.gestaltungWeg(rg, [d0]); diff('C20 Gestaltung entfernen (color bleibt)', RG, s, { alt: 'background-color:#eee;border-radius:2mm;', neu: '' });
+  s = R.objektformatNeu(rg, d0, 'Hinweis'); diff('C20 Objektformat neu', RG, s); enthaelt('C20 Objektformat: Element', s, '<div class="kasten" style="color:red" data-lw-objektformat="Hinweis">A</div>');
+  enthaelt('C20 Objektformat: Regel', s, '<style data-lw-stil="objektformate">[data-lw-objektformat="Hinweis"]:not(#lw-0):not(#lw-1){background-color:#eee;border-radius:2mm}</style>');
+  gleich('C20 Objektformate lesen', R.objektformate(Q.analysiere(s)).map(function (f) { return f.name; }), ['Hinweis']);
+  var of = Q.analysiere(s), s2 = R.objektformatAnwenden(of, [qVon(of, 'div', 1)], 'Hinweis'); diff('C20 Objektformat anwenden', s, s2, { alt: '', neu: ' data-lw-objektformat="Hinweis"' });
+  gleich('C20 Objektformat anwenden: unbekannt', R.objektformatAnwenden(of, [qVon(of, 'div', 1)], 'X'), { fehler: 'leer' });
+  var s3 = R.objektformatBearbeiten(Q.analysiere(s2), 'Hinweis', { 'background-color': '#dde', 'border-radius': '' }); diff('C20 Objektformat bearbeiten', s2, s3, { alt: 'eee;border-radius:2mm', neu: 'dde' });
+  var o3 = Q.analysiere(s3), s4 = R.objektformatLoesen(o3, [qVon(o3, 'div', 0)]); diff('C20 Objektformat lösen', s3, s4); enthaelt('C20 lösen: Werte ins style', s4, '<div class="kasten" style="color:red;background-color:#dde">A</div>');
+  gleich('C20 Name doppelt', R.objektformatNeu(Q.analysiere(s), qVon(Q.analysiere(s), 'div', 1), 'Hinweis'), { fehler: 'schon' });
+  s = R.umflussKontur(rg, im); diff('C20 Umfluss passend (Bild)', RG, s); enthaelt('C20 Umfluss passend: Umriss', s, 'style="float:left;shape-margin:6pt;shape-outside:url(&quot;data:image/png;base64,iVBORw0KGgo=&quot;)"');
+  s = R.umflussKontur(rg, d1); enthaelt('C20 Umfluss passend (Kasten)', s, 'style="float:left;shape-margin:6pt;shape-outside:border-box"');
+  gleich('C20 Vorlage von Kasten / Absatz', [R.vorlageVon(rg, d0), R.vorlageVon(rg, p0)], [{ selektor: '.kasten', nr: 1 }, { selektor: 'p', nr: 2 }]);
+  s = R.vorlageNeuDefinieren(rg, p0); diff('C20 Formatvorlage neu definieren', RG, s); enthaelt('C20 neu definieren: Regel', s, 'p { margin: 0; font-size: 14pt; line-height: 1.5; }'); enthaelt('C20 neu definieren: style weg', s, '<p>Absatz</p>');
+  gleich('C20 neu definieren ohne direkte Formatierung', R.vorlageNeuDefinieren(rg, d1), { fehler: 'direkt' });
+  s = R.vorlageSetze(rg, d1, { 'line-height': '1.3' }); diff('C20 Zeilenabstand der Vorlage', RG, s); enthaelt('C20 Zeilenabstand: Regel', s, '.kasten { color: #333; line-height: 1.3; }');
+  var RH = '<!DOCTYPE html><html><head><title>R</title></head><body><h2 style="color:blue">X</h2></body></html>', rh = Q.analysiere(RH);
+  s = R.vorlageNeuDefinieren(rh, qVon(rh, 'h2', 0)); diff('C20 neu definieren ohne Regel: neue Regel', RH, s); enthaelt('C20 neue Regel h2', s, 'h2'); enthaelt('C20 neue Regel: Wert', s, 'color: blue'); enthaelt('C20 h2 ohne style', s, '<h2>X</h2>');
   T.fehler = (T.fehler || 0) + fehler0; T.ok = (T.ok || 0) + ok0;
 };
