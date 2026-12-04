@@ -344,13 +344,14 @@
   function zeileAn(a, pos) { return a.src.slice(0, pos).split('\n').length; }
   function zeilenText(zl) { var z = []; zl.forEach(function (x) { if (x && z.indexOf(x) < 0) z.push(x); }); z.sort(function (p, q) { return p - q; }); return z.length ? ' (' + (z.length === 1 ? 'Zeile ' : 'Zeilen ') + z.slice(0, 8).join(', ') + (z.length > 8 ? ' …' : '') + ')' : ''; }
   function auszugVon(w, off) { var s0 = Math.max(0, off - 20), t = w.slice(s0, off + 40).replace(/\s+/g, ' '); return (s0 > 0 ? '…' : '') + t + (off + 40 < w.length ? '…' : ''); }
-  function stellenAus(a, hits, T) {
+  function stellenAus(a, hits, T, vermutet) {
     return hits.map(function (h) {
       var segs = h.segs || [{ s: 0, e: T.length, lit: h.lit.i, off: h.off, wert: h.lit.wert }];
-      return { segs: segs, zeile: zeileAn(a, h.lit.s), auszug: auszugVon(h.lit.wert, h.off || 0), daten: !!h.lit.json };
+      return { segs: segs, zeile: zeileAn(a, h.lit.s), auszug: auszugVon(h.lit.wert, h.off || 0), daten: !!h.lit.json, vermutet: !!(vermutet && vermutet.length < hits.length && vermutet.indexOf(h) >= 0) };
     });
   }
   function mehrfachX(a, stellen, wo, anzahl) {
+    stellen = stellen.map(function (x, i) { x.i0 = i; return x; }).sort(function (p, q) { return (q.vermutet ? 1 : 0) - (p.vermutet ? 1 : 0) || p.i0 - q.i0; });   // die vermutete Stelle zuerst
     var zl = stellen.map(function (x) { return x.zeile; });
     return { art: 'x', grund: 'mehrfach', anzahl: anzahl || stellen.length, stellen: stellen, satz: 'Dieser Text steht ' + mal(anzahl || stellen.length) + ' ' + wo + zeilenText(zl) + '. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts, ohne dass du wählst.' };
   }
@@ -565,12 +566,10 @@
     if (!/^\d{1,3}:[0-5]\d$/.test(T)) return null;
     var cand = E.daten(a).filter(function (e) { return e.art === 'zahl' && e.lit && FMT.minss.zeigen(e.wert) === T && minutenBeleg(a, e.key); });
     if (!cand.length) return null;
-    if (cand.length > 1 && hinweis && Array.isArray(hinweis.umfeld) && hinweis.umfeld.length) {
-      var w = abstimmung(a, cand.map(function (e) { return { lit: e.lit }; }), hinweis.umfeld, T);
-      if (w) cand = [w.lit.d];
-    }
     if (cand.length > 1) {
       var zst = cand.map(function (e) { return { segs: [{ s: 0, e: T.length, lit: e.lit.i, off: 0, wert: e.wert, daten: true, fmt: 'minss' }], zeile: zeileAn(a, e.lit.s), auszug: e.pfad || e.key, daten: true, dialog: true }; });
+      var vw = hinweis && Array.isArray(hinweis.umfeld) && hinweis.umfeld.length ? abstimmung(a, cand.map(function (e) { return { lit: e.lit }; }), hinweis.umfeld, T) : null;
+      if (vw) zst.forEach(function (x) { if (x.segs[0].lit === vw.lit.i) x.vermutet = true; });
       return { art: 'x', grund: 'mehrfach', anzahl: cand.length, stellen: zst, satz: 'Diese Zeit kommt aus ' + cand.length + ' Einträgen «' + cand[0].key + '» in den Daten der Datei' + zeilenText(zst.map(function (x) { return x.zeile; })) + '. Das Werkzeug kann nicht sagen, welcher gemeint ist, und ändert nichts, ohne dass du wählst.' };
     }
     var e = cand[0];
@@ -606,7 +605,9 @@
     /* a) das Literal enthält den ganzen Wortlaut (z. B. «<i></i>Text» oder die ganze Zeichenkette) */
     var la = [], lvor = null;
     lits.forEach(function (l) { if (!l.json) trefferIn(l, T).forEach(function (h) { la.push(h); }); });
+    var laVor = null;   // nacht-ls107b: Kandidaten, bevor Umfeld, Nachbar und Elterntag vermuten: bleibt mehr als einer, wählt der Nutzer (nie raten)
     if (la.length > 1) { var lg = la.filter(function (x) { return x.segs || x.lit.wert === T || /<[a-zA-Z\/!][^>]*>/.test(x.lit.wert); }); if (lg.length >= 1 && lg.length < la.length) la = lg; }   // nacht-ls107b: der Text füllt eine Zeichenkette ganz (ein Knopf «Sitzt»): solche gehen vor Sätzen, die das Wort nur enthalten
+    laVor = la.slice();
     if (la.length > 1 && hinweis.eltern) { var lk = la.filter(function (x) { return kontextPasst(x.lit.wert, x.off, hinweis.eltern); }); if (lk.length >= 1) la = lk; }   // nacht-artb: Treffer mit passendem Tag davor gehen vor (auch mehrere), bei einem ist es entschieden
     if (la.length > 1 && hinweis.nachbar) { var ln = la.filter(function (x) { return nachbarnPassen(x, hinweis.nachbar, a); }); if (ln.length === 1) la = ln; else if (ln.length > 1) lvor = ln; }   // nacht-artb: gleiche Nachbartexte
     if (la.length > 1 && Array.isArray(hinweis.umfeld) && hinweis.umfeld.length) { var lu = abstimmung(a, lvor || la, hinweis.umfeld, T); if (lu) la = [lu]; }   // nacht-artb: Umfeld entscheidet
@@ -618,13 +619,12 @@
       if (zl.length === 1) kZiel = zl[0];
     }
     /* b) der Wortlaut ist aus Literalen zusammengesetzt: Literale, die im Wortlaut genau einmal stehen */
-    var teile = [], mehrfachTeil = 0, mehrfachZeilen = [];
+    var teile = [], mehrfachTeil = 0, mehrfachZeilen = [], mehrfachSt = [], rdMehr = null;
     function zerlege(mitJson) {   // nacht-ls107b: erst nur Skript-Zeichenketten; findet sich nichts, auch Werte aus den Daten (JSON) ab 6 Zeichen
       var gruppen = {}, tl = [], mt = 0, kk;
       lits.forEach(function (l) { if ((!l.json || (mitJson && l.wert.trim().length >= 6)) && l.wert.trim().length >= MIN_TEIL && vorkommen(T, l.wert).length === 1) (gruppen[l.wert] = gruppen[l.wert] || []).push(l); });
       Object.keys(gruppen).forEach(function (w) {
-        if (gruppen[w].length > 1 && Array.isArray(hinweis.umfeld) && hinweis.umfeld.length) { var pk = abstimmung(a, gruppen[w].map(function (l) { return { lit: l }; }), hinweis.umfeld, T); if (pk) gruppen[w] = [pk.lit]; }   // Umfeld entscheidet auch bei zusammengesetzten Texten
-        if (gruppen[w].length > 1) { mt = Math.max(mt, gruppen[w].length); gruppen[w].forEach(function (l) { mehrfachZeilen.push(zeileAn(a, l.s)); }); return; }
+        if (gruppen[w].length > 1) { mt = Math.max(mt, gruppen[w].length); var pp = T.indexOf(w); gruppen[w].forEach(function (l) { mehrfachZeilen.push(zeileAn(a, l.s)); if (!mehrfachSt.length || mehrfachSt[0].w === w) mehrfachSt.push({ w: w, segs: [{ s: pp, e: pp + w.length, lit: l.i, off: 0, wert: l.wert }], zeile: zeileAn(a, l.s), auszug: auszugVon(l.wert, 0), daten: !!l.json }); }); return; }
         var p = T.indexOf(w); tl.push({ s: p, e: p + w.length, lit: gruppen[w][0].i, off: 0, wert: w });
       });
       tl.sort(function (x, y) { return x.s - y.s || y.e - x.e; });
@@ -647,31 +647,33 @@
         var tail = /([^<>]*)$/.exec(l.wert)[1];
         if (tail.trim().length >= 2 && T.length > tail.length && T.indexOf(tail) === 0 && l.wert.length >= tail.length) rd.push({ l: l, tail: tail });
       });
-      if (rd.length > 1 && hinweis.eltern) { var rk = rd.filter(function (x) { return kontextPasst(x.l.wert, x.l.wert.length - x.tail.length, hinweis.eltern); }); if (rk.length >= 1) rd = rk; }
-      if (rd.length > 1 && Array.isArray(hinweis.umfeld) && hinweis.umfeld.length) { var pr = abstimmung(a, rd.map(function (x) { return { lit: x.l, x: x }; }), hinweis.umfeld, T); if (pr) rd = [pr.x]; }
+      if (rd.length > 1) rdMehr = rd.map(function (x) { return { segs: [{ s: 0, e: x.tail.length, lit: x.l.i, off: x.l.wert.length - x.tail.length, wert: x.l.wert }], zeile: zeileAn(a, x.l.s), auszug: auszugVon(x.l.wert, x.l.wert.length - x.tail.length), daten: false }; });   // nacht-ls107b: mehr als ein Vorlagenstück passt: wählen lassen
       if (rd.length === 1) teile = [{ s: 0, e: rd[0].tail.length, lit: rd[0].l.i, off: rd[0].l.wert.length - rd[0].tail.length, wert: rd[0].l.wert }];
     }
     var kEin = k.length === 1 ? k[0] : null;
     /* nacht-artb: eine einzige Zeichenkette im Skript geht vor (vorher «mehrdeutig», wenn der Wortlaut auch einmal im Körper stand). Ist die Wahl falsch,
        zeigt die Ansicht nach dem Neuladen den neuen Text nicht, und 35d nimmt die Änderung zurück. */
     if (kZiel && T.trim().length < MIN_TEIL) return { art: 'k', g: kZiel.g, off: kZiel.off, ziel: true };   // kurze Wortlaute (Nummern): das Ziel des Links ist sicherer als eine Zeichenkette
-    if (la.length === 1) return { art: 'l', segs: la[0].segs || [{ s: 0, e: T.length, lit: la[0].lit.i, off: la[0].off, wert: la[0].lit.wert }], html: /<[a-zA-Z\/!][^>]*>/.test(la[0].lit.wert) };
+    if (la.length === 1 && laVor.length === 1) return { art: 'l', segs: la[0].segs || [{ s: 0, e: T.length, lit: la[0].lit.i, off: la[0].off, wert: la[0].lit.wert }], html: /<[a-zA-Z\/!][^>]*>/.test(la[0].lit.wert) };
     if (kZiel) return { art: 'k', g: kZiel.g, off: kZiel.off, ziel: true };
-    if (la.length > 1) return mehrfachX(a, stellenAus(a, la, T), 'im Skript der Datei');
+    if (laVor.length > 1) return mehrfachX(a, stellenAus(a, laVor, T, la), 'im Skript der Datei');
     if (kEin) return { art: 'k', g: kEin.g, off: kEin.off };
     var dv = vorlageDaten(a, T) || zeitDaten(a, T, hinweis);   // nacht-timer: Text aus einer Vorlage mit Werten aus den Daten, Zeit aus «Minuten × 60»
     if (dv) return dv;
+    if (rdMehr && !teile.length) return mehrfachX(a, rdMehr, 'im Skript der Datei');
     if (teile.length) return { art: 'l', segs: teile, html: false, zusammengesetzt: true };
     if (!la.length && !k.length) {   // nacht-skriptfett: Text aus den Daten der Datei (JSON): genau eine Zeichenkette dort
       var jh = [];
       lits.forEach(function (l) { if (l.json) trefferIn(l, T).forEach(function (h) { jh.push(h); }); });
       if (jh.length > 1) { var jg = jh.filter(function (x) { return x.segs || x.lit.wert === T || /<[a-zA-Z\/!][^>]*>/.test(x.lit.wert); }); if (jg.length >= 1 && jg.length < jh.length) jh = jg; }   // nacht-ls107b: ganze Zeichenkette geht vor Teiltreffern
-      if (jh.length > 1 && hinweis.nachbar) { var jn = jh.filter(function (x) { return nachbarnPassen(x, hinweis.nachbar, a); }); if (jn.length >= 1) jh = jn; }
+      var jh0 = jh.slice(), jn = null;
+      if (jh.length > 1 && hinweis.nachbar) { jn = jh.filter(function (x) { return nachbarnPassen(x, hinweis.nachbar, a); }); if (jn.length >= 1) jh = jn; }
+      if (jh0.length > 1) return mehrfachX(a, stellenAus(a, jh0, T, jn && jn.length ? jn : null), 'in den Daten der Datei');
       if (jh.length === 1) return { art: 'l', segs: jh[0].segs || [{ s: 0, e: T.length, lit: jh[0].lit.i, off: jh[0].off, wert: jh[0].lit.wert }], html: /<[a-zA-Z\/!][^>]*>/.test(jh[0].lit.wert), json: true };
       if (jh.length > 1) return mehrfachX(a, stellenAus(a, jh, T), 'in den Daten der Datei');
     }
     if (k.length > 1) { var kal = LW.hoQuelle.alleTexte(a); return { art: 'x', grund: 'mehrfach', anzahl: k.length, satz: 'Dieser Text ist eine Kopie und steht ' + mal(k.length) + ' im Körper der Datei' + zeilenText(k.map(function (x) { return kal[x.g] && kal[x.g].s != null ? zeileAn(a, kal[x.g].s) : 0; })) + '. Das Werkzeug kann nicht sagen, welche Stelle der Ursprung ist, und ändert nichts.' }; }
-    if (mehrfachTeil) return { art: 'x', grund: 'mehrfach', anzahl: mehrfachTeil, satz: 'Ein Teil dieses Textes steht ' + mal(mehrfachTeil) + ' im Skript der Datei' + zeilenText(mehrfachZeilen) + '. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts.' };
+    if (mehrfachTeil) return { art: 'x', grund: 'mehrfach', anzahl: mehrfachTeil, stellen: mehrfachSt.length > 1 ? mehrfachSt : undefined, satz: 'Ein Teil dieses Textes steht ' + mal(mehrfachTeil) + ' im Skript der Datei' + zeilenText(mehrfachZeilen) + '. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts.' };
     /* nacht-ls107b: kurzer Wortlaut, den das Skript mit einem Ausdruck am Textanfang aus einem Text der Datei schneidet (lsNr aus <h1>: /^\s*LS\s*(\d+\.\d+)/, angezeigt «LS » + Nummer): Anfang genau eines Textes der Datei,
        dessen Element das Skript liest (Tag-Name steht im Skript) und das den Anfangsausdruck mit dem ersten Wort des Wortlauts hat. Gilt als Kopie davon; die Änderung dort erscheint im berechneten Text. */
     if (!lang && !k.length && T.trim().length >= 3) {

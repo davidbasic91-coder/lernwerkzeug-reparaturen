@@ -118,19 +118,21 @@ gleich('B11 Befehl ohne Art-b-Weg (erzOk fehlt): pruefeAuswahl bleibt «skript»
 
 /* ================= Teil C: Zuordnung bei mehrfachem Wortlaut ================= */
 function kl(a, T, h) { return E.klassifiziere(a, [T], h)[0]; }
+function W(c) { if (c && c.art === 'x' && c.grund === 'mehrfach' && c.stellen) { var v = c.stellen.filter(function (x) { return x.vermutet; }); if (v.length === 1) return { art: 'l', segs: v[0].segs, vermutet: true }; } return c; }   // nacht-ls107b: Umfeld/Nachbar/Elterntag raten nicht mehr, sie markieren nur die vermutete Fundstelle im Dialog
 var kA0 = kl(aB, 'A', { eltern: { tag: 'b', cls: '' } });
 gleich('C1 «A» in zwei HTML-Zeichenketten, ohne Nachbarn -> mehrfach', [kA0.art, kA0.grund], ['x', 'mehrfach']);
-var kA1 = kl(aB, 'A', { eltern: { tag: 'b', cls: '' }, nachbarn: [{ vor: '12:00', nach: 'Normenwechsel' }] });
+var kA1r = kl(aB, 'A', { eltern: { tag: 'b', cls: '' }, nachbarn: [{ vor: '12:00', nach: 'Normenwechsel' }] }), kA1 = W(kA1r);
+pruefe('C2b «A» zweimal: der Nachbar vermutet nur, es kommt der Dialog (x mit zwei Fundstellen, genau eine vermutet), kein Raten', kA1r.art === 'x' && kA1r.stellen.length === 2 && kA1r.stellen.filter(function (x) { return x.vermutet; }).length === 1);
 gleich('C2 Text davor berechnet («12:00» steht nirgends in der Datei): nur der Text danach zählt -> zweite Folie', [kA1.art, kA1.art === 'l' && E.literale(aB)[kA1.segs[0].lit].wert.indexOf('Teil A, B, C.') >= 0], ['l', true]);
-var kA2 = kl(aB, 'A', { eltern: { tag: 'b', cls: '' }, nachbarn: [{ vor: 'Auftrag', nach: 'Normenwechsel im Fall analysieren' }] });
+var kA2 = W(kl(aB, 'A', { eltern: { tag: 'b', cls: '' }, nachbarn: [{ vor: 'Auftrag', nach: 'Normenwechsel im Fall analysieren' }] }));
 gleich('C3 beide Nachbarn bekannt -> erste Folie', [kA2.art, kA2.art === 'l' && E.literale(aB)[kA2.segs[0].lit].wert.indexOf('Auftrag') >= 0], ['l', true]);
-var kA3 = kl(aB, 'A', { eltern: { tag: 'b', cls: '' }, nachbarn: [{ vor: 'Teil A, B, C.', nach: 'Kriterien' }] });
+var kA3 = W(kl(aB, 'A', { eltern: { tag: 'b', cls: '' }, nachbarn: [{ vor: 'Teil A, B, C.', nach: 'Kriterien' }] }));
 pruefe('C4 bekannter, aber anderer Nachbar (Kriterien steht in keiner Zeichenkette, «Teil A, B, C.» nur in der zweiten) -> zweite Folie', kA3.art === 'l' && E.literale(aB)[kA3.segs[0].lit].wert.indexOf('Teil A, B, C.') >= 0);
 var kM0 = kl(aB, 'Moderationskarten und Stifte', { eltern: { tag: 'li', cls: '' } });
 gleich('C5 «Moderationskarten und Stifte» zweimal, kein Nachbar im selben Text, ohne Umfeld -> mehrfach 2', [kM0.grund, kM0.anzahl], ['mehrfach', 2]);
-var kM1 = kl(aB, 'Moderationskarten und Stifte', { eltern: { tag: 'li', cls: '' }, umfeld: ['Material', 'Karten', 'Ampel', 'Kopf'] });
+var kM1 = W(kl(aB, 'Moderationskarten und Stifte', { eltern: { tag: 'li', cls: '' }, umfeld: ['Material', 'Karten', 'Ampel', 'Kopf'] }));
 pruefe('C6 Umfeld (Karten, Ampel) entscheidet: die zweite Liste', kM1.art === 'l' && E.literale(aB)[kM1.segs[0].lit].s > SB.indexOf('"Karten"') - 5);
-var kM2 = kl(aB, 'Moderationskarten und Stifte', { eltern: { tag: 'li', cls: '' }, umfeld: ['Checkliste', 'Raster', 'Fremd'] });
+var kM2 = W(kl(aB, 'Moderationskarten und Stifte', { eltern: { tag: 'li', cls: '' }, umfeld: ['Checkliste', 'Raster', 'Fremd'] }));
 pruefe('C7 anderes Umfeld: die erste Liste', kM2.art === 'l' && E.literale(aB)[kM2.segs[0].lit].s < SB.indexOf('"Karten"'));
 var kM3 = kl(aB, 'Moderationskarten und Stifte', { eltern: { tag: 'li', cls: '' }, umfeld: ['Checkliste', 'Karten', 'Zufall'] });
 gleich('C8 Umfeld ohne klaren Abstand (je ein Treffer) -> bleibt mehrfach', [kM3.art, kM3.grund], ['x', 'mehrfach']);

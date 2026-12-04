@@ -102,7 +102,8 @@ var SZ = [
 var SF = '<!DOCTYPE html><html><head><title>t</title></head><body><main id="app"></main><script type="application/json" id="daten">{"meta":{"ls":"1.07","titel":"Planung und Aktivität"},"lz":[{"text":"Ich kann Ziele nennen und erläutern."}]}</script><script>\n' + SZ + '\n</script></body></html>';
 var aF = Q.analysiere(SF);
 function kl(T, h) { return E.klassifiziere(aF, [T], h || {})[0]; }
-gleich('F1 «Sitzt» (Knopf) geht vor dem Satz, der das Wort enthält: Umfeld entscheidet zwischen den ganzen Zeichenketten', (function () { var c = kl('Sitzt', { umfeld: ['Neu für mich', 'Unsicher'] }); return [c.art, c.segs && c.segs[0].wert]; })(), ['l', 'Sitzt']);
+function W(c) { if (c && c.art === 'x' && c.grund === 'mehrfach' && c.stellen) { var v = c.stellen.filter(function (x) { return x.vermutet; }); if (v.length === 1) return { art: 'l', segs: v[0].segs, vermutet: true }; } return c; }   // nacht-ls107b: Umfeld/Nachbar/Elterntag raten nicht mehr, sie markieren nur die vermutete Fundstelle im Dialog
+gleich('F1 «Sitzt» (Knopf) geht vor dem Satz, der das Wort enthält: Umfeld entscheidet zwischen den ganzen Zeichenketten', (function () { var c0 = kl('Sitzt', { umfeld: ['Neu für mich', 'Unsicher'] }), c = W(c0); if (c0.art !== 'x' || c0.stellen.length !== 2) return ['kein Dialog']; return [c.art, c.segs && c.segs[0].wert]; })(), ['l', 'Sitzt']);
 pruefe('F1b ohne Umfeld bleibt es mehrfach, der Satz zählt nicht mit (zwei ganze Zeichenketten)', kl('Sitzt').art === 'x' && kl('Sitzt').anzahl === 2);
 gleich('F2 Text aus den Daten (JSON): eine Zeichenkette dort', (function () { var c = kl('Ich kann Ziele nennen und erläutern.'); return [c.art, !!c.json]; })(), ['l', true]);
 gleich('F3 Vorlage «${n} Erklärungen, ${m} Begriffe»: beide festen Stücke, Wert bleibt berechnet', (function () { var c = kl('18 Erklärungen, 47 Begriffe'); return [c.art, c.segs.map(function (x) { return x.wert; })]; })(), ['l', [' Erklärungen, ', ' Begriffe']]);
@@ -296,6 +297,7 @@ pruefe('N6 SVG-Titel «Start» zweimal im Skript: x mit zwei Fundstellen und Zei
 var D35 = lesen('35d-ho-ansicht');
 pruefe('N7 Ansicht: Dialog «Welche Stelle ändern?» mit «Nur Zeile …» und «Alle … Stellen», für abgelehnte «mehrfach» (Tippen und SVG/Tooltip) und für unklare Teile (zusammengesetzte Texte)', /function stellenWahl/.test(D35) && /Nur Zeile /.test(D35) && /'Alle ' \+ st\.length/.test(D35) && /mehrfachWaehlen\(q, erz\[ek\]/.test(D35) && /mehrfachWaehlen\(m\.q, T, kl/.test(D35) && /kl\.unklar\.filter/.test(D35));
 
+pruefe('N8 Umfeld, Nachbar und Elterntag raten nicht mehr: bei mehr als einer Fundstelle zeigt der Dialog alle, die vermutete steht zuerst und ist benannt', /vermutet: passt zum Umfeld/.test(D35) && !/if \(pk\) gruppen/.test(lesen('35q-ho-erzeugt')) && /laVor\.length > 1\) return mehrfachX/.test(lesen('35q-ho-erzeugt')));
 /* ===== Teil E: Gegenprobe ===== */
 var LWa = umgebung(DATEIEN, true), Ra = LWa.hoBand.rein, Q2 = LWa.hoQuelle;
 var Ea = LWa.hoErzeugt, ca = Ea.klassifiziere(Q2.analysiere(SF), ['Sitzt'], { umfeld: ['Neu für mich', 'Unsicher'] })[0];

@@ -34,6 +34,7 @@ var HTML = '<!DOCTYPE html><html><head><title>Kopf Titel</title></head><body>' +
   '<script>var aug="<i></i>Gruss an alle";var h=\'Hallo Welt\';var s1=\'Wert\',s2=\'Wert\',a1=\'Meldung ueber \',a2=\' Dinge.\';var m1=\'Inhalt\',m2="Inhalt",m3=\'Inhalt\';var r=\'wortwort\';</script></body></html>';
 var a = Q.analysiere(HTML);
 function kl(t) { return E.klassifiziere(a, [t])[0]; }
+function W(c) { if (c && c.art === 'x' && c.grund === 'mehrfach' && c.stellen) { var v = c.stellen.filter(function (x) { return x.vermutet; }); if (v.length === 1) return { art: 'l', segs: v[0].segs, vermutet: true }; } return c; }   // nacht-ls107b: Umfeld/Nachbar/Elterntag raten nicht mehr, sie markieren nur die vermutete Fundstelle im Dialog
 gleich('B0 Literale gefunden', E.literale(a).map(function (l) { return l.wert; }), ['<i></i>Gruss an alle', 'Hallo Welt', 'Wert', 'Wert', 'Meldung ueber ', ' Dinge.', 'Inhalt', 'Inhalt', 'Inhalt', 'wortwort']);
 var k1 = kl('Erster Absatz mit Text.');
 pruefe('B1 Kopie: genau ein Textknoten der Datei -> k mit g und Offset 0', k1.art === 'k' && Q.alleTexte(a)[k1.g].wert === 'Erster Absatz mit Text.' && k1.off === 0);
@@ -52,8 +53,8 @@ var a2 = Q.analysiere('<p>Gemeinsamer Text hier</p><script>var t="Gemeinsamer Te
 gleich('B10 (nacht-artb) gleicher Wortlaut im Körper und in genau einer Zeichenkette -> Zeichenkette geht vor', E.klassifiziere(a2, ['Gemeinsamer Text hier'])[0].art, 'l');
 /* nacht-artb: Kontext des Tags, Ziel eines Links, kurze Wortlaute nur begrenzt */
 var a5 = Q.analysiere('<body><h2 id="z1">1 · Titel eins</h2><h2 id="z2">2 · Titel zwei</h2><p>1</p><p>Titel eins</p><script>var x=\'<p class="kopf a">Inhalt</p>\'+\'<button class="knopf">Inhalt<span></span></button>\';var c=\'Inhalt\';var f=\'#102030\';var e=\'1\';</script></body>');
-gleich('B16 mehrere Zeichenketten: Tag und Klassen des Elternelements entscheiden (p.kopf)', (function () { var c = E.klassifiziere(a5, ['Inhalt'], { eltern: { tag: 'p', cls: 'kopf a bs-x' } })[0]; return [c.art, c.segs && c.segs[0].off]; })(), ['l', 18]);
-gleich('B17 dasselbe für button.knopf', (function () { var c = E.klassifiziere(a5, ['Inhalt'], { eltern: { tag: 'button', cls: 'knopf' } })[0]; return [c.art, c.segs && E.literale(a5)[c.segs[0].lit].wert.slice(0, 7)]; })(), ['l', '<button']);
+gleich('B16 mehrere Zeichenketten: Tag und Klassen des Elternelements entscheiden (p.kopf)', (function () { var c0 = E.klassifiziere(a5, ['Inhalt'], { eltern: { tag: 'p', cls: 'kopf a bs-x' } })[0], c = W(c0); if (c0.art !== 'x' || !c0.stellen || c0.stellen.length < 2) return ['kein Dialog']; return [c.art, c.segs && c.segs[0].off]; })(), ['l', 18]);
+gleich('B17 dasselbe für button.knopf', (function () { var c = W(E.klassifiziere(a5, ['Inhalt'], { eltern: { tag: 'button', cls: 'knopf' } })[0]); return [c.art, c.segs && E.literale(a5)[c.segs[0].lit].wert.slice(0, 7)]; })(), ['l', '<button']);
 gleich('B18 ohne passendes Elternelement bleibt mehrfach', E.klassifiziere(a5, ['Inhalt'], { eltern: { tag: 'div', cls: '' } })[0].grund, 'mehrfach');
 var gz1 = Q.alleTexte(a5).filter(function (t) { return t.wert === '1 · Titel eins'; })[0].g;
 gleich('B19 Link-Ziel: kurze Nummer im Titel des Ziels -> k mit Offset', (function () { var c = E.klassifiziere(a5, ['1'], { ziel: [gz1] })[0]; return [c.art, c.g, c.off]; })(), ['k', gz1, 0]);
@@ -140,9 +141,9 @@ var SN = '<script>var d=[{"html":"<div><b>A</b><span>Erste Zeile</span></div>"},
 var aN = Q.analysiere(SN);
 var kN0 = E.klassifiziere(aN, ['A'], { eltern: { tag: 'b', cls: '' } })[0];
 pruefe('F1 ohne Nachbarn: «A» steht zweimal -> mehrfach', kN0.art === 'x' && kN0.grund === 'mehrfach');
-var kN1 = E.klassifiziere(aN, ['A'], { eltern: { tag: 'b', cls: '' }, nachbarn: [{ vor: 'x', nach: 'Zweite Zeile' }] })[0];
+var kN1 = W(E.klassifiziere(aN, ['A'], { eltern: { tag: 'b', cls: '' }, nachbarn: [{ vor: 'x', nach: 'Zweite Zeile' }] })[0]);
 pruefe('F2 mit dem Text danach: die zweite Zeichenkette', kN1.art === 'l' && kN1.segs[0].lit === 3);
-var kN2 = E.klassifiziere(aN, ['A'], { eltern: { tag: 'b', cls: '' }, nachbarn: [{ vor: null, nach: 'Erste Zeile' }] })[0];
+var kN2 = W(E.klassifiziere(aN, ['A'], { eltern: { tag: 'b', cls: '' }, nachbarn: [{ vor: null, nach: 'Erste Zeile' }] })[0]);
 pruefe('F3 mit dem anderen Text danach: die erste Zeichenkette', kN2.art === 'l' && kN2.segs[0].lit === 1);
 
 /* ---------- nacht-timer: Text aus Werten der Daten (Vorlage, Zeit) ---------- */
@@ -196,7 +197,7 @@ var kZ = E.klassifiziere(aF, ['2:30'])[0];
 pruefe('H1 Zeit 2:30 aus «timer» (Beleg: × 60 im Skript): art l, Dialog, Format minss, Zahl 2.5', kZ.art === 'l' && kZ.dialog === true && kZ.segs.length === 1 && kZ.segs[0].fmt === 'minss' && E.literale(aF)[kZ.segs[0].lit].d.pfad === 'DATA.slides[2].timer' && kZ.segs[0].wert === '2.5');
 var kZ12 = E.klassifiziere(aF, ['12:00'])[0];
 gleich('H2 12:00 kommt aus zwei Einträgen: ohne Umfeld mehrfach (mit Anzahl)', [kZ12.art, kZ12.grund, kZ12.anzahl], ['x', 'mehrfach', 2]);
-var kZ12u = E.klassifiziere(aF, ['12:00'], { umfeld: ['Tandem', 'Titel', 'Kurz'] })[0];
+var kZ12u = W(E.klassifiziere(aF, ['12:00'], { umfeld: ['Tandem', 'Titel', 'Kurz'] })[0]);
 pruefe('H2b mit Umfeld (Text der Folie «Tandem») entscheidet der nächste Eintrag', kZ12u.art === 'l' && E.literale(aF)[kZ12u.segs[0].lit].d.pfad === 'DATA.slides[1].timer');
 var zs = E.setzeLiteral(aF, kZ.segs[0].lit, '2.5', '15');
 pruefe('H3 Zahl ändern: nur diese Zahl in der Datei ändert sich', zs === FO.replace('"timer": 2.5', '"timer": 15'));

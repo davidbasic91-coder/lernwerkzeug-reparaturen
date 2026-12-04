@@ -520,7 +520,7 @@
   function stellenWahl(kl, T) {
     return new Promise(function (ok) {
       var entschieden = false, st = kl.stellen || [], el = ui.el, zeig = st.slice(0, 8);
-      var liste = el('ul', { class: 'lw-liste' }, zeig.map(function (x, i) { return el('li', { text: 'Zeile ' + x.zeile + (x.auszug ? ': ' + x.auszug : '') }); }));
+      var liste = el('ul', { class: 'lw-liste' }, zeig.map(function (x, i) { return el('li', { text: 'Zeile ' + x.zeile + (x.vermutet ? ' (vermutet: passt zum Umfeld der Stelle in der Ansicht)' : '') + (x.auszug ? ': ' + x.auszug : '') }); }));
       var knoepfe = [{ text: 'Abbrechen', art: 'ghost' }];
       zeig.forEach(function (x, i) { knoepfe.push({ text: 'Nur Zeile ' + x.zeile, art: 'ghost', aktion: function () { entschieden = true; ok({ i: i }); } }); });
       knoepfe.push({ text: 'Alle ' + st.length + ' Stellen', art: 'haupt', aktion: function () { entschieden = true; ok({ alle: true }); } });
