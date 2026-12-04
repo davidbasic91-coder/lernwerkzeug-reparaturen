@@ -472,7 +472,7 @@
         else if (S.wahl) { S.wahl = null; LW.melde('ho-wahl', null); }
         zeigeBauart();
         LW.melde('ho-bereit', m);
-        if (S.umbruchNachBereit && !umbrichtGerade) { S.umbruchNachBereit = false; setTimeout(function () { O.umbrechen(true); }, 0); }
+        if (S.umbruchNachBereit && !umbrichtGerade && !S.umbruchPlan) { var sPlan = S; S.umbruchPlan = true; setTimeout(function () { if (S !== sPlan) return; S.umbruchPlan = false; S.umbruchNachBereit = false; O.umbrechen(true); }, 0); }   // nacht-par-h: Flag erst im Lauf löschen, sonst Lücke bis zum ersten Umbruchlauf (O.ruhig)
         break;
       case 'wahl':
         if (m.von && !m.q) break;   // vom Werkzeug gewählt, aber ohne Gegenstück in der Ansicht (z. B. <head>): die Wahl aus der Quelle bleibt
@@ -732,7 +732,7 @@
        eine unveränderte Seite, die schon vorher zu voll war, meldet «Umbruch prüfen» (von Hand). */
     var nur = !!auto && O.umbruchNurBeruehrte, ga = nur ? geaenderteSeiten() : null, beruehrt = {}, alle = !nur || ga.alle;
     if (ga) Object.keys(ga.seiten).forEach(function (k) { beruehrt[k] = 1; });
-    function ende(x) { umbrichtGerade = false; if (S === meinS) { if (geaendert || !auto) S.anhang = null; if (geaendert) ui.toast('Umbruch angepasst.', 'ok'); else if (!auto) ui.toast('Kein Umbruch nötig.', 'ok'); } return x; }
+    function ende(x) { umbrichtGerade = false; if (S === meinS) { S.umbruchNachBereit = false;   /* nacht-par-h: der Lauf hat den neuesten Stand gemessen; ein übrig gebliebenes Flag liesse O.ruhig 25 s warten */ if (geaendert || !auto) S.anhang = null; if (geaendert) ui.toast('Umbruch angepasst.', 'ok'); else if (!auto) ui.toast('Kein Umbruch nötig.', 'ok'); } return x; }
     function lauf() {
       if (S !== meinS) return ende(false);
       O.sende({ art: 'messe' });
@@ -773,7 +773,7 @@
     if (!S) return Promise.resolve(false);
     if (laeuft) { ui.toast('Speichert noch …', 'hinweis'); return laeuft; }
     var meinS = S, doc = S.doc;
-    return (laeuft = beendeBearbeiten().then(function () {
+    return (laeuft = beendeBearbeiten().then(ruhig).then(function () {   // nacht-par-h: erst nach dem Umbruch
       var stand = meinS.stand, quelle = meinS.src, verteilt = !!doc.verteilt;   // gespeichert wird genau dieser Stand
       doc.dateitext = quelle; doc.geaendert = LW.jetzt();
       zeigeStand('Speichert …');
@@ -805,8 +805,26 @@
     });
   }
   O.sichern = function () { return S && S.geaendert ? O.speichern() : Promise.resolve(true); };
+  /* nacht-par-h: Nach einer Änderung mit Umbruch (D5) wird die Ansicht neu geladen und dann umbrochen (Schritte im selben Verlaufseintrag).
+     Speichern und Herunterladen warten darauf; sonst schreiben sie den Stand davor (Einfügung drin, aber noch nicht auf Seiten verteilt).
+     Antwortet die Ansicht nicht (25 s), geht es mit dem jetzigen Stand weiter, mit Hinweis. */
+  function ruhig(ms) {
+    var meinS = S, t0 = Date.now();
+    return new Promise(function (ok) {
+      (function warte() {
+        if (!S || S !== meinS || (!S.umbruchNachBereit && !umbrichtGerade)) return ok(true);
+        if (Date.now() - t0 > (ms || 25000)) { ui.toast('Der Seitenumbruch ist noch nicht fertig. Geschrieben wird der Stand davor; bitte danach noch einmal speichern.', 'hinweis'); return ok(false); }
+        setTimeout(warte, 50);
+      })();
+    });
+  }
+  O.ruhig = ruhig;
   O.herunterladen = function () {
     if (!S) return;
+    var meinS = S;
+    return beendeBearbeiten().then(ruhig).then(function () { return S === meinS ? herunterladenJetzt() : false; });
+  };
+  function herunterladenJetzt() {
     var t = (S.doc.bom ? '﻿' : '') + S.src, name = S.doc.dateiname || (S.doc.titel + '.html');
     /* windows-1252 (Entscheid David 03.12.2026): wieder als windows-1252, <meta charset> bleibt; Zeichen ausserhalb als &#N;, in Skript/Stil/Kommentar: nicht, Meldung */
     if (S.doc.zeichensatz === 'windows-1252') {
