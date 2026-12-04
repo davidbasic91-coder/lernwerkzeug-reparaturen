@@ -1,0 +1,108 @@
+{
+ "mode": "tooltip-titel",
+ "datei": "/tmp/claude-0/s/114070685768/scratchpad/arbeit-timer/lernbegleiter-ls107.html",
+ "shaKopie": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "start": "2026-12-04T12:51:28.836Z",
+ "schritte": [
+  {
+   "s": "ziel",
+   "text": "Lernziel 1, Was passt nicht? Argumente zur Planung: Offen",
+   "x": 760.7689819335938,
+   "y": 253.57907104492188,
+   "anz": 42,
+   "alle": 42
+  },
+  {
+   "s": "menue",
+   "items": [
+    "Ausschneiden",
+    "Kopieren",
+    "Einfügen",
+    "Text bearbeiten",
+    "In den Vordergrund",
+    "Eine Ebene nach vorn",
+    "Eine Ebene nach hinten",
+    "In den Hintergrund",
+    "Gruppieren",
+    "Gruppierung aufheben",
+    "Sperren",
+    "Entsperren",
+    "Rechts drehen",
+    "Ausrichten …",
+    "Link am Objekt …",
+    "Kommentar …",
+    "Tooltip bearbeiten …",
+    "Duplizieren",
+    "Löschen",
+    "Nicht drucken",
+    "Umgebendes Element wählen",
+    "Auswahlbereich …"
+   ]
+  },
+  {
+   "s": "dialog",
+   "dlg": {
+    "wert": "Lernziel 1, Was passt nicht? Argumente zur Planung: Offen",
+    "label": "Tooltip (erscheint, wenn man mit der Maus über der Grafik verweilt)",
+    "titel": "Tooltip bearbeiten"
+   },
+   "toasts": []
+  },
+  {
+   "s": "eingegeben",
+   "eingabe": "Lernziel 1, ZQb Was passt nicht? Argumente zur Planung: Offen"
+  },
+  {
+   "s": "nach-enter",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[8].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ]
+  },
+  {
+   "s": "download1",
+   "bytes": 243295,
+   "sha": "342330dc06372610951b8a2cce91cf658bab6227781eaf38b79c53b81a5a55a5",
+   "vergleich": "Kopie 243291 Bytes, sha 0405c26f7b4e12de\nDownload 243295 Bytes, sha 342330dc06372610\nerste Abweichung Byte 90779 | gemeinsames Ende ab Byte (Kopie) 90779 (Download) 90783\nalt-Bytes 0 '' | neu-Bytes 4 'ZQb '\nZusammenhang Kopie   : '\"abrufen\", \"typ\": \"ausreisser\", \"aufgabentyp\": 5, \"titel\": \"Was passt nicht? Argumente zur Planung\",'\nZusammenhang Download: '\"abrufen\", \"typ\": \"ausreisser\", \"aufgabentyp\": 5, \"titel\": \"ZQb Was passt nicht? Argumente zur Planung\",'\nausserhalb [p, Ende) verschieden: 0 (Präfix 90779 + Suffix 152512 = 243291 gleiche Bytes von 243291 bzw. 243295 )\n"
+  },
+  {
+   "s": "neu-geoeffnet",
+   "zq": [
+    "Lernziel 1, ZQb Was passt nicht? Argumente zur Planung: Offen"
+   ],
+   "anz": 42,
+   "titelImDom": 0,
+   "jsonTitel": [
+    "ZQb Was passt nicht? Argumente zur Planung"
+   ],
+   "kopfH": 1,
+   "statusSitzt": 0
+  },
+  {
+   "s": "rueckgaengig",
+   "quelleGleichOriginal": true
+  },
+  {
+   "s": "download2",
+   "sha": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+   "gleichKopie": true
+  }
+ ],
+ "ergebnis": {
+  "sha1": "342330dc06372610951b8a2cce91cf658bab6227781eaf38b79c53b81a5a55a5",
+  "sha2": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+  "sha2GleichKopie": true,
+  "neu": {
+   "zq": [
+    "Lernziel 1, ZQb Was passt nicht? Argumente zur Planung: Offen"
+   ],
+   "anz": 42,
+   "titelImDom": 0,
+   "jsonTitel": [
+    "ZQb Was passt nicht? Argumente zur Planung"
+   ],
+   "kopfH": 1,
+   "statusSitzt": 0
+  }
+ },
+ "ende": "2026-12-04T12:52:24.705Z"
+}

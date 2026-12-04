@@ -462,7 +462,7 @@
         if (z.art === 'k' && typeof qu[z.g] === 'string' && urwert[z.g] === qu[z.g] && qu[z.g].substr(z.off, x.data.length) === x.data && stuecke[z.g]) {
           var e0 = herkunft.get(stuecke[z.g][0]); herkunft.set(x, { g: z.g, u: e0 ? e0.u : -1, off: z.off, soll: x.data }); stuecke[z.g].push(x); erzK.add(x);
         } else if (z.art === 'l' && Array.isArray(z.segs)) {
-          erzL.set(x, { soll: x.data, segs: z.segs.map(function (sg) { litw[sg.lit] = sg.wert; return { s: sg.s, e: sg.e, lit: sg.lit, off: sg.off }; }) });
+          erzL.set(x, { soll: x.data, segs: z.segs.map(function (sg) { litw[sg.lit] = sg.wert; return { s: sg.s, e: sg.e, lit: sg.lit, off: sg.off, d: sg.daten ? 1 : 0 }; }) });
         } else if (z.art === 'w') erzL.set(x, { soll: x.data, segs: [] });
       });
     }
@@ -499,6 +499,7 @@
         while (h < mm - v && x.vorher.charCodeAt(x.vorher.length - 1 - h) === x.nachher.charCodeAt(x.nachher.length - 1 - h)) h++;
         a0 = v; a1 = x.vorher.length - h;
         c = en.segs.filter(function (s0) { return s0.s <= a0 && a1 <= s0.e; });
+        if (c.length > 1) { var cd = c.filter(function (s0) { return s0.d; }); if (cd.length === 1) c = cd; }   // nacht-timer: an der Grenze zwischen festem Stück und Wert aus den Daten gehört die Änderung dem Wert
         if (c.length !== 1) { aufbau('Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern.'); return false; }   // liegt nicht ganz in einer Zeichenkette des Skripts (berechneter Teil)
         sg = c[0]; lv = neu[sg.lit] !== undefined ? neu[sg.lit] : litw[sg.lit];
         var adj = 0; (versch[sg.lit] || []).forEach(function (z) { if (z.pos <= sg.off) adj += z.delta; });   // nacht-artb: frühere Änderungen in derselben Zeichenkette verschieben die Stelle

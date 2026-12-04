@@ -214,6 +214,7 @@ gleich('H7 Zahl aus der Datei als Vorlagenwert (zahlk, mit Komma)', (function ()
   var c = E.klassifiziere(aN, ['Preis 2,5 Franken'])[0], c2 = E.klassifiziere(aN, ['Preis 2.5 Franken'])[0];
   return [c.art, c.dialog, c.segs.filter(function (x) { return x.fmt; }).map(function (x) { return x.fmt; }), c2.segs.filter(function (x) { return x.fmt; }).map(function (x) { return x.fmt; })];
 })(), ['l', true, ['zahlk'], ['zahl']]);
+pruefe('J1 Bruecke und Dialog bevorzugen an der Grenze den Wert aus den Daten (daten-Marke in den Stuecken)', /d: sg\.daten \? 1 : 0/.test(fs.readFileSync(path.join(P, 'src', 'js', '35c-ho-bruecke.js'), 'utf8')) && /sg\.daten/.test(fs.readFileSync(path.join(P, 'src', 'js', '35d-ho-ansicht.js'), 'utf8')));
 /* Tooltip im Rechtsklick (Brücke) */
 var kt1 = B.pruefe({ art: 'kontext', q: 1, x: 5, y: 6, tip: { erz: ['Lernziel 3, X: Offen'], ek: 0, svg: true, eltern: { tag: 'title', cls: '' }, nachbarn: [{ vor: 'a', nach: null }], umfeld: ['x', 'y'] } }, 3);
 pruefe('I1 kontext mit Tooltip: erz, ek, svg, eltern kommen durch', kt1 && kt1.tip && kt1.tip.erz[0] === 'Lernziel 3, X: Offen' && kt1.tip.ek === 0 && kt1.tip.svg === true && kt1.tip.eltern.tag === 'title' && kt1.q === 1);

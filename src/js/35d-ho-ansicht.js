@@ -528,6 +528,7 @@
       while (h < mm - vv && T.charCodeAt(T.length - 1 - h) === v.charCodeAt(v.length - 1 - h)) h++;
       var d0 = vv, d1 = T.length - h, ins = v.slice(vv, v.length - h);
       var c = kl.segs.filter(function (sg) { return sg.s <= d0 && d1 <= sg.e; });
+      if (c.length > 1) { var cd = c.filter(function (sg) { return sg.daten; }); if (cd.length === 1) c = cd; }   // an der Grenze zwischen festem Stück und Wert aus den Daten gehört die Änderung dem Wert
       if (c.length !== 1) { ui.toast(kl.vorlage ? 'Dieser Text ist aus mehreren Teilen zusammengesetzt. Ändere einen Teil nach dem anderen; Teile, die das Skript berechnet (z. B. eine Nummer), lassen sich hier nicht ändern.' : 'Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern.', 'hinweis'); return; }
       var sg = c[0], lv = sg.wert, neuW, h1 = E.hinweisLit(a0, sg.lit), z1 = sg.vorlage ? zeileVon(a0, sg.lit) : 0;
       if (sg.fmt) {

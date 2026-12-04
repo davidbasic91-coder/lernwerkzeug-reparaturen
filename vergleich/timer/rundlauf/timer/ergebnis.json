@@ -2,7 +2,7 @@
  "mode": "timer",
  "datei": "/tmp/claude-0/s/114070685768/scratchpad/arbeit-timer/modell-folien.html",
  "shaKopie": "899e8849a939fa17e8a45fbe9951c405e09a72519f7012f90bd9dccb5845d607",
- "start": "2026-12-04T12:05:28.609Z",
+ "start": "2026-12-04T12:40:56.949Z",
  "schritte": [
   {
    "s": "folie",
@@ -32,7 +32,7 @@
   {
    "s": "nach-enter",
    "toasts": [
-    "Geändert: Du änderst eine Zahl in den Daten der Datei («DATA.slides[10].timer»). «timer» wird im Skript an 7 Stellen gelesen (Zeilen 215, 217, 218, 266, 267, 302, 315): der geänderte Wert erscheint überall dort, nicht nur hier. Die Anzeige zeigt ihn, wenn die Datei neu geladen ist."
+    "Geändert. Der Wert steht in den Daten der Datei («DATA.slides[10].timer»). «timer» wird im Skript an 7 Stellen gelesen (Zeilen 215, 217, 218, 266, 267, 302, 315): die Änderung erscheint überall dort, nicht nur hier."
    ]
   },
   {
@@ -73,5 +73,5 @@
    "hash": "#11"
   }
  },
- "ende": "2026-12-04T12:06:40.234Z"
+ "ende": "2026-12-04T12:42:09.886Z"
 }
