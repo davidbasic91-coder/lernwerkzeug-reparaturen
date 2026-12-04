@@ -92,3 +92,75 @@ lernbegleiter-ls107 165 x-mehrfach "Mein Stand" bearbeitbar []  start
 lernbegleiter-ls107 166 l "Was sitzt. Was Sie noch üben." bearbeitbar []  start
 lernbegleiter-ls107 167 l "Lernstand je Lernziel" bearbeitbar []  start
 lernbegleiter-ls107 2062 x-berechnet "Lernbegleiter LS 1.07 | Einzel- und Grup" nicht anklickbar   start
+lernbegleiter-ls107 2063 x-berechnet "FaBe EFZ verkürzte Grundbildung | Mensch" nicht anklickbar   start
+lernbegleiter-ls107 2064 l "Ihre Antworten bleiben auf diesem Gerät." nicht anklickbar   start
+ANSICHT verstehen (Ersatzmessung: Hash per Runtime.evaluate)
+lernbegleiter-ls107 169 x-mehrfach "Lernweg" bearbeitbar []  verstehen
+lernbegleiter-ls107 170 x-mehrfach "Verstehen" bearbeitbar []  verstehen
+lernbegleiter-ls107 171 l "Lesen Sie die Erklärungen. Die Begriffe " bearbeitbar []  verstehen
+lernbegleiter-ls107 172 x-berechnet "Planung und Aktivität" abgelehnt ["Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und läs  verstehen
+lernbegleiter-ls107 173 x-berechnet "In sechs Schritten planen" abgelehnt []  verstehen
+lernbegleiter-ls107 174 x-berechnet "Ziele formulieren und prüfen" abgelehnt []  verstehen
+lernbegleiter-ls107 175 x-berechnet "Planung und Aktivität" abgelehnt []  verstehen
+lernbegleiter-ls107 176 x-mehrfach "Lernziel 1" abgelehnt ["Ein Teil dieses Textes steht 3-mal im Skript der Datei. Das Werkzeug kann nicht sagen, w  verstehen
+lernbegleiter-ls107 177 x-berechnet "K2" abgelehnt []  verstehen
+lernbegleiter-ls107 178 x-berechnet "Ich kann mich mit dem Thema Planung ause" abgelehnt []  verstehen
+lernbegleiter-ls107 179 x-berechnet "Das Dilemma der Planung und die Argument" abgelehnt []  verstehen
+lernbegleiter-ls107 180 x-mehrfach "Das Sprichwort «Wer exakt plant, irrt ge" abgelehnt ["Ein Teil dieses Textes steht 4-mal im Skript der Datei. Das Werkzeug kann nicht sagen, w  verstehen
+lernbegleiter-ls107 181 l "Nachlesen: Careum HKB B (2021), S. 19" bearbeitbar []  verstehen
+lernbegleiter-ls107 182 x-berechnet "Argumente für eine Planung und Ihre eige" abgelehnt ["Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und läs  verstehen
+lernbegleiter-ls107 183 x-berechnet "Das Lehrmittel nennt neun Argumente für " abgelehnt []  verstehen
+lernbegleiter-ls107 184 l "Nachlesen: Careum HKB B (2021), S. 19 bi" bearbeitbar []  verstehen
+lernbegleiter-ls107 185 x-berechnet "Verplanung" abgelehnt []  verstehen
+lernbegleiter-ls107 186 x-berechnet "Das Argument sagt, Planung bedeute Fremd" abgelehnt []  verstehen
+lernbegleiter-ls107 187 l "Beispiel: Eine Fachperson legt den ganze" bearbeitbar []  verstehen
+lernbegleiter-ls107 188 x-berechnet "Careum HKB B (2021), S. 19" abgelehnt []  verstehen
+lernbegleiter-ls107 189 x-berechnet "Manipulation" abgelehnt []  verstehen
+lernbegleiter-ls107 190 x-berechnet "Als Argument gegen Planung heisst das: M" abgelehnt []  verstehen
+lernbegleiter-ls107 191 l "Beispiel: Eine Fachperson überredet eine" bearbeitbar []  verstehen
+lernbegleiter-ls107 192 x-berechnet "Careum HKB B (2021), S. 19" abgelehnt []  verstehen
+lernbegleiter-ls107 193 x-berechnet "Spontanität" abgelehnt []  verstehen
+lernbegleiter-ls107 194 x-berechnet "Gegen eine Planung heisst es, sie verhin" abgelehnt []  verstehen
+lernbegleiter-ls107 195 l "Beispiel: Eine Fachperson hat mehrere Ak" abgelehnt []  verstehen
+lernbegleiter-ls107 196 x-berechnet "Careum HKB B (2021), S. 19 bis 20" abgelehnt []  verstehen
+lernbegleiter-ls107 197 x-berechnet "Evaluation" abgelehnt []  verstehen
+lernbegleiter-ls107 198 x-berechnet "Über Ziele lässt sich nur nachdenken, we" abgelehnt []  verstehen
+lernbegleiter-ls107 199 l "Beispiel: Nach einem Angebot prüft die F" bearbeitbar []  verstehen
+lernbegleiter-ls107 200 x-berechnet "Careum HKB B (2021), S. 20" abgelehnt []  verstehen
+lernbegleiter-ls107 201 x-berechnet "Argumente für eine Planung" abgelehnt []  verstehen
+lernbegleiter-ls107 202 x-berechnet "Das Lehrmittel nennt neun: Ziele, Sicher" abgelehnt []  verstehen
+lernbegleiter-ls107 203 l "Beispiel: Wer plant, kann später begründ" bearbeitbar []  verstehen
+lernbegleiter-ls107 204 x-berechnet "Careum HKB B (2021), S. 20" abgelehnt []  verstehen
+lernbegleiter-ls107 205 x-berechnet "Argumente gegen eine Planung" abgelehnt []  verstehen
+lernbegleiter-ls107 206 x-berechnet "Das Lehrmittel nennt fünf: Verplanung, M" abgelehnt []  verstehen
+lernbegleiter-ls107 207 l "Beispiel: «Für einen genauen Plan fehlt " bearbeitbar []  verstehen
+lernbegleiter-ls107 208 x-berechnet "Careum HKB B (2021), S. 19" abgelehnt []  verstehen
+lernbegleiter-ls107 209 l "Dazu üben" abgelehnt []  verstehen
+lernbegleiter-ls107 210 x-mehrfach "Lernziel 2" abgelehnt ["Ein Teil dieses Textes steht 3-mal im Skript der Datei. Das Werkzeug kann nicht sagen, w  verstehen
+lernbegleiter-ls107 211 x-berechnet "K2" abgelehnt []  verstehen
+lernbegleiter-ls107 212 x-mehrfach "Ich kann den Begriff Planung definieren " abgelehnt []  verstehen
+lernbegleiter-ls107 213 x-berechnet "Was Planung ist" abgelehnt []  verstehen
+lernbegleiter-ls107 214 l "Planung ist die gedankliche Vorwegnahme " bearbeitbar-aber-Schreiben-abgelehnt []  verstehen
+lernbegleiter-ls107 215 l "Nachlesen: Careum HKB B (2021), S. 18" bearbeitbar []  verstehen
+lernbegleiter-ls107 216 x-berechnet "Planungsinstrumente" abgelehnt ["Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und läs  verstehen
+lernbegleiter-ls107 217 l "Planungsinstrumente heissen im Lehrmitte" bearbeitbar-aber-Schreiben-abgelehnt []  verstehen
+lernbegleiter-ls107 218 l "Nachlesen: Careum HKB B (2021), S. 18, 2" bearbeitbar []  verstehen
+lernbegleiter-ls107 219 x-berechnet "Planung" abgelehnt ["Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und läs  verstehen
+lernbegleiter-ls107 220 x-mehrfach "Planung ist die gedankliche Vorwegnahme " abgelehnt ["Ein Teil dieses Textes steht 4-mal im Skript der Datei. Das Werkzeug kann nicht sagen, w  verstehen
+lernbegleiter-ls107 221 l "Beispiel: Eine Fachperson überlegt am Vo" bearbeitbar []  verstehen
+lernbegleiter-ls107 222 x-berechnet "Careum HKB B (2021), S. 18" abgelehnt ["Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und läs  verstehen
+lernbegleiter-ls107 223 x-berechnet "Planungsinstrument" abgelehnt []  verstehen
+lernbegleiter-ls107 224 l "Planungsinstrument und Planungshilfe mei" bearbeitbar-aber-Schreiben-abgelehnt []  verstehen
+lernbegleiter-ls107 225 l "Beispiel: Alle Fachpersonen einer Instit" bearbeitbar []  verstehen
+lernbegleiter-ls107 226 x-berechnet "Careum HKB B (2021), S. 18 und 20" abgelehnt ["Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und läs  verstehen
+lernbegleiter-ls107 227 x-berechnet "Stundenplan" abgelehnt []  verstehen
+lernbegleiter-ls107 228 x-berechnet "Ein Raster für die Tagesplanung mit den " abgelehnt []  verstehen
+lernbegleiter-ls107 229 l "Beispiel: In der Zeile 14:00 steht die A" bearbeitbar []  verstehen
+lernbegleiter-ls107 230 x-berechnet "Careum HKB B (2021), S. 20 bis 21" abgelehnt []  verstehen
+lernbegleiter-ls107 231 x-berechnet "Zeit- und Arbeitsplan" abgelehnt []  verstehen
+lernbegleiter-ls107 232 l "Ein Plan, den das Team vorbereitet. Er l" bearbeitbar-aber-Schreiben-abgelehnt []  verstehen
+lernbegleiter-ls107 233 l "Beispiel: Vor einem Anlass tragen alle e" bearbeitbar []  verstehen
+lernbegleiter-ls107 234 x-berechnet "HEP Band 2 (2022), S. 296" abgelehnt ["Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und läs  verstehen
+lernbegleiter-ls107 235 l "Fragenraster" bearbeitbar-aber-Schreiben-abgelehnt []  verstehen
+lernbegleiter-ls107 236 l "Ein Raster mit sechs Fragen zur Planung " bearbeitbar-aber-Schreiben-abgelehnt []  verstehen
+lernbegleiter-ls107 237 l "Beispiel: Vor einem Angebot beantwortet " bearbeitbar []  verstehen
