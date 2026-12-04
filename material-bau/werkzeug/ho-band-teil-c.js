@@ -448,7 +448,7 @@ module.exports = function (T) {
     vm.runInContext(fs.readFileSync(path.join(T.P, 'src', 'js', '35o-ho-band.js'), 'utf8'), c2, { filename: '35o-ho-band.js' });
     var HB = c2.LW.hoBand; HB.an = function () { return true; };
     'bibliothek.papierkorb bibliothek.filter-zuruecksetzen meine-bilder.verwalten dokument.papierkorb dokument.lernsituation pdfwerkstatt.zeigen'.split(' ').forEach(function (k) {
-      pruefe('C31 durch (nicht gesperrt): ' + k, HB.betroffen(k) === false && HB.grund({ b: k }) === undefined);
+      pruefe('C31 durch (nicht gesperrt): ' + k, HB.betroffen(k) === false && HB.grund({ b: k }) === undefined && HB.grundText(k) === null && HB.aktiv(k) === true && HB.status(k) === 'durch');
     });
     pruefe('C31 ähnliche Kennung bleibt betroffen', HB.betroffen('dokument.papierkorb-leeren') === true);
     'fassungen.zeigen dokument.klassenkopie import.docx import.pptx umfluss.ignorieren folien.layout folien.layout-zuruecksetzen ansicht.lernende'.split(' ').forEach(function (k) {
@@ -457,6 +457,34 @@ module.exports = function (T) {
     'ablage.migration-pruefen seite.doppelseiten rahmen.autofit-text projekt.speichern projekt.speichern-v2 ablage.sicherung-datei projekt.speichern-geschuetzt projekt.laden serie.zeigen import.html verzeichnis.kuerzel panel:folien-layout felder.einfuegen.auswahl felder.einfuegen.liste'.split(' ').forEach(function (k) {
       gleich('C31 David 04.12. noch nicht gebaut: ' + k, HB.status(k), 'noch nicht gebaut');
     });
+  })();
+
+  /* C32 (A4) Vorschläge umschaltbar und dauerhaft (fett, kursiv, Markierung, Kommentar; Master baut Agent A) */
+  (function () {
+    var qT = qA, sB = R.formatiere(a, m(qT, 0, 0, 0, 3, a), 'fett', 'b'), sS = R.formatiere(a, m(qT, 0, 0, 0, 3, a), 'fett', 'strong');
+    diff('C32 fett b', H, sB, { alt: 'Ein', neu: '<b>Ein</b>' }); diff('C32 fett strong', H, sS, { alt: 'Ein', neu: '<strong>Ein</strong>' });
+    diff('C32 kursiv i', H, R.formatiere(a, m(qT, 0, 0, 0, 3, a), 'kursiv', 'i'), { alt: 'Ein', neu: '<i>Ein</i>' });
+    diff('C32 kursiv em', H, R.formatiere(a, m(qT, 0, 0, 0, 3, a), 'kursiv', 'em'), { alt: 'Ein', neu: '<em>Ein</em>' });
+    var Hm = H.replace('<p id="a">', '<p id="a"><strong>x</strong> <strong>y</strong> '), am = Q.analysiere(Hm), qm = qVon(am, 'p', 0), tk = Q.textknoten(am, qm);
+    var sm = R.formatiere(am, { q: qm, i0: tk.length - 1, o0: 1, i1: tk.length - 1, o1: 5, anzahl: tk.length, texte: tk.slice(-1).map(function (t) { return t.wert; }) }, 'fett', 'mehrheit');
+    enthaelt('C32 fett mehrheit = strong, wenn die Datei mehr strong hat', sm, '<strong>');
+    /* Umschalten und Neuladen (UI-Teil mit Attrappen; Ablage im Speicher) */
+    var speicher = {};
+    function sofort(v) { return { then: function (f) { return sofort(f ? f(v) : v); }, catch: function () { return this; } }; }   // synchron wie ein erfülltes Promise
+    function neu() {
+      var c = { console: console, document: {}, setTimeout: setTimeout }; c.window = c;
+      c.LW = { ui: { toast: function () {} }, an: function () {}, hoQuelle: Q, ablage: { wert: function (k) { return sofort(speicher[k] === undefined ? null : JSON.parse(speicher[k])); }, wertSetzen: function (k, v) { speicher[k] = JSON.stringify(v); return sofort(); } } };
+      vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(T.P, 'src', 'js', '35o-ho-band.js'), 'utf8'), c, { filename: '35o-ho-band.js' }); return c.LW.hoBand;
+    }
+    var B1 = neu(), werte = B1.VORSCHLAG_WERTE;
+    gleich('C32 Werte', JSON.stringify(werte), JSON.stringify({ fettTag: ['mehrheit', 'b', 'strong'], kursivTag: ['mehrheit', 'i', 'em'], markierung: [false, true], kommentar: ['attribut', 'html-kommentar'] }));
+    B1.setzeVorschlag('fettTag', 'xyz'); gleich('C32 falscher Wert abgelehnt', B1.vorschlag.fettTag, 'mehrheit');
+    Object.keys(werte).forEach(function (n) { werte[n].forEach(function (w) { B1.setzeVorschlag(n, w); gleich('C32 gesetzt ' + n + '=' + w, B1.vorschlag[n], w); }); });
+    B1.setzeVorschlag('fettTag', 'strong'); B1.setzeVorschlag('kursivTag', 'em'); B1.setzeVorschlag('markierung', true); B1.setzeVorschlag('kommentar', 'html-kommentar');
+    gleich('C32 Markierung wirkt', B1.mitMarke('<p>x</p>'), '<p data-lw-band="">x</p>');
+    var B2 = neu(), geladen = null; B2.vorschlaegeLaden().then(function (v) { geladen = v; });
+    gleich('C32 nach Neuladen gleich', JSON.stringify(geladen), JSON.stringify({ fettTag: 'strong', kursivTag: 'em', markierung: true, kommentar: 'html-kommentar', master: 'stilregel' }));
+    B2.setzeVorschlag('markierung', false); gleich('C32 Markierung aus wirkt', B2.mitMarke('<p>x</p>'), '<p>x</p>');
   })();
   T.fehler = (T.fehler || 0) + fehler0; T.ok = (T.ok || 0) + ok0;
 };
