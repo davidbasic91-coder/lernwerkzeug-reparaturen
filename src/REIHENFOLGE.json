@@ -210,6 +210,7 @@
  "js/35p-g-anzeige.js",
  "js/35p-f-vorlage.js",
  "js/35p-i-panels.js",
+ "js/35p-h-rest.js",
 
  "js/36-felder.js",
  "js/37-serie.js",
