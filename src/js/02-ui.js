@@ -427,7 +427,8 @@
     });
   };
   /* Eingabe statt prompt() */
-  ui.eingabe = function (titel, label, wert, jaText) {
+  /* opt.erlaubeLeer (Welle 1, F9): leere Eingabe ist gültig und ergibt «» (der Aufrufer sagt, was «leer» heisst); ohne die Option bleibt sie verweigert wie bisher */
+  ui.eingabe = function (titel, label, wert, jaText, opt) {
     return new Promise(function (ok) {
       var entschieden = false;
       var feld = el('input', { class: 'lw-eingabe', type: 'text', value: wert || '' });
@@ -437,7 +438,7 @@
         knoepfe: [
           { text: 'Abbrechen', art: 'ghost' },
           { text: jaText || 'Übernehmen', art: 'haupt', aktion: function () {
-            if (!feld.value.trim()) { feld.focus(); return false; }
+            if (!feld.value.trim() && !(opt && opt.erlaubeLeer)) { feld.focus(); return false; }
             entschieden = true; ok(feld.value.trim());
           } }
         ],

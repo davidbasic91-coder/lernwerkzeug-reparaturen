@@ -3155,7 +3155,7 @@
       B.letzteZeit = { summe: z.summeMin, soll: z.sollMin, auftraege: z.auftraege.length };
       var t = z.auftraege.length ? z.summeMin + ' Min. verplant in ' + z.auftraege.length + (z.auftraege.length === 1 ? ' Auftrag' : ' Aufträgen') + '.' : 'In der Datei steht keine Zeitangabe («n Min.» direkt unter einer Überschrift).';
       if (z.sollMin) t += ' Sollzeit ' + z.sollMin + ' Min.: ' + (z.differenz >= 0 ? 'noch ' + z.differenz + ' Min. frei.' : (-z.differenz) + ' Min. zu viel.');
-      return ui.eingabe('Zeitbilanz', t + ' Sollzeit in Minuten (leer lassen = keine):', soll || '', 'Sollzeit setzen').then(function (v) {
+      return ui.eingabe('Zeitbilanz', t + ' Sollzeit in Minuten (leer lassen = keine):', soll || '', 'Sollzeit setzen', { erlaubeLeer: true }).then(function (v) {
         if (v === null || v === undefined) return true; v = String(v).trim();
         if (v && !/^\d{1,4}$/.test(v)) { toast('Sollzeit: ganze Minuten, z. B. 90.'); return false; }
         var b = O().analyse(); return schreibe('Sollzeit', R.meta(b, 'lw-soll-minuten', v || null));
