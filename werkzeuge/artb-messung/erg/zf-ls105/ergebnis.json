@@ -1,0 +1,292 @@
+{
+ "kurz": "zf-ls105",
+ "datei": "/private/tmp/claude-501/s/158647620193/scratchpad/nacht/m1b/dateien/zf-ls105.html",
+ "shaKopie": "2e4783eeaad7fc437d33d06be3348dcb51a04f54466544976fa6af5cb377d597",
+ "start": "2026-12-04T07:25:06.202Z",
+ "laeufe": [
+  {
+   "ziel": {
+    "typ": "waise",
+    "nr": 14,
+    "wert": "Selbstbestimmung",
+    "sichtbar": true,
+    "erwartetBearbeitbar": true
+   },
+   "schritte": [
+    {
+     "s": "nummer",
+     "gleich": true
+    },
+    {
+     "s": "ziel",
+     "wert": "Selbstbestimmung",
+     "wort": "Selbstbestimmung",
+     "rect": {
+      "x": 369.6640625,
+      "y": 167,
+      "w": 415.328125,
+      "h": 68
+     },
+     "innerH": 916,
+     "zu": false,
+     "summary": null,
+     "el": "SPAN.bs-d"
+    },
+    {
+     "s": "doppelklick",
+     "nach": {
+      "ce": {
+       "tag": "span",
+       "cls": "bs-d",
+       "text": "Selbstbestimmung"
+      },
+      "auswahl": "Selbstbestimmung"
+     },
+     "toasts": []
+    },
+    {
+     "s": "nach-enter",
+     "toasts": []
+    },
+    {
+     "s": "ansicht-nach-enter",
+     "treffer": [
+      "SPAN.bs-d: ZQb ermöglichen"
+     ]
+    },
+    {
+     "s": "download1",
+     "bytes": 201891,
+     "sha": "6f60a2fc8094eea8569d9d7befcded76ca4d19c67e3f09a410d40251a8402290",
+     "vergleich": "Kopie 201904 Bytes, sha 2e4783eeaad7fc43\nDownload 201891 Bytes, sha 6f60a2fc8094eea8\nerste Abweichung Byte 71401 | gemeinsames Ende ab Byte (Kopie) 71417 (Download) 71404\nalt-Bytes 16 'Selbstbestimmung' | neu-Bytes 3 'ZQb'\nZusammenhang Kopie   : 'serif\">BKU1, Fachliche Zusammenfassung</div>\\n  <h1>LS 1.05: Selbstbestimmung ermöglichen und Entscheidungsfindung u'\nZusammenhang Download: 'serif\">BKU1, Fachliche Zusammenfassung</div>\\n  <h1>LS 1.05: ZQb ermöglichen und Entscheidungsfindung u'\nausserhalb [p, Ende) verschieden: 0 (Präfix 71401 + Suffix 130487 = 201888 gleiche Bytes von 201904 bzw. 201891 )\n"
+    },
+    {
+     "s": "rueckgaengig",
+     "quelleGleichOriginal": true
+    },
+    {
+     "s": "download2",
+     "sha": "2e4783eeaad7fc437d33d06be3348dcb51a04f54466544976fa6af5cb377d597",
+     "gleichKopie": true
+    }
+   ],
+   "ergebnis": {
+    "bearbeitbar": true,
+    "ort": "koerper",
+    "sha1": "6f60a2fc8094eea8569d9d7befcded76ca4d19c67e3f09a410d40251a8402290",
+    "sha2": "2e4783eeaad7fc437d33d06be3348dcb51a04f54466544976fa6af5cb377d597",
+    "sha2GleichKopie": true,
+    "neuInAnsicht": 1,
+    "vergleich": "Kopie 201904 Bytes, sha 2e4783eeaad7fc43\nDownload 201891 Bytes, sha 6f60a2fc8094eea8\nerste Abweichung Byte 71401 | gemeinsames Ende ab Byte (Kopie) 71417 (Download) 71404\nalt-Bytes 16 'Selbstbestimmung' | neu-Bytes 3 'ZQb'\nZusammenhang Kopie   : 'serif\">BKU1, Fachliche Zusammenfassung</div>\\n  <h1>LS 1.05: Selbstbestimmung ermöglichen und Entscheidungsfindung u'\nZusammenhang Download: 'serif\">BKU1, Fachliche Zusammenfassung</div>\\n  <h1>LS 1.05: ZQb ermöglichen und Entscheidungsfindung u'\nausserhalb [p, Ende) verschieden: 0 (Präfix 71401 + Suffix 130487 = 201888 gleiche Bytes von 201904 bzw. 201891 )\n",
+    "toastsNachEnter": []
+   }
+  },
+  {
+   "ziel": {
+    "typ": "erz",
+    "art": "l",
+    "grund": null,
+    "nr": 12,
+    "wert": "Fachliche Zusammenfassung",
+    "sichtbar": true,
+    "erwartetBearbeitbar": true
+   },
+   "schritte": [
+    {
+     "s": "nummer",
+     "gleich": true
+    },
+    {
+     "s": "ziel",
+     "wert": "Fachliche Zusammenfassung",
+     "wort": "Fachliche",
+     "rect": {
+      "x": 299.0546875,
+      "y": 66,
+      "w": 60.109375,
+      "h": 16
+     },
+     "innerH": 916,
+     "zu": false,
+     "summary": null,
+     "el": "SPAN.bs-aug"
+    },
+    {
+     "s": "doppelklick",
+     "nach": {
+      "ce": {
+       "tag": "span",
+       "cls": "bs-aug",
+       "text": "Fachliche Zusammenfassung"
+      },
+      "auswahl": "Fachliche"
+     },
+     "toasts": []
+    },
+    {
+     "s": "nach-enter",
+     "toasts": [
+      "Geändert: Das Skript der Datei erzeugt den neuen Text."
+     ]
+    },
+    {
+     "s": "ansicht-nach-enter",
+     "treffer": [
+      "SPAN.bs-aug: ZQb Zusammenfassung"
+     ]
+    },
+    {
+     "s": "download1",
+     "bytes": 201898,
+     "sha": "228d29d8b7b93d13e30daf7eb075050c3294584afa334c5e90d4fd70443a4f1f",
+     "vergleich": "Kopie 201904 Bytes, sha 2e4783eeaad7fc43\nDownload 201898 Bytes, sha 228d29d8b7b93d13\nerste Abweichung Byte 160719 | gemeinsames Ende ab Byte (Kopie) 160728 (Download) 160722\nalt-Bytes 9 'Fachliche' | neu-Bytes 3 'ZQb'\nZusammenhang Kopie   : \";\\n  var aug=neu('span','bs-aug',true);aug.innerHTML='<i></i>Fachliche Zusammenfassung';\\n  htext.appendChild(a\"\nZusammenhang Download: \";\\n  var aug=neu('span','bs-aug',true);aug.innerHTML='<i></i>ZQb Zusammenfassung';\\n  htext.appendChild(a\"\nausserhalb [p, Ende) verschieden: 0 (Präfix 160719 + Suffix 41176 = 201895 gleiche Bytes von 201904 bzw. 201898 )\n"
+    },
+    {
+     "s": "rueckgaengig",
+     "quelleGleichOriginal": true
+    },
+    {
+     "s": "download2",
+     "sha": "2e4783eeaad7fc437d33d06be3348dcb51a04f54466544976fa6af5cb377d597",
+     "gleichKopie": true
+    }
+   ],
+   "ergebnis": {
+    "bearbeitbar": true,
+    "ort": "skript",
+    "sha1": "228d29d8b7b93d13e30daf7eb075050c3294584afa334c5e90d4fd70443a4f1f",
+    "sha2": "2e4783eeaad7fc437d33d06be3348dcb51a04f54466544976fa6af5cb377d597",
+    "sha2GleichKopie": true,
+    "neuInAnsicht": 1,
+    "vergleich": "Kopie 201904 Bytes, sha 2e4783eeaad7fc43\nDownload 201898 Bytes, sha 228d29d8b7b93d13\nerste Abweichung Byte 160719 | gemeinsames Ende ab Byte (Kopie) 160728 (Download) 160722\nalt-Bytes 9 'Fachliche' | neu-Bytes 3 'ZQb'\nZusammenhang Kopie   : \";\\n  var aug=neu('span','bs-aug',true);aug.innerHTML='<i></i>Fachliche Zusammenfassung';\\n  htext.appendChild(a\"\nZusammenhang Download: \";\\n  var aug=neu('span','bs-aug',true);aug.innerHTML='<i></i>ZQb Zusammenfassung';\\n  htext.appendChild(a\"\nausserhalb [p, Ende) verschieden: 0 (Präfix 160719 + Suffix 41176 = 201895 gleiche Bytes von 201904 bzw. 201898 )\n",
+    "toastsNachEnter": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ]
+   }
+  },
+  {
+   "ziel": {
+    "typ": "erz",
+    "art": "k",
+    "grund": null,
+    "nr": 50,
+    "wert": "Worum es geht",
+    "sichtbar": true,
+    "erwartetBearbeitbar": true
+   },
+   "schritte": [
+    {
+     "s": "nummer",
+     "gleich": true
+    },
+    {
+     "s": "ziel",
+     "wert": "Worum es geht",
+     "wort": "Worum",
+     "rect": {
+      "x": 246.328125,
+      "y": 776.8125,
+      "w": 48.65625,
+      "h": 17
+     },
+     "innerH": 916,
+     "zu": false,
+     "summary": null,
+     "el": "SPAN.bs-sp-t"
+    },
+    {
+     "s": "doppelklick",
+     "nach": {
+      "ce": {
+       "tag": "span",
+       "cls": "bs-sp-t",
+       "text": "Worum es geht"
+      },
+      "auswahl": "Worum"
+     },
+     "toasts": []
+    },
+    {
+     "s": "nach-enter",
+     "toasts": [
+      "Geändert: Das Skript der Datei erzeugt den neuen Text."
+     ]
+    },
+    {
+     "s": "ansicht-nach-enter",
+     "treffer": [
+      "SPAN.bs-sp-t: ZQb es geht",
+      "H2.: ZQb es geht"
+     ]
+    },
+    {
+     "s": "download1",
+     "bytes": 201902,
+     "sha": "a2490633045ea12ad8e2c54f7dd72ee91a73cf44200332750259c0fb1853f7b7",
+     "vergleich": "Kopie 201904 Bytes, sha 2e4783eeaad7fc43\nDownload 201902 Bytes, sha a2490633045ea12a\nerste Abweichung Byte 72137 | gemeinsames Ende ab Byte (Kopie) 72142 (Download) 72140\nalt-Bytes 5 'Worum' | neu-Bytes 3 'ZQb'\nZusammenhang Kopie   : '  </dl>\\n</section>\\n\\n<!-- 2 WORUM ES GEHT -->\\n<h2 id=\"worum\">Worum es geht</h2>\\n<p>Wir treffen täglich zw'\nZusammenhang Download: '  </dl>\\n</section>\\n\\n<!-- 2 WORUM ES GEHT -->\\n<h2 id=\"worum\">ZQb es geht</h2>\\n<p>Wir treffen täglich zw'\nausserhalb [p, Ende) verschieden: 0 (Präfix 72137 + Suffix 129762 = 201899 gleiche Bytes von 201904 bzw. 201902 )\n"
+    },
+    {
+     "s": "rueckgaengig",
+     "quelleGleichOriginal": true
+    },
+    {
+     "s": "download2",
+     "sha": "2e4783eeaad7fc437d33d06be3348dcb51a04f54466544976fa6af5cb377d597",
+     "gleichKopie": true
+    }
+   ],
+   "ergebnis": {
+    "bearbeitbar": true,
+    "ort": "koerper",
+    "sha1": "a2490633045ea12ad8e2c54f7dd72ee91a73cf44200332750259c0fb1853f7b7",
+    "sha2": "2e4783eeaad7fc437d33d06be3348dcb51a04f54466544976fa6af5cb377d597",
+    "sha2GleichKopie": true,
+    "neuInAnsicht": 2,
+    "vergleich": "Kopie 201904 Bytes, sha 2e4783eeaad7fc43\nDownload 201902 Bytes, sha a2490633045ea12a\nerste Abweichung Byte 72137 | gemeinsames Ende ab Byte (Kopie) 72142 (Download) 72140\nalt-Bytes 5 'Worum' | neu-Bytes 3 'ZQb'\nZusammenhang Kopie   : '  </dl>\\n</section>\\n\\n<!-- 2 WORUM ES GEHT -->\\n<h2 id=\"worum\">Worum es geht</h2>\\n<p>Wir treffen täglich zw'\nZusammenhang Download: '  </dl>\\n</section>\\n\\n<!-- 2 WORUM ES GEHT -->\\n<h2 id=\"worum\">ZQb es geht</h2>\\n<p>Wir treffen täglich zw'\nausserhalb [p, Ende) verschieden: 0 (Präfix 72137 + Suffix 129762 = 201899 gleiche Bytes von 201904 bzw. 201902 )\n",
+    "toastsNachEnter": [
+     "Geändert: Das Skript der Datei erzeugt den neuen Text."
+    ]
+   }
+  }
+ ],
+ "bestand": {
+  "stellen": 66,
+  "woerter": 195,
+  "sichtbarStellen": 32,
+  "sichtbarWoerter": 76,
+  "bearbStellen": 60,
+  "bearbWoerter": 188,
+  "sichtbarBearbStellen": 26,
+  "sichtbarBearbWoerter": 69,
+  "je": {
+   "S1-waise": {
+    "stellen": 35,
+    "woerter": 123,
+    "bearb": 35
+   },
+   "l": {
+    "stellen": 12,
+    "woerter": 31,
+    "bearb": 12
+   },
+   "x-berechnet": {
+    "stellen": 5,
+    "woerter": 6,
+    "bearb": 0
+   },
+   "k": {
+    "stellen": 13,
+    "woerter": 34,
+    "bearb": 13
+   },
+   "x-attribut": {
+    "stellen": 1,
+    "woerter": 1,
+    "bearb": 0
+   }
+  },
+  "gruende": {},
+  "quelleKnoten": 1367
+ },
+ "ende": "2026-12-04T07:27:47.656Z"
+}

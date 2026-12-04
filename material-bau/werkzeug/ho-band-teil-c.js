@@ -141,19 +141,41 @@ module.exports = function (T) {
   enthaelt('C15 Stilblock mit Einstellungen', s, '<style data-lw-stil="kopffuss" data-lw-kf-format="1" data-lw-kf-abstand="10" data-lw-kf-relativ="1">');
   enthaelt('C15 Erste Seite anders', s, ':nth-child(1 of :is(section,div,article).page) [data-lw-kf="erste"]{display:grid}');
   enthaelt('C15 Zähler an der Seite', s, ':is(section,div,article).page{counter-increment:lw-seite;position:relative}');
-  gleich('C15 Seite ohne Lage + absolute Elemente', R.kopffuss(Q.analysiere(KH.replace('.page{width:210mm}', '.page{width:210mm}.el{position:absolute}')), ke, {}), { fehler: 'lage' });
+  /* nacht-kopffuss: «lage» lehnt nur ab, wenn ein absolut gesetztes Element IN einer Seite ohne positionierten Vorfahren steht (Gegenproben: ohne solches Element, mit positioniertem Vorfahren, fixed) */
+  var KA = KH.replace('.page{width:210mm}', '.page{width:210mm}.el{position:absolute}').replace('<p>Zwei</p>', '<p class="el">Zwei</p>');
+  gleich('C15 Seite ohne Lage + absolutes Element in der Seite', R.kopffuss(Q.analysiere(KA), ke, {}), { fehler: 'lage' });
+  pruefe('C15 lage: ohne absolutes Element in einer Seite geht es', typeof R.kopffuss(Q.analysiere(KH.replace('.page{width:210mm}', '.page{width:210mm}.el{position:absolute}')), ke, {}) === 'string');
+  pruefe('C15 lage: absolutes Element in positioniertem Kasten geht es', typeof R.kopffuss(Q.analysiere(KA.replace('<p class="el">Zwei</p>', '<div class="box"><p class="el">Zwei</p></div>').replace('.el{position:absolute}', '.el{position:absolute}.box{position:relative}')), ke, {}) === 'string');
+  pruefe('C15 lage: Kasten mit Vorfahren-Selektor zählt nicht als positioniert (Ablehnung bleibt)', R.kopffuss(Q.analysiere(KA.replace('<p class="el">Zwei</p>', '<div class="box"><p class="el">Zwei</p></div>').replace('.el{position:absolute}', '.el{position:absolute}.x .box{position:relative}')), ke, {}).fehler === 'lage');
+  pruefe('C15 lage: fixed verschiebt sich nicht', typeof R.kopffuss(Q.analysiere(KA.replace('position:absolute', 'position:fixed')), ke, {}) === 'string');
+  pruefe('C15 lage: absolut im style-Attribut erkannt', R.kopffuss(Q.analysiere(KH.replace('<p>Zwei</p>', '<p style="position:absolute;top:5mm">Zwei</p>')), ke, {}).fehler === 'lage');
   var kp = R.kopffuss(Q.analysiere(KH.replace('.page{width:210mm}', 'section.page{width:210mm;position:relative}.el{position:absolute}')), ke, {}); enthaelt('C15 Seite mit Lage: keine eigene', kp, ':is(section,div,article).page{counter-increment:lw-seite}[');
   pruefe('C15 Seite mit Lage erkannt', R.seitePositioniert(Q.analysiere(KH.replace('.page{width:210mm}', '@media screen{.page{position:relative}}'))) && !R.seitePositioniert(Q.analysiere(KH.replace('.page{width:210mm}', '.page p{position:relative}'))));
   var kl = R.kopffussLies(Q.analysiere(s)); gleich('C15 Einstellungen zurückgelesen', JSON.parse(JSON.stringify([kl.kopf.alle, kl.fuss.alle, kl.fuss.erste, kl.erste, kl.gerade, kl.abstand])), [['{titel}', '', 'LS 1.05'], ['', 'Seite {seite} von {seiten}', ''], ['', '', ''], true, false, 10]);
   gleich('C15 Kopf-/Fusszeile entfernen = Original', R.kopffussWeg(Q.analysiere(s)), KH);
   var s3 = R.kopffuss(Q.analysiere(s), { kopf: kl.kopf, fuss: kl.fuss, format: 'i', abstand: 10 }, { titel: 'Dossier' }); diff('C15 Format ändern', s, s3);
   enthaelt('C15 römische Zahlen', s3, 'counter(lw-seite,lower-roman)'); gleich('C15 nicht doppelt', s3.split('<div data-lw-kopffuss="kopf">').length - 1, 3);
-  gleich('C15 Kopf-/Fusszeile: Datei zählt selbst', R.kopffuss(Q.analysiere(KH.replace('.page{width:210mm}', '.page{width:210mm;counter-increment:s}')), ke, {}), { fehler: 'zaehler' });
+  /* nacht-kopffuss: Zählt die Datei die Seiten selbst (counter-increment an .page), zeigt die Zeile DEREN Zähler; das Werkzeug zählt nicht mit, die Zähler der Datei bleiben unberührt */
+  var kz = R.kopffuss(Q.analysiere(KH.replace('.page{width:210mm}', '.page{width:210mm;counter-increment:s}')), ke, {});
+  pruefe('C15 Datei zählt Seiten selbst: kein Fehler', typeof kz === 'string');
+  enthaelt('C15 Datei zählt selbst: Zeile zeigt den Zähler der Datei', kz, '[data-lw-seitenzahl]::after{content:counter(s,decimal)}');
+  pruefe('C15 Datei zählt selbst: Werkzeug zählt nicht mit (kein lw-seite)', kz.indexOf('counter-increment:lw-seite') < 0 && kz.indexOf('counter(lw-seite') < 0);
+  pruefe('C15 Datei zählt selbst: Regel der Datei unverändert', kz.indexOf('<style>.page{width:210mm;counter-increment:s}</style>') >= 0);
+  enthaelt('C15 Datei zählt selbst: Zähler im Stilblock gemerkt', kz, 'data-lw-kf-zaehler="s"');
+  gleich('C15 Datei zählt selbst: entfernen = Original', R.kopffussWeg(Q.analysiere(kz)), KH.replace('.page{width:210mm}', '.page{width:210mm;counter-increment:s}'));
+  gleich('C15 Seitenzähler: Name bei Zahl und mehreren Namen', [R.seitenZaehler(Q.analysiere(KH.replace('.page{width:210mm}', 'section.page,.x{counter-increment:pg 1 q}'))), R.seitenZaehler(Q.analysiere(KH.replace('.page{width:210mm}', '.page{counter-increment:none}'))), R.seitenZaehler(Q.analysiere(KH.replace('.page{width:210mm}', '.page{counter-increment:a 0 b}')))], ['pg', null, 'b']);
+  var kzf = R.kopffuss(Q.analysiere(kz), { kopf: {}, fuss: { alle: ['', '{seite}', ''] }, format: 'I' }, {}); enthaelt('C15 Datei zählt selbst: Format ändern', kzf, 'counter(s,upper-roman)'); gleich('C15 Datei zählt selbst: nicht doppelt', kzf.split('<div data-lw-kopffuss="fuss">').length - 1, 3);
+  /* Zähler an anderen Elementen (Schritte, Listen) stören nicht: das Werkzeug zählt unter eigenem Namen */
+  var ks = R.kopffuss(Q.analysiere(KH.replace('.page{width:210mm}', '.page{width:210mm}.steps{counter-reset:s}.steps li{counter-increment:s}')), ke, {});
+  pruefe('C15 Zähler an Listen: kein Fehler, eigener Zähler lw-seite', typeof ks === 'string' && ks.indexOf(':is(section,div,article).page{counter-increment:lw-seite;position:relative}') >= 0 && ks.indexOf('counter(lw-seite,decimal)') >= 0);
+  pruefe('C15 Seite mit ::after der Seite lehnt weiter ab; Pseudo an Kindern (.page .band:after) nicht', R.kopffuss(Q.analysiere(KH.replace('.page{width:210mm}', '.page[style*="--p"] .band:after{height:4px}')), ke, {}) .fehler === undefined);
   gleich('C15 Kopf-/Fusszeile: Seite hat ::after', R.kopffuss(Q.analysiere(KH.replace('.page{width:210mm}', '.page::after{content:"x"}')), ke, {}), { fehler: 'seitenPseudo' });
   gleich('C15 Kopf-/Fusszeile ohne Seiten', R.kopffuss(Q.analysiere('<html><head></head><body><p>x</p></body></html>'), ke, {}), { fehler: 'seite' });
   var kv = R.kopffuss(Q.analysiere(KH.replace('.page{width:210mm}', '.page p:last-child{margin:0}')), ke, {}); enthaelt('C15 bei :last-child am Seitenanfang', kv, '<section class="page"><div data-lw-kopffuss="kopf">');
   gleich('C15 Kinderregeln in fremden Kästen zählen nicht', JSON.parse(JSON.stringify(R.kinderRegeln(Q.analysiere(KH.replace('.page{width:210mm}', '.page:last-child{x:1}.box > .bd p:last-child{x:1}.tbl tr:nth-child(even) td{x:1}'))))), { vorn: false, hinten: false });
-  gleich('C15 Kinderregeln direkt in der Seite', JSON.parse(JSON.stringify(R.kinderRegeln(Q.analysiere(KH.replace('.page{width:210mm}', '.page > p:first-child{x:1}div:last-of-type{x:1}'))))), { vorn: true, hinten: true });
+  gleich('C15 Kinderregeln direkt in der Seite', JSON.parse(JSON.stringify(R.kinderRegeln(Q.analysiere(KH.replace('.page{width:210mm}', '.page > p:first-child{x:1}p:last-of-type{x:1}'))))), { vorn: true, hinten: true });
+  gleich('C15 Kinderregeln: Klasse ohne Kind in einer Seite zählt nicht', JSON.parse(JSON.stringify(R.kinderRegeln(Q.analysiere(KH.replace('.page{width:210mm}', '.fm:last-child{x:1}.sn:not(:first-child):before{x:1}td:first-child{x:1}'))))), { vorn: false, hinten: false });
+  gleich('C15 Kinderregeln: Klasse mit Kind in einer Seite zählt', JSON.parse(JSON.stringify(R.kinderRegeln(Q.analysiere(KH.replace('.page{width:210mm}', '.fm:last-child{x:1}').replace('<p>Eins</p>', '<p class="fm">Eins</p>'))))), { vorn: false, hinten: true });
   gleich('C15 Kopf-/Fusszeile: Kinderregeln vorn und hinten', R.kopffuss(Q.analysiere(KH.replace('.page{width:210mm}', 'p:last-child,p:first-child{margin:0}')), ke, {}), { fehler: 'kinderRegeln' });
   enthaelt('C15 Escape im Text', R.kopffuss(ka, { kopf: { alle: ['<b>&', '', ''] }, fuss: {} }, {}), '<span data-lw-vorlage="&lt;b&gt;&amp;">&lt;b&gt;&amp;</span>');
   var VH = '<html><head><title>x</title></head><body><p data-lw-fassung="lehrperson">L</p><p data-lw-notiz="Hallo">N</p></body></html>';

@@ -156,7 +156,11 @@
        in der Textknoten-Liste des ganzen Dokuments (gleiche Regel wie LW.hoQuelle.alleTexte), Offset 0 und seinen Wert (soll).
        Danach (zu) entstehen keine neuen Einträge mehr; nur splitText vererbt g und Offset an das abgespaltene Stück.
        u = Ordnungszahl beim Erfassen (bleibt, auch wenn g nachrückt); urEl: je Element beim Einfrieren der Bereich [a, b) seiner u (n1-b). */
-    var herkunft = new WeakMap(), stuecke = Object.create(null), urwert = Object.create(null), zu = false, mo0 = null, urEl = new WeakMap(), geleert = Object.create(null);
+    var herkunft = new WeakMap(), stuecke = Object.create(null), urwert = Object.create(null), zu = false, mo0 = null, urEl = new WeakMap(), geleert = Object.create(null), urPar = [];   // urPar[u]: Elternelement beim Einfrieren (Art b, nacht-artb)
+    /* nacht-artb: Zeichenketten, die das Skript als HTML einsetzt (innerHTML, outerHTML, insertAdjacentHTML, setHTMLUnsafe): { el, s }. Damit weiss das Werkzeug, ob ein Textknoten aus HTML stammt (dann darf ein Tag wie <b> in die Zeichenkette). */
+    var htmlWege = [], HTML_NAMEN = { innerHTML: 1, outerHTML: 1, insertAdjacentHTML: 1, setHTMLUnsafe: 1 };
+    function htmlMerke(el, v) { if (el && typeof v === 'string' && v.length <= 400000) { htmlWege.push({ el: el, s: v }); if (htmlWege.length > 600) htmlWege.shift(); } }
+    function viaHtml(t) { var s = t.data; if (!s) return false; for (var i = htmlWege.length - 1; i >= 0; i--) { var w = htmlWege[i]; try { if (w.el.contains(t) && w.s.indexOf(s) >= 0) return true; } catch (e) { /* weiter */ } } return false; }   // nacht-artb
     function erfasse() {   // vor dem ersten Eingriff: ganz neu aufbauen (der Parser kann einen Knoten noch verlängern)
       if (zu) return;
       var l = texte(D, []); herkunft = new WeakMap(); stuecke = Object.create(null); urwert = Object.create(null);
@@ -168,7 +172,7 @@
       var l = erfasse(); zu = true;
       (function lauf(n, z) {   // gleiche Reihenfolge wie texte(D): Bereich der u je Element
         for (var k = n.firstChild; k; k = k.nextSibling) {
-          if (k.nodeType === 3) z.n++;
+          if (k.nodeType === 3) { urPar[z.n] = n; z.n++; }
           else if (k.nodeType === 1 && !OHNE[name(k)]) { var a0 = z.n; lauf(k, z); urEl.set(k, { a: a0, b: z.n }); }
         }
       })(D, { n: 0 });
@@ -186,8 +190,8 @@
         var P = W[k] && W[k].prototype; if (!P) return;
         schreibt[k].forEach(function (nm) {
           var d = Object.getOwnPropertyDescriptor(P, nm); if (!d || !d.configurable) return;
-          if (typeof d.value === 'function') { var f = d.value; d.value = function () { vorEingriff(); return f.apply(this, arguments); }; }
-          else if (d.set) { var s0 = d.set; d.set = function (v) { vorEingriff(); return s0.call(this, v); }; }
+          if (typeof d.value === 'function') { var f = d.value, hn = HTML_NAMEN[nm] === 1, ia = nm === 'insertAdjacentHTML'; d.value = function () { vorEingriff(); if (hn) { var pz = ia ? String(arguments[0]).toLowerCase() : ''; htmlMerke(ia && (pz === 'beforebegin' || pz === 'afterend') ? this.parentNode : this, ia ? arguments[1] : arguments[0]); } return f.apply(this, arguments); }; }   // nacht-artb: htmlMerke
+          else if (d.set) { var s0 = d.set, hs = HTML_NAMEN[nm] === 1, ho = nm === 'outerHTML'; d.set = function (v) { vorEingriff(); if (hs) htmlMerke(ho ? this.parentNode : this, v); return s0.call(this, v); }; }
           else return;
           Object.defineProperty(P, nm, d);
         });
@@ -266,7 +270,7 @@
       var jetzt = werte(bearb.n).join(''), ae = diff(bearb.basis, jetzt);
       if (ae === null) { aufbau(); return; }
       if (!ae.length) return;
-      if (bearb.karte) { flushHerkunft(ae); return; }
+      if (bearb.karte) { flushKarte(ae); return; }
       /* eine Botschaft je Bearbeitungsschritt (A3-2): ein Knoten -> text, mehrere -> texte { liste } in Dokumentreihenfolge;
          alle i beziehen sich auf den Stand VOR diesem Schritt (die Gegenseite wendet absteigend an, ein geleerter Knoten fällt weg) */
       if (ae.length === 1) sende({ art: 'text', q: bearb.q, i: ae[0].i, vorher: ae[0].vorher, nachher: ae[0].nachher });
@@ -280,22 +284,45 @@
        der erfasste Quellknoten g in der Quelle denselben Wert hat (urwert) und das Stück an seinem Offset genau dort steht.
        Bearbeitet wird das grösste Element zwischen dem angeklickten Textknoten und dem gestempelten Element, dessen Textknoten alle geprüft sind. */
     function quellwerte(l) { var o = Object.create(null); (Array.isArray(l) ? l : []).forEach(function (x) { if (x && typeof x.g === 'number' && typeof x.wert === 'string') o[x.g] = x.wert; }); return o; }
-    function geprueft(t, qu) { var e = herkunft.get(t); return !!e && t.data === e.soll && typeof qu[e.g] === 'string' && urwert[e.g] === qu[e.g] && qu[e.g].substr(e.off, e.soll.length) === e.soll; }
+    function geprueft(t, qu) { var el = erzL.get(t); if (el) return t.data === el.soll; var e = herkunft.get(t); return !!e && t.data === e.soll && typeof qu[e.g] === 'string' && urwert[e.g] === qu[e.g] && qu[e.g].substr(e.off, e.soll.length) === e.soll; }
     function herkunftsWeg(n, w, quellen) {
       var qu = quellwerte(quellen), t = null, r;
       if (w && w.wort && w.wort.startContainer && w.wort.startContainer.nodeType === 3) t = w.wort.startContainer;
       else if (punkt && D.caretRangeFromPoint && (r = D.caretRangeFromPoint(punkt.x, punkt.y)) && r.startContainer.nodeType === 3) t = r.startContainer;
       if (!t && !w && !punkt) { var tl = texte(n, []); for (var ki = 0; ki < tl.length; ki++) if (herkunft.get(tl[ki]) && geprueft(tl[ki], qu)) { t = tl[ki]; break; } }   // nacht-par-i: «Text bearbeiten» vom Werkzeug aus (kein Doppelklick): erster geprüfter Textknoten
       if (!t || !n.contains(t) || !geprueft(t, qu)) return null;
+      if (!getroffen(w && w.wort && w.wort.startContainer === t ? w.wort : null, t)) return null;   // nacht-artb (m11 C): das Wort unter dem Mauszeiger muss in diesem Knoten liegen
+      return hostFuer(t, n, qu);
+    }
+    /* nacht-artb: Treffer prüfen. Der Doppelklick auf Text aus CSS (::before, attr()) setzt die Auswahl ins nächste echte Wort (gemessen m11);
+       dann liegt der Punkt nicht in dessen Rechtecken, und es wird nichts bearbeitet. */
+    function getroffen(r, t) {
+      if (!punkt) return true;
+      try {
+        if (!r) { r = D.caretRangeFromPoint ? D.caretRangeFromPoint(punkt.x, punkt.y) : null; if (!r || r.startContainer !== t) return true; var o = r.startOffset; r = D.createRange(); r.setStart(t, Math.max(0, o - 1)); r.setEnd(t, Math.min(t.data.length, o + 1)); }
+        var l = r.getClientRects(); if (!l.length) return true;
+        for (var i = 0; i < l.length; i++) { var c = l[i]; if (punkt.x >= c.left - 3 && punkt.x <= c.right + 3 && punkt.y >= c.top - 3 && punkt.y <= c.bottom + 3) return true; }
+        return false;
+      } catch (e) { return true; }
+    }
+    /* nacht-artb (m11 B): Lässt sich das Element um den Knoten nicht als Ganzes bearbeiten (Nachbarn vom Skript, Stücke anderer Quellknoten),
+       wird nur dieser eine Knoten bearbeitbar: er bekommt für die Dauer der Bearbeitung eine eigene Hülle (span), danach steht er wieder wie vorher. */
+    function einzeln(t, qu) {
+      if (!/\S/.test(t.data) || !t.parentNode || t.parentNode.nodeType !== 1 || OHNE[name(t.parentNode)]) return null;
+      return { n: t, qu: qu, einzeln: true };
+    }
+    function schluessel(x) { if (erzL.get(x)) return 'L'; var e = herkunft.get(x); return e ? 'u' + e.u : null; }
+    function hostFuer(t, n, qu) {
       function ganz(el) { return texte(el, []).every(function (x) { return geprueft(x, qu); }); }
       var a = t.parentNode;
-      if (!a || a.nodeType !== 1 || OHNE[name(a)] || !ganz(a)) return null;
+      if (!a || a.nodeType !== 1 || OHNE[name(a)]) return null;
+      if (!ganz(a)) return einzeln(t, qu);
       /* n1-b: Ein Element, das das Skript gebaut oder umgefüllt hat (z. B. eine Hülle um Text aus mehreren Quell-Elementen), wird nie als Ganzes
          bearbeitbar: dann nur das Element direkt um den Knoten, und nur, wenn es allein Stücke dieses einen Quellknotens enthält. Hinauf geht es
          nur über Elemente, die genau ihre Quellknoten von vor dem Skriptlauf enthalten. */
-      if (!wieVorher(a)) {
-        var u0 = herkunft.get(t).u;
-        return texte(a, []).every(function (x) { return herkunft.get(x).u === u0; }) ? { n: a, qu: qu } : null;
+      if (!wieVorher(a)) {   // nacht-artb: Knoten aus Zeichenketten des Skripts (L) dürfen neben Stücken eines Quellknotens stehen
+        var u0 = null, gut = texte(a, []).every(function (x) { var k = schluessel(x); if (k === 'L') return true; if (!k) return false; if (u0 === null) u0 = k; return k === u0; });
+        return gut ? { n: a, qu: qu } : einzeln(t, qu);
       }
       while (a !== n && a.parentNode && a.parentNode.nodeType === 1 && wieVorher(a.parentNode) && ganz(a.parentNode)) a = a.parentNode;
       return { n: a, qu: qu };
@@ -326,6 +353,7 @@
         liste.push({ g: g, vorher: K.qu[g], nachher: v });
       }
       sende({ art: 'quelltexte', q: bearb.q, liste: liste });
+      if (!bearb.kopien) bearb.kopien = hatKopien(ae.map(function (x) { return x.vorher; }));
       /* nachführen: Offsets der übrigen Stücke, Werte, Basis; ein leerer Quellknoten fällt beim Neu-Analysieren weg -> Nummern dahinter -1 */
       var leer = [];
       for (k = 0; k < gs.length; k++) {
@@ -354,6 +382,209 @@
       }
       delete stuecke[max]; delete urwert[max]; delete qu[max];
     }
+    /* ---------- Art b: Text, den das Skript der Datei selbst erzeugt ----------
+       Ein Textknoten ohne Herkunft (kein Stück des Quelltexts) wird beim Doppelklick samt den gleichartigen Knoten seines Elternelements gemeldet (wunsch.erz).
+       Das Werkzeug (35q) ordnet jeden einer Stelle zu und schickt das Ergebnis mit «bearbeite» zurück (erzeugt):
+         k  Kopie eines Quellknotens g ab Offset off: der Knoten wird wie ein Stück von g behandelt (herkunft, stuecke); die Änderung geht als «quelltexte» an die Quelle,
+            gleich lange Stücke von g in der Ansicht ziehen mit (gleiche).
+         l  Zeichenketten im Skript (Segmente des Wortlauts): die Änderung muss ganz in einem Segment liegen und geht als «skriptliteral» an die Quelle.
+         w  nur Leerraum.
+       «erwartet» nennt dem Werkzeug die neuen Wortlaute; es lädt die Ansicht aus der Quelle neu und fragt mit «dumpe», ob sie dort stehen (sonst Rückgängig). */
+    var erzL = new WeakMap(), erzK = new WeakSet(), litw = Object.create(null);
+    function klickKnoten(w) {
+      var r = w && w.wort && w.wort.startContainer && w.wort.startContainer.nodeType === 3 ? w.wort : (punkt && D.caretRangeFromPoint ? D.caretRangeFromPoint(punkt.x, punkt.y) : null);
+      return r && r.startContainer.nodeType === 3 ? r.startContainer : null;
+    }
+    function ohneHerkunft(el) { return texte(el, []).filter(function (x) { return !herkunft.get(x) && !erzL.get(x); }); }
+    /* nacht-artb: Texte um den Knoten in der Reihenfolge der Seite (bis 12 davor und danach, ohne Leerraum): das Werkzeug sucht die Stelle, in deren Umgebung in der Datei dieselben Texte stehen */
+    function umfeldVon(alleT, t) {
+      var i = alleT.indexOf(t), aus = [], seen = Object.create(null);
+      if (i < 0) return aus;
+      for (var k = Math.max(0, i - 12); k <= Math.min(alleT.length - 1, i + 12); k++) {
+        if (k === i) continue;
+        var w = alleT[k].data.replace(/\s+/g, ' ').trim().slice(0, 160);
+        if (w.length >= 3 && !seen[w]) { seen[w] = 1; aus.push(w); }
+      }
+      return aus;
+    }
+    function nachbarVon(alleT, x) { var i = alleT.indexOf(x), a = i > 0 ? alleT[i - 1].data : null, b = i >= 0 && i + 1 < alleT.length ? alleT[i + 1].data : null; return { vor: a == null ? null : a.slice(-300), nach: b == null ? null : b.slice(0, 300) }; }
+    /* nacht-artb: Text in SVG */
+    function imSvg(t) { try { return !!(t.parentNode && t.parentNode.closest && t.parentNode.closest('svg') && W.SVGElement && t.parentNode instanceof W.SVGElement); } catch (e) { return false; } }
+    function svgKnoten(el) {   // Text in einer SVG-Grafik: der Textknoten unter dem Mauszeiger (SVG-Text hat keine Wortauswahl wie HTML)
+      if (!el || el.nodeType !== 1 || !imSvg({ parentNode: el })) return null;
+      var tx = el.closest ? el.closest('text,tspan,textPath') : null, l = tx ? texte(tx, []).filter(function (x) { return /\S/.test(x.data); }) : [];
+      return l.length ? l[0] : null;
+    }
+    function erzFelder(wm, n, wort, svgK) {
+      var t = svgK || klickKnoten({ wort: wort });
+      if (!t || !n.contains(t) || !t.parentNode || t.parentNode.nodeType !== 1) return;
+      var l = ohneHerkunft(t.parentNode);
+      if (!l.length || l.length > 40) return;
+      wm.erz = l.map(function (x) { return x.data.slice(0, 20000); });
+      wm.ek = l.indexOf(t);
+      wm.eltern = elternVon(t); var z = linkZiel(t); if (z) wm.ziel = z;   // nacht-artb
+      var alleT = texte(D, []).filter(function (x) { return /\S/.test(x.data); });   // nacht-artb: Text davor und danach in der Reihenfolge der Seite (für die Zuordnung bei mehrfachem Wortlaut)
+      wm.nachbarn = l.map(function (x) { return nachbarVon(alleT, x); });
+      wm.umfeld = umfeldVon(alleT, t);   // nacht-artb
+      if (svgK) wm.svg = true;   // nacht-artb: SVG-Text lässt sich nicht an Ort und Stelle schreiben (contenteditable gilt nicht für SVG), das Werkzeug fragt nach dem neuen Text
+    }
+    function erzeugtAblehnen(m) {   // ein Knoten ohne Zuordnung (art x): die Meldung des Werkzeugs zeigen (der angeklickte zuerst)
+      if (!Array.isArray(m.erzeugt)) return false;
+      var x = m.erzeugt[m.ek] && m.erzeugt[m.ek].art === 'x' ? m.erzeugt[m.ek] : m.erzeugt.filter(function (z) { return z && z.art === 'x'; })[0];
+      if (!x) return false;
+      sende({ art: 'abgelehnt', q: m.q, grund: 'erz', satz: String(x.satz || '').slice(0, 400) });
+      return true;
+    }
+    function erzeugtEintragen(n, w, m) {
+      var t = klickKnoten(w), qu = quellwerte(m.quellen);
+      if (!Array.isArray(m.erzeugt) || !t || !t.parentNode || !n.contains(t)) return;
+      var l = ohneHerkunft(t.parentNode);
+      if (l.length !== m.erzeugt.length) return;
+      l.forEach(function (x, k) {
+        var z = m.erzeugt[k];
+        if (!z || z.wert !== x.data) return;
+        if (z.art === 'k' && typeof qu[z.g] === 'string' && urwert[z.g] === qu[z.g] && qu[z.g].substr(z.off, x.data.length) === x.data && stuecke[z.g]) {
+          var e0 = herkunft.get(stuecke[z.g][0]); herkunft.set(x, { g: z.g, u: e0 ? e0.u : -1, off: z.off, soll: x.data }); stuecke[z.g].push(x); erzK.add(x);
+        } else if (z.art === 'l' && Array.isArray(z.segs)) {
+          erzL.set(x, { soll: x.data, segs: z.segs.map(function (sg) { litw[sg.lit] = sg.wert; return { s: sg.s, e: sg.e, lit: sg.lit, off: sg.off }; }) });
+        } else if (z.art === 'w') erzL.set(x, { soll: x.data, segs: [] });
+      });
+    }
+    function flushKarte(ae) {
+      var K = bearb.karte, aeK = [], aeL = [], erwartet = [], vorab = [];
+      ae.forEach(function (x) { (erzL.get(K.knoten[x.i]) ? aeL : aeK).push(x); });
+      aeK.forEach(function (x) { var e = herkunft.get(K.knoten[x.i]); if (e) vorab.push({ g: e.g, off: e.off, vorher: x.vorher, nachher: x.nachher, knoten: K.knoten[x.i], erz: erzK.has(K.knoten[x.i]) }); });
+      if (aeL.length) { if (!flushLiteral(aeL, erwartet)) return; }
+      if (aeK.length) {
+        flushHerkunft(aeK);
+        if (!bearb) return;
+        vorab.forEach(function (c) { if (c.erz && c.nachher !== '') erwartet.push(c.nachher); });
+        gleiche(vorab);
+      }
+      if (erwartet.length) sende({ art: 'erwartet', q: bearb.q, texte: erwartet });
+    }
+    function gleiche(vorab) {   // andere Stücke desselben Quellknotens in der Ansicht nachziehen (Ursprung und Kopie bleiben gleich)
+      vorab.forEach(function (c) {
+        (stuecke[c.g] || []).forEach(function (p) {
+          var e = herkunft.get(p); if (!e || p === c.knoten || p.data !== e.soll) return;
+          var ein = c.off - e.off;
+          if (e.off === c.off && e.soll === c.vorher) { p.data = c.nachher; e.soll = c.nachher; }
+          else if (ein >= 0 && ein + c.vorher.length <= e.soll.length && e.soll.substr(ein, c.vorher.length) === c.vorher) { e.soll = e.soll.slice(0, ein) + c.nachher + e.soll.slice(ein + c.vorher.length); p.data = e.soll; }
+        });
+      });
+    }
+    function flushLiteral(ae, erwartet) {
+      var K = bearb.karte, neu = Object.create(null), alt = Object.create(null), versch = Object.create(null), lits = [], k, x, en, v, h, a0, a1, sg, c, o, lv, i;
+      for (k = 0; k < ae.length; k++) {
+        x = ae[k]; en = erzL.get(K.knoten[x.i]);
+        if (!en || en.soll !== x.vorher || x.nachher === '') { aufbau(); return false; }
+        v = 0; h = 0; var mm = Math.min(x.vorher.length, x.nachher.length);
+        while (v < mm && x.vorher.charCodeAt(v) === x.nachher.charCodeAt(v)) v++;
+        while (h < mm - v && x.vorher.charCodeAt(x.vorher.length - 1 - h) === x.nachher.charCodeAt(x.nachher.length - 1 - h)) h++;
+        a0 = v; a1 = x.vorher.length - h;
+        c = en.segs.filter(function (s0) { return s0.s <= a0 && a1 <= s0.e; });
+        if (c.length !== 1) { aufbau('Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern.'); return false; }   // liegt nicht ganz in einer Zeichenkette des Skripts (berechneter Teil)
+        sg = c[0]; lv = neu[sg.lit] !== undefined ? neu[sg.lit] : litw[sg.lit];
+        var adj = 0; (versch[sg.lit] || []).forEach(function (z) { if (z.pos <= sg.off) adj += z.delta; });   // nacht-artb: frühere Änderungen in derselben Zeichenkette verschieben die Stelle
+        o = sg.off + adj + (a0 - sg.s);
+        if (lv.substr(sg.off + adj, sg.e - sg.s) !== x.vorher.slice(sg.s, sg.e)) { aufbau(); return false; }
+        if (alt[sg.lit] === undefined) { alt[sg.lit] = litw[sg.lit]; lits.push(sg.lit); }
+        var ins = x.nachher.slice(v, x.nachher.length - h);
+        neu[sg.lit] = lv.slice(0, o) + ins + lv.slice(o + (a1 - a0));
+        (versch[sg.lit] = versch[sg.lit] || []).push({ pos: sg.off + (a0 - sg.s), delta: ins.length - (a1 - a0) });
+        x.sg = sg; x.delta = x.nachher.length - x.vorher.length;
+      }
+      lits.sort(function (p, q) { return p - q; });
+      sende({ art: 'skriptliteral', q: bearb.q, liste: lits.map(function (l) { return { lit: l, vorher: alt[l], nachher: neu[l] }; }) });
+      lits.forEach(function (l) { litw[l] = neu[l]; });
+      for (k = 0; k < ae.length; k++) {
+        x = ae[k]; en = erzL.get(K.knoten[x.i]); en.soll = x.nachher;
+        en.segs.forEach(function (s0) { if (s0 === x.sg) s0.e += x.delta; else { if (s0.s >= x.sg.e - x.delta) { s0.s += x.delta; s0.e += x.delta; } if (s0.lit === x.sg.lit && s0.off > x.sg.off) s0.off += x.delta; } });
+        bearb.basis[x.i] = x.nachher; erwartet.push(x.nachher);
+      }
+      return true;
+    }
+    /* ---------- nacht-artb: Stücke eines vom Skript entfernten Quellknotens (S1) ----------
+       Setzt das Skript ein Element per Zeichenkette neu (z. B. textContent='' und neue Knoten aus Teilen des alten Textes), ist der Quellknoten
+       nicht mehr im Dokument (Waise), sein Wert aber bekannt. Neue Textknoten unter dem früheren Elternelement der Waise, deren Wortlaut der Reihe
+       nach im Wert der Waise steht, werden Stücke davon (g, u, Offset). Leerraum zählt nur genau an der laufenden Stelle. */
+    var waiseK = new WeakSet();
+    function ohneQuelle(x) { return !herkunft.get(x) && !erzL.get(x); }
+    function waisenIndex() {
+      var m = new Map();
+      Object.keys(stuecke).forEach(function (k) {
+        var l = stuecke[k], i, e, p;
+        if (!l || !l.length) return;
+        for (i = 0; i < l.length; i++) if (l[i].isConnected) return;
+        e = herkunft.get(l[0]); if (!e) return;
+        p = urPar[e.u]; if (!p || p.nodeType !== 1 || !p.isConnected) return;
+        if (!m.has(p)) m.set(p, []);
+        m.get(p).push(+k);
+      });
+      return m;
+    }
+    function waisenZuordnen(P, gs) {
+      var neu = texte(P, []).filter(ohneQuelle), j0 = 0, pos = 0, zahl = 0, belegt = Object.create(null);
+      gs = gs.slice().sort(function (a, b) { return a - b; });
+      neu.forEach(function (x) {
+        if (!x.data) return;
+        var leer = !/\S/.test(x.data);
+        for (var j = j0; j < gs.length; j++) {
+          var v = urwert[gs[j]], ab = j === j0 ? pos : 0, o = leer ? (v.substr(ab, x.data.length) === x.data ? ab : -1) : v.indexOf(x.data, ab);
+          if (o >= 0) {
+            var g = gs[j], e0 = herkunft.get(stuecke[g][0]);
+            if (!belegt[g]) { belegt[g] = 1; stuecke[g].forEach(function (alt) { herkunft.delete(alt); }); stuecke[g] = []; }   // der entfernte Knoten zählt nicht mehr als Stück
+            herkunft.set(x, { g: g, u: e0.u, off: o, soll: x.data }); stuecke[g].push(x); waiseK.add(x);
+            j0 = j; pos = o + x.data.length; zahl++;
+            return;
+          }
+          if (leer) return;
+        }
+      });
+      return zahl;
+    }
+    function waisenFuer(t) {   // vor dem Bearbeiten: hat t keine Herkunft, die Waisen seiner Vorfahren zuordnen
+      if (!t || t.nodeType !== 3 || !ohneQuelle(t)) return;
+      var idx = waisenIndex();
+      if (!idx.size) return;
+      for (var P = t.parentNode; P && P.nodeType === 1; P = P.parentNode) if (idx.has(P)) { waisenZuordnen(P, idx.get(P)); if (herkunft.get(t)) return; }
+    }
+    /* nacht-artb: Steht der Text, der sich gerade ändert, noch woanders als Kopie des Skripts (Textknoten ohne Herkunft oder Attribut data-*,
+       aria-label, title, alt), soll das Skript die Kopien neu bilden: das Werkzeug lädt die Ansicht nach dem Bearbeiten neu (fertig.neuladen). */
+    var KOPIE_ATTR = /^(data-|aria-label$|title$|alt$|placeholder$)/;
+    function hatKopien(alt) {
+      alt = alt.map(function (v) { return String(v).trim(); }).filter(function (v) { return v.length >= 3; });
+      if (!alt.length) return false;
+      function trifft(w) { w = String(w).trim(); return w.length >= 3 && alt.some(function (v) { return w.indexOf(v) >= 0 || (w.length >= 4 && v.indexOf(w) >= 0); }); }
+      var l = texte(D, []), k, el, i;
+      for (k = 0; k < l.length; k++) if (!herkunft.get(l[k]) && (!bearb || !bearb.n.contains(l[k])) && trifft(l[k].data)) return true;
+      el = qsa('*');
+      for (k = 0; k < el.length; k++) for (i = 0; i < el[k].attributes.length; i++) { var a = el[k].attributes[i]; if (KOPIE_ATTR.test(a.name) && a.name.indexOf(ATTR) !== 0 && trifft(a.value)) return true; }
+      return false;
+    }
+    /* nacht-artb: Angaben für die Zuordnung im Werkzeug (35q): Elternelement (Name, Klassen) und, für Text in einem Sprung-Link, die Quellknoten des Ziels */
+    function linkZiel(t) {
+      var p = t.parentNode, a = p && p.closest ? p.closest('a[href^="#"]') : null, id, z;
+      if (!a) return null;
+      try { id = decodeURIComponent(a.getAttribute('href').slice(1)); } catch (e) { id = a.getAttribute('href').slice(1); }
+      z = id ? D.getElementById(id) : null;
+      return z && !z.contains(a) && !a.contains(z) ? gsVon(z).slice(0, 2000) : null;
+    }
+    function elternVon(t) { var p = t.parentNode; return { tag: name(p), cls: String(p.getAttribute('class') || '').slice(0, 300) }; }
+    /* nacht-artb: Bestand der Stellen mit Text vom Skript (für Zählung und Bericht). Ordnet zuerst alle Waisen zu wie beim Doppelklick. */
+    function sichtbar(t) { return !unsichtbar(t); }
+    function inventar() {
+      waisenIndex().forEach(function (gs, P) { waisenZuordnen(P, gs); });
+      var aus = { waisen: [], erz: [], quelle: 0 };
+      texte(D, []).forEach(function (t, nr) {
+        if (!/\S/.test(t.data) || (marke && marke.contains(t))) return;
+        var w = t.data.trim().split(/\s+/).length, n = gestempelt(t), qu = urwert, h = null;
+        if (waiseK.has(t)) { h = n ? hostFuer(t, n, qu) : null; aus.waisen.push({ nr: nr, wert: t.data.slice(0, 300), woerter: w, sichtbar: sichtbar(t), host: !!h, einzeln: !!(h && h.einzeln) }); }
+        else if (!herkunft.get(t)) { if (aus.erz.length < 5000) aus.erz.push({ nr: nr, wert: t.data.slice(0, 2000), woerter: w, sichtbar: sichtbar(t), eltern: elternVon(t), ziel: linkZiel(t), gestempelt: !!n }); }
+        else aus.quelle++;
+      });
+      sende({ art: 'inventarListe', waisen: aus.waisen.slice(0, 5000), erz: aus.erz, quelle: aus.quelle });
+    }
     function aufraeumen() {
       if (!bearb) return null;
       var b = bearb; bearb = null;
@@ -362,15 +593,19 @@
       if (b.weg) b.weg.disconnect();
       if (b.svg) caretWeg();   // nacht-svg: kein contenteditable gesetzt, nur die eigene Schreibmarke entfernen
       else if (b.vorherCe === null) b.n.removeAttribute('contenteditable'); else b.n.setAttribute('contenteditable', b.vorherCe);
+      if (b.huelle && b.huelle.parentNode) {   // nacht-artb: Hülle weg, der Text steht wieder wie vorher
+        var hp = b.huelle.parentNode; while (b.huelle.firstChild) { if (b.huelle.firstChild.nodeType === 1 && name(b.huelle.firstChild) === 'br') b.huelle.removeChild(b.huelle.firstChild); else hp.insertBefore(b.huelle.firstChild, b.huelle); }
+        hp.removeChild(b.huelle); if (gewaehlt === b.huelle) gewaehlt = hp;
+      }
       return b;
     }
     function beende(grund) {
       if (!bearb) return;
       flush();
       var b = aufraeumen();
-      if (b) sende({ art: 'fertig', q: b.q, grund: grund || 'ende' });
+      if (b) sende(b.kopien ? { art: 'fertig', q: b.q, grund: grund || 'ende', neuladen: true } : { art: 'fertig', q: b.q, grund: grund || 'ende' });   // neuladen: Kopien des geänderten Textes, das Skript soll sie neu bilden (nacht-artb)
     }
-    function aufbau() { var b = aufraeumen(); if (b) sende({ art: 'aufbau', q: b.q }); }
+    function aufbau(satz) { var b = aufraeumen(); if (b) sende(satz ? { art: 'aufbau', q: b.q, satz: satz } : { art: 'aufbau', q: b.q }); }   // satz: eigene Meldung (Art b)
     function plane() {
       if (!bearb) return;
       clearTimeout(bearb.zeit); clearTimeout(bearb.ruhe);
@@ -388,13 +623,19 @@
       if (!ist.length) { sende({ art: 'abgelehnt', q: m.q, grund: 'leer' }); return; }
       var karte = null;
       if (ist.length !== soll.length || ist.some(function (v, i) { return v !== soll[i]; })) {   // Reihenfolge anders: Probe m9, Weg über die Herkunft
+        if (erzeugtAblehnen(m)) return;
+        erzeugtEintragen(n, w, m);   // Art b: vom Skript erzeugte Textknoten einer Quelle zuordnen
         karte = herkunftsWeg(n, w, m.quellen);
         if (!karte) { sende({ art: 'abgelehnt', q: m.q, grund: 'skript' }); return; }
+        if (karte.einzeln) {   // nacht-artb: eigene Hülle nur für diesen Knoten (wird in aufraeumen wieder entfernt)
+          if (bearb) beende('neu');
+          var hl = D.createElement('span'); karte.n.parentNode.insertBefore(hl, karte.n); hl.appendChild(karte.n); karte.huelle = hl; karte.n = hl;
+        }
         n = karte.n; ist = werte(n);
       }
       if (bearb) beende('neu');
       gewaehlt = n; zeigeMarke(n);
-      bearb = { n: n, q: m.q, basis: ist, zeit: 0, ruhe: 0, vorherCe: n.getAttribute('contenteditable'), karte: karte ? { knoten: texte(n, []), qu: karte.qu } : null, svg: istSvg(n) };   // nacht-svg: svg
+      bearb = { n: n, q: m.q, basis: ist, zeit: 0, ruhe: 0, vorherCe: n.getAttribute('contenteditable'), karte: karte ? { knoten: texte(n, []), qu: karte.qu } : null, svg: istSvg(n), huelle: karte && karte.huelle || null, kopien: false };   // nacht-svg: svg; nacht-artb: huelle, kopien
       if (!bearb.svg) {   // nacht-svg: SVG-Text bleibt ohne contenteditable (der Browser kennt es dort nicht); die Tasten setzt svgTaste in Textänderungen um
         n.setAttribute('contenteditable', 'plaintext-only');
         if (n.contentEditable !== 'plaintext-only') n.setAttribute('contenteditable', 'true');   // Browser ohne plaintext-only: Einfügen (paste) und Aufbau-Wächter bleiben die Sperre
@@ -430,15 +671,34 @@
     }
 
     /* ---------- Ereignisse der Seite (nur echte Eingaben, keine vom Skript der Datei ausgelösten) ---------- */
+    /* nacht-artb: Ein Klick auf einen Link wirkt erst nach LINK_WARTEN ms (Sprung der Brücke und Klick-Ereignis für das Skript der Datei, nachgereicht).
+       Kommt vorher der zweite Klick eines Doppelklicks, springt nichts: der Doppelklick bearbeitet den Text des Links, der Link bleibt unter der Maus. */
+    var LINK_WARTEN = 450, linkZeit = 0, nachgereicht = null;
+    /* nacht-artb: Bedienelemente der Datei (Link, Knopf, Zusammenfassung, Feld, Zeiger-Mauszeiger, Rolle, Tabulator-Stopp) behalten ihre Klicks, anderes (reiner Text) nicht */
+    var BEDIEN = 'a[href],button,summary,input,select,textarea,label,option,[contenteditable],[onclick],[tabindex],[role=button],[role=tab],[role=link],[role=menuitem],[role=switch],[role=checkbox],[role=radio],[role=option],[role=treeitem]';
+    function interaktiv(t) { try { return !!(t.closest && t.closest(BEDIEN)) || W.getComputedStyle(t).cursor === 'pointer'; } catch (e) { return true; } }
+    function linkAus(a) { var h = a.getAttribute('href') || ''; if (h.charAt(0) === '#') rolleZu(h.slice(1)); else sende({ art: 'link', href: h.slice(0, 300) }); }
+    function linkStopp() { if (linkZeit) { clearTimeout(linkZeit); linkZeit = 0; } }
     D.addEventListener('click', function (e) {
-      if (!e.isTrusted) return;
+      if (!e.isTrusted) { if (e === nachgereicht) e.preventDefault(); return; }   // nachgereichter Klick: das Skript der Datei sieht ihn, der Browser folgt dem Link nicht
       if (hk.klick && hk.klick(e)) return;   // nacht-par-b: Klick nach einer Geste (Griff, Gummiband) gehört der Geste
       var t = e.target; if (t && t.nodeType !== 1) t = t.parentNode;
       var a = t && t.closest ? t.closest('a[href]') : null, drin = bearb && t && bearb.n.contains(t);
       if (a) {
         e.preventDefault();
-        if (!drin) { var h = a.getAttribute('href') || ''; if (h.charAt(0) === '#') rolleZu(h.slice(1)); else sende({ art: 'link', href: h.slice(0, 300) }); }
+        if (!drin) {
+          e.stopImmediatePropagation(); linkStopp();
+          if (e.detail <= 1) {
+            var ziel = e.target, x0 = e.clientX, y0 = e.clientY;
+            linkZeit = setTimeout(function () {
+              linkZeit = 0; linkAus(a);
+              var ev; try { ev = new MouseEvent('click', { bubbles: true, cancelable: true, composed: true, view: W, detail: 1, clientX: x0, clientY: y0, button: 0 }); } catch (e5) { ev = null; }
+              if (ev && ziel && ziel.isConnected) { nachgereicht = ev; try { ziel.dispatchEvent(ev); } catch (e6) { /* Fehler der Datei */ } nachgereicht = null; }
+            }, LINK_WARTEN);
+          }
+        }
       }
+      if (!drin && !a && t && !interaktiv(t)) e.stopPropagation();   // nacht-artb: Text anklicken löst keine Eigenaktion der Datei aus (z. B. Folien weiterschalten), sonst wandert das Ziel des Doppelklicks weg
       if (drin) return;   // Klick im bearbeiteten Element: Cursor setzen
       if (e.shiftKey && !bearb) { var nd = gestempelt(t); if (nd) { dazuMarke(nd); var md = info(nd); md.dazu = true; sende(md); } return; }   // nacht-band: Shift-Klick wählt dazu
       if (bearb) beende('klick');
@@ -483,8 +743,11 @@
       var wort = null;
       try { var sl = W.getSelection(); if (sl.rangeCount && !sl.isCollapsed) { var r0 = sl.getRangeAt(0); if (n.contains(r0.startContainer) && n.contains(r0.endContainer)) wort = r0.cloneRange(); } } catch (x) { /* ohne Wort */ }
       tastenWeg(warteEnde(), true);
-      warte = { q: qVon(n), wort: wort, tasten: [], zu: false, weg: 0, zeit: setTimeout(function () { var w = warte; warte = null; tastenWeg(w, true); }, 3000) };   // lehnt das Werkzeug ab, kommt kein Start: nach 3 s nichts mehr aufhalten
-      sende({ art: 'wunsch', q: qVon(n), gs: gsVon(n) });
+      var svgK = svgKnoten(e.target); if (svgK && herkunft.get(svgK)) svgK = null;   // nacht-artb: Text in einer SVG-Grafik, den das Skript erzeugt hat
+      if (!svgK) warte = { q: qVon(n), wort: wort, tasten: [], zu: false, weg: 0, zeit: setTimeout(function () { var w = warte; warte = null; tastenWeg(w, true); }, 3000) };   // lehnt das Werkzeug ab, kommt kein Start: nach 3 s nichts mehr aufhalten
+      waisenFuer(svgK || klickKnoten({ wort: wort }));   // nacht-artb: S1
+      var wm = { art: 'wunsch', q: qVon(n), gs: gsVon(n) }; erzFelder(wm, n, wort, svgK);
+      sende(wm);
     }, true);
     /* Eingabefelder und bearbeitbare Bereiche der Datei selbst (nicht unser Bearbeiten-Modus): nur ⌘Z/Y bleiben dem Browser, sonst ginge das native Rückgängig verloren; ⌘S/⌘P gehen weiter ans Werkzeug */
     function inFeld(t) {
@@ -781,6 +1044,26 @@
        ausrichtung = berechnetes text-align am Start. Kopie (Kennung mehrfach): grund kopie. Gesendet bei selectionchange (entprellt, nur bei
        Änderung) und als Antwort auf frageauswahl (dann zuerst flush). */
     var auswahlZeit = 0, auswahlLetzt = '';
+    /* nacht-artb: Woher stammen die Textknoten der Auswahl? herk[k] = Quellknoten g (-1: keiner), hoff[k] = Offset im Quellknoten (nur wenn der Text seit dem Erfassen gleich blieb).
+       erz: Knoten ohne Quelle (Text vom Skript) mit den Angaben für die Zuordnung in 35q (wie beim Doppelklick) und html (setzt das Skript den Text als HTML ein?).
+       umfeld: Texte um den ersten solchen Knoten. Damit kann das Werkzeug Text, den das Skript verschoben oder erzeugt hat, trotzdem der Quelle zuordnen. */
+    function herkunftVon(tk, i0, i1) {
+      var herk = [], hoff = [], erz = [], umfeld = null, alleT = null;
+      for (var k = i0; k <= i1; k++) {
+        var t = tk[k], e = herkunft.get(t);
+        if (e && e.soll === t.data) { herk.push(e.g); hoff.push(e.off); continue; }
+        herk.push(-1); hoff.push(0);
+        if (!/\S/.test(t.data) || t.data.length > 20000 || erz.length >= 12) continue;
+        if (!alleT) { alleT = texte(D, []).filter(function (x) { return /\S/.test(x.data); }); umfeld = umfeldVon(alleT, t); }
+        var en = { k: k - i0, wert: t.data, nachbar: nachbarVon(alleT, t), html: viaHtml(t), svg: imSvg(t) };
+        if (t.parentNode && t.parentNode.nodeType === 1) en.eltern = elternVon(t);
+        try { var z = linkZiel(t); if (z) en.ziel = z; } catch (e2) { /* ohne Ziel */ }
+        erz.push(en);
+      }
+      var o = { herk: herk, hoff: hoff };
+      if (erz.length) { o.erz = erz; o.umfeld = umfeld || []; }
+      return o;
+    }
     function auswahlInfo() {
       var sl = W.getSelection();
       if (!sl || !sl.rangeCount) return { art: 'auswahl', q: 0 };
@@ -791,7 +1074,8 @@
         var qs = qVon(n); if (alle(qs).length !== 1) return { art: 'auswahl', q: 0 };
         var tks = texte(n, []), ks = tks.indexOf(sc);
         if (ks < 0) return { art: 'auswahl', q: 0 };
-        return { art: 'auswahl', q: qs, i0: ks, o0: r.startOffset, i1: ks, o1: r.startOffset, anzahl: tks.length, texte: [sc.data], stelle: true };
+        var hs = herkunftVon(tks, ks, ks);   // nacht-artb
+        return { art: 'auswahl', q: qs, i0: ks, o0: r.startOffset, i1: ks, o1: r.startOffset, anzahl: tks.length, texte: [sc.data], stelle: true, herk: hs.herk, hoff: hs.hoff, erz: hs.erz, umfeld: hs.umfeld };
       }
       if (!n || !D.documentElement.contains(n)) return { art: 'auswahl', q: 0 };
       var q = qVon(n);
@@ -829,8 +1113,9 @@
         } catch (xs) { /* ohne berechnete Formate */ }
       }
       var formate = ['b', 'strong', 'i', 'em', 'u', 's', 'del', 'strike', 'sub', 'sup', 'mark', 'a'].filter(function (x) { return fm[x]; }).join(',');
+      var hh = i1 - i0 < 200 ? herkunftVon(tk, i0, i1) : {};   // nacht-artb
       var res = { art: 'auswahl', q: q, i0: i0, o0: o0, i1: i1, o1: o1, anzahl: tk.length, texte: tk.slice(i0, i1 + 1).map(function (x) { return x.data; }), ausrichtung: aus,
-        schrift: schrift.slice(0, 60), groesse: groesse, formate: formate };
+        schrift: schrift.slice(0, 60), groesse: groesse, formate: formate, herk: hh.herk, hoff: hh.hoff, erz: hh.erz, umfeld: hh.umfeld };   // nacht-artb: Herkunft/Skript-Text der Auswahl
       if (svg) res.svg = true;   // nacht-svg: 35p-s-svgtext schreibt dann <tspan style> statt <b>/<span>
       return res;
     }
@@ -943,6 +1228,8 @@
       else if (m.art === 'messe') messe();
       else if (m.art === 'wende') wende(m);
       else if (m.art === 'regeln') regeln(m);
+      else if (m.art === 'dumpe') sende({ art: 'dump', da: (Array.isArray(m.texte) ? m.texte : []).map(function (t) { return texte(D, []).some(function (x) { return x.data.indexOf(t) >= 0 && !herkunft.get(x); }); }) });   // Art b: steht der Text nach dem Neuladen wirklich in der Ansicht?
+      else if (m.art === 'inventar') inventar();   // nacht-artb
       else if (m.art === 'frageauswahl') { if (bearb) flush(); meldeAuswahl(true); }   // nacht-band
       else if (m.art === 'textwahl') textwahl(m);   // nacht-par-f
       else if (m.art === 'ziehmodus') ziehAn = !!m.an;   // nacht-band: freies Verschieben ein/aus
@@ -1008,7 +1295,7 @@
   /* ---------- Prüfen jeder Botschaft (K3) ---------- */
   var LAGEN = { static: 1, relative: 1, absolute: 1, fixed: 1, sticky: 1 };
   function eigen(t, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(t, k); }   // A6/A7: nur eigene Schlüssel (kein constructor, toString, __proto__)
-  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1, b: 1, i: 1, u: 1, k: 1, f6: 1, kz: 1 };   // b, i, u, k, f6: nacht-band
+  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1, erz: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1, b: 1, i: 1, u: 1, k: 1, f6: 1, kz: 1 };   // b, i, u, k, f6: nacht-band; kz: nacht-par-i; erz: nacht-artb
   var MAX_TEXT = 200000, MAX_KNOTEN = 20000, MAX_SUMME = 2000000;
   function ganz(x, lo, hi) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi; }
   function zahl(x) { return typeof x === 'number' && isFinite(x); }
@@ -1036,12 +1323,32 @@
       case 'gross': return ganz(m.b, 1, 20000) && ganz(m.h, 1, 20000) ? mitQ({ art: 'gross', b: m.b, h: m.h }) : null;   // nacht-band: Grösse per Alt+Pfeil
       case 'kontext': return ganz(m.x, -1e5, 1e5) && ganz(m.y, -1e5, 1e5) ? mitQ({ art: 'kontext', x: m.x, y: m.y }) : null;   // nacht-band: Rechtsklick
       case 'tastenweg': return ganz(m.anzahl, 1, 1e4) ? mitQ({ art: 'tastenweg', anzahl: m.anzahl }) : null;   // A5-3
+      case 'erwartet': return Array.isArray(m.texte) && m.texte.length <= 200 && m.texte.every(function (t) { return typeof t === 'string' && t.length <= MAX_TEXT; }) ? mitQ({ art: 'erwartet', texte: m.texte.slice() }) : null;   // Art b
+      case 'dump': return Array.isArray(m.da) && m.da.length <= 200 ? { art: 'dump', da: m.da.map(wahr) } : null;
+      case 'skriptliteral': {   // Art b: geänderte Zeichenketten im Skript, lit aufsteigend
+        if (!Array.isArray(m.liste) || !m.liste.length || m.liste.length > 200) return null;
+        var sl = [], ss = 0, sv = -1;
+        for (var js = 0; js < m.liste.length; js++) {
+          var es = m.liste[js] || {};
+          if (!ganz(es.lit, sv + 1, 1e6) || typeof es.vorher !== 'string' || typeof es.nachher !== 'string' || es.vorher.length > MAX_TEXT || es.nachher.length > MAX_TEXT) return null;
+          ss += es.vorher.length + es.nachher.length; if (ss > MAX_SUMME) return null;
+          sv = es.lit; sl.push({ lit: es.lit, vorher: es.vorher, nachher: es.nachher });
+        }
+        return mitQ({ art: 'skriptliteral', liste: sl });
+      }
       case 'wunsch': {   // Probe m9: gs = erfasste Quellknoten im Element (für die Werte der Quelle)
         var w0 = mitQ({ art: 'wunsch' });
+        if (w0 && Array.isArray(m.erz) && m.erz.length <= 40 && m.erz.every(function (t) { return typeof t === 'string'; }) && ganz(m.ek, -1, 40)) { w0.erz = m.erz.slice(); w0.ek = m.ek; }   // Art b
+        if (w0 && w0.erz && m.eltern && typeof m.eltern === 'object' && TAG.test(String(m.eltern.tag || ''))) w0.eltern = { tag: String(m.eltern.tag), cls: kurz(m.eltern.cls, 300) };   // nacht-artb
+        if (w0 && w0.erz && Array.isArray(m.nachbarn) && m.nachbarn.length === w0.erz.length && m.nachbarn.every(function (x) { return x && typeof x === 'object' && (x.vor == null || typeof x.vor === 'string') && (x.nach == null || typeof x.nach === 'string'); })) w0.nachbarn = m.nachbarn.map(function (x) { return { vor: x.vor == null ? null : kurz(x.vor, 300), nach: x.nach == null ? null : kurz(x.nach, 300) }; });   // nacht-artb
+        if (w0 && w0.erz && Array.isArray(m.umfeld) && m.umfeld.length <= 30 && m.umfeld.every(function (x) { return typeof x === 'string'; })) w0.umfeld = m.umfeld.map(function (x) { return kurz(x, 200); });   // nacht-artb
+        if (w0 && w0.erz && wahr(m.svg)) w0.svg = true;   // nacht-artb: SVG-Text
+        if (w0 && w0.erz && Array.isArray(m.ziel) && m.ziel.length <= 2000 && m.ziel.every(function (x) { return ganz(x, 0, 1e6); })) w0.ziel = m.ziel.slice();
         if (w0 && Array.isArray(m.gs) && m.gs.length <= MAX_KNOTEN) { var gsl = m.gs.filter(function (x) { return ganz(x, 0, 1e6); }); if (gsl.length === m.gs.length) w0.gs = gsl; }
         return w0;
       }
-      case 'bearbeitet': case 'ruhe': case 'aufbau': return mitQ({ art: m.art });
+      case 'aufbau': { var au = mitQ({ art: 'aufbau' }); if (au && typeof m.satz === 'string') au.satz = kurz(m.satz, 400); return au; }   // Art b: satz = eigene Meldung
+      case 'bearbeitet': case 'ruhe': return mitQ({ art: m.art });
       case 'absatz': return ganz(m.i, 0, 1e6) && ganz(m.o, 0, 1e7) && typeof m.wert === 'string' && m.wert.length <= MAX_TEXT && m.o <= m.wert.length ? mitQ({ art: 'absatz', i: m.i, o: m.o, wert: m.wert }) : null;   // nacht-par-f: Enter
       case 'quelltexte': {   // Probe m9: Änderung je Quellknoten g (Ordnungszahl im ganzen Dokument), g streng aufsteigend
         if (!Array.isArray(m.liste) || !m.liste.length || m.liste.length > MAX_KNOTEN) return null;
@@ -1054,8 +1361,16 @@
         }
         return mitQ({ art: 'quelltexte', liste: ql });
       }
-      case 'abgelehnt': return eigen(GRUENDE, m.grund) ? mitQ({ art: 'abgelehnt', grund: m.grund }) : null;
-      case 'fertig': return mitQ({ art: 'fertig', grund: kurz(m.grund, 20) });
+      case 'abgelehnt': { var ab = eigen(GRUENDE, m.grund) ? mitQ({ art: 'abgelehnt', grund: m.grund }) : null; if (ab && m.grund === 'erz') ab.satz = kurz(m.satz, 400); return ab; }
+      case 'fertig': { var fe = mitQ({ art: 'fertig', grund: kurz(m.grund, 20) }); if (fe && wahr(m.neuladen)) fe.neuladen = true; return fe; }   // nacht-artb: neuladen
+      case 'inventarListe': {   // nacht-artb: Bestand der Stellen mit Text vom Skript
+        if (!Array.isArray(m.waisen) || !Array.isArray(m.erz) || m.waisen.length > 5000 || m.erz.length > 5000) return null;
+        var el0 = function (x) { x = x || {}; return { tag: TAG.test(String(x.tag || '')) ? String(x.tag) : 'x', cls: kurz(x.cls, 300) }; };
+        return { art: 'inventarListe', quelle: ganz(m.quelle, 0, 1e7) ? m.quelle : 0,
+          waisen: m.waisen.map(function (x) { x = x || {}; return { nr: ganz(x.nr, 0, 1e7) ? x.nr : -1, wert: kurz(x.wert, 300), woerter: ganz(x.woerter, 0, 1e6) ? x.woerter : 0, sichtbar: wahr(x.sichtbar), host: wahr(x.host), einzeln: wahr(x.einzeln) }; }),
+          erz: m.erz.map(function (x) { x = x || {}; return { nr: ganz(x.nr, 0, 1e7) ? x.nr : -1, wert: kurz(x.wert, 2000), woerter: ganz(x.woerter, 0, 1e6) ? x.woerter : 0, sichtbar: wahr(x.sichtbar), gestempelt: wahr(x.gestempelt), eltern: el0(x.eltern),
+            ziel: Array.isArray(x.ziel) && x.ziel.length <= 2000 ? x.ziel.filter(function (g) { return ganz(g, 0, 1e6); }) : null }; }) };
+      }
       case 'text':
         if (!ganz(m.i, 0, 1e6) || typeof m.vorher !== 'string' || typeof m.nachher !== 'string' || m.vorher.length > MAX_TEXT || m.nachher.length > MAX_TEXT) return null;
         return mitQ({ art: 'text', i: m.i, vorher: m.vorher, nachher: m.nachher });
@@ -1091,10 +1406,29 @@
         if (!Array.isArray(m.texte) || m.texte.length !== m.i1 - m.i0 + 1) return null;
         var at = [], as = 0;
         for (var ja = 0; ja < m.texte.length; ja++) { if (typeof m.texte[ja] !== 'string' || m.texte[ja].length > MAX_TEXT) return null; as += m.texte[ja].length; if (as > MAX_SUMME) return null; at.push(m.texte[ja]); }
-        return { art: 'auswahl', q: q, i0: m.i0, o0: m.o0, i1: m.i1, o1: m.o1, anzahl: m.anzahl, texte: at,
+        var au = { art: 'auswahl', q: q, i0: m.i0, o0: m.o0, i1: m.i1, o1: m.o1, anzahl: m.anzahl, texte: at,
           ausrichtung: /^[a-z-]{0,20}$/.test(String(m.ausrichtung || '')) ? String(m.ausrichtung || '') : '', antwort: wahr(m.antwort),
           schrift: /^[^<>"';{}]{0,60}$/.test(String(m.schrift || '')) ? String(m.schrift || '') : '', groesse: zahl(m.groesse) && m.groesse >= 0 && m.groesse <= 1000 ? m.groesse : 0,
           formate: /^[a-z,]{0,80}$/.test(String(m.formate || '')) ? String(m.formate || '') : '', stelle: m.stelle === true && m.i0 === m.i1 && m.o0 === m.o1 };
+        /* nacht-artb: Herkunft der Knoten (herk, hoff), Knoten vom Skript (erz) und Umfeld; ungültige Angaben fallen weg, die Auswahl bleibt */
+        if (Array.isArray(m.herk) && Array.isArray(m.hoff) && m.herk.length === at.length && m.hoff.length === at.length && m.herk.every(function (x) { return ganz(x, -1, 1e6); }) && m.hoff.every(function (x) { return ganz(x, 0, 1e7); })) { au.herk = m.herk.slice(); au.hoff = m.hoff.slice(); }
+        if (au.herk && Array.isArray(m.erz) && m.erz.length <= 12) {
+          var ez = [];
+          for (var je = 0; je < m.erz.length; je++) {
+            var x = m.erz[je];
+            if (!x || typeof x !== 'object' || !ganz(x.k, 0, at.length - 1) || typeof x.wert !== 'string' || x.wert.length > 20000) { ez = null; break; }
+            var o = { k: x.k, wert: x.wert, html: wahr(x.html), svg: wahr(x.svg) };
+            if (x.eltern && typeof x.eltern === 'object' && TAG.test(String(x.eltern.tag || ''))) o.eltern = { tag: String(x.eltern.tag), cls: kurz(x.eltern.cls, 300) };
+            if (x.nachbar && typeof x.nachbar === 'object') o.nachbar = { vor: typeof x.nachbar.vor === 'string' ? kurz(x.nachbar.vor, 300) : null, nach: typeof x.nachbar.nach === 'string' ? kurz(x.nachbar.nach, 300) : null };
+            if (Array.isArray(x.ziel) && x.ziel.length <= 2000 && x.ziel.every(function (g) { return ganz(g, 0, 1e6); })) o.ziel = x.ziel.slice();
+            ez.push(o);
+          }
+          if (ez && ez.length) {
+            au.erz = ez;
+            au.umfeld = Array.isArray(m.umfeld) && m.umfeld.length <= 30 && m.umfeld.every(function (x) { return typeof x === 'string'; }) ? m.umfeld.map(function (x) { return kurz(x, 200); }) : [];
+          }
+        }
+        return au;
       }
       case 'anzeige': return typeof B.pruefeAnzeige === 'function' ? B.pruefeAnzeige(m, n) : null;   // nacht-band-g (35p-g)
       case 'drucke': return { art: 'drucke' };
