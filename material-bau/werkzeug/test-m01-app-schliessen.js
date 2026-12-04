@@ -73,6 +73,17 @@ async function lauf() {
   gleich('C2 Browser, ungespeichert, beforeunload: Rückfrage bleibt, nichts gespeichert', [r.o, r.d, r.verhindert], [0, 0, true]);
   r = await probe('false', 'false', VORHER);
   gleich('C3 Browser, nichts geändert: keine Rückfrage', [r.o, r.d, r.verhindert], [0, 0, false]);
+  /* M-01 a, Entscheid David 04.12.: beim Schliessen auch beim allerersten Mal direkt in die Originaldatei, ohne «Originaldatei ersetzen?» */
+  r = await aus('(async function(){var LW=window.LW,arg=[];LW.app.da=function(){return true};' +
+    'LW.hoOriginal.ungespeichert=function(){return true};LW.hoOriginal.speichern=function(o){arg.push(o);return Promise.resolve(true)};' +
+    'LW.htmlDossier.ungespeichert=function(){return false};' +
+    'window.dispatchEvent(new Event("pagehide"));await new Promise(function(r){setTimeout(r,50)});return arg})()');
+  gleich('D1 App schliesst: HTML-Original speichert still', r, [{ still: true }]);
+  r = await aus('(async function(){var LW=window.LW,ui=LW.ui,alt=ui.frage,n=0;ui.frage=function(){n++;return Promise.resolve(false)};' +
+    'try{var f=LW.hoOriginal.ersetzenErlaubt;if(typeof f!=="function")return "fehlt";' +
+    'var d1={dateiPfad:"/x.html"},a=await f(d1,true);var d2={dateiPfad:"/y.html"},b=await f(d2,false);var d3={dateiPfad:"/z.html",dateiErlaubt:true},c=await f(d3,false);' +
+    'return {still:a,stillFragen:0,ohne:b,erlaubt:c,fragen:n,merkt:!!d1.dateiErlaubt}}finally{ui.frage=alt}})()');
+  gleich('D2 still: ohne Frage ersetzen und merken; ohne still: Frage bleibt', r, { still: true, stillFragen: 0, ohne: false, erlaubt: true, fragen: 1, merkt: true });
   console.log((fehler ? 'FEHLER ' : 'OK ') + ok + ' bestanden, ' + fehler + ' Fehler');
   zu(); process.exit(fehler ? 1 : 0);
 }

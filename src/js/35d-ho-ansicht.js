@@ -1042,7 +1042,8 @@
 
   /* ---------- Speichern, Herunterladen, Schliessen ---------- */
   var laeuft = null;
-  O.speichern = function () {
+  O.speichern = function (opt) {   // opt.still: Mac-App schliesst (16-rahmen M-01 a), Originaldatei ohne Rückfrage ersetzen
+    var still = !!(opt && opt.still);
     if (!S) return Promise.resolve(false);
     if (laeuft) { ui.toast('Speichert noch …', 'hinweis'); return laeuft; }
     var meinS = S, doc = S.doc;
@@ -1051,7 +1052,7 @@
       doc.dateitext = quelle; doc.geaendert = LW.jetzt();
       zeigeStand('Speichert …');
       var kopie = O.persistent(doc);
-      return LW.ablage.speichern(kopie).then(function () { doc.v = kopie.v; return amOrt(meinS, quelle); }).then(function (ok) { return { ok: ok, stand: stand, verteilt: verteilt, quelle: quelle }; });
+      return LW.ablage.speichern(kopie).then(function () { doc.v = kopie.v; return amOrt(meinS, quelle, still); }).then(function (ok) { return { ok: ok, stand: stand, verteilt: verteilt, quelle: quelle }; });
     }).then(function (r) {
       var ok = r.ok;
       laeuft = null;
@@ -1065,7 +1066,13 @@
   };
   LW.an('ablage-fortschritt', function (x) { if (laeuft && S && x && x.von && x.fertig < x.von) zeigeStand('Speichert … ' + Math.round(x.fertig / x.von * 100) + ' %'); });
   /* Mac-App (D4): die Originaldatei ersetzen, je Datei einmal bestätigen; Sicherung und Prüfung macht LW.hoDatei */
-  function amOrt(meinS, quelle) {
+  /* Entscheid David 04.12.2026: Schliesst die Mac-App, schreibt das Werkzeug auch beim allerersten Mal direkt in die Originaldatei, ohne Frage */
+  O.ersetzenErlaubt = function (doc, still) {
+    if (doc.dateiErlaubt) return Promise.resolve(true);
+    if (still) { doc.dateiErlaubt = true; return Promise.resolve(true); }
+    return ui.frage('Originaldatei ersetzen?', '«Speichern» schreibt ab jetzt direkt in die Datei «' + doc.dateiPfad + '». Vorher legt das Werkzeug eine Sicherung an.', 'Ersetzen');
+  };
+  function amOrt(meinS, quelle, still) {
     var doc = meinS.doc;
     if (LW.hoWeb && !(LW.app && LW.app.da && LW.app.da())) {
       var zs = doc.zeichensatz;
@@ -1076,8 +1083,7 @@
       });
     }   // nacht-par-k: Browser, Datei am Ort über File System Access (35n, Patch aus n5); true, wenn keine Datei verbunden
     if (!doc.dateiPfad || !LW.hoDatei || !(LW.app && LW.app.da && LW.app.da())) return Promise.resolve(true);
-    var frage = doc.dateiErlaubt ? Promise.resolve(true)
-      : ui.frage('Originaldatei ersetzen?', '«Speichern» schreibt ab jetzt direkt in die Datei «' + doc.dateiPfad + '». Vorher legt das Werkzeug eine Sicherung an.', 'Ersetzen');
+    var frage = O.ersetzenErlaubt(doc, still);
     return frage.then(function (ja) {
       if (!ja) { ui.toast('Im Werkzeug gespeichert; die Originaldatei blieb unverändert.', 'hinweis'); return true; }
       doc.dateiErlaubt = true;

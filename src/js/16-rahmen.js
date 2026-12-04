@@ -797,7 +797,7 @@
       if (autoSpeichert.indexOf(ziel) >= 0) return;
       autoSpeichert.push(ziel);
       function frei() { var i = autoSpeichert.indexOf(ziel); if (i >= 0) autoSpeichert.splice(i, 1); }
-      try { Promise.resolve(ziel.speichern()).then(frei, frei); } catch (e) { frei(); }
+      try { Promise.resolve(ziel.speichern({ still: true })).then(frei, frei); } catch (e) { frei(); }
     });
   }
   window.addEventListener('beforeunload', function (e) {
