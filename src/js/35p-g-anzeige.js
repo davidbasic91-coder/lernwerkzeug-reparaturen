@@ -400,7 +400,13 @@
     } catch (e0) { /* ohne Beobachter: Zeichnen beim Rollen und bei jeder Botschaft */ }
 
     /* ---------- Maus: Hilfslinien ziehen, aus dem Lineal ziehen, Einzugsmarken (vor der Brücke, Fenster in der Fangphase) ---------- */
-    function vonUns(e) { var p = e.composedPath ? e.composedPath() : []; return p.length && sr && p[0] && p[0] !== host && sr.contains(p[0]) ? p[0] : null; }
+    function vonUns(e) {   // geschlossener Shadow-Root: von aussen endet composedPath am Wirt, darum Treffer im Root selbst suchen
+      if (!sr || !host) return null;
+      var p = e.composedPath ? e.composedPath() : [];
+      if (p[0] !== host) return null;
+      var t = typeof e.clientX === 'number' && sr.elementFromPoint ? sr.elementFromPoint(e.clientX, e.clientY) : null;
+      return t && t !== host && sr.contains(t) ? t : null;
+    }
     function halt(e) { e.preventDefault(); e.stopImmediatePropagation(); }
     function seiteBei(cx, cy) { var l = seiten(); for (var i = 0; i < l.length; i++) { var r = l[i].getBoundingClientRect(); if (cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom) return l[i]; } return null; }
     function zugLinie(achse) { var e = neu('div', 'zl', achse === 'x' ? 'top:0;bottom:0;width:1px' : 'left:0;right:0;height:1px'); ebLineal.appendChild(e); return e; }
