@@ -682,6 +682,7 @@
   document.addEventListener('keydown', function (e) {
     if (!(e.metaKey || e.ctrlKey) || e.altKey || (e.code !== 'Digit8' && e.key !== '8')) return;
     if (LW.ui.dialogOffen && LW.ui.dialogOffen()) return;
+    if (e.defaultPrevented) return;   // nacht-band (g): im HTML-Original hat 35p-i das Kürzel schon ausgeführt (sonst schaltete ⌘8 zweimal = nichts)
     e.preventDefault();
     if (!e.repeat) LW.fuehreAus('ansicht.absatzmarken');
   }, true);

@@ -535,6 +535,7 @@
       case 'gezogen': LW.melde('ho-gezogen', m); break;   // nacht-band: freies Verschieben (35o schreibt die Quelle)
       case 'gross': LW.melde('ho-gross', m); break;   // nacht-band: Alt+Pfeil
       case 'kontext': LW.melde('ho-kontext', m); break;   // nacht-band: Rechtsklick
+      case 'anzeige': LW.melde('ho-anzeige', m); break;   // nacht-band-g: Anzeige über dem Original (35p-g)
       case 'ablage': LW.melde('ho-ablage', m); break;   // nacht-par-i: Datei in den Rahmen gezogen
       default: if (/^pb-/.test(m.art)) LW.melde('ho-' + m.art, m);   // nacht-par-b: Botschaften der Erweiterung 35p-b (von 35c geprüft)
     }

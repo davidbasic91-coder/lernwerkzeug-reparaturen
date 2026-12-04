@@ -73,7 +73,7 @@
   /* ---------- Das Skript im Rahmen ----------
      Läuft als erstes Skript der Seite. Alles, was es braucht, hält es in seinem Abschluss; den eigenen <script>-Knoten nimmt es weg.
      Wird als Text eingesetzt (Function.prototype.toString), darum ES5 und ohne Zugriff auf Werkzeug-Namen. */
-  function rahmen(K, diff, zusatz) {   // nacht-par-b: zusatz = Erweiterungen im Rahmen (35p-b)
+  function rahmen(K, diff, zusatz, anzeigeF) {   // nacht-par-b: zusatz = Erweiterungen im Rahmen (35p-b); nacht-band-g: anzeigeF = Anzeige über dem Original (35p-g)
     'use strict';
     var W = window, D = document, ATTR = K.attr, binde = Function.prototype.bind;
     var eigen = D.currentScript;
@@ -132,7 +132,8 @@
 
     /* Kanal (K3): ein Port je Ladevorgang, die Nonce geht nur einmal hinaus */
     var kanal = new MessageChannel(), port = kanal.port1, post = binde.call(MessagePort.prototype.postMessage, port);
-    function sende(m) { try { post(m); } catch (e) { /* Werkzeug weg */ } }
+    var anz = null;   // nacht-band-g: Anzeige über dem Original (35p-g), filter darf «gezogen» einrasten
+    function sende(m) { if (anz && anz.filter) { try { m = anz.filter(m) || m; } catch (eF) { /* ohne Einrasten */ } } try { post(m); } catch (e) { /* Werkzeug weg */ } }
     W.parent.postMessage({ lw: 'ho', art: 'port', nonce: K.nonce }, '*', [kanal.port2]);
     try { W.print = function () { sende({ art: 'drucke' }); }; } catch (e2) { /* egal */ }
 
@@ -850,6 +851,7 @@
       else if (m.art === 'frageauswahl') { if (bearb) flush(); meldeAuswahl(true); }   // nacht-band
       else if (m.art === 'textwahl') textwahl(m);   // nacht-par-f
       else if (m.art === 'ziehmodus') ziehAn = !!m.an;   // nacht-band: freies Verschieben ein/aus
+      else if (m.art === 'anzeige' && typeof anzeigeF === 'function') { try { if (!anz) anz = anzeigeF({ W: W, D: D, sende: sende, qVon: qVon, alle: alle, texte: texte, gestempelt: gestempelt, qsa: qsa }); anz.botschaft(m); } catch (eA) { /* Anzeige ist nur Beigabe */ } }   // nacht-band-g
       else if (m.art === 'wunschan') {   // nacht-par-i: «Text bearbeiten» vom Werkzeug aus (Panel, Elementpfad, Kontextmenü): wie Doppelklick, mit der Herkunft der Quellknoten (gs)
         var ln = alle(m.q);
         if (ln.length !== 1) sende({ art: 'abgelehnt', q: m.q, grund: ln.length ? 'kopie' : 'fehlt' });
@@ -889,7 +891,7 @@
   };
   B.skript = function (K) {
     var cfg = JSON.stringify(K).replace(/</g, '\\u003c');
-    return '(' + rahmen.toString() + ')(' + cfg + ',' + diff.toString() + ',[' + B.zusatz.map(function (f) { return String(f); }).join(',') + ']);';   // nacht-par-b: Erweiterungen
+    return '(' + rahmen.toString() + ')(' + cfg + ',' + diff.toString() + ',[' + B.zusatz.map(function (f) { return String(f); }).join(',') + '],' + (typeof B.anzeigeRahmen === 'function' ? B.anzeigeRahmen.toString() : 'null') + ');';   // nacht-par-b: Erweiterungen; nacht-band-g: Anzeige
   };
   B.einsetzen = function (html, o) {
     o = o || {};
@@ -999,6 +1001,7 @@
           schrift: /^[^<>"';{}]{0,60}$/.test(String(m.schrift || '')) ? String(m.schrift || '') : '', groesse: zahl(m.groesse) && m.groesse >= 0 && m.groesse <= 1000 ? m.groesse : 0,
           formate: /^[a-z,]{0,80}$/.test(String(m.formate || '')) ? String(m.formate || '') : '', stelle: m.stelle === true && m.i0 === m.i1 && m.o0 === m.o1 };
       }
+      case 'anzeige': return typeof B.pruefeAnzeige === 'function' ? B.pruefeAnzeige(m, n) : null;   // nacht-band-g (35p-g)
       case 'drucke': return { art: 'drucke' };
       case 'puls': return { art: 'puls' };
       case 'weg': return { art: 'weg' };
