@@ -244,17 +244,37 @@
     /* A5-3: aufgehaltene oder durchgelassene, aber nie angekommene Tasten nie still verwerfen. Bei «abgelehnt» meldet das Werkzeug schon (35d), dort nicht. */
     function tastenWeg(w, alle) { var n = w ? (alle ? w.tasten.length : 0) + w.weg : 0; if (n) sende({ art: 'tastenweg', q: w.q, anzahl: n }); }
     function zeichenTaste(e) { return !e.metaKey && !(e.ctrlKey && !e.altKey); }   // A5-2: Option (Mac) und AltGr (Windows: Ctrl+Alt) sind Zeichen, ⌘/Ctrl-Kürzel nicht
-    function info(n, von) {
+    /* nacht-skriptfett: Ein Element, das das Skript der Datei erzeugt hat (ohne Stempel), lässt sich über einen Selektor ansprechen: Kette von Tag-Namen mit Stelle unter gleichen Geschwistern,
+       von der nächsten Id (oder body) bis zum Element. Gilt nur, wenn er genau dieses eine Element trifft; sonst null. */
+    function cssEsc(x) { try { return W.CSS && W.CSS.escape ? W.CSS.escape(x) : String(x).replace(/[^a-zA-Z0-9_-]/g, '\\$&'); } catch (e) { return String(x); } }
+    function selektorVon(el) {
+      if (!el || el.nodeType !== 1 || el === D.documentElement) return null;
+      var segs = [], p = el;
+      try {
+        for (; p && p.nodeType === 1 && p !== D.documentElement; p = p.parentNode) {
+          if (p.id && /^[^\s]+$/.test(p.id) && qsa('#' + cssEsc(p.id)).length === 1) { segs.unshift('#' + cssEsc(p.id)); break; }
+          var tag = p.localName, k = 0, gleich = 0;
+          if (!tag) return null;
+          if (tag === 'body' || tag === 'head') { segs.unshift(tag); break; }
+          for (var sb = p.parentNode ? p.parentNode.firstElementChild : null; sb; sb = sb.nextElementSibling) if (sb.localName === tag) { gleich++; if (sb === p) k = gleich; }
+          segs.unshift(tag + (gleich > 1 ? ':nth-of-type(' + k + ')' : ''));
+        }
+        var sel = segs.join(' > '), tr = qsa(sel);
+        return tr.length === 1 && tr[0] === el && sel.length <= 600 ? sel : null;
+      } catch (e) { return null; }
+    }
+    function info(n, von, ziel) {
       var q = qVon(n), r = n.getBoundingClientRect(), kette = [];
       for (var p = n; p && p.nodeType === 1; p = p.parentNode) { var x = qVon(p); if (x) kette.unshift(x); }
       var m = { art: 'wahl', q: q, tag: name(n), kette: kette, text: String(n.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120), anzahl: alle(q).length,
         rechteck: { x: r.left + W.pageXOffset, y: r.top + W.pageYOffset, b: r.width, h: r.height } };
       if (von) m.von = true;
+      if (ziel && ziel !== n && ziel.nodeType === 1 && !qVon(ziel) && n.contains(ziel)) { var sl0 = selektorVon(ziel); if (sl0) { m.sel = sl0; m.selTag = name(ziel); } }   // nacht-skriptfett: das angeklickte Element hat das Skript erzeugt
       return m;
     }
-    function waehle(n, von) {
+    function waehle(n, von, ziel) {
       gewaehlt = n; zeigeMarke(n);
-      sende(n ? info(n, von) : von ? { art: 'wahl', q: 0, kette: [], von: true } : { art: 'wahl', q: 0, kette: [] });   // von ohne Gegenstück (style, script, head): 35d behält die Wahl aus der Quelle
+      sende(n ? info(n, von, ziel) : von ? { art: 'wahl', q: 0, kette: [], von: true } : { art: 'wahl', q: 0, kette: [] });   // von ohne Gegenstück (style, script, head): 35d behält die Wahl aus der Quelle
     }
     function rolleZu(ziel) {
       try { ziel = decodeURIComponent(ziel); } catch (e) { /* roh */ }
@@ -702,7 +722,7 @@
       if (drin) return;   // Klick im bearbeiteten Element: Cursor setzen
       if (e.shiftKey && !bearb) { var nd = gestempelt(t); if (nd) { dazuMarke(nd); var md = info(nd); md.dazu = true; sende(md); } return; }   // nacht-band: Shift-Klick wählt dazu
       if (bearb) beende('klick');
-      dazuWeg(); waehle(gestempelt(t));
+      dazuWeg(); waehle(gestempelt(t), false, t);   // nacht-skriptfett: t = das angeklickte Element
     }, true);
     /* nacht-band: freies Verschieben. Nur wenn das Werkzeug es einschaltet (ziehmodus) und nur das gewählte Element; während des Ziehens
        verschiebt die Ansicht das Element nur sichtbar (translate), beim Loslassen kommt «gezogen {q, dx, dy}», die Quelle ändert das Werkzeug */
@@ -1117,6 +1137,15 @@
       var res = { art: 'auswahl', q: q, i0: i0, o0: o0, i1: i1, o1: o1, anzahl: tk.length, texte: tk.slice(i0, i1 + 1).map(function (x) { return x.data; }), ausrichtung: aus,
         schrift: schrift.slice(0, 60), groesse: groesse, formate: formate, herk: hh.herk, hoff: hh.hoff, erz: hh.erz, umfeld: hh.umfeld };   // nacht-artb: Herkunft/Skript-Text der Auswahl
       if (svg) res.svg = true;   // nacht-svg: 35p-s-svgtext schreibt dann <tspan style> statt <b>/<span>
+      if (hh.erz) {   // nacht-skriptfett: füllt die Markierung den ganzen Text eines Elements, das das Skript erzeugt hat, kennt das Werkzeug dessen Selektor (ganzes Element über eine Stilregel)
+        try {
+          var ce = tk[i0].parentNode; while (ce && ce.nodeType === 1 && !ce.contains(tk[i1])) ce = ce.parentNode;   // kleinstes Element um den ersten und letzten markierten Text (ein Dreifachklick reicht in den nächsten Absatz, commonAncestor wäre zu gross)
+          if (ce && ce.nodeType === 1 && !qVon(ce) && n.contains(ce)) {
+            var tE = texte(ce, []).filter(function (x) { return /\S/.test(x.data); });
+            if (tE.length && tE.every(function (x) { return r.comparePoint(x, 0) !== -1 && r.comparePoint(x, x.data.length) !== 1; })) { var sg0 = selektorVon(ce); if (sg0) res.ganz = { sel: sg0, tag: name(ce) }; }
+          }
+        } catch (eg) { /* ohne ganz */ }
+      }
       return res;
     }
     function meldeAuswahl(antwort) {
@@ -1295,6 +1324,7 @@
   /* ---------- Prüfen jeder Botschaft (K3) ---------- */
   var LAGEN = { static: 1, relative: 1, absolute: 1, fixed: 1, sticky: 1 };
   function eigen(t, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(t, k); }   // A6/A7: nur eigene Schlüssel (kein constructor, toString, __proto__)
+  var SEL_OK = /^[A-Za-z0-9_\-#>:()\\ .\u00a0-\uffff]+$/;   // nacht-skriptfett: Selektor aus Namen, #id, >, :nth-of-type(n), Escapes; keine Klammern { } und kein Anführungszeichen (kein Einschleusen von CSS)
   var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1, erz: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1, b: 1, i: 1, u: 1, k: 1, f6: 1, kz: 1 };   // b, i, u, k, f6: nacht-band; kz: nacht-par-i; erz: nacht-artb
   var MAX_TEXT = 200000, MAX_KNOTEN = 20000, MAX_SUMME = 2000000;
   function ganz(x, lo, hi) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi; }
@@ -1317,6 +1347,7 @@
           rechteck: { x: zahl(r.x) ? r.x : 0, y: zahl(r.y) ? r.y : 0, b: zahl(r.b) ? r.b : 0, h: zahl(r.h) ? r.h : 0 } };
         if (wahr(m.von)) o.von = true;
         if (wahr(m.dazu)) o.dazu = true;   // nacht-band: Shift-Klick
+        if (typeof m.sel === 'string' && SEL_OK.test(m.sel) && m.sel.length <= 600 && TAG.test(String(m.selTag || ''))) { o.sel = m.sel; o.selTag = String(m.selTag); }   // nacht-skriptfett
         return o;
       }
       case 'gezogen': return zahl(m.dx) && zahl(m.dy) && Math.abs(m.dx) <= 20000 && Math.abs(m.dy) <= 20000 ? mitQ({ art: 'gezogen', dx: Math.round(m.dx), dy: Math.round(m.dy) }) : null;   // nacht-band
@@ -1428,6 +1459,7 @@
             au.umfeld = Array.isArray(m.umfeld) && m.umfeld.length <= 30 && m.umfeld.every(function (x) { return typeof x === 'string'; }) ? m.umfeld.map(function (x) { return kurz(x, 200); }) : [];
           }
         }
+        if (m.ganz && typeof m.ganz === 'object' && typeof m.ganz.sel === 'string' && SEL_OK.test(m.ganz.sel) && m.ganz.sel.length <= 600 && TAG.test(String(m.ganz.tag || ''))) au.ganz = { sel: m.ganz.sel, tag: String(m.ganz.tag) };   // nacht-skriptfett
         return au;
       }
       case 'anzeige': return typeof B.pruefeAnzeige === 'function' ? B.pruefeAnzeige(m, n) : null;   // nacht-band-g (35p-g)

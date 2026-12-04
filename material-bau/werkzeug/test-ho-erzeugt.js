@@ -65,7 +65,7 @@ gleich('B12 nirgends -> berechnet', [kl('Zahl 4711 Quelle').art, kl('Zahl 4711 Q
 gleich('B13 Leerraum -> w', kl('  \n').art, 'w');
 gleich('B14 Kopie mehrfach im Körper -> mehrfach', (function () { var a3 = Q.analysiere('<p>Doppelter Text hier</p><div>Doppelter Text hier</div>'); var c = E.klassifiziere(a3, ['Doppelter Text hier'])[0]; return [c.grund, c.anzahl]; })(), ['mehrfach', 2]);
 gleich('B15 keine Wörter einer bestimmten Datei: leere Liste', E.klassifiziere(a, []), []);
-gleich('B16 script mit src oder type=json wird nicht gelesen', E.literale(Q.analysiere('<script src="x.js">var a="nein";</script><script type="application/json">{"k":"nein"}</script><script>var b="ja";</script>')).map(function (l) { return l.wert; }), ['ja']);
+gleich('B16 script mit src wird nicht gelesen; type=json (Daten der Datei) wird gelesen, aber als json markiert und nur als Fallback der Zuordnung (nacht-skriptfett)', (function () { var l = E.literale(Q.analysiere('<script src="x.js">var a="nein";</script><script type="application/json">{"k":"nein"}</script><script>var b="ja";</script>')); return [l.filter(function (x) { return !x.json; }).map(function (x) { return x.wert; }), l.filter(function (x) { return x.json; }).map(function (x) { return x.wert; })]; })(), [['ja'], ['k', 'nein']]);
 
 /* ---------- Teil C ---------- */
 function setze(html, i, v, n) { var aa = Q.analysiere(html); return E.setzeLiteral(aa, i, v, n); }

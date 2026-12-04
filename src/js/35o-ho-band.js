@@ -152,12 +152,48 @@
   };
   /* Hülle in Text vom Skript: nur in HTML-Zeichenketten (sonst wäre das Tag sichtbar) und nicht in SVG-Text. offen/zu: die Tags; bez: Name der Formatierung für die Meldung */
   R.huelleErz = function (a, plan, bez, offen, zu, opt) {
-    var ein = plan.eintraege, i;
+    var ein = plan.eintraege, i, reinN = 0;
     for (i = 0; i < ein.length; i++) {
       if (ein[i].e && ein[i].e.svg) return { fehler: 'erz', satz: bez + ' geht in Text einer SVG-Grafik nicht: ein HTML-Tag würde dort die Grafik zerstören. Der Text lässt sich in der Grafik nur ersetzen (Doppelklick).' };
-      if (!ein[i].k.html && !(ein[i].e && ein[i].e.html)) return { fehler: 'erz', satz: bez + ' geht hier nicht: Dieser Text steht im Skript als reiner Text, das Skript setzt ihn nicht als HTML ein. Ein Tag wie ' + offen.replace(/ [^>]*/, '') + ' würde in der Datei als Zeichen sichtbar.' };
+      if (!ein[i].k.html && !(ein[i].e && ein[i].e.html)) reinN++;
+    }
+    if (reinN) {   // nacht-skriptfett: reiner Text im Skript: die Ausgabe genau dieser Stelle wird auf HTML umgestellt (E.umstellenErz), alles andere bleibt
+      if (reinN !== ein.length) return { fehler: 'erz', satz: 'Die Markierung umfasst Text, den das Skript als HTML einsetzt, und Text, den es als reinen Text einsetzt. Das geht nicht in einem Schritt: einzeln markieren.' };
+      var ur = LW.hoErzeugt.umstellenErz(a, ein.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), offen, zu);
+      if (ur && ur.fehler === 'erz' && ur.satz) ur.satz = bez + ' geht hier nicht: ' + ur.satz;
+      return ur;
     }
     return LW.hoErzeugt.huelleErz(a, ein.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), offen, zu, opt);
+  };
+  /* nacht-skriptfett: ganzes Element, das das Skript der Datei erzeugt hat (kein Stempel in der Quelle): Fett/Kursiv/Unterstrichen als Stilregel im <style data-lw-erzstil> der Datei, mit dem
+     Selektor des Elements (Kette von Tag-Namen ab der nächsten Id). Das Skript wird nicht angefasst; was es beim Laden aufbaut, bekommt die Regel. Ein zweites Mal entfernt sie wieder (Schalter). */
+  var ERZSTIL = { fett: ['font-weight', '700'], kursiv: ['font-style', 'italic'], unterstrichen: ['text-decoration', 'underline'], durchgestrichen: ['text-decoration', 'line-through'] };
+  function erzRegeln(text) { return String(text).split('\n').map(function (z) { return z.trim(); }).filter(Boolean).map(function (z) { var m = /^(.*?)\{(.*)\}$/.exec(z); return m ? { sel: m[1].trim(), dekl: m[2].split(';').map(function (d) { return d.trim(); }).filter(Boolean) } : null; }).filter(Boolean); }
+  function erzText(regeln) { return regeln.filter(function (r) { return r.dekl.length; }).map(function (r) { return r.sel + '{' + r.dekl.join(';') + '}'; }).join('\n'); }
+  R.stilErz = function (a, st, art, bez) {
+    var spec = ERZSTIL[art]; if (!spec) return fehl('art');
+    if (!st || typeof st.sel !== 'string' || !st.sel.length || st.sel.length > 600 || !/^[A-Za-z0-9_\-#>:()\\ .\u00a0-\uffff]+$/.test(st.sel)) return fehl('skript');   // nur Namen, #id, >, :nth-of-type(n), Escapes: nichts, was eine Regel verlässt
+    var wert = spec[1], prop = spec[0], bl = null, i, tx = '', r, alt;
+    for (i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'style' && attr(a.el[i], 'data-lw-erzstil') != null) { bl = i + 1; break; }
+    if (bl) { var ro = Q().rohtext(a, bl); if (ro.fehler) return fehl('aufbau'); tx = ro.text; }
+    var regeln = erzRegeln(tx), reg = regeln.filter(function (x) { return x.sel === st.sel; })[0];
+    function tokens(d) { return d ? d.replace(/\s*!important\s*$/, '').split(/\s+/).filter(Boolean) : []; }
+    var dIdx = reg ? reg.dekl.findIndex(function (d) { return d.slice(0, d.indexOf(':')).trim() === prop; }) : -1;
+    if (reg && dIdx >= 0) {
+      var ist = tokens(reg.dekl[dIdx].slice(reg.dekl[dIdx].indexOf(':') + 1)), hat = ist.indexOf(wert) >= 0;
+      if (hat) ist = ist.filter(function (t) { return t !== wert; }); else ist.push(wert);
+      if (ist.length) reg.dekl[dIdx] = prop + ':' + ist.join(' ') + '!important'; else reg.dekl.splice(dIdx, 1);
+    } else if (reg) reg.dekl.push(prop + ':' + wert + '!important');
+    else regeln.push({ sel: st.sel, dekl: [prop + ':' + wert + '!important'] });
+    var neuTx = erzText(regeln);
+    if (bl) {
+      var ro2 = Q().rohtext(a, bl);
+      return neuTx === '' ? Q().entferne(a, bl) : Q().ersetzeBereich(a, ro2.s, ro2.e, '\n' + neuTx + '\n');
+    }
+    var html = '<style data-lw-erzstil>\n' + neuTx + '\n</style>';
+    for (i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
+    for (var j = 0; j < a.el.length; j++) if (a.el[j].tagName === 'body') return Q().fuegeEin(a, j + 1, html, 'anfang');
+    return fehl('aufbau');
   };
   R.formatiereErz = function (a, plan, art, wahl, bez) {
     var tags = INLINE[art]; if (!tags) return fehl('art');
@@ -1838,11 +1874,13 @@
       if (m && m.q && m.grund === 'kopie') return { fehler: 'kopie' };
       if (m && m.q && m.i0 != null && !m.grund) {
         var f = R.pruefeAuswahl(a, m);
+        if (f && erzOk && erzOk.stil && f.fehler === 'skript' && m.ganz && !m.stelle) return { a: a, stil: m.ganz };   // nacht-skriptfett: Markierung füllt den ganzen Text eines Elements vom Skript: Stilregel, Skript bleibt
         if (f) { var ze = erzOk && f.fehler === 'skript' ? R.erzAuswahl(a, m) : null; return ze || f; }
         if (m.stelle) { var w = R.wort(a, m); if (!w.fehler) { merkeWahl(a, w); return { a: a, m: w }; } }   // merkeWahl: nacht-par-f
         else { merkeWahl(a, m); return { a: a, m: m }; }
       }
       var wq = O().wahl() && O().wahl().q, g = wq && ganzesElement(a, wq);
+      if (erzOk && erzOk.stil && O().wahl() && O().wahl().sel) return { a: a, stil: { sel: O().wahl().sel, tag: O().wahl().selTag } };   // nacht-skriptfett: gewählt ist ein Element, das das Skript erzeugt hat
       return g ? { a: a, m: g } : { fehler: wq ? 'skript' : 'keine' };
     });
   }
@@ -1883,7 +1921,7 @@
   function zielGrund() { return hatZiel() ? true : TEXTE.keine; }
   function wahlGrund() { return hatWahl() ? true : TEXTE.wahl; }
   /* Ablauf: Ziel holen -> rein -> schreiben */
-  function mitText(titel, fn, opt, erzFn) { return texte(!!erzFn).then(function (z) { return z.fehler ? schreibe(titel, z) : z.erz ? schreibe(titel, erzFn(z.a, z.erz), opt) : schreibe(titel, fn(z.a, z.m), opt); }); }   // nacht-artb: erzFn für Text vom Skript
+  function mitText(titel, fn, opt, erzFn, stilFn) { return texte(erzFn ? { stil: !!stilFn } : false).then(function (z) { return z.fehler ? schreibe(titel, z) : z.stil ? schreibe(titel, stilFn(z.a, z.stil), opt) : z.erz ? schreibe(titel, erzFn(z.a, z.erz), opt) : schreibe(titel, fn(z.a, z.m), opt); }); }   // nacht-skriptfett: stilFn = ganzes Element vom Skript über eine Stilregel   // nacht-artb: erzFn für Text vom Skript
   function mitBloecken(titel, fn, tags) { return bloecke(tags).then(function (z) { return z.fehler ? schreibe(titel, z) : schreibe(titel, fn(z.a, z.qs, z.m), { ansicht: 'struktur' }); }); }
   function mitObjekten(titel, fn, opt) { return objekte().then(function (z) { return z.fehler ? schreibe(titel, z) : schreibe(titel, fn(z.a, z.qs), opt); }); }
   function einsetzen(titel, html, wo) {   // neues HTML nach dem gewählten Element (oder nach dem Block der Schreibmarke)
@@ -1929,7 +1967,7 @@
   [['text.fett', 'fett', 'Fett'], ['text.kursiv', 'kursiv', 'Kursiv'], ['text.unterstrichen', 'unterstrichen', 'Unterstrichen'], ['text.durchgestrichen', 'durchgestrichen', 'Durchgestrichen'], ['text.tief', 'tief', 'Tiefgestellt'], ['text.hoch', 'hoch', 'Hochgestellt']].forEach(function (x) {
     def(x[0], zielGrund, function () {
       var wahl = x[1] === 'fett' ? B.vorschlag.fettTag : x[1] === 'kursiv' ? B.vorschlag.kursivTag : 'mehrheit';
-      return mitText(x[2], function (a, m) { return R.formatiere(a, m, x[1], wahl); }, { ansicht: 'struktur' }, function (a, plan) { return R.formatiereErz(a, plan, x[1], wahl, x[2]); });   // nacht-artb: Text vom Skript
+      return mitText(x[2], function (a, m) { return R.formatiere(a, m, x[1], wahl); }, { ansicht: 'struktur' }, function (a, plan) { return R.formatiereErz(a, plan, x[1], wahl, x[2]); }, function (a, st) { return R.stilErz(a, st, x[1], x[2]); });   // nacht-artb: Text vom Skript; nacht-skriptfett: ganzes Element vom Skript
     }, { gedrueckt: function () { return formatSel(x[1]); } });
   });
   def('text.marker', zielGrund, function (arg) {

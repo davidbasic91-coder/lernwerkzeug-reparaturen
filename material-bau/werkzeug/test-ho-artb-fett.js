@@ -88,7 +88,7 @@ gleich('B3 nur ein Teil des fetten Abschnitts -> Meldung statt Änderung', (func
 /* reiner Text */
 var mB4 = { q: qSt, i0: 4, o0: 0, i1: 4, o1: 10, anzahl: 50, texte: ['Checkliste'], herk: [-1], hoff: [0], erz: [{ k: 0, wert: 'Checkliste', eltern: { tag: 'li', cls: '' }, nachbar: { vor: 'Material', nach: 'Raster' }, html: false, svg: false }], umfeld: ['Moderationskarten und Stifte', 'Raster', 'Material'] };
 var r4 = fett(aB, mB4);
-gleich('B4 reiner Text im Skript (kein HTML eingesetzt): Fett abgelehnt mit eigener Meldung, nicht «skript»', [r4.fehler, /reiner Text/.test(r4.satz), /sichtbar/.test(r4.satz)], ['erz', true, true]);
+gleich('B4 reiner Text im Skript (kein HTML eingesetzt), in einer Liste abgelegt: Fett abgelehnt mit eigener Meldung, nicht «skript» (nacht-skriptfett: ein Text in einer Liste lässt sich nicht an genau einer Stelle umstellen)', [r4.fehler, /reiner Text/.test(r4.satz), /Liste/.test(r4.satz)], ['erz', true, true]);
 var mB4b = JSON.parse(JSON.stringify(mB4)); mB4b.erz[0].html = true;
 var r4b = fett(aB, mB4b);
 pruefe('B4 setzt das Skript den Text als HTML ein (Brücke meldet html), geht Fett auch bei reinem Wortlaut', typeof r4b === 'string' && r4b.indexOf('"Checkliste"') < 0 && r4b.indexOf('"<b>Checkliste<\\/b>"') > 0 && sha(rueck(SB, r4b)) === sha(SB));
