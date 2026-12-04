@@ -128,7 +128,7 @@
     var t = scopeTeile(String(css));
     return { css: (t.oben ? '\n' + t.oben : '') + (t.drin ? '\n@scope ([data-lw-import="' + k + '"]){\n' + t.drin + '\n}' : '') + '\n', weg: weg };
   };
-  D.bloecke = bloecke;
+  D.cssBloecke = bloecke; // nacht/pruef-b: umbenannt (CSS-Blöcke, kein Rahmen; die Zählung in pruefen.sh traf den alten Namen)
 
   /* ---------- Verzeichnis-Kürzel (verzeichnis.kuerzel) ---------- */
   function textVon(n) { var t = ''; (function lauf(x) { ((x.content && x.content.childNodes) || x.childNodes || []).forEach(function (k) { if (k.nodeName === '#text') t += k.value; else if (k.tagName && !/^(script|style|template)$/.test(k.tagName)) lauf(k); }); })(n); return t.replace(/\s+/g, ' ').trim(); }
