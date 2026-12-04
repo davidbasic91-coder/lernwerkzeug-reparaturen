@@ -163,7 +163,14 @@
     var def = artNach[artId]; if (!def) return false;
     var g = LW.gesperrt && LW.gesperrt(); if (g) { ui.toast(g, 'hinweis'); return false; }
     var s = voll(def, sTeil), o = ort(), gid = LW.neueId('g');
-    return !!LW.aendern('«' + def.name + '» einfügen', function (doc) {
+    return !!LW.aendern('«' + def.name + '» einfügen', function (doc) { einsetzenIn(doc, def, s, o, gid); });
+  };
+  /* nacht-par-c: derselbe Einbau in ein beliebiges Dokument (Export eines Bausteins zu HTML, 35p-c); -> Gruppen-Id */
+  V.inDokument = function (artId, sTeil, doc, o) {
+    var def = artNach[artId]; if (!def) return null;
+    var gid = LW.neueId('g'); einsetzenIn(doc, def, voll(def, sTeil), o || { seitenId: doc.seiten[0] && doc.seiten[0].id, rahmenId: null, blockIds: [] }, gid); return gid;
+  };
+  function einsetzenIn(doc, def, s, o, gid) {   // nacht-par-c: Rumpf von V.einfuegen (unverändert)
       var seite = null, rahmen = null;
       doc.seiten.forEach(function (x) { if (x.id === o.seitenId) seite = x; });
       if (!seite) seite = doc.seiten[0];
@@ -183,8 +190,7 @@
         if (!nb[pos + neu.length] && rahmen.rolle !== 'frei') nb.push(LW.neuerBlock(LW.rahmenVorlage(rahmen)));
         rahmen.bloecke = nb;
       }
-    });
-  };
+  }
 
   /* ---------- Schalter einer Gruppe ändern ---------- */
   function gruppenBloecke(g) {
