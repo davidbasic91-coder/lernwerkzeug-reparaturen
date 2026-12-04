@@ -1162,6 +1162,132 @@
     var src = R.vorlageSetze(a, q, d); if (istFehler(src)) return src;
     var b = Q().analysiere(src); return R.attrs(b, [q + (b.el.length - a.el.length)], 'style', null);
   };
+  /* ---------- Block 5 (nacht-band): Textanpassung, Anker, Bausteine (Glossar, Literatur, Sprungkarten), Link am Objekt, Form, Video/Ton, Bild frei ---------- */
+  var AUTOFIT = ['height', 'max-height', 'overflow'];
+  R.autofitForm = function (a, qs) {   // die bisherigen Werte im style-Attribut merkt sich data-lw-autofit="…" (für «Textanpassung aus»)
+    var src = a.src;
+    absteigend(a, qs).forEach(function (q) {
+      if (istFehler(src)) return; var b = Q().analysiere(src), d = stilDekl(attr(knoten(b, q), 'style')), alt = attr(knoten(b, q), 'data-lw-autofit');
+      var merk = alt != null ? alt : AUTOFIT.filter(function (k) { return d[k] != null; }).map(function (k) { return k + ':' + d[k]; }).join(';');
+      src = R.stile(b, [q], { height: 'auto', 'max-height': 'none', overflow: 'visible' }); if (istFehler(src)) return;
+      src = R.attrs(Q().analysiere(src), [q], 'data-lw-autofit', merk || 'form');
+    });
+    return src;
+  };
+  R.autofitAus = function (a, qs) {   // nur, was «Form anpassen» gesetzt hat; die gemerkten Werte kommen zurück
+    var nur = qs.filter(function (q) { return attr(knoten(a, q), 'data-lw-autofit') != null; }); if (!nur.length) return fehl('autofit');
+    var src = a.src;
+    absteigend(a, nur).forEach(function (q) {
+      var b = Q().analysiere(src), m = attr(knoten(b, q), 'data-lw-autofit'), d = m === 'form' ? {} : stilDekl(m), o = {};
+      AUTOFIT.forEach(function (k) { o[k] = d[k] != null ? d[k] : null; });
+      src = R.stile(b, [q], o); src = R.attrs(Q().analysiere(src), [q], 'data-lw-autofit', null);
+    });
+    return src;
+  };
+  var TEXTBLOCK = /^(p|li|h[1-6]|td|th|dd|dt|figcaption|caption|blockquote)$/;
+  function absatzUm(a, q) { for (var n = knoten(a, q).parentNode; n && n.tagName; n = n.parentNode) { if (TEXTBLOCK.test(n.tagName) && n.lwQ) return n.lwQ; if (istSeite(n) || n.tagName === 'body') return 0; } return 0; }
+  R.absatzUm = absatzUm;
+  R.ankerUeber = function (a, q) {   // Objekt aus dem Absatz nehmen und als eigene Zeile davor setzen
+    var n = knoten(a, q); if (!n) return fehl('wahl'); var p = absatzUm(a, q); if (!p) return fehl('anker');
+    var html = Q().ausschnitt(a, q), src = Q().entferne(a, q); if (istFehler(src)) return src;
+    var b = Q().analysiere(src); src = Q().fuegeEin(b, p, html, 'vor'); if (istFehler(src)) return src;
+    var c = Q().analysiere(src); return R.stile(c, [p], { display: 'block', position: null, left: null, top: null, 'float': null });
+  };
+  R.ankerEigen = function (a, q) {   // frei auf der Seite, bezogen auf den Absatz (folgt ihm): Absatz position:relative, Objekt absolute
+    var p = absatzUm(a, q); if (!p) return fehl('anker');
+    var src = R.stile(a, [q], { position: 'absolute', left: R.stilWert(a, q, 'left') || '0', top: R.stilWert(a, q, 'top') || '0', display: null, 'float': null });
+    var pos = R.stilWert(a, p, 'position'); return pos && pos !== 'static' ? src : R.stile(Q().analysiere(src), [p], { position: 'relative' });
+  };
+  R.ankerLoesen = function (a, q) {   // zurück in den Textfluss: Lage-Stile weg (der Absatz behält seine Werte)
+    if (!R.stilWert(a, q, 'position') && !R.stilWert(a, q, 'display') && !R.stilWert(a, q, 'left') && !R.stilWert(a, q, 'top')) return fehl('anker');
+    return R.stile(a, [q], { position: null, left: null, top: null, display: null });
+  };
+  /* Bausteine zum Nachschlagen: einfache HTML-Blöcke mit data-lw-baustein; die Gestaltung kommt aus der Datei (Klassen-Vorschlag beim Einsetzen) */
+  R.BAUSTEINE = {
+    glossar: { titel: 'Glossar-Tabelle', html: function () { var z = '<tr><td>Begriff</td><td>Erklärung</td></tr>'; return '<table data-lw-baustein="glossar"><thead><tr><th>Begriff</th><th>Erklärung</th></tr></thead><tbody>' + z + z + z + '</tbody></table>'; } },
+    literatur: { titel: 'Literaturliste', html: function () { return '<section data-lw-baustein="literatur"><h2>Literatur</h2><ul><li>Name, Vorname (Jahr). Titel. Ort: Verlag.</li><li>Name, Vorname (Jahr). Titel. Ort: Verlag.</li></ul></section>'; } },
+    sprungkarten: { titel: 'Sprungkarten «Nachschlagen»', html: function (a) {
+      var z = R.ziele(a).filter(function (x) { return /^h[1-4]$/.test(knoten(a, x.q).tagName); }).slice(0, 30);
+      if (!z.length) return null;
+      return '<nav data-lw-baustein="sprungkarten" aria-label="Nachschlagen"><ul>' + z.map(function (x) { return '<li><a href="#' + escA(x.id) + '">' + escT(x.text || x.id) + '</a></li>'; }).join('') + '</ul></nav>';
+    } }
+  };
+  R.baustein = function (a, q, art, wo) {
+    var b = R.BAUSTEINE[art]; if (!b) return fehl('art');
+    var html = b.html(a); if (!html) return fehl('ziele');
+    var r = LW.hoEinfuegen && LW.hoEinfuegen.setze ? LW.hoEinfuegen.setze(a, q, html, wo || 'nach') : Q().fuegeEin(a, q, html, wo || 'nach');
+    return r && typeof r === 'object' && r.src ? r.src : r;
+  };
+  /* Link am Objekt: das Element in <a href> hüllen; steckt es schon allein in einem Link, dessen Ziel ändern; leer = Link weg */
+  R.objektLinkVon = function (a, q) { var e = knoten(a, q).parentNode; return e && e.tagName === 'a' && kinder(e).filter(function (k) { return k.tagName || /\S/.test(k.value || ''); }).length === 1 ? e.lwQ : 0; };
+  R.objektLink = function (a, q, href) {
+    href = String(href || '').trim(); var l = R.objektLinkVon(a, q);
+    if (!href) { if (!l) return fehl('leer'); var L = ort(knoten(a, l)); return a.src.slice(0, L.startOffset) + a.src.slice(L.startTag.endOffset, L.endTag.startOffset) + a.src.slice(L.endOffset); }
+    if (!R.urlGut(href)) return fehl('link');
+    if (l) return Q().setzeAttribut(a, l, 'href', href);
+    var N = ort(knoten(a, q)); return a.src.slice(0, N.startOffset) + '<a href="' + escA(href) + '">' + a.src.slice(N.startOffset, N.endOffset) + '</a>' + a.src.slice(N.endOffset);
+  };
+  /* Form (SVG aus «Form einfügen»): Füllung, Linienfarbe, Linienstärke an den Zeichenelementen */
+  var ZEICHEN = /^(rect|ellipse|circle|path|line|polygon|polyline)$/;
+  R.formTeile = function (a, q) { var l = []; (function geh(n) { kinder(n).forEach(function (k) { if (!k.tagName) return; if (ZEICHEN.test(k.tagName) && k.lwQ) l.push(k.lwQ); geh(k); }); })(knoten(a, q)); return l; };
+  R.formEigenschaften = function (a, q, w) {   // w = {fuellung, linie, staerke}; leer = unverändert, «keine» = none
+    var n = knoten(a, q); if (!n || n.tagName !== 'svg') return fehl('form');
+    var teile = R.formTeile(a, q); if (!teile.length) return fehl('form');
+    var farbe = function (v) { v = String(v == null ? '' : v).trim(); if (v === '') return undefined; if (/^keine?$/i.test(v)) return 'none'; return /^(#[0-9a-fA-F]{3,8}|currentColor|[a-z]{3,20}|rgba?\([\d\s.,%]+\))$/.test(v) ? v : null; };
+    var f = farbe(w.fuellung), li = farbe(w.linie), st = String(w.staerke == null ? '' : w.staerke).trim().replace(',', '.');
+    if (f === null || li === null || (st !== '' && !/^\d+(\.\d+)?$/.test(st))) return fehl('wert');
+    var src = a.src;
+    [['fill', f], ['stroke', li], ['stroke-width', st === '' ? undefined : st]].forEach(function (x) { if (x[1] === undefined) return; var b = Q().analysiere(src); src = R.attrs(b, teile.filter(function (t) { return !(x[0] === 'fill' && knoten(b, t).tagName === 'line'); }), x[0], x[1]); });
+    return src;
+  };
+  /* Video und Ton: Start automatisch, Schleife, Steuerung, stumm, Vorschaubild */
+  R.MEDIUM = ['autoplay', 'loop', 'controls', 'muted'];
+  R.mediumEigenschaften = function (a, q, w) {
+    var n = knoten(a, q); if (!n || !/^(video|audio)$/.test(n.tagName)) return fehl('medium');
+    var src = a.src;
+    R.MEDIUM.forEach(function (k) { if (!(k in w)) return; src = R.attrs(Q().analysiere(src), [q], k, w[k] ? '' : null); });
+    if (n.tagName === 'video' && 'poster' in w) { var p = String(w.poster || '').trim(); if (p && !R.urlGut(p)) return fehl('link'); src = R.attrs(Q().analysiere(src), [q], 'poster', p || null); }
+    return src;
+  };
+  /* Bild frei auf der Seite: am Ende der Seite, absolut (Seite wird position:relative, wenn nötig) */
+  R.bildFrei = function (a, p, daten, alt) {
+    if (!/^data:image\/(png|jpeg|gif|webp|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(String(daten))) return fehl('art');
+    var pos = R.stilWert(a, p, 'position'), src = Q().fuegeEin(a, p, '<img src="' + daten + '" alt="' + escA(alt || '') + '" style="position:absolute;left:20mm;top:20mm;width:50mm;height:auto">', 'ende');
+    if (istFehler(src)) return src;
+    return pos && pos !== 'static' ? src : R.stile(Q().analysiere(src), [p], { position: 'relative' });
+  };
+  /* ---------- Block 6 (nacht-band): AutoText, Formel, Video/Ton einfügen, eigene HTML-Bausteine, Text eines Elements (Vorlesen) ---------- */
+  R.textAnStelle = function (a, m, text) {   // reiner Text an der Schreibmarke; Zeilenwechsel = <br>
+    text = String(text == null ? '' : text); if (!text) return fehl('leer');
+    return R.htmlAnStelle(a, m, text.split(/\r?\n/).map(escT).join('<br>'));
+  };
+  R.formelHtml = function (daten, latex, alt, bMm) {   // Formel als Bild (PNG aus dem Formelsatz), LaTeX in data-lw-formel zum Bearbeiten
+    if (!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(String(daten))) return fehl('art');
+    var b = Math.round(Math.max(1, +bMm || 0) * 10) / 10;
+    return '<img src="' + daten + '" alt="' + escA(alt || '') + '" data-lw-formel="' + escA(latex) + '" style="width:' + b + 'mm;height:auto">';
+  };
+  R.formelErsetzen = function (a, q, daten, latex, alt, bMm) {
+    var n = knoten(a, q); if (!n || attr(n, 'data-lw-formel') == null) return fehl('formel');
+    var h = R.formelHtml(daten, latex, alt, bMm); if (istFehler(h)) return h;
+    var src = R.attrs(a, [q], 'src', daten);
+    src = R.attrs(Q().analysiere(src), [q], 'alt', alt || '');
+    src = R.attrs(Q().analysiere(src), [q], 'data-lw-formel', latex);
+    return R.stile(Q().analysiere(src), [q], { width: (Math.round(Math.max(1, +bMm || 0) * 10) / 10) + 'mm', height: 'auto' });
+  };
+  R.mediumHtml = function (adresse) {   // Video oder Ton über eine Adresse (Datei neben der HTML oder https); keine eingebetteten Daten
+    adresse = String(adresse || '').trim(); if (!adresse || /^data:/i.test(adresse) || !R.urlGut(adresse)) return fehl('link');
+    var ton = /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus)(\?|#|$)/i.test(adresse);
+    return ton ? '<audio src="' + escA(adresse) + '" controls></audio>' : '<video src="' + escA(adresse) + '" controls style="max-width:100%"></video>';
+  };
+  /* Eigene HTML-Bausteine: Ausschnitt eines Elements; beim Einsetzen fallen id-Attribute weg (sonst doppelte Sprungziele) */
+  R.bausteinVon = function (a, q) { var n = knoten(a, q); if (!n || /^(html|head|body)$/.test(n.tagName)) return fehl('wahl'); return Q().ausschnitt(a, q); };
+  R.ohneIds = function (html) { return String(html).replace(/(<[a-zA-Z][^<>]*?)\s+id\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/g, '$1'); };
+  R.textVon = function (a, q) {   // sichtbarer Text eines Elements (ohne script/style), Leerraum zusammengefasst
+    var n = knoten(a, q); if (!n) return '';
+    var t = []; (function geh(k) { kinder(k).forEach(function (c) { if (c.nodeName === '#text') t.push(c.value); else if (c.tagName && !/^(script|style|template|head)$/.test(c.tagName)) { geh(c); if (/^(p|li|h[1-6]|div|section|td|th|tr|br|figcaption|dt|dd)$/.test(c.tagName)) t.push(' '); } }); })(n);
+    return t.join('').replace(/\s+/g, ' ').trim();
+  };
+
 })();
 
 /* =====================================================================================
@@ -1426,6 +1552,8 @@
     if (arg === 'symbole') { zeichenMenu(document.activeElement); return true; }
     if (arg === 'verzeichnisse') return B.fuehre('verzeichnis.einfuegen', 'inhalt');
     if (arg === 'seiten') return B.fuehre('seite.neu');
+    if (arg === 'nachschlagen') return B.fuehre('nachschlagen.einfuegen');   // nacht-band Block 5
+    if (arg === 'bausteine') return B.fuehre('bausteine.zeigen');   // nacht-band Block 6
     if (K().htmlDialog) { K().htmlDialog('nach'); return true; }
     return false;
   });
@@ -2311,10 +2439,180 @@
     return ui.eingabe('Zeilenabstand der Formatvorlage', 'Zeilenabstand für «' + (v0 ? v0.selektor : '?') + '» (z. B. 1.4 oder 14pt)', '1.4', 'Übernehmen').then(function (v) { return v ? go(v) : false; });
   });
 
+  /* ---------- Block 5 (nacht-band): Textanpassung, Anker, Wählen, Bausteine, Link am Objekt, Form, Video/Ton, Bild frei ---------- */
+  TEXTE.autofit = 'Das gewählte Element hat keine Textanpassung aus dem Band (data-lw-autofit).';
+  TEXTE.anker = 'Das Objekt steht nicht in einem Absatz (p, li, Überschrift, Zelle) bzw. hat keinen Anker.';
+  TEXTE.ziele = 'Die Datei hat keine Überschriften mit id (Sprungziele). Zuerst «Sprungziel» an Überschriften setzen.';
+  TEXTE.form = 'Zuerst eine Form (SVG aus «Form einfügen») anklicken.';
+  TEXTE.medium = 'Zuerst ein Video oder einen Ton (video, audio) anklicken.';
+  function wq() { var w = O().wahl(); return (w && w.q) || B.mehr[0] || 0; }
+  def('rahmen.autofit-form', wahlGrund, function () { return mitObjekten('Form an Text anpassen', R.autofitForm, { umbruch: true }); },
+    { gedrueckt: function () { var q = wq(); return !!(q && R.attr(O().analyse(), q, 'data-lw-autofit') != null); } });
+  def('rahmen.autofit-aus', wahlGrund, function () { return mitObjekten('Textanpassung aus', R.autofitAus, { umbruch: true }); });
+  def('rahmen.autofit', wahlGrund, function () {
+    var an = R.attr(O().analyse(), wq(), 'data-lw-autofit') != null;
+    menuBei(document.activeElement, [{ text: (an ? '✓ ' : '') + 'Form an Text anpassen (Höhe folgt dem Text)', aktion: function () { B.fuehre('rahmen.autofit-form'); } }, { text: (an ? '' : '✓ ') + 'Nicht anpassen (Höhe der Datei)', aktion: function () { B.fuehre('rahmen.autofit-aus'); } }], 'Textanpassung');
+    return true;
+  });
+  /* Wählen: das umgebende Element (wie Esc im Werkzeug); Objekt zeigen per Nummer */
+  def('objekt.waehlen', wahlGrund, function () {
+    var a = O().analyse(), n = a.el[wq() - 1], e = n && n.parentNode;
+    if (!e || !e.lwQ || /^(body|html)$/.test(e.tagName)) { toast('Es gibt kein umgebendes Element mehr (die Seite ist schon gewählt).'); return false; }
+    O().waehle(e.lwQ); return true;
+  });
+  def('objekt.zeige', function () { return true; }, function (arg) { var q = +(arg && (arg.q || arg)); if (!(q >= 1 && q <= O().analyse().el.length)) { toast('Das Objekt gibt es nicht mehr.'); return false; } O().waehle(q); return true; });
+  /* Anker */
+  def('objekt.anker-ueber', wahlGrund, function () { var a = O().analyse(), q = wq(), p = R.absatzUm(a, q), neu = R.ankerUeber(a, q); return schreibe('Über dem Text verankern', neu, typeof neu === 'string' && p ? { waehle: Q().analysiere(neu).el[p - 1].sourceCodeLocation.startOffset, umbruch: true } : { umbruch: true }); });
+  def('objekt.anker-eigen', wahlGrund, function () { return mitObjekten('An Absatz verankert', function (a, qs) { return R.ankerEigen(a, qs[0]); }, { umbruch: true }); });
+  def('objekt.anker-loesen', wahlGrund, function () { return mitObjekten('Anker lösen', function (a, qs) { return R.ankerLoesen(a, qs[0]); }, { umbruch: true }); });
+  /* Bausteine zum Nachschlagen: nach dem gewählten Element (sonst am Ende der ersten Seite bzw. des body) */
+  function bausteinOrt(a) { var q = wq(); if (q) return { q: q, wo: 'nach' }; var s = R.seiten(a); if (s.length) return { q: s[0], wo: 'ende' }; for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'body') return { q: i + 1, wo: 'ende' }; return null; }
+  function bausteinEin(art) { var a = O().analyse(), o = bausteinOrt(a); if (!o) { toast(TEXTE.seite); return false; } return schreibe(R.BAUSTEINE[art].titel + ' einfügen', R.baustein(a, o.q, art, o.wo), { umbruch: true }); }
+  def('glossar.einfuegen', function () { return true; }, function () { return bausteinEin('glossar'); });
+  def('literatur.einfuegen', function () { return true; }, function () { return bausteinEin('literatur'); });
+  def('sprungkarten.einfuegen', function () { return true; }, function () { return bausteinEin('sprungkarten'); });
+  def('nachschlagen.einfuegen', function () { return true; }, function (arg) {
+    var art = arg && (arg.art || arg); if (typeof art === 'string' && R.BAUSTEINE[art]) return bausteinEin(art);
+    menuBei(document.activeElement, Object.keys(R.BAUSTEINE).map(function (k) { return { text: R.BAUSTEINE[k].titel, aktion: function () { B.fuehre('nachschlagen.einfuegen', k); } }; }), 'Nachschlagen einfügen');
+    return true;
+  });
+  alias('nachschlagen.galerie', 'nachschlagen.einfuegen');
+  /* Link am Objekt */
+  def('objekt.link', wahlGrund, function (arg) {
+    var go = function (v) { var a = O().analyse(), q = wq(), neu = R.objektLink(a, q, v), l = R.objektLinkVon(a, q); return schreibe(String(v).trim() ? 'Link am Objekt' : 'Link entfernen', neu, typeof neu === 'string' ? { waehle: Q().analysiere(neu).el[(l ? (String(v).trim() ? q : q - 1) : q + 1) - 1].sourceCodeLocation.startOffset } : undefined); };
+    if (typeof arg === 'string') return go(arg);
+    var a = O().analyse(), l = R.objektLinkVon(a, wq());
+    return ui.eingabe('Link am Objekt', 'Adresse (https://…) oder Sprungziel (#id); leer = Link entfernen', l ? R.attr(a, l, 'href') || '' : 'https://', 'Übernehmen').then(function (v) { return v === null || v === undefined || v === 'https://' ? false : go(v); });
+  });
+  /* Form, Video/Ton */
+  def('form.eigenschaften', function () { var a = O().analyse(), q = wq(); return q && a.el[q - 1].tagName === 'svg' && R.formTeile(a, q).length ? true : TEXTE.form; }, function () {
+    var a = O().analyse(), q = wq(), t = R.formTeile(a, q)[0];
+    return B.formular('Form bearbeiten', [{ name: 'fuellung', label: 'Füllung (#RRGGBB, «keine»; leer = unverändert)', wert: R.attr(a, t, 'fill') || '' }, { name: 'linie', label: 'Linienfarbe', wert: R.attr(a, t, 'stroke') || '' }, { name: 'staerke', label: 'Linienstärke (px)', wert: R.attr(a, t, 'stroke-width') || '' }], 'Übernehmen').then(function (r) {
+      return r ? schreibe('Form bearbeiten', R.formEigenschaften(O().analyse(), q, r)) : false;
+    });
+  });
+  def('medium.eigenschaften', function () { var a = O().analyse(), q = wq(); return q && /^(video|audio)$/.test(a.el[q - 1].tagName) ? true : TEXTE.medium; }, function () {
+    var a = O().analyse(), q = wq(), n = a.el[q - 1], hat = function (k) { return R.attr(a, q, k) != null; };
+    var f = [{ name: 'autoplay', label: 'Automatisch starten', art: 'check', wert: hat('autoplay') }, { name: 'loop', label: 'Schleife', art: 'check', wert: hat('loop') }, { name: 'controls', label: 'Steuerung zeigen', art: 'check', wert: hat('controls') }, { name: 'muted', label: 'Stumm', art: 'check', wert: hat('muted') }];
+    if (n.tagName === 'video') f.push({ name: 'poster', label: 'Vorschaubild (Adresse; leer = keines)', wert: R.attr(a, q, 'poster') || '' });
+    return B.formular(n.tagName === 'video' ? 'Video bearbeiten' : 'Ton bearbeiten', f, 'Übernehmen').then(function (r) { return r ? schreibe('Video oder Ton bearbeiten', R.mediumEigenschaften(O().analyse(), q, r)) : false; });
+  });
+  def('bild.frei', seiteGrund, function () {
+    var p = aktSeite();
+    return B.dateiWaehlen('image/png,image/jpeg,image/gif,image/webp,image/svg+xml').then(function (d) { return d ? schreibe('Bild frei einfügen', R.bildFrei(O().analyse(), p, d, ''), { umbruch: true }) : false; });
+  });
+
+  /* ---------- Block 6 (nacht-band): AutoText, Formel, Video/Ton einfügen, eigene HTML-Bausteine, Vorlesen, Vergleichen ---------- */
+  TEXTE.formel = 'Zuerst eine Formel anklicken, die mit «Formel einfügen» entstanden ist (data-lw-formel).';
+  TEXTE.autotext = 'Es gibt noch keine AutoText-Einträge. «AutoText verwalten» legt welche an.';
+  /* AutoText: Einträge aus LW.autotext (gelten in allen Dokumenten) an der Schreibmarke einsetzen; Verwalten = Dialog des Werkzeugs (ändert nur die Einträge) */
+  def('autotext.einfuegen', function () { return LW.autotext ? (LW.autotext.liste().length ? true : TEXTE.autotext) : 'AutoText (82) fehlt.'; }, function (arg) {
+    var k = arg && (arg.kuerzel || arg);
+    if (typeof k === 'string') {
+      var e = LW.autotext.finde(k); if (!e) { toast('Diesen AutoText gibt es nicht.'); return false; }
+      return stelle().then(function (z) { return z.fehler ? schreibe('AutoText', z) : schreibe('AutoText «' + e.name + '»', R.textAnStelle(z.a, z.m, e.text), { ansicht: 'struktur' }); });
+    }
+    menuBei(document.activeElement, LW.autotext.liste().map(function (e) { return { text: e.name + ' (' + e.kuerzel + ')', aktion: function () { B.fuehre('autotext.einfuegen', e.kuerzel); } }; }), 'AutoText einfügen');
+    return true;
+  });
+  def('autotext.zeigen', function () { return LW.befehle && LW.befehle['autotext.zeigen'] ? true : 'AutoText (82) fehlt.'; }, function () { return LW.befehle['autotext.zeigen'].ausfuehren(); });
+  /* Formel: LaTeX -> Formelsatz des Werkzeugs (MathJax, lokal) -> PNG im Original, LaTeX bleibt in data-lw-formel */
+  function formelBild(latex) {
+    var F = LW.formeln;
+    return F.setze(latex).then(function (satz) { return F.png(satz, 11); }).then(function (p) {
+      return new Promise(function (ok, nein) { var r = new FileReader(); r.onload = function () { ok({ daten: String(r.result), bMm: p.bMm }); }; r.onerror = nein; r.readAsDataURL(p.blob); });
+    });
+  }
+  function formelFrage(titel, start) { return ui.eingabe(titel, 'Formel in LaTeX-Schreibweise, z. B. a^2 + b^2 = c^2 oder \\frac{1}{2}', start || '', 'Übernehmen'); }
+  def('formel.einfuegen', function () { return LW.formeln ? zielGrund() : 'Formeln (85) fehlen.'; }, function (arg) {
+    var go = function (latex) {
+      latex = String(latex || '').trim(); if (!latex) return false;
+      return formelBild(latex).then(function (f) { return einsetzen('Formel einfügen', R.formelHtml(f.daten, latex, LW.formeln.altText(latex), f.bMm), 'nach'); }, function (e) { toast(String(e && e.message || e), 'fehler'); return false; });
+    };
+    return typeof arg === 'string' ? go(arg) : formelFrage('Formel einfügen').then(function (v) { return v ? go(v) : false; });
+  });
+  function formelQ() { var w = O().wahl(), a = O().analyse(); return w && w.q && R.attr(a, w.q, 'data-lw-formel') != null ? w.q : 0; }
+  def('formel.bearbeiten', function () { return !LW.formeln ? 'Formeln (85) fehlen.' : formelQ() ? true : TEXTE.formel; }, function (arg) {
+    var q = formelQ(), alt = R.attr(O().analyse(), q, 'data-lw-formel');
+    var go = function (latex) {
+      latex = String(latex || '').trim(); if (!latex || latex === alt) return false;
+      return formelBild(latex).then(function (f) { return schreibe('Formel bearbeiten', R.formelErsetzen(O().analyse(), q, f.daten, latex, LW.formeln.altText(latex), f.bMm)); }, function (e) { toast(String(e && e.message || e), 'fehler'); return false; });
+    };
+    return typeof arg === 'string' ? go(arg) : formelFrage('Formel bearbeiten', alt).then(function (v) { return v ? go(v) : false; });
+  });
+  /* Video oder Ton einfügen (über eine Adresse) */
+  def('medium.einfuegen', zielGrund, function (arg) {
+    var go = function (v) { var h = R.mediumHtml(v); if (R.istFehler(h)) { toast('Bitte eine Adresse angeben: eine Datei neben der HTML (z. B. film.mp4) oder https://…'); return false; } return einsetzen(/^<audio/.test(h) ? 'Ton einfügen' : 'Video einfügen', h, 'nach'); };
+    if (typeof arg === 'string') return go(arg);
+    return ui.eingabe('Video oder Ton einfügen', 'Adresse der Datei: neben der HTML (z. B. film.mp4, ton.mp3) oder https://… Die Datei wird nicht eingebettet.', '', 'Einfügen').then(function (v) { return v ? go(v) : false; });
+  });
+  /* Eigene HTML-Bausteine (Ablage «ho-bausteine», gelten in allen Originalen) */
+  var HB = 'ho-bausteine', hbListe = [];
+  function hbLaden() { return LW.ablage && LW.ablage.wert ? LW.ablage.wert(HB).then(function (x) { hbListe = x && Array.isArray(x.eintraege) ? x.eintraege.filter(function (e) { return e && typeof e.name === 'string' && typeof e.html === 'string'; }) : []; return hbListe; }, function () { return hbListe; }) : Promise.resolve(hbListe); }
+  function hbSichern() { return LW.ablage.wertSetzen(HB, { format: 'lw-ho-bausteine', v: 1, eintraege: hbListe }); }
+  B.hoBausteine = function () { return hbListe.slice(); };   // für Tests
+  hbLaden();
+  def('baustein.speichern', function () { return LW.ablage && LW.ablage.wertSetzen ? wahlGrund() : 'Die Ablage fehlt.'; }, function (arg) {
+    var a = O().analyse(), q = wq(), html = R.bausteinVon(a, q);
+    if (R.istFehler(html)) return schreibe('Baustein sichern', html);
+    if (html.length > 2 * 1024 * 1024) { toast('Der Baustein ist zu gross (über 2 MB, meist wegen eingebetteter Bilder).'); return false; }
+    var go = function (name) {
+      name = String(name || '').trim().slice(0, 80); if (!name) return false;
+      return hbLaden().then(function () { hbListe = hbListe.filter(function (e) { return e.name !== name; }).concat([{ name: name, html: html }]); return hbSichern(); }).then(function () { toast('Baustein «' + name + '» gesichert. «Bausteine» setzt ihn in jedes Original ein.', 'ok'); return true; });
+    };
+    if (typeof arg === 'string') return go(arg);
+    var n = a.el[q - 1].tagName;
+    return ui.eingabe('Auswahl als Baustein sichern', 'Name des Bausteins', 'Baustein ' + n + ' ' + (hbListe.length + 1), 'Sichern').then(function (v) { return v ? go(v) : false; });
+  });
+  def('bausteine.zeigen', function () { return hbListe.length ? zielGrund() : 'Es gibt noch keine Bausteine. Element anklicken und «Auswahl als Baustein sichern».'; }, function (arg) {
+    var name = arg && (arg.name || arg);
+    if (typeof name === 'string') {
+      var e = hbListe.filter(function (x) { return x.name === name; })[0]; if (!e) { toast('Diesen Baustein gibt es nicht.'); return false; }
+      return einsetzen('Baustein «' + name + '» einfügen', R.ohneIds(e.html), 'nach');
+    }
+    menuBei(document.activeElement, hbListe.map(function (e) { return { text: e.name, aktion: function () { B.fuehre('bausteine.zeigen', e.name); } }; }).concat(['trenner', { text: 'Baustein löschen …', aktion: function () {
+      menuBei(document.activeElement, hbListe.map(function (e) { return { text: e.name, aktion: function () { ui.frage('Baustein löschen', 'Der Baustein «' + e.name + '» wird aus deinen Bausteinen gelöscht. Die Dateien bleiben unberührt.', 'Löschen', 'sperre').then(function (ja) { if (ja) { hbListe = hbListe.filter(function (x) { return x !== e; }); hbSichern(); } }); } }; }), 'Baustein löschen');
+    } }]), 'Bausteine');
+    return true;
+  });
+  /* Vorlesen (Stimme des Geräts): Text des gewählten Elements, sonst der ersten Seite bzw. des body; ändert nichts */
+  function stimmeDa() { return !!(window.speechSynthesis && speechSynthesis.getVoices && speechSynthesis.getVoices().length); }
+  def('vorlesen.zeigen', function () { return stimmeDa() ? true : 'Dieses Gerät hat keine Stimme zum Vorlesen (speechSynthesis ohne Stimmen).'; }, function () {
+    var a = O().analyse(), q = wq(); if (!q) { var s = R.seiten(a); q = s[0] || 0; if (!q) for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'body') { q = i + 1; break; } }
+    var t = R.textVon(a, q); if (!t) { toast('Hier gibt es keinen Text zum Vorlesen.'); return false; }
+    var v = speechSynthesis.getVoices(), de = v.filter(function (x) { return /^de/i.test(x.lang); })[0];
+    var u = new SpeechSynthesisUtterance(t.slice(0, 30000)); u.lang = de ? de.lang : 'de-CH'; if (de) u.voice = de;
+    speechSynthesis.cancel(); speechSynthesis.speak(u); toast('Vorlesen läuft («Vorlesen beenden» hält an).', 'hinweis'); return true;
+  });
+  def('vorlesen.stopp', function () { return window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending) ? true : 'Es wird gerade nichts vorgelesen.'; }, function () { speechSynthesis.cancel(); return true; });
+  /* Vergleichen: Text des Originals mit einer anderen HTML-Datei (z. B. einer älteren Fassung); nur lesen */
+  function htmlText(html) { var d = new DOMParser().parseFromString(html, 'text/html'); [].slice.call(d.querySelectorAll('script,style,template,noscript')).forEach(function (x) { x.remove(); }); [].slice.call(d.querySelectorAll('p,li,h1,h2,h3,h4,h5,h6,td,th,div,section,br,figcaption')).forEach(function (x) { x.appendChild(d.createTextNode(' ')); }); return (d.body ? d.body.textContent : '').replace(/\s+/g, ' ').trim(); }
+  B.vergleiche = function (andereHtml) {   // -> {gleich, eintraege:[{art, text}]}; für Tests
+    var alt = htmlText(andereHtml), neu = htmlText(O().quelle()), teile = LW.vergleich.woerter(alt, neu), l = [];
+    teile.forEach(function (t, i) {
+      if (t.art === 'gleich') return;
+      var vor = i > 0 && teile[i - 1].art === 'gleich' ? teile[i - 1].text.slice(-40) : '', nach = teile[i + 1] && teile[i + 1].art === 'gleich' ? teile[i + 1].text.slice(0, 40) : '';
+      l.push({ art: t.art === 'neu' ? 'ok' : 'hinweis', text: (t.art === 'neu' ? 'Neu: «' : t.art === 'weg' ? 'Weg: «' : 'Geändert: «') + t.text.trim().slice(0, 200) + '»' + (vor || nach ? ' (… ' + vor.trim() + ' ▸ ' + nach.trim() + ' …)' : '') });
+    });
+    return { gleich: !l.length, eintraege: l };
+  };
+  def('vergleich.zeigen', function () { return LW.vergleich && LW.vergleich.woerter ? true : 'Vergleichen (93) fehlt.'; }, function () {
+    return B.dateiWaehlen('text/html,.html,.htm').then(function (d) {
+      if (!d) return false;
+      var m = /^data:[^,]*;base64,(.*)$/.exec(d); if (!m) { toast('Die Datei liess sich nicht lesen.'); return false; }
+      var bin = atob(m[1]), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      var e = B.vergleiche(new TextDecoder('utf-8').decode(u));
+      ui.bericht('Vergleich mit der gewählten Datei', e.gleich ? [{ art: 'ok', text: 'Der Text ist gleich.' }] : e.eintraege.slice(0, 300), { einleitung: e.gleich ? 'Kein Unterschied im Text (nur lesen; Gestaltung wird nicht verglichen).' : e.eintraege.length + ' Unterschiede im Text (nur lesen; Gestaltung wird nicht verglichen). «Neu» steht im offenen Original, «Weg» nur in der gewählten Datei.' });
+      return true;
+    });
+  });
+
   /* ---------- Gründe für alles, was (noch) nicht gebaut ist ---------- */
   var NUR_WERKZEUG = 'Gilt nur für Dokumente im Werkzeug. Im Original-Modus gibt es dafür kein Gegenstück in der HTML.';
   var NUR_ANSICHT = 'Nur Ansicht im Werkzeug-Modell; die Vorschau des Originals zeigt die Datei, wie der Browser sie druckt.';
   var GRUND = {
+    'rahmen.autofit-text': 'Im Original nicht übertragbar: «Text verkleinern, bis er passt» braucht eine Messung bei jedem Anzeigen; die HTML bleibt ohne Skript fest. Ersatz: «Form an Text anpassen» oder die Schriftgrösse verkleinern.',
+    'kette.verknuepfen': 'Textfluss zwischen Rahmen: das Original hat keine verketteten Rahmen (CSS kennt das nicht). Der Text steht in der HTML in einem Element und fliesst über die Seiten, wie der Browser ihn umbricht.', 'kette.trennen': 'Textfluss zwischen Rahmen: das Original hat keine verketteten Rahmen (CSS kennt das nicht).', 'kette.zeigen': 'Textfluss zwischen Rahmen: das Original hat keine verketteten Rahmen (CSS kennt das nicht).', 'fluss.einschalten': 'Textfluss zwischen Rahmen: das Original hat keine verketteten Rahmen (CSS kennt das nicht).', 'fluss.ausschalten': 'Textfluss zwischen Rahmen: das Original hat keine verketteten Rahmen (CSS kennt das nicht).',
     'umfluss.ignorieren': 'Im Original nicht übertragbar: In CSS weicht Text schwebenden Elementen (float) immer aus; ein Absatz kann den Umfluss nicht übergehen. Ersatz: am schwebenden Element «Kein Umfluss» oder «Oben und unten».',
     'kopffuss.schliessen': 'Kopf- und Fusszeile haben im Original keinen eigenen Bearbeitungsmodus: «Kopf- und Fusszeile» ändert sie in einem Schritt, danach ist nichts offen.',
     'ansicht.absatzmarken': NUR_ANSICHT, 'lineal.zeigen': NUR_ANSICHT, 'navigation.zeigen': 'Gliederung: rechts die Spalte «Aufbau» zeigt die Elemente der Datei.', 'objekt.einrasten': NUR_ANSICHT,
@@ -2324,16 +2622,16 @@
    
     'fluss.umschalten': 'Textfluss zwischen Rahmen: das Original hat keine verketteten Rahmen (CSS kennt das nicht).', 'fluss.verbinden': 'Textfluss zwischen Rahmen: das Original hat keine verketteten Rahmen (CSS kennt das nicht).',
     'auswahlbereich.zeigen': 'Auswahlbereich: rechts die Spalte «Aufbau» listet alle Elemente; Shift-Klick wählt mehrere.',
-    'formel.einfuegen': 'Formel: noch nicht gebaut (Aufwand mittel: MathML-Dialog).', 'schaubild.einfuegen': 'Schaubild: noch nicht gebaut (Aufwand gross).', 'schaubild.dossier': 'Schaubild: noch nicht gebaut (Aufwand gross).',
+    'schaubild.einfuegen': 'Schaubild: noch nicht gebaut (Aufwand gross).', 'schaubild.dossier': 'Schaubild: noch nicht gebaut (Aufwand gross).',
     'diagramm.einfuegen': 'Diagramm: noch nicht gebaut (Aufwand gross).', 'mermaid.einfuegen': 'Mermaid: noch nicht gebaut (braucht ein Skript in der Datei).',
-    'baustein.speichern': 'Bausteine: noch nicht gebaut (Aufwand mittel).', 'bausteine.zeigen': 'Bausteine: noch nicht gebaut (Aufwand mittel).', 'varianten.zeigen': 'Varianten: noch nicht gebaut.',
-    'autotext.einfuegen': 'Autotext: noch nicht gebaut (Aufwand klein).', 'autotext.zeigen': 'Autotext: noch nicht gebaut.', 'felder.zeigen': 'Felder: oben «Felder» im Kopf des Original-Modus (35h).',
-    'serie.zeigen': 'Seriendruck gibt es für HTML nicht (nicht übertragbar).',     'medium.einfuegen': 'Audio/Video: noch nicht gebaut (Aufwand klein).', 'glossar.einfuegen': 'Glossar: noch nicht gebaut.', 'literatur.einfuegen': 'Literatur: noch nicht gebaut.', 'sprungkarten.einfuegen': 'Sprungkarten: noch nicht gebaut.',
-    'nachschlagen.galerie': 'Nachschlagen: noch nicht gebaut.', 'vorlagenpaket.zeigen': NUR_WERKZEUG, 'blattdesign.zeigen': NUR_WERKZEUG, 'design.zeigen': 'Designs: gelten für Werkzeug-Dokumente; im Original die Stilregeln rechts (35j).', 'design.anwenden': 'Designs: gelten für Werkzeug-Dokumente.',
-    'seite.doppelseiten': 'Doppelseiten: noch nicht gebaut.',
+    'varianten.zeigen': 'Varianten: noch nicht gebaut.',
+    'felder.zeigen': 'Felder: oben «Felder» im Kopf des Original-Modus (35h).',
+    'serie.zeigen': 'Seriendruck gibt es für HTML nicht (nicht übertragbar).',     
+    'vorlagenpaket.zeigen': NUR_WERKZEUG, 'blattdesign.zeigen': NUR_WERKZEUG, 'design.zeigen': 'Designs: gelten für Werkzeug-Dokumente; im Original die Stilregeln rechts (35j).', 'design.anwenden': 'Designs: gelten für Werkzeug-Dokumente.',
+    'seite.doppelseiten': 'Im Original nicht übertragbar: Die HTML hat einzelne Seiten; Chrome druckt keine Doppelseiten (Druckbogen). Für Druckbogen das PDF in einem Programm mit Broschürendruck drucken (z. B. Acrobat Reader: Drucken > Broschüre).',
     'tabs.dialog': 'Tabstopps: noch nicht gebaut (Davids Ja: Annäherung mit Füllpunkten folgt).',
-    'verweise.zeigen': 'Verweise: «Verweis» setzt Links auf Sprungziele; eine Liste ist noch nicht gebaut.', 'spruenge.zeigen': 'Sprünge: noch nicht gebaut.', 'verzeichnis.kuerzel': 'Verzeichnis-Kürzel: noch nicht gebaut.', 'hilfe.grammatik': 'Grammatik: noch nicht gebaut.', 'hilfe.synonyme': 'Synonyme: noch nicht gebaut.',     'vorlesen.zeigen': 'Vorlesen: noch nicht gebaut.', 'hilfe.uebersetzen': 'Übersetzen: noch nicht gebaut.', 'sprache.pruefsprache': 'Prüfsprache: noch nicht gebaut (lang-Attribut).',
-    'vergleich.zeigen': 'Vergleichen: noch nicht gebaut.', 'schutz.zeigen': 'Schutz: «Sperren» im Reiter Element setzt data-lw-gesperrt; ein Dialog ist noch nicht gebaut.', 'fassung.zeigen': 'Fassung: «Fassung» im Reiter Element setzt data-lw-fassung; die Umschaltung ist noch nicht gebaut.',
+    'verweise.zeigen': 'Verweise: «Verweis» setzt Links auf Sprungziele; eine Liste ist noch nicht gebaut.', 'spruenge.zeigen': 'Sprünge: noch nicht gebaut.', 'verzeichnis.kuerzel': 'Verzeichnis-Kürzel: noch nicht gebaut.', 'hilfe.grammatik': 'Grammatik: noch nicht gebaut.', 'hilfe.synonyme': 'Synonyme: noch nicht gebaut.',     'hilfe.uebersetzen': 'Übersetzen: noch nicht gebaut.', 'sprache.pruefsprache': 'Prüfsprache: noch nicht gebaut (lang-Attribut).',
+    'schutz.zeigen': 'Schutz: «Sperren» im Reiter Element setzt data-lw-gesperrt; ein Dialog ist noch nicht gebaut.', 'fassung.zeigen': 'Fassung: «Fassung» im Reiter Element setzt data-lw-fassung; die Umschaltung ist noch nicht gebaut.',
     'notizen.zeigen': 'Notizen: «Notiz» im Reiter Element setzt data-lw-notiz; die Ansicht ist noch nicht gebaut.', 'zeichnen.zeigen': 'Zeichnen: noch nicht gebaut.', 'aufnahme.zeigen': 'Aufnahme: nur Ansicht; noch nicht gebaut.',
     'pdfwerkstatt.zeigen': 'PDF-Werkstatt: für das Original «PDF» oben im Kopf (35i/35m).', 'import.docx': NUR_WERKZEUG, 'randreiter.zeigen': 'Randreiter: noch nicht gebaut.', 'randreiter.umschalten': 'Randreiter: noch nicht gebaut.',
     'projekt.speichern-v2': NUR_WERKZEUG, 'projekt.speichern-geschuetzt': NUR_WERKZEUG, 'ablage.sicherung-datei': 'Sicherung der Werkzeug-Ablage; das Original speichert «Speichern» als HTML-Datei.', 'ablage.migration-pruefen': NUR_WERKZEUG,
@@ -2364,7 +2662,7 @@
   B.befehlVon = befehlVon;
   /* Gründe je Argument (ein Befehl, mehrere Knöpfe) */
   var ARG_GRUND = { 'einfuegen.panel|schaubilder': GRUND['schaubild.einfuegen'], 'einfuegen.panel|diagramme': GRUND['diagramm.einfuegen'], 'einfuegen.panel|piktogramme': 'Piktogramme: noch nicht gebaut (Aufwand klein: Bild einfügen nutzen).',
-    'einfuegen.panel|bausteine': GRUND['bausteine.zeigen'], 'einfuegen.panel|nachschlagen': GRUND['nachschlagen.galerie'], 'einfuegen.panel|felder': GRUND['felder.zeigen'] };
+    'einfuegen.panel|felder': GRUND['felder.zeigen'] };
   B.aktivMit = function (id, arg) { var g = B.aktiv(id); return g === true && arg != null && ARG_GRUND[id + '|' + arg] ? ARG_GRUND[id + '|' + arg] : g; };
   B.grund = function (t) { var id = befehlVon(t); if (!id || !B.betroffen(id)) return undefined; var g = B.aktivMit(id, t.arg); return g === true ? null : g; };
   B.gedrueckt = function (t) { var b = BEF[befehlVon(t)]; return b && b.gedrueckt ? !!b.gedrueckt() : null; };

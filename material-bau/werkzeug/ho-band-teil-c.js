@@ -297,5 +297,47 @@ module.exports = function (T) {
   s = R.vorlageSetze(rg, d1, { 'line-height': '1.3' }); diff('C20 Zeilenabstand der Vorlage', RG, s); enthaelt('C20 Zeilenabstand: Regel', s, '.kasten { color: #333; line-height: 1.3; }');
   var RH = '<!DOCTYPE html><html><head><title>R</title></head><body><h2 style="color:blue">X</h2></body></html>', rh = Q.analysiere(RH);
   s = R.vorlageNeuDefinieren(rh, qVon(rh, 'h2', 0)); diff('C20 neu definieren ohne Regel: neue Regel', RH, s); enthaelt('C20 neue Regel h2', s, 'h2'); enthaelt('C20 neue Regel: Wert', s, 'color: blue'); enthaelt('C20 h2 ohne style', s, '<h2>X</h2>');
+
+  /* C21 Block 5: Textanpassung, Anker, Bausteine, Link am Objekt, Form, Video/Ton, Bild frei */
+  var AN = '<!DOCTYPE html><html><head><title>A</title></head><body>\n<section class="page"><h2 id="z1">Ziel eins</h2><p>Text <img src="a.png" alt="A"> weiter.</p><div class="box" style="height:20mm">Box</div>'
+    + '<svg width="10" height="10"><rect x="1" y="1" width="8" height="8" fill="none" stroke="currentColor"/><line x1="0" y1="0" x2="5" y2="5"/></svg><video src="v.mp4" controls></video><h3 id="z2">Ziel zwei</h3></section>\n</body></html>';
+  var an = Q.analysiere(AN), aimg = qVon(an, 'img', 0), abox = qVon(an, 'div', 0), asvg = qVon(an, 'svg', 0), avid = qVon(an, 'video', 0), ap = qVon(an, 'p', 0), asec = qVon(an, 'section', 0);
+  s = R.autofitForm(an, [abox]); diff('C21 Form an Text', AN, s); enthaelt('C21 Form an Text: Werte und Merker', s, '<div class="box" style="height:auto;max-height:none;overflow:visible" data-lw-autofit="height:20mm">');
+  enthaelt('C21 Form an Text ohne eigene Höhe', R.autofitForm(an, [ap]), '<p style="height:auto;max-height:none;overflow:visible" data-lw-autofit="form">'); gleich('C21 Textanpassung aus ohne eigene Höhe = Original', R.autofitAus(Q.analysiere(R.autofitForm(an, [ap])), [ap]), AN);
+  gleich('C21 Textanpassung aus = Original', R.autofitAus(Q.analysiere(s), [abox]), AN); gleich('C21 Textanpassung aus ohne Marker', R.autofitAus(an, [abox]), { fehler: 'autofit' });
+  s = R.ankerUeber(an, aimg); diff('C21 Anker über dem Text', AN, s); enthaelt('C21 Anker über: Bild vor dem Absatz', s, '<img src="a.png" alt="A" style="display:block"><p>Text  weiter.</p>');
+  s = R.ankerEigen(an, aimg); diff('C21 Anker am Absatz', AN, s); enthaelt('C21 Anker am Absatz: Werte', s, '<p style="position:relative">Text <img src="a.png" alt="A" style="position:absolute;left:0;top:0"> weiter.</p>');
+  gleich('C21 Anker lösen nach Anker am Absatz', R.ankerLoesen(Q.analysiere(s), aimg), AN.replace('<p>', '<p style="position:relative">'));
+  gleich('C21 Anker: Objekt nicht im Absatz', R.ankerUeber(an, abox), { fehler: 'anker' }); gleich('C21 Anker lösen ohne Anker', R.ankerLoesen(an, aimg), { fehler: 'anker' });
+  s = R.baustein(an, ap, 'glossar', 'nach'); diff('C21 Glossar einfügen', AN, s); enthaelt('C21 Glossar', s, '<table data-lw-baustein="glossar"><thead><tr><th>Begriff</th><th>Erklärung</th></tr></thead>');
+  s = R.baustein(an, ap, 'literatur', 'nach'); diff('C21 Literatur einfügen', AN, s); enthaelt('C21 Literatur', s, '<section data-lw-baustein="literatur"><h2>Literatur</h2><ul>');
+  s = R.baustein(an, ap, 'sprungkarten', 'nach'); diff('C21 Sprungkarten einfügen', AN, s); enthaelt('C21 Sprungkarten', s, '<nav data-lw-baustein="sprungkarten" aria-label="Nachschlagen"><ul><li><a href="#z1">Ziel eins</a></li><li><a href="#z2">Ziel zwei</a></li></ul></nav>');
+  gleich('C21 Sprungkarten ohne Ziele', R.baustein(Q.analysiere('<!DOCTYPE html><html><head></head><body><p>x</p></body></html>'), 4, 'sprungkarten', 'nach'), { fehler: 'ziele' });
+  s = R.objektLink(an, aimg, '#z2'); diff('C21 Link am Objekt', AN, s); enthaelt('C21 Link am Objekt: Hülle', s, '<a href="#z2"><img src="a.png" alt="A"></a>');
+  var lk = Q.analysiere(s), s2 = R.objektLink(lk, aimg + 1, 'https://example.org'); diff('C21 Link am Objekt ändern', s, s2, { alt: '#z2', neu: 'https://example.org' });
+  gleich('C21 Link am Objekt entfernen = Original', R.objektLink(lk, aimg + 1, ''), AN); gleich('C21 Link am Objekt: javascript abgelehnt', R.objektLink(an, aimg, 'javascript:alert(1)'), { fehler: 'link' });
+  s = R.formEigenschaften(an, asvg, { fuellung: '#f3ece4', linie: '#8a6a4a', staerke: '2' }); diff('C21 Form bearbeiten', AN, s);
+  enthaelt('C21 Form: Rechteck', s, '<rect x="1" y="1" width="8" height="8" fill="#f3ece4" stroke="#8a6a4a" stroke-width="2"/>'); enthaelt('C21 Form: Linie ohne Füllung', s, '<line x1="0" y1="0" x2="5" y2="5" stroke="#8a6a4a" stroke-width="2"/>');
+  gleich('C21 Form: ungültige Farbe', R.formEigenschaften(an, asvg, { fuellung: 'url(x)' }), { fehler: 'wert' }); gleich('C21 Form: keine Form', R.formEigenschaften(an, abox, {}), { fehler: 'form' });
+  s = R.mediumEigenschaften(an, avid, { autoplay: true, loop: true, controls: true, muted: true, poster: 'p.png' }); diff('C21 Video bearbeiten', AN, s, { alt: '', neu: ' autoplay="" loop="" muted="" poster="p.png"' });
+  gleich('C21 Video: Steuerung aus', R.mediumEigenschaften(an, avid, { controls: false }), AN.replace(' controls>', '>'));
+  var png = 'data:image/png;base64,iVBORw0KGgo=';
+  s = R.bildFrei(an, asec, png, ''); diff('C21 Bild frei', AN, s); enthaelt('C21 Bild frei: am Ende der Seite', s, '<img src="' + png + '" alt="" style="position:absolute;left:20mm;top:20mm;width:50mm;height:auto"></section>'); enthaelt('C21 Bild frei: Seite relativ', s, '<section class="page" style="position:relative">');
+
+  /* C22 Block 6: AutoText-Text, Formel als Bild, Video/Ton, eigene HTML-Bausteine, Text eines Elements */
+  var BX = '<!DOCTYPE html><html><head><title>B</title></head><body>\n<section class="page" id="s"><p id="p1">Hallo Welt</p><div id="d1" class="k"><p id="p2">A <b>fett</b></p></div><img id="f" src="x.png" alt="" data-lw-formel="a"></section>\n</body></html>';
+  var bx = Q.analysiere(BX), bp1 = qVon(bx, 'p', 0), bd1 = qVon(bx, 'div', 0), bf = qVon(bx, 'img', 0);
+  s = R.textAnStelle(bx, { q: bp1, i0: 0, o0: 5, i1: 0, o1: 5 }, 'X <y>\nZ'); diff('C22 AutoText an der Schreibmarke', BX, s, { alt: '', neu: 'X &lt;y><br>Z' });
+  gleich('C22 AutoText leer', R.textAnStelle(bx, { q: bp1, i0: 0, o0: 0, i1: 0, o1: 0 }, ''), { fehler: 'leer' });
+  var png0 = 'data:image/png;base64,iVBORw0KGgo=';
+  gleich('C22 Formel als Bild', R.formelHtml(png0, 'a<b', 'Formel: a<b', 12.34), '<img src="' + png0 + '" alt="Formel: a<b" data-lw-formel="a<b" style="width:12.3mm;height:auto">');
+  gleich('C22 Formel: nur PNG', R.formelHtml('data:text/html;base64,AA==', 'a', '', 5), { fehler: 'art' });
+  s = R.formelErsetzen(bx, bf, png0, 'b^2', 'Formel: b^2', 20); diff('C22 Formel bearbeiten', BX, s); enthaelt('C22 Formel bearbeiten: Werte', s, '<img id="f" src="' + png0 + '" alt="Formel: b^2" data-lw-formel="b^2" style="width:20mm;height:auto">');
+  gleich('C22 Formel bearbeiten: keine Formel', R.formelErsetzen(bx, bp1, png0, 'b', '', 2), { fehler: 'formel' });
+  gleich('C22 Video', R.mediumHtml('film.mp4'), '<video src="film.mp4" controls style="max-width:100%"></video>'); gleich('C22 Ton', R.mediumHtml('https://example.org/a.MP3?x=1'), '<audio src="https://example.org/a.MP3?x=1" controls></audio>');
+  gleich('C22 Medium: keine Daten-Adresse', R.mediumHtml('data:video/mp4;base64,AA'), { fehler: 'link' }); gleich('C22 Medium: javascript', R.mediumHtml('javascript:x'), { fehler: 'link' });
+  gleich('C22 Baustein von Element', R.bausteinVon(bx, bd1), '<div id="d1" class="k"><p id="p2">A <b>fett</b></p></div>'); gleich('C22 Baustein: nicht body', R.bausteinVon(bx, qVon(bx, 'body', 0)), { fehler: 'wahl' });
+  gleich('C22 Baustein ohne ids', R.ohneIds('<div id="d1" class="k"><p id=\'p2\' data-id="x">A</p><a href="#id=1">l</a></div>'), '<div class="k"><p data-id="x">A</p><a href="#id=1">l</a></div>');
+  gleich('C22 Text eines Elements', R.textVon(bx, qVon(bx, 'section', 0)), 'Hallo Welt A fett');
   T.fehler = (T.fehler || 0) + fehler0; T.ok = (T.ok || 0) + ok0;
 };
