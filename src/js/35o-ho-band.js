@@ -1899,7 +1899,6 @@
   def('sprache.trennen', zielGrund, function () { return BEF['sprache.silbentrennung'].tun(); });
   def('sprache.pruefsprache', zielGrund, function () { return ui.eingabe('Sprache', 'Sprachcode (z. B. de-CH, fr, en)', 'de-CH', 'Setzen').then(function (v) { if (!v) return false; if (!/^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$/.test(v.trim())) { toast('Bitte einen Sprachcode wie de-CH angeben.'); return false; } return mitBloecken('Sprache', function (a, qs) { return R.attrs(a, qs, 'lang', v.trim()); }); }); });
   def('vorlage.abweichungen-loeschen', zielGrund, function () { return mitBloecken('Direkte Formatierung am Absatz löschen', function (a, qs) { return R.attrs(a, qs, 'style', null); }); });
-  def('medium.einfuegen', zielGrund, function () { return ui.eingabe('Audio oder Video', 'Adresse der Datei (relativ zur HTML oder https://)', '', 'Einfügen').then(function (v) { if (!v) return false; v = v.trim(); if (!R.urlGut(v)) return schreibe('Medium', { fehler: 'link' }); var vid = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(v); return einsetzen('Medium', '<' + (vid ? 'video' : 'audio') + ' controls src="' + R.escA(v) + '"></' + (vid ? 'video' : 'audio') + '>', 'nach'); }); });
   def('objekt.alles-waehlen', function () { return hatWahl() ? true : TEXTE.wahl; }, function () { var a = O().analyse(); B.mehr = R.geschwister(a, O().wahl().q); toast(B.mehr.length + ' Elemente auf dieser Ebene gewählt (für Gruppieren, Löschen, Ausrichten …).'); auf(); return true; });
 
   /* ---------- Druckregel, Ebenen, Fassung, Animation, Übergang, Tabstopps, Umfluss (Reviewer-Liste und Davids vier Punkte) ---------- */
@@ -3400,14 +3399,11 @@
     'serie.zeigen': 'Seriendruck gibt es für HTML nicht (nicht übertragbar).',     
     'vorlagenpaket.zeigen': NUR_WERKZEUG, 'blattdesign.zeigen': NUR_WERKZEUG, 'design.zeigen': 'Designs: gelten für Werkzeug-Dokumente; im Original die Stilregeln rechts (35j).', 'design.anwenden': 'Designs: gelten für Werkzeug-Dokumente.',
     'seite.doppelseiten': 'Im Original nicht übertragbar: Die HTML hat einzelne Seiten; Chrome druckt keine Doppelseiten (Druckbogen). Für Druckbogen das PDF in einem Programm mit Broschürendruck drucken (z. B. Acrobat Reader: Drucken > Broschüre).',
-    'verweise.zeigen': 'Verweise: «Verweis» setzt Links auf Sprungziele; eine Liste ist noch nicht gebaut.', 'spruenge.zeigen': 'Sprünge: noch nicht gebaut.', 'verzeichnis.kuerzel': 'Verzeichnis-Kürzel: noch nicht gebaut.',        'sprache.pruefsprache': 'Prüfsprache: noch nicht gebaut (lang-Attribut).',
-    'schutz.zeigen': 'Schutz: «Sperren» im Reiter Element setzt data-lw-gesperrt; ein Dialog ist noch nicht gebaut.', 'fassung.zeigen': 'Fassung: «Fassung» im Reiter Element setzt data-lw-fassung; die Umschaltung ist noch nicht gebaut.',
-    'notizen.zeigen': 'Notizen: «Notiz» im Reiter Element setzt data-lw-notiz; die Ansicht ist noch nicht gebaut.', 'aufnahme.zeigen': 'Aufnahme: nur Ansicht; noch nicht gebaut.',
+    'verzeichnis.kuerzel': 'Verzeichnis-Kürzel: noch nicht gebaut.',        'aufnahme.zeigen': 'Aufnahme: nur Ansicht; noch nicht gebaut.',
     'pdfwerkstatt.zeigen': 'PDF-Werkstatt: für das Original «PDF» oben im Kopf (35i/35m).', 'import.docx': NUR_WERKZEUG,
     'projekt.speichern-v2': NUR_WERKZEUG, 'projekt.speichern-geschuetzt': NUR_WERKZEUG, 'ablage.sicherung-datei': 'Sicherung der Werkzeug-Ablage; das Original speichert «Speichern» als HTML-Datei.', 'ablage.migration-pruefen': NUR_WERKZEUG,
     'bibliothek.papierkorb': NUR_WERKZEUG, 'bibliothek.filter-zuruecksetzen': NUR_WERKZEUG, 'dokument.papierkorb': NUR_WERKZEUG, 'dokument.klassenkopie': NUR_WERKZEUG, 'dokument.lernsituation': NUR_WERKZEUG, 'meine-bilder.verwalten': NUR_WERKZEUG,
-    'import.pptx': NUR_WERKZEUG, 'felder.einfuegen.auswahl': 'Auswahlliste gibt es im PDF nicht (Entscheid D7: nur Text, Kästchen, Optionsfeld). Optionsfelder nehmen.', 'felder.einfuegen.liste': 'Auswahlliste gibt es im PDF nicht (Entscheid D7). Optionsfelder nehmen.',
-    'objekt.einfuegen': 'Objekt einfügen: «Einfügen» → HTML (35k).', 'objekt.einfuegen-original': 'Objekt einfügen: «Einfügen» → HTML (35k).'
+    'import.pptx': NUR_WERKZEUG, 'felder.einfuegen.auswahl': 'Auswahlliste gibt es im PDF nicht (Entscheid D7: nur Text, Kästchen, Optionsfeld). Optionsfelder nehmen.', 'felder.einfuegen.liste': 'Auswahlliste gibt es im PDF nicht (Entscheid D7). Optionsfelder nehmen.'
   };
   /* nacht-band Block 12: Gründe für den Rest (ehrlich: «nicht übertragbar» = deaktiviert; was ginge, aber fehlt, heisst «noch nicht gebaut») */
   (function () {
