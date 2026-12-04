@@ -220,12 +220,15 @@ function rejects(p) { return p.then(function () { return null; }, function (e) {
   pruefe('Fehlermeldung nennt beide Zahlen', !!e1 && /2/.test(e1.message) && /3/.test(e1.message));
   var e1b = await rejects(F.setze(await pdfBauen([[A4B, A4H]]), { seiten: [seitePx(1, 'a'), seitePx(2, 'b')], felder: [] }));
   pruefe('Seitenzahl zu gross: ebenfalls Fehler', !!e1b);
-  var e2 = await rejects(F.setze(pdf, { seiten: [seitePx(1, 'a'), seitePx(2, 'b'), seitePx(3, 'c')], felder: [
-    { seite: 1, typ: 'text', name: 'x', x: 0, y: 0, b: 100, h: 30 }, { seite: 2, typ: 'kaestchen', name: 'x', x: 0, y: 0, b: 20, h: 20 }] }));
-  pruefe('Doppelter Name vorab → Fehler', !!e2 && /x/.test(e2.message));
-  var e2b = await rejects(F.setze(pdf, { seiten: [seitePx(1, 'a'), seitePx(2, 'b'), seitePx(3, 'c')], felder: [
-    { seite: 1, typ: 'text', name: 'a-f02', x: 0, y: 0, b: 100, h: 30 }, { seite: 1, typ: 'kaestchen', x: 0, y: 100, b: 20, h: 20 }] }));
-  pruefe('Name aus data-feld kollidiert mit automatischem Namen → Fehler', !!e2b);
+  // nacht/ablehnungen: doppelte Namen lehnen nicht mehr ab; das zweite Feld heisst name_2, dazu ein Hinweis
+  var namenVon = async function (b) { return (await L.PDFDocument.load(b)).getForm().getFields().map(function (f) { return f.getName(); }).sort(); };
+  var e2 = await F.setze(pdf, { seiten: [seitePx(1, 'a'), seitePx(2, 'b'), seitePx(3, 'c')], felder: [
+    { seite: 1, typ: 'text', name: 'x', x: 0, y: 0, b: 100, h: 30 }, { seite: 2, typ: 'kaestchen', name: 'x', x: 0, y: 0, b: 20, h: 20 }] });
+  gleich('Doppelter Name: x und x_2', await namenVon(e2), ['x', 'x_2']);
+  pruefe('Doppelter Name: Hinweis', (F.hinweise || []).some(function (h) { return /x/.test(h) && /_2/.test(h); }));
+  var e2b = await F.setze(pdf, { seiten: [seitePx(1, 'a'), seitePx(2, 'b'), seitePx(3, 'c')], felder: [
+    { seite: 1, typ: 'text', name: 'a-f02', x: 0, y: 0, b: 100, h: 30 }, { seite: 1, typ: 'kaestchen', x: 0, y: 100, b: 20, h: 20 }] });
+  gleich('Name aus data-feld trifft automatischen Namen: a-f02 und a-f02_2', await namenVon(e2b), ['a-f02', 'a-f02_2']);
   var e3 = await rejects(F.setze(pdf, { seiten: [seitePx(1, 'a'), seitePx(2, 'b'), seitePx(3, 'c')], felder: [{ seite: 9, typ: 'text', x: 0, y: 0, b: 100, h: 30 }] }));
   pruefe('Feld auf unbekannter Seite → Fehler', !!e3);
   var e4 = await rejects(F.setze(pdf, { seiten: [seitePx(1, 'a'), seitePx(2, 'b'), seitePx(3, 'c')], felder: [{ seite: 1, typ: 'foo', x: 0, y: 0, b: 100, h: 30 }] }));

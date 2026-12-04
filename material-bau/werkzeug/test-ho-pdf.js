@@ -406,7 +406,8 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   pruefe('keine Felder gefunden: PDF, Meldung', r.mitFelder === false && /keine Felder/.test(r.meldungen[0]));
   var wl4 = bauen({ chromeOrt: [CHROME], lage: dom(lageJson({ seiten: MESSUNG2.seiten, felder: [{ seite: 2, typ: 'text', name: 'dop', x: 1, y: 1, b: 100, h: 50 }, { seite: 1, typ: 'text', name: 'dop', x: 1, y: 1, b: 100, h: 50 }] })) });
   r = await wl4.H.erzeuge(doc());
-  pruefe('doppelter Feldname: PDF ohne Felder, Meldung', r.mitFelder === false && /doppelt/.test(r.meldungen[0]));
+  pruefe('doppelter Feldname (nacht/ablehnungen): PDF mit Feldern dop und dop_2, Hinweis', r.mitFelder === true && r.meldungen.some(function (m) { return /doppelt/.test(m) && /_2/.test(m); }));
+  if (r.mitFelder) { var fdop = (await L.PDFDocument.load(r.pdf)).getForm().getFields().map(function (f) { return f.getName(); }).sort(); gleich('doppelter Feldname: Namen', fdop, ['dop', 'dop_2']); }
 
   /* ---- pruefe rot: Meldung, PDF bleibt ---- */
   var stub = { setze: function (b) { return Promise.resolve(b); }, pruefe: function () { return Promise.resolve({ ok: false, befunde: [{ pruefung: 'schriften', bestanden: false, text: 'Type3-Schrift Mulish' }, { pruefung: 'tabs', bestanden: true, text: 'ok' }] }); } };

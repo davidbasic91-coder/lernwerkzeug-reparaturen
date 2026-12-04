@@ -546,6 +546,7 @@
           if (!(window.PDFLib && window.PDFLib.PDFDocument)) await LW.ladeSkript('lib/pdf-lib.min.js');   // 35h braucht pdf-lib; bisher kam es nur nach einem normalen PDF-Export (40-export-pdf.js)
           var mitFeldern = await LW.hoFelder.setze(pdf, messung);
           erg.pdf = mitFeldern; erg.mitFelder = true;
+          (LW.hoFelder.hinweise || []).forEach(function (h) { meldungen.push(h); });   // nacht/ablehnungen
           messung.felder.forEach(function (f) { if (f.typ === 'text') erg.anzahl.text++; else if (f.typ === 'auswahl') erg.anzahl.auswahl = (erg.anzahl.auswahl || 0) + 1; else erg.anzahl.kaestchen++; });
           erg.pruefung = await LW.hoFelder.pruefe(mitFeldern, messung);
           if (!erg.pruefung.ok) erg.pruefung.befunde.forEach(function (b) {
