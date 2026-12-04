@@ -96,6 +96,38 @@ if (FV) {
     pruefe('F9 ' + d[0] + ': Löschen ' + s0.sel + ' + Rückgängig = Original', typeof n3 === 'string' && sha(rueck(h, n3)) === sha(h));
   });
 }
+/* ---------- V Vergleichen (35p-l) ---------- */
+(function () { try { vm.runInContext(fs.readFileSync(path.join(P, 'src', 'js', '93-vergleich.js'), 'utf8'), ctx, { filename: '93-vergleich.js' }); } catch (e) { /* Teil 2 braucht die Oberfläche; Teil 1 (woerter) ist dann schon da */ } })();
+lade('35p-l-vergleich');
+var VG = ctx.LW.hoVergleich;
+pruefe('V0 Modul 35p-l geladen', !!VG && typeof VG.unterschiede === 'function');
+if (VG) {
+  var VA = '<!DOCTYPE html>\n<html><head><title>T</title></head><body>\n<h1>Titel</h1>\n<p>Der Hund &amp; die Katze schlafen.</p>\n<p>Nur hier.</p>\n<p>Ende</p>\n</body></html>';
+  var VB = '<!DOCTYPE html>\n<html><head><title>T</title></head><body>\n<h1>Titel neu</h1>\n<p>Der Hund &amp; die Maus schlafen.</p>\n<p>Ende</p>\n<p>Ganz neu.</p>\n</body></html>';
+  var u = VG.unterschiede(VA, VB), L = u.liste;
+  pruefe('V1 drei Unterschiede: Titel geändert, Katze->Maus, «Nur hier.» weg, «Ganz neu.» eingefügt (' + L.map(function (x) { return x.art; }).join(',') + ')', L.length === 4 && L.filter(function (x) { return x.art === 'geaendert'; }).length === 2 && L.some(function (x) { return x.art === 'weg' && x.vorher === 'Nur hier.'; }) && L.some(function (x) { return x.art === 'neu' && /Ganz neu\./.test(x.nachher); }));
+  var km = L.filter(function (x) { return /Katze/.test(x.vorher); })[0];
+  pruefe('V1 Markierung: «Katze» gelöscht, «Maus» eingefügt', !!km && km.teile.some(function (t) { return t.art === 'weg' && /Katze/.test(t.text); }) && km.teile.some(function (t) { return t.art === 'neu' && /Maus/.test(t.text); }));
+  var e1 = VG.annehmen(VA, km);
+  pruefe('V2 Annehmen schreibt «Maus» in die Quelle, &amp; bleibt', typeof e1 === 'string' && e1.indexOf('<p>Der Hund &amp; die Maus schlafen.</p>') > 0);
+  pruefe('V2 Rückgängig = Original (sha256)', typeof e1 === 'string' && sha(rueck(VA, e1)) === sha(VA));
+  pruefe('V3 Status nach Annehmen', VG.status(Q.analysiere(e1), km) === 'angenommen' && VG.status(Q.analysiere(VA), km) === 'offen');
+  var alle = VG.alleAnnehmen(VA, L);
+  pruefe('V4 Alle annehmen: Text gleich der anderen Fassung (bis auf das neue Element)', alle.fehler === 0 && alle.angenommen === 4 && /Titel neu/.test(alle.src) && alle.src.indexOf('Nur hier') < 0 && /Ende Ganz neu\./.test(alle.src));
+  pruefe('V4 Rückgängig = Original', sha(rueck(VA, alle.src)) === sha(VA));
+  pruefe('V5 gleiche Fassung: keine Unterschiede', VG.unterschiede(VA, VA).liste.length === 0);
+  var L8 = process.env.LS208 || '/tmp/claude-0/s/114070685768/scratchpad/testdateien/ls208.html';
+  if (fs.existsSync(L8)) {
+    var h8 = fs.readFileSync(L8, 'utf8'), h8b = h8.replace('Arbeitsdossier', 'Arbeitsheft');
+    var u8 = VG.unterschiede(h8, h8b);
+    pruefe('V6 ls208: ein Wort geändert -> ein Unterschied', u8.liste.length === 1 && u8.liste[0].art === 'geaendert');
+    var e8 = u8.liste.length ? VG.annehmen(h8, u8.liste[0]) : null;
+    pruefe('V6 ls208: Annehmen = andere Fassung, Rückgängig = Original', e8 === h8b && sha(rueck(h8, e8)) === sha(h8));
+  }
+}
+var vk = fs.existsSync(path.join(S, '35p-l-vergleich.js')) ? fs.readFileSync(path.join(S, '35p-l-vergleich.js'), 'utf8') : '';
+pruefe('V7 W14 (vergleich.zeigen) mit Annehmen/Ablehnen', /B\.def\('vergleich\.zeigen'/.test(vk) && /vgl-annehmen/.test(vk) && /vgl-ablehnen/.test(vk));
+
 var fk = fs.existsSync(path.join(S, '35p-k-formatvorlagen.js')) ? fs.readFileSync(path.join(S, '35p-k-formatvorlagen.js'), 'utf8') : '';
 pruefe('F10 W17 (vorlagen.verwalten) öffnet den Bereich statt nur einer Meldung', /B\.def\('vorlagen\.verwalten'[^\n]*oeffne\)/.test(fk) && /PI\.zeige\('formate'\)/.test(fk));
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
