@@ -195,7 +195,7 @@
         zahlFeld('Abstand davor (pt)', '', function (v) { B.fuehre('vorlage.abstand', { feld: 'davor', wert: +v || 0 }); }),
         zahlFeld('Abstand danach (pt)', '', function (v) { B.fuehre('vorlage.abstand', { feld: 'danach', wert: +v || 0 }); }),
         gruppe('Liste', [bk('Aufzählung', 'liste.punkt'), bk('Nummerierung', 'liste.nummer'), bk('Einrücken', 'liste.einruecken'), bk('Ausrücken', 'liste.ausruecken')]),
-        gruppe('Umbruch', [bk('Seitenumbruch davor', 'absatz.seitenumbruch'), bk('Zusammenhalten', 'absatz.zusammenhalten'), bk('Silbentrennung', 'sprache.silbentrennung')])
+        gruppe('Umbruch', [bk('Seitenumbruch davor', 'absatz.seitenumbruch'), bk('Nicht vom nächsten Absatz trennen', 'absatz.zusammenhalten'), bk('Zeilen nicht trennen', 'absatz.zeilen-zusammenhalten'), bk('Silbentrennung', 'sprache.silbentrennung')])
       ]);
     },
     formate: function (a, q) {

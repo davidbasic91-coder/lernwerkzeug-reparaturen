@@ -2472,7 +2472,12 @@
   def('liste.ausruecken', zielGrund, function () { return mitBloecken('Einzug verkleinern', function (a, qs) { return R.einzug(a, qs, -1); }); });
   def('absatz.seitenumbruch', zielGrund, function () { return mitBloecken('Seitenumbruch davor', function (a, qs) { return R.stilUm(a, qs.slice(0, 1), 'break-before', 'page'); }); });
   function blockGedrueckt(fn) { return function () { var z = zahlZiel(); return !!z && fn(z.a, z.q); }; }
-  def('absatz.zusammenhalten', zielGrund, function () { return mitBloecken('Absätze zusammenhalten', function (a, qs) { return R.stilUm(a, qs, 'break-inside', 'avoid'); }); });
+  /* Word «Absätze nicht trennen» = Werkzeug «Nicht vom nächsten Absatz trennen» (keepNext, 10d-fluss.js) = CSS break-after:avoid */
+  def('absatz.zusammenhalten', zielGrund, function () { return mitBloecken('Nicht vom nächsten Absatz trennen', function (a, qs) { return R.stilUm(a, qs, 'break-after', 'avoid'); }); },
+    { gedrueckt: blockGedrueckt(function (a, q) { return R.stilWert(a, q, 'break-after') === 'avoid'; }) });
+  /* Word «Zeilen nicht trennen» (keepLines; im Werkzeug nur in den Formatvorlagen) = CSS break-inside:avoid */
+  def('absatz.zeilen-zusammenhalten', zielGrund, function () { return mitBloecken('Zeilen nicht trennen', function (a, qs) { return R.stilUm(a, qs, 'break-inside', 'avoid'); }); },
+    { gedrueckt: blockGedrueckt(function (a, q) { return R.stilWert(a, q, 'break-inside') === 'avoid'; }) });
   def('absatz.abschnitt', zielGrund, function () { return mitBloecken('Abschnittsumbruch', function (a, qs) { return R.abschnitt(a, qs); }); },
     { gedrueckt: blockGedrueckt(function (a, q) { return R.attr(a, q, R.MARKER.abschnitt) != null; }) });
   def('sprache.silbentrennung', zielGrund, function () { return mitBloecken('Silbentrennung', function (a, qs) { return R.stilUm(a, qs, 'hyphens', 'auto'); }); });
