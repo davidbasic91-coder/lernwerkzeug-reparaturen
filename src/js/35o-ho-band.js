@@ -1801,7 +1801,12 @@
          wäre die Wahl nur der nächste gestempelte Vorfahre (z. B. main). Den nicht umbauen, sondern ehrlich ablehnen.
          Gilt nur, wenn die Wahl genau dieser Vorfahre ist, nicht ein anderes, selbst gewähltes Element. */
       var pf = m && m.q && m.i0 != null && !m.grund ? R.pruefeAuswahl(a, m) : null;   // «skript»: Textknoten der Seite passen nicht zur Quelle
-      if (m && m.q && ((pf && pf.fehler === 'skript') || m.grund === 'leer') && (!w || w.q === m.q)) return { fehler: 'skript' };
+      if (m && m.q && ((pf && pf.fehler === 'skript') || m.grund === 'leer') && (!w || w.q === m.q)) {
+        /* nacht-cknoepfe2: Der Text kommt vom Skript, aber er steht direkt im gestempelten Element (m.eigen: kein Block dazwischen).
+           Das Element selbst steht in der Quelle; eine Absatzvorlage gilt dann für dieses Element. */
+        if (m.eigen === true) return { a: a, qs: [(tags && R.vonTag(a, m.q, tags)) || m.q], skriptText: true };
+        return { fehler: 'skript' };
+      }
       if (w && w.q) return { a: a, qs: [(tags && R.vonTag(a, w.q, tags)) || w.q] };
       return { fehler: 'keine' };
     });
