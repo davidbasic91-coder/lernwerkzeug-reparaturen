@@ -5,7 +5,7 @@
      ausgeschrieben (Inline-Stile, Objekte als echtes SVG). Ganzseitige Bausteine (Titel-, Trennseiten) kommen als neue Seite nach der aktuellen.
    · aufnahme.zeigen: Sprachaufnahme je Seite während der Vorführung; «In die HTML einbetten» = <audio data-lw-ton> mit data:-URI am Ende der Seite.
    · aufnahme.video: Bildschirmaufnahme der Vorführung (getDisplayMedia + MediaRecorder) als Download; die HTML bleibt unverändert.
-   · schwebe.fenster: Notizen (data-lw-notiz) und Uhr im schwebenden Fenster der Mac-App (78-schwebe); im Browser mit Grund deaktiviert.
+   · schwebe.fenster: Notizen (data-lw-notiz) und Uhr im schwebenden Fenster: Mac-App (78-schwebe) und Browser (Document Picture-in-Picture).
    Teil 1 ist reine Logik (Test: material-bau/werkzeug/test-ho-p-c.js), Teil 2 läuft nur im Browser. */
 (function () {
   'use strict';
@@ -520,17 +520,89 @@
     return true;
   });
 
-  /* =========================== Schwebefenster (nur Mac-App) =========================== */
+  /* =========================== Schwebefenster ===========================
+     App: 78-schwebe (Fensteroptionen der Mac-App). Browser: Document Picture-in-Picture (documentPictureInPicture.requestWindow, Chrome/Edge ab 116):
+     ein kleines Fenster, das über allen anderen bleibt, mit Uhr, Stoppuhr, Seitenwahl und den Notizen (data-lw-notiz) der gewählten Seite. */
+  var PIP = null;
+  function pipMoeglich() { return !!(window.documentPictureInPicture && window.documentPictureInPicture.requestWindow); }
+  function appFenster() { return !!(LW.app && LW.app.roh && LW.app.roh()) && !!(LW.schwebe && LW.schwebe.wechsle); }
   function fensterGrund() {
-    var F = LW.schwebe;
-    if (!F || !F.wechsle) return 'Das schwebende Fenster (78) fehlt in dieser Fassung.';
-    if (!(LW.app && LW.app.roh && LW.app.roh())) return 'Das schwebende Fenster mit Notizen und Uhr geht nur in der installierten Mac-App. Im Browser: «Referentenansicht» (Notizen, Uhr) in der Vorführung.';
-    if (F.modus && F.modus() === 'fenster') return true;
-    if (F.modus && F.modus() !== 'normal') return 'Gehe zuerst zurück zum normalen Fenster.';
+    if (PIP) return true;
+    if (appFenster()) {
+      var F = LW.schwebe;
+      if (F.modus && F.modus() === 'fenster') return true;
+      if (F.modus && F.modus() !== 'normal') return 'Gehe zuerst zurück zum normalen Fenster.';
+    } else if (!pipMoeglich()) return 'Dieser Browser hat keine schwebenden Fenster (Document Picture-in-Picture, Chrome oder Edge ab Version 116). Dort gehen sie auch in der Mac-App. Sonst: «Referentenansicht» (Notizen, Uhr) in der Vorführung.';
     if (B.schauLaeuft()) return 'Beende zuerst die Vorführung.';
     return seitenGrund();
   }
+  T.pip = function () { return PIP ? { index: PIP.i, seiten: PIP.daten.seiten.length, titel: PIP.daten.titel, stoppuhr: PIP.ms(), offen: !PIP.w.closed } : null; };
+  function pipSchliessen() { if (PIP && PIP.w && !PIP.w.closed) PIP.w.close(); }
+  T.pipSchliessen = pipSchliessen;
+  function pipOeffnen() {
+    return window.documentPictureInPicture.requestWindow({ width: 380, height: 560 }).then(function (w) {
+      var d = w.document, a = O().analyse(), of = O().offen(), daten = T.fensterDaten(a, of && of.titel);
+      var wa = O().wahl(), p = wa && wa.q ? R.seiteVon(a, wa.q) : 0, ix = Math.max(0, R.seiten(a).indexOf(p));
+      var st = { w: w, daten: daten, i: ix, basis: 0, seit: null, quelle: O().quelle(), letzteWahl: p, timer: null };
+      st.ms = function () { return st.basis + (st.seit ? Date.now() - st.seit : 0); };
+      PIP = st;
+      var css = d.createElement('style');
+      css.textContent = 'html,body{margin:0;height:100%}body{font:14px/1.4 "Century Gothic",system-ui,sans-serif;background:#fff;color:#1b1b1b;display:flex;flex-direction:column;padding:12px;box-sizing:border-box;gap:10px}' +
+        'header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}h1{font-size:14px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+        '.uhr{font-variant-numeric:tabular-nums;font-weight:700}.reihe{display:flex;align-items:center;gap:8px}.zeit{font-size:22px;font-variant-numeric:tabular-nums;font-weight:700;flex:1}' +
+        'button{font:inherit;padding:4px 10px;border:1px solid #888;border-radius:6px;background:#f4f4f4;cursor:pointer}button:hover{background:#e6e6e6}' +
+        '.stelle{flex:1;text-align:center}h2{font-size:15px;margin:0}.notizen{flex:1;overflow:auto;border-top:1px solid #ccc;padding-top:8px}.notizen p{margin:0 0 8px}.leise{color:#666}';
+      d.head.appendChild(css); d.title = 'Notizen und Uhr';
+      function e(tag, attrs, text) { var n = d.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (text != null) n.textContent = text; return n; }
+      var uhr = e('span', { class: 'uhr', 'aria-label': 'Uhrzeit' }), kopf = e('header'), h1 = e('h1', {}, of && of.titel ? of.titel : 'Dokument');
+      kopf.appendChild(h1); kopf.appendChild(uhr);
+      var zeit = e('span', { class: 'zeit', role: 'timer', 'aria-label': 'Stoppuhr' }), bsp = e('button', { type: 'button', 'data-fm': 'stoppuhr' }, 'Start'), bnull = e('button', { type: 'button', 'data-fm': 'zuruecksetzen' }, 'Zurücksetzen');
+      var r1 = e('div', { class: 'reihe' }); r1.appendChild(zeit); r1.appendChild(bsp); r1.appendChild(bnull);
+      var bz = e('button', { type: 'button', 'data-fm': 'zurueck', 'aria-label': 'Vorherige Seite' }, '‹'), bv = e('button', { type: 'button', 'data-fm': 'vor', 'aria-label': 'Nächste Seite' }, '›'), stelle = e('span', { class: 'stelle', 'aria-live': 'polite' });
+      var r2 = e('div', { class: 'reihe' }); r2.appendChild(bz); r2.appendChild(stelle); r2.appendChild(bv);
+      var titel = e('h2'), notizen = e('div', { class: 'notizen', 'aria-label': 'Notizen' }), zu = e('button', { type: 'button', 'data-fm': 'normal' }, 'Fenster schliessen');
+      [kopf, r1, r2, titel, notizen, zu].forEach(function (n) { d.body.appendChild(n); });
+      function zwei2(n) { return ('0' + n).slice(-2); }
+      function zeigeNotizen() {
+        var l = st.daten.seiten, s = l[st.i]; notizen.textContent = '';
+        if (!s) { stelle.textContent = ''; titel.textContent = ''; notizen.appendChild(e('p', { class: 'leise' }, 'Die Datei hat keine Seiten.')); return; }
+        stelle.textContent = 'Seite ' + (st.i + 1) + ' von ' + l.length;
+        var t = s.rahmen && s.rahmen[0] && s.rahmen[0].bloecke ? s.rahmen[0].bloecke[0].html.replace(/&lt;/g, '<').replace(/&amp;/g, '&') : '';
+        titel.textContent = t || 'Seite ' + (st.i + 1);
+        var tx = (s.notizen || '').trim();
+        if (!tx) notizen.appendChild(e('p', { class: 'leise' }, 'Keine Notizen zu dieser Seite.'));
+        else tx.split(/\n+/).forEach(function (x) { if (x.trim()) notizen.appendChild(e('p', {}, x)); });
+        bz.disabled = st.i === 0; bv.disabled = st.i >= l.length - 1;
+      }
+      function tick() {
+        var j = new Date(); uhr.textContent = zwei2(j.getHours()) + ':' + zwei2(j.getMinutes());
+        var s = Math.floor(st.ms() / 1000); zeit.textContent = Math.floor(s / 3600) + ':' + zwei2(Math.floor(s / 60) % 60) + ':' + zwei2(s % 60);
+        bsp.textContent = st.seit ? 'Pause' : 'Start';
+      }
+      function blaettere(dl) { var n = Math.max(0, Math.min(st.daten.seiten.length - 1, st.i + dl)); if (n !== st.i) { st.i = n; zeigeNotizen(); } }
+      bz.addEventListener('click', function () { blaettere(-1); }); bv.addEventListener('click', function () { blaettere(1); });
+      bsp.addEventListener('click', function () { if (st.seit) { st.basis += Date.now() - st.seit; st.seit = null; } else st.seit = Date.now(); tick(); });
+      bnull.addEventListener('click', function () { st.basis = 0; st.seit = null; tick(); });
+      zu.addEventListener('click', function () { w.close(); });
+      d.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { ev.preventDefault(); blaettere(1); } else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); blaettere(-1); } });
+      /* Die Notizen folgen der Wahl im Werkzeug und den Änderungen an der Datei */
+      st.timer = setInterval(function () {
+        tick();
+        try {
+          var q = O().quelle(), an = O().analyse(); if (!an) return;
+          if (q !== st.quelle) { st.quelle = q; var nd = T.fensterDaten(an, O().offen() && O().offen().titel); st.daten = nd; if (st.i >= nd.seiten.length) st.i = Math.max(0, nd.seiten.length - 1); zeigeNotizen(); }
+          var wh = O().wahl(), pp = wh && wh.q ? R.seiteVon(an, wh.q) : 0;
+          if (pp && pp !== st.letzteWahl) { st.letzteWahl = pp; var k = R.seiten(an).indexOf(pp); if (k >= 0 && k !== st.i) { st.i = k; zeigeNotizen(); } }
+        } catch (x) { /* Datei gerade zu */ }
+      }, 400);
+      w.addEventListener('pagehide', function () { clearInterval(st.timer); if (PIP === st) PIP = null; });
+      zeigeNotizen(); tick(); T.letztesFenster = daten;
+      return true;
+    }, function (e) { toast('Das schwebende Fenster liess sich nicht öffnen: ' + (e && e.message || e), 'fehler'); return false; });
+  }
   def('schwebe.fenster', fensterGrund, function () {
+    if (PIP) { pipSchliessen(); return true; }
+    if (!appFenster()) return pipOeffnen();
     var F = LW.schwebe;
     if (F.modus && F.modus() === 'fenster') return F.zurueck();
     var a = O().analyse(), d = O().offen(), daten = T.fensterDaten(a, d && d.titel);
