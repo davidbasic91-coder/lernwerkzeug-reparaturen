@@ -493,7 +493,7 @@ if (typeof nLose === 'string') {
   var pAbsatz = (function () { var b2 = Q.analysiere(nLose), t = null; b2.el.forEach(function (el, i) { if (el.tagName === 'p' && !t) t = Q.ausschnitt(b2, i + 1); }); return t; })();
   var vorher = (function () { var b2 = Q.analysiere(LOSE), t = null; b2.el.forEach(function (el, i) { if (el.tagName === 'p' && !t) t = Q.ausschnitt(b2, i + 1); }); return t; })();
   console.log('  loser Text: Plan ' + arten(sLose).join(',') + '; <p> vorher «' + String(vorher).replace(/\s+/g, ' ') + '», nachher «' + String(pAbsatz).replace(/\s+/g, ' ') + '»');
-  if (pAbsatz && pAbsatz.indexOf('lose Wörter') >= 0 && vorher.indexOf('lose Wörter') < 0) befund('35g/Quelle, loser Text hinter implizitem </p>: <p>A<div>B</div> lose Wörter: wandert <div> weg, gehört «lose Wörter» danach zum <p> (der Parser schliesst das <p> erst am nächsten Block). Der Text ändert die Zuordnung (Abstand/Format). Nur bei Dateien mit <p> ohne </p> UND losem Text direkt in der Seite. Gemessen im Modell (Plan ' + arten(sLose).join(',') + ').');
+  pruefe('T2 loser Text hinter implizitem </p> bleibt Kind der Seite (nicht im <p>: «' + String(pAbsatz).replace(/\s+/g, ' ') + '»)', !(pAbsatz && pAbsatz.indexOf('lose Wörter') >= 0 && vorher.indexOf('lose Wörter') < 0));
 }
 ende3();
 

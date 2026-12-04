@@ -223,5 +223,41 @@ KOEPFE.forEach(function (kl) {
   gleich('Rueckgaengig «' + kl + '»: es gab einen Umbruch', patches.length >= 1, true);
 });
 
+/* ===== Teil 3: T2 loser Text hinter implizitem </p> ===== */
+(function () {
+  function ersterAbsatz(src) { var a = Q.analysiere(src), t = null; a.el.forEach(function (el, i) { if (el.tagName === 'p' && !t) t = Q.ausschnitt(a, i + 1); }); return t; }
+  /* a) <p> ohne </p>, dann der wegwandernde Block, dann loser Text */
+  var LOSE = datei([seite('k1', 100, [TH, band(), '<p class="ww-p" data-h="60">Absatz A\n  <div class="x" data-h="60" data-m="B">Block B</div>\n  lose Wörter\n  ' + F2])]);
+  var s = U.plane(miss(LOSE)), neu = U.wende(Q.analysiere(LOSE), s);
+  gleich('T2: Block wandert (Plan hat verschiebe)', arten(s).indexOf('verschiebe') >= 0, true);
+  gleich('T2: loser Text steht noch genau einmal', zaehle(neu, 'lose Wörter'), 1);
+  pruefe('T2: loser Text gehoert nicht zum <p> «Absatz A» (<p> danach: «' + String(ersterAbsatz(neu)).replace(/\s+/g, ' ') + '»)', ersterAbsatz(neu).indexOf('lose Wörter') < 0);
+  var a1 = Q.analysiere(LOSE), dq = a1.el.filter(function (n) { return n.tagName === 'div' && klassen(n).indexOf('x') >= 0; })[0], dL = dq.sourceCodeLocation;
+  function ziff(t) { return t.replace(/\d+/g, '#'); }   // die Nummernkarte schreibt Seite 1 von 1 -> 1 von 2 um
+  gleich('T2: Bytes ausserhalb des verschobenen Blocks gleich (Block wird durch </p> ersetzt; ohne Ziffern der Nummernkarte)', ziff(neu.slice(0, dL.startOffset + 4)) === ziff(LOSE.slice(0, dL.startOffset) + '</p>'), true);
+  gleich('T2: Rest hinter dem Block gleich', ziff(neu).indexOf(ziff(LOSE.slice(dL.endOffset, a1.src.indexOf('</section>') + 10))) === ziff(LOSE.slice(0, dL.startOffset)).length + 4, true);
+  gleich('T2: Block B steht einmal (auf der neuen Seite)', zaehle(neu, 'data-m="B"'), 1);
+  /* b) das Ergebnis ist stabil, kein zweiter Umbruch */
+  gleich('T2: Wiederholung ohne Schritte', struktur(U.plane(miss(neu))), []);
+  /* c) <p> MIT </p>: nichts wird eingefuegt */
+  var MIT = datei([seite('k1', 100, [TH, band(), '<p class="ww-p" data-h="60">Absatz A</p>\n  <div class="x" data-h="60" data-m="B">Block B</div>\n  lose Wörter\n  ' + F2])]);
+  var n2 = U.wende(Q.analysiere(MIT), U.plane(miss(MIT)));
+  gleich('T2: <p> mit </p>: kein zusaetzliches </p>', zaehle(n2, '</p>'), 1);
+  /* d) <p> ohne </p>, danach Block und gleich der naechste Block (kein loser Text): nichts eingefuegt */
+  var KEIN = datei([seite('k1', 100, [TH, band(), '<p class="ww-p" data-h="60">Absatz A\n  <div class="x" data-h="60" data-m="B">Block B</div>\n  <div class="y" data-h="10">C</div>\n  ' + F2])]);
+  var n3 = U.wende(Q.analysiere(KEIN), U.plane(miss(KEIN)));
+  gleich('T2: kein loser Text hinter dem Block: kein </p> eingefuegt', zaehle(n3, '</p>'), 0);
+  /* e) zwei hintereinander wegwandernde Bloecke, loser Text erst hinter dem zweiten: </p> am ersten */
+  var ZWEI = datei([seite('k1', 150, [TH, band(), '<p class="ww-p" data-h="100">Absatz A\n  <div class="x" data-h="60" data-m="B">Block B</div>\n  <div class="x" data-h="60" data-m="C">Block C</div>\n  lose Wörter\n  ' + F2])]);
+  var sZ = U.plane(miss(ZWEI)), nZ = U.wende(Q.analysiere(ZWEI), sZ);
+  gleich('T2 zwei Bloecke: beide wandern', sZ.filter(function (x) { return x.art === 'verschiebe'; }).reduce(function (n, x) { return n + x.kinder.length; }, 0), 2);
+  pruefe('T2 zwei Bloecke: loser Text nicht im <p> («' + String(ersterAbsatz(nZ)).replace(/\s+/g, ' ') + '»)', ersterAbsatz(nZ).indexOf('lose Wörter') < 0);
+  gleich('T2 zwei Bloecke: genau ein </p> neu', zaehle(nZ, '</p>'), 1);
+  /* f) <p> ohne </p> wandert selbst mit seinem Block weg: kein leeres <p></p> */
+  var BEIDE = datei([seite('k1', 100, [TH, band(), p(50, 'A1'), '<p class="ww-p" data-h="50" data-m="P2">Absatz P2\n  <div class="x" data-h="50" data-m="B">Block B</div>\n  lose Wörter\n  ' + F2])]);
+  var nB = U.wende(Q.analysiere(BEIDE), U.plane(miss(BEIDE)));
+  gleich('T2 <p> wandert mit: Bytes des <p> stehen einmal, kein leeres <p></p>', [zaehle(nB, '<p></p>'), zaehle(nB, 'data-m="P2"')], [0, 1]);
+})();
+
 console.log('abc-umbruch: ' + ok + ' ok, ' + fehler + ' Fehler');
 process.exit(fehler ? 1 : 0);

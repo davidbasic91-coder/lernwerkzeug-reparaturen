@@ -323,6 +323,20 @@
     return (schritte || []).filter(function (s) { return !(s && s.art === 'entferneSeite' && a.el[s.q - 1] && !seiteOhneInhalt(a, s.q, weg)); });
   };
 
+  /* T2: Ein <p> ohne </p> endet erst am nächsten Block. Wandert dieser Block weg und folgt ihm loser Text (oder ein Inline-Element), gehört der Text danach zum <p>.
+     Darum steht an der Stelle des weggewanderten Blocks ein </p> (nur dort; sonst unverändert): Der Text bleibt, was er war, Kind der Seite.
+     Nur wenn das <p> selbst bleibt (nicht ebenfalls wegwandert: wegStart = Startpositionen aller wegwandernden Blöcke), sonst entstünde ein leeres <p></p>. */
+  var P_ENDET = /^(address|article|aside|blockquote|details|dialog|div|dl|fieldset|figcaption|figure|footer|form|h[1-6]|header|hgroup|hr|main|menu|nav|ol|p|pre|search|section|table|ul)$/;
+  function wegHtml(a, n, wegStart) {
+    var par = n.parentNode, sib = par ? kinderEl(par) : [], i = sib.indexOf(n), prev = i > 0 ? sib[i - 1] : null, nx = i >= 0 ? sib[i + 1] : null;
+    if (!prev || prev.tagName !== 'p' || ort(prev).endTag || wegStart[ort(prev).startOffset]) return '';
+    var dazwischen = '', cursor = ort(n).endOffset;   // Folge hintereinander wegwandernder Blöcke: Text zwischen ihnen und hinter dem letzten zählt
+    while (nx && wegStart[ort(nx).startOffset]) { dazwischen += a.src.slice(cursor, ort(nx).startOffset); cursor = ort(nx).endOffset; i++; nx = sib[i + 1]; }
+    dazwischen = (dazwischen + a.src.slice(cursor, nx ? ort(nx).startOffset : (ort(par).endTag ? ort(par).endTag.startOffset : ort(par).endOffset))).replace(/<!--[\s\S]*?-->/g, '');
+    if (/[^\t\n\f\r ]/.test(dazwischen) || (nx && !P_ENDET.test(nx.tagName))) return '</p>';
+    return '';
+  }
+
   function phaseStruktur(a, schritte) {
     var q = Q(), seiteQ = {}, weg = {}, auftraege = [];
     a.el.forEach(function (n, i) { if (n.tagName === 'section' && attr(n, 'id')) seiteQ[attr(n, 'id')] = i + 1; });
@@ -373,10 +387,12 @@
     var cur = a;   // Rückfall (verschachtelte Aufträge, die sich nicht sauber trennen lassen): Schritt für Schritt mit Neu-Analyse
     auftraege.forEach(function (t) {
       var qq = qBeiStart(cur, t.start);
-      cur = q.analysiere(text(t.art === 'weg' ? q.entferne(cur, qq) : q.fuegeEin(cur, qq, t.html, t.wo)));
+      cur = q.analysiere(text(t.art === 'weg' ? q.ersetzeAussen(cur, qq, wegHtml(cur, cur.el[qq - 1], wegStartVon(cur, auftraege))) : q.fuegeEin(cur, qq, t.html, t.wo)));
     });
     return cur.src;
   }
+
+  function wegStartVon(a, auftraege) { var w = {}; auftraege.forEach(function (t) { if (t.art === 'weg') w[t.start] = true; }); return w; }
 
   /* Alle Aufträge in einem Zug auf die Bytes der ursprünglichen Analyse (B1a, Laufzeit): gleiche Reihenfolge wie Schritt für Schritt
      (absteigend, bei gleicher Stelle zuerst entfernen), Bereiche aus der Analyse vor der Änderung. Was innerhalb eines entfernten
@@ -384,6 +400,7 @@
   function inEinemZug(a, auftraege) {
     var q = Q(), st = {}, i;
     for (i = 0; i < a.el.length; i++) if (!(ort(a.el[i]).startOffset in st)) st[ort(a.el[i]).startOffset] = i + 1;
+    var wegStart = wegStartVon(a, auftraege);
     var entfernt = [], eingefuegt = [], unklar = false;   // schon abgearbeitete Aufträge (Reihenfolge wie beim schrittweisen Weg), für die Prüfung der Stelle
     var teile = auftraege.map(function (t) {
       var qq = st[t.start]; if (!qq) throw new Error('Stelle bei ' + t.start + ' nicht gefunden');
@@ -393,7 +410,7 @@
          zum schrittweisen Weg zurück (null), der genau wie früher abbricht (oder, wenn dort zufällig ein Nachbar an die Stelle rückt, gleich baut). */
       if (entfernt.some(function (w) { return w.s <= t.start && t.start < w.e; }) ||
           eingefuegt.some(function (x) { return x.at === t.start && x.html.charAt(0) !== '<'; })) unklar = true;
-      if (t.art === 'weg') { entfernt.push({ s: s0, e: e0 }); return { s: s0, e: e0, html: '' }; }
+      if (t.art === 'weg') { entfernt.push({ s: s0, e: e0 }); return { s: s0, e: e0, html: wegHtml(a, n, wegStart) }; }
       var at;
       if (t.wo === 'vor') at = s0;
       else if (t.wo === 'nach') at = e0;
