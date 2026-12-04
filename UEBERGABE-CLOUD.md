@@ -34,6 +34,12 @@ Der Mac (18 Kerne) übernimmt rechenintensive Arbeit auf eigenen Zweigen `nacht/
 - **Opus A:** modell-folien Folie 16 + Skript-Text (Schritt 8) der 11 Dateien ausser ls107, modell, modell-original.
 - **Opus B:** prüft auch nacht/mac-*.
 
+### Nachtrag 13:15 UTC (Leitung)
+- Fertig gebaut, Beleg nach Regel 5 auf dem Mac: timer 3ab0885 (nacht/mac-beleg-timer), kopffuss c483a91 (nacht/mac-beleg-kopffuss), skriptfett 37cfcf0 (nacht/mac-beleg-skriptfett), cknoepfe ffde784 (nacht/mac-beleg-cknoepfe, inkl. stilsuche.zeigen ls105). Leitung nachgeprüft: je Bau 0, pruefen 0, test-ho grün (ohne Chrome-Tests).
+- Messwerkzeug neu: nacht/endmessung 64ddd3f (= ohneversuch 2e629c5). Schritt 7 auf dem Mac: Probe ls208, dann 14 Dateien → nacht/mac-schritt7.
+- Probe-Mischung (Leitung, nicht gepusht): fettwort, skriptfett, kopffuss, cknoepfe, ls107b ohne Konflikt; **timer kollidiert mit skriptfett** in 35q `skanne()` und test-ho-erzeugt.js → Agent ls107b mischt timer in nacht/ls107b und löst beide Funktionen zusammen.
+- Offene Fragen an David: Kopf-/Fusszeile auf 5 Webseiten-Dateien; fester SVG-<title>; HTML-title-Attribut ls107 Z. 1146; Komma bei Minuten; Liste `navliste` in ls107 nicht aufheben.
+
 ### Laufend
 | Zweig | Aufgabe | Wer | letzter Commit auf GitHub | in nacht/gesamt? |
 |---|---|---|---|---|
