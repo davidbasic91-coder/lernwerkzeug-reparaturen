@@ -489,6 +489,7 @@
     return Q().fuegeEin(a, p, nl + st + nl + '</' + n.tagName + '>', 'nach');
   };
 
+
   /* ---------- Einfügen ---------- */
   function escT(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function escA(t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
@@ -1535,7 +1536,19 @@
   function K() { return LW.hoEinfuegen; }
   B.an = function () { return !!(LW.hoOriginal && LW.hoOriginal.offen && LW.hoOriginal.offen()); };
   B.vorschlag = { fettTag: 'mehrheit', kursivTag: 'mehrheit', markierung: false, kommentar: 'attribut', master: 'stilregel' };
-  B.setzeVorschlag = function (n, w) { if (Object.prototype.hasOwnProperty.call(B.vorschlag, n)) B.vorschlag[n] = w; return B.vorschlag; };
+  /* nacht-band A4: umschaltbar in Einstellungen › «Original bearbeiten»; bleibt nach dem Neuladen (LW.ablage.wert('ho-vorschlaege'), je Person) */
+  B.VORSCHLAG_WERTE = { fettTag: ['mehrheit', 'b', 'strong'], kursivTag: ['mehrheit', 'i', 'em'], markierung: [false, true], kommentar: ['attribut', 'html-kommentar'] };   // master: Agent A (35p-a)
+  var VOR_KEY = 'ho-vorschlaege';
+  B.setzeVorschlag = function (n, w, nichtSichern) {
+    if (!B.VORSCHLAG_WERTE[n] || B.VORSCHLAG_WERTE[n].indexOf(w) < 0) return B.vorschlag;
+    B.vorschlag[n] = w;
+    if (!nichtSichern && LW.ablage && LW.ablage.wertSetzen) B.vorschlagGesichert = LW.ablage.wertSetzen(VOR_KEY, JSON.parse(JSON.stringify(B.vorschlag))).catch(function (e) { console.error('LW hoBand Vorschläge', e); toast('Die Einstellung liess sich nicht sichern.', 'fehler'); });
+    return B.vorschlag;
+  };
+  B.vorschlaegeLaden = function () {
+    if (!LW.ablage || !LW.ablage.wert) return Promise.resolve(B.vorschlag);
+    return LW.ablage.wert(VOR_KEY).then(function (x) { if (x && typeof x === 'object') Object.keys(B.VORSCHLAG_WERTE).forEach(function (n) { if (Object.prototype.hasOwnProperty.call(x, n)) B.setzeVorschlag(n, x[n], true); }); return B.vorschlag; }, function () { return B.vorschlag; });
+  };
   B.sel = null; B.mehr = []; B.zieh = false; B.pinsel = null; B.ablage = null; B.zoom = 1;
 
   var TEXTE = { keine: 'Zuerst Text in der Seite markieren oder ein Element anklicken.', kopie: 'Diese Stelle zeigt das Skript mehrfach. Bitte das Original wählen.',
@@ -1555,6 +1568,7 @@
   }
   B.schreibe = schreibe;
   function mitMarke(html) { return B.vorschlag.markierung ? String(html).replace(/^(\s*<[a-zA-Z][\w-]*)/, '$1 data-lw-band=""') : html; }
+  B.mitMarke = mitMarke;   // nacht-band A4: für den Test
 
   /* ---------- Ziele: markierter Text, Blöcke, gewählte Objekte ---------- */
   function ganzesElement(a, q) {
@@ -3379,6 +3393,32 @@
     if (typeof arg === 'string') return go(arg);
     return ebeneWaehlen('Ebene löschen (mit Inhalt)', function (n) { var k = R.inEbene(O().analyse(), n).length; ui.frage('Ebene löschen', 'Die Ebene «' + n + '» und ihr Inhalt (' + k + (k === 1 ? ' Element' : ' Elemente') + ') werden gelöscht. Rückgängig holt alles zurück.', 'Löschen', 'gefahr').then(function (ja) { if (ja) go(n); }); });
   });
+
+  /* ---------- nacht-band A4: Gruppe «Original bearbeiten» in den Einstellungen (Zahnrad oben rechts) ---------- */
+  var VOR_TEXT = {
+    fettTag: ['Fett schreibt', { mehrheit: 'wie die Datei (die häufigere Kennung)', b: '<b>', strong: '<strong>' }],
+    kursivTag: ['Kursiv schreibt', { mehrheit: 'wie die Datei (die häufigere Kennung)', i: '<i>', em: '<em>' }],
+    kommentar: ['Kommentar als', { attribut: 'Attribut data-lw-kommentar', 'html-kommentar': 'HTML-Kommentar <!-- … -->' }]
+  };
+  function vorschlagGruppe(ziel) {
+    var el = ui.el, box = el('div', { class: 'lw-feldgruppe', 'data-einst': 'original' });
+    box.appendChild(el('p', { class: 'lw-text-leise lw-einst-hinweis', text: 'Wie «Original bearbeiten» neue Stellen in die HTML schreibt. Gilt für dich, über alle Dateien.' }));
+    Object.keys(VOR_TEXT).forEach(function (n) {
+      var w = el('select', { class: 'lw-auswahl', 'aria-label': VOR_TEXT[n][0], 'data-einst': 'ho-' + n }, B.VORSCHLAG_WERTE[n].map(function (x) { var o = el('option', { value: x, text: VOR_TEXT[n][1][x] }); if (x === B.vorschlag[n]) o.selected = true; return o; }));
+      w.addEventListener('change', function () { B.setzeVorschlag(n, w.value); });
+      box.appendChild(el('label', { class: 'lw-feld' }, [el('span', { text: VOR_TEXT[n][0] }), w]));
+    });
+    if (LW.einstellungen.schalter) box.appendChild(LW.einstellungen.schalter('Geänderte Stellen markieren', 'Setzt data-lw-band an jedes Element, das das Band neu schreibt.', function () { return !!B.vorschlag.markierung; }, function (v) { B.setzeVorschlag('markierung', !!v); }, { id: 'ho-markierung' }));
+    ziel.appendChild(box);
+  }
+  B.vorschlaegeZeigen = function () { if (LW.einstellungen && LW.einstellungen.zeige) { LW.einstellungen.zeige('original'); return true; } return false; };
+  function meldeVorschlaege() {
+    if (meldeVorschlaege.da || !LW.einstellungen || typeof LW.einstellungen.gruppe !== 'function') return;
+    meldeVorschlaege.da = true; LW.einstellungen.gruppe('original', { titel: 'Original bearbeiten', prio: 45, zeichne: vorschlagGruppe });
+  }
+  LW.an('start', function () { meldeVorschlaege(); B.vorschlaegeLaden(); });
+  LW.an('einstellungen-bereit', meldeVorschlaege);
+  meldeVorschlaege(); if (LW.ablage && LW.ablage.wert) B.vorschlaegeLaden();
 
   /* ---------- Gründe für alles, was (noch) nicht gebaut ist ---------- */
   var NUR_WERKZEUG = 'Gilt nur für Dokumente im Werkzeug. Im Original-Modus gibt es dafür kein Gegenstück in der HTML.';
