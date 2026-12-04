@@ -139,10 +139,12 @@ function rein(neuesHtml) { S.laden(neuesHtml || H); }
   pruefe('F7 Sprungknopf ist nicht mehr derselbe Befehl wie Verweis', B7.BEF['sprungknopf.einfuegen'] !== B7.BEF['verweis.einfuegen']);
   await tu(S7, 'sprungknopf.einfuegen', { ziel: '#p2', text: 'Weiter' });
   pruefe('F7 fügt einen Knopf ein: <a href="#p2" … data-lw-sprungknopf>Weiter</a> (ist: ' + (S7.src.match(/<a [^>]*>[^<]*<\/a>/) || ['nichts'])[0].slice(0, 200) + ')', /<a href="#p2"[^>]*data-lw-sprungknopf[^>]*>Weiter<\/a>/.test(S7.src));
-  pruefe('F7 Knopf-Optik (display:inline-block, Hintergrund, Rundung)', /<a href="#p2"[^>]*style="[^"]*display:inline-block[^"]*background:#[0-9A-Fa-f]{6}[^"]*border-radius/.test(S7.src));
-  pruefe('F7 Knopf steht nach dem gewählten Absatz, nicht im Text darin', S7.src.indexOf('<p id="a">Ein Wort</p><a href="#p2"') > 0);
+  pruefe('F7 Knopf-Optik (display:inline-block, Hintergrund, Rundung)', /<a href="#p2"[^>]*style="(?=[^"]*display:inline-block)(?=[^"]*background:#[0-9A-Fa-f]{6})(?=[^"]*border-radius)/.test(S7.src));
+  pruefe('F7 Knopf steht nach dem gewählten Absatz, nicht im Text darin', /<p id="a">Ein Wort<\/p>\s*<a href="#p2"/.test(S7.src));
   S7.rueck(); pruefe('F7 Rückgängig = Original (sha256)', sha(S7.src) === sha(H));
   await tu(S7, 'sprungknopf.einfuegen', { ziel: 'p2', text: 'Weiter' }); pruefe('F7 Ziel ohne # wird als #p2 verstanden', S7.src.indexOf('href="#p2"') > 0); S7.rueck();
+  await tu(S7, 'sprungknopf.einfuegen', { ziel: 'naechste' }); pruefe('F7 Ziel «naechste» (Weiter): Link auf die nächste Seite #p2, Beschriftung «Weiter»', /<a href="#p2"[^>]*data-lw-sprungknopf[^>]*>Weiter<\/a>/.test(S7.src)); S7.rueck();
+  S7.toasts.length = 0; await tu(S7, 'sprungknopf.einfuegen', { ziel: 'vorherige' }); pruefe('F7 «vorherige» auf der ersten Seite: Toast mit Grund, nichts geändert', S7.toasts.length === 1 && sha(S7.src) === sha(H));
   S7.toasts.length = 0; await tu(S7, 'sprungknopf.einfuegen', { ziel: 'gibts-nicht', text: 'X' });
   pruefe('F7 unbekanntes Ziel: Toast mit Grund, Datei unverändert', S7.toasts.length > 0 && sha(S7.src) === sha(H));
   S7.eingabeAntwort = 'Zum Titel'; S7.menus.length = 0; var lauf7 = tu(S7, 'sprungknopf.einfuegen');

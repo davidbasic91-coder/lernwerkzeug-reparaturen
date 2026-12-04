@@ -12,7 +12,7 @@
        fettTag 'mehrheit' | 'b' | 'strong' (ebenso kursiv/durch), markierung false (true: neue Elemente tragen data-lw-band=""),
        kommentar 'attribut' (data-lw-kommentar) | 'html-kommentar', master 'stilregel' (gemeinsame CSS-Regel der Seiten).
    · Kennzeichen in der Datei (Davids Ja 03.12.2026): Präfix data-lw-…, unsichtbar, nur vom Werkzeug ausgewertet:
-       data-lw-kommentar, data-lw-gruppe, data-lw-ebene, data-lw-gesperrt, data-lw-nicht-drucken, data-lw-stichwort, data-lw-fassung, data-lw-notiz, data-lw-abschnitt (Abschnittsumbruch, F3 Welle 1). */
+       data-lw-kommentar, data-lw-gruppe, data-lw-ebene, data-lw-gesperrt, data-lw-nicht-drucken, data-lw-stichwort, data-lw-fassung, data-lw-notiz, data-lw-abschnitt (Abschnittsumbruch, F3 Welle 1), data-lw-sprungknopf (F7). */
 (function () {
   'use strict';
   var LW = window.LW;
@@ -1433,6 +1433,12 @@
     radio: function (n, g) { return '<input type="radio" name="' + g + '" value="' + n + '">'; },
     mehrzeilig: function (n) { return '<textarea data-feld="' + n + '" rows="4" style="width:100%"></textarea>'; }
   };
+  /* Sprungknopf (F7, Welle 1). Im Werkzeug ein Rahmen mit Beschriftung und Link (61-spruenge.js: S.sprungknopf, Fläche @akzent, Text hell/dunkel nach Kontrast; Ziele: nächste,
+     vorherige, erste, letzte Seite oder eine bestimmte). Im Original: ein Link <a href="#ziel"> in Knopf-Optik, Kennzeichen data-lw-sprungknopf. Farben: der Ersatzwert
+     für @akzent im Werkzeug (#9A4A22, 61-spruenge.js/LW.farbe) mit weisser Schrift (Kontrast dort berechnet). */
+  R.sprungknopf = function (href, text) {
+    return '<a href="' + esc(href) + '" data-lw-sprungknopf="" style="display:inline-block;padding:2mm 5mm;border-radius:2mm;background:#9A4A22;color:#FFFFFF;font-weight:700;text-decoration:none">' + esc(text) + '</a>';
+  };
   R.STIL.wasserzeichen = '[data-lw-wasserzeichen]{position:relative}[data-lw-wasserzeichen]::after{content:attr(data-lw-wasserzeichen);position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:-35deg;font-size:72pt;font-weight:700;color:rgba(0,0,0,.08);white-space:nowrap;pointer-events:none}';
   /* ---------- Gruppe B/C (nacht-band, Block 1): Tabstopp verschieben, Kopf-/Fusszeile, Fassungen für Ausgabe, Vorführung, Meta ---------- */
   /* Tabstopp verschieben: R.tabVerschieben (Block 15, feste Stellen) */
@@ -2622,7 +2628,36 @@
   def('link.einfuegen', zielGrund, function () { return linkDialog('Link', false); }, { menu: function () { return [{ text: 'Link …', aktion: function () { linkDialog('Link', false); } }, { text: 'Verweis auf Sprungziel …', aktion: function () { linkDialog('Verweis', true); } }, 'trenner', { text: 'Link entfernen', aktion: function () { B.fuehre('link.entfernen'); } }]; } });
   def('link.entfernen', zielGrund, function () { return mitText('Link entfernen', R.linkWeg, undefined, function (a, plan) { return R.linkWegErz(a, plan); }); });   // nacht-ls107b
   def('verweis.einfuegen', zielGrund, function () { return linkDialog('Verweis', true); });
-  BEF['sprungknopf.einfuegen'] = BEF['verweis.einfuegen'];
+  /* Sprungknopf (F7, Welle 1): eigener Befehl, kein Link-Alias. arg { ziel: 'naechste' | 'vorherige' | 'erste' | 'letzte' | '#id' | 'id', text }. Ohne arg: Menü der Ziele, dann die Beschriftung. */
+  var KNOPF_REL = [['naechste', 'Weiter (nächste Seite)', 'Weiter'], ['vorherige', 'Zurück (vorherige Seite)', 'Zurück'], ['erste', 'Zum Anfang (erste Seite)', 'Zum Anfang'], ['letzte', 'Zum Schluss (letzte Seite)', 'Zum Schluss']];
+  function knopfZiel(a, ziel) {   // -> { id, text } | { grund }
+    var rel = KNOPF_REL.filter(function (k) { return k[0] === ziel; })[0];
+    if (rel) {
+      var seiten = R.seiten(a), w = O().wahl(), cur = w && w.q ? R.seiteVon(a, w.q) : 0, i = seiten.indexOf(cur);
+      if (i < 0) return { grund: 'Zuerst etwas auf der Seite anklicken, auf der der Knopf stehen soll.' };
+      var j = ziel === 'naechste' ? i + 1 : ziel === 'vorherige' ? i - 1 : ziel === 'erste' ? 0 : seiten.length - 1;
+      if (j < 0 || j >= seiten.length || j === i) return { grund: 'Dort gibt es keine ' + (ziel === 'naechste' ? 'nächste' : ziel === 'vorherige' ? 'vorherige' : 'andere') + ' Seite.' };
+      var id = R.attr(a, seiten[j], 'id');
+      return id ? { id: id, text: rel[2] } : { grund: 'Die Zielseite hat keine id; ohne id lässt sie sich nicht verlinken. Der Knopf zielt auf ein Element mit id.' };
+    }
+    var id2 = String(ziel || '').replace(/^#/, '');
+    return R.ziele(a).some(function (z) { return z.id === id2; }) ? { id: id2, text: '' } : { grund: 'Das Sprungziel «#' + id2 + '» gibt es in der Datei nicht (gebraucht wird ein Element mit id).' };
+  }
+  def('sprungknopf.einfuegen', zielGrund, function (arg) {
+    var a = O().analyse();
+    function setze(id, text) { return einsetzen('Sprungknopf', R.sprungknopf('#' + id, text), 'nach'); }
+    if (arg && typeof arg === 'object' && arg.ziel) {
+      var z = knopfZiel(a, arg.ziel); if (z.grund) { toast(z.grund); return false; }
+      var t = String(arg.text || '').trim() || z.text || 'Weiter';
+      return setze(z.id, t);
+    }
+    var ziele = R.ziele(a).slice(0, 40), eintraege = [];
+    KNOPF_REL.forEach(function (k) { var z = knopfZiel(a, k[0]); if (!z.grund) eintraege.push({ text: k[1], aktion: function () { frage(z.id, z.text); } }); });
+    ziele.forEach(function (x) { eintraege.push({ text: '#' + x.id + (x.text ? ' · ' + x.text.slice(0, 40) : ''), aktion: function () { frage(x.id, 'Weiter'); } }); });
+    if (!eintraege.length) { toast('Die Datei hat keine Sprungziele (Elemente mit id). Der Knopf braucht eines.'); return false; }
+    var fertig = null; function frage(id, vorgabe) { ui.eingabe('Sprungknopf', 'Beschriftung des Knopfes', vorgabe, 'Einfügen').then(function (v) { fertig(v && v.trim() ? setze(id, v.trim()) : false); }); }
+    return new Promise(function (ok) { fertig = ok; menuBei(document.activeElement, eintraege, 'Sprungziel wählen'); });
+  });
   /* Kommentare (Vorschlag: data-lw-kommentar; anders: HTML-Kommentar) */
   def('kommentar.neu', wahlGrund, function () {
     return ui.eingabe('Kommentar', 'Text (bleibt unsichtbar in der Datei)', '', 'Speichern').then(function (v) {
