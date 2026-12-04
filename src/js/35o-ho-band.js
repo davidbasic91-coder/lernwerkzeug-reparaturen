@@ -165,6 +165,16 @@
     }
     return LW.hoErzeugt.huelleErz(a, ein.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), offen, zu, opt);
   };
+  /* nacht-ls107b: Format löschen in Text vom Skript: Hüllen (b, strong, i, em, u, s, …), die in einer HTML-Zeichenkette des Skripts genau um den Text stehen, fallen weg; reiner Text hat keine. */
+  R.formatWegErz = function (a, plan) {
+    var ein = plan.eintraege, html = [], i;
+    for (i = 0; i < ein.length; i++) {
+      if (ein[i].e && ein[i].e.svg) return { fehler: 'erz', satz: 'Formatierung löschen geht in Text einer SVG-Grafik nicht: Die Darstellung kommt aus dem Skript der Datei.' };
+      if (ein[i].k.html || (ein[i].e && ein[i].e.html)) html.push(ein[i]);
+    }
+    if (!html.length) return a.src;
+    return LW.hoErzeugt.huelleErz(a, html.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), '', '', { nurWeg: true, varianten: FORMAT_WEG.map(function (t) { return ['<' + t + '>', '</' + t + '>']; }) });
+  };
   /* nacht-skriptfett: ganzes Element, das das Skript der Datei erzeugt hat (kein Stempel in der Quelle): Fett/Kursiv/Unterstrichen als Stilregel im <style data-lw-erzstil> der Datei, mit dem
      Selektor des Elements (Kette von Tag-Namen ab der nächsten Id). Das Skript wird nicht angefasst; was es beim Laden aufbaut, bekommt die Regel. Ein zweites Mal entfernt sie wieder (Schalter). */
   var ERZSTIL = { fett: ['font-weight', '700'], kursiv: ['font-style', 'italic'], unterstrichen: ['text-decoration', 'underline'], durchgestrichen: ['text-decoration', 'line-through'] };
@@ -194,6 +204,64 @@
     for (i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
     for (var j = 0; j < a.el.length; j++) if (a.el[j].tagName === 'body') return Q().fuegeEin(a, j + 1, html, 'anfang');
     return fehl('aufbau');
+  };
+  /* nacht-ls107b: Absatz-Befehle (Ausrichtung, Liste, Seitenumbruch, Einzug, Abstand, Silbentrennung …) auf ein Element, das das Skript der Datei erzeugt hat: gleiche Stilregel im
+     <style data-lw-erzstil> wie bei Fett (Selektor aus der Brücke). Die Befehle rechnen auf einem Stellvertreter <p style="…">x</p> mit den Angaben der Regel, das Ergebnis geht als Regel zurück;
+     das Skript der Datei bleibt unverändert. Befehle, die den Aufbau ändern würden (Umbenennen, Klasse), lehnen sichtbar mit Satz ab. */
+  var SEL_ERZ = /^[A-Za-z0-9_\-#>:()\\ . -￿]+$/;
+  function erzSelOk(sel) { return typeof sel === 'string' && sel.length > 0 && sel.length <= 600 && SEL_ERZ.test(sel); }
+  function erzBlock(a) { for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'style' && attr(a.el[i], 'data-lw-erzstil') != null) return i + 1; return 0; }
+  function erzLiesRegeln(a) { var bl = erzBlock(a); if (!bl) return { bl: 0, regeln: [] }; var ro = Q().rohtext(a, bl); return ro.fehler ? null : { bl: bl, regeln: erzRegeln(ro.text) }; }
+  function erzSchreibeRegeln(a, bl, regeln) {
+    var neuTx = erzText(regeln);
+    if (bl) { var ro2 = Q().rohtext(a, bl); return neuTx === '' ? Q().entferne(a, bl) : Q().ersetzeBereich(a, ro2.s, ro2.e, '\n' + neuTx + '\n'); }
+    if (neuTx === '') return a.src;
+    var html = '<style data-lw-erzstil>\n' + neuTx + '\n</style>';
+    for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
+    for (var j = 0; j < a.el.length; j++) if (a.el[j].tagName === 'body') return Q().fuegeEin(a, j + 1, html, 'anfang');
+    return fehl('aufbau');
+  }
+  function erzDeklZuStil(dekl) { return dekl.map(function (d) { return d.replace(/\s*!important\s*$/, ''); }).join(';'); }
+  R.stilErzWeg = function (a, st) {   // Format löschen am ganzen Element: die Regel des Elements entfällt
+    if (!st || !erzSelOk(st.sel)) return fehl('skript');
+    var L = erzLiesRegeln(a); if (!L) return fehl('aufbau');
+    var rest = L.regeln.filter(function (x) { return x.sel !== st.sel; });
+    if (rest.length === L.regeln.length) return a.src;
+    return erzSchreibeRegeln(a, L.bl, rest);
+  };
+  R.stilErzVirtuell = function (a, st, fn, bez) {
+    if (!st || !erzSelOk(st.sel)) return fehl('skript');
+    var L = erzLiesRegeln(a); if (!L) return fehl('aufbau');
+    var reg = L.regeln.filter(function (x) { return x.sel === st.sel; })[0], alt = reg ? erzDeklZuStil(reg.dekl) : '';
+    function stellvertreter(stil) { return '<p' + (stil ? ' style="' + stil.replace(/"/g, '&quot;') + '"' : '') + '>x</p>'; }
+    var va = Q().analysiere(stellvertreter(alt)), vq = 0, i;
+    for (i = 0; i < va.el.length; i++) if (va.el[i].tagName === 'p') { vq = i + 1; break; }
+    if (!vq) return fehl('aufbau');
+    var r = fn(va, [vq]);
+    if (istFehler(r)) return r;
+    if (typeof r !== 'string') return fehl('aufbau');
+    var vb = Q().analysiere(r), pq = 0;
+    for (i = 0; i < vb.el.length; i++) if (vb.el[i].tagName === 'p') { pq = i + 1; break; }
+    var neuStil = pq ? (attr(vb.el[pq - 1], 'style') || '') : '';
+    var kontrolle = r.replace(/^<p( style="[^"]*")?>/, '<p>');
+    if (!pq || kontrolle !== '<p>x</p>' || (vb.el[pq - 1].attrs || []).some(function (x) { return x.name !== 'style'; })) return { fehler: 'erz', satz: (bez || 'Das') + ' geht an diesem Text nicht: Er wird vom Skript der Datei erzeugt, und dieser Befehl müsste den Aufbau ändern, nicht nur die Darstellung.' };
+    if (neuStil === alt) return a.src;
+    var dekl = [], o = R.stilDekl(neuStil);
+    Object.keys(o).forEach(function (k) { if (o[k] !== '') dekl.push(k + ':' + o[k] + '!important'); });
+    var regeln = L.regeln.filter(function (x) { return x.sel !== st.sel; });
+    if (reg) regeln = L.regeln.map(function (x) { return x.sel === st.sel ? { sel: x.sel, dekl: dekl } : x; });
+    else if (dekl.length) regeln.push({ sel: st.sel, dekl: dekl });
+    return erzSchreibeRegeln(a, L.bl, regeln);
+  };
+  /* Liste am Skript-Element: Aufzählung/Nummerierung als Stilregel (display:list-item), Schalter */
+  R.listeErz = function (a, st, art) {
+    var typ = art === 'ol' ? 'decimal' : 'disc';
+    return R.stilErzVirtuell(a, st, function (va, qs) {
+      var q = qs[0], d = R.stilDekl(attr(knoten(va, q), 'style') || ''), s = attr(knoten(va, q), 'style') || '', k;
+      if (d.display === 'list-item' && d['list-style-type'] === typ) { ['display', 'list-style-type', 'list-style-position'].forEach(function (n) { s = Q().stilSetze(s, n, null); }); if (d['margin-left'] === '1cm') s = Q().stilSetze(s, 'margin-left', null); }
+      else { s = Q().stilSetze(s, 'display', 'list-item'); s = Q().stilSetze(s, 'list-style-type', typ); s = Q().stilSetze(s, 'list-style-position', 'outside'); if (!d['margin-left']) s = Q().stilSetze(s, 'margin-left', '1cm'); }
+      return Q().setzeAttribut(va, q, 'style', s === '' ? null : s);
+    }, 'Die Liste');
   };
   R.formatiereErz = function (a, plan, art, wahl, bez) {
     var tags = INLINE[art]; if (!tags) return fehl('art');
@@ -1832,7 +1900,8 @@
          wäre die Wahl nur der nächste gestempelte Vorfahre (z. B. main). Den nicht umbauen, sondern ehrlich ablehnen.
          Gilt nur, wenn die Wahl genau dieser Vorfahre ist, nicht ein anderes, selbst gewähltes Element. */
       var pf = m && m.q && m.i0 != null && !m.grund ? R.pruefeAuswahl(a, m) : null;   // «skript»: Textknoten der Seite passen nicht zur Quelle
-      if (m && m.q && ((pf && pf.fehler === 'skript') || m.grund === 'leer') && (!w || w.q === m.q)) return { fehler: 'skript' };
+      if (m && m.q && ((pf && pf.fehler === 'skript') || m.grund === 'leer') && (!w || w.q === m.q)) return m.blk ? { a: a, stilBlk: m.blk } : { fehler: 'skript' };   // nacht-ls107b: das Absatz-Element des Skript-Textes (Stilregel)
+      if (w && w.sel && (w.blk || w.sel)) return { a: a, stilBlk: w.blk || { sel: w.sel, tag: w.selTag } };   // nacht-ls107b: gewählt ist ein Element, das das Skript erzeugt hat
       if (w && w.q) return { a: a, qs: [(tags && R.vonTag(a, w.q, tags)) || w.q] };
       return { fehler: 'keine' };
     });
@@ -1853,7 +1922,7 @@
   function wahlGrund() { return hatWahl() ? true : TEXTE.wahl; }
   /* Ablauf: Ziel holen -> rein -> schreiben */
   function mitText(titel, fn, opt, erzFn, stilFn) { return texte(erzFn ? { stil: !!stilFn } : false).then(function (z) { return z.fehler ? schreibe(titel, z) : z.stil ? schreibe(titel, stilFn(z.a, z.stil), opt) : z.erz ? schreibe(titel, erzFn(z.a, z.erz), opt) : schreibe(titel, fn(z.a, z.m), opt); }); }   // nacht-skriptfett: stilFn = ganzes Element vom Skript über eine Stilregel   // nacht-artb: erzFn für Text vom Skript
-  function mitBloecken(titel, fn, tags) { return bloecke(tags).then(function (z) { return z.fehler ? schreibe(titel, z) : schreibe(titel, fn(z.a, z.qs, z.m), { ansicht: 'struktur' }); }); }
+  function mitBloecken(titel, fn, tags, stilFn) { return bloecke(tags).then(function (z) { return z.fehler ? schreibe(titel, z) : z.stilBlk ? schreibe(titel, stilFn ? stilFn(z.a, z.stilBlk) : R.stilErzVirtuell(z.a, z.stilBlk, fn, titel), { ansicht: 'struktur' }) : schreibe(titel, fn(z.a, z.qs, z.m), { ansicht: 'struktur' }); }); }   // nacht-ls107b: stilBlk = Element, das das Skript erzeugt hat (Stilregel, Skript bleibt)
   function mitObjekten(titel, fn, opt) { return objekte().then(function (z) { return z.fehler ? schreibe(titel, z) : schreibe(titel, fn(z.a, z.qs), opt); }); }
   function einsetzen(titel, html, wo) {   // neues HTML nach dem gewählten Element (oder nach dem Block der Schreibmarke)
     var a = O().analyse(), w = O().wahl(), q = w && w.q;
@@ -1914,7 +1983,7 @@
   def('text.groesse', zielGrund, function (arg) { var v = arg && typeof arg === 'object' ? arg.wert : arg; return mitText('Schriftgrösse', function (a, m) { return R.stilText(a, m, 'font-size', v ? (+v) + 'pt' : null); }); });
   BEF['vorlage.schrift'] = BEF['text.schrift']; BEF['vorlage.groesse'] = BEF['text.groesse'];
   def('text.grossklein', zielGrund, function (arg) { var art = arg === 'wechsel' ? 'umkehren' : arg || 'gross'; return mitText('Gross-/Kleinschreibung', function (a, m) { return R.grossKlein(a, m, art); }, { ansicht: 'struktur' }); });
-  def('text.format-weg', zielGrund, function () { return mitText('Formatierung löschen', function (a, m) { return R.formatWeg(a, m); }); });
+  def('text.format-weg', zielGrund, function () { return mitText('Formatierung löschen', function (a, m) { return R.formatWeg(a, m); }, undefined, function (a, plan) { return R.formatWegErz(a, plan); }, function (a, st) { return R.stilErzWeg(a, st); }); });   // nacht-ls107b: Text vom Skript
   def('fuellung.setzen', zielGrund, function (arg) { if (arg === undefined) return false; return mitBloecken('Füllfarbe', function (a, qs) { return R.stile(a, qs, { 'background-color': arg }); }); },
     { oeffne: function (anker) { farbMenu(anker, 'Füllfarbe (Absatz oder Element)', function (f) { B.fuehre('fuellung.setzen', f); }, 'Keine Füllung'); } });
   def('format.uebertragen', zielGrund, function () {
@@ -1948,8 +2017,8 @@
     var w = arg || 'unten', s = '1px solid currentColor';
     return mitBloecken('Rahmen', function (a, qs) { return R.stile(a, qs, w === 'kein' ? { border: null, 'border-top': null, 'border-bottom': null } : w === 'oben' ? { 'border-top': s } : w === 'beide' ? { 'border-top': s, 'border-bottom': s } : w === 'aussen' ? { border: s } : { 'border-bottom': s }); });
   }, { menu: function () { return [['unten', 'Rahmen unten'], ['oben', 'Rahmen oben'], ['beide', 'Oben und unten'], ['aussen', 'Rahmen aussen'], ['kein', 'Kein Rahmen']].map(function (x) { return { text: x[1], aktion: function () { B.fuehre('absatz.rahmen-unten', x[0]); } }; }); } });
-  def('liste.punkt', zielGrund, function () { return mitBloecken('Aufzählung', function (a, qs) { return R.liste(a, qs, 'ul'); }); });
-  def('liste.nummer', zielGrund, function () { return mitBloecken('Nummerierung', function (a, qs) { return R.liste(a, qs, 'ol'); }); });
+  def('liste.punkt', zielGrund, function () { return mitBloecken('Aufzählung', function (a, qs) { return R.liste(a, qs, 'ul'); }, undefined, function (a, st) { return R.listeErz(a, st, 'ul'); }); });
+  def('liste.nummer', zielGrund, function () { return mitBloecken('Nummerierung', function (a, qs) { return R.liste(a, qs, 'ol'); }, undefined, function (a, st) { return R.listeErz(a, st, 'ol'); }); });
   def('liste.einruecken', zielGrund, function () { return mitBloecken('Einzug vergrössern', function (a, qs) { return R.einzug(a, qs, 1); }); });
   def('liste.ausruecken', zielGrund, function () { return mitBloecken('Einzug verkleinern', function (a, qs) { return R.einzug(a, qs, -1); }); });
   def('absatz.seitenumbruch', zielGrund, function () { return mitBloecken('Seitenumbruch davor', function (a, qs) { return R.stilUm(a, qs.slice(0, 1), 'break-before', 'page'); }); });
@@ -2063,14 +2132,23 @@
   BEF['verzeichnis.zeigen'] = { aktiv: zielGrund, tun: function () { return B.fuehre('verzeichnis.einfuegen', 'inhalt'); } };
   /* Links und Verweise */
   function linkDialog(titel, nurIntern) {
-    return texte().then(function (z) {
+    return texte({ stil: false }).then(function (z) {   // nacht-ls107b: Text vom Skript mit HTML-Hülle <a href>
       if (z.fehler) return schreibe(titel, z);
-      var alt = R.linkVon(z.a, z.m) || '', ziele = R.ziele(z.a).slice(0, 40);
+      var ziele = R.ziele(z.a).slice(0, 40);
+      var alt = z.m && !z.erz ? R.linkVon(z.a, z.m) || '' : '';
+      function setze(href) {
+        if (z.erz) {
+          if (!R.urlGut(href)) return schreibe(titel, fehl('link'));
+          var of = '<a href="' + String(href).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') + '">';
+          return schreibe(titel, R.huelleErz(z.a, z.erz, titel === 'Verweis' ? 'Der Verweis' : 'Der Link', of, '</a>', { varianten: [[of, '</a>']], namen: ['a'] }));
+        }
+        return schreibe(titel, R.link(z.a, z.m, href));
+      }
       if (nurIntern) {
         if (!ziele.length) { toast('Die Datei hat keine Sprungziele (Elemente mit id).'); return false; }
-        return new Promise(function (ok) { menuBei(document.activeElement, ziele.map(function (x) { return { text: '#' + x.id + (x.text ? ' · ' + x.text : ''), aktion: function () { ok(schreibe(titel, R.link(z.a, z.m, '#' + x.id))); } }; }), 'Sprungziel wählen'); });
+        return new Promise(function (ok) { menuBei(document.activeElement, ziele.map(function (x) { return { text: '#' + x.id + (x.text ? ' · ' + x.text : ''), aktion: function () { ok(setze('#' + x.id)); } }; }), 'Sprungziel wählen'); });
       }
-      return ui.eingabe(titel, 'Adresse (https://… oder #ziel)', alt || 'https://', 'Verknüpfen').then(function (v) { return v ? schreibe(titel, R.link(z.a, z.m, v.trim())) : false; });
+      return ui.eingabe(titel, 'Adresse (https://… oder #ziel)', alt || 'https://', 'Verknüpfen').then(function (v) { return v ? setze(v.trim()) : false; });
     });
   }
   def('link.einfuegen', zielGrund, function () { return linkDialog('Link', false); }, { menu: function () { return [{ text: 'Link …', aktion: function () { linkDialog('Link', false); } }, { text: 'Verweis auf Sprungziel …', aktion: function () { linkDialog('Verweis', true); } }, 'trenner', { text: 'Link entfernen', aktion: function () { mitText('Link entfernen', R.linkWeg); } }]; } });
@@ -3611,7 +3689,8 @@
     });
   });
   function tabQ() { return bloecke(['p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'td', 'th', 'div', 'dt', 'dd']).then(function (z) {
-    if (z.fehler) return z; var mit = R.mitTab(z.a), qs = z.qs.map(function (q) { return R.tabAbsatz(z.a, q) || q; }).filter(function (q) { return mit.indexOf(q) >= 0; });
+    if (z.fehler) return z; if (z.stilBlk) return { fehler: 'erz', satz: 'Tabstopps gehen hier nicht: Dieser Text wird vom Skript der Datei erzeugt, und ein Tabstopp wirkt nur mit Tabulatorzeichen im Text, die das Skript hier nicht setzt.' };   // nacht-ls107b
+    var mit = R.mitTab(z.a), qs = z.qs.map(function (q) { return R.tabAbsatz(z.a, q) || q; }).filter(function (q) { return mit.indexOf(q) >= 0; });
     if (!qs.length && z.m) { var o = R.tabStelleIm(z.a, z.m); if (!R.istFehler(o) && mit.indexOf(o.q) >= 0) qs = [o.q]; }
     return { a: z.a, qs: qs, m: z.m }; }); }
   def('tabs.loeschen', zielGrund, function () { return tabQ().then(function (z) { if (z.fehler) return schreibe('Tabstopps löschen', z); return z.qs.length ? schreibe('Tabstopps im Absatz löschen', R.tabWeg(z.a, z.qs)) : (toast('Hier ist kein Tabstopp.'), false); }); });

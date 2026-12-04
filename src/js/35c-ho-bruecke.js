@@ -263,13 +263,23 @@
         return tr.length === 1 && tr[0] === el && sel.length <= 600 ? sel : null;
       } catch (e) { return null; }
     }
+    /* nacht-ls107b: Absatz-Element (Anzeige nicht inline) eines Skript-Elements: für Befehle wie Liste, Seitenumbruch, Einzug (Stilregel im Werkzeug) */
+    function blockSelektor(el, grenze) {
+      try {
+        for (var p = el; p && p.nodeType === 1 && p !== grenze && !qVon(p); p = p.parentNode) {
+          var d = W.getComputedStyle(p).display;
+          if (d && d.indexOf('inline') !== 0 && d !== 'contents') { var sb = selektorVon(p); return sb ? { sel: sb, tag: name(p) } : null; }
+        }
+      } catch (e) { /* ohne blk */ }
+      return null;
+    }
     function info(n, von, ziel) {
       var q = qVon(n), r = n.getBoundingClientRect(), kette = [];
       for (var p = n; p && p.nodeType === 1; p = p.parentNode) { var x = qVon(p); if (x) kette.unshift(x); }
       var m = { art: 'wahl', q: q, tag: name(n), kette: kette, text: String(n.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120), anzahl: alle(q).length,
         rechteck: { x: r.left + W.pageXOffset, y: r.top + W.pageYOffset, b: r.width, h: r.height } };
       if (von) m.von = true;
-      if (ziel && ziel !== n && ziel.nodeType === 1 && !qVon(ziel) && n.contains(ziel)) { var sl0 = selektorVon(ziel); if (sl0) { m.sel = sl0; m.selTag = name(ziel); } }   // nacht-skriptfett: das angeklickte Element hat das Skript erzeugt
+      if (ziel && ziel !== n && ziel.nodeType === 1 && !qVon(ziel) && n.contains(ziel)) { var sl0 = selektorVon(ziel); if (sl0) { m.sel = sl0; m.selTag = name(ziel); } var bk0 = blockSelektor(ziel, n); if (bk0) m.blk = bk0; }   // nacht-skriptfett: das angeklickte Element hat das Skript erzeugt; nacht-ls107b: blk = sein Absatz-Element
       return m;
     }
     function waehle(n, von, ziel) {
@@ -1140,6 +1150,7 @@
       if (hh.erz) {   // nacht-skriptfett: füllt die Markierung den ganzen Text eines Elements, das das Skript erzeugt hat, kennt das Werkzeug dessen Selektor (ganzes Element über eine Stilregel)
         try {
           var ce = tk[i0].parentNode; while (ce && ce.nodeType === 1 && !ce.contains(tk[i1])) ce = ce.parentNode;   // kleinstes Element um den ersten und letzten markierten Text (ein Dreifachklick reicht in den nächsten Absatz, commonAncestor wäre zu gross)
+          var bk1 = blockSelektor(tk[i0].parentNode, n); if (bk1) res.blk = bk1;   // nacht-ls107b: Absatz-Element der Markierung
           if (ce && ce.nodeType === 1 && !qVon(ce) && n.contains(ce)) {
             var tE = texte(ce, []).filter(function (x) { return /\S/.test(x.data); });
             if (tE.length && tE.every(function (x) { return r.comparePoint(x, 0) !== -1 && r.comparePoint(x, x.data.length) !== 1; })) { var sg0 = selektorVon(ce); if (sg0) res.ganz = { sel: sg0, tag: name(ce) }; }
@@ -1348,6 +1359,7 @@
         if (wahr(m.von)) o.von = true;
         if (wahr(m.dazu)) o.dazu = true;   // nacht-band: Shift-Klick
         if (typeof m.sel === 'string' && SEL_OK.test(m.sel) && m.sel.length <= 600 && TAG.test(String(m.selTag || ''))) { o.sel = m.sel; o.selTag = String(m.selTag); }   // nacht-skriptfett
+        if (m.blk && typeof m.blk === 'object' && typeof m.blk.sel === 'string' && SEL_OK.test(m.blk.sel) && m.blk.sel.length <= 600 && TAG.test(String(m.blk.tag || ''))) o.blk = { sel: m.blk.sel, tag: String(m.blk.tag) };   // nacht-ls107b
         return o;
       }
       case 'gezogen': return zahl(m.dx) && zahl(m.dy) && Math.abs(m.dx) <= 20000 && Math.abs(m.dy) <= 20000 ? mitQ({ art: 'gezogen', dx: Math.round(m.dx), dy: Math.round(m.dy) }) : null;   // nacht-band
@@ -1460,6 +1472,7 @@
           }
         }
         if (m.ganz && typeof m.ganz === 'object' && typeof m.ganz.sel === 'string' && SEL_OK.test(m.ganz.sel) && m.ganz.sel.length <= 600 && TAG.test(String(m.ganz.tag || ''))) au.ganz = { sel: m.ganz.sel, tag: String(m.ganz.tag) };   // nacht-skriptfett
+        if (m.blk && typeof m.blk === 'object' && typeof m.blk.sel === 'string' && SEL_OK.test(m.blk.sel) && m.blk.sel.length <= 600 && TAG.test(String(m.blk.tag || ''))) au.blk = { sel: m.blk.sel, tag: String(m.blk.tag) };   // nacht-ls107b
         return au;
       }
       case 'anzeige': return typeof B.pruefeAnzeige === 'function' ? B.pruefeAnzeige(m, n) : null;   // nacht-band-g (35p-g)

@@ -508,7 +508,27 @@
       if (x.text != null && dekodiere(l.wert.slice(von, bis)).dec !== String(x.text).slice(x.o0, x.o1)) return { fehler: 'aufbau' };   // der Ausschnitt muss genau der markierte Text sein
       st = { l: l, lit: lit, von: von, bis: bis, exakt: null, innen: tagTiefe(l.wert, von, opt.namen || []) > 0 };
       VAR.forEach(function (v) { if (!st.exakt && l.wert.slice(von - v[0].length, von) === v[0] && l.wert.slice(bis, bis + v[1].length) === v[1]) st.exakt = v; });
+      if (opt.nurWeg) {   // nacht-ls107b: nur entfernen (Format löschen): jede Hülle aus der Liste, die genau um den Text steht, auch verschachtelt, von innen nach aussen
+        var x0 = von, x1 = bis, kette = [], gef = true;
+        while (gef) {
+          gef = false;
+          for (var vi = 0; vi < VAR.length; vi++) { var vv = VAR[vi]; if (l.wert.slice(x0 - vv[0].length, x0) === vv[0] && l.wert.slice(x1, x1 + vv[1].length) === vv[1]) { kette.push({ v: vv, x0: x0 - vv[0].length, x1: x1 + vv[1].length }); x0 -= vv[0].length; x1 += vv[1].length; gef = true; break; } }
+        }
+        st.kette = kette;
+      }
       eint.push(st);
+    }
+    if (opt.nurWeg) {
+      var edW = [];
+      eint.forEach(function (e) {
+        e.kette.forEach(function (k) {
+          var innen0 = k.x0 + k.v[0].length, innen1 = k.x1 - k.v[1].length;
+          edW.push({ pos: jsStelle(e.l, k.x0), del: jsStelle(e.l, innen0) - jsStelle(e.l, k.x0), ins: '', art: 0, lit: e.lit, rohPos: k.x0, rohDel: k.v[0].length, rohIns: '' });
+          edW.push({ pos: jsStelle(e.l, innen1), del: jsStelle(e.l, k.x1) - jsStelle(e.l, innen1), ins: '', art: 1, lit: e.lit, rohPos: innen1, rohDel: k.v[1].length, rohIns: '' });
+        });
+      });
+      if (!edW.length) return a.src;
+      return E.wendeEdits(a, ls, edW);
     }
     var alleExakt = eint.length > 0 && eint.every(function (e) { return e.exakt; }), edits = [];
     if (!alleExakt && eint.some(function (e) { return e.innen && !e.exakt; })) return { fehler: 'erz', satz: 'Dieser Text ist im Skript schon so formatiert, aber nicht genau der markierte Abschnitt. Zum Entfernen den ganzen formatierten Abschnitt markieren.' };
@@ -524,6 +544,11 @@
       }
     });
     if (!edits.length) return a.src;
+    return E.wendeEdits(a, ls, edits);
+  };
+  /* nacht-ls107b: Änderungen am JS-Text (pos/del/ins) und am entschlüsselten Wert (rohPos/rohDel/rohIns) von hinten nach vorn anwenden, danach Gegenprobe: jede Zeichenkette liest sich wieder wie geplant */
+  E.wendeEdits = function (a, ls, edits) {
+    var i;
     edits.sort(function (p, q2) { return q2.pos - p.pos || p.art - q2.art; });   // von hinten nach vorn; an gleicher Stelle zuerst das Öffnen (steht danach hinter dem Schliessen)
     var src = a.src, erw = Object.create(null);
     edits.forEach(function (e) { src = src.slice(0, e.pos) + e.ins + src.slice(e.pos + e.del); });
