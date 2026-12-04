@@ -70,6 +70,22 @@ function rein(h) { S.laden(h); }
   if (ev.length) { ev[0].aktion(); await pv; }
   pruefe('V1 Überschrift hat eine id, Wort verlinkt, ein Schritt (Quelle: ' + S.src.slice(S.src.indexOf('<body>')) + ')', /<h2 id="lw-mein-abschnitt">/.test(S.src) && /<a href="#lw-mein-abschnitt">Ein Wort hier<\/a>/.test(S.src) && S.verlauf.length === 1);
   S.rueck(); pruefe('V1 Rückgängig = Original-Bytes', sha(S.src) === sha(vSrc));
+  /* ===== C1 2b-3: Namen mit " < > & \ { } ; werden gespeichert (maskiert), nicht abgelehnt ===== */
+  var HO = '<!DOCTYPE html><html><head><title>t</title></head><body><p id="a" style="border:1px solid #333;opacity:.5">Eins</p><p id="b">Zwei</p></body></html>', NM = 'Kasten "A" <b> & C;{x}\\';
+  var ao = Q.analysiere(HO), qa = 0, qb = 0; ao.el.forEach(function (n, i) { var id = R.attr(ao, i + 1, 'id'); if (id === 'a') qa = i + 1; if (id === 'b') qb = i + 1; });
+  var o1 = R.objektformatNeu(ao, qa, NM);
+  pruefe('N3b Name mit Sonderzeichen: Quelle statt Ablehnung (ist: ' + JSON.stringify(o1).slice(0, 80) + ')', typeof o1 === 'string');
+  if (typeof o1 === 'string') {
+    var ob = Q.analysiere(o1), fl = R.objektformate(ob);
+    gleich('N3b Format wird mit genau diesem Namen gelesen', fl.map(function (f) { return f.name; }), [NM]);
+    function qid(an, id) { var r = 0; an.el.forEach(function (n, k) { if (R.attr(an, k + 1, 'id') === id) r = k + 1; }); return r; }
+    pruefe('N3b Attribut am Element ist der Name (nach dem Lesen der Quelle)', R.attr(ob, qid(ob, 'a'), 'data-lw-objektformat') === NM);
+    pruefe('N3b im Stilblock kein rohes </style, keine rohe Anführung im Namen', (o1.match(/<style[^>]*objektformate[^>]*>([\s\S]*?)<\/style>/) || ['', ''])[1].indexOf('<') < 0 && o1.indexOf('</style') === o1.lastIndexOf('</style'));
+    var o2 = R.objektformatAnwenden(ob, [qid(ob, 'b')], NM), ob2 = typeof o2 === 'string' ? Q.analysiere(o2) : null;
+    pruefe('N3b Anwenden auf ein zweites Element', !!ob2 && R.attr(ob2, qid(ob2, 'b'), 'data-lw-objektformat') === NM);
+    pruefe('N3b Rückgängig = Original-Bytes', sha(undo(HO, o1)) === sha(HO));
+  }
+  gleich('N3b leerer Name bleibt abgelehnt (wahrer Grund)', R.objektformatNeu(ao, qa, '   '), { fehler: 'name' });
 //@@ENDE@@
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);

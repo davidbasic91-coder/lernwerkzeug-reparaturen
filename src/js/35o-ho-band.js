@@ -1888,14 +1888,17 @@
   R.gestaltungWeg = function (a, qs) { var o = {}; R.GESTALTUNG.forEach(function (n) { o[n] = null; }); return R.stile(a, qs, o); };
   /* Objektformate: data-lw-objektformat="Name" + eine Regel je Format im Stilblock «objektformate».
      Selektor mit zwei :not(#…) wiegt mehr als die Regeln der Datei, aber weniger als das style-Attribut (= Abweichung). */
-  function ofSel(name) { return '[data-lw-objektformat="' + name + '"]:not(#lw-0):not(#lw-1)'; }
+  /* abc-C1 2b-3: Namen mit " < > & \ { } ; (und Zeilenumbrüchen) gehen: im Stilblock als CSS-Hex-Escape («\22 »), im Attribut vom Quelltext-Schreiber maskiert */
+  function ofCss(name) { return String(name).replace(/["<>&\\{};\u0000-\u001f]/g, function (c) { return '\\' + c.charCodeAt(0).toString(16) + ' '; }); }
+  function ofUnCss(t) { return String(t).replace(/\\([0-9a-fA-F]{1,6}) ?/g, function (m, h) { return String.fromCharCode(parseInt(h, 16)); }); }
+  function ofSel(name) { return '[data-lw-objektformat="' + ofCss(name) + '"]:not(#lw-0):not(#lw-1)'; }
   R.objektformate = function (a) {   // [{name, werte:{}}] in der Reihenfolge des Blocks
     var c = R.stilBlockLies(a, 'objektformate') || '', l = [], re = /\[data-lw-objektformat="([^"]+)"\]:not\(#lw-0\):not\(#lw-1\)\{([^}]*)\}/g, m;
-    while ((m = re.exec(c))) l.push({ name: m[1], werte: stilDekl(m[2]) });
+    while ((m = re.exec(c))) l.push({ name: ofUnCss(m[1]), werte: stilDekl(m[2]) });
     return l;
   };
   function ofSchreib(a, l) { return R.stilBlockMit(a, 'objektformate', l.length ? l.map(function (f) { return ofSel(f.name) + '{' + R.GESTALTUNG.filter(function (n) { return f.werte[n] != null; }).map(function (n) { return n + ':' + f.werte[n]; }).join(';') + '}'; }).join('') : null); }
-  function ofName(name) { name = String(name || '').trim(); return name && name.length <= 40 && !/["<>&\\{};]/.test(name) ? name : null; }
+  function ofName(name) { name = String(name || '').trim(); return name && name.length <= 40 ? name : null; }
   R.objektformatNeu = function (a, q, name) {   // Format aus der Gestaltung des Elements; das Element bekommt das Format, die Werte wandern aus dem style-Attribut in die Regel
     name = ofName(name); if (!name) return fehl('name');
     var l = R.objektformate(a); if (l.some(function (f) { return f.name === name; })) return fehl('schon');
@@ -3391,7 +3394,7 @@
   TEXTE.ol = 'Zuerst in eine nummerierte Liste klicken.';
   TEXTE.liste = 'Zuerst in eine Liste klicken.';
   TEXTE.eins = 'Die Liste beginnt schon bei 1.';
-  TEXTE.name = 'Bitte einen Namen ohne " < > & angeben.';
+  TEXTE.name = 'Bitte einen Namen angeben (höchstens 40 Zeichen).';
   TEXTE.fn = 'Diese Fussnote gibt es nicht mehr.';
   /* mac-cknoepfe: Hier setzte «if (!TEXTE.aufbau)» den head/body-Satz als Text für «aufbau». Damit zeigte jeder Fehler «aufbau» diesen Satz,
      auch wenn die Datei head und body hat (z. B. «Formatierung löschen» in modell.html, Endmessung). Jetzt entscheidet meldung() nach der Datei. */
