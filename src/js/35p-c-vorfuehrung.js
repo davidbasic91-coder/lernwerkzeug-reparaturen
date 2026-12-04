@@ -76,7 +76,7 @@
       seiten: seiten.map(function (s, i) {
         var h = null; (function geh(k) { kinder(k).forEach(function (c) { if (!c.tagName || h) return; if (/^h[1-3]$/.test(c.tagName)) h = c; else geh(c); }); })(knoten(a, s.q));
         var t = h ? textVon(h) : '';
-        return { id: 'ho-' + (i + 1), notizen: s.notizen.join('\n\n'), rahmen: t ? [{ typ: 'text', rolle: 'titel', bloecke: [{ html: t.replace(/&/g, '&amp;').replace(/</g, '&lt;') }] }] : [] };
+        return { id: 'ho-' + (i + 1), titel: t, notizen: s.notizen.join('\n\n'), rahmen: t ? [{ typ: 'text', rolle: 'titel', bloecke: [{ html: t.replace(/&/g, '&amp;').replace(/</g, '&lt;') }] }] : [] };
       })
     };
   };
@@ -291,7 +291,7 @@
           var rEl = sEl.querySelector('[data-rahmen="' + r.id + '"]'); if (!rEl) return;
           var bloecke = [].slice.call(rEl.querySelectorAll('[data-block]')).filter(function (bEl) { var b = LW.block ? LW.block(bEl.getAttribute('data-block')) : null; return blockVon(r, bEl.getAttribute('data-block'), gid); });
           if (r.bs && r.bs.g === gid) rahmen.push({ r: r, el: rEl, alle: true });
-          else if (bloecke.length) { teile.push({ r: r, el: rEl, bloecke: bloecke }); }
+          else if (bloecke.length) { teile.push({ r: r, el: rEl, els: bloecke }); }
         });
       });
       void fmt;
@@ -314,10 +314,10 @@
         var alle = [];
         seiten[0].s.rahmen.forEach(function (r) { rahmen.concat(teile).forEach(function (x) { if (x.r === r) alle.push(x); }); });
         html = '<div ' + kopf + ' style="' + escA(wurzelStil.concat(['position:relative', 'width:' + mm(sb), 'height:' + mm(sh), 'margin:0', 'padding:0', 'overflow:hidden', 'box-sizing:border-box']).join(';')) + '">' +
-          alle.map(function (x) { return rahmenHtml(x, { x: 0, y: 0 }, x.bloecke || null); }).join('') + '</div>';
+          alle.map(function (x) { return rahmenHtml(x, { x: 0, y: 0 }, x.els || null); }).join('') + '</div>';
         masse = { b: sb, h: sh };
       } else {
-        var fluss = teile.map(function (x) { var cs = getComputedStyle(x.el); return x.bloecke.map(function (bEl) { return htmlAus(bEl, cs, notiz); }).join(''); }).join('');
+        var fluss = teile.map(function (x) { var cs = getComputedStyle(x.el); return x.els.map(function (bEl) { return htmlAus(bEl, cs, notiz); }).join(''); }).join('');
         var obj = '';
         if (rahmen.length) {
           var u = { x: objekte.x0, y: objekte.y0 };
@@ -328,11 +328,11 @@
         html = '<div ' + kopf + ' style="' + escA(wurzelStil.concat(['display:block', 'margin:0', 'padding:0', 'border:none', 'background-color:transparent']).join(';')) + '">' + fluss + obj + '</div>';
       }
       weg();
-      return { html: html, ganzeSeite: ganz, name: defA.name, art: artId, gruppe: gruppe, masse: masse, bloecke: teile.reduce(function (n, x) { return n + x.bloecke.length; }, 0), objekte: rahmen.length, notiz: notiz };
+      return { html: html, ganzeSeite: ganz, name: defA.name, art: artId, gruppe: gruppe, masse: masse, blockzahl: teile.reduce(function (n, x) { return n + x.els.length; }, 0), objekte: rahmen.length, notiz: notiz };
     }, function (e) { weg(); throw e; });
   };
   function blockVon(r, id, gid) {
-    var b = null; (function such(l) { (l || []).forEach(function (x) { if (b) return; if (x.id === id) b = x; else if (x.zeilen) x.zeilen.forEach(function (z) { z.forEach(function (c) { if (c && c.bloecke) such(c.bloecke); }); }); }); })(r.bloecke);
+    var b = null; (function such(l) { (l || []).forEach(function (x) { if (b) return; if (x.id === id) b = x; else if (x.zeilen) x.zeilen.forEach(function (z) { z.forEach(function (c) { if (c && LW.rahmenBloecke(c).length) such(LW.rahmenBloecke(c)); }); }); }); })(LW.rahmenBloecke(r));
     return !!(b && b.bs && b.bs.g === gid);
   }
 
@@ -348,7 +348,7 @@
       var titel = '«' + r.name + '» einfügen';
       var p = K() && K().pruefeHtml ? K().pruefeHtml(r.html) : { ok: true };
       if (p && p.ok === false) { toast('Der Baustein liess sich nicht als HTML einfügen: ' + (p.fehler || []).join(' ')); return false; }
-      X.letzter = { art: artId, bytes: r.html.length, ganzeSeite: r.ganzeSeite, bloecke: r.bloecke, objekte: r.objekte, notiz: r.notiz };
+      X.letzter = { art: artId, bytes: r.html.length, ganzeSeite: r.ganzeSeite, blockzahl: r.blockzahl, objekte: r.objekte, notiz: r.notiz };
       if (!r.ganzeSeite) return B.einsetzen(titel, r.html, 'nach');
       return seiteFuer().then(function (sp) {
         if (!sp) { toast('Die Datei hat keine Seiten (section/div mit Klasse «page»). Ganzseitige Bausteine brauchen eine Seite.'); return false; }
@@ -567,7 +567,7 @@
         var l = st.daten.seiten, s = l[st.i]; notizen.textContent = '';
         if (!s) { stelle.textContent = ''; titel.textContent = ''; notizen.appendChild(e('p', { class: 'leise' }, 'Die Datei hat keine Seiten.')); return; }
         stelle.textContent = 'Seite ' + (st.i + 1) + ' von ' + l.length;
-        var t = s.rahmen && s.rahmen[0] && s.rahmen[0].bloecke ? s.rahmen[0].bloecke[0].html.replace(/&lt;/g, '<').replace(/&amp;/g, '&') : '';
+        var t = s.titel || '';
         titel.textContent = t || 'Seite ' + (st.i + 1);
         var tx = (s.notizen || '').trim();
         if (!tx) notizen.appendChild(e('p', { class: 'leise' }, 'Keine Notizen zu dieser Seite.'));

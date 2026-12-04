@@ -67,7 +67,7 @@ var fd = T.fensterDaten(a, 'Mein Dossier');
 gleich('F1 Titel, Art, Seitenzahl', [fd.titel, fd.art, fd.ho, fd.seiten.length], ['Mein Dossier', 'dokument', true, 2]);
 gleich('F2 Notizen je Seite', fd.seiten.map(function (s) { return s.notizen; }), ['Erste Notiz', 'Zweite & dritte']);
 gleich('F3 Seitenkennungen', fd.seiten.map(function (s) { return s.id; }), ['ho-1', 'ho-2']);
-gleich('F4 Titel der Seite = erste Überschrift', [fd.seiten[0].rahmen.length && fd.seiten[0].rahmen[0].bloecke[0].html, fd.seiten[1].rahmen.length], ['Titel Eins', 0]);
+gleich('F4 Titel der Seite = erste Überschrift', [fd.seiten[0].titel, fd.seiten[1].rahmen.length], ['Titel Eins', 0]);
 gleich('F5 ohne Titel: leer', T.fensterDaten(a).titel, '');
 
 console.log('test-ho-p-c: ' + ok + ' ok, ' + fehler + ' Fehler');
