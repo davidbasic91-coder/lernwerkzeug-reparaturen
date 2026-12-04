@@ -55,7 +55,9 @@
   R.ketteVon = function (a, q) { var k = R.ketten(a), n; for (n in k) if (k[n].indexOf(q) >= 0) return n; return null; };
 
   var VOID = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1, meta: 1, source: 1, track: 1, wbr: 1, param: 1 };
-  var NIE = { html: 1, head: 1, body: 1, script: 1, style: 1, template: 1, title: 1, table: 1, thead: 1, tbody: 1, tr: 1, ul: 1, ol: 1, svg: 1, select: 1, textarea: 1, iframe: 1, video: 1, audio: 1, canvas: 1, picture: 1 };
+  /* Nr. 66: Listen (ul/ol) dürfen Rahmen sein, ihre Punkte fliessen (ol zählt im Folgerahmen weiter, start). Bild, Video, Formularfeld, Tabelle:
+     wie in Word kein Textrahmen (in Word steht die Tabelle IM Textfeld; hier: den Kasten um die Tabelle verketten). */
+  var NIE = { html: 1, head: 1, body: 1, script: 1, style: 1, template: 1, title: 1, table: 1, thead: 1, tbody: 1, tr: 1, svg: 1, select: 1, textarea: 1, iframe: 1, video: 1, audio: 1, canvas: 1, picture: 1 };
   R.rahmenGrund = function (a, q) {   // true = darf Rahmen einer Kette sein
     var n = knoten(a, q);
     if (!n) return 'wahl';
@@ -63,8 +65,11 @@
     return true;
   };
   /* Fluss-Einheiten eines Rahmens: zusammenhängende Folge direkter Element-Kinder. Bei Seiten («haupt») ohne Kopf, feste Teile und Schluss
-     (Rollen wie im Umbruch 35g). anker = Element, vor dem neue Einheiten stehen (0 = am Ende). sep = Leerraum zwischen zwei Einheiten. */
-  R.einheiten = function (a, q, haupt) {
+     (Rollen wie im Umbruch 35g). anker = Element, vor dem neue Einheiten stehen (0 = am Ende). sep = Leerraum zwischen zwei Einheiten.
+     Nr. 66: Kommentare vor einem Block gehören zu ihm und wandern mit (anf = Beginn samt Kommentaren). fest = Kennungen, die nicht fliessen
+     (in der Ansicht absolut/fixed gesetzt, wie in Word Objekte mit fester Position): sie bleiben in ihrem Rahmen, units ohne sie.
+     Text ohne eigenes Element: Fehler 'text' mit den Stellen (R.textBloecke umhüllt sie, dann fliesst er). */
+  R.einheiten = function (a, q, haupt, fest) {
     var n = knoten(a, q); if (!n) return fehl('wahl');
     var els = [], text = false, kom = [];
     (n.childNodes || []).forEach(function (k, i) {
@@ -78,23 +83,66 @@
     els.forEach(function (e, i) { if (/^(script|style|template|link|meta)$/.test(e.tagName)) rollen[i] = 'fest'; });
     var i0 = rollen.indexOf('fluss'), i1 = i0;
     if (i0 >= 0) while (i1 + 1 < els.length && rollen[i1 + 1] === 'fluss') i1++;
-    var units = i0 >= 0 ? els.slice(i0, i1 + 1).map(function (e) { return e.lwQ; }) : [], anker = 0;
+    var lauf = i0 >= 0 ? els.slice(i0, i1 + 1).map(function (e) { return e.lwQ; }) : [], anker = 0;
     if (i0 >= 0) anker = i1 + 1 < els.length ? els[i1 + 1].lwQ : 0;
     else { var lk = -1; rollen.forEach(function (r, i) { if (r === 'kopf') lk = i; }); for (var j = lk + 1; j < els.length; j++) if (rollen[j] === 'schluss' || rollen[j] === 'fest') { anker = els[j].lwQ; break; } }
-    if (i0 >= 0 && kom.some(function (k) { return k > i0 && k <= i1; })) return fehl('kommentar', { q: q });
+    /* Beginn jedes Blocks samt den Kommentaren direkt davor (nur Leerraum dazwischen) */
+    var anf = {};
+    lauf.forEach(function (uq) {
+      var e = knoten(a, uq), s0 = ort(e).startOffset, kinder = n.childNodes, ix = kinder.indexOf(e);
+      for (var b = ix - 1; b >= 0; b--) {
+        var k = kinder[b];
+        if (k.nodeName === '#comment') { s0 = ort(k).startOffset; continue; }
+        if (k.nodeName === '#text' && !/[^\t\n\f\r ]/.test(k.value)) continue;
+        break;
+      }
+      anf[uq] = s0;
+    });
+    var festIn = lauf.filter(function (x) { return fest && fest.indexOf(x) >= 0; }), units = lauf.filter(function (x) { return festIn.indexOf(x) < 0; });
     var sep = '\n';
-    if (units.length > 1) sep = a.src.slice(ende(a, units[0]), ort(knoten(a, units[1])).startOffset);
+    if (lauf.length > 1) sep = a.src.slice(ende(a, lauf[0]), anf[lauf[1]]);
     if (/[^\t\n\f\r ]/.test(sep)) return fehl('kommentar', { q: q });
-    return { q: q, units: units, anker: anker, sep: sep || '' };
+    var r = { q: q, units: units, anker: anker, sep: sep || '', anf: units.map(function (x) { return anf[x]; }) };
+    if (festIn.length) { r.fest = festIn; r.lauf = lauf; r.laufAnf = anf[lauf[0]]; r.laufEnde = ende(a, lauf[lauf.length - 1]); r.festAnf = festIn.map(function (x) { return anf[x]; }); }
+    if (n.tagName === 'ol') r.ol = true;
+    return r;
+  };
+  /* Nr. 66: Text ohne eigenes Element im Rahmen q: jede zusammenhängende Folge aus Text und Inline-Elementen (wie die anonymen Blöcke, die
+     der Browser dafür ohnehin bildet) kommt in ein <div>; so sieht die Seite gleich aus und der Fluss verteilt ganze Blöcke. Neue Quelle. */
+  var BLOCK = /^(address|article|aside|blockquote|details|dialog|div|dl|fieldset|figcaption|figure|footer|form|h[1-6]|header|hgroup|hr|li|main|menu|nav|ol|p|pre|section|summary|table|ul|script|style|template|link|meta|noscript|canvas|video|audio|iframe)$/;
+  R.textBloecke = function (a, q) {
+    var n = knoten(a, q); if (!n) return fehl('wahl');
+    var laeufe = [], lauf = null;
+    (n.childNodes || []).forEach(function (k) {
+      var inline = k.nodeName === '#text' || k.nodeName === '#comment' || (k.tagName && !BLOCK.test(k.tagName));
+      if (!inline || !ort(k)) { lauf = null; return; }
+      if (!lauf) laeufe.push(lauf = []);
+      lauf.push(k);
+    });
+    var stellen = [];
+    laeufe.forEach(function (l) {
+      if (!l.some(function (k) { return k.nodeName === '#text' && /[^\t\n\f\r ]/.test(k.value); })) return;
+      while (l.length && (l[0].nodeName === '#comment' || (l[0].nodeName === '#text' && !/[^\t\n\f\r ]/.test(l[0].value)))) l.shift();
+      while (l.length && (l[l.length - 1].nodeName === '#comment' || (l[l.length - 1].nodeName === '#text' && !/[^\t\n\f\r ]/.test(l[l.length - 1].value)))) l.pop();
+      var s0 = ort(l[0]).startOffset, e0 = ort(l[l.length - 1]).endOffset, t = a.src.slice(s0, e0);
+      var v = /^[\t\n\f\r ]*/.exec(t)[0].length, h = /[\t\n\f\r ]*$/.exec(t)[0].length;   // Leerraum aussen bleibt aussen
+      stellen.push({ s: s0 + v, e: e0 - h });
+    });
+    if (!stellen.length) return a.src;
+    var src = a.src;
+    stellen.sort(function (x, y) { return y.s - x.s; }).forEach(function (x) { src = src.slice(0, x.s) + '<div>' + src.slice(x.s, x.e) + '</div>' + src.slice(x.e); });
+    var b = Q().analysiere(src);
+    if (b.el.length !== a.el.length + stellen.length) return fehl('aufbau');
+    return src;
   };
   /* Plan für alle Ketten (oder nur die genannten): [{ name, haupt, rahmen: [{ q, units, anker, sep }] }] | { fehler } */
-  R.plan = function (a, nur) {
+  R.plan = function (a, nur, fest) {
     var k = R.ketten(a), aus = [];
     for (var nm in k) {
       if (nur && nur.indexOf(nm) < 0) continue;
       if (k[nm].length < 2) continue;
       var rs = [];
-      for (var i = 0; i < k[nm].length; i++) { var e = R.einheiten(a, k[nm][i], nm === 'haupt'); if (istFehler(e)) return e; rs.push(e); }
+      for (var i = 0; i < k[nm].length; i++) { var e = R.einheiten(a, k[nm][i], nm === 'haupt', fest); if (istFehler(e)) return e; rs.push(e); }
       aus.push({ name: nm, haupt: nm === 'haupt', rahmen: rs });
     }
     return aus;
@@ -104,18 +152,24 @@
   R.verteile = function (a, plan, anzahlen) {
     var ersatz = [];
     for (var c = 0; c < plan.length; c++) {
-      var ket = plan[c], soll = anzahlen[c], alle = [], sep = '\n';
+      var ket = plan[c], soll = anzahlen[c], alle = [], sep = '\n', anfVon = {};
       if (!soll || soll.length !== ket.rahmen.length) return fehl('anzahl');
-      ket.rahmen.forEach(function (r) { alle = alle.concat(r.units); if (r.units.length > 1 && sep === '\n') sep = r.sep; });
+      ket.rahmen.forEach(function (r) {
+        r.units.forEach(function (uq, j) { anfVon[uq] = r.anf ? r.anf[j] : ort(knoten(a, uq)).startOffset; });
+        alle = alle.concat(r.units); if (r.units.length > 1 && sep === '\n') sep = r.sep;
+      });
       var summe = 0; soll.forEach(function (x) { summe += x; });
       if (summe !== alle.length || soll.some(function (x) { return !(x >= 0) || x !== Math.floor(x); })) return fehl('anzahl');
-      var text = alle.map(function (q) { return Q().ausschnitt(a, q); }), pos = 0;
+      var text = alle.map(function (q) { return a.src.slice(anfVon[q], ende(a, q)); }), pos = 0;
       for (var i = 0; i < ket.rahmen.length; i++) {
         var r = ket.rahmen[i], neu = text.slice(pos, pos + soll[i]), alt = alle.slice(pos, pos + soll[i]);
         pos += soll[i];
         if (alt.join(',') === r.units.join(',')) continue;
-        if (r.units.length) {
-          ersatz.push({ s: ort(knoten(a, r.units[0])).startOffset, e: ende(a, r.units[r.units.length - 1]), neu: neu.join(sep) });
+        if (r.fest) {   // Nr. 66: feste (absolute) Blöcke bleiben im Rahmen, vor den fliessenden (ihre Lage hängt nicht an der Reihenfolge)
+          var ft = r.fest.map(function (x, j) { return a.src.slice(r.festAnf[j], ende(a, x)); });
+          ersatz.push({ s: r.laufAnf, e: r.laufEnde, neu: ft.concat(neu).join(r.lauf.length > 1 ? r.sep : sep) });
+        } else if (r.units.length) {
+          ersatz.push({ s: anfVon[r.units[0]], e: ende(a, r.units[r.units.length - 1]), neu: neu.join(sep) });
         } else if (neu.length) {
           var n = knoten(a, r.q), L = ort(n);
           if (r.anker) { var at = ort(knoten(a, r.anker)).startOffset; ersatz.push({ s: at, e: at, neu: neu.join(sep) + sep }); }
@@ -127,17 +181,37 @@
         }
       }
     }
-    if (!ersatz.length) return a.src;
-    ersatz.sort(function (x, y) { return y.s - x.s || y.e - x.e; });
-    var src = a.src;
-    for (var k = 0; k < ersatz.length; k++) {
-      if (k && ersatz[k].e > ersatz[k - 1].s) return fehl('ort');
-      src = src.slice(0, ersatz[k].s) + ersatz[k].neu + src.slice(ersatz[k].e);
+    var src = a.src, b = a;
+    if (ersatz.length) {
+      ersatz.sort(function (x, y) { return y.s - x.s || y.e - x.e; });
+      for (var k = 0; k < ersatz.length; k++) {
+        if (k && ersatz[k].e > ersatz[k - 1].s) return fehl('ort');
+        src = src.slice(0, ersatz[k].s) + ersatz[k].neu + src.slice(ersatz[k].e);
+      }
+      b = Q().analysiere(src);
+      if (b.el.length !== a.el.length) return fehl('aufbau');
     }
-    var b = Q().analysiere(src);
-    if (b.el.length !== a.el.length) return fehl('aufbau');
-    return src;
+    return olWeiter(b, plan, anzahlen);
   };
+  /* Nr. 66: nummerierte Liste über mehrere Rahmen zählt weiter wie in Word: start am Folgerahmen = start des ersten + Punkte davor */
+  function olWeiter(b, plan, anzahlen) {
+    var src = b.src, setzen = [];
+    plan.forEach(function (ket, c) {
+      if (!ket.rahmen.some(function (r) { return r.ol; })) return;
+      var qs = R.ketten(b)[ket.name] || [], n0 = qs[0] && knoten(b, qs[0]);
+      if (!n0 || n0.tagName !== 'ol' || qs.length !== ket.rahmen.length) return;
+      var st = parseInt(attr(n0, 'start'), 10); if (!(st === st)) st = 1;
+      var bisher = 0;
+      for (var i = 1; i < qs.length; i++) {
+        bisher += anzahlen[c][i - 1];
+        var n = knoten(b, qs[i]); if (!n || n.tagName !== 'ol') continue;
+        var soll = st + bisher, ist = attr(n, 'start');
+        if (ist === null ? soll !== 1 : String(soll) !== String(ist).trim()) setzen.push({ q: qs[i], wert: soll === 1 && ist === null ? null : String(soll) });
+      }
+    });
+    setzen.sort(function (x, y) { return y.q - x.q; }).forEach(function (x) { src = Q().setzeAttribut(mitSrc(b, src), x.q, 'start', x.wert); });
+    return src;
+  }
   /* Verknüpfen: qs[0] ist der Rahmen, an dessen Kette (an ihr Ende) die übrigen kommen. Neue Kette: k1, k2, … */
   R.verknuepfe = function (a, qs) {
     if (!qs || qs.length < 2) return fehl('zwei');
@@ -532,10 +606,10 @@
     function messeKette(k) {
       var fr = k.rahmen.map(function (r) { return knotenVon(r.q); });
       if (fr.some(function (x) { return !x; })) return { fehler: 'kopie' };
-      var units = [], orte = [];
-      k.rahmen.forEach(function (r) { r.units.forEach(function (q) { var u = knotenVon(q); units.push(u); }); });
+      var units = [], orte = [], fest = [];
+      k.rahmen.forEach(function (r) { r.units.forEach(function (q) { var u = knotenVon(q); if (!u) { units.push(u); return; } var ps = W.getComputedStyle(u).position; if (ps === 'absolute' || ps === 'fixed') fest.push(q); else units.push(u); }); });
       if (units.some(function (x) { return !x; })) return { fehler: 'kopie' };
-      if (units.some(function (u) { var ps = W.getComputedStyle(u).position; return ps === 'absolute' || ps === 'fixed'; })) return { fehler: 'absolut' };   // nacht-par-b: Seiten mit fester Lage (left/top): dort fliesst nichts, nichts verschieben
+      /* Nr. 66: Blöcke mit fester Lage (absolute/fixed) fliessen nicht, sie bleiben wie Objekte mit fester Position in Word im Rahmen; gemessen werden die übrigen */
       units.forEach(function (u) { orte.push({ p: u.parentNode, n: u.nextSibling }); });
       var anker = k.rahmen.map(function (r) { return r.anker ? knotenVon(r.anker) : null; });
       units.forEach(function (u) { u.parentNode.removeChild(u); });
@@ -566,7 +640,7 @@
       }
       units.forEach(function (u) { if (u.parentNode) u.parentNode.removeChild(u); });
       for (var j = units.length - 1; j >= 0; j--) orte[j].p.insertBefore(units[j], orte[j].n && orte[j].n.parentNode === orte[j].p ? orte[j].n : null);
-      return { anzahl: anzahl, uebersatz: ueber };
+      return fest.length ? { anzahl: anzahl, uebersatz: ueber, fest: fest } : { anzahl: anzahl, uebersatz: ueber };
     }
     hk['anpb-flussmiss'] = function (m) {
       var aus = [];
@@ -645,7 +719,8 @@
         x = x || {};
         if (typeof x.fehler === 'string') return { fehler: h.kurz(x.fehler, 20) };
         if (!Array.isArray(x.anzahl) || x.anzahl.length > 5000 || !x.anzahl.every(function (y) { return h.ganz(y, 0, 1e6); }) || !h.ganz(x.uebersatz, 0, 1e6)) { gut = false; return null; }
-        return { anzahl: x.anzahl.slice(), uebersatz: x.uebersatz };
+        if (x.fest !== undefined && (!Array.isArray(x.fest) || x.fest.length > 5000 || !x.fest.every(function (y) { return h.ganz(y, 1, n); }))) { gut = false; return null; }
+        return x.fest && x.fest.length ? { anzahl: x.anzahl.slice(), uebersatz: x.uebersatz, fest: x.fest.slice() } : { anzahl: x.anzahl.slice(), uebersatz: x.uebersatz };
       });
       return gut ? { nr: m.nr, ketten: k } : null;
     };
@@ -665,11 +740,10 @@
   function toast(t, art) { ui.toast(t, art || 'hinweis'); }
   var TEXT = { zwei: 'Zuerst den Rahmen wählen, in dem der Text beginnt, dann «Verknüpfung erstellen» und den Folgerahmen anklicken (oder beide mit Shift-Klick wählen).',
     schon: 'Dieses Element gehört schon zu einer Kette. Zuerst «Verknüpfung aufheben».', verschachtelt: 'Ein Rahmen liegt im anderen. Verketten geht nur zwischen getrennten Elementen.',
-    art: 'Dieses Element kann kein Textrahmen sein (z. B. Bild, Tabelle, Liste). Nimm einen Kasten (div, section, article …).', wahl: 'Zuerst ein Element in der Seite anklicken.',
+    art: 'Dieses Element kann wie in Word kein Textrahmen sein (Bild, Video, Formularfeld, Tabelle). Verknüpfe den Kasten, in dem es steht (div, section, article …); es fliesst dann mit.', wahl: 'Zuerst ein Element in der Seite anklicken.',
     'keine-kette': 'Dieses Element ist mit keinem anderen verknüpft.', seiten: 'Die Datei hat keine zwei Seiten (section/div mit Klasse «page»).', aus: 'Der Textfluss über die Seiten ist schon aus.',
     text: 'Im Rahmen steht Text ohne eigenes Element (Absatz). Der Fluss verteilt nur ganze Blöcke.', kommentar: 'Zwischen den Blöcken des Rahmens steht ein HTML-Kommentar; so lässt sich nicht verteilen.',
     anzahl: 'Die Messung passt nicht zur Datei.', ort: 'Die Stellen in der Datei passen nicht.', aufbau: 'Die Verteilung würde den Aufbau der Datei ändern; nichts geändert.', kopie: 'Ein Rahmen der Kette steht in der Ansicht mehrfach (Skript der Datei).', mess: 'Die Ansicht konnte nicht messen.',
-    absolut: 'Die Blöcke dieser Seiten haben eine feste Lage (absolut, left/top). Dort fliesst kein Text; die Verbindung wird geschrieben, die Aufteilung bleibt wie sie ist.',
     bild: 'Zuerst ein Bild anklicken.', prozent: 'Die Werte passen nicht (0 bis unter 100 %).' };
   function meldung(f) { return TEXT[f.fehler] || O().fehlerText(f); }
   function schreibe(titel, neu, opt) {
@@ -711,6 +785,13 @@
   PB.fliesse = function (titel, src, opt) {
     opt = opt || {};
     var a = Q().analysiere(src), plan = R.plan(a, opt.nur);
+    /* Nr. 66: Text ohne Absatz im Rahmen: zuerst in Blöcke fassen (eigener Schritt, damit die Ansicht die neuen Kennungen hat); der Fluss
+       folgt danach von selbst (nachher, am selben Schritt) */
+    for (var rund = 0; R.istFehler(plan) && plan.fehler === 'text' && rund < 50; rund++) {
+      var tb = R.textBloecke(a, plan.q); if (R.istFehler(tb) || tb === a.src) break;
+      src = tb; a = Q().analysiere(src); plan = R.plan(a, opt.nur);
+    }
+    if (rund) return Promise.resolve(schreibe(titel, src, opt));
     if (R.istFehler(plan)) return Promise.resolve(schreibe(titel, opt.ohneFluss ? src : plan, opt));
     if (bauartA()) plan = plan.filter(function (k) { return !k.haupt; });   // Lernpfad: die Seiten verteilt der Umbruch (35g)
     if (!plan.length) return Promise.resolve(src === O().quelle() ? true : schreibe(titel, src, opt));
@@ -720,6 +801,8 @@
       if (!m) { toast('Die Ansicht hat nicht gemessen; die Aufteilung bleibt.'); return src === O().quelle() ? false : schreibe(titel, src, opt); }
       var f = m.ketten.filter(function (k) { return k && k.fehler; })[0];
       if (f) { if (!opt.still) toast(TEXT[f.fehler] || 'Messen ging nicht.'); return src === O().quelle() ? false : schreibe(titel, src, opt); }
+      var fest = []; m.ketten.forEach(function (k) { if (k && k.fest) fest = fest.concat(k.fest); });
+      if (fest.length) { plan = R.plan(a, plan.map(function (k) { return k.name; }), fest); if (R.istFehler(plan)) return schreibe(titel, plan, opt); }   // Nr. 66: feste Blöcke bleiben
       var neu = R.verteile(a, plan, m.ketten.map(function (k) { return k.anzahl; }));
       PB.letzteMessung = { plan: plan.map(function (k) { return { name: k.name, vorher: R.anzahlen(k) }; }), mass: m.ketten };
       var ueber = 0; m.ketten.forEach(function (k) { ueber += k.uebersatz || 0; });
