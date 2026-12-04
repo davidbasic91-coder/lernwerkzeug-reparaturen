@@ -1,7 +1,8 @@
 /* test-ho-cknoepfe.js (mac-cknoepfe): Bandknöpfe, die in der Endmessung «C» waren. Reine Logik mit parse5, ohne Browser.
    A Formatierung löschen (R.formatWeg): <span> ohne Attribut bleibt (keine Änderung statt Fehler «aufbau»); ist der <span style> das Ziel selbst,
      verliert er nur das style; ein <span style> in der Auswahl fällt weg wie bisher. Rückgängig (Q.patch/Q.wendePatch wie 35d) = Original (sha256).
-   B Fehlercode «kopf» (kein head/body) statt «aufbau» (R.stilBlock), damit «aufbau» nicht mehr den head/body-Satz zeigt.
+   B Fehlercode bleibt «aufbau» (test-ho-band C13); der head/body-Satz steht jetzt in TEXTE.kopf und wird nur gezeigt, wenn die Datei
+     wirklich kein head/body hat (meldung/hatKopf in 35o), sonst die allgemeine Aufbau-Meldung.
    C Einpassen (R.einpassZoom): Seitenbreite in die Bühne, 30–200 %.
    D Brücke (35c): «bereit» trägt die Breite des Inhalts (nur ganze Zahl 1–100000).
    Aufruf: node material-bau/werkzeug/test-ho-cknoepfe.js  (Exit 1 bei Fehler) */
@@ -48,14 +49,14 @@ function m(a, q, i0, o0, i1, o1) { var tk = Q.textknoten(a, q); return { q: q, i
   gleich('A5 b weg', s5, '<!DOCTYPE html><html><head></head><body><p>Ein fettes Wort</p></body></html>');
 })();
 
-/* B kein head/body: eigener Code «kopf» */
+/* B kein head/body: Code bleibt «aufbau», Satz nur bei fehlendem head/body */
 (function () {
   var a = Q.analysiere('<p>nur ein Absatz</p>');
   var hatHead = a.el.some(function (e) { return e.tagName === 'head' || e.tagName === 'body'; });
-  if (!hatHead) gleich('B1 stilBlock ohne head/body: fehler kopf', R.stilBlock(a, 'raender'), { fehler: 'kopf' });
+  if (!hatHead) gleich('B1 stilBlock ohne head/body: fehler aufbau (wie test-ho-band C13)', R.stilBlock(a, 'raender'), { fehler: 'aufbau' });
   else pruefe('B1 (Parser legt head/body als Quellelement an; Fall nicht prüfbar)', true);
   var src = fs.readFileSync(path.join(P, 'src', 'js', '35o-ho-band.js'), 'utf8');
-  pruefe('B2 «aufbau» zeigt nicht mehr den head/body-Satz', !/TEXTE\.aufbau = 'Die Datei hat keinen head- und keinen body-Teil\.'/.test(src) && /TEXTE\.kopf = 'Die Datei hat keinen head- und keinen body-Teil\.'/.test(src));
+  pruefe('B2 «aufbau» zeigt nicht mehr den head/body-Satz', !/TEXTE\.aufbau = 'Die Datei hat keinen head- und keinen body-Teil\.'/.test(src) && /TEXTE\.kopf = 'Die Datei hat keinen head- und keinen body-Teil\.'/.test(src) && /hatKopf\(\) \? O\(\)\.fehlerText\(f\) : TEXTE\.kopf/.test(src));
 })();
 
 /* C Einpassen */

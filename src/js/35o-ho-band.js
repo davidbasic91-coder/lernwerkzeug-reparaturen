@@ -712,7 +712,7 @@
     var html = '<style data-lw-stil="' + art + '">' + R.STIL[art] + '</style>';
     for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
     for (var j = 0; j < a.el.length; j++) if (a.el[j].tagName === 'body') return Q().fuegeEin(a, j + 1, html, 'anfang');
-    return fehl('kopf');   // mac-cknoepfe: kein head/body (eigene Meldung)
+    return fehl('aufbau');
   };
   /* Marker setzen und den nötigen Stilblock in einem Schritt (z. B. «Nicht drucken» + Druckregel) */
   R.attrsMitStil = function (a, qs, name, wert, art) {
@@ -1137,7 +1137,7 @@
     var c = Q().analysiere(src);
     for (var i = 0; i < c.el.length; i++) if (c.el[i].tagName === 'head') return Q().fuegeEin(c, i + 1, blk, 'ende');
     for (var j = 0; j < c.el.length; j++) if (c.el[j].tagName === 'body') return Q().fuegeEin(c, j + 1, blk, 'anfang');
-    return fehl('kopf');   // mac-cknoepfe: kein head/body (eigene Meldung)
+    return fehl('aufbau');
   };
 
   /* Fassungen für die Ausgabe (PDF, Vorführung): eine Kopie der Quelle mit eingesetzter Regel; nie als Schritt, nur für die Ausgabe */
@@ -1171,7 +1171,7 @@
     if (wert === null) return a.src;
     var html = '<meta name="' + esc(name) + '" content="' + esc(wert) + '">';
     for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
-    return fehl('kopf');   // mac-cknoepfe: kein head/body (eigene Meldung)
+    return fehl('aufbau');
   };
   R.metaLies = function (a, name) { var v = null; a.el.forEach(function (n) { if (v === null && n.tagName === 'meta' && attr(n, 'name') === name) v = attr(n, 'content'); }); return v; };
   /* Neues leeres Original: A4, eine Seite */
@@ -1190,7 +1190,7 @@
     var html = '<style data-lw-stil="' + escA(art) + '">' + css + '</style>';
     for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
     for (var j = 0; j < a.el.length; j++) if (a.el[j].tagName === 'body') return Q().fuegeEin(a, j + 1, html, 'anfang');
-    return fehl('kopf');   // mac-cknoepfe: kein head/body (eigene Meldung)
+    return fehl('aufbau');
   };
   R.stilBlockLies = function (a, art) { for (var i = 0; i < a.el.length; i++) { var n = a.el[i]; if (n.tagName === 'style' && attr(n, 'data-lw-stil') === art) { var L = ort(n); return a.src.slice(L.startTag.endOffset, L.endTag.startOffset); } } return null; };
   /* Seite quer: Kennzeichen an der Seite, Masse getauscht; Druck über eine benannte Seite (@page lw-quer) */
@@ -1223,7 +1223,7 @@
     var neu = escT(String(text).replace(/\s+/g, ' ').trim());
     if (t) { var L = ort(knoten(a, t)); return a.src.slice(0, L.startTag.endOffset) + neu + a.src.slice(L.endTag.startOffset); }
     for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, '<title>' + neu + '</title>', 'anfang');
-    return fehl('kopf');   // mac-cknoepfe: kein head/body (eigene Meldung)
+    return fehl('aufbau');
   };
   R.titelLies = function (a) { for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'title') return textliste(a.el[i], []).map(function (t) { return t.value; }).join(''); return ''; };
   /* Fussnoten: Verweis <sup data-lw-fnref="id"><a href="#lw-fn-id">N</a></sup>, Text am Ende der Seite in <aside data-lw-fussnoten>.
@@ -1269,7 +1269,7 @@
       src = vorher ? Q().fuegeEin(b, vorher, note, 'nach') : Q().fuegeEin(b, aside, note, 'anfang');
     } else {
       var ziel = p; if (!ziel) b.el.forEach(function (n, i) { if (n.tagName === 'body') ziel = i + 1; });
-      if (!ziel) return fehl('kopf');   // mac-cknoepfe
+      if (!ziel) return fehl('aufbau');
       src = Q().fuegeEin(b, ziel, '<aside data-lw-fussnoten="">' + note + '</aside>', 'ende');
     }
     if (istFehler(src)) return src;
@@ -1734,7 +1734,8 @@
     schon: 'Gibt es schon.', art: 'Das geht bei diesem Element nicht.', bereich: 'Die Markierung lässt sich hier nicht umhüllen.', wahl: 'Zuerst ein Element in der Seite anklicken.',
     tabelle: 'Zuerst in eine Tabellenzelle klicken.', absatz: 'Ein neuer Absatz geht hier nicht: Der Text steht nicht in einem Absatz (p, h1–h6, li, dt, dd).',   // absatz: nacht-par-f
     seite: 'Die Datei hat keine Seiten (section/div mit Klasse «page»).', leer: 'Nichts gefunden.' };
-  function meldung(f) { return (f.fehler === 'erz' && f.satz) || TEXTE[f.fehler] || O().fehlerText(f); }   // nacht-artb: erz = eigener Satz (Text vom Skript)
+  function hatKopf() { var a = O() && O().analyse(); return !!a && a.el.some(function (n) { return n.tagName === 'head'; }) && a.el.some(function (n) { return n.tagName === 'body'; }); }   // mac-cknoepfe
+  function meldung(f) { if (f.fehler === 'aufbau' && !TEXTE.aufbau) return hatKopf() ? O().fehlerText(f) : TEXTE.kopf; return (f.fehler === 'erz' && f.satz) || TEXTE[f.fehler] || O().fehlerText(f); }   // aufbau: mac-cknoepfe   // nacht-artb: erz = eigener Satz (Text vom Skript)
   function toast(t, art) { ui.toast(t, art || 'hinweis'); }
   /* Schreibt eine neue Quelle als einen Schritt; Fehler als Hinweis */
   function schreibe(titel, neu, opt) {
@@ -2724,10 +2725,9 @@
   TEXTE.eins = 'Die Liste beginnt schon bei 1.';
   TEXTE.name = 'Bitte einen Namen ohne " < > & angeben.';
   TEXTE.fn = 'Diese Fussnote gibt es nicht mehr.';
-  /* mac-cknoepfe: «aufbau» ist der allgemeine Fehler (Element würde wegfallen oder wandern, Text wie 35d); fehlt head/body, heisst der Fehler «kopf». Vorher
-     stand hier für «aufbau» der head/body-Satz, darum meldete «Formatierung löschen» fälschlich «keinen head- und keinen body-Teil». */
+  /* mac-cknoepfe: Hier setzte «if (!TEXTE.aufbau)» den head/body-Satz als Text für «aufbau». Damit zeigte jeder Fehler «aufbau» diesen Satz,
+     auch wenn die Datei head und body hat (z. B. «Formatierung löschen» in modell.html, Endmessung). Jetzt entscheidet meldung() nach der Datei. */
   TEXTE.kopf = 'Die Datei hat keinen head- und keinen body-Teil.';
-  if (!TEXTE.aufbau) TEXTE.aufbau = 'Diese Änderung würde den Aufbau der Datei verändern. Nimm dafür das Code-Feld.';
   /* Änderung im head (Stilblock, title, Regel) oder nur an Attributen: alles im body rückt um gleich viele Elemente (auch 0, aber an andere Stellen); die Wahl wandert mit */
   function wahlVerschoben(a, neu) {
     var w = O().wahl(); if (!w || !w.q || typeof neu !== 'string') return undefined;
