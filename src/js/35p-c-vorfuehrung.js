@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var LW = window.LW;
-  var B = LW && LW.hoBand; if (!B || !B.def || !B.rein) return;
+  var B = LW && LW.hoBand; if (!B || !B.rein) return;   // Teil 1 braucht nur die reine Schicht (Test ohne Browser)
   var R = B.rein, T = B.vorfuehrung = {};
   function Q() { return LW.hoQuelle; }
   function kinder(n) { return (n.content && n.content.childNodes) || n.childNodes || []; }
