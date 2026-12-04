@@ -1,0 +1,100 @@
+== f7881c1 src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle1.js rc=0 FEHLER=0 | GRÜN: 76 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle1.js rc=1 FEHLER=7 | ROT: 7 Fehler, 69 bestanden
+        FEHLER: F1 gelb -> #FFE066 (ist: background-color:#FFF59D)
+        FEHLER: F1 gruen -> #A9E5A0 (ist: background-color:#FFF59D)
+        FEHLER: F1 blau -> #A6D3F7 (ist: background-color:#FFF59D)
+        FEHLER: F1 rosa -> #F8B3D1 (ist: background-color:#FFF59D)
+        FEHLER: F1 orange -> #FFC078 (ist: background-color:#FFF59D)
+        FEHLER: F1 fünf verschiedene Ergebnisse
+        FEHLER: F1 Hauptklick ohne Farbe = zuletzt gewählte (blau)
+   WIEDER test-ho-abc-welle1.js rc=0 FEHLER=0
+== e769a20 src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle1.js rc=0 FEHLER=0 | GRÜN: 76 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle1.js rc=1 FEHLER=3 | ROT: 3 Fehler, 73 bestanden
+        FEHLER: F10 Links drehen -> rotate:270deg (= -90°) (ist: <p id="a" style="rotate:90deg">)
+        FEHLER: F10 rechts dann links = Original Byte für Byte
+        FEHLER: F10 ausrichten.drehen90 mit Objekt {richtung:links} -90°
+   WIEDER test-ho-abc-welle1.js rc=0 FEHLER=0
+== 76e0d1c src: src/js/35d-ho-ansicht.js
+src/js/35g-ho-umbruch.js
+   MIT  test-ho-abc-umbruch.js rc=0 FEHLER=0 | abc-umbruch: 61 ok, 0 Fehler
+error: patch failed: src/js/35g-ho-umbruch.js:308
+error: src/js/35g-ho-umbruch.js: patch does not apply
+   apply -R scheiterte
+== 8df65b7 src: src/js/00-kern.js
+src/js/13-objekte.js
+   MIT  test-abc-sperre.js rc=0 FEHLER=0 | OK 91 bestanden, 0 Fehler
+   MIT  test-objekte.js rc=0 FEHLER=0 | Alles in Ordnung (137 Prüfungen)
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-abc-sperre.js rc=1 FEHLER=7 | FEHLER 85 bestanden, 6 Fehler
+        FEHLER: Teil 2: gesperrtes Objekt bleibt unverändert, kein Dialog, Grund gemeldet
+        FEHLER: Teil 2: Wortlaut des Toasts = Wortlaut des Knopfs (sperrGrund)
+        FEHLER: Rechtsklick-Weg O.reihenfolge(vorn) verweigert, Reihenfolge gleich, Grund gemeldet
+        FEHLER: Rechtsklick-Weg O.reihenfolge(vor) verweigert, Reihenfolge gleich, Grund gemeldet
+        FEHLER: Rechtsklick-Weg O.reihenfolge(zurueck) verweigert, Reihenfolge gleich, Grund gemeldet
+        FEHLER: Rechtsklick-Weg O.reihenfolge(hinten) verweigert, Reihenfolge gleich, Grund gemeldet
+        FEHLER 85 bestanden, 6 Fehler
+   OHNE test-objekte.js rc=1 FEHLER=2 | FEHLER: 1 von 137
+        FEHLER: Gesperrt: Reihenfolge verweigert, Duplizieren bleibt erlaubt
+        FEHLER: 1 von 137
+   WIEDER test-abc-sperre.js rc=0 FEHLER=0
+   WIEDER test-objekte.js rc=0 FEHLER=0
+== ed1a756 src: src/js/16-rahmen.js
+src/js/35d-ho-ansicht.js
+   MIT  test-m01-app-schliessen.js rc=0 FEHLER=0 | OK 9 bestanden, 0 Fehler
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-m01-app-schliessen.js rc=1 FEHLER=3 | FEHLER 7 bestanden, 2 Fehler
+        FEHLER: D1 App schliesst: HTML-Original speichert still
+        FEHLER: D2 still: ohne Frage ersetzen und merken; ohne still: Frage bleibt
+        FEHLER 7 bestanden, 2 Fehler
+   WIEDER test-m01-app-schliessen.js rc=0 FEHLER=0
+== d5b791d src: src/js/35p-e-felder-lp.js
+   MIT  test-ho-abc-welle4.js rc=0 FEHLER=0 | GRÜN: 19 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle4.js rc=1 FEHLER=6 | ROT: 6 Fehler, 13 bestanden
+        FEHLER: F1 symbolSetzen auf der Hintergrund-SVG: abgelehnt statt Quelle (ist: Quelle, Diff ab 187: "4 24\" preserveAspectRatio=\"none\">< data-lw-symbol=\"person\" fill=\"none\" stroke=\"currentColor\
+        FEHLER: F1 Knopf gesperrt mit konkretem Grund «kein Symbol» (ist: true)
+        FEHLER: F1 Befehl lehnt ab, Quelle byte-gleich, kein Schritt (Antwort true, Toasts [])
+        FEHLER: F1 Pfeil in der Hintergrund-SVG gewählt: ebenfalls gesperrt (ist: "Zuerst ein Symbol (SVG) in der Seite anklicken.")
+        FEHLER: F1+ Ergebnis wohlgeformt (Kinder: circle; Quelle: <body><p>Vor <svg data-lw-symbol="person" viewBox="0 0 24 24" class="x">< fill="none" stroke="currentColor" stroke-linecap="round" stroke-line
+        FEHLER: F1 attrsSetzen: ersetzen + neu am selben Element ohne Versatz (ist: <div><svg viewBox="0 0 24 24" preserveAspectRatio="none">< data-x="1" fill="none"g></g></svg></div>)
+   WIEDER test-ho-abc-welle4.js rc=0 FEHLER=0
+== d74876b src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle4.js rc=0 FEHLER=0 | GRÜN: 19 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle4.js rc=1 FEHLER=3 | ROT: 3 Fehler, 16 bestanden
+        FEHLER: F2 .page auf .page: Quelle byte-gleich, kein Schritt (Antwort true, class jetzt null)
+        FEHLER: F2 Meldung «… gilt schon» (Toasts: [])
+        FEHLER: F2 alle Klassen-Kacheln (2 mit Element in der Datei) schalten nicht um (umgeschaltet: page, el)
+   WIEDER test-ho-abc-welle4.js rc=0 FEHLER=0
+== 073f7e6 src: src/js/35p-e-felder-lp.js
+   MIT  test-ho-p-e.js rc=0 FEHLER=0 | test-ho-p-e: 60 bestanden, 0 Fehler
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-p-e.js rc=1 FEHLER=3 | Node.js v26.13.0
+        FEHLER: Nr. 70 sortieren über Hüllen: Ergebnis ({"fehler":"eltern","text":"Die Seiten stehen nicht nebeneinander im selben Element; so lassen sie sich nicht umstellen."})
+        FEHLER: Nr. 70 neue Reihenfolge
+        FEHLER: Nr. 70 Hüllen bleiben, Seiten wandern
+   WIEDER test-ho-p-e.js rc=0 FEHLER=0
+== f84ea60 src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle3.js rc=0 FEHLER=0 | GRÜN: 62 bestanden
+   MIT  test-ho-ablehnungen.js rc=0 FEHLER=0 | GRÜN: 123 bestanden
+error: patch failed: src/js/35o-ho-band.js:2306
+error: src/js/35o-ho-band.js: patch does not apply
+   apply -R scheiterte
+== 645504f src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle3.js rc=0 FEHLER=0 | GRÜN: 62 bestanden
+   MIT  test-ho-skriptfett.js rc=0 FEHLER=0 | GRÜN: 55 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle3.js rc=1 FEHLER=5 | ROT: 5 Fehler, 57 bestanden
+        FEHLER: N3 hoch am Skript-Element: Regel vertical-align:super + kleinere Schrift (ist: {"fehler":"art"})
+        FEHLER: N3 hoch: Rückgängig = Original-Bytes
+        FEHLER: N3 danach tief: ersetzt hoch (schliessen sich aus), keine zwei vertical-align
+        FEHLER: N3 tief nochmals: Schalter aus, Datei = Original (Byte für Byte)
+        FEHLER: N3 hoch neben Fett: Fett bleibt, hoch weg beim zweiten Mal
+   OHNE test-ho-skriptfett.js rc=0 FEHLER=0 | GRÜN: 55 bestanden
+   WIEDER test-ho-abc-welle3.js rc=0 FEHLER=0
+   WIEDER test-ho-skriptfett.js rc=0 FEHLER=0
+fertig

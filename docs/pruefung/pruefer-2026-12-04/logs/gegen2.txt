@@ -1,0 +1,305 @@
+== 6a217c3 src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle1.js rc=0 FEHLER=0 | GRÜN: 76 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle1.js rc=1 FEHLER=2 | ROT: 2 Fehler, 74 bestanden
+        FEHLER: F2 ohne früher gewählte Farbe: Menü geöffnet oder Toast mit Grund (Menüs 0, Toasts 0)
+        FEHLER: F2 Hauptklick wendet die zuletzt gewählte Füllfarbe an
+   WIEDER test-ho-abc-welle1.js rc=0 FEHLER=0
+== 89d22e9 src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle1.js rc=0 FEHLER=0 | GRÜN: 76 bestanden
+error: patch failed: src/js/35o-ho-band.js:12
+error: src/js/35o-ho-band.js: patch does not apply
+   apply -R scheiterte
+== (am Commit) 89d22e9 src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle1.js rc=1 FEHLER=25 | ROT: 25 Fehler, 49 bestanden
+   OHNE test-ho-abc-welle1.js rc=1 FEHLER=28 | ROT: 28 Fehler, 46 bestanden
+        FEHLER: F3 Abschnitt ist nicht dasselbe wie Seitenumbruch
+        FEHLER: F3 Abschnitt trägt Marker data-lw-abschnitt
+        FEHLER: F3 gedrückt-Zustand: an
+        FEHLER: F4 zusammenhalten setzt break-after:avoid (ist: <p id="a" style="break-inside:avoid">)
+        FEHLER: F4 zusammenhalten setzt NICHT break-inside
+        FEHLER: F4 gedrückt-Zustand: an
+        FEHLER: F4 «Zeilen nicht trennen» setzt break-inside:avoid
+        FEHLER: F5 Feld «Abstand davor» 0 -> margin-top:0pt (ist: <p id="b" style="margin-top:12pt;margin-left:2cm">)
+== e18a52a src: src/js/35o-ho-band.js
+src/js/35p-i-panels.js
+   MIT  test-ho-abc-welle1.js rc=0 FEHLER=0 | GRÜN: 76 bestanden
+error: patch failed: src/js/35p-i-panels.js:195
+error: src/js/35p-i-panels.js: patch does not apply
+   apply -R scheiterte
+== (am Commit) e18a52a src: src/js/35o-ho-band.js src/js/35p-i-panels.js
+   MIT  test-ho-abc-welle1.js rc=1 FEHLER=21 | ROT: 21 Fehler, 53 bestanden
+   OHNE test-ho-abc-welle1.js rc=1 FEHLER=25 | ROT: 25 Fehler, 49 bestanden
+        FEHLER: F4 zusammenhalten setzt break-after:avoid (ist: <p id="a" style="break-inside:avoid">)
+        FEHLER: F4 zusammenhalten setzt NICHT break-inside
+        FEHLER: F4 gedrückt-Zustand: an
+        FEHLER: F4 «Zeilen nicht trennen» setzt break-inside:avoid
+        FEHLER: F5 Feld «Abstand davor» 0 -> margin-top:0pt (ist: <p id="b" style="margin-top:12pt;margin-left:2cm">)
+        FEHLER: F5 Feld «Einzug links» 0 -> margin-left:0cm
+        FEHLER: F5 vorlage.einzug 0 -> margin-left:0cm (nicht gelöscht)
+        FEHLER: F5 eigener Weg zum Löschen: vorlage.abstand wert null -> Angabe weg (nicht «nullpt»)
+== f782cfb src: src/js/35o-ho-band.js
+src/js/35p-i-panels.js
+   MIT  test-ho-abc-welle1.js rc=0 FEHLER=0 | GRÜN: 76 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle1.js rc=1 FEHLER=5 | ROT: 5 Fehler, 71 bestanden
+        FEHLER: F5 Feld «Abstand davor» 0 -> margin-top:0pt (ist: <p id="b" style="margin-top:12pt;margin-left:2cm">)
+        FEHLER: F5 Feld «Einzug links» 0 -> margin-left:0cm
+        FEHLER: F5 vorlage.einzug 0 -> margin-left:0cm (nicht gelöscht)
+        FEHLER: F5 eigener Weg zum Löschen: vorlage.abstand wert null -> Angabe weg (nicht «nullpt»)
+        FEHLER: F5 Feldtext -> Wert: leer = löschen (null), 0 = 0, Komma, Unsinn = undefined
+   WIEDER test-ho-abc-welle1.js rc=0 FEHLER=0
+== 73f7944 src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle1.js rc=0 FEHLER=0 | GRÜN: 76 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle1.js rc=1 FEHLER=2 | ROT: 2 Fehler, 74 bestanden
+        FEHLER: F6 kasten fügt ein mehrzeiliges Feld ein (textarea)
+        FEHLER: F6 kasten = mehrzeilig (gleiche Bytes)
+   WIEDER test-ho-abc-welle1.js rc=0 FEHLER=0
+== 48683fb src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle1.js rc=0 FEHLER=0 | GRÜN: 76 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle1.js rc=1 FEHLER=9 | ROT: 9 Fehler, 67 bestanden
+        FEHLER: F7 Sprungknopf ist nicht mehr derselbe Befehl wie Verweis
+        FEHLER: F7 fügt einen Knopf ein: <a href="#p2" … data-lw-sprungknopf>Weiter</a> (ist: nichts)
+        FEHLER: F7 Knopf-Optik (display:inline-block, Hintergrund, Rundung)
+        FEHLER: F7 Knopf steht nach dem gewählten Absatz, nicht im Text darin
+        FEHLER: F7 Ziel ohne # wird als #p2 verstanden
+        FEHLER: F7 Ziel «naechste» (Weiter): Link auf die nächste Seite #p2, Beschriftung «Weiter»
+        FEHLER: F7 «vorherige» auf der ersten Seite: Toast mit Grund, nichts geändert
+        FEHLER: F7 unbekanntes Ziel: Toast mit Grund, Datei unverändert
+   WIEDER test-ho-abc-welle1.js rc=0 FEHLER=0
+== 27b63f4 src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle1.js rc=0 FEHLER=0 | GRÜN: 76 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle1.js rc=1 FEHLER=2 | ROT: 2 Fehler, 74 bestanden
+        FEHLER: F8 öffnet den Dialog «Verlauf» (Dialoge 0, Titel undefined)
+        FEHLER: F8 ohne Verlauf in der Fassung: ehrlicher Grund (nicht true)
+   WIEDER test-ho-abc-welle1.js rc=0 FEHLER=0
+== a0b0d9c src: src/js/02-ui.js
+src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle1.js rc=0 FEHLER=0 | GRÜN: 76 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle1.js rc=1 FEHLER=2 | ROT: 2 Fehler, 74 bestanden
+        FEHLER: F9 mit erlaubeLeer wird leere Eingabe zu «»
+        FEHLER: F9 Zeitbilanz fragt mit erlaubeLeer (Eingaben [null])
+   WIEDER test-ho-abc-welle1.js rc=0 FEHLER=0
+== 8f67b5d src: src/js/35b-ho-quelle.js
+src/js/35o-ho-band.js
+   MIT  test-ho-ablehnungen.js rc=0 FEHLER=0 | GRÜN: 123 bestanden
+error: patch failed: src/js/35o-ho-band.js:219
+error: src/js/35o-ho-band.js: patch does not apply
+   apply -R scheiterte
+== (am Commit) 8f67b5d src: src/js/35b-ho-quelle.js src/js/35o-ho-band.js
+   MIT  test-ho-ablehnungen.js rc=0 FEHLER=0 | GRÜN: 123 bestanden
+   OHNE test-ho-ablehnungen.js rc=1 FEHLER=17 | ROT: 17 Fehler, 85 bestanden
+        FEHLER: AB12 von «Be|ta» bis «Ze|ta»: <b> und <a> behalten ihre Teile, <i> fällt weg: kein Ergebnis ({"fehler":"bereich"})
+        FEHLER: AB12 innerhalb <b> über <i>: <i> geschlossen und offen: kein Ergebnis ({"fehler":"bereich"})
+        FEHLER: AB12 ganze <b> markiert: fällt weg; Zeichen mit & und < werden maskiert: kein Ergebnis ({"fehler":"bereich"})
+        FEHLER: AB12 Meldung «bereich» kommt nicht mehr
+        FEHLER: AB13 Fett aus «ta Gam» (Grenzen im <i>): <i> wird geteilt, id nur am ersten Teil: kein Ergebnis ({"fehler":"verschachtelt"})
+        FEHLER: AB13 Fett aus von «pha» bis «Be|ta»: Grenze rechts im <i>: kein Ergebnis ({"fehler":"verschachtelt"})
+        FEHLER: AB13 verschachtelt <strong><b>: «C D» ganz entfettet: kein Ergebnis ({"fehler":"verschachtelt"})
+        FEHLER: AB13 verschachtelt, Teil: «D E»: kein Ergebnis ({"fehler":"verschachtelt"})
+== d599630 src: src/js/35d-ho-ansicht.js
+src/js/35e-ho-datei.js
+src/js/35n-ho-speichern-web.js
+src/js/48-import-html.js
+   MIT  test-ho-import.js rc=0 FEHLER=0 | GRÜN: 0 Fehler, 27 bestanden
+   MIT  test-ho-datei.js rc=0 FEHLER=0 | 175 ok, 0 Fehler
+error: patch failed: src/js/35d-ho-ansicht.js:795
+error: src/js/35d-ho-ansicht.js: patch does not apply
+   apply -R scheiterte
+== (am Commit) d599630 src: src/js/35d-ho-ansicht.js src/js/35e-ho-datei.js src/js/35n-ho-speichern-web.js src/js/48-import-html.js
+   MIT  test-ho-import.js rc=0 FEHLER=0 | GRÜN: 0 Fehler, 27 bestanden
+   MIT  test-ho-datei.js rc=0 FEHLER=0 | 175 ok, 0 Fehler
+   OHNE test-ho-import.js rc=1 FEHLER=7 | ROT: 7 Fehler, 20 bestanden
+        FEHLER: Nr. 61 UTF-16LE mit BOM: Text
+        FEHLER: Nr. 61 UTF-16LE mit BOM: Zeichensatz
+        FEHLER: Nr. 61 UTF-16LE mit BOM: bom
+        FEHLER: Nr. 61 UTF-16BE mit BOM: Text
+        FEHLER: Nr. 61 UTF-16BE mit BOM: Zeichensatz
+        FEHLER: Nr. 61 UTF-16LE ohne BOM (Muster): Text
+        FEHLER: Nr. 61 UTF-16LE ohne BOM: Zeichensatz
+   OHNE test-ho-datei.js rc=2 FEHLER=1 |     at async /private/tmp/claude-501/s/640766300554/scratchpad/pruefer/gp/material-bau/werkzeug/test-ho-datei.js:291:15
+        FEHLER: Nr. 60 Mac: Rückfrage gestellt, mit Zeichen und Zeile
+== c545b4a src: src/js/35c-ho-bruecke.js
+src/js/35q-ho-erzeugt.js
+   MIT  test-ho-ls107b.js rc=0 FEHLER=0 | GRÜN: 117 bestanden
+error: patch failed: src/js/35c-ho-bruecke.js:520
+error: src/js/35c-ho-bruecke.js: patch does not apply
+   apply -R scheiterte
+== (am Commit) c545b4a src: src/js/35c-ho-bruecke.js src/js/35q-ho-erzeugt.js
+   MIT  test-ho-ls107b.js rc=0 FEHLER=0 | GRÜN: 116 bestanden
+   OHNE test-ho-ls107b.js rc=1 FEHLER=2 | ROT: 2 Fehler, 114 bestanden
+        FEHLER: R2 Variable auch in document.title und im Vergleich: sichtbare Stelle wird Fragment, die anderen bekommen den reinen Text (Marken entfernt), Rückgängig = Original
+        FEHLER: S1 Brücke: Doppelklick auf durchlässigen Text (pointer-events:none, «Planen» unter der Grafik) und ein Knoten ohne Zuordnung lehnt nicht das ganze Element ab, meldet sich erst bei einer Ä
+== 3c040ea src: src/js/35p-b-fluss-maus.js
+   MIT  test-ho-p-b.js rc=0 FEHLER=0 | GRÜN: 103 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-p-b.js rc=1 FEHLER=0 | Node.js v26.13.0
+   WIEDER test-ho-p-b.js rc=0 FEHLER=0
+== 72a02b4 src: src/js/35p-a-master.js
+   MIT  test-ho-p-a.js rc=0 FEHLER=0 | GRÜN: 264 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-p-a.js rc=1 FEHLER=1 | Node.js v26.13.0
+        FEHLER: Nr. 68 Platzhalter duplizieren: Ergebnis ({"fehler":"fuss-kopie"})
+   WIEDER test-ho-p-a.js rc=0 FEHLER=0
+== da93f7c src: src/js/35g-ho-umbruch.js
+   MIT  test-ho-p-a.js rc=0 FEHLER=0 | GRÜN: 264 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-p-a.js rc=0 FEHLER=0 | GRÜN: 263 bestanden
+   WIEDER test-ho-p-a.js rc=0 FEHLER=0
+== 717455a src: src/js/16-rahmen.js
+   MIT  test-m01-app-schliessen.js rc=0 FEHLER=0 | OK 9 bestanden, 0 Fehler
+error: patch failed: src/js/16-rahmen.js:786
+error: src/js/16-rahmen.js: patch does not apply
+   apply -R scheiterte
+== (am Commit) 717455a src: src/js/16-rahmen.js
+   MIT  test-m01-app-schliessen.js rc=0 FEHLER=0 | OK 7 bestanden, 0 Fehler
+   OHNE test-m01-app-schliessen.js rc=1 FEHLER=4 | FEHLER 4 bestanden, 3 Fehler
+        FEHLER: A1 App, ungespeichert, pagehide: beide speichern genau einmal
+        FEHLER: A2 App, ungespeichert, Fenster versteckt: beide speichern genau einmal
+        FEHLER: A3 App, ungespeichert, beforeunload: beide speichern, keine Rückfrage
+        FEHLER 4 bestanden, 3 Fehler
+== b6a0ee8 src: src/js/44-import-word.js
+src/js/48-import-html.js
+src/js/49-lp-frei.js
+src/js/59-lernpfad.js
+   MIT  test-m03-import-geoeffnet.js rc=0 FEHLER=0 | OK 10 bestanden, 0 Fehler
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-m03-import-geoeffnet.js rc=1 FEHLER=5 | FEHLER 0 bestanden, 4 Fehler
+        FEHLER: Word: meldung vorhanden
+        FEHLER: HTML: meldung vorhanden
+        FEHLER: B1 Wechsel abgebrochen (LW.oeffne liefert null): geoeffnet false
+        FEHLER: B2 Dokument geöffnet: geoeffnet true
+        FEHLER 0 bestanden, 4 Fehler
+   WIEDER test-m03-import-geoeffnet.js rc=0 FEHLER=0
+== 47538d8 src: src/js/12-text.js
+src/js/59-lernpfad.js
+   MIT  test-m06-lernpfad-gedrueckt.js rc=0 FEHLER=0 | OK 16 bestanden, 0 Fehler
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-m06-lernpfad-gedrueckt.js rc=1 FEHLER=6 | FEHLER 11 bestanden, 5 Fehler
+        FEHLER: Lernpfad: «Zentriert» gedrückt bei ausrichtung mitte
+        FEHLER: Lernpfad: ohne eigenes Format gilt links
+        FEHLER: Lernpfad: alle markierten Absätze rechts: «Rechtsbündig» gedrückt
+        FEHLER: Lernpfad: «Aufzählung» gedrückt
+        FEHLER: Lernpfad: «Nummerierung» gedrückt
+        FEHLER 11 bestanden, 5 Fehler
+   WIEDER test-m06-lernpfad-gedrueckt.js rc=0 FEHLER=0
+== 81b67b2 src: src/js/14e-band-kontext.js
+   MIT  test-m09-ebenen-gesperrt.js rc=0 FEHLER=0 | OK 14 bestanden, 0 Fehler
+error: patch failed: src/js/14e-band-kontext.js:108
+error: src/js/14e-band-kontext.js: patch does not apply
+   apply -R scheiterte
+== (am Commit) 81b67b2 src: src/js/14e-band-kontext.js
+   MIT  test-m09-ebenen-gesperrt.js rc=0 FEHLER=0 | OK 14 bestanden, 0 Fehler
+   OHNE test-m09-ebenen-gesperrt.js rc=1 FEHLER=6 | FEHLER 9 bestanden, 5 Fehler
+        FEHLER: objekt.vorn: jeder Eintrag ist bei gesperrtem Objekt gesperrt (sperrbar)
+        FEHLER: objekt.vor: jeder Eintrag ist bei gesperrtem Objekt gesperrt (sperrbar)
+        FEHLER: objekt.zurueck: jeder Eintrag ist bei gesperrtem Objekt gesperrt (sperrbar)
+        FEHLER: objekt.hinten: jeder Eintrag ist bei gesperrtem Objekt gesperrt (sperrbar)
+        FEHLER: Gesperrtes Objekt: «Ganz nach vorn» hat einen Grund (Text)
+        FEHLER 9 bestanden, 5 Fehler
+== b0ce688 src: src/js/14e-band-kontext.js
+   MIT  test-abc-sperre.js rc=0 FEHLER=0 | OK 91 bestanden, 0 Fehler
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-abc-sperre.js rc=1 FEHLER=33 | FEHLER 59 bestanden, 32 Fehler
+        FEHLER: form.eigenschaften im Reiter «k-objekt» («Form bearbeiten»): sperrbar
+        FEHLER: rahmen.gestalten im Reiter «k-objekt» («Rahmen»): sperrbar
+        FEHLER: rahmen.gestalten im Reiter «k-bild» («Rahmen»): sperrbar
+        FEHLER: rahmen.stil-einfuegen im Reiter «k-objekt» («Stil einfügen»): sperrbar
+        FEHLER: rahmen.stil-entfernen im Reiter «k-objekt» («Stil entfernen»): sperrbar
+        FEHLER: kette.verknuepfen im Reiter «k-objekt» («Verknüpfung erstellen»): sperrbar
+        FEHLER: kette.trennen im Reiter «k-objekt» («Verknüpfung aufheben»): sperrbar
+        FEHLER: ausrichten.zeigen im Reiter «k-objekt» («Ausrichten»): sperrbar
+   WIEDER test-abc-sperre.js rc=0 FEHLER=0
+== c6e344c src: src/js/35g-ho-umbruch.js
+   MIT  test-ho-abc-umbruch.js rc=0 FEHLER=0 | abc-umbruch: 61 ok, 0 Fehler
+   MIT  test-ho-verbund.js rc=0 FEHLER=0 | GRÜN: 9481 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-umbruch.js rc=1 FEHLER=5 | abc-umbruch: 56 ok, 5 Fehler
+        FEHLER: T2: loser Text gehoert nicht zum <p> «Absatz A» (<p> danach: «<p class="ww-p" data-h="60">Absatz A lose Wörter »)
+        FEHLER: T2: Bytes ausserhalb des verschobenen Blocks gleich (Block wird durch </p> ersetzt; ohne Ziffern der Nummernkarte)
+        FEHLER: T2: Rest hinter dem Block gleich
+        FEHLER: T2 zwei Bloecke: loser Text nicht im <p> («<p class="ww-p" data-h="100">Absatz A lose Wörter »)
+        FEHLER: T2 zwei Bloecke: genau ein </p> neu
+   OHNE test-ho-verbund.js rc=1 FEHLER=1 | ROT: 1 Fehler, 9480 bestanden
+        FEHLER: T2 loser Text hinter implizitem </p> bleibt Kind der Seite (nicht im <p>: «<p class="ww-p" data-h="60">Absatz A lose Wörter »)
+   WIEDER test-ho-abc-umbruch.js rc=0 FEHLER=0
+   WIEDER test-ho-verbund.js rc=0 FEHLER=0
+== 50f0791 src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle3.js rc=0 FEHLER=0 | GRÜN: 62 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle3.js rc=1 FEHLER=2 | ROT: 2 Fehler, 60 bestanden
+        FEHLER: V1 ohne ids: kein Hinweis «keine Sprungziele», sondern ein Menü mit der Überschrift (Toasts: ["Die Datei hat keine Sprungziele (Elemente mit id)."])
+        FEHLER: V1 Überschrift hat eine id, Wort verlinkt, ein Schritt (Quelle: <body><section class="page"><h2>Mein Abschnitt</h2><p>Ein Wort hier</p></section></body></html>)
+   WIEDER test-ho-abc-welle3.js rc=0 FEHLER=0
+== 17401a0 src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle3.js rc=0 FEHLER=0 | GRÜN: 62 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle3.js rc=1 FEHLER=1 | ROT: 1 Fehler, 56 bestanden
+        FEHLER: N3b Name mit Sonderzeichen: Quelle statt Ablehnung (ist: {"fehler":"name"})
+   WIEDER test-ho-abc-welle3.js rc=0 FEHLER=0
+== 9e456f2 src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle3.js rc=0 FEHLER=0 | GRÜN: 62 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle3.js rc=1 FEHLER=3 | ROT: 3 Fehler, 59 bestanden
+        FEHLER: N4 negative Werte: object-view-box mit negativem inset (ist: {"fehler":"prozent"})
+        FEHLER: N4 Rückgängig = Original-Bytes
+        FEHLER: N4 Lesen gibt die negativen Werte zurück
+   WIEDER test-ho-abc-welle3.js rc=0 FEHLER=0
+== 671bacb src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle3.js rc=0 FEHLER=0 | GRÜN: 62 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle3.js rc=1 FEHLER=6 | ROT: 6 Fehler, 56 bestanden
+        FEHLER: N5 Stellen vertauscht (9 und 3): Quelle statt Ablehnung (ist: {"fehler":"reihenfolge"})
+        FEHLER: N5 danach nach Stelle sortiert, Ausrichtung/Füllzeichen wandern mit der Stelle
+        FEHLER: N5 Textteile bleiben in ihrer Reihenfolge
+        FEHLER: N5 Tab 1 hinter Tab 2 verschoben: sortiert
+        FEHLER: N5 Rückgängig = Original-Bytes
+        FEHLER: N5 gleiche Stelle bleibt abgelehnt, mit wahrem Grund «zwei Tabstopps … derselben Stelle»
+   WIEDER test-ho-abc-welle3.js rc=0 FEHLER=0
+== cb01eeb src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle3.js rc=0 FEHLER=0 | GRÜN: 62 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle3.js rc=1 FEHLER=5 | ROT: 5 Fehler, 57 bestanden
+        FEHLER: N7 Ganz fetter Absatz: Regel p bekommt font-weight (ist: {"fehler":"direkt"})
+        FEHLER: N7 fett: Rückgängig = Original-Bytes
+        FEHLER: N7 kursiv + unterstrichen zusammen
+        FEHLER: N7 style-Attribut und Zeichenformat zusammen; style-Attribut fällt weg
+        FEHLER: N7 Hinweistext nennt auch das Zeichenformat
+   WIEDER test-ho-abc-welle3.js rc=0 FEHLER=0
+== 4f6756a src: src/js/35o-ho-band.js
+   MIT  test-ho-abc-welle3.js rc=0 FEHLER=0 | GRÜN: 62 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle3.js rc=1 FEHLER=2 | ROT: 2 Fehler, 58 bestanden
+        FEHLER: A1 Befehl ist aktiv ohne eigene Einträge (Grund: "AutoText (82) fehlt.")
+        FEHLER: A1 Menü mit mitgelieferten Bausteinen (0 Einträge, Toasts ["AutoText (82) fehlt."])
+   WIEDER test-ho-abc-welle3.js rc=0 FEHLER=0
+== 6150168 src: src/js/35o-ho-band.js
+src/js/35p-h-rest.js
+   MIT  test-ho-abc-welle3.js rc=0 FEHLER=0 | GRÜN: 62 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle3.js rc=1 FEHLER=12 | ROT: 12 Fehler, 50 bestanden
+        FEHLER: T6 letzte Zeile löschen = Tabelle löschen (wie Word) (ist: {"fehler":"letzte"})
+        FEHLER: T6 Zeile: Rückgängig = Original-Bytes
+        FEHLER: T6 letzte Spalte löschen = Tabelle löschen (wie Word)
+        FEHLER: T6 Zeile mit zwei Spalten, einzige Zeile: ebenfalls Tabelle weg
+        FEHLER: T9 Teilen an der ersten Datenzeile geht (ist: {"fehler":"teilen"})
+        FEHLER: T9 Teilen an Zeile 1: leerer Absatz vor der Tabelle, eine Tabelle (wie Word) (ist: {"fehler":"teilen"})
+        FEHLER: T9 Zeile 1 teilen: Rückgängig = Original-Bytes
+        FEHLER: T9 erste Datenzeile teilen: Rückgängig = Original-Bytes; Kopf steht in beiden Tabellen
+   WIEDER test-ho-abc-welle3.js rc=0 FEHLER=0
+== b8f3c6a src: src/js/65-schaubild.js
+src/js/84-diagramme.js
+   MIT  test-ho-abc-welle3.js rc=0 FEHLER=0 | GRÜN: 62 bestanden
+   (Fix per git apply -R zurückgenommen)
+   OHNE test-ho-abc-welle3.js rc=1 FEHLER=5 | ROT: 5 Fehler, 57 bestanden
+        FEHLER: D88 ordne behält 90 Zeilen und 11 Reihen (Grenze 100 × 12)
+        FEHLER: D88 darüber wird weiter begrenzt (100 × 12), nicht endlos
+        FEHLER: SB88 alle acht Arten fassen 24 Elemente, ohne Mangel und ohne NaN in der Zeichnung
+        FEHLER: SB88 darüber: Mangel «höchstens 24 Elemente»
+        FEHLER: SB88 Aufbau mit sechs Ebenen geht, mit sieben nicht (wahrer Grund im Satz)
+   WIEDER test-ho-abc-welle3.js rc=0 FEHLER=0
+fertig
