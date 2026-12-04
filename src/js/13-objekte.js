@@ -379,8 +379,24 @@
   /* Meldet (Hinweis), wenn eines der Objekte gesperrt ist. -> true = gesperrt, nichts tun */
   O.sperreMeldet = function (liste, verb) {
     if (!L.irgendGesperrt(liste)) return false;
-    ui.toast('Gesperrt: Das Objekt kann nicht ' + (verb || 'geändert') + ' werden. Entsperren: Rechtsklick oder ⌥⌘L.', 'hinweis');
+    ui.toast(O.sperrText(verb), 'hinweis');
     return true;
+  };
+  /* Der Grund für ein gesperrtes Objekt: gleicher Wortlaut wie der graue Knopf im Band (LW.bandHilfen.sperrGrund, 14-band.js) */
+  O.sperrText = function (verb) { return 'Gesperrt, kann nicht ' + (verb || 'geändert') + ' werden. Entsperren: Knopf «Entsperren», Rechtsklick oder ⌥⌘L.'; };
+  /* Zentrale Sperre: Befehle, die ein gewähltes Objekt ändern. LW.fuehreAus (00-kern.js) prüft vor dem Ausführen und meldet den Grund (Tastenkürzel,
+     ⌘K, Band, Rechtsklick laufen alle darüber). Nicht dabei, weil sie das Objekt nicht ändern: Duplizieren, Kopieren, Sperren/Entsperren, Stil kopieren, Verkettungen zeigen. */
+  LW.sperrVerben = {
+    'objekt.lage': 'geändert', 'objekt.loeschen': 'gelöscht', 'objekt.ausschneiden': 'ausgeschnitten', 'objekt.vorn': 'umgeordnet', 'objekt.vor': 'umgeordnet', 'objekt.zurueck': 'umgeordnet',
+    'objekt.hinten': 'umgeordnet', 'objekt.gruppieren': 'gruppiert', 'objekt.gruppe-aufheben': 'getrennt', 'objekt.link': 'geändert', 'objekt.fassung-lehr': 'geändert', 'objekt.fassung-lern': 'geändert',
+    'objekt.fassung-alle': 'geändert', 'form.eigenschaften': 'geändert', 'rahmen.gestalten': 'geändert', 'rahmen.stil-einfuegen': 'geändert', 'rahmen.stil-entfernen': 'geändert',
+    'rahmen.autofit': 'geändert', 'rahmen.autofit-text': 'geändert', 'rahmen.autofit-form': 'geändert', 'rahmen.autofit-aus': 'geändert', 'kette.verknuepfen': 'verknüpft', 'kette.trennen': 'getrennt',
+    'umfluss.keiner': 'geändert', 'umfluss.rechteck': 'geändert', 'umfluss.kontur': 'geändert', 'umfluss.oben-unten': 'geändert', 'umfluss.abstand': 'geändert', 'umfluss.ignorieren': 'geändert', 'umfluss.zeigen': 'geändert',
+    'ausrichten.zeigen': 'ausgerichtet', 'ausrichten.links': 'ausgerichtet', 'ausrichten.mitte': 'ausgerichtet', 'ausrichten.rechts': 'ausgerichtet', 'ausrichten.oben': 'ausgerichtet', 'ausrichten.zentrum': 'ausgerichtet',
+    'ausrichten.unten': 'ausgerichtet', 'ausrichten.verteilen-h': 'verteilt', 'ausrichten.verteilen-v': 'verteilt', 'ausrichten.gleich-breite': 'geändert', 'ausrichten.gleich-hoehe': 'geändert',
+    'ausrichten.gleich-groesse': 'geändert', 'ausrichten.drehen90': 'gedreht', 'ausrichten.drehung-null': 'gedreht', 'ausrichten.spiegeln-h': 'gespiegelt', 'ausrichten.spiegeln-v': 'gespiegelt',
+    'bild.werkzeug': 'geändert', 'bild.ersetzen': 'ersetzt', 'bild.zuschneiden': 'zugeschnitten', 'bild.zuschneiden-prozent': 'zugeschnitten', 'bild.drehen': 'gedreht', 'bild.verhaeltnis': 'geändert',
+    'bild.loesen': 'gelöst', 'bild.einsetzen': 'geändert', 'bild.alttext': 'geändert', 'bild.alt': 'geändert', 'bild.beschriftung': 'geändert'
   };
   /* ids wählen. Gruppen werden immer ganz gewählt, ausser opt.einzeln (ein Mitglied allein). */
   O.waehle = function (ids, opt) {
@@ -520,6 +536,7 @@
   /* art: 'vorn' | 'hinten' | 'vor' | 'zurueck' */
   O.reihenfolge = function (art) {
     if (!wahl.length) return false;
+    if (O.sperreMeldet(O.gewaehlteRahmen(), 'umgeordnet')) return false;
     var ids = wahl.slice();
     var ok = O.aendere({ vorn: 'Ganz nach vorn', hinten: 'Ganz nach hinten', vor: 'Eine Ebene nach vorn', zurueck: 'Eine Ebene nach hinten' }[art] || 'Reihenfolge', function (liste, doc, seite) {
       var a = seite.rahmen, gew = a.filter(function (r) { return ids.indexOf(r.id) >= 0; }), rest = a.filter(function (r) { return ids.indexOf(r.id) < 0; });

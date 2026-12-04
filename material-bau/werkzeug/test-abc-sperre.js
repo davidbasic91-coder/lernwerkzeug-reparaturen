@@ -70,7 +70,44 @@ async function lauf() {
     pruefe('Bild-Reiter, gesperrt: «' + b + '» hat einen Grund', g[b] && typeof g[b].mit === 'string' && /Gesperrt/.test(g[b].mit));
     gleich('Bild-Reiter, nicht gesperrt: «' + b + '» ohne Grund', g[b] && g[b].ohne, null);
   });
-  /*TEIL2*/
+  /* Teil 2: die Befehle selbst. Dokument mit gesperrten Objekten (freie Form c, freies Bild bild, Textrahmen t) und einem freien a; echtes Rendern über doc-geladen. */
+  var t2 = await aus('(async function(){var LW=window.LW,O=LW.objekte,out={fehler:[],geprueft:0,gegen:{}},toasts=[];' +
+    'var toastAlt=LW.ui.toast;LW.ui.toast=function(t){toasts.push(String(t));return toastAlt.apply(this,arguments)};' +
+    'function r(id,x,y,extra){var o={id:id,typ:"form",platzhalter:null,rolle:"frei",bloecke:[],x:x,y:y,b:30,h:20};for(var k in extra||{})o[k]=extra[k];return o}' +
+    'var d=LW.migriere({v:2,id:"dp",titel:"T",art:"dokument",format:{b:210,h:297},raender:{o:20,r:20,u:20,l:25},vorlagen:{},seiten:[{id:"s1",notizen:"",rahmen:[r("a",10,10),r("c",100,100,{gesperrt:true}),r("e",50,150),' +
+    'r("bild",70,70,{typ:"bild",medienId:"m1",gesperrt:true}),r("t",20,200,{typ:"text",gesperrt:true,bloecke:[{id:"b1",typ:"absatz",html:"Hallo"}]})]}]});' +
+    'LW.zustand.doc=d;LW.zustand.modus="bearbeiten";LW.zustand.ansicht="editor";LW.zustand.seitenId="s1";LW.verlaufLeeren&&LW.verlaufLeeren();LW.melde("doc-geladen",d);await new Promise(function(r){setTimeout(r,500)});' +
+    'var orig=JSON.stringify(d.seiten[0].rahmen);' +
+    'function pause(ms){return new Promise(function(r){setTimeout(r,ms)})}' +
+    'async function zu(){var n=0;while(LW.ui.dialogOffen&&LW.ui.dialogOffen()&&n++<5){document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));await pause(30)}}' +
+    'function frisch(sel){d.seiten[0].rahmen=JSON.parse(orig);LW.zustand.doc=d;O.abwaehlen();O.waehle(sel);toasts.length=0}' +
+    'var frei=/^(objekt|ausrichten|rahmen|umfluss|kette|bild|form)\\./,ausnahme=/^(objekt\\.(sperren|entsperren|alle-entsperren|waehlen|zeige|einrasten|kopieren|einfuegen|einfuegen-original|alles-waehlen|duplizieren|anker-.*)|rahmen\\.stil-kopieren|kette\\.zeigen|bild\\.(einfuegen|frei)|form\\.einfuegen)$/;' +
+    'var ids=Object.keys(LW.befehle).filter(function(i){return frei.test(i)&&!ausnahme.test(i)});out.anzahl=ids.length;' +
+    'var waehlen=[["c"],["bild"],["t"],["a","c"],["c","bild","t"]];' +
+    'for(var w=0;w<waehlen.length;w++)for(var i=0;i<ids.length;i++){var id=ids[i];frisch(waehlen[w]);' +
+    'var aktiv=LW.befehlAktiv(id);var antw=null,ex=null;try{antw=LW.fuehreAus(id);if(antw&&antw.then)await antw}catch(e){ex=e.message}' +
+    'var dlg=!!(LW.ui.dialogOffen&&LW.ui.dialogOffen());await zu();var nach=JSON.stringify(d.seiten[0].rahmen);out.geprueft++;' +
+    'var name=waehlen[w].join("+")+" "+id;' +
+    'if(nach!==orig)out.fehler.push(name+": Dokument geändert");if(dlg)out.fehler.push(name+": Dialog geöffnet");' +
+    'if(aktiv===true&&!toasts.some(function(t){return /^Gesperrt, kann nicht .* werden\\. Entsperren/.test(t)}))out.fehler.push(name+": aktiv, aber kein Sperr-Grund gemeldet ("+toasts.join("|")+")")}' +
+    /* Wortlaut gleich wie der Knopf */
+    'frisch(["c"]);var soll=LW.bandHilfen.sperrGrund({sperrbar:"umgeordnet"});LW.fuehreAus("objekt.vorn");out.wortlaut=[toasts[toasts.length-1],soll];' +
+    /* direkte Wege (Rechtsklick-Menü): O.reihenfolge */
+    'out.direkt=[];["vorn","vor","zurueck","hinten"].forEach(function(a){frisch(["c"]);var rr=O.reihenfolge(a);out.direkt.push([a,rr,JSON.stringify(d.seiten[0].rahmen)===orig,toasts.length])});' +
+    /* Gegenproben: nicht gesperrt / entsperrt geht es; Duplizieren geht auch gesperrt */
+    'frisch(["a"]);LW.fuehreAus("objekt.vorn");out.gegen.freiVorn=d.seiten[0].rahmen[d.seiten[0].rahmen.length-1].id;' +
+    'frisch(["c"]);var n0=d.seiten[0].rahmen.length;LW.fuehreAus("objekt.duplizieren");out.gegen.dupliziert=d.seiten[0].rahmen.length===n0+1;' +
+    'frisch(["c"]);LW.fuehreAus("objekt.entsperren");LW.fuehreAus("objekt.vorn");out.gegen.entsperrtVorn=d.seiten[0].rahmen[d.seiten[0].rahmen.length-1].id;' +
+    'frisch(["e"]);LW.fuehreAus("objekt.loeschen");out.gegen.freiLoeschen=!d.seiten[0].rahmen.some(function(x){return x.id==="e"});' +
+    'LW.ui.toast=toastAlt;return out})()');
+  pruefe('Teil 2: Befehle wurden geprüft (' + t2.geprueft + ' Läufe, ' + t2.anzahl + ' Befehle)', t2.geprueft > 150);
+  gleich('Teil 2: gesperrtes Objekt bleibt unverändert, kein Dialog, Grund gemeldet', t2.fehler.slice(0, 12), []);
+  pruefe('Teil 2: Wortlaut des Toasts = Wortlaut des Knopfs (sperrGrund)', t2.wortlaut[0] === t2.wortlaut[1] && /Gesperrt, kann nicht umgeordnet werden/.test(t2.wortlaut[1]));
+  t2.direkt.forEach(function (x) { pruefe('Rechtsklick-Weg O.reihenfolge(' + x[0] + ') verweigert, Reihenfolge gleich, Grund gemeldet', x[1] === false && x[2] === true && x[3] === 1); });
+  gleich('Gegenprobe: freies Objekt «a» geht ganz nach vorn', t2.gegen.freiVorn, 'a');
+  gleich('Gegenprobe: Duplizieren geht auch bei gesperrtem Objekt', t2.gegen.dupliziert, true);
+  gleich('Gegenprobe: nach Entsperren geht «ganz nach vorn»', t2.gegen.entsperrtVorn, 'c');
+  gleich('Gegenprobe: freies Objekt löschen geht', t2.gegen.freiLoeschen, true);
   console.log((fehler ? 'FEHLER ' : 'OK ') + ok + ' bestanden, ' + fehler + ' Fehler');
   zu(); process.exit(fehler ? 1 : 0);
 }
