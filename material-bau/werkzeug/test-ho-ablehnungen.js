@@ -132,6 +132,14 @@ function tab(a, tdNr) { var q = qVon(a, 'td', tdNr); return R.tabelle(a, q); }
   var neu2 = R.liste(a, [qVon(a, 'li'), qVon(a, 'p', 0)], 'ul');
   gut('AB10 gemischt gleiche Art: Liste bleibt, Absatz wird Liste', alt, neu2, '<ul><li>a</li></ul>\n<ul><li>b</li></ul>\n<p>c</p>\n<h2>x</h2>\n<p>d</p>');
 })();
+/* AB11 Gruppieren frei liegender Objekte, die nicht nebeneinander stehen (früher 'folge') */
+(function () {
+  var alt = doc('<div class="seite"><img src="a.png" style="position:absolute;left:10px;top:10px">\n<p>Text</p>\n<img src="b.png" style="position:absolute;left:90px;top:40px"></div>'), a = Q.analysiere(alt);
+  var neu = R.gruppieren(a, [qVon(a, 'img', 0), qVon(a, 'img', 1)]);
+  gut('AB11 Gruppe aus zwei freien Bildern', alt, neu, '<div class="seite"><div data-lw-gruppe="1"><img src="a.png" style="position:absolute;left:10px;top:10px"><img src="b.png" style="position:absolute;left:90px;top:40px"></div>\n<p>Text</p>\n</div>');
+  var alt2 = doc('<p>a</p><p>b</p><p>c</p>'), a2 = Q.analysiere(alt2);
+  gleich('AB11 Absätze im Fluss, nicht nebeneinander: wie Word nicht gruppierbar', R.gruppieren(a2, [qVon(a2, 'p', 0), qVon(a2, 'p', 2)]), { fehler: 'folge' });
+})();
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 if (require.main === module) process.exit(fehler ? 1 : 0);
 module.exports = { fehler: fehler };

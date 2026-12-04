@@ -565,11 +565,33 @@
     return R.stile(a, [q], w);
   };
   R.gruppieren = function (a, qs) {
-    var f = folgen(a, qs); if (!f || f.length < 2) return fehl('folge');
+    var f = folgen(a, qs);
+    if (!f && qs.length >= 2) return R.gruppierenFrei(a, qs);   // nacht/ablehnungen: frei liegende Objekte (absolute) im selben Element, nicht nebeneinander
+    if (!f || f.length < 2) return fehl('folge');
     var nr = 1; a.el.forEach(function (n) { var g = parseInt(attr(n, 'data-lw-gruppe'), 10); if (g >= nr) nr = g + 1; });
     var s0 = ort(knoten(a, f[0])).startOffset, e1 = ort(knoten(a, f[f.length - 1])).startOffset + Q().ausschnitt(a, f[f.length - 1]).length;
     var neu = a.src.slice(0, s0) + '<div data-lw-gruppe="' + nr + '">' + a.src.slice(s0, e1) + '</div>' + a.src.slice(e1);
     return Q().pruefeAufbau(a, neu, 1);
+  };
+  /* Wie Word Formen gruppiert: nur frei liegende Objekte (position absolute/fixed im style) gleicher Eltern. Die späteren rücken hinter das erste
+     (ihre Lage bezieht sich auf dasselbe Element, bleibt also); die Gruppe steht an der Stelle des ersten. Objekte im Textfluss gruppiert Word nicht. */
+  R.gruppierenFrei = function (a, qs) {
+    var g = geschwister(a, qs[0]), idx = qs.map(function (q) { return g.indexOf(q); });
+    if (idx.some(function (i) { return i < 0; })) return fehl('folge');
+    if (!qs.every(function (q) { return /^(absolute|fixed)$/.test(String(R.stilWert(a, q, 'position') || '')); })) return fehl('folge');
+    var sortiert = qs.slice().sort(function (x, y) { return ort(knoten(a, x)).startOffset - ort(knoten(a, y)).startOffset; });
+    var teile = sortiert.map(function (q) { return Q().ausschnitt(a, q); }), src = a.src;
+    for (var k = sortiert.length - 1; k >= 1; k--) {   // von hinten: spätere entfernen
+      var L = ort(knoten(a, sortiert[k])); src = src.slice(0, L.startOffset) + src.slice(L.startOffset + teile[k].length);
+    }
+    var nr = 1; a.el.forEach(function (n) { var x = parseInt(attr(n, 'data-lw-gruppe'), 10); if (x >= nr) nr = x + 1; });
+    var L0 = ort(knoten(a, sortiert[0])), e0 = L0.startOffset + teile[0].length;
+    var neu = src.slice(0, L0.startOffset) + '<div data-lw-gruppe="' + nr + '">' + teile.join('') + '</div>' + src.slice(e0);
+    var b; try { b = Q().analysiere(neu); } catch (e) { return fehl('aufbau'); }   // eigene Prüfung: Text wandert mit, darum gleiche Elemente (+ div) und gleiche Zeichen
+    var tags = function (x) { return x.el.map(function (n) { return n.tagName; }).sort().join(','); };
+    var zeichen = function (x) { return x.el.filter(function (n) { return n.tagName === 'body'; }).map(function () { return Q().alleTexte(x).map(function (t) { return t.wert; }).join('').split('').sort().join(''); })[0]; };
+    if (b.el.length !== a.el.length + 1 || tags(b) !== tags({ el: a.el.concat([{ tagName: 'div' }]) }) || zeichen(b) !== zeichen(a)) return fehl('aufbau');
+    return neu;
   };
   R.gruppeAuf = function (a, q) {
     var n = knoten(a, q), L = ort(n);
