@@ -23,6 +23,8 @@
     for (var v = n; v; v = v.parentNode) if (v.tagName === 'svg' && v.lwQ && a.el[v.lwQ - 1] === v) wurzel = v.lwQ;
     return wurzel || q;
   };
+  /* mac-cknoepfe: Zoom für «Einpassen» (Seitenbreite): Breite der Bühne (px) und des Inhalts (CSS-px im Rahmen); 16 px Rand, 30–200 %, abgerundet auf ganze % */
+  R.einpassZoom = function (buehne, inhalt) { return inhalt > 0 && buehne > 0 ? Math.max(0.3, Math.min(2, Math.floor((buehne - 16) / inhalt * 100) / 100)) : null; };
   function Q() { return LW.hoQuelle; }
 
   /* =====================================================================================
@@ -248,17 +250,22 @@
     for (var k = m.i0; k <= m.i1; k++) {
       var sp = tl[k].parentNode;
       if (!sp || sp.tagName !== 'span' || g[ort(sp) && ort(sp).startOffset] || !ort(sp) || !ort(sp).endTag) continue;
-      if ((sp.attrs || []).some(function (x) { return x.name !== 'style'; })) continue;
+      if (!(sp.attrs || []).length || (sp.attrs || []).some(function (x) { return x.name !== 'style'; })) continue;   // mac-cknoepfe: <span> ohne Attribut trägt keine Formatierung, bleibt
       var eigene = textliste(sp, []), i0 = tl.indexOf(eigene[0]), i1 = tl.indexOf(eigene[eigene.length - 1]);
       if (i0 < m.i0 || i1 > m.i1 || (i0 === m.i0 && m.o0 > 0) || (i1 === m.i1 && m.o1 < tl[i1].value.length)) continue;
       g[ort(sp).startOffset] = 1; weg.push(sp);
     }
     if (!weg.length) return a.src;
+    /* mac-cknoepfe: Ist der <span style> das Ziel selbst (ganzes Element gewählt), bleibt er stehen und verliert nur das style (sonst fiele das Ziel weg: «aufbau») */
+    var selbst = knoten(a, m.q), mitSelbst = weg.indexOf(selbst) >= 0;
+    weg = weg.filter(function (sp) { return sp !== selbst; });
     var src = a.src;
     weg.sort(function (x, y) { return ort(y).startOffset - ort(x).startOffset; }).forEach(function (sp) {
       var L = ort(sp); src = src.slice(0, L.startOffset) + src.slice(L.startTag.endOffset, L.endTag.startOffset) + src.slice(L.endTag.endOffset);
     });
-    return Q().pruefeAufbau(a, src, -weg.length);
+    if (weg.length) { src = Q().pruefeAufbau(a, src, -weg.length); if (istFehler(src)) return src; }
+    if (mitSelbst) src = Q().setzeAttribut(mitSrc(a, src), m.q, 'style', null);
+    return src;
   }
   /* Stil am Text (Farbe, Schrift, Grösse, Hintergrund): deckt die Auswahl genau einen <span> ab, ändert sich dessen style; sonst neuer <span style> */
   R.stilText = function (a, m, name, wert) {
@@ -705,7 +712,7 @@
     var html = '<style data-lw-stil="' + art + '">' + R.STIL[art] + '</style>';
     for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
     for (var j = 0; j < a.el.length; j++) if (a.el[j].tagName === 'body') return Q().fuegeEin(a, j + 1, html, 'anfang');
-    return fehl('aufbau');
+    return fehl('kopf');   // mac-cknoepfe: kein head/body (eigene Meldung)
   };
   /* Marker setzen und den nötigen Stilblock in einem Schritt (z. B. «Nicht drucken» + Druckregel) */
   R.attrsMitStil = function (a, qs, name, wert, art) {
@@ -1130,7 +1137,7 @@
     var c = Q().analysiere(src);
     for (var i = 0; i < c.el.length; i++) if (c.el[i].tagName === 'head') return Q().fuegeEin(c, i + 1, blk, 'ende');
     for (var j = 0; j < c.el.length; j++) if (c.el[j].tagName === 'body') return Q().fuegeEin(c, j + 1, blk, 'anfang');
-    return fehl('aufbau');
+    return fehl('kopf');   // mac-cknoepfe: kein head/body (eigene Meldung)
   };
 
   /* Fassungen für die Ausgabe (PDF, Vorführung): eine Kopie der Quelle mit eingesetzter Regel; nie als Schritt, nur für die Ausgabe */
@@ -1164,7 +1171,7 @@
     if (wert === null) return a.src;
     var html = '<meta name="' + esc(name) + '" content="' + esc(wert) + '">';
     for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
-    return fehl('aufbau');
+    return fehl('kopf');   // mac-cknoepfe: kein head/body (eigene Meldung)
   };
   R.metaLies = function (a, name) { var v = null; a.el.forEach(function (n) { if (v === null && n.tagName === 'meta' && attr(n, 'name') === name) v = attr(n, 'content'); }); return v; };
   /* Neues leeres Original: A4, eine Seite */
@@ -1183,7 +1190,7 @@
     var html = '<style data-lw-stil="' + escA(art) + '">' + css + '</style>';
     for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
     for (var j = 0; j < a.el.length; j++) if (a.el[j].tagName === 'body') return Q().fuegeEin(a, j + 1, html, 'anfang');
-    return fehl('aufbau');
+    return fehl('kopf');   // mac-cknoepfe: kein head/body (eigene Meldung)
   };
   R.stilBlockLies = function (a, art) { for (var i = 0; i < a.el.length; i++) { var n = a.el[i]; if (n.tagName === 'style' && attr(n, 'data-lw-stil') === art) { var L = ort(n); return a.src.slice(L.startTag.endOffset, L.endTag.startOffset); } } return null; };
   /* Seite quer: Kennzeichen an der Seite, Masse getauscht; Druck über eine benannte Seite (@page lw-quer) */
@@ -1216,7 +1223,7 @@
     var neu = escT(String(text).replace(/\s+/g, ' ').trim());
     if (t) { var L = ort(knoten(a, t)); return a.src.slice(0, L.startTag.endOffset) + neu + a.src.slice(L.endTag.startOffset); }
     for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, '<title>' + neu + '</title>', 'anfang');
-    return fehl('aufbau');
+    return fehl('kopf');   // mac-cknoepfe: kein head/body (eigene Meldung)
   };
   R.titelLies = function (a) { for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'title') return textliste(a.el[i], []).map(function (t) { return t.value; }).join(''); return ''; };
   /* Fussnoten: Verweis <sup data-lw-fnref="id"><a href="#lw-fn-id">N</a></sup>, Text am Ende der Seite in <aside data-lw-fussnoten>.
@@ -1262,7 +1269,7 @@
       src = vorher ? Q().fuegeEin(b, vorher, note, 'nach') : Q().fuegeEin(b, aside, note, 'anfang');
     } else {
       var ziel = p; if (!ziel) b.el.forEach(function (n, i) { if (n.tagName === 'body') ziel = i + 1; });
-      if (!ziel) return fehl('aufbau');
+      if (!ziel) return fehl('kopf');   // mac-cknoepfe
       src = Q().fuegeEin(b, ziel, '<aside data-lw-fussnoten="">' + note + '</aside>', 'ende');
     }
     if (istFehler(src)) return src;
@@ -2076,8 +2083,13 @@
     { oeffne: function (anker) { farbMenu(anker, 'Seitenfarbe (alle Seiten)', function (f) { B.fuehre('seite.farbe', f); }, 'Keine Farbe'); } });
   /* Ansicht und Überprüfen */
   def('zoom.100', function () { return true; }, function () { return zoom(1); });
-  def('zoom.einpassen', function () { return true; }, function () { var h = O().huelle(), b = h && h.querySelector('.lw-ho-buehne'), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!b || !f) return false; var w = f.contentDocument && f.contentDocument.documentElement ? f.contentDocument.documentElement.scrollWidth : 0; return zoom(w ? Math.max(0.3, Math.min(2, (b.clientWidth - 16) / w)) : 1); });
-  function zoom(z) { var h = O().huelle(), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!f) return false; B.zoom = z; f.style.zoom = z === 1 ? '' : String(Math.round(z * 100) / 100); toast('Zoom ' + Math.round(z * 100) + ' %'); return true; }
+  /* mac-cknoepfe: Einpassen = Seitenbreite (wie Word). Der Rahmen ist sandboxed (contentDocument = null), darum kam vorher immer 100 % heraus; die Breite meldet die Brücke («bereit»). */
+  def('zoom.einpassen', function () { return O().inhaltBreite && O().inhaltBreite() > 0 ? true : 'Die Breite der Seite ist noch nicht bekannt (die Ansicht lädt noch).'; }, function () {
+    var h = O().huelle(), b = h && h.querySelector('.lw-ho-buehne'), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!b || !f) return false;
+    var z = R.einpassZoom(b.clientWidth, O().inhaltBreite()); if (!z) { toast('Die Breite der Seite ist nicht bekannt.'); return false; }
+    return zoom(z, 'Einpassen (Seitenbreite): Zoom ');
+  });
+  function zoom(z, text) { var h = O().huelle(), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!f) return false; B.zoom = z; f.style.zoom = z === 1 ? '' : String(Math.round(z * 100) / 100); toast((text || 'Zoom ') + Math.round(z * 100) + ' %'); return true; }   // text: mac-cknoepfe
   def('zaehlen.zeigen', function () { return true; }, function () {
     var a = O().analyse(), t = [];
     (function lauf(n) { (n.childNodes || []).forEach(function (k) { if (k.nodeName === '#text') t.push(k.value); else if (k.tagName && !/^(script|style|template|head)$/.test(k.tagName)) lauf(k); }); })(a.doc);
@@ -2712,7 +2724,10 @@
   TEXTE.eins = 'Die Liste beginnt schon bei 1.';
   TEXTE.name = 'Bitte einen Namen ohne " < > & angeben.';
   TEXTE.fn = 'Diese Fussnote gibt es nicht mehr.';
-  if (!TEXTE.aufbau) TEXTE.aufbau = 'Die Datei hat keinen head- und keinen body-Teil.';
+  /* mac-cknoepfe: «aufbau» ist der allgemeine Fehler (Element würde wegfallen oder wandern, Text wie 35d); fehlt head/body, heisst der Fehler «kopf». Vorher
+     stand hier für «aufbau» der head/body-Satz, darum meldete «Formatierung löschen» fälschlich «keinen head- und keinen body-Teil». */
+  TEXTE.kopf = 'Die Datei hat keinen head- und keinen body-Teil.';
+  if (!TEXTE.aufbau) TEXTE.aufbau = 'Diese Änderung würde den Aufbau der Datei verändern. Nimm dafür das Code-Feld.';
   /* Änderung im head (Stilblock, title, Regel) oder nur an Attributen: alles im body rückt um gleich viele Elemente (auch 0, aber an andere Stellen); die Wahl wandert mit */
   function wahlVerschoben(a, neu) {
     var w = O().wahl(); if (!w || !w.q || typeof neu !== 'string') return undefined;

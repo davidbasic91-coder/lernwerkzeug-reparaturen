@@ -1135,7 +1135,9 @@
     W.addEventListener('load', function () {
       function fertig() {
         if (K.rolle) W.scrollTo(0, K.rolle);
-        sende({ art: 'bereit', seiten: qsa('section.page, div.page').length, hoehe: D.documentElement.scrollHeight });
+        /* mac-cknoepfe: breite = Breite des Inhalts (breiteste Seite section/div.page, sonst body) für «Einpassen»; der Rahmen ist sandboxed, das Werkzeug kann sie nicht selbst lesen */
+        var br = 0; Array.prototype.forEach.call(qsa('section.page, div.page'), function (s) { br = Math.max(br, s.offsetWidth || 0); }); if (!br && D.body) br = D.body.offsetWidth || 0;
+        sende({ art: 'bereit', seiten: qsa('section.page, div.page').length, hoehe: D.documentElement.scrollHeight, breite: br });
       }
       if (D.fonts && D.fonts.ready) D.fonts.ready.then(fertig, fertig); else fertig();
     });
@@ -1306,7 +1308,7 @@
     var n = +anzahl || 0, q = m.q;
     function mitQ(o, null0) { if (!ganz(q, null0 ? 0 : 1, n)) return null; o.q = q; return o; }
     switch (m.art) {
-      case 'bereit': return { art: 'bereit', seiten: ganz(m.seiten, 0, 1e6) ? m.seiten : 0, hoehe: zahl(m.hoehe) ? m.hoehe : 0 };
+      case 'bereit': { var be = { art: 'bereit', seiten: ganz(m.seiten, 0, 1e6) ? m.seiten : 0, hoehe: zahl(m.hoehe) ? m.hoehe : 0 }; if (ganz(m.breite, 1, 1e5)) be.breite = m.breite; return be; }   // mac-cknoepfe: breite für «Einpassen»
       case 'wahl': {
         if (!ganz(q, 0, n)) return null;
         if (q === 0) return wahr(m.von) ? { art: 'wahl', q: 0, kette: [], von: true } : { art: 'wahl', q: 0, kette: [] };

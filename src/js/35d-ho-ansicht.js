@@ -134,6 +134,7 @@
   O.quelle = function () { return S ? S.src : null; };
   O.wahl = function () { return S ? S.wahl : null; };
   O.huelle = function () { return S ? S.huelle : null; };
+  O.inhaltBreite = function () { return S && S.inhaltBreite || 0; };   // mac-cknoepfe: Breite des Inhalts im Rahmen (CSS-px, Meldung «bereit»)
   O.ungespeichert = function () { return !!(S && S.geaendert); };
   O.verteilt = function () { return !!(S && S.doc.verteilt); };
   /* Die Datei ging an Lernende (z. B. nach dem PDF mit Feldern): Feld-Warnung des Umbruchs (35g, felder). Wird im Dokument gespeichert. Auch über LW.melde('ho-verteilt', { id }). */
@@ -544,6 +545,7 @@
     switch (m.art) {
       case 'bereit':
         S.seitenImDom = m.seiten;
+        S.inhaltBreite = m.breite || 0;   // mac-cknoepfe: für «Einpassen» (35o)
         if (S.bauart === 'D' && m.seiten > 0) S.bauart = 'B';
         if (S.wahlNachLaden) { var q0 = S.wahlNachLaden; S.wahlNachLaden = 0; S.kanal.sende({ art: 'markiere', q: q0 }); }
         else if (S.wahl) { S.wahl = null; LW.melde('ho-wahl', null); }
