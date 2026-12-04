@@ -136,11 +136,9 @@
     if (hatQ) return { fehler: 'erz', satz: 'Die Markierung umfasst Text aus der Datei und Text, den das Skript erzeugt. Das geht nicht in einem Schritt: einzeln markieren.' };
     var o0 = m.o0, o1 = m.o1;
     if (m.stelle) {   // Schreibmarke ohne Markierung: das Wort an der Stelle (wie bei Text aus der Datei)
-      var w = m.texte[0] || '', s1 = o0, e1 = o0;
-      while (s1 > 0 && WORTZ.test(w.charAt(s1 - 1))) s1--;
-      while (e1 < w.length && WORTZ.test(w.charAt(e1))) e1++;
-      if (e1 <= s1) return fehl('keine');
-      o0 = s1; o1 = e1;
+      var gr = R.wortGrenzen(m.texte[0] || '', o0);   // nacht-fettwort: gleiche Wortgrenzen wie bei Text aus der Datei
+      if (!gr) return fehl('zwischen');
+      o0 = gr[0]; o1 = gr[1];
     }
     for (k = 0; k < n; k++) {
       if (st[k].art !== 'l') continue;
@@ -165,15 +163,25 @@
     return R.huelleErz(a, plan, bez, '<' + t + '>', '</' + t + '>', { varianten: tags.map(function (x) { return ['<' + x + '>', '</' + x + '>']; }), namen: tags });
   };
   /* Schreibmarke ohne Markierung: das Wort an der Stelle (wie Word) */
-  var WORTZ = /[0-9A-Za-zÀ-ÖØ-öø-ÿĀ-ſ_'’\-]/;
+  /* nacht-fettwort: Wortgrenzen wie Word. Wortzeichen: Buchstaben (inkl. Umlaute, ß, Akzente), Ziffern, Unterstrich, bedingter Trennstrich (U+00AD, steckt in Wörtern wie «Leistungs­erwartungen»).
+     Apostroph (' ’) gehört nur zum Wort, wenn auf beiden Seiten ein Wortzeichen steht («geht’s»). Der Bindestrich trennt (Word und Chrome-Doppelklick: «Lern-Ziel» sind zwei Wörter, der Strich gehört
+     keinem). Die Schreibmarke direkt am Wortrand (vor oder nach dem Wort) zählt zum Wort; zwischen Leerraum/Satzzeichen auf beiden Seiten: kein Wort -> null. */
+  var WORTZ = /[0-9A-Za-z_\u00AD\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u0370-\u03FF\u0400-\u04FF]/;
+  var APOS = /['\u2019]/;
+  function wz(w, i) { return i >= 0 && i < w.length && WORTZ.test(w.charAt(i)); }
+  function wz2(w, i) { return wz(w, i) || (i >= 0 && i < w.length && APOS.test(w.charAt(i)) && wz(w, i - 1) && wz(w, i + 1)); }
+  R.wortGrenzen = function (w, o) {
+    var s = o, e = o;
+    while (s > 0 && wz2(w, s - 1)) s--;
+    while (e < w.length && wz2(w, e)) e++;
+    return e > s && /[^\u00AD'\u2019]/.test(w.slice(s, e)) ? [s, e] : null;
+  };
   R.wort = function (a, m) {
     if (!m.stelle) return m;
-    var t = Q().textknoten(a, m.q)[m.i0], w = t ? t.wert : '', s = m.o0, e = m.o0;
-    while (s > 0 && WORTZ.test(w.charAt(s - 1))) s--;
-    while (e < w.length && WORTZ.test(w.charAt(e))) e++;
-    if (e <= s) return fehl('keine');
+    var t = Q().textknoten(a, m.q)[m.i0], w = t ? t.wert : '', g = R.wortGrenzen(w, m.o0);
+    if (!g) return fehl('zwischen');
     var n = {}; Object.keys(m).forEach(function (k) { n[k] = m[k]; });
-    n.o0 = s; n.o1 = e; n.stelle = false; n.texte = [w];
+    n.o0 = g[0]; n.o1 = g[1]; n.stelle = false; n.texte = [w];
     return n;
   };
   /* Zeichen-Offset im ganzen Text von q <-> (i, o); ende: an einer Knotengrenze zum vorderen Knoten */
@@ -1720,7 +1728,7 @@
   };
   B.sel = null; B.mehr = []; B.zieh = false; B.pinsel = null; B.ablage = null; B.zoom = 1;
 
-  var TEXTE = { keine: 'Zuerst Text in der Seite markieren oder ein Element anklicken.', kopie: 'Diese Stelle zeigt das Skript mehrfach. Bitte das Original wählen.',
+  var TEXTE = { keine: 'Zuerst Text in der Seite markieren oder ein Element anklicken.', zwischen: 'Die Schreibmarke steht zwischen Wörtern, nicht in einem Wort. Ein Wort anklicken (oder Text markieren, oder das ganze Element wählen); ein Format «für das nächste Getippte» kennt das Werkzeug nicht.', kopie: 'Diese Stelle zeigt das Skript mehrfach. Bitte das Original wählen.',
     skript: 'Dieser Text kommt vom Skript der Datei, nicht aus der HTML. Er lässt sich hier nicht ändern.', link: 'Diese Adresse ist nicht erlaubt (javascript:, data:, vbscript:).',
     folge: 'Die gewählten Elemente müssen direkt aufeinander folgen (gleiche Ebene).', gemischt: 'Die Auswahl ist teils Liste, teils nicht.', verbunden: 'Die Tabelle hat verbundene Zellen; Spalten gehen hier nicht.',
     letzte: 'Die letzte Zeile bzw. Spalte bleibt stehen.', rand: 'Weiter geht es nicht.', 'keine-gruppe': 'Das gewählte Element ist keine Gruppe.', einheit: 'Die Lage ist nicht in px angegeben.',
@@ -1766,11 +1774,15 @@
   function texte(erzOk) {   // erzOk (nacht-artb): der Befehl kann Text vom Skript (Zeichenkette mit HTML) formatieren; dann kommt { a, m, erz }
     return O().holeAuswahl().then(function (m) {
       var a = O().analyse();
+      /* nacht-fettwort: Eine Schreibmarke zählt nur, wenn sie in dem Element steht, das gewählt ist. Wurde ein anderes (z. B. grösseres) Element gewählt
+         (Klick auf den Rahmen/die Fläche, Elementwahl im Panel), ist die Schreibmarke ein Rest und das ganze Element gemeint. */
+      var wq0 = O().wahl() && O().wahl().q;
+      if (m && m.stelle && wq0 && m.q && wq0 !== m.q) m = null;
       if (m && m.q && m.grund === 'kopie') return { fehler: 'kopie' };
       if (m && m.q && m.i0 != null && !m.grund) {
         var f = R.pruefeAuswahl(a, m);
         if (f) { var ze = erzOk && f.fehler === 'skript' ? R.erzAuswahl(a, m) : null; return ze || f; }
-        if (m.stelle) { var w = R.wort(a, m); if (!w.fehler) { merkeWahl(a, w); return { a: a, m: w }; } }   // merkeWahl: nacht-par-f
+        if (m.stelle) { var w = R.wort(a, m); if (!w.fehler) { merkeWahl(a, w); return { a: a, m: w }; } return w; }   // merkeWahl: nacht-par-f; nacht-fettwort: Schreibmarke zwischen Wörtern: nichts tun (nicht auf das ganze Element ausweichen)
         else { merkeWahl(a, m); return { a: a, m: m }; }
       }
       var wq = O().wahl() && O().wahl().q, g = wq && ganzesElement(a, wq);
