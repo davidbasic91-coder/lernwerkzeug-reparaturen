@@ -1,0 +1,48 @@
+{
+ "mode": "voll",
+ "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-titel-tmp/arbeit/lernbegleiter-ls107.html",
+ "shaKopie": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "start": "2026-12-04T13:30:45.968Z",
+ "titel": [
+  {
+   "i": 23,
+   "id": "S4",
+   "titelVorher": "Was passt nicht? IPERKA",
+   "tooltipVorher": "Lernziel 6, Was passt nicht? IPERKA: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 6, Was passt nicht? IPERKA: Offen",
+   "eingabe": "Lernziel 6, ZQ23 Was passt nicht? IPERKA: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[23].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 6, ZQ23 Was passt nicht? IPERKA: Offen",
+   "pfadImHinweis": "uebungen[23].titel",
+   "download1": {
+    "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-titel-tmp/dl-23/1/lernbegleiter-ls107.html",
+    "bytes": 243296,
+    "sha": "e6a620461246a5eb2190e6cf775c7f72ef0d836c5ca100b1e7ea5f47f3dfcb9a",
+    "vergleich": "Kopie 243291 Bytes, sha 0405c26f7b4e12de\nDownload 243296 Bytes, sha e6a620461246a5eb\nerste Abweichung Byte 118093 | gemeinsames Ende ab Byte (Kopie) 118093 (Download) 118098\nalt-Bytes 0 '' | neu-Bytes 5 'ZQ23 '\nZusammenhang Kopie   : '\"abrufen\", \"typ\": \"ausreisser\", \"aufgabentyp\": 5, \"titel\": \"Was passt nicht? IPERKA\", \"auftrag\": \"<b'\nZusammenhang Download: '\"abrufen\", \"typ\": \"ausreisser\", \"aufgabentyp\": 5, \"titel\": \"ZQ23 Was passt nicht? IPERKA\", \"auftrag\": \"<b'\nausserhalb [p, Ende) verschieden: 0 (Präfix 118093 + Suffix 125198 = 243291 gleiche Bytes von 243291 bzw. 243296 )\nWort '\"titel\": \"Was passt nicht? IPERKA\"' an Byte 118083 ersetzt durch '\"titel\": \"ZQ23 Was passt nicht? IPERKA\"' -> Download == erwartete Datei: True | Vorkommen von '\"titel\": \"Was passt nicht? IPERKA\"' in der Kopie: 1\n"
+   },
+   "neuGeoeffnet": {
+    "tooltip": "Lernziel 6, ZQ23 Was passt nicht? IPERKA: Offen",
+    "anz": 42,
+    "mitMarke": 1,
+    "kopf": true
+   },
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 6, Was passt nicht? IPERKA: Offen",
+   "download2": {
+    "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-titel-tmp/dl-23/2/lernbegleiter-ls107.html",
+    "sha": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+    "gleichKopie": true
+   },
+   "bestanden": true
+  }
+ ],
+ "quelleVorGleichKopie": true,
+ "imRing": 42,
+ "bestanden": 1,
+ "von": 1,
+ "ende": "2026-12-04T13:31:32.248Z"
+}

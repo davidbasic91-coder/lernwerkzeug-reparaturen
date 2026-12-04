@@ -1,0 +1,48 @@
+{
+ "mode": "voll",
+ "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-titel-tmp/arbeit/lernbegleiter-ls107.html",
+ "shaKopie": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "start": "2026-12-04T13:28:06.748Z",
+ "titel": [
+  {
+   "i": 0,
+   "id": "F1",
+   "titelVorher": "Was hätte ein Plan geklärt?",
+   "tooltipVorher": "Lernziel 1, Was hätte ein Plan geklärt?: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 1, Was hätte ein Plan geklärt?: Offen",
+   "eingabe": "Lernziel 1, ZQ0 Was hätte ein Plan geklärt?: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[0].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 1, ZQ0 Was hätte ein Plan geklärt?: Offen",
+   "pfadImHinweis": "uebungen[0].titel",
+   "download1": {
+    "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-titel-tmp/dl-0/1/lernbegleiter-ls107.html",
+    "bytes": 243295,
+    "sha": "90c1bdce6f5b99ad64fa4bceba67fc9cc25a332793c60bd375390f75ff4759a5",
+    "vergleich": "Kopie 243291 Bytes, sha 0405c26f7b4e12de\nDownload 243295 Bytes, sha 90c1bdce6f5b99ad\nerste Abweichung Byte 71527 | gemeinsames Ende ab Byte (Kopie) 71527 (Download) 71531\nalt-Bytes 0 '' | neu-Bytes 4 'ZQ0 '\nZusammenhang Kopie   : 'll\": true, \"typ\": \"textmarker\", \"aufgabentyp\": 5, \"titel\": \"Was hätte ein Plan geklärt?\", \"auftrag'\nZusammenhang Download: 'll\": true, \"typ\": \"textmarker\", \"aufgabentyp\": 5, \"titel\": \"ZQ0 Was hätte ein Plan geklärt?\", \"auftrag'\nausserhalb [p, Ende) verschieden: 0 (Präfix 71527 + Suffix 171764 = 243291 gleiche Bytes von 243291 bzw. 243295 )\nWort '\"titel\": \"Was hätte ein Plan geklärt?\"' an Byte 71517 ersetzt durch '\"titel\": \"ZQ0 Was hätte ein Plan geklärt?\"' -> Download == erwartete Datei: True | Vorkommen von '\"titel\": \"Was hätte ein Plan geklärt?\"' in der Kopie: 1\n"
+   },
+   "neuGeoeffnet": {
+    "tooltip": "Lernziel 1, ZQ0 Was hätte ein Plan geklärt?: Offen",
+    "anz": 42,
+    "mitMarke": 1,
+    "kopf": true
+   },
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 1, Was hätte ein Plan geklärt?: Offen",
+   "download2": {
+    "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-titel-tmp/dl-0/2/lernbegleiter-ls107.html",
+    "sha": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+    "gleichKopie": true
+   },
+   "bestanden": true
+  }
+ ],
+ "quelleVorGleichKopie": true,
+ "imRing": 42,
+ "bestanden": 1,
+ "von": 1,
+ "ende": "2026-12-04T13:28:53.200Z"
+}

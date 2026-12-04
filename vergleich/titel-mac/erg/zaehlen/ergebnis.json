@@ -1,0 +1,769 @@
+{
+ "mode": "zaehlen",
+ "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/b-titel-tmp/arbeit/lernbegleiter-ls107.html",
+ "shaKopie": "0405c26f7b4e12dec881337d563a9bf12eba4e01fa20a51462e1322f92f9ff3f",
+ "start": "2026-12-04T13:19:33.979Z",
+ "titel": [
+  {
+   "i": 0,
+   "id": "F1",
+   "titelVorher": "Was hätte ein Plan geklärt?",
+   "tooltipVorher": "Lernziel 1, Was hätte ein Plan geklärt?: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 1, Was hätte ein Plan geklärt?: Offen",
+   "eingabe": "Lernziel 1, ZQ0 Was hätte ein Plan geklärt?: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[0].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 1, ZQ0 Was hätte ein Plan geklärt?: Offen",
+   "pfadImHinweis": "uebungen[0].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 1, Was hätte ein Plan geklärt?: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 1,
+   "id": "F2",
+   "titelVorher": "Wo steht Alois auf der Treppe?",
+   "tooltipVorher": "Lernziel 5, Wo steht Alois auf der Treppe?: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 5, Wo steht Alois auf der Treppe?: Offen",
+   "eingabe": "Lernziel 5, ZQ1 Wo steht Alois auf der Treppe?: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[1].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 5, ZQ1 Wo steht Alois auf der Treppe?: Offen",
+   "pfadImHinweis": "uebungen[1].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 5, Wo steht Alois auf der Treppe?: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 2,
+   "id": "F3",
+   "titelVorher": "Wozu braucht Damian seinen Tagesplan?",
+   "tooltipVorher": "Lernziel 4, Wozu braucht Damian seinen Tagesplan?: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 4, Wozu braucht Damian seinen Tagesplan?: Offen",
+   "eingabe": "Lernziel 4, ZQ2 Wozu braucht Damian seinen Tagesplan?: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[2].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 4, ZQ2 Wozu braucht Damian seinen Tagesplan?: Offen",
+   "pfadImHinweis": "uebungen[2].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 4, Wozu braucht Damian seinen Tagesplan?: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 3,
+   "id": "F4",
+   "titelVorher": "Wer hat das Ziel formuliert?",
+   "tooltipVorher": "Lernziel 7, Wer hat das Ziel formuliert?: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 7, Wer hat das Ziel formuliert?: Offen",
+   "eingabe": "Lernziel 7, ZQ3 Wer hat das Ziel formuliert?: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[3].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 7, ZQ3 Wer hat das Ziel formuliert?: Offen",
+   "pfadImHinweis": "uebungen[3].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 7, Wer hat das Ziel formuliert?: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 4,
+   "id": "F5",
+   "titelVorher": "Pierres erstes Ziel prüfen",
+   "tooltipVorher": "Lernziel 9, Pierres erstes Ziel prüfen: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 9, Pierres erstes Ziel prüfen: Offen",
+   "eingabe": "Lernziel 9, ZQ4 Pierres erstes Ziel prüfen: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[4].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 9, ZQ4 Pierres erstes Ziel prüfen: Offen",
+   "pfadImHinweis": "uebungen[4].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 9, Pierres erstes Ziel prüfen: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 5,
+   "id": "P1",
+   "titelVorher": "Memory: Planung und Planungsinstrumente",
+   "tooltipVorher": "Lernziel 2, Memory: Planung und Planungsinstrumente: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 2, Memory: Planung und Planungsinstrumente: Offen",
+   "eingabe": "Lernziel 2, ZQ5 Memory: Planung und Planungsinstrumente: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[5].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 2, ZQ5 Memory: Planung und Planungsinstrumente: Offen",
+   "pfadImHinweis": "uebungen[5].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 2, Memory: Planung und Planungsinstrumente: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 6,
+   "id": "P2",
+   "titelVorher": "Kreuzworträtsel: Aktivität",
+   "tooltipVorher": "Lernziel 3, Kreuzworträtsel: Aktivität: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 3, Kreuzworträtsel: Aktivität: Offen",
+   "eingabe": "Lernziel 3, ZQ6 Kreuzworträtsel: Aktivität: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[6].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 3, ZQ6 Kreuzworträtsel: Aktivität: Offen",
+   "pfadImHinweis": "uebungen[6].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 3, Kreuzworträtsel: Aktivität: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 7,
+   "id": "P3",
+   "titelVorher": "Quiz: Tagesplanung",
+   "tooltipVorher": "Lernziel 4, Quiz: Tagesplanung: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 4, Quiz: Tagesplanung: Offen",
+   "eingabe": "Lernziel 4, ZQ7 Quiz: Tagesplanung: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[7].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 4, ZQ7 Quiz: Tagesplanung: Offen",
+   "pfadImHinweis": "uebungen[7].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 4, Quiz: Tagesplanung: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 8,
+   "id": "P4",
+   "titelVorher": "Was passt nicht? Argumente zur Planung",
+   "tooltipVorher": "Lernziel 1, Was passt nicht? Argumente zur Planung: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 1, Was passt nicht? Argumente zur Planung: Offen",
+   "eingabe": "Lernziel 1, ZQ8 Was passt nicht? Argumente zur Planung: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[8].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 1, ZQ8 Was passt nicht? Argumente zur Planung: Offen",
+   "pfadImHinweis": "uebungen[8].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 1, Was passt nicht? Argumente zur Planung: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 9,
+   "id": "P5",
+   "titelVorher": "Für oder gegen eine Planung?",
+   "tooltipVorher": "Lernziel 1, Für oder gegen eine Planung?: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 1, Für oder gegen eine Planung?: Offen",
+   "eingabe": "Lernziel 1, ZQ9 Für oder gegen eine Planung?: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[9].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 1, ZQ9 Für oder gegen eine Planung?: Offen",
+   "pfadImHinweis": "uebungen[9].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 1, Für oder gegen eine Planung?: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 10,
+   "id": "P6",
+   "titelVorher": "Meine Haltung zur Planung",
+   "tooltipVorher": "Lernziel 1, Meine Haltung zur Planung: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 1, Meine Haltung zur Planung: Offen",
+   "eingabe": "Lernziel 1, ZQ10 Meine Haltung zur Planung: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[10].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 1, ZQ10 Meine Haltung zur Planung: Offen",
+   "pfadImHinweis": "uebungen[10].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 1, Meine Haltung zur Planung: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 11,
+   "id": "P7",
+   "titelVorher": "Stimmt das? Planung und Haltung",
+   "tooltipVorher": "Lernziel 1, Stimmt das? Planung und Haltung: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 1, Stimmt das? Planung und Haltung: Offen",
+   "eingabe": "Lernziel 1, ZQ11 Stimmt das? Planung und Haltung: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[11].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 1, ZQ11 Stimmt das? Planung und Haltung: Offen",
+   "pfadImHinweis": "uebungen[11].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 1, Stimmt das? Planung und Haltung: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 12,
+   "id": "P8",
+   "titelVorher": "Planung definieren",
+   "tooltipVorher": "Lernziel 2, Planung definieren: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 2, Planung definieren: Offen",
+   "eingabe": "Lernziel 2, ZQ12 Planung definieren: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[12].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 2, ZQ12 Planung definieren: Offen",
+   "pfadImHinweis": "uebungen[12].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 2, Planung definieren: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 13,
+   "id": "P9",
+   "titelVorher": "Planungsinstrumente erkennen",
+   "tooltipVorher": "Lernziel 2, Planungsinstrumente erkennen: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 2, Planungsinstrumente erkennen: Offen",
+   "eingabe": "Lernziel 2, ZQ13 Planungsinstrumente erkennen: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[13].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 2, ZQ13 Planungsinstrumente erkennen: Offen",
+   "pfadImHinweis": "uebungen[13].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 2, Planungsinstrumente erkennen: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 14,
+   "id": "P10",
+   "titelVorher": "Was Planung bedeutet",
+   "tooltipVorher": "Lernziel 2, Was Planung bedeutet: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 2, Was Planung bedeutet: Offen",
+   "eingabe": "Lernziel 2, ZQ14 Was Planung bedeutet: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[14].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 2, ZQ14 Was Planung bedeutet: Offen",
+   "pfadImHinweis": "uebungen[14].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 2, Was Planung bedeutet: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 15,
+   "id": "P11",
+   "titelVorher": "Einzelaktivität oder Gruppenaktivität?",
+   "tooltipVorher": "Lernziel 3, Einzelaktivität oder Gruppenaktivität?: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 3, Einzelaktivität oder Gruppenaktivität?: Offen",
+   "eingabe": "Lernziel 3, ZQ15 Einzelaktivität oder Gruppenaktivität?: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[15].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 3, ZQ15 Einzelaktivität oder Gruppenaktivität?: Offen",
+   "pfadImHinweis": "uebungen[15].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 3, Einzelaktivität oder Gruppenaktivität?: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 16,
+   "id": "P12",
+   "titelVorher": "Grundsätze einer erfolgreichen Aktivität",
+   "tooltipVorher": "Lernziel 3, Grundsätze einer erfolgreichen Aktivität: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 3, Grundsätze einer erfolgreichen Aktivität: Offen",
+   "eingabe": "Lernziel 3, ZQ16 Grundsätze einer erfolgreichen Aktivität: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[16].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 3, ZQ16 Grundsätze einer erfolgreichen Aktivität: Offen",
+   "pfadImHinweis": "uebungen[16].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 3, Grundsätze einer erfolgreichen Aktivität: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 17,
+   "id": "P13",
+   "titelVorher": "Stimmt das? Aktivität und Gruppe",
+   "tooltipVorher": "Lernziel 3, Stimmt das? Aktivität und Gruppe: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 3, Stimmt das? Aktivität und Gruppe: Offen",
+   "eingabe": "Lernziel 3, ZQ17 Stimmt das? Aktivität und Gruppe: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[17].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 3, ZQ17 Stimmt das? Aktivität und Gruppe: Offen",
+   "pfadImHinweis": "uebungen[17].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 3, Stimmt das? Aktivität und Gruppe: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 18,
+   "id": "P14",
+   "titelVorher": "Welcher Vorteil der Tagesplanung?",
+   "tooltipVorher": "Lernziel 4, Welcher Vorteil der Tagesplanung?: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 4, Welcher Vorteil der Tagesplanung?: Offen",
+   "eingabe": "Lernziel 4, ZQ18 Welcher Vorteil der Tagesplanung?: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[18].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 4, ZQ18 Welcher Vorteil der Tagesplanung?: Offen",
+   "pfadImHinweis": "uebungen[18].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 4, Welcher Vorteil der Tagesplanung?: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 19,
+   "id": "P15",
+   "titelVorher": "Vorteile an einem Praxisbeispiel",
+   "tooltipVorher": "Lernziel 4, Vorteile an einem Praxisbeispiel: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 4, Vorteile an einem Praxisbeispiel: Offen",
+   "eingabe": "Lernziel 4, ZQ19 Vorteile an einem Praxisbeispiel: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[19].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 4, ZQ19 Vorteile an einem Praxisbeispiel: Offen",
+   "pfadImHinweis": "uebungen[19].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 4, Vorteile an einem Praxisbeispiel: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 20,
+   "id": "S1",
+   "titelVorher": "Memory: Die sechs Schritte der Treppe",
+   "tooltipVorher": "Lernziel 5, Memory: Die sechs Schritte der Treppe: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 5, Memory: Die sechs Schritte der Treppe: Offen",
+   "eingabe": "Lernziel 5, ZQ20 Memory: Die sechs Schritte der Treppe: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[20].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 5, ZQ20 Memory: Die sechs Schritte der Treppe: Offen",
+   "pfadImHinweis": "uebungen[20].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 5, Memory: Die sechs Schritte der Treppe: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 21,
+   "id": "S2",
+   "titelVorher": "Kreuzworträtsel: IPERKA und Treppe",
+   "tooltipVorher": "Lernziel 6, Kreuzworträtsel: IPERKA und Treppe: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 6, Kreuzworträtsel: IPERKA und Treppe: Offen",
+   "eingabe": "Lernziel 6, ZQ21 Kreuzworträtsel: IPERKA und Treppe: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[21].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 6, ZQ21 Kreuzworträtsel: IPERKA und Treppe: Offen",
+   "pfadImHinweis": "uebungen[21].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 6, Kreuzworträtsel: IPERKA und Treppe: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 22,
+   "id": "S3",
+   "titelVorher": "Quizrunde: Die Treppe",
+   "tooltipVorher": "Lernziel 5, Quizrunde: Die Treppe: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 5, Quizrunde: Die Treppe: Offen",
+   "eingabe": "Lernziel 5, ZQ22 Quizrunde: Die Treppe: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[22].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 5, ZQ22 Quizrunde: Die Treppe: Offen",
+   "pfadImHinweis": "uebungen[22].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 5, Quizrunde: Die Treppe: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 23,
+   "id": "S4",
+   "titelVorher": "Was passt nicht? IPERKA",
+   "tooltipVorher": "Lernziel 6, Was passt nicht? IPERKA: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 6, Was passt nicht? IPERKA: Offen",
+   "eingabe": "Lernziel 6, ZQ23 Was passt nicht? IPERKA: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[23].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 6, ZQ23 Was passt nicht? IPERKA: Offen",
+   "pfadImHinweis": "uebungen[23].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 6, Was passt nicht? IPERKA: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 24,
+   "id": "S5",
+   "titelVorher": "Fragen und Punkte den Schritten der Treppe zuordnen",
+   "tooltipVorher": "Lernziel 5, Fragen und Punkte den Schritten der Treppe zuordnen: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 5, Fragen und Punkte den Schritten der Treppe zuordnen: Offen",
+   "eingabe": "Lernziel 5, ZQ24 Fragen und Punkte den Schritten der Treppe zuordnen: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[24].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 5, ZQ24 Fragen und Punkte den Schritten der Treppe zuordnen: Offen",
+   "pfadImHinweis": "uebungen[24].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 5, Fragen und Punkte den Schritten der Treppe zuordnen: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 25,
+   "id": "S6",
+   "titelVorher": "Die Schritte der Treppe ordnen",
+   "tooltipVorher": "Lernziel 5, Die Schritte der Treppe ordnen: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 5, Die Schritte der Treppe ordnen: Offen",
+   "eingabe": "Lernziel 5, ZQ25 Die Schritte der Treppe ordnen: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[25].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 5, ZQ25 Die Schritte der Treppe ordnen: Offen",
+   "pfadImHinweis": "uebungen[25].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 5, Die Schritte der Treppe ordnen: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 26,
+   "id": "S7",
+   "titelVorher": "Eine Aktivität mit der Treppe beschreiben",
+   "tooltipVorher": "Lernziel 5, Eine Aktivität mit der Treppe beschreiben: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 5, Eine Aktivität mit der Treppe beschreiben: Offen",
+   "eingabe": "Lernziel 5, ZQ26 Eine Aktivität mit der Treppe beschreiben: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[26].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 5, ZQ26 Eine Aktivität mit der Treppe beschreiben: Offen",
+   "pfadImHinweis": "uebungen[26].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 5, Eine Aktivität mit der Treppe beschreiben: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 27,
+   "id": "S8",
+   "titelVorher": "Fragen den Schritten von IPERKA zuordnen",
+   "tooltipVorher": "Lernziel 6, Fragen den Schritten von IPERKA zuordnen: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 6, Fragen den Schritten von IPERKA zuordnen: Offen",
+   "eingabe": "Lernziel 6, ZQ27 Fragen den Schritten von IPERKA zuordnen: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[27].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 6, ZQ27 Fragen den Schritten von IPERKA zuordnen: Offen",
+   "pfadImHinweis": "uebungen[27].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 6, Fragen den Schritten von IPERKA zuordnen: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 28,
+   "id": "S9",
+   "titelVorher": "IPERKA: Stimmt das?",
+   "tooltipVorher": "Lernziel 6, IPERKA: Stimmt das?: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 6, IPERKA: Stimmt das?: Offen",
+   "eingabe": "Lernziel 6, ZQ28 IPERKA: Stimmt das?: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[28].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 6, ZQ28 IPERKA: Stimmt das?: Offen",
+   "pfadImHinweis": "uebungen[28].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 6, IPERKA: Stimmt das?: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 29,
+   "id": "S10",
+   "titelVorher": "Eine Tagesplanung mit IPERKA beschreiben",
+   "tooltipVorher": "Lernziel 6, Eine Tagesplanung mit IPERKA beschreiben: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 6, Eine Tagesplanung mit IPERKA beschreiben: Offen",
+   "eingabe": "Lernziel 6, ZQ29 Eine Tagesplanung mit IPERKA beschreiben: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[29].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 6, ZQ29 Eine Tagesplanung mit IPERKA beschreiben: Offen",
+   "pfadImHinweis": "uebungen[29].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 6, Eine Tagesplanung mit IPERKA beschreiben: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 30,
+   "id": "Z1",
+   "titelVorher": "Memory: Fragen und Begriffe",
+   "tooltipVorher": "Lernziel 8, Memory: Fragen und Begriffe: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 8, Memory: Fragen und Begriffe: Offen",
+   "eingabe": "Lernziel 8, ZQ30 Memory: Fragen und Begriffe: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[30].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 8, ZQ30 Memory: Fragen und Begriffe: Offen",
+   "pfadImHinweis": "uebungen[30].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 8, Memory: Fragen und Begriffe: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 31,
+   "id": "Z2",
+   "titelVorher": "Kreuzworträtsel: Ziele und ihre Bedeutung",
+   "tooltipVorher": "Lernziel 7, Kreuzworträtsel: Ziele und ihre Bedeutung: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 7, Kreuzworträtsel: Ziele und ihre Bedeutung: Offen",
+   "eingabe": "Lernziel 7, ZQ31 Kreuzworträtsel: Ziele und ihre Bedeutung: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[31].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 7, ZQ31 Kreuzworträtsel: Ziele und ihre Bedeutung: Offen",
+   "pfadImHinweis": "uebungen[31].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 7, Kreuzworträtsel: Ziele und ihre Bedeutung: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 32,
+   "id": "Z3",
+   "titelVorher": "Quizrunde: fünf W und SMART",
+   "tooltipVorher": "Lernziel 8, Quizrunde: fünf W und SMART: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 8, Quizrunde: fünf W und SMART: Offen",
+   "eingabe": "Lernziel 8, ZQ32 Quizrunde: fünf W und SMART: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[32].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 8, ZQ32 Quizrunde: fünf W und SMART: Offen",
+   "pfadImHinweis": "uebungen[32].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 8, Quizrunde: fünf W und SMART: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 33,
+   "id": "Z4",
+   "titelVorher": "Was passt nicht? Ziele prüfen",
+   "tooltipVorher": "Lernziel 9, Was passt nicht? Ziele prüfen: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 9, Was passt nicht? Ziele prüfen: Offen",
+   "eingabe": "Lernziel 9, ZQ33 Was passt nicht? Ziele prüfen: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[33].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 9, ZQ33 Was passt nicht? Ziele prüfen: Offen",
+   "pfadImHinweis": "uebungen[33].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 9, Was passt nicht? Ziele prüfen: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 34,
+   "id": "Z5",
+   "titelVorher": "Lücken: Wozu Ziele?",
+   "tooltipVorher": "Lernziel 7, Lücken: Wozu Ziele?: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 7, Lücken: Wozu Ziele?: Offen",
+   "eingabe": "Lernziel 7, ZQ34 Lücken: Wozu Ziele?: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[34].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 7, ZQ34 Lücken: Wozu Ziele?: Offen",
+   "pfadImHinweis": "uebungen[34].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 7, Lücken: Wozu Ziele?: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 35,
+   "id": "Z6",
+   "titelVorher": "Sortieren: für wen sind Ziele wichtig?",
+   "tooltipVorher": "Lernziel 7, Sortieren: für wen sind Ziele wichtig?: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 7, Sortieren: für wen sind Ziele wichtig?: Offen",
+   "eingabe": "Lernziel 7, ZQ35 Sortieren: für wen sind Ziele wichtig?: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[35].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 7, ZQ35 Sortieren: für wen sind Ziele wichtig?: Offen",
+   "pfadImHinweis": "uebungen[35].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 7, Sortieren: für wen sind Ziele wichtig?: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 36,
+   "id": "Z7",
+   "titelVorher": "Markieren: die fünf W im Zielsatz",
+   "tooltipVorher": "Lernziel 8, Markieren: die fünf W im Zielsatz: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 8, Markieren: die fünf W im Zielsatz: Offen",
+   "eingabe": "Lernziel 8, ZQ36 Markieren: die fünf W im Zielsatz: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[36].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 8, ZQ36 Markieren: die fünf W im Zielsatz: Offen",
+   "pfadImHinweis": "uebungen[36].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 8, Markieren: die fünf W im Zielsatz: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 37,
+   "id": "Z8",
+   "titelVorher": "Auswahl: das richtig formulierte Ziel",
+   "tooltipVorher": "Lernziel 8, Auswahl: das richtig formulierte Ziel: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 8, Auswahl: das richtig formulierte Ziel: Offen",
+   "eingabe": "Lernziel 8, ZQ37 Auswahl: das richtig formulierte Ziel: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[37].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 8, ZQ37 Auswahl: das richtig formulierte Ziel: Offen",
+   "pfadImHinweis": "uebungen[37].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 8, Auswahl: das richtig formulierte Ziel: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 38,
+   "id": "Z9",
+   "titelVorher": "Offen: ein Ziel formulieren",
+   "tooltipVorher": "Lernziel 8, Offen: ein Ziel formulieren: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 8, Offen: ein Ziel formulieren: Offen",
+   "eingabe": "Lernziel 8, ZQ38 Offen: ein Ziel formulieren: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[38].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 8, ZQ38 Offen: ein Ziel formulieren: Offen",
+   "pfadImHinweis": "uebungen[38].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 8, Offen: ein Ziel formulieren: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 39,
+   "id": "Z10",
+   "titelVorher": "Stimmt es? Ziele prüfen",
+   "tooltipVorher": "Lernziel 9, Stimmt es? Ziele prüfen: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 9, Stimmt es? Ziele prüfen: Offen",
+   "eingabe": "Lernziel 9, ZQ39 Stimmt es? Ziele prüfen: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[39].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 9, ZQ39 Stimmt es? Ziele prüfen: Offen",
+   "pfadImHinweis": "uebungen[39].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 9, Stimmt es? Ziele prüfen: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 40,
+   "id": "Z11",
+   "titelVorher": "Auswahl: ein fremdes Ziel prüfen",
+   "tooltipVorher": "Lernziel 9, Auswahl: ein fremdes Ziel prüfen: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 9, Auswahl: ein fremdes Ziel prüfen: Offen",
+   "eingabe": "Lernziel 9, ZQ40 Auswahl: ein fremdes Ziel prüfen: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[40].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 9, ZQ40 Auswahl: ein fremdes Ziel prüfen: Offen",
+   "pfadImHinweis": "uebungen[40].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 9, Auswahl: ein fremdes Ziel prüfen: Offen",
+   "bestanden": true
+  },
+  {
+   "i": 41,
+   "id": "Z12",
+   "titelVorher": "Offen: ein fremdes Ziel verbessern",
+   "tooltipVorher": "Lernziel 9, Offen: ein fremdes Ziel verbessern: Offen",
+   "rechtsklicks": 1,
+   "dialogWert": "Lernziel 9, Offen: ein fremdes Ziel verbessern: Offen",
+   "eingabe": "Lernziel 9, ZQ41 Offen: ein fremdes Ziel verbessern: Offen",
+   "toasts": [
+    "Geändert: Das Skript der Datei erzeugt den neuen Text. Der Wert steht in den Daten der Datei («uebungen[41].titel», JSON-Block «daten»). «titel» wird im Skript an 19 Stellen gelesen (Zeilen 526, 558, 560, 576, 636, 640, 645, 928 …): die Änderung erscheint überall dort, nicht nur hier."
+   ],
+   "quelleNurDieserTitel": true,
+   "tooltipNachher": "Lernziel 9, ZQ41 Offen: ein fremdes Ziel verbessern: Offen",
+   "pfadImHinweis": "uebungen[41].titel",
+   "rueckgaengigQuelleGleich": true,
+   "tooltipNachRueck": "Lernziel 9, Offen: ein fremdes Ziel verbessern: Offen",
+   "bestanden": true
+  }
+ ],
+ "quelleVorGleichKopie": true,
+ "imRing": 42,
+ "bestanden": 42,
+ "von": 42,
+ "ende": "2026-12-04T13:27:56.835Z"
+}
