@@ -301,7 +301,8 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   pruefe('Adresse je Teil kodiert (Leerzeichen, ü, Anführungszeichen)', ex[0].t[ex[0].t.length - 3 + 0 - 0] !== undefined && ex[0].t.some(function (x) { return x.indexOf('file:///Users/x/Dok%20%C3%BC/.a') === 0 && x.indexOf(' ') < 0 && x.indexOf('%22c%22') > 0; }));
   pruefe('Lauf 1: Messskript drin', w.inhalte[0].text.indexOf('BSLAGE') > 0 && w.inhalte[0].text.indexOf('<script>') > 0);
   pruefe('Lauf 2: kein Messskript', w.inhalte[1].text.indexOf('BSLAGE') < 0 && w.inhalte[1].text.indexOf('<script>') < 0);
-  pruefe('Lauf 2: Quelle unverändert (nach BOM)', w.inhalte[1].text === '\uFEFF' + doc().html);
+  // nacht-par-j: Lauf 2 = Quelle mit A4-Vorgabe gleich nach <head> (sonst unverändert)
+  pruefe('Lauf 2: Quelle unverändert ausser A4-Vorgabe (nach BOM)', w.inhalte[1].text === '\uFEFF' + doc().html.replace('<head>', '<head><style>@page{size:A4}</style>'));
   pruefe('kein <base>', w.inhalte[0].text.indexOf('<base') < 0 && w.inhalte[1].text.indexOf('<base') < 0);
   pruefe('Arbeitsdatei mit BOM', w.inhalte[1].bytes[0] === 0xEF && w.inhalte[1].bytes[1] === 0xBB && w.inhalte[1].bytes[2] === 0xBF);
   gleich('nach dem Lauf: nichts übrig', spuren(w), []);
@@ -396,6 +397,26 @@ function spuren(w) { return Object.keys(w.map).filter(function (k) { return k.in
   var wn = bauen({ chromeOrt: [CHROME] });
   r = await wn.H.erzeuge(doc({ dateiPfad: undefined }));
   pruefe('ohne Dateipfad: Arbeitsdatei im Temp-Ordner', /\/Temp\/\.dokument\.html\.lw-druck\.html$/.test(wn.inhalte[0].datei));
+  /* ---- nacht-par-j: A4-Vorgabe für den Druck (Chrome headless druckt ohne @page-Grösse US Letter) ---- */
+  (function () {
+    var H2 = bauen().H, V = '<style>@page{size:A4}</style>';
+    gleich('A4: gleich nach <head>', H2.a4Vorgabe('<!DOCTYPE html><html><head><title>t</title></head><body>x</body></html>'),
+      '<!DOCTYPE html><html><head>' + V + '<title>t</title></head><body>x</body></html>');
+    gleich('A4: <head> mit Attributen', H2.a4Vorgabe('<!doctype html>\n<html lang="de"><head data-x="1">\n<style>@page{size:A4 landscape}</style></head></html>'),
+      '<!doctype html>\n<html lang="de"><head data-x="1">' + V + '\n<style>@page{size:A4 landscape}</style></head></html>');
+    pruefe('A4: eigene @page-Grösse der Datei steht danach (gewinnt)', (function () { var x = H2.a4Vorgabe('<!DOCTYPE html><html><head><style>@page{size:A4 landscape}</style></head></html>'); return x.indexOf(V) < x.indexOf('landscape'); })());
+    gleich('A4: ohne <head>-Tag nach dem Doctype', H2.a4Vorgabe('<!DOCTYPE html><p>x</p>'), '<!DOCTYPE html>' + V + '<p>x</p>');
+    gleich('A4: ohne Doctype und ohne <head> vorn', H2.a4Vorgabe('<p>x</p>'), V + '<p>x</p>');
+    gleich('A4: BOM bleibt vorn', H2.a4Vorgabe('\uFEFF<!DOCTYPE html><html><head></head></html>'), '\uFEFF<!DOCTYPE html><html><head>' + V + '</head></html>');
+    gleich('A4: <head> im Kommentar zählt nicht', H2.a4Vorgabe('<!DOCTYPE html><!-- <head> --><html><head></head></html>'), '<!DOCTYPE html><!-- <head> --><html><head>' + V + '</head></html>');
+  })();
+  var wa = bauen({ chromeOrt: [CHROME] });
+  await wa.H.erzeuge(doc({ bauart: 'D' }));
+  pruefe('A4: auch beim Druck ohne Felder (Bauart D)', wa.inhalte[0].text.indexOf('@page{size:A4}') > 0);
+  var wm = bauen({ chromeOrt: [CHROME] });
+  await wm.H.erzeuge(doc());
+  pruefe('A4: nicht im Messlauf', wm.inhalte[0].text.indexOf('@page{size:A4}') < 0 && wm.inhalte[1].text.indexOf('@page{size:A4}') > 0);
+
   /* ---- dateitext hat Vorrang vor html ---- */
   var wt = bauen({ chromeOrt: [CHROME] });
   await wt.H.erzeuge(doc({ dateitext: '<html><body><section class="page" id="t1">DT</section></body></html>' }));

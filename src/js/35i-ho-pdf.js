@@ -163,6 +163,32 @@
   }
   P.einspritzen = einspritzen;
 
+  /* nacht-par-j: Papiergrösse A4 als Vorgabe für den Druck. Ohne eigene «@page { size }» druckt Chrome headless US Letter (612 × 792 pt;
+     gemessen an zf-ls105, zf-ls204-lp, lernbegleiter-ls107, modell-folien). Die Regel steht VOR allen Regeln der Datei (gleich nach <head>,
+     sonst nach dem Doctype), darum gewinnt eine eigene @page-Grösse der Datei (spätere Regel gewinnt). Nur in der Arbeitsdatei, nie im Original. */
+  var A4_VORGABE = '<style>@page{size:A4}<\/style>';
+  function a4Stelle(text) {
+    try {
+      var Q = window.LW && window.LW.hoQuelle;
+      if (!Q || !Q.analysiere) return -1;
+      var bom = text.charAt(0) === '\uFEFF' ? 1 : 0, doc = Q.analysiere(text.slice(bom)).doc, kopf = -1, typ = -1;
+      (doc.childNodes || []).forEach(function (k) {
+        if (k.nodeName === '#documentType' && k.sourceCodeLocation) typ = k.sourceCodeLocation.endOffset;
+        if (k.tagName === 'html') (k.childNodes || []).forEach(function (h) {
+          if (h.tagName === 'head' && h.sourceCodeLocation && h.sourceCodeLocation.startTag) kopf = h.sourceCodeLocation.startTag.endOffset;
+        });
+      });
+      var pos = kopf >= 0 ? kopf : typ;
+      return pos < 0 ? -1 : pos + bom;
+    } catch (e) { return -1; }
+  }
+  function a4Vorgabe(text) {
+    var pos = a4Stelle(text);
+    if (pos < 0) return /^\uFEFF?\s*<!doctype/i.test(text) ? text : A4_VORGABE + text;   // ohne Parser: nur ohne Doctype vorn anfügen (Doctype muss zuerst stehen)
+    return text.slice(0, pos) + A4_VORGABE + text.slice(pos);
+  }
+  P.a4Vorgabe = a4Vorgabe;
+
   /* BSLAGE aus dem DOM-Auszug lesen; null, wenn nicht vorhanden oder nicht lesbar */
   var BENANNT = { quot: '"', lt: '<', gt: '>', amp: '&', apos: "'", nbsp: '\u00a0' };
   function entitaeten(s) {   // einmal durchlaufen: «&amp;amp;» wird «&amp;», nicht «&»
@@ -295,7 +321,7 @@
       }
 
       melde('Drucken …');
-      await d.fs.writeFile(arbeit, bytesMitBom(text));
+      await d.fs.writeFile(arbeit, bytesMitBom(a4Vorgabe(text)));   // nacht-par-j: A4 als Vorgabe (siehe a4Vorgabe)
       var r2 = await chromeLauf(d, chrome, temp, { flags: FLAGS_DRUCK.concat(['--print-to-pdf=' + pdfPfad]), url: url }, null);
       var pdf;
       try { pdf = new Uint8Array(await d.fs.readFile(pdfPfad)); } catch (e) { pdf = null; }
