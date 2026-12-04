@@ -173,6 +173,8 @@
     f.addEventListener('change', weiter); f.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); weiter(); } });
     return el('div', { class: 'lw-ho-zeile' }, [el('label', { for: id, text: label }), f]);
   }
+  /* F5 (Welle 1): leeres Feld = Angabe entfernen, 0 = 0 setzen, Unsinn = Hinweis */
+  function zahlSetzen(id, feld, v) { var w = B.zahlEingabe(v); if (w === undefined) { LW.ui.toast('Bitte eine Zahl eingeben (leer = Angabe entfernen).', 'hinweis'); return; } B.fuehre(id, { feld: feld, wert: w }); }
   function textVon(a, q) { try { return Q().textknoten(a, q).map(function (t) { return t.wert; }).join('').replace(/\s+/g, ' ').trim(); } catch (e) { return ''; } }
   function kurz(t, n) { t = String(t || ''); return t.length > n ? t.slice(0, n - 1) + '…' : t; }
   function waehlen(q) { return function () { O().waehle(q, true); }; }
@@ -191,9 +193,9 @@
         zahlFeld('Grösse (pt)', sz && /pt$/.test(sz) ? parseFloat(sz) : '', function (v) { B.fuehre('text.groesse', v ? +v : null); }),
         gruppe('Ausrichtung', [bk('Links', 'text.aus-links'), bk('Mitte', 'text.aus-mitte'), bk('Rechts', 'text.aus-rechts'), bk('Blocksatz', 'text.aus-block')]),
         zahlFeld('Zeilenabstand', '', function (v) { B.fuehre('text.zeilenabstand', v || 'auto'); }),
-        zahlFeld('Einzug links (mm)', '', function (v) { B.fuehre('vorlage.einzug', { feld: 'links', wert: +v || 0 }); }),
-        zahlFeld('Abstand davor (pt)', '', function (v) { B.fuehre('vorlage.abstand', { feld: 'davor', wert: +v || 0 }); }),
-        zahlFeld('Abstand danach (pt)', '', function (v) { B.fuehre('vorlage.abstand', { feld: 'danach', wert: +v || 0 }); }),
+        zahlFeld('Einzug links (mm)', '', function (v) { zahlSetzen('vorlage.einzug', 'links', v); }),
+        zahlFeld('Abstand davor (pt)', '', function (v) { zahlSetzen('vorlage.abstand', 'davor', v); }),
+        zahlFeld('Abstand danach (pt)', '', function (v) { zahlSetzen('vorlage.abstand', 'danach', v); }),
         gruppe('Liste', [bk('Aufzählung', 'liste.punkt'), bk('Nummerierung', 'liste.nummer'), bk('Einrücken', 'liste.einruecken'), bk('Ausrücken', 'liste.ausruecken')]),
         gruppe('Umbruch', [bk('Seitenumbruch davor', 'absatz.seitenumbruch'), bk('Nicht vom nächsten Absatz trennen', 'absatz.zusammenhalten'), bk('Zeilen nicht trennen', 'absatz.zeilen-zusammenhalten'), bk('Silbentrennung', 'sprache.silbentrennung')])
       ]);

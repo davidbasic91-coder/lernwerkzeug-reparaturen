@@ -2481,8 +2481,10 @@
   def('absatz.abschnitt', zielGrund, function () { return mitBloecken('Abschnittsumbruch', function (a, qs) { return R.abschnitt(a, qs); }); },
     { gedrueckt: blockGedrueckt(function (a, q) { return R.attr(a, q, R.MARKER.abschnitt) != null; }) });
   def('sprache.silbentrennung', zielGrund, function () { return mitBloecken('Silbentrennung', function (a, qs) { return R.stilUm(a, qs, 'hyphens', 'auto'); }); });
-  def('vorlage.einzug', zielGrund, function (arg) { var f = arg && arg.feld === 'rechts' ? 'margin-right' : 'margin-left', v = arg ? arg.wert / 10 : 0; return mitBloecken('Einzug', function (a, qs) { var o = {}; o[f] = v ? v + 'cm' : null; return R.stile(a, qs, o); }); });
-  def('vorlage.abstand', zielGrund, function (arg) { var f = arg && arg.feld === 'danach' ? 'margin-bottom' : 'margin-top', v = arg ? arg.wert : 0; return mitBloecken('Abstand', function (a, qs) { var o = {}; o[f] = v + 'pt'; return R.stile(a, qs, o); }); });
+  /* Einzug/Abstand (F5, Welle 1): 0 ist ein Wert und wird als «0cm»/«0pt» geschrieben (wie in Word «0 pt»). Die Angabe entfernt nur der eigene Weg: wert null
+     (leeres Feld im Reiter Element, B.zahlEingabe). */
+  def('vorlage.einzug', zielGrund, function (arg) { var f = arg && arg.feld === 'rechts' ? 'margin-right' : 'margin-left', w = arg ? arg.wert : 0; return mitBloecken('Einzug', function (a, qs) { var o = {}; o[f] = w === null ? null : (w || 0) / 10 + 'cm'; return R.stile(a, qs, o); }); });
+  def('vorlage.abstand', zielGrund, function (arg) { var f = arg && arg.feld === 'danach' ? 'margin-bottom' : 'margin-top', w = arg ? arg.wert : 0; return mitBloecken('Abstand', function (a, qs) { var o = {}; o[f] = w === null ? null : (w || 0) + 'pt'; return R.stile(a, qs, o); }); });
   /* Formatvorlagen: Tags und Klassen der Datei (35j) */
   def('vorlage.setzen', zielGrund, function (id) {
     id = String(id || '');
@@ -4383,9 +4385,11 @@
     return {
       grund: hatZiel() ? null : TEXTE.keine,
       lese: function () { var zz = zahlZiel(); if (!zz) return 0; var v = R.stilWert(zz.a, zz.q, z[0]); return v && new RegExp('^-?[\\d.]+' + z[1] + '$').test(v) ? parseFloat(v) : 0; },
-      schreibe: function (v) { mitBloecken(t.label || 'Abstand', function (a, qs) { var o = {}; o[z[0]] = v ? v + z[1] : null; return R.stile(a, qs, o); }); }
+      schreibe: function (v) { return mitBloecken(t.label || 'Abstand', function (a, qs) { var o = {}; o[z[0]] = v === null || v === undefined ? null : v + z[1]; return R.stile(a, qs, o); }); }   // F5: 0 bleibt 0 (nicht löschen)
     };
   };
+  /* Text eines Zahlfelds (Reiter Element) -> Wert: leer = null (Angabe entfernen), Zahl (auch 0, Komma), sonst undefined (nichts tun) */
+  B.zahlEingabe = function (text) { var t = String(text == null ? '' : text).trim().replace(',', '.'); if (t === '') return null; return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : undefined; };
 
   /* ---------- Umleitung von LW.befehlAktiv / LW.fuehreAus und den Band-Helfern (nur solange offen) ---------- */
   var umgeleitet = false;
