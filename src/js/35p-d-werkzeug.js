@@ -53,7 +53,7 @@
   /* ---------- Doppelseiten (seite.doppelseiten): nur Ansicht am Bildschirm als Druckbogen, gespiegelte Ränder auch im Druck ---------- */
   D.doppelseitenCss = function (spiegel) {
     var P = ':is(section,div,article).page', H = ':has(>' + P + ')';
-    var css = '\n@media screen{' + H + '{display:grid!important;grid-template-columns:repeat(2,max-content);justify-content:center;align-items:start;column-gap:0!important}' +
+    var css = '\n@media screen{' + H + '{display:grid!important;grid-template-columns:repeat(2,max-content);justify-content:safe center;align-items:start;column-gap:0!important}' +
       H + '>:not(.page){grid-column:1/-1}' + H + '>.page{margin-left:0!important;margin-right:0!important}' + H + '>.page:first-of-type{grid-column:2}}';
     if (spiegel && spiegel.links != null && spiegel.rechts != null && spiegel.links !== spiegel.rechts) css += '\n' + P + ':nth-of-type(even){padding-left:' + spiegel.rechts + '!important;padding-right:' + spiegel.links + '!important}';
     return css + '\n';

@@ -41,6 +41,7 @@ var d1 = D.doppelseiten(a, true, { links: '20mm', rechts: '12mm' });
 enthaelt('S1 Stilblock', d1, '<style data-lw-stil="doppelseiten">');
 enthaelt('S1 Raster nur am Bildschirm', d1, '@media screen{:has(>:is(section,div,article).page){display:grid');
 enthaelt('S1 erste Seite rechts', d1, '>.page:first-of-type{grid-column:2}');
+enthaelt('S1 breite Seiten bleiben erreichbar (safe center)', d1, 'justify-content:safe center');
 enthaelt('S1 gespiegelte Ränder', d1, ':nth-of-type(even){padding-left:12mm!important;padding-right:20mm!important}');
 undo('S1', H, d1);
 pruefe('S1 an erkannt', D.doppelseitenAn(Q.analysiere(d1)) && !D.doppelseitenAn(a));
