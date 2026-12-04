@@ -889,7 +889,7 @@
     merkeAbdruck();   // Ausgangspunkt: welche Seiten der automatische Umbruch anfassen darf (Entscheid David)
     var t = [];
     if (O.netz(a)) t.push('Diese Datei lädt Inhalte aus dem Netz (Schriften, Bilder, Skripte). In der Ansicht ist das erlaubt.');
-    if (LW.ablage.art === 'browser' && src.length > 4e6) t.push('Diese Datei ist sehr gross. Der Speicher des Browsers reicht dafür wahrscheinlich nicht; lade sie nach dem Bearbeiten herunter.');
+    if (LW.ablage.art === 'browser' && !LW.ablage.idbDa && src.length > 4e6) t.push('Diese Datei ist sehr gross. Der Speicher des Browsers reicht dafür wahrscheinlich nicht; lade sie nach dem Bearbeiten herunter.');   // nacht-ablage: mit IndexedDB reicht der Speicher, der Hinweis bleibt nur ohne
     if (S.bauart === 'B') t.push('Das Skript dieser Datei baut die Seiten selbst. Ändern lässt sich nur Text, der genau einmal vorkommt; Kopien und Text vom Skript nicht.');
     t.forEach(function (x) { hinweise.appendChild(el('p', { class: 'lw-ho-hinweis lw-text-leise', text: x })); });
     zeigeBauart(); zeigeStand();
