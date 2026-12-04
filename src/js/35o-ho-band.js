@@ -1129,10 +1129,10 @@
     if (w) o.height = 'auto'; else if (h) o.width = 'auto'; else if (!R.stilWert(a, q, 'object-fit') && !R.stilWert(a, q, 'aspect-ratio')) return fehl('verhaeltnis');
     return R.stile(a, [q], o);
   };
-  R.zuschneiden = function (a, q, p) {   // p = {oben, rechts, unten, links} in % des Bildes; alles 0 = Zuschnitt weg. CSS object-view-box (Chrome)
+  R.zuschneiden = function (a, q, p) {   // p = {oben, rechts, unten, links} in % des Bildes; alles 0 = Zuschnitt weg; negativ = Rand erweitern (abc-C1 2b-4, Chrome nimmt inset(-10% …) an, gemessen). CSS object-view-box (Chrome)
     if (!R.istBild(a, q)) return fehl('bild');
     var v = ['oben', 'rechts', 'unten', 'links'].map(function (k) { var x = parseFloat(String(p[k] == null ? 0 : p[k]).replace(',', '.')); return isFinite(x) ? x : NaN; });
-    if (v.some(function (x) { return isNaN(x) || x < 0 || x >= 100; }) || v[0] + v[2] >= 100 || v[1] + v[3] >= 100) return fehl('prozent');
+    if (v.some(function (x) { return isNaN(x) || x <= -100 || x >= 100; }) || v[0] + v[2] >= 100 || v[1] + v[3] >= 100) return fehl('prozent');
     var leer = v.every(function (x) { return !x; });
     return R.stile(a, [q], { 'object-view-box': leer ? null : 'inset(' + v.map(function (x) { return x + '%'; }).join(' ') + ')' });
   };
@@ -3293,7 +3293,7 @@
   TEXTE.zwei = 'Zuerst das Vorbild anklicken, dann die anderen mit Shift-Klick dazu wählen.';
   TEXTE.bild = 'Zuerst ein Bild anklicken.';
   TEXTE.verhaeltnis = 'Das Bild hat keine eigene Breite oder Höhe; es steht schon im Originalverhältnis.';
-  TEXTE.prozent = 'Bitte Werte von 0 bis unter 100 % angeben; oben + unten und links + rechts zusammen unter 100 %.';
+  TEXTE.prozent = 'Bitte Werte über -100 und unter 100 % angeben (negativ erweitert den Rand); oben + unten und links + rechts zusammen unter 100 %.';
   TEXTE.masse = 'Für mindestens ein Element fehlt die Messung aus der Ansicht. Bitte die Elemente neu anklicken.';
   B.rechtecke = {};
   LW.an('ho-wahl', function (w) { if (w && w.q && w.rechteck) B.rechtecke[w.q] = w.rechteck; });
@@ -3319,7 +3319,7 @@
   def('bild.verhaeltnis', bildGrund, function () { return schreibe('Originalverhältnis', R.verhaeltnis(O().analyse(), bildQ()), { umbruch: true }); });
   def('bild.zuschneiden-prozent', bildGrund, function () {
     var a = O().analyse(), q = bildQ(), j = R.zuschnittLies(a, q);
-    return B.formular('Bild zuschneiden (Prozent des Bildes)', [{ name: 'oben', label: 'Oben (%)', wert: String(j.oben) }, { name: 'rechts', label: 'Rechts (%)', wert: String(j.rechts) }, { name: 'unten', label: 'Unten (%)', wert: String(j.unten) }, { name: 'links', label: 'Links (%)', wert: String(j.links) }], 'Zuschneiden').then(function (r) {
+    return B.formular('Bild zuschneiden (Prozent des Bildes; negativ = Rand erweitern)', [{ name: 'oben', label: 'Oben (%)', wert: String(j.oben) }, { name: 'rechts', label: 'Rechts (%)', wert: String(j.rechts) }, { name: 'unten', label: 'Unten (%)', wert: String(j.unten) }, { name: 'links', label: 'Links (%)', wert: String(j.links) }], 'Zuschneiden').then(function (r) {
       return r ? schreibe('Bild zuschneiden', R.zuschneiden(O().analyse(), q, r), { umbruch: true }) : false;
     });
   });

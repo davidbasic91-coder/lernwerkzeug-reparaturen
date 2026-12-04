@@ -86,6 +86,14 @@ function rein(h) { S.laden(h); }
     pruefe('N3b Rückgängig = Original-Bytes', sha(undo(HO, o1)) === sha(HO));
   }
   gleich('N3b leerer Name bleibt abgelehnt (wahrer Grund)', R.objektformatNeu(ao, qa, '   '), { fehler: 'name' });
+  /* ===== C1 2b-4: Bild zuschneiden mit negativen Prozent (Rand erweitern, wie Word) ===== */
+  var HB = '<!DOCTYPE html><html><head><title>t</title></head><body><p>x</p><img id="i" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="50" height="50"></body></html>', ab = Q.analysiere(HB), qi = 0; ab.el.forEach(function (n, k) { if (n.tagName === 'img') qi = k + 1; });
+  var z1 = R.zuschneiden(ab, qi, { oben: '-10', rechts: '0', unten: '5', links: '-2,5' });
+  pruefe('N4 negative Werte: object-view-box mit negativem inset (ist: ' + JSON.stringify(z1).slice(-90) + ')', typeof z1 === 'string' && /object-view-box:inset\(-10% 0% 5% -2\.5%\)/.test(z1));
+  pruefe('N4 Rückgängig = Original-Bytes', typeof z1 === 'string' && sha(undo(HB, z1)) === sha(HB));
+  gleich('N4 Lesen gibt die negativen Werte zurück', typeof z1 === 'string' ? R.zuschnittLies(Q.analysiere(z1), qi) : null, { oben: -10, rechts: 0, unten: 5, links: -2.5 });
+  gleich('N4 zu stark negativ (≤ -100) bleibt abgelehnt mit Grund', R.zuschneiden(ab, qi, { oben: -100, rechts: 0, unten: 0, links: 0 }), { fehler: 'prozent' });
+  gleich('N4 oben + unten ≥ 100 bleibt abgelehnt', R.zuschneiden(ab, qi, { oben: 60, rechts: 0, unten: 40, links: 0 }), { fehler: 'prozent' });
 //@@ENDE@@
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);
