@@ -571,8 +571,7 @@
       if (knoten(a, L).tagName !== art) return Q().benenneUm(a, L, art);
       /* nacht-cknoepfe: Aufheben nimmt <ul>/<ol> samt Kennung weg. Braucht das Skript der Datei diese id (Lernbegleiter: <ul id="navliste">), bricht es danach mit
          «Cannot read properties of null» (gemessen in ls107, «Aufzählung» auf «Verstehen» in der Navigation): dann lieber nicht aufheben. */
-      var lid = attr(knoten(a, L), 'id');
-      if (lid && a.el.some(function (n, i) { return n.tagName === 'script' && Q().ausschnitt(a, i + 1).indexOf(lid) >= 0; })) return fehl('listeId');
+      /* nacht-cknoepfe2 (Entscheid David 04.12.): nicht mehr abgelehnt. Aufheben ist erlaubt; vor dem Schreiben warnt 35p-j (LW.hoSkriptSchutz) mit Grund. */
       return R.listeAuf(a, L);
     }
     if (lis.some(Boolean)) return fehl('gemischt');
@@ -2127,7 +2126,13 @@
          wäre die Wahl nur der nächste gestempelte Vorfahre (z. B. main). Den nicht umbauen, sondern ehrlich ablehnen.
          Gilt nur, wenn die Wahl genau dieser Vorfahre ist, nicht ein anderes, selbst gewähltes Element. */
       var pf = m && m.q && m.i0 != null && !m.grund ? R.pruefeAuswahl(a, m) : null;   // «skript»: Textknoten der Seite passen nicht zur Quelle
-      if (m && m.q && ((pf && pf.fehler === 'skript') || m.grund === 'leer') && (!w || w.q === m.q)) return m.blk ? { a: a, stilBlk: m.blk } : { fehler: 'skript' };   // nacht-ls107b: das Absatz-Element des Skript-Textes (Stilregel)
+      if (m && m.q && ((pf && pf.fehler === 'skript') || m.grund === 'leer') && (!w || w.q === m.q)) {
+        if (m.blk) return { a: a, stilBlk: m.blk };   // nacht-ls107b: das Absatz-Element des Skript-Blocks
+        /* nacht-cknoepfe2: Der Text kommt vom Skript, aber er steht direkt im gestempelten Element (m.eigen: kein Block dazwischen).
+           Das Element selbst steht in der Quelle; eine Absatzvorlage gilt dann für dieses Element. */
+        if (m.eigen === true) return { a: a, qs: [(tags && R.vonTag(a, m.q, tags)) || m.q], skriptText: true };
+        return { fehler: 'skript' };
+      }
       if (w && w.sel && (w.blk || w.sel)) return { a: a, stilBlk: w.blk || { sel: w.sel, tag: w.selTag } };   // nacht-ls107b: gewählt ist ein Element, das das Skript erzeugt hat
       if (w && w.q) return { a: a, qs: [(tags && R.vonTag(a, w.q, tags)) || w.q] };
       return { fehler: 'keine' };
@@ -3060,7 +3065,6 @@
   });
 
   /* ---------- Block 3 (nacht-band): Seite (quer, Papier, Ränder, Titel, Seitenzahl), Fussnoten, Nummerierung ---------- */
-  TEXTE.listeId = 'Das Skript der Datei braucht diese Liste (Kennung im Skript genannt). Aufheben würde sie entfernen und die Seite bräche. Ändern im Code-Feld, wenn das gewollt ist.';   // nacht-cknoepfe
   TEXTE.ol = 'Zuerst in eine nummerierte Liste klicken.';
   TEXTE.liste = 'Zuerst in eine Liste klicken.';
   TEXTE.eins = 'Die Liste beginnt schon bei 1.';

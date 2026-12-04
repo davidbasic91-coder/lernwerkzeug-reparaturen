@@ -685,7 +685,7 @@
       case 'kontext': LW.melde('ho-kontext', m); break;   // nacht-band: Rechtsklick
       case 'anzeige': LW.melde('ho-anzeige', m); break;   // nacht-band-g: Anzeige über dem Original (35p-g)
       case 'ablage': LW.melde('ho-ablage', m); break;   // nacht-par-i: Datei in den Rahmen gezogen
-      default: if (/^pb-/.test(m.art)) LW.melde('ho-' + m.art, m);   // nacht-par-b: Botschaften der Erweiterung 35p-b (von 35c geprüft)
+      default: if (/^(pb|sf|vgl)-/.test(m.art)) LW.melde('ho-' + m.art, m);   // nacht-par-b: Botschaften der Erweiterung 35p-b (von 35c geprüft); sf-: Skriptfehler (35p-j, nacht-cknoepfe2)
     }
     erfuelle(m);
   }

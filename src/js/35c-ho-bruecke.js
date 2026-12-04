@@ -1139,6 +1139,20 @@
       if (erz.length) { o.erz = erz; o.umfeld = umfeld || []; }
       return o;
     }
+    /* nacht-cknoepfe2: true, wenn Anfang und Ende der Auswahl im gestempelten Element n liegen und zwischen ihnen und n kein Block-Element
+       und kein anderes gestempeltes Element steht. Dann meint eine Absatzvorlage das Element n selbst, auch wenn sein Text vom Skript kommt. */
+    function eigenText(r, n) {
+      function ok(c) {
+        var e = c && c.nodeType === 1 ? c : c && c.parentNode;
+        for (; e && e !== n; e = e.parentNode) {
+          if (e.nodeType !== 1 || qVon(e)) return false;
+          var d = ''; try { d = String(W.getComputedStyle(e).display || ''); } catch (x) { return false; }
+          if (d.indexOf('inline') !== 0 && d !== 'contents') return false;
+        }
+        return e === n;
+      }
+      return !!n && ok(r.startContainer) && ok(r.endContainer);
+    }
     function auswahlInfo() {
       var sl = W.getSelection();
       if (!sl || !sl.rangeCount) return { art: 'auswahl', q: 0 };
@@ -1150,7 +1164,9 @@
         var tks = texte(n, []), ks = tks.indexOf(sc);
         if (ks < 0) return { art: 'auswahl', q: 0 };
         var hs = herkunftVon(tks, ks, ks);   // nacht-artb
-        return { art: 'auswahl', q: qs, i0: ks, o0: r.startOffset, i1: ks, o1: r.startOffset, anzahl: tks.length, texte: [sc.data], stelle: true, herk: hs.herk, hoff: hs.hoff, erz: hs.erz, umfeld: hs.umfeld };
+        var rs = { art: 'auswahl', q: qs, i0: ks, o0: r.startOffset, i1: ks, o1: r.startOffset, anzahl: tks.length, texte: [sc.data], stelle: true, herk: hs.herk, hoff: hs.hoff, erz: hs.erz, umfeld: hs.umfeld };
+        if (eigenText(r, n)) rs.eigen = true;   // nacht-cknoepfe2
+        return rs;
       }
       if (!n || !D.documentElement.contains(n)) return { art: 'auswahl', q: 0 };
       var q = qVon(n);
@@ -1164,7 +1180,8 @@
         if (i0 < 0) { i0 = k; o0 = s; }
         i1 = k; o1 = e;
       }
-      if (i0 < 0) return { art: 'auswahl', q: q, grund: 'leer' };
+      var eig = eigenText(r, n);   // nacht-cknoepfe2: Auswahl liegt direkt im gestempelten Element (kein Block dazwischen), auch wenn der Text vom Skript kommt
+      if (i0 < 0) return eig ? { art: 'auswahl', q: q, grund: 'leer', eigen: true } : { art: 'auswahl', q: q, grund: 'leer' };
       var aus = '', schrift = '', groesse = 0, fm = {};
       try {
         var p0 = tk[i0].parentNode, cs = W.getComputedStyle(p0);
@@ -1191,6 +1208,7 @@
       var hh = i1 - i0 < 200 ? herkunftVon(tk, i0, i1) : {};   // nacht-artb
       var res = { art: 'auswahl', q: q, i0: i0, o0: o0, i1: i1, o1: o1, anzahl: tk.length, texte: tk.slice(i0, i1 + 1).map(function (x) { return x.data; }), ausrichtung: aus,
         schrift: schrift.slice(0, 60), groesse: groesse, formate: formate, herk: hh.herk, hoff: hh.hoff, erz: hh.erz, umfeld: hh.umfeld };   // nacht-artb: Herkunft/Skript-Text der Auswahl
+      if (eig) res.eigen = true;   // nacht-cknoepfe2
       if (svg) res.svg = true;   // nacht-svg: 35p-s-svgtext schreibt dann <tspan style> statt <b>/<span>
       if (hh.erz) {   // nacht-skriptfett: füllt die Markierung den ganzen Text eines Elements, das das Skript erzeugt hat, kennt das Werkzeug dessen Selektor (ganzes Element über eine Stilregel)
         try {
@@ -1505,7 +1523,7 @@
       case 'auswahl': {   // nacht-band (B1)
         if (!ganz(q, 0, n)) return null;
         if (q === 0) return { art: 'auswahl', q: 0, antwort: wahr(m.antwort) };
-        if (m.grund === 'kopie' || m.grund === 'leer') return { art: 'auswahl', q: q, grund: m.grund, antwort: wahr(m.antwort) };
+        if (m.grund === 'kopie' || m.grund === 'leer') { var ag = { art: 'auswahl', q: q, grund: m.grund, antwort: wahr(m.antwort) }; if (m.grund === 'leer' && m.eigen === true) ag.eigen = true; return ag; }   // eigen: nacht-cknoepfe2
         if (!ganz(m.i0, 0, 1e6) || !ganz(m.i1, m.i0, 1e6) || !ganz(m.o0, 0, 1e7) || !ganz(m.o1, 0, 1e7) || !ganz(m.anzahl, m.i1 + 1, MAX_KNOTEN)) return null;
         if (!Array.isArray(m.texte) || m.texte.length !== m.i1 - m.i0 + 1) return null;
         var at = [], as = 0;
@@ -1514,6 +1532,7 @@
           ausrichtung: /^[a-z-]{0,20}$/.test(String(m.ausrichtung || '')) ? String(m.ausrichtung || '') : '', antwort: wahr(m.antwort),
           schrift: /^[^<>"';{}]{0,60}$/.test(String(m.schrift || '')) ? String(m.schrift || '') : '', groesse: zahl(m.groesse) && m.groesse >= 0 && m.groesse <= 1000 ? m.groesse : 0,
           formate: /^[a-z,]{0,80}$/.test(String(m.formate || '')) ? String(m.formate || '') : '', stelle: m.stelle === true && m.i0 === m.i1 && m.o0 === m.o1 };
+        if (m.eigen === true) au.eigen = true;   // nacht-cknoepfe2
         /* nacht-artb: Herkunft der Knoten (herk, hoff), Knoten vom Skript (erz) und Umfeld; ungültige Angaben fallen weg, die Auswahl bleibt */
         if (Array.isArray(m.herk) && Array.isArray(m.hoff) && m.herk.length === at.length && m.hoff.length === at.length && m.herk.every(function (x) { return ganz(x, -1, 1e6); }) && m.hoff.every(function (x) { return ganz(x, 0, 1e7); })) { au.herk = m.herk.slice(); au.hoff = m.hoff.slice(); }
         if (au.herk && Array.isArray(m.erz) && m.erz.length <= 12) {
