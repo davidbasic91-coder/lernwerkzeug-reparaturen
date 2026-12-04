@@ -18,6 +18,7 @@
   var eintraege = [];    // [{ taste, el, badge, aktion }]
   var altAllein = false;
 
+  function hoOffen() { return !!(LW.hoOriginal && LW.hoOriginal.offen && LW.hoOriginal.offen()); }   // nacht-par-h
   function schliessen() {
     modus = null;
     eingabe = '';
@@ -28,7 +29,7 @@
 
   function zeige(ebene) {
     if (!LW.bandO.istOffice()) return;
-    if (LW.zustand.ansicht !== 'editor' || LW.zustand.modus !== 'bearbeiten') return;
+    if (!hoOffen() && (LW.zustand.ansicht !== 'editor' || LW.zustand.modus !== 'bearbeiten')) return;   // nacht-par-h: auch im Original-Modus
     if (ui.dialogOffen && ui.dialogOffen()) return;
     schliessen();
     modus = ebene;
@@ -150,7 +151,7 @@
 
   LW.befehl('band.tastenhinweise', {
     titel: 'Tastenhinweise im Menüband anzeigen (Alt)', auchGeschuetzt: true,
-    aktiv: function () { return LW.bandO.istOffice() && LW.zustand.ansicht === 'editor' ? true : 'Nur im Editor mit Word-Menüband verfügbar.'; },
+    aktiv: function () { return LW.bandO.istOffice() && (LW.zustand.ansicht === 'editor' || hoOffen()) ? true : 'Nur im Editor mit Word-Menüband verfügbar.'; },   // nacht-par-h
     ausfuehren: function () { zeige('reiter'); return true; }
   });
 

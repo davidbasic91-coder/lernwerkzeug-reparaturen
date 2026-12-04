@@ -2241,7 +2241,7 @@
   function inApp() { return !!(LW.app && typeof LW.app.da === 'function' && LW.app.da()); }
   var PDF_ART = { lernende: ['Lernende', ' – Lernende'], lehrperson: ['Lehrperson', ' – Lehrperson'], ohneFelder: ['ohne Felder', ' – ohne Felder'], handzettel: ['Handzettel mit Notizen', ' – Handzettel'] };
   function pdfFassung(art) {
-    if (!inApp()) { toast('PDF gibt es in der installierten App (Chrome druckt dort die Datei). Im Browser geht hier kein PDF.'); return false; }
+    if (!inApp()) { if (B.pdfImBrowser) return B.pdfImBrowser(art); toast('PDF gibt es in der installierten App (Chrome druckt dort die Datei). Im Browser geht hier kein PDF.'); return false; }   // nacht-par-h
     var d = O().offen(), info = PDF_ART[art]; if (!info) return false;
     var text = art === 'ohneFelder' ? O().quelle() : R.variante(O().quelle(), art);
     var fort = ui.fortschritt ? ui.fortschritt('PDF «' + info[0] + '» wird erstellt …') : null;
@@ -2261,7 +2261,7 @@
     M.speichere = function (m) { var id = 'lwho-' + (++n); m.id = id; m.dataUrl = 'data:' + m.typ + ';base64,' + m.b64; m.bytes = function () { return b64Bytes(m.b64); }; medien[id] = m; return Promise.resolve(m); };
     M.hole = function (mid) { return medien[mid] ? Promise.resolve(medien[mid]) : holeAlt.apply(M, arguments); };
     var d0 = O().offen(), res;
-    try { res = LW.importHtml.lies(O().quelle(), { titel: d0.titel }); } catch (e) { zurueck(); return Promise.reject(e); }
+    try { res = LW.importHtml.lies(opt.text != null ? opt.text : O().quelle(), { titel: d0.titel }); } catch (e) { zurueck(); return Promise.reject(e); }   // nacht-par-h: opt.text (Fassung)
     var d = res.doc;
     var p = LW.importHtml.bilderEinsetzen(res);   // Bilder nur im Speicher (medien oben), auch für die Prüfregeln
     return p.then(function () {
@@ -3483,8 +3483,8 @@
     GRUND['bild.zuschneiden'] = 'Zuschneiden mit der Maus: noch nicht gebaut (Brücke im Rahmen folgt). Zuschneiden in Prozent geht schon.';
   })();
   /* nacht-band Leitung 04.12.: Werkzeug-Befehle, die ohne offenes Dokument gehen, laufen auch im Original-Modus unverändert */
-  var DURCH = /^(ho\.|befehlsfeld|einstellungen|hilfe\.(zeigen|tasten|ueber)(?![\w-])|app\.|band\.|anzeige\.|export\.pdf|export\.broschuere|(bibliothek\.papierkorb|bibliothek\.filter-zuruecksetzen|meine-bilder\.verwalten|dokument\.papierkorb|dokument\.lernsituation|pdfwerkstatt\.zeigen)$)/;
-  B.betroffen = function (id) { return !!id && !DURCH.test(id); };
+  var DURCH = /^(ho\.|befehlsfeld|einstellungen|hilfe\.(zeigen|tasten|ueber)(?![\w-])|app\.(?!drucken$)|band\.|anzeige\.|(bibliothek\.papierkorb|bibliothek\.filter-zuruecksetzen|meine-bilder\.verwalten|dokument\.papierkorb|dokument\.lernsituation|pdfwerkstatt\.zeigen)$)/;
+  B.betroffen = function (id) { return !!id && !DURCH.test(id); };   // nacht-par-h: export.pdf*, export.broschuere, app.drucken laufen über 35p-h-rest.js
   B.aktiv = function (id) {
     var b = BEF[id];
     if (b) { if (!O().analyse()) return 'Das Original lädt noch.'; try { var a = b.aktiv(); return a === undefined ? true : a; } catch (e) { return 'Das geht gerade nicht.'; } }
