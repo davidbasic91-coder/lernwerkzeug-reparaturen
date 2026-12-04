@@ -6,7 +6,8 @@
    Quellen (1:1 portiert, Studio = «Basic Skills Studio Umzug/Studio/05 App/studio/dienst/export/», BFS = «H Werkzeuge/Dossier-Bau/pdf-felder/»):
    BFS schreiben.py (Widgets, AcroForm, DR, Tabs), Studio auswahl.py (Namensbereinigung `_zustandsname`), Studio kette.py (felder_aus_lage:
    px × 0,75, dann Einzug 3/2 pt nur bei Text; ordne_felder: Tab-Reihenfolge), Studio pruefungen.py (Prüfungen, lesereihenfolge).
-   Entscheid D7: Auswahlfelder (radio) gibt es im PDF nicht, jedes radio wird ein Kästchen (Gerätetest 7.11.2026: PDFKit verliert Auswahlfelder). */
+   Entscheid D7: Auswahlfelder (radio) gibt es im PDF nicht, jedes radio wird ein Kästchen (Gerätetest 7.11.2026: PDFKit verliert Auswahlfelder).
+   nacht-par-e (David 04.12.2026 «Auswahlfelder bauen»): typ 'auswahl' (aus <select>) wird ein echtes Choice-Feld /Ch mit /Opt (Klappliste: Ff Combo; Liste: size>1). Radio bleibt wie D7. */
 (function () {
   'use strict';
   var H = LW.hoFelder = {};
@@ -18,8 +19,8 @@
   var DA_TEXT = '/Helv 10 Tf 0 g';  // schreiben.py:50 mit SCHRIFTGROESSE 10
   var DA_KAESTCHEN = '/ZaDb 0 Tf 0 g';   // schreiben.py:71
   var FF_MEHRZEILIG = 1 << 12;      // schreiben.py:8
-  var FF_KOMBI = 1 << 17;           // nacht-par-j: Ch-Feld als Kombinationsfeld (PDF 1.7, Tabelle 230)
   var FF_RADIO = 1 << 15, FF_KNOPF = 1 << 16;   // pruefungen.py:_felder
+  var FF_COMBO = 1 << 17;           // nacht-par-e: Auswahlfeld als Klappliste (PDF 1.7, 12.7.4.4)
   var LAGE_TOL = 0.5;               // pruefungen.py LAGE_TOLERANZ_PT
   var A4_MM = [210, 297], A4_TOL = 0.5, PT_JE_MM = 72 / 25.4;   // pruefungen.py:33-34
 
@@ -73,12 +74,12 @@
     var fest = {}, doppelt = [], plan = [];
     felder.forEach(function (f, n) {
       var wer = 'Feld ' + (n + 1) + (f && f.name ? ' «' + f.name + '»' : '');
-      if (!f || (f.typ !== 'text' && f.typ !== 'kaestchen' && f.typ !== 'radio' && f.typ !== 'auswahl')) throw fehlerMit(wer + ': unbekannter Typ ' + JSON.stringify(f && f.typ) + '.', 'messung');
+      if (!f || (f.typ !== 'text' && f.typ !== 'kaestchen' && f.typ !== 'radio' && f.typ !== 'auswahl')) throw fehlerMit(wer + ': unbekannter Typ ' + JSON.stringify(f && f.typ) + '.', 'messung');   // nacht-par-e: auswahl
       var k = nachI[f.seite];
       if (k === undefined) throw fehlerMit(wer + ': Seite ' + JSON.stringify(f.seite) + ' gibt es nicht.', 'messung');
       ['x', 'y', 'b', 'h'].forEach(function (a) { if (typeof f[a] !== 'number' || !isFinite(f[a])) throw fehlerMit(wer + ': ' + a + ' ist keine Zahl.', 'messung'); });
       zaehler[k]++;
-      var s = seiten[k], p = { f: f, k: k, typ: f.typ === 'text' ? 'text' : (f.typ === 'auswahl' ? 'auswahl' : 'kaestchen'), name: null, radio: f.typ === 'radio' };   // nacht-par-j: auswahl = Auswahlliste (/Ch)
+      var s = seiten[k], p = { f: f, k: k, typ: f.typ === 'text' || f.typ === 'auswahl' ? f.typ : 'kaestchen', name: null, radio: f.typ === 'radio' };   // nacht-par-e/-j: auswahl = Auswahlfeld (/Ch)
       if (!p.radio) {
         p.name = f.name ? String(f.name) : String(s.id !== undefined ? s.id : 's' + (k + 1)).replace(/\./g, '_') + '-f' + (zaehler[k] < 10 ? '0' : '') + zaehler[k];
         if (fest[p.name]) doppelt.push(p.name); else fest[p.name] = 1;
@@ -120,8 +121,8 @@
     var b = p.rect[2] - p.rect[0], h = p.rect[3] - p.rect[1];
     var basis = { Type: 'Annot', Subtype: 'Widget', F: 4, P: seiteRef, Rect: p.pdf, T: textName(L, p.name), Border: [0, 0, 0] };
     if (p.f && p.f.tu) basis.TU = textName(L, String(p.f.tu));   // optionale Beschriftung (Tooltip, Vorlesen)
-    if (p.typ === 'auswahl') {   // nacht-par-j: Auswahlliste als Kombinationsfeld /Ch (Ff Bit 18), Optionen aus dem <select>
-      basis.FT = 'Ch'; basis.DA = L.PDFString.of(DA_TEXT); basis.Ff = FF_KOMBI; basis.MK = {};
+    if (p.typ === 'auswahl') {   // nacht-par-e/-j: Auswahlfeld /Ch mit /Opt, Optionen aus dem <select>; Klappliste = Combo (Ff Bit 18), Liste (size>1) = Ff 0
+      basis.FT = 'Ch'; basis.DA = L.PDFString.of(DA_TEXT); basis.Ff = p.f.liste ? 0 : FF_COMBO; basis.MK = {};
       basis.Opt = (p.f.optionen || []).map(function (o) { return textName(L, String(o)); });
       if (p.f.wert !== undefined && p.f.wert !== null && p.f.wert !== '') basis.V = textName(L, String(p.f.wert));
       basis.AP = { N: formXObject(ct, b, h, '/Tx BMC EMC') };
@@ -239,7 +240,7 @@
     return aus;
   }
   function zaehle(plan) {
-    var z = { text: 0, kaestchen: 0, auswahl: 0 };
+    var z = { text: 0, kaestchen: 0, auswahl: 0 };   // nacht-par-e: auswahl
     plan.forEach(function (p) { z[p.typ]++; });
     return z;
   }
@@ -318,20 +319,20 @@
         try { plan = planen(messung, seitenPdf); } catch (e) { planFehler = e.message; }
 
         var ws = widgetsVon(L, ct, af, doc);
-        var ist = { text: 0, kaestchen: 0, auswahl: 0 };
+        var ist = { text: 0, kaestchen: 0, auswahl: 0 };   // nacht-par-e: auswahl
         ws.forEach(function (w) { if (ist[w.typ] !== undefined) ist[w.typ]++; });
 
         // feldzahl (pruefe_feldzahl)
         if (!plan) bef.push(befund('feldzahl', false, 'Soll nicht berechenbar: ' + planFehler));
         else {
           var soll = zaehle(plan);
-          var za = function (z) { return z.text + ' Textfelder und ' + z.kaestchen + ' Kästchen' + (ist.auswahl || soll.auswahl ? ' und ' + z.auswahl + ' Auswahllisten' : ''); };   // nacht-par-j
+          var aw = function (z) { return z.auswahl || soll.auswahl ? ' und ' + z.auswahl + ' Auswahlfelder' : ''; };   // nacht-par-e/-j: ohne Auswahlfelder bleibt der Text wie bisher
           bef.push(ist.text === soll.text && ist.kaestchen === soll.kaestchen && ist.auswahl === soll.auswahl ?
-            befund('feldzahl', true, za(ist) + ', wie in der Messung.') :
-            befund('feldzahl', false, 'Im PDF: ' + za(ist) + '; in der Messung: ' + za(soll) + '.'));
+            befund('feldzahl', true, ist.text + ' Textfelder und ' + ist.kaestchen + ' Kästchen' + aw(ist) + ', wie in der Messung.') :
+            befund('feldzahl', false, 'Im PDF: ' + ist.text + ' Textfelder und ' + ist.kaestchen + ' Kästchen' + aw(ist) + '; in der Messung: ' + soll.text + ' und ' + soll.kaestchen + (aw(soll) ? ' und ' + soll.auswahl : '') + '.'));
         }
         // feldnamen (pruefe_feldnamen)
-        var imPdf = ws.filter(function (w) { return w.typ === 'text' || w.typ === 'kaestchen' || w.typ === 'auswahl'; }).map(function (w) { return w.name; });
+        var imPdf = ws.filter(function (w) { return w.typ === 'text' || w.typ === 'kaestchen' || w.typ === 'auswahl'; }).map(function (w) { return w.name; });   // nacht-par-e/-j: auswahl
         if (!plan) bef.push(befund('feldnamen', false, 'Soll nicht berechenbar: ' + planFehler));
         else {
           var sollN = plan.map(function (p) { return p.name; });
