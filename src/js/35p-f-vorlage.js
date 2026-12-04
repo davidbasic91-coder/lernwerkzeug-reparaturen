@@ -89,4 +89,17 @@
     k.setAttribute('data-ho', 'befehle'); k.setAttribute('title', 'Befehle und Suche (' + (mac ? '⌘K' : 'Strg+K') + ')');
     var stand = kopf.querySelector('.lw-ho-stand'); kopf.insertBefore(k, stand ? stand.nextSibling : kopf.firstChild);
   });
+  /* DURCH (Leitung 04.12.): «Papierkorb der Bibliothek» und «Filter zurücksetzen» schalten die Ansicht des Werkzeugs auf die Bibliothek.
+     Im Original-Modus liegt die Hülle darüber, die Bibliothek blieb unsichtbar (gemessen: kein sichtbarer Bereich nach dem Klick).
+     Darum im Original-Modus zuerst das Original schliessen (wie «Schliessen»: speichert Änderungen), dann den Befehl ausführen. */
+  function umhuelle() { ['bibliothek.papierkorb', 'bibliothek.filter-zuruecksetzen'].forEach(function (id) {   // 41 lädt nach 35p: beim Öffnen des Originals einbauen
+    var b = LW.befehle && LW.befehle[id]; if (!b || !b.ausfuehren || b.hoUmhuellt) return;
+    var tun0 = b.ausfuehren; b.hoUmhuellt = true;
+    b.ausfuehren = function () {
+      var self = this, args = arguments;
+      if (!(LW.hoOriginal && LW.hoOriginal.offen && LW.hoOriginal.offen())) return tun0.apply(self, args);
+      return LW.hoOriginal.schliessen().then(function (ok) { return ok === false ? false : tun0.apply(self, args); });
+    };
+  }); }
+  LW.an('ho-offen', umhuelle);
 })();
