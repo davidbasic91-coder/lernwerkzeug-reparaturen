@@ -541,7 +541,7 @@
       if (rs === S.src) return;
       var hint = h1 || (z1 ? 'Dieses Stück steht in der Vorlage im Skript (Zeile ' + z1 + '); nur diese Vorlage ändert sich.' : '');
       O.aendere(o.undo || 'Text ändern', rs, { ansicht: { was: 'text', q: q } });
-      if (sg.fmt) { ui.toast('Geändert: ' + (hint || 'Der Wert steht in den Daten der Datei.') + ' Die Anzeige zeigt ihn, wenn die Datei neu geladen ist.', 'hinweis'); return; }
+      if (sg.fmt) { ui.toast('Geändert. ' + (hint || 'Der Wert steht in den Daten der Datei.'), 'hinweis'); return; }
       var pr = { texte: [v], q: q, eintrag: S.anhang, hinweis: hint };
       setTimeout(function () { erzeugtPruefen(pr); }, 0);
     });

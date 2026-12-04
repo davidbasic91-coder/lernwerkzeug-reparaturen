@@ -1,0 +1,77 @@
+{
+ "mode": "timer",
+ "datei": "/tmp/claude-0/s/114070685768/scratchpad/arbeit-timer/modell-folien.html",
+ "shaKopie": "899e8849a939fa17e8a45fbe9951c405e09a72519f7012f90bd9dccb5845d607",
+ "start": "2026-12-04T12:05:28.609Z",
+ "schritte": [
+  {
+   "s": "folie",
+   "label": "Tandemarbeit"
+  },
+  {
+   "s": "ziel",
+   "text": "12:00",
+   "x": 754,
+   "y": 310.0289306640625,
+   "w": 1176,
+   "h": 157.5
+  },
+  {
+   "s": "dialog",
+   "dlg": {
+    "wert": "12:00",
+    "label": "Neuer Wert. Zeit in Minuten (z. B. 15) oder Minuten:Sekunden (z. B. 2:30). Sekunden von 00 bis 59, höchstens 999 Minuten, nicht 0. Er steht in den Daten der Datei.",
+    "titel": "Wert aus den Daten ändern"
+   },
+   "toasts": []
+  },
+  {
+   "s": "eingegeben",
+   "eingabe": "15:00"
+  },
+  {
+   "s": "nach-enter",
+   "toasts": [
+    "Geändert: Du änderst eine Zahl in den Daten der Datei («DATA.slides[10].timer»). «timer» wird im Skript an 7 Stellen gelesen (Zeilen 215, 217, 218, 266, 267, 302, 315): der geänderte Wert erscheint überall dort, nicht nur hier. Die Anzeige zeigt ihn, wenn die Datei neu geladen ist."
+   ]
+  },
+  {
+   "s": "download1",
+   "bytes": 66109,
+   "sha": "e4663eb0200cba96057fb64218b4094b816e4252091ab7e86b011fa2fa96a443",
+   "vergleich": "Kopie 66109 Bytes, sha 899e8849a939fa17\nDownload 66109 Bytes, sha e4663eb0200cba96\nerste Abweichung Byte 18324 | gemeinsames Ende ab Byte (Kopie) 18325 (Download) 18325\nalt-Bytes 1 '2' | neu-Bytes 1 '5'\nZusammenhang Kopie   : ', \"title\": \"Auftrag\"}, {\"step\": 9, \"cls\": \"hell\", \"timer\": 12, \"html\": \"\\\\n<p class=\\\\\"eyebrow\\\\\">Tandem'\nZusammenhang Download: ', \"title\": \"Auftrag\"}, {\"step\": 9, \"cls\": \"hell\", \"timer\": 15, \"html\": \"\\\\n<p class=\\\\\"eyebrow\\\\\">Tandem'\nausserhalb [p, Ende) verschieden: 0 (Präfix 18324 + Suffix 47784 = 66108 gleiche Bytes von 66109 bzw. 66109 )\n"
+  },
+  {
+   "s": "neu-geoeffnet",
+   "folie": "Tandemarbeit",
+   "uhren": [
+    "15:00",
+    "15:00"
+   ],
+   "hash": "#11"
+  },
+  {
+   "s": "rueckgaengig",
+   "quelleGleichOriginal": true
+  },
+  {
+   "s": "download2",
+   "sha": "899e8849a939fa17e8a45fbe9951c405e09a72519f7012f90bd9dccb5845d607",
+   "gleichKopie": true
+  }
+ ],
+ "ergebnis": {
+  "sha1": "e4663eb0200cba96057fb64218b4094b816e4252091ab7e86b011fa2fa96a443",
+  "sha2": "899e8849a939fa17e8a45fbe9951c405e09a72519f7012f90bd9dccb5845d607",
+  "sha2GleichKopie": true,
+  "neu": {
+   "folie": "Tandemarbeit",
+   "uhren": [
+    "15:00",
+    "15:00"
+   ],
+   "hash": "#11"
+  }
+ },
+ "ende": "2026-12-04T12:06:40.234Z"
+}

@@ -481,10 +481,9 @@
         var z = a.src.slice(0, abs).split('\n').length; if (zeilen.indexOf(z) < 0) zeilen.push(z);
       }
     });
-    var was = e.art === 'zahl' ? 'eine Zahl' : 'einen Text', name = json ? e.key : e.objekt.split('.')[0];
-    var imJson = e.objekt.indexOf('json:') === 0;
+    var name = json ? e.key : e.objekt.split('.')[0], imJson = e.objekt.indexOf('json:') === 0;
     var wo = zeilen.length ? ' wird im Skript an ' + zeilen.length + (zeilen.length === 1 ? ' Stelle' : ' Stellen') + ' gelesen (Zeile' + (zeilen.length === 1 ? ' ' : 'n ') + zeilen.slice(0, 8).join(', ') + (zeilen.length > 8 ? ' …' : '') + ')' : ' wird im Skript nirgends gefunden';
-    return 'Du änderst ' + was + ' in den Daten der Datei («' + e.pfad + '»' + (imJson ? ', JSON-Block' + (e.objekt.length > 5 ? ' «' + e.objekt.slice(5) + '»' : '') : '') + '). «' + name + '»' + wo + ': der geänderte Wert erscheint überall dort, nicht nur hier.';
+    return 'Der Wert steht in den Daten der Datei («' + e.pfad + '»' + (imJson ? ', JSON-Block' + (e.objekt.length > 5 ? ' «' + e.objekt.slice(5) + '»' : '') : '') + '). «' + name + '»' + wo + ': die Änderung erscheint überall dort, nicht nur hier.';
   };
   /* Eingabe in m:ss usw. lesen: -> { token } | { fehler } */
   E.lesen = function (fmt, text) { return FMT[fmt] ? FMT[fmt].lesen(text) : { fehler: 'Dieses Format kennt das Werkzeug nicht.' }; };
