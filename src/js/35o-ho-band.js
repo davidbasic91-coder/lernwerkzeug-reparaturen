@@ -177,11 +177,19 @@
   };
   /* nacht-ls107b: Link entfernen in Text vom Skript: das <a href="…"> … </a>, das in der Zeichenkette des Skripts genau um den Text steht (Adresse beliebig), fällt weg */
   R.linkWegErz = function (a, plan) {
-    var ein = plan.eintraege, html = ein.filter(function (x) { return x.k.html || (x.e && x.e.html); }), r;
-    var kein = { fehler: 'erz', satz: 'Link entfernen: Im Skript steht kein <a>-Link genau um diesen Text. Den ganzen Linktext markieren. Ein Link, den das Skript erst im Browser setzt (href per Programm), lässt sich nur im Skript selbst entfernen.' };
-    if (!html.length) return kein;
-    r = LW.hoErzeugt.huelleErz(a, html.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), '', '', { nurWeg: true, anker: true, varianten: [['<\u0000>', '</\u0000>']] });
-    return r === a.src ? kein : r;
+    var ein = plan.eintraege, html = ein.filter(function (x) { return x.k.html || (x.e && x.e.html); }), r = null, i, lit;
+    var kein = { fehler: 'erz', satz: 'Link entfernen: Im Skript steht kein Link (<a>) um diesen Text. Der Text ist kein Link.' };
+    if (html.length) {   // 1. ein <a …> … </a> in der HTML-Zeichenkette (auch bei Teilmarkierung oder Schreibmarke im Link: das ganze <a> fällt weg, der Text bleibt)
+      r = LW.hoErzeugt.huelleErz(a, html.map(function (x) { return { k: x.k, o0: x.o0, o1: x.o1, text: x.text }; }), '', '', { nurWeg: true, anker: true, varianten: [['<\u0000>', '</\u0000>']] });
+      if (typeof r === 'string' && r !== a.src) return r;
+      if (r && r.fehler) return r;
+    }
+    for (i = 0; i < ein.length; i++) {   // 2. das Skript baut das <a> erst im Browser: h("a", {href:…}, "Text") wird h("span", {…}, "Text")
+      var sg = ein[i].k && ein[i].k.segs && ein[i].k.segs[0]; if (!sg) continue;
+      lit = sg.lit; var w = LW.hoErzeugt.linkWegSkript(a, lit);
+      if (w) return w;
+    }
+    return kein;
   };
   /* nacht-skriptfett: ganzes Element, das das Skript der Datei erzeugt hat (kein Stempel in der Quelle): Fett/Kursiv/Unterstrichen als Stilregel im <style data-lw-erzstil> der Datei, mit dem
      Selektor des Elements (Kette von Tag-Namen ab der nächsten Id). Das Skript wird nicht angefasst; was es beim Laden aufbaut, bekommt die Regel. Ein zweites Mal entfernt sie wieder (Schalter). */

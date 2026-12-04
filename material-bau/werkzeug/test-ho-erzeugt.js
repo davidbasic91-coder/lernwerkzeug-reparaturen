@@ -204,7 +204,8 @@ var rueck = E.setzeLiteral(Q.analysiere(zs), E.literale(Q.analysiere(zs)).filter
 pruefe('H3b zurückgesetzt: byte-gleich mit dem Original', rueck === FO);
 gleich('H4 Eingaben: 15 | 15:00 | 05:00 | 2:30 | 2:20', ['15', '15:00', '05:00', '2:30', '2:20'].map(function (t) { var r = E.lesen('minss', t); return r.token || r.fehler; }), ['15', '15', '5', '2.5', '2.33']);
 gleich('H4b Round-Trip: angezeigt wie eingegeben', ['15', '2.5', '2.33'].map(function (t) { return E.zeigen('minss', t); }), ['15:00', '2:30', '2:20']);
-gleich('H5 unzulässig: leer, Text, 0, 0:00, 1000, 2:75, -3, 2,5', ['', 'abc', '0', '0:00', '1000', '2:75', '-3', '2,5'].map(function (t) { return !!E.lesen('minss', t).fehler; }), [true, true, true, true, true, true, true, true]);
+gleich('H5 unzulässig: leer, Text, 0, 0:00, 1000, 2:75, -3, 2,,5 (nacht-ls107b: 2,5 gilt jetzt)', ['', 'abc', '0', '0:00', '1000', '2:75', '-3', '2,,5'].map(function (t) { return !!E.lesen('minss', t).fehler; }), [true, true, true, true, true, true, true, true]);
+pruefe('H5c (nacht-ls107b) «2,5» gilt wie «2.5» und «2:30»: gleicher Token', E.lesen('minss', '2,5').token === '2.5' && E.lesen('minss', '2.5').token === '2.5' && E.lesen('minss', '2:30').token === '2.5' && E.lesen('minss', '0,0').fehler);
 pruefe('H5b Meldung nennt die erlaubten Formen', /Minuten:Sekunden \(z\. B\. 2:30\)/.test(E.lesen('minss', 'abc').fehler) && /nicht 0/.test(E.fmt.minss.hilfe) && /nicht 0|0 sein/.test(E.lesen('minss', '0').fehler));
 var FO2 = FO.replace('(slides[idx].timer || 0) * 60', 'slides[idx].timer');
 gleich('H6 Gegenprobe: ohne «× 60» im Skript keine Zuordnung (berechnet)', (function () { var c = E.klassifiziere(Q.analysiere(FO2), ['2:30'])[0]; return [c.art, c.grund]; })(), ['x', 'berechnet']);

@@ -486,6 +486,12 @@
             if (Array.isArray(wm.erz)) return wm;
           }
         }
+        /* nacht-ls107b: HTML-Attribut title, das das Skript gesetzt hat (Element ohne Stempel): der Wert ist der Tooltip; Zuordnung wie beim SVG-Tooltip über die Zeichenketten des Skripts */
+        for (var e2 = t && t.nodeType === 1 ? t : t && t.parentNode; e2 && e2.nodeType === 1 && n && n.contains(e2); e2 = e2.parentNode) {
+          if (imSvg({ parentNode: e2 }) || qVon(e2)) continue;
+          var tv = e2.getAttribute('title');
+          if (tv && /\S/.test(tv) && tv.length < 2000) { var ei = { tag: name(e2), cls: String(e2.getAttribute('class') || '').slice(0, 300) }; return { erz: [tv], ek: 0, eltern: ei, elternN: [ei], nachbarn: [{ vor: null, nach: null }], umfeld: [], svg: true, attr: true }; }
+        }
       } catch (x) { /* ohne Tooltip */ }
       return null;
     }
@@ -1303,7 +1309,7 @@
       else if (m.art === 'messe') messe();
       else if (m.art === 'wende') wende(m);
       else if (m.art === 'regeln') regeln(m);
-      else if (m.art === 'dumpe') sende({ art: 'dump', da: (Array.isArray(m.texte) ? m.texte : []).map(function (t) { return texte(D, []).some(function (x) { return x.data.indexOf(t) >= 0 && !herkunft.get(x); }); }) });   // Art b: steht der Text nach dem Neuladen wirklich in der Ansicht?
+      else if (m.art === 'dumpe') sende({ art: 'dump', da: (Array.isArray(m.texte) ? m.texte : []).map(function (t) { return texte(D, []).some(function (x) { return x.data.indexOf(t) >= 0 && !herkunft.get(x); }) || [].slice.call(qsa('[title]')).some(function (e) { return String(e.getAttribute('title')).indexOf(t) >= 0; }); }) });   // nacht-ls107b: auch title-Attribut   // Art b: steht der Text nach dem Neuladen wirklich in der Ansicht?
       else if (m.art === 'inventar') inventar();   // nacht-artb
       else if (m.art === 'frageauswahl') { if (bearb) flush(); meldeAuswahl(true); }   // nacht-band
       else if (m.art === 'textwahl') textwahl(m);   // nacht-par-f

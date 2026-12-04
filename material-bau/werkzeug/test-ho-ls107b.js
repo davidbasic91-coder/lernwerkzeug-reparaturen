@@ -149,9 +149,73 @@ pruefe('G3 Sprache: <span lang="fr"> um «Marke» in der Zeichenkette', typeof g
 var g4z = R.erzAuswahl(aG, mG('Linktext', 0, 8, true)), g4 = g4z && g4z.erz ? R.linkWegErz(aG, g4z.erz) : g4z;
 pruefe('G4 Link entfernen: <a href="…"> und </a> um «Linktext» weg, Rest gleich', typeof g4 === 'string' && g4.indexOf('rm.innerHTML = "Ein Linktext hier";') > 0 && sha(rueck(SG, g4)) === sha(SG));
 var g4bz = R.erzAuswahl(aG, mG('Linktext', 0, 4, true)), g4b = g4bz && g4bz.erz ? R.linkWegErz(aG, g4bz.erz) : g4bz;
-pruefe('G4b Teil des Linktexts: sichtbarer Satz statt stiller Änderung', g4b && g4b.fehler === 'erz' && /ganzen Linktext/.test(g4b.satz));
+pruefe('G4b Teil des Linktexts markiert: das ganze <a> fällt weg, der Text bleibt (wie Word)', typeof g4b === 'string' && g4b.indexOf('rm.innerHTML = "Ein Linktext hier";') > 0 && sha(rueck(SG, g4b)) === sha(SG));
+var g4dz = R.erzAuswahl(aG, mG('Linktext', 3, 3, true, true)), g4d = g4dz && g4dz.erz ? R.linkWegErz(aG, g4dz.erz) : g4dz;
+pruefe('G4d Schreibmarke im Link (Wort an der Stelle): das ganze <a> fällt weg', typeof g4d === 'string' && g4d.indexOf('rm.innerHTML = "Ein Linktext hier";') > 0 && sha(rueck(SG, g4d)) === sha(SG));
 var g4cz = R.erzAuswahl(aG, mG('Rot und grün', 0, 3, false)), g4c = g4cz && g4cz.erz ? R.linkWegErz(aG, g4cz.erz) : g4cz;
-pruefe('G4c reiner Text ohne Link: sichtbarer Satz', g4c && g4c.fehler === 'erz' && /kein <a>-Link/.test(g4c.satz));
+pruefe('G4c reiner Text ohne Link: sichtbarer Satz', g4c && g4c.fehler === 'erz' && /kein Link/.test(g4c.satz));
+
+/* ===== Teil H: Link entfernen, wenn das Skript das <a> erst im Browser baut ===== */
+var SKH = [
+  'const D = {};',
+  'rm.append(h("div", {class:"knoepfe"}, h("a", {class:"btn fill", href:"#start-standort"}, "Wo stehen Sie?"), h("a", {class:"btn line", href:"#ueben", id:"weiter"}, "Weiter üben")));',
+  'rm.append(h("a", {href:"#x"+D.id}, "Einziger Link"));',
+  'rm.append(h("a", {class:"c", ...opt}, "Mit Variable"));',
+  'rm.append(h("a", opt, "Eigenschaften in Variable"));',
+  'rm.append(h("a", {href:"#v", class:"k"}, h("strong", {}, "Titel"), " und Rest"));'
+].join('\n');
+var SH = '<!DOCTYPE html><html><head><title>t</title></head><body><main id="app"></main><script>\n' + SKH + '\n</script></body></html>';
+var aH = Q.analysiere(SH);
+function mH(wert, o0, o1) { return mErz(wert, o0, o1, false); }
+function hWeg(wert, o0, o1) { var z = R.erzAuswahl(aH, mH(wert, o0, o1)); return z && z.erz ? R.linkWegErz(aH, z.erz) : z; }
+var h1 = hWeg('Weiter üben', 0, 11);
+pruefe('H1 h("a", {class, href, id}, "Text") wird h("span", {class, id}, "Text"): nur dieser Link', typeof h1 === 'string' && h1.indexOf('h("span", {class:"btn line", id:"weiter"}, "Weiter üben")') > 0 && h1.indexOf('h("a", {class:"btn fill", href:"#start-standort"}, "Wo stehen Sie?")') > 0);
+pruefe('H1 Rückgängig = Original (sha256)', typeof h1 === 'string' && sha(rueck(SH, h1)) === sha(SH));
+var h1b = hWeg('Weiter üben', 3, 6);
+pruefe('H1b Teilmarkierung im Linktext: dasselbe', typeof h1b === 'string' && h1b === h1);
+var h2 = hWeg('Wo stehen Sie?', 0, 14);
+pruefe('H2 href als erste Eigenschaft: Komma dahinter geht mit', typeof h2 === 'string' && h2.indexOf('h("span", {class:"btn fill"}, "Wo stehen Sie?")') > 0 && sha(rueck(SH, h2)) === sha(SH));
+var h3 = hWeg('Einziger Link', 0, 13);
+pruefe('H3 href als einzige Eigenschaft mit Ausdruck: h("span", {}, "Einziger Link")', typeof h3 === 'string' && h3.indexOf('h("span", {}, "Einziger Link")') > 0 && sha(rueck(SH, h3)) === sha(SH));
+var h4 = hWeg('Mit Variable', 0, 12);
+pruefe('H4 Eigenschaften mit ...opt: sichtbarer Satz mit Grund (nicht still)', h4 && h4.fehler === 'erz' && /Variablen oder per Programm/.test(h4.satz));
+var h5 = hWeg('Eigenschaften in Variable', 0, 25);
+pruefe('H5 Eigenschaften als Variable: sichtbarer Satz mit Grund', h5 && h5.fehler === 'erz' && /Variablen oder per Programm/.test(h5.satz));
+var h6 = hWeg(' und Rest', 1, 4);
+pruefe('H6 Text als Kind des Links (nicht erstes Kind): derselbe Aufruf, href weg', typeof h6 === 'string' && h6.indexOf('h("span", {class:"k"}, h("strong", {}, "Titel"), " und Rest")') > 0 && sha(rueck(SH, h6)) === sha(SH));
+
+/* ===== Teil I: title-Attribut aus dem Skript (Verkettung Daten + ": " + Statuswort) über die Daten bearbeiten ===== */
+var SKI = [
+  'const STATUS_WORT = {offen:"Offen", sitzt:"Sitzt"};',
+  'const D = JSON.parse(document.getElementById("daten").textContent);',
+  'D.uebungen.forEach(u => rm.append(h("a", {href:"#a-"+u.id, title:u.titel.replace(/<[^>]+>/g,"") + ": " + STATUS_WORT[u.s]})));'
+].join('\n');
+var SI = '<!DOCTYPE html><html><head><title>t</title></head><body><main id="app"></main><script type="application/json" id="daten">{"uebungen":[{"id":"u1","titel":"Plan prüfen","s":"offen"},{"id":"u2","titel":"Ziel klären","s":"sitzt"}]}</script><script>\n' + SKI + '\n</script></body></html>';
+var aI = Q.analysiere(SI), kI = E.klassifiziere(aI, ['Plan prüfen: Offen'], {})[0];
+pruefe('I1 title:u.titel… + ": " + STATUS_WORT[…] wird zerlegt: Titel (Daten), «: » (Skript), «Offen» (Skript)', kI.art === 'l' && kI.segs.length === 3 && kI.segs[0].wert === 'Plan prüfen' && kI.segs[1].wert === ': ' && kI.segs[2].wert === 'Offen');
+var iE = E.setzeLiteral(aI, kI.segs[0].lit, kI.segs[0].wert, 'Plan sicher prüfen');
+pruefe('I2 Titelteil ändern: nur der Wert in den Daten ändert sich, JSON bleibt gültig, Rückgängig = Original', typeof iE === 'string' && iE.indexOf('"titel":"Plan sicher prüfen"') > 0 && !!JSON.parse(/id="daten">([\s\S]*?)<\/script>/.exec(iE)[1]) && sha(rueck(SI, iE)) === sha(SI));
+var iS = E.setzeLiteral(aI, kI.segs[2].lit, kI.segs[2].wert, 'Frei');
+pruefe('I3 Statuswort ändern: nur STATUS_WORT.offen, Rückgängig = Original', typeof iS === 'string' && iS.indexOf('offen:"Frei"') > 0 && sha(rueck(SI, iS)) === sha(SI));
+pruefe('I4 Brücke: title-Attribut als Tooltip (attr) und dumpe prüft auch das Attribut', /attr: true/.test(lesen('35c-ho-bruecke')) && /\[title\]/.test(lesen('35c-ho-bruecke')));
+
+/* ===== Teil J: «LS 1.07» über die Daten (Wert meta.ls) bearbeitbar, in Text und im innerHTML-Span ===== */
+var SKJ = [
+  'const D = JSON.parse(document.getElementById("daten").textContent);',
+  'rm.append(h("p", {class:"oberzeile"}, `LS ${D.meta.ls} | ${D.meta.lang}`));',
+  '$("#wortmarke").innerHTML = `Lernbegleiter <span>LS ${D.meta.ls}</span>`;'
+].join('\n');
+var SJ = '<!DOCTYPE html><html><head><title>t</title></head><body><main id="app"></main><script type="application/json" id="daten">{"meta":{"ls":"1.07","lang":"Menschen mit Beeinträchtigung"}}</script><script>\n' + SKJ + '\n</script></body></html>';
+var aJ = Q.analysiere(SJ), kJ = E.klassifiziere(aJ, ['LS 1.07 | Menschen mit Beeinträchtigung'], {})[0];
+pruefe('J1 «LS 1.07 | …»: «LS » (Skript), «1.07» (Daten meta.ls), « | » (Skript), Fachrichtung (Daten)', kJ.art === 'l' && kJ.segs.length === 4 && kJ.segs[1].wert === '1.07' && kJ.segs[1].daten && kJ.segs[3].wert === 'Menschen mit Beeinträchtigung');
+var kJ2 = E.klassifiziere(aJ, ['LS 1.07'], {})[0];
+pruefe('J2 «LS 1.07» im Span (innerHTML-Vorlage): Textknoten zerlegt in «LS » (Skript-Vorlage) und «1.07» (Daten)', kJ2.art === 'l' && kJ2.segs.length === 2 && kJ2.segs[0].off === 20 && kJ2.segs[1].wert === '1.07' && kJ2.segs[1].daten);
+var jE = E.setzeLiteral(aJ, kJ.segs[1].lit, '1.07', '1.08');
+pruefe('J3 Nummer ändern: nur «ls» in den Daten, JSON gültig, Rückgängig = Original', typeof jE === 'string' && jE.indexOf('"ls":"1.08"') > 0 && jE.indexOf('LS ${D.meta.ls}') > 0 && !!JSON.parse(/id="daten">([\s\S]*?)<\/script>/.exec(jE)[1]) && sha(rueck(SJ, jE)) === sha(SJ));
+var hl = E.hinweisLit(aJ, kJ.segs[1].lit);
+pruefe('J4 Fundstellen des Werts: die Meldung nennt die Zeilen, an denen das Skript «ls» liest', typeof hl === 'string' && /ls/.test(hl) && /Stellen|Stelle/.test(hl) && /Zeilen? \d+/.test(hl));
+var jT = E.setzeLiteral(aJ, kJ2.segs[0].lit, kJ2.segs[0].wert, 'Lernbegleiter <span>LV ');
+pruefe('J5 «LS » im Span ändern: nur diese Vorlage, Rückgängig = Original', typeof jT === 'string' && jT.indexOf('`Lernbegleiter <span>LV ${D.meta.ls}</span>`') > 0 && jT.indexOf('`LS ${D.meta.ls} | ') > 0 && sha(rueck(SJ, jT)) === sha(SJ));
 
 /* ===== Teil E: Gegenprobe ===== */
 var LWa = umgebung(DATEIEN, true), Ra = LWa.hoBand.rein, Q2 = LWa.hoQuelle;

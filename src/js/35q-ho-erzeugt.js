@@ -239,6 +239,39 @@
     });
     return aus;
   }
+  /* nacht-ls107b: Verkettung «Ausdruck + "Text" + Ausdruck» (z. B. title:u.titel.replace(/<[^>]+>/g,"") + ": " + STATUS_WORT[status(u)]) wie eine Vorlage mit Löchern lesen: feste Stücke (Zeichenketten) und
+     Ausdrücke. Gelesen werden Namenspfade mit Aufrufen und Indizes (a.b.c(…)[…]) und Zahlen; was anders aussieht, ist keine Verkettung für das Werkzeug. */
+  var V_ZK = '"(?:[^"\\\\\\n]|\\\\.)*"|\'(?:[^\'\\\\\\n]|\\\\.)*\'';
+  var V_KL = '\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)|\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\]';
+  var V_TERM = '(?:' + V_ZK + '|[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*|' + V_KL + ')*|\\d+(?:\\.\\d+)?)';
+  function verkettungen(text, basis, sk) {
+    var aus = [], re = new RegExp('(?<![\\w$.\\])"\'`])' + V_TERM + '(?:\\s*\\+\\s*' + V_TERM + ')+(?![\\w$(\\[.])', 'g'), m, nachS = Object.create(null);
+    sk.forEach(function (l) { nachS[l.s] = l; });
+    var innen = function (p) {
+      var k;
+      for (k = 0; k < sk.bereiche.length; k++) if (p >= sk.bereiche[k][0] && p < sk.bereiche[k][1]) return true;
+      for (k = 0; k < sk.length; k++) { if (sk[k].s >= p + basis) break; if (p + basis < sk[k].e && p + basis > sk[k].s) return true; }
+      return false;
+    };
+    while ((m = re.exec(text))) {
+      if (innen(m.index)) continue;
+      var rt = new RegExp(V_TERM, 'g'), t, teile = [], hatF = false, hatE = false, ok = true, pos = 0, ch = m[0];
+      while (pos < ch.length && ok) {
+        rt.lastIndex = pos; t = rt.exec(ch);
+        if (!t || t.index !== pos) { ok = false; break; }
+        var q0 = t[0].charAt(0);
+        if (q0 === '"' || q0 === "'") {
+          var li = nachS[basis + m.index + t.index];
+          if (!li || li.teil || li.e !== basis + m.index + t.index + t[0].length) { ok = false; break; }
+          teile.push({ t: 'f', lit: li, leer: !li.wert.length }); if (li.wert.length) hatF = true;
+        } else { teile.push({ t: 'e', src: t[0] }); hatE = true; }
+        pos = t.index + t[0].length;
+        var pl = /^\s*\+\s*/.exec(ch.slice(pos)); if (pl) pos += pl[0].length; else break;
+      }
+      if (ok && hatF && hatE) aus.push({ s: basis + m.index, e: basis + m.index + ch.length, teile: teile, verkettung: true });
+    }
+    return aus;
+  }
   E.literale = function (a) {
     if (cacheL.has(a)) return cacheL.get(a);
     var aus = [], vorl = [], dat = [];
@@ -250,6 +283,7 @@
       ls.forEach(function (l) { l.q = sc.k; if (sc.art === 'json') l.json = true; if (nachS[l.s]) { l.d = nachS[l.s]; nachS[l.s].lit = l; } aus.push(l); });
       d.forEach(function (e) { if (e.art === 'zahl') { var z = { s: e.s, e: e.e, quote: '', wert: e.wert, rs: [], re: [], zahl: true, d: e, q: sc.k }; e.lit = z; aus.push(z); } });
       (sk.vorlagen || []).forEach(function (v) { v.q = sc.k; vorl.push(v); });
+      if (sc.art === 'js') verkettungen(sc.text, sc.s, sk).forEach(function (v) { v.q = sc.k; vorl.push(v); });   // nacht-ls107b
     });
     aus.sort(function (x, y) { return x.s - y.s; });
     aus.forEach(function (l, i) { l.i = i; });
@@ -387,11 +421,11 @@
   var FMT = {
     minss: {
       zeigen: function (tok) { var sek = Math.max(0, Math.round(+tok * 60)); return Math.floor(sek / 60) + ':' + ('0' + (sek % 60)).slice(-2); },
-      hilfe: 'Zeit in Minuten (z. B. 15) oder Minuten:Sekunden (z. B. 2:30). Sekunden von 00 bis 59, höchstens 999 Minuten, nicht 0.',
+      hilfe: 'Zeit in Minuten (z. B. 15 oder 2,5) oder Minuten:Sekunden (z. B. 2:30). Sekunden von 00 bis 59, höchstens 999 Minuten, nicht 0.',
       lesen: function (t) {
-        var m = /^\s*(\d{1,3})(?:\s*:\s*([0-5]\d))?\s*$/.exec(String(t));
-        if (!m) return { fehler: 'Das ist keine gültige Zeit. Erlaubt: Minuten (z. B. 15) oder Minuten:Sekunden (z. B. 2:30), Sekunden 00 bis 59, höchstens 999 Minuten.' };
-        var sek = (+m[1]) * 60 + (m[2] ? +m[2] : 0);
+        var m = /^\s*(\d{1,3})(?:\s*:\s*([0-5]\d))?\s*$/.exec(String(t)), dz = /^\s*(\d{1,3})[.,](\d{1,4})\s*$/.exec(String(t));   // nacht-ls107b: «2,5» gilt wie «2.5» (Minuten als Dezimalzahl)
+        if (!m && !dz) return { fehler: 'Das ist keine gültige Zeit. Erlaubt: Minuten (z. B. 15 oder 2,5) oder Minuten:Sekunden (z. B. 2:30), Sekunden 00 bis 59, höchstens 999 Minuten.' };
+        var sek = dz ? Math.round(parseFloat(dz[1] + '.' + dz[2]) * 60) : (+m[1]) * 60 + (m[2] ? +m[2] : 0);
         if (!sek) return { fehler: 'Die Zeit darf nicht 0 sein: Mit 0 Minuten hat die Folie keine Uhr.' };
         if (sek % 60 === 0) return { token: String(sek / 60) };
         for (var d = 1; d <= 4; d++) { var tk = (sek / 60).toFixed(d).replace(/0+$/, ''); if (Math.round(parseFloat(tk) * 60) === sek) return { token: tk }; }
@@ -418,7 +452,7 @@
   function refsFuer(a, expr, w) {
     if (!w) return [];
     var props = Object.create(null), idx = Object.create(null), bare = Object.create(null), m;
-    var r1 = /[A-Za-z_$][\w$]*\s*\??\.\s*([A-Za-z_$][\w$]*)/g, r2 = /([A-Za-z_$][\w$]*)\s*\??\.?\s*\[/g, r3 = /[A-Za-z_$][\w$]*/g;
+    var r1 = /\??\.\s*([A-Za-z_$][\w$]*)/g,   /* nacht-ls107b: jede Eigenschaft nach einem Punkt (D.meta.ls: meta und ls) */  r2 = /([A-Za-z_$][\w$]*)\s*\??\.?\s*\[/g, r3 = /[A-Za-z_$][\w$]*/g;
     while ((m = r1.exec(expr))) props[m[1]] = 1;
     while ((m = r2.exec(expr))) idx[m[1]] = 1;
     while ((m = r3.exec(expr))) bare[m[0]] = 1;
@@ -427,24 +461,58 @@
       return !!eintragGleich(e, w) && e.lit;
     });
   }
+  /* nacht-ls107b: Vorlage mit HTML (`Lernbegleiter <span>LS ${x}</span>`): der angezeigte Textknoten beginnt hinter dem letzten «>» des ersten festen Stücks und endet vor dem ersten «<» des letzten;
+     dazwischen darf kein Tag stehen. Liefert eine Kopie der Teile mit von/bis (Ausschnitt des Wertes) oder null. */
+  function htmlTeile(teile) {
+    var fi = [], k, aus = [], hatTag = false;
+    teile.forEach(function (t, i) { if (t.t === 'f' && t.lit && /[<>]/.test(t.lit.wert)) hatTag = true; });
+    if (!hatTag) return null;
+    for (k = 0; k < teile.length; k++) fi.push(teile[k].t === 'f' && teile[k].lit ? teile[k].lit.wert : null);
+    var erst = -1, letzt = -1;
+    for (k = 0; k < teile.length; k++) if (teile[k].t === 'f' && teile[k].lit && /[<>]/.test(fi[k])) { if (erst < 0) erst = k; letzt = k; }
+    var v0 = 0, tagEnde = -1;
+    // Kandidaten: der Text beginnt im ersten Stück mit Tag (nach dessen letztem «>») und endet im nächsten Stück mit Tag (vor dessen erstem «<»); Stücke dazwischen ohne Tag
+    var res = [];
+    for (var s0 = 0; s0 < teile.length; s0++) {
+      if (!(teile[s0].t === 'f' && teile[s0].lit && /[<>]/.test(fi[s0]))) continue;
+      var gt = fi[s0].lastIndexOf('>'); if (gt < 0 || fi[s0].indexOf('<', gt) >= 0) continue;
+      for (var e0 = s0; e0 < teile.length; e0++) {
+        if (e0 > s0 && teile[e0].t === 'f' && teile[e0].lit && /[<>]/.test(fi[e0])) {
+          var lt = fi[e0].indexOf('<'); if (lt < 0 || fi[e0].lastIndexOf('>', lt) >= 0 && false) break;
+          var seq = [];
+          for (k = s0; k <= e0; k++) {
+            var t = teile[k];
+            if (k === s0) seq.push({ t: 'f', lit: t.lit, von: gt + 1, bis: fi[k].length });
+            else if (k === e0) seq.push({ t: 'f', lit: t.lit, von: 0, bis: lt });
+            else seq.push(t);
+          }
+          res.push(seq); break;
+        }
+        if (e0 > s0 && teile[e0].t === 'f' && teile[e0].lit && !/[<>]/.test(fi[e0])) continue;
+      }
+    }
+    return res.length ? res : null;
+  }
   function vorlageDaten(a, T) {
-    var vs = E.vorlagen(a), kand = [], zaehler = 0;
+    var vs0 = E.vorlagen(a), vs = [], kand = [], zaehler = 0;
+    vs0.forEach(function (v) { vs.push(v); var ht = htmlTeile(v.teile); if (ht) ht.forEach(function (sq) { vs.push({ teile: sq, html: true }); }); });
     vs.forEach(function (v) {
       var teile = v.teile, fix = 0, loecher = 0, ok = true;
-      teile.forEach(function (t) { if (t.t === 'f') { if (t.lit) fix += t.lit.wert.length; else if (!t.leer) ok = false; } else loecher++; });
+      function fw(t) { return t.von != null ? t.lit.wert.slice(t.von, t.bis) : t.lit.wert; }
+      teile.forEach(function (t) { if (t.t === 'f') { if (t.lit) fix += fw(t).length; else if (!t.leer) ok = false; } else loecher++; });
       if (!ok || !loecher || fix < 2) return;
       var zu = [];
       (function rec(k, pos, acc) {
         if (zu.length > 60 || ++zaehler > 20000) return;
         if (k === teile.length) { if (pos === T.length) zu.push(acc.slice()); return; }
         var t = teile[k];
-        if (t.t === 'f') { var w = t.lit ? t.lit.wert : ''; if (T.substr(pos, w.length) !== w) return; acc.push({ f: t, s: pos, e: pos + w.length }); rec(k + 1, pos + w.length, acc); acc.pop(); return; }
+        if (t.t === 'f') { var w = t.lit ? fw(t) : ''; if (T.substr(pos, w.length) !== w) return; acc.push({ f: t, s: pos, e: pos + w.length }); rec(k + 1, pos + w.length, acc); acc.pop(); return; }
         for (var p = pos; p <= T.length; p++) { acc.push({ h: t, s: pos, e: p }); rec(k + 1, p, acc); acc.pop(); }
       })(0, 0, []);
       zu.forEach(function (acc) {
         var segs = [], score = 0, ref = [];
         acc.forEach(function (x) {
-          if (x.f) { if (x.f.lit) segs.push({ s: x.s, e: x.e, lit: x.f.lit.i, off: 0, wert: x.f.lit.wert, vorlage: true }); return; }
+          if (x.f) { if (x.f.lit && !(x.f.von != null && x.e === x.s)) segs.push({ s: x.s, e: x.e, lit: x.f.lit.i, off: x.f.von != null ? x.f.von : 0, wert: x.f.lit.wert, vorlage: true }); return; }
           var rs = refsFuer(a, x.h.src, T.slice(x.s, x.e));
           if (rs.length === 1) {
             var r = rs[0], art = eintragGleich(r, T.slice(x.s, x.e)), sg = { s: x.s, e: x.e, lit: r.lit.i, off: 0, wert: r.lit.wert, daten: true };
@@ -812,9 +880,13 @@
         while (gef) {
           gef = false;
           for (var vi = 0; vi < VAR.length; vi++) { var vv = VAR[vi]; if (l.wert.slice(x0 - vv[0].length, x0) === vv[0] && l.wert.slice(x1, x1 + vv[1].length) === vv[1]) { kette.push({ v: vv, x0: x0 - vv[0].length, x1: x1 + vv[1].length }); x0 -= vv[0].length; x1 += vv[1].length; gef = true; break; } }
-          if (!gef && opt.anker) {   // nacht-ls107b: <a …> mit beliebiger Adresse, genau um den Text (Link entfernen)
-            var am = /<a(?:\s[^<>]*)?>$/i.exec(l.wert.slice(0, x0));
-            if (am && l.wert.slice(x1, x1 + 4).toLowerCase() === '</a>') { kette.push({ v: [am[0], '</a>'], x0: x0 - am[0].length, x1: x1 + 4 }); x0 -= am[0].length; x1 += 4; gef = true; }
+          if (!gef && opt.anker) {   // nacht-ls107b: das ganze <a …> … </a>, das den Text umgibt (auch bei Teilmarkierung oder Schreibmarke im Link), fällt weg; der Text bleibt
+            var vor = l.wert.slice(0, x0), ra = /<a(?:\s[^<>]*)?>/gi, ma, letzt = null;
+            while ((ma = ra.exec(vor))) letzt = ma;
+            if (letzt && vor.slice(letzt.index).search(/<\/a\s*>/i) < 0) {
+              var nach = l.wert.slice(x1), cm = /<\/a\s*>/i.exec(nach), nm = /<a[\s>]/i.exec(nach);
+              if (cm && (!nm || nm.index > cm.index)) { kette.push({ v: [letzt[0], cm[0]], x0: letzt.index, x1: x1 + cm.index + cm[0].length }); x0 = letzt.index; x1 = x1 + cm.index + cm[0].length; gef = true; }
+            }
           }
         }
         st.kette = kette;
@@ -853,6 +925,68 @@
     });
     if (!edits.length) return a.src;
     return E.wendeEdits(a, ls, edits);
+  };
+  /* nacht-ls107b: Link entfernen, wenn das Skript das <a> erst im Browser baut: h("a", {class:…, href:…}, "Text", …). Die Stelle im Skript, an der genau dieser Link entsteht, wird
+     zu h("span", {class:…}, "Text", …): das href fällt aus den Eigenschaften, der Text bleibt, alles andere im Skript bleibt gleich. Gesucht wird der innerste Aufruf name("a", {…}, …),
+     dessen Kindargumente (ab dem dritten) die Zeichenkette enthalten. Ergebnis: neue Quelle | { fehler: 'erz', satz } | null (kein solcher Aufruf). */
+  function ueberspringe(src, i) {   // i steht auf einem Anführungszeichen: Index hinter der Zeichenkette (Vorlagen mit ${…} geschachtelt)
+    var q = src.charAt(i), j = i + 1, c;
+    while (j < src.length) {
+      c = src.charAt(j);
+      if (c === '\\') { j += 2; continue; }
+      if (c === q) return j + 1;
+      if (q === '`' && c === '$' && src.charAt(j + 1) === '{') { var t = 1; j += 2; while (j < src.length && t) { c = src.charAt(j); if (c === '"' || c === "'" || c === '`') { j = ueberspringe(src, j); continue; } if (c === '{') t++; else if (c === '}') t--; j++; } continue; }
+      j++;
+    }
+    return src.length;
+  }
+  function aufrufArgs(src, op) {   // op steht auf «(»: [{s, e}] der Argumente auf oberster Ebene und Index von «)»
+    var tief = 0, s0 = op + 1, args = [], j = op + 1, c;
+    while (j < src.length) {
+      c = src.charAt(j);
+      if (c === '"' || c === "'" || c === '`') { j = ueberspringe(src, j); continue; }
+      if (c === '/' && src.charAt(j + 1) === '/') { while (j < src.length && src.charAt(j) !== '\n') j++; continue; }
+      if (c === '/' && src.charAt(j + 1) === '*') { var z = src.indexOf('*/', j + 2); j = z < 0 ? src.length : z + 2; continue; }
+      if (c === '(' || c === '[' || c === '{') tief++;
+      else if (c === ')' || c === ']' || c === '}') { if (tief === 0) { args.push({ s: s0, e: j }); return { args: args, zu: j }; } tief--; }
+      else if (c === ',' && tief === 0) { args.push({ s: s0, e: j }); s0 = j + 1; }
+      j++;
+    }
+    return null;
+  }
+  function eigenschaften(src, a0, a1) {   // Objekt-Literal {…} (src[a0..a1] ohne Klammern aussen): [{s, e, key}] der Eigenschaften auf oberster Ebene
+    var tief = 0, s0 = a0, l = [], j = a0, c;
+    function schluss(sx, ex) { var t = src.slice(sx, ex), m = /^\s*(?:(["'])([^"']+)\1|([A-Za-z_$][\w$-]*))\s*(?::|,|$)/.exec(t); l.push({ s: sx, e: ex, key: m ? (m[2] || m[3]) : null, roh: t }); }
+    while (j < a1) {
+      c = src.charAt(j);
+      if (c === '"' || c === "'" || c === '`') { j = ueberspringe(src, j); continue; }
+      if (c === '(' || c === '[' || c === '{') tief++; else if (c === ')' || c === ']' || c === '}') tief--;
+      else if (c === ',' && tief === 0) { schluss(s0, j); s0 = j + 1; }
+      j++;
+    }
+    if (src.slice(s0, a1).trim()) schluss(s0, a1);
+    return l;
+  }
+  E.linkWegSkript = function (a, lit) {
+    var ls = E.literale(a), l = ls[lit], src = a.src, re = /\b([A-Za-z_$][\w$]*)\(\s*(["'])a\2\s*,/g, m, best = null;
+    if (!l) return null;
+    while ((m = re.exec(src))) {
+      var op = m.index + m[1].length, ar = aufrufArgs(src, op);
+      if (!ar || ar.args.length < 3 || l.s < ar.args[2].s || l.e > ar.zu) continue;
+      if (!best || op > best.op) best = { op: op, ar: ar, m: m };
+    }
+    if (!best) return null;
+    var ar = best.ar, a0 = ar.args[0], a1 = ar.args[1], o = src.slice(a1.s, a1.e), lo = o.search(/\S/), ro = o.replace(/\s+$/, '').length;
+    var keinHref = { fehler: 'erz', satz: 'Link entfernen: Das Skript baut dieses <a> mit seinen Eigenschaften aus einer Variablen oder per Programm (kein href:… im Aufruf). Das Werkzeug findet die Stelle, kann sie aber nicht ändern. Nur im Skript selbst entfernen.' };
+    if (lo < 0 || o.charAt(lo) !== '{' || o.charAt(ro - 1) !== '}') return keinHref;
+    var eg = eigenschaften(src, a1.s + lo + 1, a1.s + ro - 1), hi = -1, k;
+    for (k = 0; k < eg.length; k++) { if (eg[k].key === 'href') hi = k; if (/^\s*\.\.\./.test(eg[k].roh)) return keinHref; }
+    if (hi < 0) return keinHref;
+    var von = eg[hi].s, bis = eg[hi].e;
+    if (hi + 1 < eg.length) { bis += 1; if (hi === 0) while (/\s/.test(src.charAt(bis))) bis++; } else if (hi > 0) von = eg[hi - 1].e;   // das Komma des Nachbarn mitnehmen
+    var anf = src.slice(a0.s, a0.e), qa = /["']/.exec(anf)[0], aw = a0.s + anf.indexOf(qa);
+    var neu = src.slice(0, aw) + qa + 'span' + qa + src.slice(aw + 1 + 1 + 1, von) + src.slice(bis);   // "a" -> "span": von dem öffnenden bis hinter dem schliessenden Anführungszeichen
+    return neu;
   };
   /* nacht-ls107b: Änderungen am JS-Text (pos/del/ins) und am entschlüsselten Wert (rohPos/rohDel/rohIns) von hinten nach vorn anwenden, danach Gegenprobe: jede Zeichenkette liest sich wieder wie geplant */
   E.wendeEdits = function (a, ls, edits) {
