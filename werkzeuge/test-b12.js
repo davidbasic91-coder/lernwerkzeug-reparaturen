@@ -4,7 +4,7 @@ var pw = require('playwright'), port = process.argv[2] || '8877', bild = 'aender
 var ok = 0, schlecht = 0;
 function pruefe(n, c, z) { if (c) { ok++; console.log('ok   ' + n); } else { schlecht++; console.log('FEHL ' + n + (z ? ' -> ' + z : '')); } }
 (async function () {
-  var br = await pw.chromium.launch(), p = await br.newPage({ viewport: { width: 1440, height: 900 } }), fehler = [];
+  var br = await pw.chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }), p = await br.newPage({ viewport: { width: 1440, height: 900 } }), fehler = [];
   p.on('pageerror', function (e) { fehler.push(String(e)); }); p.on('console', function (m) { if (m.type() === 'error') fehler.push(m.text()); });
   await p.goto('http://127.0.0.1:' + port + '/neu/index.html?glas=voll');
   await p.waitForFunction(function () { return window.LW && LW.projektPruefen; }, null, { timeout: 30000 });

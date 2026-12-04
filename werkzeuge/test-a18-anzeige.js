@@ -6,7 +6,7 @@ var port = process.argv[2] || '8894', bild = process.argv[3] || 'A18-nachher';
 var rot = 0;
 function pruefe(ok, was) { console.log((ok ? 'OK   ' : 'FEHL ') + was); if (!ok) rot++; }
 (async function () {
-  var b = await pw.chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  var b = await pw.chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }), p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   var fehler = [];
   p.on('pageerror', function (e) { fehler.push(String(e)); });
   p.on('console', function (m) { if (m.type() === 'error') fehler.push(m.text()); });

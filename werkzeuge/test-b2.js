@@ -7,7 +7,7 @@ var port = process.argv[2] || '8871', bild = process.argv[3] || '';
 var fehler = [];
 function ok(b, t) { console.log((b ? 'OK   ' : 'FEHL ') + t); if (!b) fehler.push(t); }
 (async function () {
-  var br = await pw.chromium.launch(), p = await br.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  var br = await pw.chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }), p = await br.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   var konsole = [];
   p.on('pageerror', function (e) { konsole.push(String(e)); });
   p.on('console', function (m) { if (m.type() === 'error') konsole.push(m.text()); });

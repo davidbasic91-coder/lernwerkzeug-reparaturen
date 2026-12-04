@@ -153,7 +153,7 @@ async function starteBrowser(exe) {
   }
   process.on('exit', raeume);
   try {
-    var args = ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--disable-gpu'];
+    var args = ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--use-mock-keychain', '--password-store=basic'];
     if (process.platform === 'linux' && process.getuid && process.getuid() === 0) args.push('--no-sandbox');
     args.push('about:blank');
     var ende = null, fehlerStart = null;

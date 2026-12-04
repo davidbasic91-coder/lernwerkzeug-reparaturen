@@ -253,6 +253,177 @@
     return setze(a.src, s, e, String(neu));
   };
 
+  /* ---------- nacht-band: Textauswahl -> Quelle (B2), Hüllen (B3), Absatzformat, Stil am Block ----------
+     Eine Auswahl ist (q, i0, o0, i1, o1): q = gestempeltes Element, i = Index des Textknotens nach der Textknoten-Regel (textliste),
+     o = DOM-Offset (UTF-16) im dekodierten Text. Jede Funktion gibt die neue Quelle zurück oder { fehler }; geändert werden nur Tags
+     um die Stücke bzw. der Tagname bzw. ein Attribut. Nach jeder Strukturänderung wird neu geparst und geprüft, dass der ganze Text
+     des Dokuments gleich blieb und genau die erwarteten Elemente dazukamen/wegfielen (sonst { fehler: 'aufbau' }). */
+  var STRUKTUR = { html: 1, head: 1, table: 1, thead: 1, tbody: 1, tfoot: 1, tr: 1, colgroup: 1, ul: 1, ol: 1, dl: 1, select: 1, optgroup: 1, datalist: 1, frameset: 1 };
+  function quellOffset(at, L, len, d) {   // dekodierter Offset -> Quell-Offset auf einer Atomgrenze; null = mitten in einer Entität/CRLF/Paar
+    if (d <= 0) return L.startOffset;
+    if (d >= len) return L.endOffset;
+    for (var j = 0; j < at.length; j++) { if (at[j].d0 === d) return at[j].s; if (at[j].d0 < d && d < at[j].d1) return null; }
+    return null;
+  }
+  Q.quellStelle = function (a, q, i, d) {
+    var t = textliste(knoten(a, q), [])[i], L = ort(t);
+    if (!t || !L) return { fehler: 'skript' };
+    if (!(d >= 0 && d <= t.value.length)) return { fehler: 'bereich' };
+    var at = mitPositionen(atome(a.src, L.startOffset, L.endOffset, t.value, false));
+    if (!at) return { fehler: 'ort' };
+    var s = quellOffset(at, L, t.value.length, d);
+    return s === null ? { fehler: 'ort' } : s;
+  };
+  /* Stücke der Auswahl je Textknoten: { t, s, e (Quelle), leer (nur HTML-Leerraum) } */
+  function auswahlStuecke(a, q, i0, o0, i1, o1) {
+    var liste = textliste(knoten(a, q), []), aus = [];
+    if (!(i0 === (i0 | 0) && i1 === (i1 | 0) && o0 === (o0 | 0) && o1 === (o1 | 0)) || !liste[i0] || !liste[i1] || i1 < i0 || (i0 === i1 && o1 <= o0)) return { fehler: 'bereich' };
+    if (o0 < 0 || o0 > liste[i0].value.length || o1 < 0 || o1 > liste[i1].value.length) return { fehler: 'bereich' };
+    for (var i = i0; i <= i1; i++) {
+      var t = liste[i], L = ort(t);
+      if (!L) return { fehler: 'skript' };
+      if (t.parentNode && ROH[t.parentNode.tagName]) return { fehler: 'rohtext' };
+      var d0 = i === i0 ? o0 : 0, d1 = i === i1 ? o1 : t.value.length;
+      if (d1 <= d0) continue;
+      var at = mitPositionen(atome(a.src, L.startOffset, L.endOffset, t.value, false));
+      if (!at) return { fehler: 'ort' };
+      var s = quellOffset(at, L, t.value.length, d0), e = quellOffset(at, L, t.value.length, d1);
+      if (s === null || e === null) return { fehler: 'ort' };
+      aus.push({ t: t, s: s, e: e, leer: /^[\t\n\f\r ]*$/.test(t.value.slice(d0, d1)), ganz: d0 === 0 && d1 === t.value.length });
+    }
+    return aus;
+  }
+  function vorfahrIn(n, tags) { for (var k = n.parentNode; k && k.tagName; k = k.parentNode) if (tags[k.tagName]) return k; return null; }
+  function menge(l) { var o = {}; (l || []).forEach(function (x) { o[String(x).toLowerCase()] = 1; }); return o; }
+  function ganzerText(a) { return textliste(a.doc, []).map(function (t) { return t.value; }).join(''); }
+  function pruefeNeu(a, neu, mehr) {   // gleicher Text im ganzen Dokument, Elementzahl + mehr
+    var b; try { b = Q.analysiere(neu); } catch (e) { return { fehler: 'aufbau' }; }
+    if (b.el.length !== a.el.length + mehr || ganzerText(b) !== ganzerText(a)) return { fehler: 'aufbau' };
+    return neu;
+  }
+  Q.pruefeAufbau = pruefeNeu;   // nacht-band: für 35o (Listen, Gruppen)
+  /* Ist jedes sichtbare Stück der Auswahl schon in einem der Tags? true/false; null = nichts Sichtbares oder Fehler */
+  Q.hatHuelle = function (a, q, i0, o0, i1, o1, tags) {
+    var st = auswahlStuecke(a, q, i0, o0, i1, o1), m = menge(tags), n = 0;
+    if (!Array.isArray(st)) return null;
+    for (var k = 0; k < st.length; k++) { if (st[k].leer) continue; n++; if (!vorfahrIn(st[k].t, m)) return false; }
+    return n ? true : null;
+  };
+  /* B3: Stücke der Auswahl in <tag …>…</tag> setzen (je Textknoten ein Stück; Stücke in einem Tag aus o.gleich bleiben, ebenso reiner Leerraum).
+     o.attrs: { name: wert } (Werte werden maskiert). */
+  Q.umschliesse = function (a, q, i0, o0, i1, o1, tag, o) {
+    o = o || {};
+    if (!/^[a-z][a-z0-9]*$/.test(String(tag))) return { fehler: 'art' };
+    var st = auswahlStuecke(a, q, i0, o0, i1, o1);
+    if (!Array.isArray(st)) return st;
+    var gleich = menge((o.gleich || []).concat(o.immer ? [] : [tag])), attrs = '';   // o.immer: auch in einem gleichen Tag umhüllen (span mit Stil)
+    Object.keys(o.attrs || {}).forEach(function (k) {
+      if (!/^[a-z][a-z0-9-]*$/.test(k)) throw new Error('Attributname «' + k + '» geht nicht');
+      attrs += ' ' + k + '="' + escAttr(o.attrs[k], '"') + '"';
+    });
+    var edits = st.filter(function (x) {
+      if (x.leer && (x.ganz || STRUKTUR[x.t.parentNode && x.t.parentNode.tagName])) return false;   // Leerraum zwischen Elementen nie umhüllen (Tabellen, Listen)
+      return !vorfahrIn(x.t, gleich);
+    });
+    if (!edits.length) return a.src;
+    var src = a.src;
+    for (var k = edits.length - 1; k >= 0; k--) src = src.slice(0, edits[k].s) + '<' + tag + attrs + '>' + src.slice(edits[k].s, edits[k].e) + '</' + tag + '>' + src.slice(edits[k].e);
+    return pruefeNeu(a, src, edits.length);
+  };
+  /* Gegenstück: Hüllen aus tags um die Auswahl aufheben. Eine Hülle, die über die Auswahl hinausgeht, wird geteilt (vorher/nachher behalten
+     ihren Start-Tag, Byte für Byte). Liegt eine Auswahlgrenze in einem Kindelement der Hülle oder sind Hüllen verschachtelt: { fehler: 'verschachtelt' }. */
+  Q.entferneHuelle = function (a, q, i0, o0, i1, o1, tags) {
+    var st = auswahlStuecke(a, q, i0, o0, i1, o1), m = menge(tags), hl = [], gesehen = {};
+    if (!Array.isArray(st)) return st;
+    if (!st.length) return a.src;
+    st.forEach(function (x) {
+      for (var k = x.t.parentNode; k && k.tagName; k = k.parentNode) {
+        if (!m[k.tagName] || !ort(k)) continue;
+        var s = ort(k).startOffset;
+        if (!gesehen[s]) { gesehen[s] = 1; hl.push(k); }
+      }
+    });
+    if (!hl.length) return a.src;
+    for (var h = 0; h < hl.length; h++) if (vorfahrIn(hl[h], m)) return { fehler: 'verschachtelt' };
+    var S0 = st[0].s, S1 = st[st.length - 1].e, src = a.src, edits = [], mehr = 0;
+    for (h = 0; h < hl.length; h++) {
+      var n = hl[h], L = ort(n);
+      if (!L.startTag || !L.endTag) return { fehler: 'ort' };
+      var iS = L.startTag.endOffset, iE = L.endTag.startOffset, x0 = Math.max(iS, S0), x1 = Math.min(iE, S1);
+      if (x1 <= x0) continue;
+      var drin = kinder(n).filter(function (c) { return c.tagName && ort(c); });
+      for (var c = 0; c < drin.length; c++) {
+        var cs = ort(drin[c]).startOffset, ce = ende(drin[c]);
+        if ((cs < x0 && x0 < ce) || (cs < x1 && x1 < ce)) return { fehler: 'verschachtelt' };
+      }
+      var start = src.slice(L.startTag.startOffset, L.startTag.endOffset), schluss = src.slice(L.endTag.startOffset, L.endTag.endOffset);
+      var vor = x0 > iS, nach = x1 < iE;
+      edits.push({ s: L.startOffset, e: L.endTag.endOffset,
+        neu: (vor ? start + src.slice(iS, x0) + schluss : '') + src.slice(x0, x1) + (nach ? start + src.slice(x1, iE) + schluss : '') });
+      mehr += (vor ? 1 : 0) + (nach ? 1 : 0) - 1;
+    }
+    if (!edits.length) return a.src;
+    edits.sort(function (u, v) { return v.s - u.s; });
+    edits.forEach(function (x) { src = src.slice(0, x.s) + x.neu + src.slice(x.e); });
+    return pruefeNeu(a, src, mehr);
+  };
+  /* Block zur Auswahl: nächstes Element (Text i in q oder q selbst und aufwärts) mit Tag aus tags; 0 = keins */
+  Q.blockVon = function (a, q, i, tags) {
+    var m = menge(tags), n = knoten(a, q);
+    if (typeof i === 'number' && i >= 0) { var t = textliste(n, [])[i]; if (t) n = t.parentNode; }
+    for (; n && n.tagName; n = n.parentNode) if (m[n.tagName] && n.lwQ && a.el[n.lwQ - 1] === n) return n.lwQ;
+    return 0;
+  };
+  /* Absatzformat: Tagname im Start- und End-Tag ersetzen (Attribute bleiben); fehlt der End-Tag, kommt er ans Ende des Inhalts */
+  Q.benenneUm = function (a, q, tag) {
+    if (!/^[a-z][a-z0-9]*$/.test(String(tag))) return { fehler: 'art' };
+    var n = knoten(a, q), L = ort(n), src = a.src;
+    if (istVoid(a, n) || !L.startTag) return { fehler: 'void' };
+    if (n.tagName === tag) return src;
+    function nameLaenge(at) { return (/^[^\t\n\f\r \/>]+/.exec(src.slice(at, at + 120)) || [''])[0].length; }
+    var s1 = L.startTag.startOffset + 1, l1 = nameLaenge(s1);
+    var neu;
+    if (L.endTag) { var s2 = L.endTag.startOffset + 2, l2 = nameLaenge(s2); neu = src.slice(0, s1) + tag + src.slice(s1 + l1, s2) + tag + src.slice(s2 + l2); }
+    else {   // nacht-band: ohne End-Tag reicht parse5 das Ende oft bis ans Dateiende; massgebend ist das Ende des letzten Inhalts
+      var e = L.startTag.endOffset;
+      (function tief(x) { (x.childNodes || []).forEach(function (c) { var l = c.sourceCodeLocation; if (l && l.endOffset > e) e = l.endOffset; tief(c); }); })(n);
+      neu = src.slice(0, s1) + tag + src.slice(s1 + l1, e) + '</' + tag + '>' + src.slice(e); }
+    var b = pruefeNeu(a, neu, 0);
+    if (typeof b !== 'string') return b;
+    var nb = Q.analysiere(neu);
+    function eltern(x) { for (var p = x.parentNode; p; p = p.parentNode) if (p.lwQ) return p.lwQ; return 0; }
+    for (var k = 0; k < a.el.length; k++) {   // gleicher Baum (Name und Elternelement je Element), nur dieser Name neu
+      if ((k === q - 1 ? tag : a.el[k].tagName) !== nb.el[k].tagName || eltern(a.el[k]) !== eltern(nb.el[k])) return { fehler: 'aufbau' };
+    }
+    if (nb.doc.childNodes.length !== a.doc.childNodes.length) return { fehler: 'aufbau' };
+    return neu;
+  };
+  /* Eine Deklaration in einem style-Wert setzen (wert) oder entfernen (null). Andere Deklarationen bleiben Zeichen für Zeichen.
+     Rückgabe: neuer Wert, '' = Attribut kann weg. */
+  Q.stilSetze = function (stil, name, wert) {
+    stil = String(stil || ''); name = String(name).toLowerCase();
+    var teile = [], an = 0, tief = 0, qu = '';
+    for (var i = 0; i < stil.length; i++) {
+      var c = stil.charAt(i);
+      if (qu) { if (c === '\\') i++; else if (c === qu) qu = ''; continue; }
+      if (c === '"' || c === "'") qu = c; else if (c === '(') tief++; else if (c === ')') tief--;
+      else if (c === ';' && !tief) { teile.push(stil.slice(an, i)); an = i + 1; }
+    }
+    teile.push(stil.slice(an));
+    var k = -1;
+    teile.forEach(function (t, j) { var p = t.indexOf(':'); if (p > 0 && t.slice(0, p).trim().toLowerCase() === name) k = j; });
+    if (wert === null || wert === undefined) {
+      if (k < 0) return stil;
+      teile.splice(k, 1);
+      return teile.every(function (t) { return !t.trim(); }) ? '' : teile.join(';');
+    }
+    if (k >= 0) { var t0 = teile[k], p0 = t0.indexOf(':'), w = t0.slice(p0 + 1), vorn = /^\s*/.exec(w)[0], hinten = /\s*$/.exec(w)[0]; teile[k] = t0.slice(0, p0 + 1) + vorn + wert + hinten; return teile.join(';'); }
+    var dekl = name + ':' + wert;
+    if (!stil.trim()) return dekl;
+    if (!teile[teile.length - 1].trim()) { teile[teile.length - 1] = dekl; return teile.join(';'); }   // endet mit «;»
+    return stil + ';' + dekl;
+  };
+
   /* ---------- Herkunft ---------- */
   function norm(t) { return String(t).replace(/[\s\u00A0]+/g, ' ').trim(); }
   Q.sucheText = function (a, text) {

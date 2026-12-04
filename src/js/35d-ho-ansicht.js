@@ -527,7 +527,7 @@
         if (m.q && !m.von && S.bearbeitet) S.bearbeitet = false;
         LW.melde('ho-wahl', S.wahl);
         break;
-      case 'wunsch': O.bearbeite(m.q, m.gs, m.erz, m.ek, { eltern: m.eltern, ziel: m.ziel }); break;
+      case 'wunsch': O.bearbeite(m.q, m.gs, m.erz, m.ek, { eltern: m.eltern, ziel: m.ziel, nachbarn: m.nachbarn }); break;
       case 'inventarListe': break;   // nacht-artb: Antwort auf O.artbInventar (erfuelle unten)
       case 'bearbeitet': S.bearbeitet = true; S.anhang = null; S.bearbQ = m.q; break;
       case 'abgelehnt': S.bearbeitet = false; ui.toast(m.grund === 'erz' && m.satz ? m.satz : GRUND_TEXT[m.grund] || 'Das lässt sich hier nicht ändern.', 'hinweis'); break;
@@ -592,6 +592,10 @@
         break;
       }
       case 'treffer': LW.melde('ho-treffer', m); break;
+      case 'auswahl': LW.melde('ho-auswahl', m); break;   // nacht-band (B1): Textauswahl im Rahmen (35o)
+      case 'gezogen': LW.melde('ho-gezogen', m); break;   // nacht-band: freies Verschieben (35o schreibt die Quelle)
+      case 'gross': LW.melde('ho-gross', m); break;   // nacht-band: Alt+Pfeil
+      case 'kontext': LW.melde('ho-kontext', m); break;   // nacht-band: Rechtsklick
     }
     erfuelle(m);
   }
@@ -607,7 +611,18 @@
     else if (m.taste === 'y' || (m.taste === 'z' && m.shift)) O.wiederholen();
     else if (m.taste === 's') ui.frage('Speichern?', 'Die Ansicht hat «Speichern» gemeldet. Soll das Werkzeug jetzt speichern?', 'Speichern').then(function (ja) { if (ja) O.speichern(); });
     else if (m.taste === 'p') hinweis('drucke', 'Drucken geht in der Ansicht nicht. Lade das HTML herunter und drucke es im Browser.');
+    else if (/^([biuk]|f6)$/.test(m.taste) && LW.hoBand && LW.hoBand.taste) LW.hoBand.taste(m.taste, m.shift);   // nacht-band: ⌘B/I/U/K aus der Ansicht ans Band (35o)
   }
+  /* nacht-band: aktuelle Textauswahl im Rahmen erfragen (35c antwortet mit «auswahl», nach einem offenen Text-Schritt) -> Promise<auswahl|null> */
+  O.holeAuswahl = function () {
+    if (!S || !S.kanal || !S.kanal.verbunden()) return Promise.resolve(null);
+    var p = erwarte('auswahl', 1500);
+    S.kanal.sende({ art: 'frageauswahl' });
+    return p;
+  };
+  O.verlaufListe = function () { return S ? { rueck: S.verlauf.map(function (e) { return e.titel; }), vor: S.vor.map(function (e) { return e.titel; }).reverse() } : null; };   // nacht-band (Verlauf-Bereich)
+  O.springe = function (n) { return beendeBearbeiten().then(function () { for (var i = 0; i < Math.abs(n); i++) wendeVerlauf(n < 0); }); };   // nacht-band: n < 0 = n Schritte zurück
+  O.verlaufStand = function () { return S ? { rueck: S.verlauf.length, vor: S.vor.length, letzter: S.verlauf.length ? S.verlauf[S.verlauf.length - 1].titel : null } : null; };   // nacht-band (Tests, Band)
 
   /* ---------- Auswahl und Bearbeiten vom Werkzeug aus ---------- */
   O.waehle = function (q, rollen) {
@@ -834,7 +849,7 @@
       var unveraendert = S === meinS && meinS.stand === r.stand && !!doc.verteilt === r.verteilt;
       if (S === meinS && ok !== false) { S.gespText = r.quelle; S.gespVerteilt = r.verteilt; S.gespeichertJe = true; abgleich(); }   // gespeichert ist genau der Stand von oben, auch wenn danach weiter geändert wurde
       else if (S === meinS) zeigeStand();
-      if (ok !== false) ui.toast(!unveraendert && S === meinS ? 'Gespeichert, aber seither wurde weiter geändert.' : doc.dateiPfad && LW.app && LW.app.da && LW.app.da() ? 'Gespeichert, auch in der Originaldatei.' : 'Gespeichert.', !unveraendert && S === meinS ? 'hinweis' : 'ok');
+      if (ok !== false) ui.toast(!unveraendert && S === meinS ? 'Gespeichert, aber seither wurde weiter geändert.' : ok === 'datei' || (doc.dateiPfad && LW.app && LW.app.da && LW.app.da()) ? 'Gespeichert, auch in der Originaldatei.' : 'Gespeichert.', !unveraendert && S === meinS ? 'hinweis' : 'ok');   // nacht-par-k: ok === 'datei' meldet die Originaldatei auch im Browser (35n)
       return ok !== false;
     }, function (e) { laeuft = null; if (S === meinS) zeigeStand(); fehl('Die Datei liess sich nicht speichern', e); return false; }));
   };
@@ -842,6 +857,7 @@
   /* Mac-App (D4): die Originaldatei ersetzen, je Datei einmal bestätigen; Sicherung und Prüfung macht LW.hoDatei */
   function amOrt(meinS, quelle) {
     var doc = meinS.doc;
+    if (LW.hoWeb && !(LW.app && LW.app.da && LW.app.da())) return LW.hoWeb.speichere(doc, quelle);   // nacht-par-k: Browser, Datei am Ort über File System Access (35n, Patch aus n5); true, wenn keine Datei verbunden
     if (!doc.dateiPfad || !LW.hoDatei || !(LW.app && LW.app.da && LW.app.da())) return Promise.resolve(true);
     var frage = doc.dateiErlaubt ? Promise.resolve(true)
       : ui.frage('Originaldatei ersetzen?', '«Speichern» schreibt ab jetzt direkt in die Datei «' + doc.dateiPfad + '». Vorher legt das Werkzeug eine Sicherung an.', 'Ersetzen');
@@ -950,7 +966,7 @@
     merkeAbdruck();   // Ausgangspunkt: welche Seiten der automatische Umbruch anfassen darf (Entscheid David)
     var t = [];
     if (O.netz(a)) t.push('Diese Datei lädt Inhalte aus dem Netz (Schriften, Bilder, Skripte). In der Ansicht ist das erlaubt.');
-    if (LW.ablage.art === 'browser' && src.length > 4e6) t.push('Diese Datei ist sehr gross. Der Speicher des Browsers reicht dafür wahrscheinlich nicht; lade sie nach dem Bearbeiten herunter.');
+    if (LW.ablage.art === 'browser' && !LW.ablage.idbDa && src.length > 4e6) t.push('Diese Datei ist sehr gross. Der Speicher des Browsers reicht dafür wahrscheinlich nicht; lade sie nach dem Bearbeiten herunter.');   // nacht-ablage: mit IndexedDB reicht der Speicher, der Hinweis bleibt nur ohne
     if (S.bauart === 'B') t.push('Das Skript dieser Datei baut die Seiten selbst. Ändern lässt sich nur Text, der genau einmal vorkommt; Kopien und Text vom Skript nicht.');
     t.forEach(function (x) { hinweise.appendChild(el('p', { class: 'lw-ho-hinweis lw-text-leise', text: x })); });
     zeigeBauart(); zeigeStand();

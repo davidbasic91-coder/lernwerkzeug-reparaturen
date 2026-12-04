@@ -481,7 +481,8 @@
   /* ======================================================================
      Einfügen
      ====================================================================== */
-  function sperre() { return LW.gesperrt ? LW.gesperrt() : (LW.zustand.doc ? false : 'Öffne zuerst ein Dokument.'); }
+  function sperre() { if (LW.hoBand && LW.hoBand.an && LW.hoBand.an()) return LW.hoBand.materialSperre ? LW.hoBand.materialSperre() : false;   // nacht-band: im Original-Modus entscheidet 35o
+    return LW.gesperrt ? LW.gesperrt() : (LW.zustand.doc ? false : 'Öffne zuerst ein Dokument.'); }
   function istPraesentation() { var d = LW.zustand.doc; return !!(d && d.art === 'praesentation'); }
   function textFarbe() { return R.hexOk(LW.farbe ? LW.farbe(LW.zustand.doc, '@text', '#2C100E') : '#2C100E') || '#2C100E'; }
   function standardMm(reiter) { var r = REITER_VON[reiter], mm = (r && r.mm) || 40; return istPraesentation() ? Math.round(mm * 1.5) : mm; }
@@ -499,6 +500,7 @@
   }
   /* Bild-Material einfügen. -> Promise<id | false> */
   function fuegePaketEin(e, wahl, reiter) {
+    if (LW.hoBand && LW.hoBand.an && LW.hoBand.an() && LW.hoBand.material) return LW.hoBand.material(e, wahl, function () { return bildDatei(e, wahl.farbe, reiter); }).then(function (ok) { if (ok) M.gezaehlt(reiter, e.p.id + '/' + e.id); return ok; });   // nacht-band: ins Original
     var g = sperre(); if (g) { ui.toast(g, 'hinweis'); return Promise.resolve(false); }
     var frei = wahl.ort === 'frei' && LW.bilder && LW.bilder.freiEinfuegen;
     var O = LW.objekte;

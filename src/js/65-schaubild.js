@@ -580,7 +580,7 @@
   function zeile(text, feld, klasse) { return el('label', { class: 'lw-sb-zeile' + (klasse ? ' ' + klasse : '') }, [el('span', { text: text }), feld]); }
   function dialog(blockId, start) {
     if (!G.bearbeitenOk('Ein Schaubild')) return false;
-    var doc = LW.zustand.doc, ort = G.merkeOrt(), vorhanden = blockId ? G.finde(blockId) : null;
+    var doc = LW.zustand.doc || { art: 'dokument' }, ort = G.merkeOrt(), vorhanden = blockId ? G.finde(blockId) : null;   // nacht-band: im Original-Modus gibt es kein Werkzeug-Dokument (Farben: Vorgabe)
     if (blockId && (!vorhanden || !vorhanden.block.schaubild)) { ui.toast('Dieses Schaubild gibt es nicht mehr.', 'hinweis'); return false; }
     var neu = !vorhanden, istFolie = doc.art === 'praesentation';
     var d = vorhanden ? ordne(vorhanden.block.schaubild) : ordne(start && typeof start === 'object' ? start : { art: 'ablauf', zeilen: zeilenAus(ARTEN[1].beispiel) });

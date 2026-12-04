@@ -29,7 +29,7 @@ function seitenListe(spec, n) {
 const nnn = n => String(n).padStart(3, '0');
 
 async function start() {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] });
   const page = await browser.newPage({ viewport: { width: +opt('breite', 1400), height: 1300 }, deviceScaleFactor: 1 });
   const fehler = []; page.on('pageerror', e => fehler.push(String(e)));
   await page.goto(URL); await page.waitForFunction(() => window.LW && LW.ablage && LW.projektPruefen, null, { timeout: 30000 }); await page.waitForTimeout(1500);
@@ -74,7 +74,7 @@ async function vergleiche(dok, a, b) {
   const la = nummer(da), lb = nummer(db), alle = Array.from(new Set(la.concat(lb))).sort((x, y) => x - y);
   const schwelle = +opt('schwelle', 0), ziel = path.join(HIER, 'bilder', name, a + '-gegen-' + b); fs.mkdirSync(ziel, { recursive: true });
   Array.from(fs.readdirSync(ziel)).forEach(f => fs.unlinkSync(path.join(ziel, f)));
-  const browser = await chromium.launch(), page = await browser.newPage();
+  const browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }), page = await browser.newPage();
   await page.setContent('<canvas id="a"></canvas><canvas id="b"></canvas><canvas id="d"></canvas>');
   const zeilen = []; let ueber = 0;
   for (const nr of alle) {

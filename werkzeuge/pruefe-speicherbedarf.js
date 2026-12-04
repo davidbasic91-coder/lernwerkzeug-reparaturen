@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'); const fs = require('fs');
 const G = '/home/user/lernwerkzeug/werkzeuge/gold/';
 (async () => {
-  const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }); const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const fehler = []; page.on('pageerror', e => fehler.push(e.message));
   await page.goto('http://127.0.0.1:8791/neu/index.html'); await page.waitForFunction(() => window.LW && LW.ablage && LW.ablage.speicherbedarf); await page.addScriptTag({ path: G + 'hilfen-browser.js' }); await page.waitForTimeout(800);
   for (const n of ['gold-60-seiten', 'gold-alles', 'gold-praesentation']) await page.evaluate(async t => GOLDH.oeffne(t), fs.readFileSync(G + 'dokumente/' + n + '.lernwerk.json', 'utf8'));

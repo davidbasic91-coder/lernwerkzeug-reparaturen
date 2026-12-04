@@ -734,6 +734,36 @@ function bytesAusserhalb(alt, neu) { var v = 0, h = 0, m = Math.min(alt.length, 
     e5f.O.wegnehmen();
   }
 
+  /* nacht-par-k: «Direkt speichern» im Browser (35n über amOrt in 35d): Speichern schreibt in die verbundene Datei, Meldung nennt die Originaldatei;
+     ohne Verbindung nur Ablage; in der Mac-App bleibt 35e zuständig (35n wird nicht gerufen) */
+  {
+    var html9 = '<!doctype html><html><head><title>t</title></head><body><p>Hallo Welt</p></body></html>';
+    var mkHandle = function (txt) { var h = { name: 'x.html', kind: 'file', bytes: new TextEncoder().encode(txt), schreib: 0,
+      queryPermission: function () { return Promise.resolve('granted'); }, requestPermission: function () { return Promise.resolve('granted'); },
+      getFile: function () { var b = h.bytes; return Promise.resolve({ arrayBuffer: function () { return Promise.resolve(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); } }); },
+      createWritable: function () { var tmp = null; return Promise.resolve({ write: function (b) { tmp = b; return Promise.resolve(); }, close: function () { h.bytes = tmp; h.schreib++; return Promise.resolve(); } }); } }; return h; };
+    var e9 = await oeffne(html9); e9.ctx.navigator = {};   // im Browser gibt es navigator immer; Sicherung in OPFS fehlt hier (navigator.storage)
+    lade(e9.ctx, 'src/js/35n-ho-speichern-web.js');
+    var h9 = mkHandle(html9); await e9.LW.hoWeb.verbinde(e9.O.offen(), h9, h9.bytes);
+    var neu9 = html9.replace('Hallo Welt', 'Hallo ZQprobe');
+    e9.O.aendere('Test', neu9); await e9.O.speichern();
+    pruefe('nacht-par-k Direkt speichern: Rückfrage «Originaldatei ersetzen?»', e9.fragen.indexOf('Originaldatei ersetzen?') >= 0);
+    pruefe('nacht-par-k Direkt speichern: Datei hat genau den neuen Text', h9.schreib === 1 && Buffer.from(h9.bytes).toString('utf8') === neu9);
+    pruefe('nacht-par-k Direkt speichern: Meldung «Gespeichert, auch in der Originaldatei.»', e9.toasts.some(function (t) { return t[0] === 'Gespeichert, auch in der Originaldatei.'; }));
+    e9.O.rueckgaengig(); await warte(10); await e9.O.speichern();
+    pruefe('nacht-par-k Rückgängig + Speichern: Datei = Original, keine zweite Rückfrage', Buffer.from(h9.bytes).toString('utf8') === html9 && h9.schreib === 2 && e9.fragen.filter(function (f) { return f === 'Originaldatei ersetzen?'; }).length === 1);
+    e9.O.wegnehmen();
+    var e9b = await oeffne(html9); e9b.ctx.navigator = {}; lade(e9b.ctx, 'src/js/35n-ho-speichern-web.js');
+    e9b.O.aendere('Test', neu9); await e9b.O.speichern();
+    pruefe('nacht-par-k ohne verbundene Datei: nur «Gespeichert.», keine Rückfrage', e9b.toasts.some(function (t) { return t[0] === 'Gespeichert.'; }) && e9b.fragen.length === 0);
+    e9b.O.wegnehmen();
+    var e9c = await oeffne(html9); e9c.ctx.navigator = {}; lade(e9c.ctx, 'src/js/35n-ho-speichern-web.js'); var ruf9 = 0;
+    e9c.LW.app = { da: function () { return true; }, roh: function () { return null; } }; e9c.LW.hoWeb.speichere = function () { ruf9++; return Promise.resolve('datei'); };
+    e9c.O.aendere('Test', neu9); await e9c.O.speichern();
+    pruefe('nacht-par-k Mac-App: 35n wird nicht gerufen', ruf9 === 0);
+    e9c.O.wegnehmen();
+  }
+
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);
 })().catch(function (e) { console.log('ABBRUCH: ' + (e && e.stack || e)); process.exit(1); });

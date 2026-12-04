@@ -28,7 +28,7 @@ const DOSSIERS = {
 };
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] });
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const fehler = [];
   page.on('pageerror', (e) => fehler.push(e.message));

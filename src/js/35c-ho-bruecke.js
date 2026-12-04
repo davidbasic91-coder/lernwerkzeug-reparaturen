@@ -21,7 +21,9 @@
      · ruhe {q} (1 s ohne Tippen) · fertig {q, grund} · aufbau {q} (Aufbau im Element geändert) · taste {taste: z|y|s|p, shift}
      · tastenweg {q, anzahl} (nach Doppelklick aufgehaltene Tasten nicht übernommen; das Werkzeug zeigt «Eingabe nicht übernommen.»)
      · drucke · weg (pagehide: neu laden/wegnavigieren) · link {href} · rolle {y} · messung {seiten, schriftFehlt} (Kinder mit lage = position) · gewendet {ok, nr} · treffer {q, nrn}
-   Werkzeug -> Rahmen: markiere {q|0, rollen} · bearbeite {q, texte[]} · beende · messe · wende {was: attr|style|texte, nr, …} · regeln {q, liste}
+     · auswahl {q, i0, o0, i1, o1, anzahl, texte, ausrichtung, schrift, groesse, formate, stelle (Schreibmarke), grund?, antwort?} (nacht-band; taste auch b|i|u|k; wahl mit dazu = Shift-Klick)
+     · gezogen {q, dx, dy} (nacht-band: freies Verschieben, nur im ziehmodus)
+   Werkzeug -> Rahmen: markiere {q|0, rollen} · bearbeite {q, texte[]} · beende · messe · wende {was: attr|style|texte, nr, …} · regeln {q, liste} · frageauswahl · ziehmodus {an} (nacht-band)
 
    Im Rahmen gilt dieselbe Textknoten-Regel wie in LW.hoQuelle: alle Textknoten im Teilbaum, ohne Inhalt von script, style, template.
    Bearbeiten nur, wenn die Kennung genau einmal im DOM steht (sonst «Kopie», M3, K2) und die Texte im DOM genau denen der Quelle entsprechen
@@ -213,6 +215,17 @@
       marke.style.width = (r.width + 4) + 'px'; marke.style.height = (r.height + 4) + 'px'; marke.style.display = 'block';
     }
 
+    /* nacht-band: weitere gewählte Elemente (Shift-Klick), je eine dünne Marke; ein zweiter Shift-Klick nimmt das Element wieder weg */
+    var dazu = [];
+    function dazuWeg() { dazu.forEach(function (x) { if (x.m.parentNode) x.m.parentNode.removeChild(x.m); }); dazu = []; }
+    function dazuMarke(n) {
+      for (var j = 0; j < dazu.length; j++) if (dazu[j].n === n) { if (dazu[j].m.parentNode) dazu[j].m.parentNode.removeChild(dazu[j].m); dazu.splice(j, 1); return; }
+      var m = D.createElement('div'), r = n.getBoundingClientRect();
+      m.setAttribute('aria-hidden', 'true');
+      m.style.cssText = 'position:absolute;pointer-events:none;z-index:2147483646;box-sizing:border-box;margin:0;padding:0;border-radius:2px;' +
+        (K.farbe ? 'border:2px dashed rgb(' + K.farbe + ')' : 'outline:2px dashed Highlight') + ';left:' + (r.left + W.pageXOffset - 2) + 'px;top:' + (r.top + W.pageYOffset - 2) + 'px;width:' + (r.width + 4) + 'px;height:' + (r.height + 4) + 'px';
+      D.documentElement.appendChild(m); dazu.push({ n: n, m: m });
+    }
     var gewaehlt = null, bearb = null, punkt = null;
     /* Zusatz 8: zwischen Doppelklick und Start des Bearbeitens (Weg übers Werkzeug) das markierte Wort merken und Tasten puffern */
     var warte = null;   // { q, wort: Range|null, tasten: [], zeit, zu: nach toter Taste nichts mehr puffern, weg: Zahl verlorener Tasten }
@@ -379,6 +392,8 @@
       wm.erz = l.map(function (x) { return x.data.slice(0, 20000); });
       wm.ek = l.indexOf(t);
       wm.eltern = elternVon(t); var z = linkZiel(t); if (z) wm.ziel = z;   // nacht-artb
+      var alleT = texte(D, []).filter(function (x) { return /\S/.test(x.data); });   // nacht-artb: Text davor und danach in der Reihenfolge der Seite (für die Zuordnung bei mehrfachem Wortlaut)
+      wm.nachbarn = l.map(function (x) { var i = alleT.indexOf(x), a = i > 0 ? alleT[i - 1].data : null, b = i >= 0 && i + 1 < alleT.length ? alleT[i + 1].data : null; return { vor: a == null ? null : a.slice(-300), nach: b == null ? null : b.slice(0, 300) }; });
     }
     function erzeugtAblehnen(m) {   // ein Knoten ohne Zuordnung (art x): die Meldung des Werkzeugs zeigen (der angeklickte zuerst)
       if (!Array.isArray(m.erzeugt)) return false;
@@ -426,7 +441,7 @@
       });
     }
     function flushLiteral(ae, erwartet) {
-      var K = bearb.karte, neu = Object.create(null), alt = Object.create(null), lits = [], k, x, en, v, h, a0, a1, sg, c, o, lv, i;
+      var K = bearb.karte, neu = Object.create(null), alt = Object.create(null), versch = Object.create(null), lits = [], k, x, en, v, h, a0, a1, sg, c, o, lv, i;
       for (k = 0; k < ae.length; k++) {
         x = ae[k]; en = erzL.get(K.knoten[x.i]);
         if (!en || en.soll !== x.vorher || x.nachher === '') { aufbau(); return false; }
@@ -436,10 +451,14 @@
         a0 = v; a1 = x.vorher.length - h;
         c = en.segs.filter(function (s0) { return s0.s <= a0 && a1 <= s0.e; });
         if (c.length !== 1) { aufbau('Dieser Teil des Textes wird vom Skript berechnet (er steht in keiner Zeichenkette des Skripts). Er lässt sich hier nicht ändern.'); return false; }   // liegt nicht ganz in einer Zeichenkette des Skripts (berechneter Teil)
-        sg = c[0]; lv = neu[sg.lit] !== undefined ? neu[sg.lit] : litw[sg.lit]; o = sg.off + (a0 - sg.s);
-        if (lv.substr(sg.off, sg.e - sg.s) !== x.vorher.slice(sg.s, sg.e) && neu[sg.lit] === undefined) { aufbau(); return false; }
+        sg = c[0]; lv = neu[sg.lit] !== undefined ? neu[sg.lit] : litw[sg.lit];
+        var adj = 0; (versch[sg.lit] || []).forEach(function (z) { if (z.pos <= sg.off) adj += z.delta; });   // nacht-artb: frühere Änderungen in derselben Zeichenkette verschieben die Stelle
+        o = sg.off + adj + (a0 - sg.s);
+        if (lv.substr(sg.off + adj, sg.e - sg.s) !== x.vorher.slice(sg.s, sg.e)) { aufbau(); return false; }
         if (alt[sg.lit] === undefined) { alt[sg.lit] = litw[sg.lit]; lits.push(sg.lit); }
-        neu[sg.lit] = lv.slice(0, o) + x.nachher.slice(v, x.nachher.length - h) + lv.slice(o + (a1 - a0));
+        var ins = x.nachher.slice(v, x.nachher.length - h);
+        neu[sg.lit] = lv.slice(0, o) + ins + lv.slice(o + (a1 - a0));
+        (versch[sg.lit] = versch[sg.lit] || []).push({ pos: sg.off + (a0 - sg.s), delta: ins.length - (a1 - a0) });
         x.sg = sg; x.delta = x.nachher.length - x.vorher.length;
       }
       lits.sort(function (p, q) { return p - q; });
@@ -447,7 +466,7 @@
       lits.forEach(function (l) { litw[l] = neu[l]; });
       for (k = 0; k < ae.length; k++) {
         x = ae[k]; en = erzL.get(K.knoten[x.i]); en.soll = x.nachher;
-        en.segs.forEach(function (s0) { if (s0 === x.sg) s0.e += x.delta; else if (s0.s >= x.sg.e - x.delta) { s0.s += x.delta; s0.e += x.delta; } });
+        en.segs.forEach(function (s0) { if (s0 === x.sg) s0.e += x.delta; else { if (s0.s >= x.sg.e - x.delta) { s0.s += x.delta; s0.e += x.delta; } if (s0.lit === x.sg.lit && s0.off > x.sg.off) s0.off += x.delta; } });
         bearb.basis[x.i] = x.nachher; erwartet.push(x.nachher);
       }
       return true;
@@ -616,6 +635,9 @@
     /* nacht-artb: Ein Klick auf einen Link wirkt erst nach LINK_WARTEN ms (Sprung der Brücke und Klick-Ereignis für das Skript der Datei, nachgereicht).
        Kommt vorher der zweite Klick eines Doppelklicks, springt nichts: der Doppelklick bearbeitet den Text des Links, der Link bleibt unter der Maus. */
     var LINK_WARTEN = 450, linkZeit = 0, nachgereicht = null;
+    /* nacht-artb: Bedienelemente der Datei (Link, Knopf, Zusammenfassung, Feld, Zeiger-Mauszeiger, Rolle, Tabulator-Stopp) behalten ihre Klicks, anderes (reiner Text) nicht */
+    var BEDIEN = 'a[href],button,summary,input,select,textarea,label,option,[contenteditable],[onclick],[tabindex],[role=button],[role=tab],[role=link],[role=menuitem],[role=switch],[role=checkbox],[role=radio],[role=option],[role=treeitem]';
+    function interaktiv(t) { try { return !!(t.closest && t.closest(BEDIEN)) || W.getComputedStyle(t).cursor === 'pointer'; } catch (e) { return true; } }
     function linkAus(a) { var h = a.getAttribute('href') || ''; if (h.charAt(0) === '#') rolleZu(h.slice(1)); else sende({ art: 'link', href: h.slice(0, 300) }); }
     function linkStopp() { if (linkZeit) { clearTimeout(linkZeit); linkZeit = 0; } }
     D.addEventListener('click', function (e) {
@@ -636,9 +658,39 @@
           }
         }
       }
+      if (!drin && !a && t && !interaktiv(t)) e.stopPropagation();   // nacht-artb: Text anklicken löst keine Eigenaktion der Datei aus (z. B. Folien weiterschalten), sonst wandert das Ziel des Doppelklicks weg
       if (drin) return;   // Klick im bearbeiteten Element: Cursor setzen
+      if (e.shiftKey && !bearb) { var nd = gestempelt(t); if (nd) { dazuMarke(nd); var md = info(nd); md.dazu = true; sende(md); } return; }   // nacht-band: Shift-Klick wählt dazu
       if (bearb) beende('klick');
-      waehle(gestempelt(t));
+      dazuWeg(); waehle(gestempelt(t));
+    }, true);
+    /* nacht-band: freies Verschieben. Nur wenn das Werkzeug es einschaltet (ziehmodus) und nur das gewählte Element; während des Ziehens
+       verschiebt die Ansicht das Element nur sichtbar (translate), beim Loslassen kommt «gezogen {q, dx, dy}», die Quelle ändert das Werkzeug */
+    var ziehAn = false, zug = null;
+    D.addEventListener('mousedown', function (e) {
+      if (!e.isTrusted || !ziehAn || bearb || e.button !== 0 || e.shiftKey || !gewaehlt || !D.documentElement.contains(gewaehlt)) return;
+      var t = e.target; if (t && t.nodeType !== 1) t = t.parentNode;
+      if (!t || !gewaehlt.contains(t)) return;
+      e.preventDefault(); e.stopPropagation();
+      zug = { n: gewaehlt, x: e.clientX, y: e.clientY, alt: gewaehlt.style.translate || '', dx: 0, dy: 0 };
+    }, true);
+    D.addEventListener('mousemove', function (e) {
+      if (!zug) return;
+      zug.dx = Math.round(e.clientX - zug.x); zug.dy = Math.round(e.clientY - zug.y);
+      zug.n.style.translate = zug.dx + 'px ' + zug.dy + 'px'; zeigeMarke(zug.n);
+    }, true);
+    D.addEventListener('mouseup', function (e) {
+      if (!zug) return;
+      var z = zug; zug = null; e.preventDefault(); e.stopPropagation();
+      z.n.style.translate = z.alt;
+      if (z.dx || z.dy) sende({ art: 'gezogen', q: qVon(z.n), dx: z.dx, dy: z.dy }); else zeigeMarke(z.n);
+    }, true);
+    D.addEventListener('contextmenu', function (e) {   // nacht-band: Rechtsklick zeigt das Menü des Werkzeugs (nicht in Feldern der Datei, nicht beim Bearbeiten)
+      if (!e.isTrusted || bearb || inFeld(e.target)) return;
+      var n = gestempelt(e.target); if (!n) return;
+      e.preventDefault(); e.stopPropagation();
+      if (n !== gewaehlt) { dazuWeg(); waehle(n); }
+      sende({ art: 'kontext', q: qVon(n), x: Math.round(e.clientX), y: Math.round(e.clientY) });
     }, true);
     D.addEventListener('dblclick', function (e) {
       if (!e.isTrusted || bearb) return;
@@ -662,10 +714,29 @@
     D.addEventListener('keydown', function (e) {
       if (!e.isTrusted) return;
       var mod = e.metaKey || e.ctrlKey, k = String(e.key || '').toLowerCase();
+      if (mod && !e.altKey && !e.shiftKey && (k === 'b' || k === 'i' || k === 'u' || k === 'k') && !inFeld(e.target)) {   // nacht-band (B6): Formate ans Werkzeug, Auswahl zuerst
+        e.preventDefault(); e.stopPropagation();
+        if (bearb) flush();
+        meldeAuswahl(true);
+        sende({ art: 'taste', taste: k, shift: false });
+        return;
+      }
       if (mod && !e.altKey && (k === 's' || k === 'p' || ((k === 'z' || k === 'y') && !inFeld(e.target)))) {
         e.preventDefault(); e.stopPropagation();
         if (bearb && (k === 'z' || k === 'y')) beende('taste'); else if (bearb) flush();
         sende({ art: 'taste', taste: k, shift: !!e.shiftKey });
+        return;
+      }
+      if (e.key === 'F6' && !mod && !e.altKey) { e.preventDefault(); e.stopPropagation(); if (bearb) flush(); sende({ art: 'taste', taste: 'f6', shift: !!e.shiftKey }); return; }   // nacht-band: Bereichssprung ans Werkzeug
+      if (!bearb && !warte && ziehAn && gewaehlt && !mod && !inFeld(e.target) && /^Arrow(Left|Right|Up|Down)$/.test(e.key) && D.documentElement.contains(gewaehlt)) {   // nacht-band: Pfeiltasten im Modus «Frei verschieben» (Umschalt 10 px, Alt: Grösse)
+        e.preventDefault(); e.stopPropagation();
+        var st = e.shiftKey ? 10 : 1, ri = e.key.slice(5), ddx = ri === 'Left' ? -st : ri === 'Right' ? st : 0, ddy = ri === 'Up' ? -st : ri === 'Down' ? st : 0, rg0 = gewaehlt.getBoundingClientRect();
+        if (e.altKey) {   // Grösse des Inhalts (wie width/height im style): bei box-sizing:content-box ohne Innenabstand und Rand
+          var cs = getComputedStyle(gewaehlt), px = function (k) { return parseFloat(cs[k]) || 0; }, inhalt = cs.boxSizing !== 'border-box' && !(gewaehlt instanceof SVGElement);
+          var bb = Math.round(rg0.width - (inhalt ? px('paddingLeft') + px('paddingRight') + px('borderLeftWidth') + px('borderRightWidth') : 0)), hh = Math.round(rg0.height - (inhalt ? px('paddingTop') + px('paddingBottom') + px('borderTopWidth') + px('borderBottomWidth') : 0));
+          sende({ art: 'gross', q: qVon(gewaehlt), b: Math.max(1, bb + ddx), h: Math.max(1, hh + ddy) });
+        }
+        else sende({ art: 'gezogen', q: qVon(gewaehlt), dx: ddx, dy: ddy });
         return;
       }
       if (!bearb && warte) {   // Zusatz 8: Doppelklick, Bearbeiten startet gleich: Zeichen, Rücktaste, Entf aufheben (nicht in Feldern der Datei, nicht während IME)
@@ -777,6 +848,57 @@
       rollZeit = setTimeout(function () { rollZeit = 0; sende({ art: 'rolle', y: Math.round(W.pageYOffset) }); }, 300);
     }, true);
     W.addEventListener('resize', function () { zeigeMarke(bearb ? bearb.n : gewaehlt); });
+    /* nacht-band (B1): Textauswahl melden. q = gestempeltes Element um die Auswahl, i/o = Textknoten (Regel wie texte) und DOM-Offset von
+       erstem und letztem nicht leeren Stück; texte = Werte der Knoten i0…i1, anzahl = Zahl aller Textknoten in q (Gegenprobe K1 im Werkzeug);
+       ausrichtung = berechnetes text-align am Start. Kopie (Kennung mehrfach): grund kopie. Gesendet bei selectionchange (entprellt, nur bei
+       Änderung) und als Antwort auf frageauswahl (dann zuerst flush). */
+    var auswahlZeit = 0, auswahlLetzt = '';
+    function auswahlInfo() {
+      var sl = W.getSelection();
+      if (!sl || !sl.rangeCount) return { art: 'auswahl', q: 0 };
+      var r = sl.getRangeAt(0), n = gestempelt(r.commonAncestorContainer);
+      if (sl.isCollapsed) {   // nacht-band: Schreibmarke in einem Textknoten = Stelle (i0 = i1, o0 = o1, stelle)
+        var sc = r.startContainer;
+        if (!n || sc.nodeType !== 3 || !D.documentElement.contains(n)) return { art: 'auswahl', q: 0 };
+        var qs = qVon(n); if (alle(qs).length !== 1) return { art: 'auswahl', q: 0 };
+        var tks = texte(n, []), ks = tks.indexOf(sc);
+        if (ks < 0) return { art: 'auswahl', q: 0 };
+        return { art: 'auswahl', q: qs, i0: ks, o0: r.startOffset, i1: ks, o1: r.startOffset, anzahl: tks.length, texte: [sc.data], stelle: true };
+      }
+      if (!n || !D.documentElement.contains(n)) return { art: 'auswahl', q: 0 };
+      var q = qVon(n);
+      if (alle(q).length !== 1) return { art: 'auswahl', q: q, grund: 'kopie' };
+      var tk = texte(n, []), i0 = -1, o0 = 0, i1 = -1, o1 = 0, k, t, s, e;
+      for (k = 0; k < tk.length; k++) {
+        t = tk[k];
+        if (!r.intersectsNode(t)) continue;
+        s = t === r.startContainer ? r.startOffset : 0; e = t === r.endContainer ? r.endOffset : t.data.length;
+        if (e <= s) continue;
+        if (i0 < 0) { i0 = k; o0 = s; }
+        i1 = k; o1 = e;
+      }
+      if (i0 < 0) return { art: 'auswahl', q: q, grund: 'leer' };
+      var aus = '', schrift = '', groesse = 0, fm = {};
+      try {
+        var p0 = tk[i0].parentNode, cs = W.getComputedStyle(p0);
+        aus = String(cs.textAlign || ''); schrift = String(cs.fontFamily || '').split(',')[0].replace(/["']/g, '').trim(); groesse = Math.round(parseFloat(cs.fontSize) * 0.75 * 2) / 2 || 0;
+        for (var pf = p0; pf && pf !== n.parentNode && pf.nodeType === 1; pf = pf.parentNode) fm[name(pf)] = 1;   // Formate am Anfang der Auswahl (für «gedrückt»)
+      } catch (x) { aus = ''; }
+      var formate = ['b', 'strong', 'i', 'em', 'u', 's', 'del', 'strike', 'sub', 'sup', 'mark', 'a'].filter(function (x) { return fm[x]; }).join(',');
+      return { art: 'auswahl', q: q, i0: i0, o0: o0, i1: i1, o1: o1, anzahl: tk.length, texte: tk.slice(i0, i1 + 1).map(function (x) { return x.data; }), ausrichtung: aus,
+        schrift: schrift.slice(0, 60), groesse: groesse, formate: formate };
+    }
+    function meldeAuswahl(antwort) {
+      var m = auswahlInfo(), z = JSON.stringify(m);
+      if (!antwort && z === auswahlLetzt) return;
+      auswahlLetzt = z;
+      if (antwort) m.antwort = true;
+      sende(m);
+    }
+    D.addEventListener('selectionchange', function () {
+      if (auswahlZeit) clearTimeout(auswahlZeit);
+      auswahlZeit = setTimeout(function () { auswahlZeit = 0; meldeAuswahl(false); }, 120);
+    });
     W.addEventListener('pagehide', function () { if (bearb) flush(); sende({ art: 'weg' }); });   // A3-5: Dokument geht (neu laden, wegnavigieren): offene Änderung zuerst, dann weg
     W.addEventListener('load', function () {
       function fertig() {
@@ -866,6 +988,7 @@
       if (m.art === 'markiere') {
         var n = m.q ? (gewaehlt && qVon(gewaehlt) === m.q && D.documentElement.contains(gewaehlt) ? gewaehlt : alle(m.q)[0]) : null;
         if (bearb && (!n || n !== bearb.n)) beende('wahl');
+        dazuWeg();   // nacht-band
         if (n && m.rollen && n.scrollIntoView) n.scrollIntoView({ block: 'center' });
         waehle(n || null, true);
       } else if (m.art === 'bearbeite') bearbeite(m);
@@ -875,6 +998,8 @@
       else if (m.art === 'regeln') regeln(m);
       else if (m.art === 'dumpe') sende({ art: 'dump', da: (Array.isArray(m.texte) ? m.texte : []).map(function (t) { return texte(D, []).some(function (x) { return x.data.indexOf(t) >= 0 && !herkunft.get(x); }); }) });   // Art b: steht der Text nach dem Neuladen wirklich in der Ansicht?
       else if (m.art === 'inventar') inventar();   // nacht-artb
+      else if (m.art === 'frageauswahl') { if (bearb) flush(); meldeAuswahl(true); }   // nacht-band
+      else if (m.art === 'ziehmodus') ziehAn = !!m.an;   // nacht-band: freies Verschieben ein/aus
       else if (m.art === 'puls') sende({ art: 'puls' });   // Herzschlag: das Werkzeug merkt so, ob dieses Dokument noch lebt (Nr. 12)
     };
   }
@@ -925,7 +1050,7 @@
   /* ---------- Prüfen jeder Botschaft (K3) ---------- */
   var LAGEN = { static: 1, relative: 1, absolute: 1, fixed: 1, sticky: 1 };
   function eigen(t, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(t, k); }   // A6/A7: nur eigene Schlüssel (kein constructor, toString, __proto__)
-  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1, erz: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1 };
+  var TAG = /^[a-z][a-z0-9-]*$/, GRUENDE = { kopie: 1, skript: 1, fehlt: 1, leer: 1, rohtext: 1, erz: 1 }, TASTEN = { z: 1, y: 1, s: 1, p: 1, b: 1, i: 1, u: 1, k: 1, f6: 1 };   // b, i, u, k, f6: nacht-band
   var MAX_TEXT = 200000, MAX_KNOTEN = 20000, MAX_SUMME = 2000000;
   function ganz(x, lo, hi) { return typeof x === 'number' && x === Math.floor(x) && x >= lo && x <= hi; }
   function zahl(x) { return typeof x === 'number' && isFinite(x); }
@@ -946,8 +1071,12 @@
           kette: Array.isArray(m.kette) ? m.kette.slice(0, 500).filter(function (x) { return ganz(x, 1, n); }) : [],
           rechteck: { x: zahl(r.x) ? r.x : 0, y: zahl(r.y) ? r.y : 0, b: zahl(r.b) ? r.b : 0, h: zahl(r.h) ? r.h : 0 } };
         if (wahr(m.von)) o.von = true;
+        if (wahr(m.dazu)) o.dazu = true;   // nacht-band: Shift-Klick
         return o;
       }
+      case 'gezogen': return zahl(m.dx) && zahl(m.dy) && Math.abs(m.dx) <= 20000 && Math.abs(m.dy) <= 20000 ? mitQ({ art: 'gezogen', dx: Math.round(m.dx), dy: Math.round(m.dy) }) : null;   // nacht-band
+      case 'gross': return ganz(m.b, 1, 20000) && ganz(m.h, 1, 20000) ? mitQ({ art: 'gross', b: m.b, h: m.h }) : null;   // nacht-band: Grösse per Alt+Pfeil
+      case 'kontext': return ganz(m.x, -1e5, 1e5) && ganz(m.y, -1e5, 1e5) ? mitQ({ art: 'kontext', x: m.x, y: m.y }) : null;   // nacht-band: Rechtsklick
       case 'tastenweg': return ganz(m.anzahl, 1, 1e4) ? mitQ({ art: 'tastenweg', anzahl: m.anzahl }) : null;   // A5-3
       case 'erwartet': return Array.isArray(m.texte) && m.texte.length <= 200 && m.texte.every(function (t) { return typeof t === 'string' && t.length <= MAX_TEXT; }) ? mitQ({ art: 'erwartet', texte: m.texte.slice() }) : null;   // Art b
       case 'dump': return Array.isArray(m.da) && m.da.length <= 200 ? { art: 'dump', da: m.da.map(wahr) } : null;
@@ -966,6 +1095,7 @@
         var w0 = mitQ({ art: 'wunsch' });
         if (w0 && Array.isArray(m.erz) && m.erz.length <= 40 && m.erz.every(function (t) { return typeof t === 'string'; }) && ganz(m.ek, -1, 40)) { w0.erz = m.erz.slice(); w0.ek = m.ek; }   // Art b
         if (w0 && w0.erz && m.eltern && typeof m.eltern === 'object' && TAG.test(String(m.eltern.tag || ''))) w0.eltern = { tag: String(m.eltern.tag), cls: kurz(m.eltern.cls, 300) };   // nacht-artb
+        if (w0 && w0.erz && Array.isArray(m.nachbarn) && m.nachbarn.length === w0.erz.length && m.nachbarn.every(function (x) { return x && typeof x === 'object' && (x.vor == null || typeof x.vor === 'string') && (x.nach == null || typeof x.nach === 'string'); })) w0.nachbarn = m.nachbarn.map(function (x) { return { vor: x.vor == null ? null : kurz(x.vor, 300), nach: x.nach == null ? null : kurz(x.nach, 300) }; });   // nacht-artb
         if (w0 && w0.erz && Array.isArray(m.ziel) && m.ziel.length <= 2000 && m.ziel.every(function (x) { return ganz(x, 0, 1e6); })) w0.ziel = m.ziel.slice();
         if (w0 && Array.isArray(m.gs) && m.gs.length <= MAX_KNOTEN) { var gsl = m.gs.filter(function (x) { return ganz(x, 0, 1e6); }); if (gsl.length === m.gs.length) w0.gs = gsl; }
         return w0;
@@ -1008,6 +1138,19 @@
         return mitQ({ art: 'texte', liste: liste });
       }
       case 'taste': return eigen(TASTEN, m.taste) ? { art: 'taste', taste: m.taste, shift: wahr(m.shift) } : null;
+      case 'auswahl': {   // nacht-band (B1)
+        if (!ganz(q, 0, n)) return null;
+        if (q === 0) return { art: 'auswahl', q: 0, antwort: wahr(m.antwort) };
+        if (m.grund === 'kopie' || m.grund === 'leer') return { art: 'auswahl', q: q, grund: m.grund, antwort: wahr(m.antwort) };
+        if (!ganz(m.i0, 0, 1e6) || !ganz(m.i1, m.i0, 1e6) || !ganz(m.o0, 0, 1e7) || !ganz(m.o1, 0, 1e7) || !ganz(m.anzahl, m.i1 + 1, MAX_KNOTEN)) return null;
+        if (!Array.isArray(m.texte) || m.texte.length !== m.i1 - m.i0 + 1) return null;
+        var at = [], as = 0;
+        for (var ja = 0; ja < m.texte.length; ja++) { if (typeof m.texte[ja] !== 'string' || m.texte[ja].length > MAX_TEXT) return null; as += m.texte[ja].length; if (as > MAX_SUMME) return null; at.push(m.texte[ja]); }
+        return { art: 'auswahl', q: q, i0: m.i0, o0: m.o0, i1: m.i1, o1: m.o1, anzahl: m.anzahl, texte: at,
+          ausrichtung: /^[a-z-]{0,20}$/.test(String(m.ausrichtung || '')) ? String(m.ausrichtung || '') : '', antwort: wahr(m.antwort),
+          schrift: /^[^<>"';{}]{0,60}$/.test(String(m.schrift || '')) ? String(m.schrift || '') : '', groesse: zahl(m.groesse) && m.groesse >= 0 && m.groesse <= 1000 ? m.groesse : 0,
+          formate: /^[a-z,]{0,80}$/.test(String(m.formate || '')) ? String(m.formate || '') : '', stelle: m.stelle === true && m.i0 === m.i1 && m.o0 === m.o1 };
+      }
       case 'drucke': return { art: 'drucke' };
       case 'puls': return { art: 'puls' };
       case 'weg': return { art: 'weg' };
@@ -1044,7 +1187,7 @@
        – hoch (5000): alle übrigen, echte Botschaften der Brücke (z. B. ein Text je Knoten beim Löschen über viele Knoten).
      Verbindung tot (Nr. 12): zweites load des Rahmens nach dem Port (neu geladen/wegnavigiert) oder keine Antwort auf den Herzschlag
      (o.puls ms, Standard 2000; tot nach AUSFALL = 10 Takten ohne Antwort, also ~20 s: ein Skript der Datei, das den Rahmen kurz blockiert (grosse Rechnung, Layout), ist kein Verlust – bei 3 Takten (~6 s) wäre ein lebendes Dokument getötet und sein Port geschlossen worden) -> verloren('neu-geladen'|'keine-antwort'); verbunden() ist dann false. */
-  var STRENG = { drucke: 1, rolle: 1 }, GRENZE_STRENG = 50, GRENZE_HOCH = 5000, AUSFALL = 10;
+  var STRENG = { drucke: 1, rolle: 1, auswahl: 1 }, GRENZE_STRENG = 50, GRENZE_HOCH = 5000, AUSFALL = 10;
   B.verbinde = function (frame, o) {
     var port = null, aus = false, tot = false, fenster = 0, zStreng = 0, zHoch = 0, loads = 0, uhr = null, offen = false, fehlt = 0;
     function anzahl() { return typeof o.anzahl === 'function' ? o.anzahl() : o.anzahl; }

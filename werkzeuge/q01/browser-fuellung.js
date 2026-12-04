@@ -58,7 +58,7 @@ async function haupt() {
   const cdpPort = 9222 + Math.floor(Math.random() * 500);
   const userDir = fs.mkdtempSync('/tmp/lw-chrome-');
   const chrome = spawn(CHROME, [
-    '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+    '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--use-mock-keychain', '--password-store=basic',
     '--window-size=1440,960', '--remote-debugging-port=' + cdpPort, '--user-data-dir=' + userDir,
     'about:blank'
   ], { stdio: 'ignore' });

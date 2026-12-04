@@ -33,7 +33,7 @@ const DOKUMENTE = [
 
 (async () => {
   fs.mkdirSync(AUS, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] });
   let fehler = 0;
   for (const d of DOKUMENTE) {
     if (NUR && NUR !== d.kurz) continue;

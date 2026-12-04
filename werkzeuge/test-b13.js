@@ -1,7 +1,7 @@
 /* B13: Seitenformat Hoch/Quer im Bereich rechts = Befehl seite.quer. Aufruf: node werkzeuge/test-b13.js [vorher|nachher] */
 var pw = require('playwright'), nr = process.argv[2] || 'nachher';
 (async function () {
-  var br = await pw.chromium.launch(), p = await br.newPage({ viewport: { width: 1440, height: 900 } }), fehler = [];
+  var br = await pw.chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }), p = await br.newPage({ viewport: { width: 1440, height: 900 } }), fehler = [];
   p.on('pageerror', function (e) { fehler.push(String(e)); }); p.on('console', function (m) { if (m.type() === 'error') fehler.push(m.text()); });
   await p.goto((process.env.LW_URL || 'http://127.0.0.1:8875/neu/index.html'));
   await p.waitForFunction('window.LW && LW.projektPruefen');

@@ -22,7 +22,7 @@ gleich('A2 Kommentare werden übersprungen', werte("// 'nein'\nvar a='ja'; /* \"
 gleich('A3 Regex-Literal mit Anführungszeichen ist keine Zeichenkette', werte("var r=/[\"']+/g; var s='da';"), ['da']);
 gleich('A4 Division ist kein Regex', werte("var x=a/2; var y='b'; var z=c/3;"), ['b']);
 gleich('A5 Escapes', werte("'a\\nb\\'c\\\\d\\u00e4\\x41'"), ['a\nb\'c\\däA']);
-gleich('A6 Vorlage ohne Ausdruck zählt, mit ${} nicht (nur die Zeichenketten darin)', werte('`eins` + `zwei ${\'drin\'} x`'), ['eins', 'drin']);
+gleich('A6 Vorlage ohne Ausdruck zählt ganz, mit ${} zählen die festen Stücke und die Zeichenketten darin (nacht-artb), nach Stelle geordnet', werte('`eins` + `zwei ${\'drin\'} x`'), ['eins', 'zwei ', 'drin', ' x']);
 gleich('A7 Regex nach return', werte("function f(){return /'/.test(x)}var s='ok';"), ['ok']);
 var l8 = E.skanne("x='a\\nb'");
 gleich('A8 Zuordnung entschlüsselt -> roh', [l8[0].rs, l8[0].re, l8[0].s, l8[0].e], [[3, 4, 6], [4, 6, 7], 2, 8]);
@@ -90,8 +90,13 @@ gleich('C7 gleiche Werte -> Quelle unverändert', setze(S1, 0, 'Hallo Welt', 'Ha
 gleich('C8 Literal gibt es nicht -> skript', setze(S1, 9, 'a', 'b').fehler, 'skript');
 var r9 = setze(S1, 0, 'Hallo Welt', 'Hallo Welt, wie geht es dir');
 gleich('C9 U+2028 wird maskiert', lies(r9)[0], 'Hallo Welt, wie geht es dir');
-var r10 = setze('<script>var a=`vor ${1} nach`,b="plain";</script>', 0, 'plain', 'neu');
-gleich('C10 Vorlage mit ${} zählt nicht, Zeichenketten daneben schon', typeof r10, 'string');
+var S10 = '<script>var a=`vor ${1} nach`,b="plain";</script>';
+var r10 = setze(S10, 2, 'plain', 'neu');
+gleich('C10 Zeichenkette neben einer Vorlage mit ${} bleibt änderbar', typeof r10, 'string');
+var r10b = setze(S10, 0, 'vor ', 'Vorher ');
+gleich('C10b festes Stück einer Vorlage: nur das Stück ändert sich, ${1} und der Rest bleiben', r10b, S10.replace('`vor ${1}', '`Vorher ${1}'));
+var r10c = setze(S10, 1, ' nach', ' `und` ${x} danach');
+gleich('C10c Gegenapostroph und ${ im neuen Text werden maskiert (die Zeichenketten lesen sich wieder gleich)', lies(r10c).slice(0, 3).join('|'), 'vor | `und` ${x} danach|plain');
 var Q0 = Buffer.byteLength(S1);
 var aus = Q.ausserhalb(S1, r1);
 pruefe('C11 nur die Stelle ändert sich (Byte)', aus.vorne === Buffer.byteLength("<p>x</p><script>var a='Hallo ") && aus.hinten === Buffer.byteLength("Welt';var b=\"zwei\";</script>"));
@@ -116,6 +121,29 @@ gleich('D10 abgelehnt erz mit satz', B.pruefe({ art: 'abgelehnt', q: 3, grund: '
 gleich('D11 aufbau mit satz', B.pruefe({ art: 'aufbau', q: 3, satz: 'Eigene Meldung' }, 5), { art: 'aufbau', q: 3, satz: 'Eigene Meldung' });
 gleich('D12 aufbau ohne satz wie bisher', B.pruefe({ art: 'aufbau', q: 3 }, 5), { art: 'aufbau', q: 3 });
 gleich('D13 unbekannter Grund bleibt abgelehnt', B.pruefe({ art: 'abgelehnt', q: 3, grund: 'constructor' }, 5), null);
+
+/* ---------- nacht-artb: HTML-Verweise in Zeichenketten ---------- */
+var SE = '<script>var d={"html":"<h1>Transparente Leistungs&shy;erwartungen.</h1><p>Fisch &amp; Chips</p>"};</script>';
+var aE = Q.analysiere(SE);
+var kE = E.klassifiziere(aE, ['Transparente Leistungs\u00aderwartungen.'])[0];
+pruefe('E1 Text mit &shy;: art l mit zwei Stücken ohne den Verweis', kE.art === 'l' && kE.segs.length === 2 && kE.segs[0].e === 22 && kE.segs[1].s === 23 && kE.segs[1].e === 35);
+var kE2 = E.klassifiziere(aE, ['Fisch & Chips'])[0];
+pruefe('E2 Text mit &amp;: art l, die Stücke vor und nach dem Verweis', kE2.art === 'l' && kE2.segs.length === 2);
+var kE3 = E.klassifiziere(aE, ['Chips'])[0];
+pruefe('E3 Wort hinter dem Verweis: ein Stück, Offset roh (nach &amp;)', kE3.art === 'l' && kE3.segs.length === 1 && kE3.segs[0].wert.substr(kE3.segs[0].off, 5) === 'Chips');
+var lE = E.literale(aE)[1], sE = kE.segs[1];
+var nE = E.setzeLiteral(aE, sE.lit, lE.wert, lE.wert.replace('erwartungen', 'Erwartungen'));
+pruefe('E4 Änderung hinter dem Verweis: &shy; bleibt erhalten', typeof nE === 'string' && nE.indexOf('Leistungs&shy;Erwartungen.') > 0);
+
+/* ---------- nacht-artb: Nachbartexte entscheiden bei mehrfachem Wortlaut ---------- */
+var SN = '<script>var d=[{"html":"<div><b>A</b><span>Erste Zeile</span></div>"},{"html":"<div><b>A</b><span>Zweite Zeile</span></div>"}];</script>';
+var aN = Q.analysiere(SN);
+var kN0 = E.klassifiziere(aN, ['A'], { eltern: { tag: 'b', cls: '' } })[0];
+pruefe('F1 ohne Nachbarn: «A» steht zweimal -> mehrfach', kN0.art === 'x' && kN0.grund === 'mehrfach');
+var kN1 = E.klassifiziere(aN, ['A'], { eltern: { tag: 'b', cls: '' }, nachbarn: [{ vor: 'x', nach: 'Zweite Zeile' }] })[0];
+pruefe('F2 mit dem Text danach: die zweite Zeichenkette', kN1.art === 'l' && kN1.segs[0].lit === 3);
+var kN2 = E.klassifiziere(aN, ['A'], { eltern: { tag: 'b', cls: '' }, nachbarn: [{ vor: null, nach: 'Erste Zeile' }] })[0];
+pruefe('F3 mit dem anderen Text danach: die erste Zeichenkette', kN2.art === 'l' && kN2.segs[0].lit === 1);
 
 /* ---------- Teil E ---------- */
 var sk = B.skript({ nonce: 'abcdefgh', attr: 'data-lw-q-x', rolle: 0, farbe: '' });

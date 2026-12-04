@@ -51,7 +51,7 @@ async function starteBrowser(exe, url) {
   }
   process.on('exit', raeume);
   try {
-    var args = ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank'];
+    var args = ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--use-mock-keychain', '--password-store=basic', 'about:blank'];
     if (process.platform === 'linux' && process.getuid && process.getuid() === 0) args.splice(1, 0, '--no-sandbox');
     var ende = null, fehlerStart = null;
     kind = cp.spawn(exe, args, { stdio: 'ignore', detached: true });
@@ -93,14 +93,25 @@ function waehleDatei(name, text, ohneOriginal) {
     'var warte = function (f, ms) { return new Promise(function (r) { var t0 = Date.now(); (function w() { var v = f(); if (v || Date.now() - t0 > (ms || 8000)) r(v); else setTimeout(w, 25); })(); }); };' +
     'await warte(function () { return window.LW && LW.befehle && LW.befehle["import.html"] && LW.hoOriginal; }, 20000);' +
     (ohneOriginal ? 'window.__hoSicher = LW.hoOriginal; LW.hoOriginal = undefined;' : '') +
-    'var ein = null, alt = HTMLInputElement.prototype.click; HTMLInputElement.prototype.click = function () { if (this.type === "file") { ein = this; return; } return alt.apply(this, arguments); };' +
-    'LW.fuehreAus("import.html"); HTMLInputElement.prototype.click = alt;' +
-    'if (!ein) return { fehler: "keine Dateieingabe" };' +
-    'var dt = new DataTransfer(); dt.items.add(new File([' + (Array.isArray(text) ? 'new Uint8Array(' + JSON.stringify(text) + ')' : JSON.stringify(text)) + '],' + JSON.stringify(name) + ', { type: "text/html" })); ein.files = dt.files; ein.dispatchEvent(new Event("change"));' +
+    'var inhalt = ' + (Array.isArray(text) ? 'new Uint8Array(' + JSON.stringify(text) + ')' : JSON.stringify(text)) + ';' +
+    /* nacht-gesamt: seit 35n (nacht-speichern) öffnet waehle() in Chrome den Dateidialog (showOpenFilePicker) statt input type=file.
+       Dann wird der Dialog wie von einem Menschen beantwortet: mit einem echten FileSystemFileHandle (OPFS) der Datei. Sonst wie bisher die Eingabe abfangen. */
+    'var weg = null;' +
+    'if (LW.hoWeb && LW.hoWeb.moeglich && LW.hoWeb.moeglich()) {' +
+    '  var wurzel = await navigator.storage.getDirectory(); var fh = await wurzel.getFileHandle(' + JSON.stringify(name) + ', { create: true }); var sch = await fh.createWritable(); await sch.write(inhalt); await sch.close();' +
+    '  var altP = window.showOpenFilePicker; window.showOpenFilePicker = function () { weg = "dateidialog"; window.showOpenFilePicker = altP; return Promise.resolve([fh]); };' +
+    '  LW.fuehreAus("import.html");' +
+    '  if (!weg) return { fehler: "Dateidialog nicht aufgerufen" };' +
+    '} else {' +
+    '  var ein = null, alt = HTMLInputElement.prototype.click; HTMLInputElement.prototype.click = function () { if (this.type === "file") { ein = this; return; } return alt.apply(this, arguments); };' +
+    '  LW.fuehreAus("import.html"); HTMLInputElement.prototype.click = alt;' +
+    '  if (!ein) return { fehler: "keine Dateieingabe" };' +
+    '  weg = "eingabe"; var dt = new DataTransfer(); dt.items.add(new File([inhalt],' + JSON.stringify(name) + ', { type: "text/html" })); ein.files = dt.files; ein.dispatchEvent(new Event("change"));' +
+    '}' +
     'var d = await warte(function () { return document.querySelector("#lw-dialoge .lw-dialog"); });' +
-    'if (!d) return { dialog: false };' +
+    'if (!d) return { dialog: false, weg: weg };' +
     'var kn = Array.prototype.map.call(d.querySelectorAll(".lw-dialog-fuss button"), function (b) { return { text: b.textContent.trim(), id: b.getAttribute("data-knopf"), haupt: /lw-knopf--haupt/.test(b.className) }; });' +
-    'return { dialog: true, titel: d.querySelector("h2").textContent, knoepfe: kn, text: d.querySelector(".lw-dialog-inhalt").textContent };' +
+    'return { weg: weg, dialog: true, titel: d.querySelector("h2").textContent, knoepfe: kn, text: d.querySelector(".lw-dialog-inhalt").textContent };' +
   '})()';
 }
 var KLICK = 'document.querySelector("#lw-dialoge .lw-dialog-fuss button.lw-knopf--haupt").click(); 1';
@@ -119,6 +130,7 @@ var DIALOG_WEG = '(async function () { var a = document.querySelector("#lw-dialo
     /* A: Datei ohne Lernpfad */
     d = await b.auswerte(waehleDatei('c-feste-seiten.html', A));
     pruefe('A Dialog erscheint', d.dialog === true, d);
+    pruefe('A Datei über den Dateidialog (35n, showOpenFilePicker) gewählt', d.weg === 'dateidialog', d.weg);   // nacht-gesamt
     if (d.dialog) {
       namen = d.knoepfe.map(function (k) { return k.text; });
       var haupt = d.knoepfe.filter(function (k) { return k.haupt; });

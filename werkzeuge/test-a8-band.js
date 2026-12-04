@@ -5,7 +5,7 @@ const BILD = __dirname + '/../aenderungen/analyse-b/bilder/A8-';
 let fehler = 0; const meld = [];
 function ok(b, t) { console.log((b ? 'OK   ' : 'FEHL ') + t); if (!b) fehler++; }
 (async () => {
-  const br = await chromium.launch(); const ctx = await br.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const br = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] }); const ctx = await br.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   async function seite() {
     const p = await ctx.newPage();
     p.on('pageerror', e => meld.push('pageerror ' + e.message)); p.on('console', m => { if (m.type() === 'error') meld.push('console ' + m.text()); });

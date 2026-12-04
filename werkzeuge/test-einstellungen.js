@@ -8,7 +8,7 @@ let fehler = 0;
 function ok(b, t) { console.log((b ? 'OK   ' : 'FAIL ') + t); if (!b) fehler++; }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic'] });
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const konsole = [];
   page.on('pageerror', e => konsole.push('pageerror: ' + e.message));

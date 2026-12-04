@@ -24,12 +24,16 @@
     text = String(text); basis = basis || 0;
     var aus = [], n = text.length;
     function zeichenkette(i, q) {   // i zeigt auf das Anführungszeichen; gibt { ende, lit } zurück (lit null bei Unsicherem)
-      var j = i + 1, wert = '', rs = [], re = [], sicher = true, vorlage = q === '`';
+      var j = i + 1, wert = '', rs = [], re = [], sicher = true, vorlage = q === '`', teile = [], start = j, hatAusdruck = false;
+      function teil(ende) { if (sicher && wert.length) teile.push({ s: basis + start, e: basis + ende, quote: q, wert: wert, rs: rs, re: re, teil: true }); }   // nacht-artb: festes Stück einer Vorlage zwischen den Ausdrücken
       while (j < n) {
         var c = text.charAt(j);
-        if (c === q) return { ende: j + 1, lit: sicher ? { s: basis + i, e: basis + j + 1, quote: q, wert: wert, rs: rs, re: re } : null };
+        if (c === q) {
+          if (hatAusdruck) { teil(j); return { ende: j + 1, lits: teile }; }
+          return { ende: j + 1, lit: sicher ? { s: basis + i, e: basis + j + 1, quote: q, wert: wert, rs: rs, re: re } : null };
+        }
         if (c === '\n' && !vorlage) return { ende: j, lit: null };
-        if (vorlage && c === '$' && text.charAt(j + 1) === '{') { sicher = false; j = ausdruck(j + 2); continue; }
+        if (vorlage && c === '$' && text.charAt(j + 1) === '{') { teil(j); hatAusdruck = true; wert = ''; rs = []; re = []; sicher = true; j = ausdruck(j + 2); start = j; continue; }
         if (c === '\\') {
           var d = text.charAt(j + 1), len = 2, v;
           if (d === 'u') {
@@ -58,7 +62,7 @@
         var c = text.charAt(i);
         if (c === '{') { tief++; i++; vor = c; }
         else if (c === '}') { if (--tief === 0) return i + 1; i++; vor = c; }
-        else if (c === '"' || c === "'" || c === '`') { var r = zeichenkette(i, c); if (r.lit) aus.push(r.lit); i = r.ende; vor = 's'; }
+        else if (c === '"' || c === "'" || c === '`') { var r = zeichenkette(i, c); if (r.lit) aus.push(r.lit); if (r.lits) r.lits.forEach(function (x) { aus.push(x); }); i = r.ende; vor = 's'; }
         else i++;
       }
       return i;
@@ -70,7 +74,7 @@
       if (/\s/.test(c)) { i++; continue; }
       if (c === '/' && text.charAt(i + 1) === '/') { var z = text.indexOf('\n', i); i = z < 0 ? n : z + 1; continue; }
       if (c === '/' && text.charAt(i + 1) === '*') { var z2 = text.indexOf('*/', i + 2); i = z2 < 0 ? n : z2 + 2; continue; }
-      if (c === '"' || c === "'" || c === '`') { var r = zeichenkette(i, c); if (r.lit) aus.push(r.lit); i = r.ende; vor = 's'; continue; }
+      if (c === '"' || c === "'" || c === '`') { var r = zeichenkette(i, c); if (r.lit) aus.push(r.lit); if (r.lits) r.lits.forEach(function (x) { aus.push(x); }); i = r.ende; vor = 's'; continue; }
       if (c === '/') {
         if (regexErlaubt()) {
           var j = i + 1, kl = false;
@@ -83,6 +87,7 @@
       if (/[A-Za-z0-9_$]/.test(c)) { var w0 = i; while (i < n && /[A-Za-z0-9_$]/.test(text.charAt(i))) i++; wort = text.slice(w0, i); vor = 'w'; continue; }
       vor = c; i++;
     }
+    aus.sort(function (x, y) { return x.s - y.s; });   // nacht-artb: nach Stelle, auch bei Stücken von Vorlagen (Ausdrücke sind verschachtelt)
     return aus;
   }
   E.skanne = skanne;
@@ -105,6 +110,47 @@
     return aus;
   };
 
+  /* ---------- nacht-artb: HTML-Verweise in Zeichenketten (z. B. &shy;, &amp;) ----------
+     Der Textknoten der Ansicht hat sie schon aufgelöst. dekodiere(wert) -> { dec, teile: [{ ds, de, rs, re, ent }] }: dec ist der Text, wie ihn der Browser sieht;
+     jedes Stück ist entweder gleich lang wie im Roh-Text (ent false) oder ein Verweis (ent true, ein Zeichen in dec, mehrere im Roh-Text). */
+  var NAMEN = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0', shy: '\u00ad', ndash: '\u2013', mdash: '\u2014', hellip: '\u2026', laquo: '\u00ab', raquo: '\u00bb',
+    lsquo: '\u2018', rsquo: '\u2019', ldquo: '\u201c', rdquo: '\u201d', bdquo: '\u201e', middot: '\u00b7', bull: '\u2022', times: '\u00d7', euro: '\u20ac', copy: '\u00a9',
+    auml: '\u00e4', ouml: '\u00f6', uuml: '\u00fc', Auml: '\u00c4', Ouml: '\u00d6', Uuml: '\u00dc', szlig: '\u00df', eacute: '\u00e9', egrave: '\u00e8', agrave: '\u00e0', ccedil: '\u00e7' };
+  var cacheD = Object.create(null);
+  function dekodiere(w) {
+    if (cacheD[w]) return cacheD[w];
+    var teile = [], dec = '', re = /&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);/g, p = 0, m, c;
+    function plain(rs0, re0) { if (re0 > rs0) { teile.push({ ds: dec.length, de: dec.length + re0 - rs0, rs: rs0, re: re0, ent: false }); dec += w.slice(rs0, re0); } }
+    while ((m = re.exec(w))) {
+      c = null;
+      if (m[1].charAt(0) === '#') { try { c = String.fromCodePoint(/^#[xX]/.test(m[1]) ? parseInt(m[1].slice(2), 16) : parseInt(m[1].slice(1), 10)); } catch (e) { c = null; } }
+      else if (Object.prototype.hasOwnProperty.call(NAMEN, m[1])) c = NAMEN[m[1]];
+      if (c === null) continue;   // unbekannter Verweis: bleibt wie er ist (kein Treffer möglich, aber harmlos)
+      plain(p, m.index); teile.push({ ds: dec.length, de: dec.length + c.length, rs: m.index, re: m.index + m[0].length, ent: true }); dec += c; p = m.index + m[0].length;
+    }
+    plain(p, w.length);
+    return (cacheD[w] = { dec: dec, teile: teile, ent: teile.some(function (x) { return x.ent; }) });
+  }
+  /* Treffer von T in einer Zeichenkette: [{ off (roher Anfang), segs? }]. Ohne Verweise im Treffer: wie bisher ein Stück (segs fehlt). */
+  function trefferIn(l, T) {
+    var w = l.wert, hits = [];
+    if (!/&[#a-zA-Z]/.test(w) || !dekodiere(w).ent) { vorkommen(w, T).forEach(function (off) { if (begrenzt(w, off, T)) hits.push({ lit: l, off: off, ende: off + T.length }); }); return hits; }
+    var d = dekodiere(w);
+    vorkommen(d.dec, T).forEach(function (doff) {
+      if (!begrenzt(d.dec, doff, T)) return;
+      var segs = [], von = doff, bis = doff + T.length, roh0 = -1, roh1 = -1, ent = false;
+      d.teile.forEach(function (x) {
+        if (x.de <= von || x.ds >= bis) return;
+        if (x.ent) { ent = true; if (roh0 < 0) roh0 = x.rs; roh1 = x.re; return; }
+        var a0 = Math.max(von, x.ds), a1 = Math.min(bis, x.de), r0 = x.rs + (a0 - x.ds);
+        if (roh0 < 0) roh0 = r0;
+        segs.push({ s: a0 - doff, e: a1 - doff, lit: l.i, off: r0, wert: w }); roh1 = r0 + (a1 - a0);
+      });
+      hits.push(ent ? { lit: l, off: roh0, ende: roh1, segs: segs } : { lit: l, off: segs.length ? segs[0].off : roh0, ende: roh1 });
+    });
+    return hits;
+  }
+
   /* ---------- Zuordnung ---------- */
   var cacheT = new WeakMap();
   function poolText(a) { if (!cacheT.has(a)) cacheT.set(a, LW.hoQuelle.alleTexte(a).filter(function (t) { return t.q && t.i >= 0 && t.s != null; })); return cacheT.get(a); }
@@ -118,6 +164,31 @@
     if (T.trim().length >= MIN_TEIL) return true;
     var vor = off === 0 ? '' : w.charAt(off - 1), nach = w.charAt(off + T.length);
     return (off === 0 || vor === '>') && (off + T.length === w.length || nach === '<');
+  }
+  /* nacht-artb: Textstück vor/hinter dem Treffer in einer HTML-Zeichenkette (zwischen Tags, ohne Leerraum an den Rändern, Verweise aufgelöst); '' wenn keins da ist */
+  function glatt(s) { return dekodiere(s).dec.replace(/\s+/g, ' ').trim(); }
+  function laufVor(w, off) {
+    var pre = w.slice(0, off);
+    for (var k = 0; k < 6; k++) {
+      pre = pre.replace(/(<[^<>]*>)+\s*$/, ''); var m = /([^<>]*)$/.exec(pre), r = m ? glatt(m[1]) : '';
+      if (r) return r; if (!m || m[1].length === pre.length) return ''; pre = pre.slice(0, pre.length - m[1].length);
+    }
+    return '';
+  }
+  function laufNach(w, ende) {
+    var suf = w.slice(ende);
+    for (var k = 0; k < 6; k++) {
+      suf = suf.replace(/^\s*(<[^<>]*>)+/, ''); var m = /^([^<>]*)/.exec(suf), r = m ? glatt(m[1]) : '';
+      if (r) return r; if (!m || m[1].length === suf.length) return ''; suf = suf.slice(m[1].length);
+    }
+    return '';
+  }
+  /* Der Treffer passt zu den Nachbarn des Knotens in der Ansicht (nb = { vor, nach }): was die Zeichenkette davor/dahinter hat, muss gleich sein. */
+  function nachbarnPassen(h, nb) {
+    var w = h.lit.wert, v = laufVor(w, h.off), n = laufNach(w, h.ende);
+    if (v && nb.vor != null && glatt(nb.vor) !== v) return false;
+    if (n && nb.nach != null && glatt(nb.nach) !== n) return false;
+    return true;
   }
   /* nacht-artb: Steht der Wortlaut in mehreren Zeichenketten mit HTML, entscheidet das Tag direkt davor: Name und Klassen müssen zum Elternelement
      des Knotens in der Ansicht passen (eltern = { tag, cls }). */
@@ -136,8 +207,9 @@
     pool.forEach(function (t) { if (lang) vorkommen(t.wert, T).forEach(function (off) { k.push({ g: t.g, off: off }); }); else if (t.wert === T) k.push({ g: t.g, off: 0 }); });
     /* a) das Literal enthält den ganzen Wortlaut (z. B. «<i></i>Text» oder die ganze Zeichenkette) */
     var la = [];
-    lits.forEach(function (l) { vorkommen(l.wert, T).forEach(function (off) { if (begrenzt(l.wert, off, T)) la.push({ lit: l, off: off }); }); });
+    lits.forEach(function (l) { trefferIn(l, T).forEach(function (h) { la.push(h); }); });
     if (la.length > 1 && hinweis.eltern) { var lk = la.filter(function (x) { return kontextPasst(x.lit.wert, x.off, hinweis.eltern); }); if (lk.length === 1) la = lk; }   // nacht-artb
+    if (la.length > 1 && hinweis.nachbar) { var ln = la.filter(function (x) { return nachbarnPassen(x, hinweis.nachbar); }); if (ln.length === 1) la = ln; }   // nacht-artb: gleiche Nachbartexte
     /* nacht-artb: Text in einem Sprung-Link: der Ursprung ist im Ziel des Links, wenn der Wortlaut dort genau einmal steht (z. B. Inhaltsspur -> Titel) */
     var kZiel = null;
     if (Array.isArray(hinweis.ziel) && hinweis.ziel.length) {
@@ -161,7 +233,7 @@
     /* nacht-artb: eine einzige Zeichenkette im Skript geht vor (vorher «mehrdeutig», wenn der Wortlaut auch einmal im Körper stand). Ist die Wahl falsch,
        zeigt die Ansicht nach dem Neuladen den neuen Text nicht, und 35d nimmt die Änderung zurück. */
     if (kZiel && T.trim().length < MIN_TEIL) return { art: 'k', g: kZiel.g, off: kZiel.off, ziel: true };   // kurze Wortlaute (Nummern): das Ziel des Links ist sicherer als eine Zeichenkette
-    if (la.length === 1) return { art: 'l', segs: [{ s: 0, e: T.length, lit: la[0].lit.i, off: la[0].off, wert: la[0].lit.wert }], html: /<[a-zA-Z\/!][^>]*>/.test(la[0].lit.wert) };
+    if (la.length === 1) return { art: 'l', segs: la[0].segs || [{ s: 0, e: T.length, lit: la[0].lit.i, off: la[0].off, wert: la[0].lit.wert }], html: /<[a-zA-Z\/!][^>]*>/.test(la[0].lit.wert) };
     if (kZiel) return { art: 'k', g: kZiel.g, off: kZiel.off, ziel: true };
     if (la.length > 1) return { art: 'x', grund: 'mehrfach', anzahl: la.length, satz: 'Dieser Text steht ' + mal(la.length) + ' im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts.' };
     if (kEin) return { art: 'k', g: kEin.g, off: kEin.off };
@@ -173,7 +245,13 @@
     if (at) return { art: 'x', grund: 'attribut', satz: 'Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld.' };
     return { art: 'x', grund: 'berechnet', satz: 'Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern.' };
   }
-  E.klassifiziere = function (a, werte, hinweis) { return (Array.isArray(werte) ? werte : []).map(function (T) { return eins(a, String(T), hinweis); }); };
+  E.klassifiziere = function (a, werte, hinweis) {
+    return (Array.isArray(werte) ? werte : []).map(function (T, k) {
+      var h = hinweis;
+      if (hinweis && Array.isArray(hinweis.nachbarn)) { h = Object.assign({}, hinweis); h.nachbar = hinweis.nachbarn[k] || null; }   // nacht-artb: Nachbartexte je Knoten
+      return eins(a, String(T), h);
+    });
+  };
 
   /* ---------- Literal im Skript ändern ---------- */
   function htmlText(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -192,11 +270,11 @@
     while (v < m && vorher.charCodeAt(v) === nachher.charCodeAt(v)) v++;
     while (h < m - v && vorher.charCodeAt(vorher.length - 1 - h) === nachher.charCodeAt(nachher.length - 1 - h)) h++;
     var d0 = v, d1 = vorher.length - h, neu = nachher.slice(v, nachher.length - h), html = /<[a-zA-Z\/!][^>]*>/.test(vorher);
-    var von = d0 === 0 ? l.s + 1 : l.re[d0 - 1], bis = d1 > d0 ? l.re[d1 - 1] : von;
+    var von = d0 === 0 ? l.s + (l.teil ? 0 : 1) : l.re[d0 - 1], bis = d1 > d0 ? l.re[d1 - 1] : von;
     if (d1 > d0) von = l.rs[d0];
     if (!l.rs.length && d1 > d0) return { fehler: 'ort' };
     var src = a.src.slice(0, von) + jsText(neu, l.quote, html) + a.src.slice(bis);
-    var pr = skanne(src.slice(l.s, l.e + (src.length - a.src.length)));   // die geänderte Zeichenkette muss wieder genau den neuen Wortlaut ergeben
+    var roh = src.slice(l.s, l.e + (src.length - a.src.length)), pr = skanne(l.teil ? '`' + roh + '`' : roh);   // die geänderte Zeichenkette muss wieder genau den neuen Wortlaut ergeben
     var soll = vorher.slice(0, d0) + (html ? htmlText(neu) : neu) + vorher.slice(d1);   // in einer HTML-Zeichenkette steht der neue Teil mit Verweisen
     if (pr.length !== 1 || pr[0].wert !== soll || pr[0].quote !== l.quote) return { fehler: 'aufbau' };
     return src;

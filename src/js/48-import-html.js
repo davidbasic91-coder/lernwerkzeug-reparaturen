@@ -711,9 +711,26 @@
     ui.bericht('Bericht zur Übernahme', zeilen, { einleitung: '«' + name + '» ist übernommen. Das hat das Werkzeug in der Datei gefunden und übernommen:' });
   }
   function waehle() {
+    /* Browser mit File System Access (35n): Datei mit dem Dateidialog öffnen und das Handle behalten, damit «Speichern» die Originaldatei schreiben kann.
+       Muss direkt aus Klick/Taste laufen. Geht die API hier nicht (Firefox, Safari, iframe, Artefakt) oder bricht sie mit Fehler ab: wie bisher mit input type=file. */
+    if (LW.hoWeb && LW.hoWeb.moeglich && LW.hoWeb.moeglich()) {
+      LW.hoWeb.waehle().then(function (w) {
+        if (w === null) return;
+        if (w.unmoeglich) return waehleKlassisch();
+        verarbeite(w.file, w.handle);
+      });
+      return true;
+    }
+    return waehleKlassisch();
+  }
+  function waehleKlassisch() {
     var eingabe = el('input', { type: 'file', accept: '.html,.htm,text/html' });
-    eingabe.addEventListener('change', function () {
-      var f = eingabe.files && eingabe.files[0];
+    eingabe.addEventListener('change', function () { verarbeite(eingabe.files && eingabe.files[0], null); });
+    eingabe.click();
+    return true;
+  }
+  function verarbeite(f, handle) {
+    {
       if (!f) return;
       if (f.size > MAX_BYTES) { ui.toast('Die Datei ist zu gross (über ' + Math.round(MAX_BYTES / 1048576) + ' MB). Es wurde nichts verändert.', 'fehler'); return; }
       var fort = null;
@@ -769,7 +786,14 @@
               return alsKopie();
             });
           }
-          if (w === 'htmloriginal') return LW.hoOriginal.ausText(text, f.name, { bom: info.bom, zeichensatz: info.zeichensatz }).then(function () { if (fort) fort.fertig('HTML-Original geöffnet: ' + f.name, 'ok'); else ui.toast('HTML-Original geöffnet.', 'ok'); return null; });
+          if (w === 'htmloriginal') return LW.hoOriginal.ausText(text, f.name, { bom: info.bom, zeichensatz: info.zeichensatz }).then(function (r) {
+            /* 35n: Handle an das neue Dokument binden; ab jetzt schreibt «Speichern» auch in die Datei (nach einmaliger Rückfrage) */
+            var an = handle && r && r.doc && LW.hoWeb ? LW.hoWeb.verbinde(r.doc, handle, bytes).catch(function (e2) { console.warn('LW hoWeb: verbinden', e2); }) : Promise.resolve();
+            return an.then(function () {
+              var hinweis = handle && r && r.doc ? ' «Speichern» schreibt in die Datei (du wirst einmal gefragt).' : '';
+              if (fort) fort.fertig('HTML-Original geöffnet: ' + f.name + '.' + hinweis, 'ok'); else ui.toast('HTML-Original geöffnet.' + hinweis, 'ok'); return null;
+            });
+          });
           if (w === 'bearbeitbar') return LW.lernpfad.uebernimm(text, f.name).then(function (r) {
             var t = 'Dossier übernommen: ' + r.doc.seiten.length + ' Seiten, bearbeitbar.';
             if (fort) fort.weg();
@@ -804,9 +828,7 @@
         else ui.toast(was + '. Versuche es noch einmal.', 'fehler');
       }); };
       if (LW.einmal) LW.einmal('import.html', 'Das Übernehmen der HTML-Datei', lauf); else lauf();
-    });
-    eingabe.click();
-    return true;
+    }
   }
   H.pruefeKopf = pruefeKopf;
   LW.befehl('import.html', { titel: 'HTML-Dossier übernehmen', ausfuehren: waehle });
