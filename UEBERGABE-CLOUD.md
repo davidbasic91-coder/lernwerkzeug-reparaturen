@@ -1,0 +1,71 @@
+# Übergabe in die Cloud, 04.12.2026 (angelegt ca. 08:50, nachgeführt 11:30 UTC von der Leitung)
+
+## Davids Ziel (wörtlich, 03.12., 18:44)
+«ich möchte all diese html im lernpfadwerkzeug direkt und frei bearbeiten können … alles soll wie bei word direkt bearbeitetbar werden, alle funktionen im interface will ich nutzen können»
+Umfang: ALLE Funktionen des Interfaces im Modus «Original bearbeiten», Objekte eingeschlossen, gespeichert in die Original-HTML, dazu PDF mit Feldern. Nie verkürzen. Was nach echtem Versuch nicht geht: mit Beleg melden, nie still abschalten.
+
+## Fertig heisst
+Gemischt UND ins Lernwerkzeug hochgeladen (Artifact fa05d02c-c2fe-4052-86e0-e2398e93e18d «Basic Skills Studio», Basis-Version 1796072939-3dff), sobald ALLES besteht:
+Tests grün, alle 13 Dateien + ls105 nach Rückgängig per DOWNLOAD-sha bytegleich, Prüfer hat nachgerechnet. Dann ohne weitere Rückfrage mischen und hochladen.
+
+## Regeln
+Siehe REGELN-AGENTEN.md. Zusätzlich: jede Aussage [gemessen]/[gelesen]/[vermutet]; nie main oder html-original anfassen; nur unter nacht/… pushen, kein Force-Push; Davids Originale nie schreiben.
+
+## Zweige auf GitHub (Präfix nacht/) – Stand 11:30 UTC
+Dieselbe Tabelle steht in `STAND.md` (Abschnitt «Belegt») auf `nacht/gesamt`. Vorige Fassung dieser Datei (08:50): nacht/berichte 79359dd.
+Stand 04.12.2026, 11:30 UTC, geführt von der Leitung (Cloud-Hauptsitzung). Abgeglichen mit `git fetch origin` um 11:26 UTC. Nachgeführt nach jedem Mischen.
+Gemischt wird nur von der Leitung, in `nacht/gesamt`. Stand `nacht/gesamt`: **3bad618**.
+
+### Laufend
+| Zweig | Aufgabe | Wer | letzter Commit auf GitHub | in nacht/gesamt? |
+|---|---|---|---|---|
+| nacht/artb | Art b: Text aus Skripten bearbeitbar (Fett/Kursiv auf Skript-Text, A/B mehrfach, Moderationskarten, SVG-Text über Eingabe); Browser-Messung ls107 ganz, dann alle 13; modell-folien Folie 16 + Gesamt-Download-sha gegen 899e8849 | Opus A (Cloud-Sitzung, Entscheid David Variante 1: übernimmt ab 305a181/ef22f0c; mischt nicht) | b3bda0b (11:20) | nein (13 Commits). Probe-Merge der Leitung auf 3bad618: 2 Konflikte in 35c gelöst (svg + artb), Bau 0, pruefen 0, 31/31 test-ho grün [gemessen, Probe 43194d9, nicht gepusht]. Gemischt wird erst nach Browserbeleg. |
+| nacht/pruef-b2 | Vorab-Endmessung: Schritte 3/4 aller 14 Dateien mit `EM_BIS=4` in `aus3`, danach Schritt 7 ganz für alle 14 | Opus B (Cloud-Sitzung) mit 3 Sonnet-Agenten | eb0d3be (11:20) | nein (12 Commits; Messzweig, enthält gesamt 3bad618 als Merge 4155292) |
+| nacht/endmessung | Messwerkzeug: Schritt-7-Hänger (Seriendruck-Dialog mit Eingabe, Vorführung «Lernende» blieben offen; evalJs wartete bis 600 s) | Leitung | 8ce2054 (10:56); Fix im Test an lzk210, noch nicht committet | nein (Werkzeugzweig, wird nicht in gesamt gemischt) |
+
+### Fertig, Belegung aufgehoben (alle in nacht/gesamt enthalten [gemessen: git merge-base --is-ancestor])
+| Zweig | Aufgabe | Agent | letzter Commit |
+|---|---|---|---|
+| nacht/wort | Befunde «nur dieses Wort» / Fett: Messfehler (Enter teilt Absatz; Link-Navigation), Werkzeug unverändert; Patch fürs Messwerkzeug | Sonnet-Agent «wort» | 30b25d0 |
+| nacht/svg | Text in Grafiken (ls105 70/70, wissen-ls206 19/19, zf-ls204-lp 52/52), Textmarker, «Beschreibung …»; 42 title in ls107 nicht baubar (Laufzeit-Text) | Sonnet-Agent «svg» | ac6814a |
+| nacht/par-h | 16 Lücken; Download direkt nach Einfügen wartet auf Umbruch (O.ruhig); «Speicher voll» war veralteter Aufbau | Sonnet-Agent «par-h» | 1d54cd1 |
+| nacht/band | Band im Original, Kopfzeile ohne 40-px-Sprung, Ctrl+8 | Agent «band» | 62bed65 |
+| nacht/par-i | Panels, Kontextmenü, Tasten, Anordnen auf svg | Agent «par-i» | ac5d907 |
+| nacht/par-a … par-f, par-j, par-k, par-k2 | siehe Berichte vergleich/np-*.md | Agenten der Nacht, par-k2 Opus A | df32737, 2aa66dc, 43abf07, 52dbf2d, b0785a3, ff0a1fd, 7204fbd, 2dc3dd0, ab4df9e |
+| nacht/pruef-b | Speicher-Prüfung | Opus B | 87e3785 |
+| nacht/ablage, ho, pdf, speichern, par, messung | Grundlagen | – | ed94496, b4eefde, 260a87b, ab94435, 55c95d2, 3d49718 |
+| nacht/testdateien | 15 Testdatei-Kopien + SHA256SUMS (nur Daten, wird nicht gemischt) | – | 12172af |
+| nacht/berichte | Berichte der Leitung (wird nicht in gesamt gemischt) | Leitung | siehe GitHub |
+
+### Offen zum Ziel (wer)
+1. **ls107 Skript-Text:** Probe der Leitung (gesamt+artb): 77 Stellen, 38 geprüft (Grenze `--skript-max 40` des Messwerkzeugs), 5 bearbeitbar, 33 abgelehnt, davon 24 ohne jede Meldung [gemessen]. Alle 77 messen und die 24 klären/bauen – **Opus A**.
+2. **Fett/Kursiv auf Skript-Text in ls107:** Werkzeug lehnt ab mit Grund «Skript setzt Text als reinen Text ein, `<b>` stünde als Zeichen» [gemessen]. Belege in den übrigen Dateien fehlen – **Opus A**; Grund liegt David vor.
+3. **modell-folien:** Folie 16 nicht geklopft (Zeitlimit 3600 s), Gesamt-Download-sha fehlt – **Opus A**, Zeitlimit jetzt 14400 s.
+4. **Messwerkzeug Schritt 7:** Hänger beheben, Commit melden – **Leitung**; danach Schritt 7 für alle 14 – **Opus B**.
+5. **artb in gesamt mischen** nach Browserbeleg – **Leitung**.
+6. **test-ho-pdf** «Reiter: Seitenzahl Marker-PDF ≠ Druck-PDF» 2× rot, 4× grün einzeln; Ursache unbekannt – **Leitung**.
+7. **alle-tests.sh auf dem Endstand** (zuletzt 119/120 auf 6dde762, test-kern unter Last) – **Leitung**.
+8. **Volle Endmessung** über alle 14 auf dem Endstand, Grund je Bandgruppe ohne Wirkung – **Opus B + Leitung**; **unabhängiger Prüfer** rechnet sha nach; dann **Upload** Artifact fa05d02c – **Leitung**.
+9. **Inventar im Browser** auf gesamt 3bad618: 477 IDs, 458 aktiv, 19 durch, 0 noch nicht gebaut, 0 Konsolenfehler [gemessen, Leitung] – nach jedem Mischen wiederholen.
+
+### Entscheide für David (offen)
+- «12:00» in modell-folien: laufender Timer, steht nirgends als Text → bleibt abgelehnt «berechnet»?
+- Fett ohne Textmarkierung auf grossem Element (ganze Seite): setzt `<b>` um den ganzen Text (Entwurf). Rückfrage oder keine Wirkung?
+- Import desselben Inhalts zweimal: fragen «vorhandenen öffnen / neu anlegen»? Meldung «voll» auch bei anderen IndexedDB-Fehlern ungenau.
+- SVG-Grösse in pt oder relativen Stufen (Band rechnet pt; Faktor 1.15).
+- weitere: Liste in `vergleich/cloud-leitung/LEITUNG-PLAN.md`.
+
+### In der Cloud nicht prüfbar
+Acrobat/Vorschau, Mac-App, echter Dateidialog, Mikrofon, echter Druckdialog.
+
+
+## Reihenfolge danach
+1. Schritt-7-Fix im Messwerkzeug pushen (Leitung), Opus B fährt Schritt 7 für alle 14.
+2. artb nach Browserbeleg in nacht/gesamt mischen (Leitung), Browser-Zählung wiederholen.
+3. alle-tests.sh auf dem Endstand (Leitung).
+4. Volle Endmessung über alle 14 auf dem Endstand, unabhängiger Prüfer rechnet nach.
+5. Hochladen ohne Rückfrage, sobald ALLES besteht.
+
+## Offen bei David
+- ~/Downloads/dashboard.html (08:26, «Übersicht Zusammenfassungen BKU1») — Herkunft offen, nichts löschen.
+- build_lernpfad.py-Patch (nacht/gesamt/warnung/lernpfad-v2.diff) — Anwenden auf Davids Gerüst entscheidet David.
