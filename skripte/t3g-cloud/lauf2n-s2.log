@@ -1,0 +1,15 @@
+0 Downloads-Ordner vorher 219
+A Datei sha ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c
+A geöffnet {"offen":true,"gleich":true}
+A Download ohne Änderung = Original {"datei":"ce017b8f-dbf9-450d-9979-c7845d4f0ba3","sha":"ca06257713545ab5","gleich":true}
+A Seiten im Rahmen {"zahl":6,"erste":{"x":0,"y":0,"b":1122.515625,"h":793.6875}}
+A Ebene vorher {"host":0,"raster":0,"grund":0,"hl":0,"hlZu":0,"linO":0,"linL":0,"em":0,"mk":0,"zeichen":{},"rasterGroesse":"","grundGroesse":"","hlPos":[]}
+S2 Block {"x":34.015625,"y":98.265625,"tag":"DIV"}
+S2 gewählt {"q":28,"block":28,"einzugsmarken":3,"vorher":{"ml":"0px","ti":"0px","mr":"0px","innenLinks":34.015625,"innenRechts":1054.484375}}
+S2 Linker Einzug +38 px (≈10 mm) {"stand":{"rueck":1,"vor":0,"letzter":"Linker Einzug"},"nachher":{"ml":"37.7953px"},"unterschied":{"alt":"","neu":"margin-left:1cm"}}
+S2 Erstzeileneinzug +19 px (≈5 mm) {"stand":{"rueck":2,"vor":0,"letzter":"Erstzeileneinzug"},"ti":"18.8976px"}
+S2 Rechter Einzug -19 px (≈5 mm) {"stand":{"rueck":3,"vor":0,"letzter":"Rechter Einzug"},"mr":"18.8976px"}
+S2 Rückgängig-Schritte 3
+S2 Download nach Rückgängig = Original {"datei":"043e5cf9-98aa-4218-94be-aa5a6c238a99","sha":"ca06257713545ab5","gleich":true}
+Z Konsole (Fehler) []
+0 Downloads-Ordner nachher 221
