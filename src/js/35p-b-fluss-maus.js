@@ -398,14 +398,16 @@
 
     /* ---------- Gummiband ---------- */
     var gummi = null, band = null;
+    function grund(c, t) { var a = c.getBoundingClientRect(), b = t.getBoundingClientRect(); return b.width * b.height > 0 && a.width * a.height >= 0.9 * b.width * b.height; }
     function leerBei(t, x, y) {
       if (!t || t.nodeType !== 1) return false;
       var nm = api.name(t);
       if (nm === 'html' || nm === 'body') return true;
+      if (/^(svg|img|canvas)$/.test(nm) && t.parentElement && t.parentElement !== D.documentElement && grund(t, t.parentElement)) return leerBei(t.parentElement, x, y);   // Hintergrundbild der Seite zählt als Fläche
       if (/^(input|textarea|select|button|a|img|svg|video|canvas|iframe|label|summary)$/.test(nm) || api.inFeld(t)) return false;
       for (var k = t.firstChild; k; k = k.nextSibling) if (k.nodeType === 3 && /\S/.test(k.data)) return false;
       if (!t.firstElementChild) return false;
-      for (var c = t.firstElementChild; c; c = c.nextElementSibling) { var r = c.getBoundingClientRect(); if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return false; }
+      for (var c = t.firstElementChild; c; c = c.nextElementSibling) { if (grund(c, t)) continue; var r = c.getBoundingClientRect(); if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return false; }
       return true;
     }
     function gummiStart(e, t) {
@@ -430,7 +432,7 @@
       var l = Math.min(G.x, e.clientX), r = Math.max(G.x, e.clientX), t = Math.min(G.y, e.clientY), b = Math.max(G.y, e.clientY);
       var alle = api.qsa('[' + ATTR + ']'), drin = [];
       for (var i = 0; i < alle.length && drin.length < 400; i++) {
-        var n = alle[i]; if (/^(html|head|body|script|style|br|meta|link|title)$/.test(api.name(n))) continue;
+        var n = alle[i]; if (/^(html|head|body|script|style|br|meta|link|title)$/.test(api.name(n)) || n.ownerSVGElement) continue;   // Teile einer Grafik sind keine eigenen Objekte
         var q = n.getBoundingClientRect(); if (q.width < 1 && q.height < 1) continue;
         if (q.left >= l && q.right <= r && q.top >= t && q.bottom <= b) drin.push(n);
       }

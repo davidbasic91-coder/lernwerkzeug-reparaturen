@@ -1,0 +1,160 @@
+{
+ "maus:groesse": {
+  "id": "maus:groesse",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "q": 28,
+   "gewaehlt": 28,
+   "griff": {
+    "x": 1053.984375,
+    "y": 116.65625
+   },
+   "vorher": {
+    "b": 1020,
+    "h": 19
+   },
+   "stilVorher": null
+  },
+  "schritte": 1,
+  "letzter": "Grösse",
+  "unterschied": {
+   "alt": "270mm;height:5mm",
+   "neu": "1063px;height:50px",
+   "start": 7282
+  },
+  "download1": {
+   "datei": "6f849187-c844-4033-9f68-930373d3a9d6",
+   "sha": "e0b96bf1bfda66f3541580f5352c38c8e0653a0a6fc93e968d036a1e72911e1e",
+   "anders": true
+  },
+  "download2": {
+   "datei": "a1286a9f-5445-4d0d-8069-dc699aedb4e2",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 28,
+   "style": "left:9mm;top:26mm;width:1063px;height:50px;--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;",
+   "b": 1063,
+   "h": 50
+  }
+ },
+ "maus:drehen": {
+  "id": "maus:drehen",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "q": 48,
+   "gewaehlt": 48,
+   "griff": {
+    "x": 295.15625,
+    "y": 134.34375
+   }
+  },
+  "schritte": 1,
+  "letzter": "Drehen",
+  "unterschied": {
+   "alt": "",
+   "neu": "rotate:30deg",
+   "start": 9400
+  },
+  "download1": {
+   "datei": "343f5054-0c97-4ea6-bc08-3a402607ab4a",
+   "sha": "d4d583ad64e4facf5b05f694c44513a3b48752b273e093f46ea80230f0bc80a3",
+   "anders": true
+  },
+  "download2": {
+   "datei": "f0af57cd-6c55-4f5a-901d-0a2fec88d03d",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 48,
+   "style": "font-size:7.2pt;line-height:1.2;margin-top:.6mm;color:#444;rotate:30deg",
+   "rotate": "30deg"
+  }
+ },
+ "maus:gummiband": {
+  "id": "maus:gummiband",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "band": {
+    "x0": 31.015625,
+    "y0": 95.265625,
+    "x1": 1057.484375,
+    "y1": 241.09375,
+    "qs": [
+     28,
+     29,
+     39
+    ],
+    "tags": [
+     "DIV.el rowlab",
+     "DIV.el ",
+     "DIV.el "
+    ]
+   },
+   "gewaehlt": [
+    28,
+    29,
+    39,
+    49,
+    59,
+    69,
+    79
+   ],
+   "meldung": [
+    7
+   ],
+   "gruppiert": true,
+   "grund": "null"
+  },
+  "schritte": 1,
+  "letzter": "Gruppieren",
+  "unterschied": {
+   "alt": "class=\"el rowlab\" style=\"left:9mm;top:26mm;width:270mm;height:5mm;--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\">Medien erkennen, einordnen und schützen · hier beschreiben Sie, was ist</div><div class=\"el \" style=\"left:9mm;top:31mm;width:40mm;height:32mm;--ln:#2E6F9E;--bg:#E6F0F8;--dk:#1C4A6B;border:0.45mm solid #2E6F9E;border-radius:1.8mm;overflow:hidden;background:#fff;\"><div style=\"background:#2E6F9E;color:#fff;font-size:6.9pt;font-weight:700;padding:.8mm 1.6mm;display:flex;justify-content:space-be",
+   "neu": "data-lw-gruppe=\"1\"><div class=\"el rowlab\" style=\"left:9mm;top:26mm;width:270mm;height:5mm;--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\">Medien erkennen, einordnen und schützen · hier beschreiben Sie, was ist</div><div class=\"el \" style=\"left:9mm;top:31mm;width:40mm;height:32mm;--ln:#2E6F9E;--bg:#E6F0F8;--dk:#1C4A6B;border:0.45mm solid #2E6F9E;border-radius:1.8mm;overflow:hidden;background:#fff;\"><div style=\"background:#2E6F9E;color:#fff;font-size:6.9pt;font-weight:700;padding:.8mm 1.6mm;display:flex;justify-content:space-between;\"><span>SCHRITT 1</span><span>Blatt 2</span></div><div style=\"padding:1.6mm 1.8mm;display:flex;gap:1.6mm;align-items:flex-start;\"><svg viewBox=\"0 0 24 24\" style=\"width:4.",
+   "start": 7233
+  },
+  "download1": {
+   "datei": "8af8e52e-697a-4aff-9974-982fe3687ad9",
+   "sha": "7b065a4e09541b9e1d5d6785210c9501b7bcad5c0eaae49e154d1ae01eea9904",
+   "anders": true
+  },
+  "download2": {
+   "datei": "cc132acc-34c4-4d39-b34b-9516287f4367",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "gruppe": "<div data-lw-q-qfzrgwjd=\"28\" data-lw-gruppe=\"1\"><div data-lw-q-qfzrgwjd=\"29\" class=\"el rowlab\" style=\"left:9mm;top:26mm;",
+   "kinder": 7
+  }
+ }
+}
