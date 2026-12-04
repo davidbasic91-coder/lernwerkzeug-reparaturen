@@ -1,0 +1,14 @@
+0 Downloads-Ordner vorher 221
+A Datei sha ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c
+A geöffnet {"offen":true,"gleich":true}
+A Download ohne Änderung = Original {"datei":"cb39bf94-7fc5-400a-b948-3b68a1cc4e90","sha":"ca06257713545ab5","gleich":true}
+A Seiten im Rahmen {"zahl":6,"erste":{"x":0,"y":0,"b":1122.515625,"h":793.6875}}
+A Ebene vorher {"host":0,"raster":0,"grund":0,"hl":0,"hlZu":0,"linO":0,"linL":0,"em":0,"mk":0,"zeichen":{},"rasterGroesse":"","grundGroesse":"","hlPos":[]}
+S3 Element {"q":30,"lage":{"l_px":35.02,"o_px":118.16,"l_mm":9.26,"o_mm":31.26}}
+S3 an Hilfslinie 45 mm (losgelassen 3 px rechts daneben) {"schritt":true,"nachher":{"l_px":170.02,"o_px":128.16,"l_mm":44.98,"o_mm":33.91},"soll_l_mm":45}
+S3 gleicher Zug mit Alt = frei {"nachher":{"l_px":173.02,"o_px":129.16,"l_mm":45.78,"o_mm":34.17},"vorZug":{"l_px":35.02,"o_px":118.16,"l_mm":9.26,"o_mm":31.26}}
+S3 Am Raster ausrichten (10 mm), gezogen +23/+17 px {"vorher":{"l_px":35.02,"o_px":118.16,"l_mm":9.26,"o_mm":31.26},"nachher":{"l_px":76.02,"o_px":151.16,"l_mm":20.11,"o_mm":39.99},"rest_l_mm":0.11,"rest_o_mm":9.99}
+S3 Rückgängig-Schritte 1
+S3 Download nach Rückgängig = Original {"datei":"d51ea05b-bbe9-4a25-a182-41d9445cddee","sha":"ca06257713545ab5","gleich":true}
+Z Konsole (Fehler) []
+0 Downloads-Ordner nachher 223

@@ -18,6 +18,11 @@
   var LW = window.LW;
   var B = LW.hoBand = {};
   var R = B.rein = {};
+  R.svgWurzel = function (a, q) {   // nacht-par-i: äusserstes svg um ein Element (sonst q selbst)
+    var n = a.el[q - 1], wurzel = 0;
+    for (var v = n; v; v = v.parentNode) if (v.tagName === 'svg' && v.lwQ && a.el[v.lwQ - 1] === v) wurzel = v.lwQ;
+    return wurzel || q;
+  };
   function Q() { return LW.hoQuelle; }
 
   /* =====================================================================================
@@ -1794,10 +1799,14 @@
       return { fehler: 'keine' };
     });
   }
+  /* nacht-par-i: Anordnen-Befehle (Vordergrund, Ebene, drehen, spiegeln, sperren) wirken bei einem Ziel innerhalb einer Inline-SVG auf das äusserste svg */
+  var svgModus = false;
+  var svgWurzel = R.svgWurzel;
+  function svgZiele(a, qs) { if (!svgModus) return qs; var aus = []; qs.forEach(function (q) { var r = svgWurzel(a, q); if (aus.indexOf(r) < 0) aus.push(r); }); return aus; }
   function objekte() {
     var a = O().analyse(), w = O().wahl();
-    if (B.mehr.length) return Promise.resolve({ a: a, qs: B.mehr.slice() });
-    if (w && w.q) return Promise.resolve({ a: a, qs: [w.q] });
+    if (B.mehr.length) return Promise.resolve({ a: a, qs: svgZiele(a, B.mehr.slice()) });
+    if (w && w.q) return Promise.resolve({ a: a, qs: svgZiele(a, [w.q]) });
     return Promise.resolve({ fehler: 'wahl' });
   }
   function hatZiel() { var w = O() && O().wahl(); return !!((B.sel && B.sel.q && !B.sel.grund) || (w && w.q) || B.mehr.length); }
@@ -3699,9 +3708,11 @@
   B.status = function (id) { return !B.betroffen(id) ? 'durch' : BEF[id] ? 'aktiv' : GRUND[id] ? (/noch nicht gebaut/.test(GRUND[id]) ? 'noch nicht gebaut' : 'deaktiviert') : 'noch nicht gebaut'; };
   B.grundText = function (id) { return BEF[id] || !B.betroffen(id) ? null : GRUND[id] || 'Im Original-Modus noch nicht gebaut.'; };   // nacht-band: DURCH hat keinen Grund
   B.befehle = function () { return Object.keys(BEF); };
+  var SVG_ANORDNEN = { 'objekt.vorn': 1, 'objekt.vor': 1, 'objekt.zurueck': 1, 'objekt.hinten': 1, 'ausrichten.drehen90': 1, 'objekt.sperren': 1, 'objekt.entsperren': 1 };   // nacht-par-i
   B.fuehre = function (id, arg) {
     var g = B.aktivMit(id, arg);
     if (g !== true) { toast(typeof g === 'string' ? g : 'Das geht gerade nicht.'); return false; }
+    if (SVG_ANORDNEN[id]) { svgModus = true; setTimeout(function () { svgModus = false; }, 0); }   // nacht-par-i
     try { var r = BEF[id].tun(arg); if (r && r.then) r.then(null, function (e) { console.error('LW hoBand ' + id, e); toast('«' + id + '» ging nicht.', 'fehler'); }); return r; }
     catch (e) { console.error('LW hoBand ' + id, e); toast('«' + id + '» ging nicht.', 'fehler'); return false; }
   };

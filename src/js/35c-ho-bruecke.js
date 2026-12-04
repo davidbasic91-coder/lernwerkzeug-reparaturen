@@ -143,6 +143,7 @@
     var hk = {};   // nacht-par-b: Haken für Erweiterungen (Maus, Autokorrektur, Textfluss); leer = altes Verhalten
     var OHNE = { script: 1, style: 1, template: 1 };
     function name(n) { return String(n.localName || '').toLowerCase(); }
+    function istSvg(n) { return !!n && n.nodeType === 1 && n.namespaceURI === 'http://www.w3.org/2000/svg'; }   // nacht-svg: Text in <svg> (<text>, <tspan>) hat im Browser kein contenteditable
     function texte(n, aus) {
       if (OHNE[name(n)]) return aus;
       for (var k = n.firstChild; k; k = k.nextSibling) { if (k.nodeType === 3) aus.push(k); else if (k.nodeType === 1 && !OHNE[name(k)]) texte(k, aus); }
@@ -590,7 +591,8 @@
       clearTimeout(b.zeit); clearTimeout(b.ruhe);
       if (b.mo) b.mo.disconnect();
       if (b.weg) b.weg.disconnect();
-      if (b.vorherCe === null) b.n.removeAttribute('contenteditable'); else b.n.setAttribute('contenteditable', b.vorherCe);
+      if (b.svg) caretWeg();   // nacht-svg: kein contenteditable gesetzt, nur die eigene Schreibmarke entfernen
+      else if (b.vorherCe === null) b.n.removeAttribute('contenteditable'); else b.n.setAttribute('contenteditable', b.vorherCe);
       if (b.huelle && b.huelle.parentNode) {   // nacht-artb: Hülle weg, der Text steht wieder wie vorher
         var hp = b.huelle.parentNode; while (b.huelle.firstChild) { if (b.huelle.firstChild.nodeType === 1 && name(b.huelle.firstChild) === 'br') b.huelle.removeChild(b.huelle.firstChild); else hp.insertBefore(b.huelle.firstChild, b.huelle); }
         hp.removeChild(b.huelle); if (gewaehlt === b.huelle) gewaehlt = hp;
@@ -633,9 +635,11 @@
       }
       if (bearb) beende('neu');
       gewaehlt = n; zeigeMarke(n);
-      bearb = { n: n, q: m.q, basis: ist, zeit: 0, ruhe: 0, vorherCe: n.getAttribute('contenteditable'), karte: karte ? { knoten: texte(n, []), qu: karte.qu } : null, huelle: karte && karte.huelle || null, kopien: false };
-      n.setAttribute('contenteditable', 'plaintext-only');
-      if (n.contentEditable !== 'plaintext-only') n.setAttribute('contenteditable', 'true');   // Browser ohne plaintext-only: Einfügen (paste) und Aufbau-Wächter bleiben die Sperre
+      bearb = { n: n, q: m.q, basis: ist, zeit: 0, ruhe: 0, vorherCe: n.getAttribute('contenteditable'), karte: karte ? { knoten: texte(n, []), qu: karte.qu } : null, svg: istSvg(n), huelle: karte && karte.huelle || null, kopien: false };   // nacht-svg: svg; nacht-artb: huelle, kopien
+      if (!bearb.svg) {   // nacht-svg: SVG-Text bleibt ohne contenteditable (der Browser kennt es dort nicht); die Tasten setzt svgTaste in Textänderungen um
+        n.setAttribute('contenteditable', 'plaintext-only');
+        if (n.contentEditable !== 'plaintext-only') n.setAttribute('contenteditable', 'true');   // Browser ohne plaintext-only: Einfügen (paste) und Aufbau-Wächter bleiben die Sperre
+      }
       bearb.mo = new MutationObserver(function (ms) {
         for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) {
           var a = ms[i].addedNodes[j];
@@ -653,7 +657,8 @@
         if (!r || !n.contains(r.startContainer)) { r = D.createRange(); r.selectNodeContents(n); r.collapse(false); }
         sel.removeAllRanges(); sel.addRange(r);
         /* Doppelklick ohne Wortauswahl des Browsers (z. B. user-select: none in der Datei): das Wort an der Stelle selbst markieren */
-        if (w && !wort && sel.modify) { sel.modify('move', 'backward', 'word'); sel.modify('extend', 'forward', 'word'); if (!sel.rangeCount || !n.contains(sel.getRangeAt(0).endContainer)) { sel.removeAllRanges(); sel.addRange(r); } }
+        if (w && !wort && sel.modify) { sel.modify('move', 'backward', 'word'); sel.modify('extend', 'forward', 'word'); if (!sel.rangeCount || !n.contains(sel.getRangeAt(0).endContainer) || !n.contains(sel.getRangeAt(0).startContainer)) { sel.removeAllRanges(); sel.addRange(r); } }   // nacht-svg: auch der Anfang muss im Element liegen (winzige Texte wie eine Ziffer: die Wortauswahl griff auf den Text davor)
+        if (bearb.svg) { W.focus(); zeigeCaret(); }   // nacht-svg
       } catch (e) { /* Cursor bleibt, wo der Browser ihn setzt */ }
       punkt = null;
       sende({ art: 'bearbeitet', q: m.q });
@@ -819,6 +824,7 @@
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !bearb.karte) { e.preventDefault(); e.stopPropagation(); absatzTeilen(); return; }   // nacht-par-f: Enter teilt den Absatz wie in Word
       if (e.key === 'Escape' || (e.key === 'Enter' && !e.shiftKey)) { e.preventDefault(); e.stopPropagation(); beende(e.key === 'Escape' ? 'esc' : 'enter'); }
       else if (e.key === 'Enter') e.preventDefault();   // Zeilenumbruch gibt es im Text des Originals nicht
+      else if (bearb.svg) svgTaste(e);   // nacht-svg: Tasten in SVG-Text
     }, true);
     /* nacht-par-f (P1): Enter beim Bearbeiten. Markierter Text wird zuerst gelöscht; dann Stelle (Textknoten i im bearbeiteten Element, Offset o)
        bestimmen, letzten Unterschied senden, Bearbeiten beenden und «absatz» melden. Das Werkzeug teilt den Absatz in der Quelle und beginnt
@@ -890,7 +896,7 @@
     /* Unsichtbare Zeichen (n1-a): Hat das bearbeitete Element Text, der nicht zu sehen ist (z. B. Klammern, die das Skript der Datei in ein
        verstecktes Element legt), löscht der Browser ihn beim Löschen nebenan mit (gemessen). Dann löschen wir selbst und nur sichtbare Zeichen. */
     function unsichtbar(t) {
-      if (!t.data.length) return false;
+      if (!t.data.length || (bearb && bearb.svg)) return false;   // nacht-svg: Rechtecke von Bereichen in SVG-Text sind nicht verlässlich
       var p = t.parentNode;
       if (!p || p.nodeType !== 1) return true;
       try {
@@ -909,12 +915,12 @@
       if (!bearb || !(LOESCHEN[typ] || SELBST[typ])) return false;
       var l = texte(bearb.n, []), k;
       for (k = 0; k < l.length && !unsichtbar(l[k]); k++) { /* suchen */ }
-      if (k === l.length) return false;   // alles sichtbar: wie bisher
+      if (k === l.length && !bearb.svg) return false;   // alles sichtbar: wie bisher (nacht-svg: SVG-Text immer selbst, der Browser kann dort nichts ändern)
       var sel = W.getSelection();
       if (!sel || !sel.rangeCount) return false;
       var r = sel.getRangeAt(0).cloneRange();
       if (!bearb.n.contains(r.startContainer) || !bearb.n.contains(r.endContainer)) return false;
-      if (r.collapsed) {
+      if (r.collapsed && (LOESCHEN[typ] || !bearb.svg)) {   // nacht-svg: Einfügen an der Schreibmarke in SVG-Text macht diese Funktion selbst (weiter unten)
         if (!LOESCHEN[typ]) return false;   // Einfügen an einer Stelle: der Browser schreibt in den Knoten an der Stelle
         if (!sel.modify) return false;
         sel.modify('extend', LOESCHEN[typ][0], LOESCHEN[typ][1]);
@@ -931,11 +937,12 @@
         if (e > s && !unsichtbar(t)) { teile.push({ t: t, s: s, n: e - s }); if (!ziel) ziel = { t: t, o: s }; }
       }
       if (!ziel && r.startContainer.nodeType === 3 && !unsichtbar(r.startContainer)) ziel = { t: r.startContainer, o: r.startOffset };
+      if (!ziel && text && bearb.svg && l.length) ziel = { t: l[0], o: 0 };   // nacht-svg: Schreibmarke im Element selbst: an den Anfang des ersten Textes
       if (text && !ziel) return false;
       for (k = teile.length - 1; k >= 0; k--) teile[k].t.deleteData(teile[k].s, teile[k].n);
       if (text) ziel.t.insertData(ziel.o, text);
       if (ziel) { var c = D.createRange(); c.setStart(ziel.t, ziel.o + (text ? text.length : 0)); c.collapse(true); sel.removeAllRanges(); sel.addRange(c); }
-      plane(); zeigeMarke(bearb.n);
+      plane(); zeigeMarke(bearb.n); zeigeCaret();
       return true;
     }
     var imBefehl = false;
@@ -947,6 +954,75 @@
         else if (typ === 'deleteContentForward') D.execCommand('forwardDelete', false, null);
         else D.execCommand('insertText', false, text);
       } finally { imBefehl = false; }
+    }
+
+    /* ---------- nacht-svg: Text in <svg> (<text>, <tspan>) ----------
+       Der Browser kennt contenteditable dort nicht (gemessen: Doppelklick markiert das Wort, Tippen ändert nichts). Die Auswahl (Wortauswahl,
+       Klick, Ziehen, Umschalt+Pfeile, Selection.modify) geht im SVG-Text aber (gemessen). Darum setzt svgTaste die Tasten selbst in Textänderungen
+       um (dieselbe Funktion wie bei unsichtbarem Text: sichtbarSchneiden), und eine eigene Schreibmarke zeigt die Stelle. Geändert werden nur die
+       Textknoten im bearbeiteten Element; die Quelle bekommt dieselben Botschaften wie sonst (text/texte). */
+    var caret = null, caretZeit = 0;
+    function caretWeg() {
+      if (caretZeit) { clearInterval(caretZeit); caretZeit = 0; }
+      if (caret && caret.parentNode) caret.parentNode.removeChild(caret);
+      caret = null;
+    }
+    function caretStelle(t, o) {   // Rechteck der Schreibmarke an (Textknoten, Offset): rechts vom Zeichen davor, sonst links vom Zeichen danach
+      try {
+        var r = D.createRange(), rc, b;
+        if (o > 0) { r.setStart(t, o - 1); r.setEnd(t, o); rc = r.getClientRects(); if (rc.length) { b = rc[rc.length - 1]; return { x: b.right, y: b.top, h: b.height }; } }
+        if (o < t.data.length) { r.setStart(t, o); r.setEnd(t, o + 1); rc = r.getClientRects(); if (rc.length) { b = rc[0]; return { x: b.left, y: b.top, h: b.height }; } }
+        b = t.parentNode.getBoundingClientRect(); return { x: b.left, y: b.top, h: b.height };
+      } catch (e) { return null; }
+    }
+    function zeigeCaret() {
+      if (!bearb || !bearb.svg) { caretWeg(); return; }
+      var sl = W.getSelection(), st = null;
+      if (sl && sl.rangeCount && sl.isCollapsed) {
+        var r = sl.getRangeAt(0);
+        if (r.startContainer.nodeType === 3 && bearb.n.contains(r.startContainer)) st = caretStelle(r.startContainer, r.startOffset);
+      }
+      if (!st || !st.h) { if (caret) caret.style.display = 'none'; return; }
+      if (!caret) {
+        caret = D.createElement('div');
+        caret.setAttribute('aria-hidden', 'true');
+        caret.style.cssText = 'position:absolute;pointer-events:none;z-index:2147483647;box-sizing:border-box;margin:0;padding:0;width:2px;border-radius:1px';
+      }
+      if (caret.parentNode !== D.documentElement) D.documentElement.appendChild(caret);
+      var f = ''; try { f = W.getComputedStyle(bearb.n).fill; } catch (e) { f = ''; }
+      caret.style.background = f && f !== 'none' ? f : '#000';
+      caret.style.left = (st.x + W.pageXOffset - 1) + 'px'; caret.style.top = (st.y + W.pageYOffset) + 'px'; caret.style.height = st.h + 'px';
+      caret.style.display = 'block'; caret.style.visibility = 'visible';
+      if (caretZeit) clearInterval(caretZeit);
+      caretZeit = setInterval(function () { if (caret) caret.style.visibility = caret.style.visibility === 'hidden' ? 'visible' : 'hidden'; }, 530);
+    }
+    function svgBewege(art, ri, gran) {   // Schreibmarke/Auswahl bewegen, aber nicht aus dem bearbeiteten Element heraus
+      var sl = W.getSelection(); if (!sl || !sl.rangeCount || !sl.modify) return;
+      var vor = sl.getRangeAt(0).cloneRange();
+      sl.modify(art, ri, gran);
+      if (!sl.focusNode || !bearb.n.contains(sl.focusNode)) { sl.removeAllRanges(); sl.addRange(vor); }
+      zeigeCaret();
+    }
+    function svgTaste(e) {   // true: Taste erledigt (Browser soll nichts tun)
+      if (!bearb || !bearb.svg || e.isComposing) return false;
+      var k = String(e.key || ''), mod = e.metaKey || e.ctrlKey, kl = k.toLowerCase(), sl = W.getSelection();
+      var gran = e.metaKey ? 'lineboundary' : (e.ctrlKey || e.altKey) ? 'word' : 'character', art = e.shiftKey ? 'extend' : 'move';
+      if (mod && !e.altKey && kl === 'a') {
+        var ra = D.createRange(); ra.selectNodeContents(bearb.n); sl.removeAllRanges(); sl.addRange(ra); zeigeCaret();
+      } else if (mod && !e.altKey && kl === 'x') {   // Ausschneiden: erst kopieren, dann die Auswahl löschen
+        try { D.execCommand('copy'); } catch (ex) { /* egal */ }
+        if (sl && !sl.isCollapsed) eingabe('deleteContent', '');
+      } else if (mod && !e.altKey && (kl === 'c' || kl === 'v')) return false;   // Kopieren geht im Browser; Einfügen kommt als paste
+      else if (k === 'Backspace' || k === 'Delete') {
+        var vor = k === 'Backspace';
+        eingabe(gran === 'word' ? (vor ? 'deleteWordBackward' : 'deleteWordForward') : gran === 'lineboundary' ? (vor ? 'deleteSoftLineBackward' : 'deleteSoftLineForward') : (vor ? 'deleteContentBackward' : 'deleteContentForward'), '');
+      } else if (k === 'ArrowLeft' || k === 'ArrowRight') svgBewege(art, k === 'ArrowLeft' ? 'backward' : 'forward', gran);
+      else if (k === 'Home' || k === 'End') svgBewege(art, k === 'Home' ? 'backward' : 'forward', 'lineboundary');
+      else if (k === 'ArrowUp' || k === 'ArrowDown') { /* eine Zeile: nichts */ }
+      else if (k.length === 1 && zeichenTaste(e)) eingabe('insertText', k);
+      else return false;
+      e.preventDefault(); e.stopPropagation();
+      return true;
     }
     D.addEventListener('beforeinput', function (e) {
       if (!bearb || imBefehl || !e.cancelable || e.isComposing) return;
@@ -962,7 +1038,7 @@
       if (rollZeit) return;
       rollZeit = setTimeout(function () { rollZeit = 0; sende({ art: 'rolle', y: Math.round(W.pageYOffset) }); }, 300);
     }, true);
-    W.addEventListener('resize', function () { zeigeMarke(bearb ? bearb.n : gewaehlt); });
+    W.addEventListener('resize', function () { zeigeMarke(bearb ? bearb.n : gewaehlt); zeigeCaret(); });
     /* nacht-band (B1): Textauswahl melden. q = gestempeltes Element um die Auswahl, i/o = Textknoten (Regel wie texte) und DOM-Offset von
        erstem und letztem nicht leeren Stück; texte = Werte der Knoten i0…i1, anzahl = Zahl aller Textknoten in q (Gegenprobe K1 im Werkzeug);
        ausrichtung = berechnetes text-align am Start. Kopie (Kennung mehrfach): grund kopie. Gesendet bei selectionchange (entprellt, nur bei
@@ -1020,10 +1096,28 @@
         aus = String(cs.textAlign || ''); schrift = String(cs.fontFamily || '').split(',')[0].replace(/["']/g, '').trim(); groesse = Math.round(parseFloat(cs.fontSize) * 0.75 * 2) / 2 || 0;
         for (var pf = p0; pf && pf !== n.parentNode && pf.nodeType === 1; pf = pf.parentNode) fm[name(pf)] = 1;   // Formate am Anfang der Auswahl (für «gedrückt»)
       } catch (x) { aus = ''; }
+      var svg = istSvg(tk[i0].parentNode);   // nacht-svg: in <svg> gibt es kein <b>/<i>; Formate kommen aus dem berechneten Stil (und die Grösse in Einheiten des SVG, 2 Stellen)
+      if (svg) {
+        try {
+          groesse = Math.round(parseFloat(W.getComputedStyle(tk[i0].parentNode).fontSize) * 0.75 * 100) / 100 || 0;
+          var cb = W.getComputedStyle(tk[i0].parentNode);
+          if (parseInt(cb.fontWeight, 10) >= 600 || cb.fontWeight === 'bold') fm.b = 1;
+          if (cb.fontStyle === 'italic' || cb.fontStyle === 'oblique') fm.i = 1;
+          for (var pd = tk[i0].parentNode; pd && istSvg(pd) && name(pd) !== 'svg'; pd = pd.parentNode) {
+            var cd = W.getComputedStyle(pd);
+            if (String(cd.textDecorationLine).indexOf('underline') >= 0 || String(pd.getAttribute('text-decoration') || '').indexOf('underline') >= 0) fm.u = 1;
+            if (String(cd.textDecorationLine).indexOf('line-through') >= 0 || String(pd.getAttribute('text-decoration') || '').indexOf('line-through') >= 0) fm.s = 1;
+            var bs = String(cd.baselineShift || pd.getAttribute('baseline-shift') || '');
+            if (bs === 'sub') fm.sub = 1; else if (bs === 'super') fm.sup = 1;
+          }
+        } catch (xs) { /* ohne berechnete Formate */ }
+      }
       var formate = ['b', 'strong', 'i', 'em', 'u', 's', 'del', 'strike', 'sub', 'sup', 'mark', 'a'].filter(function (x) { return fm[x]; }).join(',');
       var hh = i1 - i0 < 200 ? herkunftVon(tk, i0, i1) : {};   // nacht-artb
-      return { art: 'auswahl', q: q, i0: i0, o0: o0, i1: i1, o1: o1, anzahl: tk.length, texte: tk.slice(i0, i1 + 1).map(function (x) { return x.data; }), ausrichtung: aus,
-        schrift: schrift.slice(0, 60), groesse: groesse, formate: formate, herk: hh.herk, hoff: hh.hoff, erz: hh.erz, umfeld: hh.umfeld };
+      var res = { art: 'auswahl', q: q, i0: i0, o0: o0, i1: i1, o1: o1, anzahl: tk.length, texte: tk.slice(i0, i1 + 1).map(function (x) { return x.data; }), ausrichtung: aus,
+        schrift: schrift.slice(0, 60), groesse: groesse, formate: formate, herk: hh.herk, hoff: hh.hoff, erz: hh.erz, umfeld: hh.umfeld };   // nacht-artb: Herkunft/Skript-Text der Auswahl
+      if (svg) res.svg = true;   // nacht-svg: 35p-s-svgtext schreibt dann <tspan style> statt <b>/<span>
+      return res;
     }
     function meldeAuswahl(antwort) {
       var m = auswahlInfo(), z = JSON.stringify(m);
@@ -1033,6 +1127,7 @@
       sende(m);
     }
     D.addEventListener('selectionchange', function () {
+      if (bearb && bearb.svg) zeigeCaret();   // nacht-svg
       if (auswahlZeit) clearTimeout(auswahlZeit);
       auswahlZeit = setTimeout(function () { auswahlZeit = 0; meldeAuswahl(false); }, 120);
     });
