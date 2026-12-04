@@ -1,0 +1,118 @@
+bau (sh pruefen.sh)                          FEHLER siehe /tmp/claude-0/s/038072112491/scratchpad/q01log/bau (sh pruefen.sh).log: geänderte Dateien: 277
+test-ablage-fenster                          OK    16 Prüfungen
+test-ablage-rueckfall                        OK    76 Prüfungen
+test-ablage-teile                            OK    35 Prüfungen
+test-abschnitte                              OK    84 Prüfungen
+test-anker                                   OK    49 Prüfungen
+test-blattdesign-daten-2                     OK    301 Prüfungen
+test-blattdesign-daten                       OK    524 Prüfungen
+test-blattdesign-modell                      OK    44 Prüfungen
+test-blattdesign-word                        OK    31 Prüfungen
+test-block                                   OK    9 Prüfungen
+test-bogen                                   OK    49 Prüfungen
+test-d5-drehknopf                            OK    test-d5-drehknopf: 40 OK, 0 Fehler
+test-d6-rahmenlinie                          OK    21 Prüfungen
+test-d8-gliederung                           OK    55 Prüfungen
+test-d9-chat                                 OK    52 Prüfungen
+test-dokumenttabs                            OK    40 Prüfungen
+test-dossier-fv                              OK    338 Prüfungen
+test-dossier-ic                              OK    12 OK, 0 Fehler
+test-dossier-kf                              OK    24 Prüfungen
+test-dossier-sb                              OK    3510 Kombinationen, 295404 OK, 0 Fehler
+test-dossier-ts                              OK    478 Prüfungen
+test-dossier-vz                              OK    83 Prüfungen
+test-ebenen                                  OK    48 Prüfungen
+test-einfuegen-teilen                        OK    29 Prüfungen
+test-export-formate                          OK    78 Prüfungen
+test-export-spiegeln                         OK    14 Prüfungen
+test-export-verlust                          OK    37 Prüfungen
+test-fluss-start                             OK    19 Prüfungen
+test-fluss                                   OK    84 Prüfungen
+test-fuellung-export                         OK    36 Prüfungen
+test-fuellung-kern                           OK    40 Prüfungen
+test-fuellung-modell                         OK    48 Prüfungen
+test-hilfslinien                             OK    41 ok
+test-ho-ablage-gross                         OK    38 Prüfungen
+test-ho-ansicht                              OK    150 bestanden
+test-ho-ausgabe                              OK    98 bestanden
+test-ho-band-f                               OK    58 bestanden
+test-ho-band                                 OK    671 bestanden
+test-ho-bruecke                              OK    199 bestanden
+test-ho-css                                  OK    1218 Prüfungen
+test-ho-datei                                OK    150 ok
+test-ho-einfuegen                            OK    137 bestanden
+test-ho-felder                               OK    146 bestanden
+test-ho-herkunft-echt                        OK    16 bestanden
+test-ho-herkunft                             OK    330 bestanden
+test-ho-import                               OK    16 bestanden
+test-ho-p-b                                  OK    83 bestanden
+test-ho-p-c                                  OK    33 ok
+test-ho-p-d                                  OK    70 bestanden
+test-ho-p-e                                  OK    52 bestanden
+test-ho-panel                                OK    60 bestanden
+test-ho-pdf                                  OK    187 bestanden
+test-ho-quelle                               OK    112 bestanden
+test-ho-suchen                               OK    46 bestanden
+test-ho-umbruch-echt                         OK    1180 Prüfungen
+test-ho-umbruch                              OK    166 bestanden
+test-ho-verbund                              OK    9504 bestanden
+test-import-fluss                            OK    16 Prüfungen
+test-import-pptx-gruppen                     OK    import-pptx-gruppen: alles ok (51)
+test-kaskade                                 OK    108 Prüfungen
+test-kern                                    OK    38 Prüfungen
+test-kontext-claude                          OK    46 Prüfungen
+test-kopffuss-direkt                         OK    35 Prüfungen
+test-layoutwechsel                           OK    11 Prüfungen
+test-lineal-einfuegen                        OK    30 Prüfungen
+test-logo                                    OK    7 Prüfungen
+test-lpfrei                                  OK    99 Prüfungen
+test-lpziehen                                OK    13 Prüfungen
+test-mass-schild                             OK    37 Prüfungen
+test-master                                  OK    33 Prüfungen
+test-modellfelder                            OK    42 Prüfungen
+test-nachlauf                                OK    22 Prüfungen
+test-nummerierung                            OK    68 Prüfungen
+test-objekte                                 OK    137 Prüfungen
+test-objektformate                           OK    110 Prüfungen
+test-paket-kaskade                           OK    50 Prüfungen
+test-papierformat                            OK    30 Prüfungen
+test-pdf-doppelseiten                        OK    9 Prüfungen
+test-pdf-frei                                OK    45 Prüfungen
+test-pdf-verlust                             OK    7 Prüfungen
+test-pptx-autofit                            OK    32 bestanden
+test-pptx-gruppen                            OK    62 bestanden
+test-pptx-titelfolie-stil                    OK    41 bestanden
+test-seite-von-block                         OK    24 Prüfungen
+test-seitengestalt                           OK    22 Prüfungen
+test-story                                   OK    103 Prüfungen
+test-tabs                                    OK    38 Prüfungen
+test-umfluss-menu                            OK    5 Prüfungen
+test-umfluss                                 OK    38 Prüfungen
+test-vault-lesen                             OK    102 Prüfungen
+test-vaults                                  OK    67 bestanden
+test-verlauf-speicher                        OK    25 Prüfungen
+test-verlauf                                 OK    4 Prüfungen
+test-word-anker                              OK    33 Prüfungen
+test-word-gespiegelt                         OK    6 Prüfungen
+test-word-gruppen                            OK    41 bestanden
+test-word-import                             OK    65 Prüfungen
+test-word-ketten                             OK    18 bestanden
+test-word-kfabstand                          OK    13 Prüfungen
+test-word-masse                              OK    14 Prüfungen
+test-word-nummerierung                       OK    33 Prüfungen
+test-word-rueckweg                           OK    26 Prüfungen
+test-word-runde14                            OK    43 Prüfungen
+test-word-tabs                               OK    25 Prüfungen
+test-word-vererbung                          OK    24 Prüfungen
+test-zauberstab-bild-abbildung               OK    90 bestanden
+test-zauberstab-objekte-werkzeug             OK    20 Pruefungen
+test-zauberstab-objekte                      OK    36 bestanden
+test-zauberstab-pixel                        OK    77 bestanden
+test-zeilenlaenge                            OK    11 Prüfungen
+browser-ho (Dialog HTML-Datei)               OK    24 Prüfungen
+invarianten selbsttest                       OK    SELBSTTEST: bestanden
+gold SHA256SUMS                              OK    dokumente/gold-praesentation.lernwerk.json: OK
+rundgang-liste = REIHENFOLGE.json            OK    315 Dateien, Liste aktuell
+----
+ROT: 1 von 115 Reihen fehlgeschlagen
+exit 1

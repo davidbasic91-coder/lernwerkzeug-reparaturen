@@ -1,0 +1,1193 @@
+{
+ "maus:groesse": {
+  "id": "maus:groesse",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "q": 28,
+   "gewaehlt": 28,
+   "griff": {
+    "x": 1053.984375,
+    "y": 116.65625
+   },
+   "vorher": {
+    "b": 1020,
+    "h": 19
+   },
+   "stilVorher": null
+  },
+  "schritte": 1,
+  "letzter": "Grösse",
+  "unterschied": {
+   "alt": "270mm;height:5mm",
+   "neu": "1063px;height:50px",
+   "start": 7282
+  },
+  "download1": {
+   "datei": "0e8628c8-9c4e-46e6-b830-7c8d8cf7fad4",
+   "sha": "e0b96bf1bfda66f3541580f5352c38c8e0653a0a6fc93e968d036a1e72911e1e",
+   "anders": true
+  },
+  "download2": {
+   "datei": "3c3b1381-55ed-4693-a8a7-219cff8e3ce3",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 28,
+   "style": "left:9mm;top:26mm;width:1063px;height:50px;--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;",
+   "b": 1063,
+   "h": 50
+  }
+ },
+ "maus:drehen": {
+  "id": "maus:drehen",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "q": 48,
+   "gewaehlt": 48,
+   "griff": {
+    "x": 295.15625,
+    "y": 134.34375
+   }
+  },
+  "schritte": 1,
+  "letzter": "Drehen",
+  "unterschied": {
+   "alt": "",
+   "neu": "rotate:30deg",
+   "start": 9400
+  },
+  "download1": {
+   "datei": "dc0404c1-3bef-4598-b37b-19017ae38d70",
+   "sha": "d4d583ad64e4facf5b05f694c44513a3b48752b273e093f46ea80230f0bc80a3",
+   "anders": true
+  },
+  "download2": {
+   "datei": "d6b27f43-82c5-49c2-97e8-30b7ad8330fd",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 48,
+   "style": "font-size:7.2pt;line-height:1.2;margin-top:.6mm;color:#444;rotate:30deg",
+   "rotate": "30deg"
+  }
+ },
+ "maus:gummiband": {
+  "id": "maus:gummiband",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "band": {
+    "x0": 31.015625,
+    "y0": 95.265625,
+    "x1": 1057.484375,
+    "y1": 241.09375,
+    "qs": [
+     28,
+     29,
+     39
+    ],
+    "tags": [
+     "DIV.el rowlab",
+     "DIV.el ",
+     "DIV.el "
+    ]
+   },
+   "gewaehlt": [
+    28,
+    29,
+    39,
+    49,
+    59,
+    69,
+    79
+   ],
+   "meldung": [
+    7
+   ],
+   "gruppiert": true,
+   "grund": "null"
+  },
+  "schritte": 1,
+  "letzter": "Gruppieren",
+  "unterschied": {
+   "alt": "class=\"el rowlab\" style=\"left:9mm;top:26mm;width:270mm;height:5mm;--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\">Medien erkennen, einordnen und schützen · hier beschreiben Sie, was ist</div><div class=\"el \" style=\"left:9mm;top:31mm;width:40mm;height:32mm;--ln:#2E6F9E;--bg:#E6F0F8;--dk:#1C4A6B;border:0.45mm solid #2E6F9E;border-radius:1.8mm;overflow:hidden;background:#fff;\"><div style=\"background:#2E6F9E;color:#fff;font-size:6.9pt;font-weight:700;padding:.8mm 1.6mm;display:flex;justify-content:space-be",
+   "neu": "data-lw-gruppe=\"1\"><div class=\"el rowlab\" style=\"left:9mm;top:26mm;width:270mm;height:5mm;--ln:#767676;--bg:#F0F0F0;--dk:#4A4A4A;\">Medien erkennen, einordnen und schützen · hier beschreiben Sie, was ist</div><div class=\"el \" style=\"left:9mm;top:31mm;width:40mm;height:32mm;--ln:#2E6F9E;--bg:#E6F0F8;--dk:#1C4A6B;border:0.45mm solid #2E6F9E;border-radius:1.8mm;overflow:hidden;background:#fff;\"><div style=\"background:#2E6F9E;color:#fff;font-size:6.9pt;font-weight:700;padding:.8mm 1.6mm;display:flex;justify-content:space-between;\"><span>SCHRITT 1</span><span>Blatt 2</span></div><div style=\"padding:1.6mm 1.8mm;display:flex;gap:1.6mm;align-items:flex-start;\"><svg viewBox=\"0 0 24 24\" style=\"width:4.",
+   "start": 7233
+  },
+  "download1": {
+   "datei": "203ac5d6-7887-4517-9d68-bffa721f8ef6",
+   "sha": "7b065a4e09541b9e1d5d6785210c9501b7bcad5c0eaae49e154d1ae01eea9904",
+   "anders": true
+  },
+  "download2": {
+   "datei": "a1cef942-dcdb-4de4-b759-e3080e2e0ce5",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "gruppe": "<div data-lw-q-qqp93zh4=\"28\" data-lw-gruppe=\"1\"><div data-lw-q-qqp93zh4=\"29\" class=\"el rowlab\" style=\"left:9mm;top:26mm;",
+   "kinder": 7
+  }
+ },
+ "maus:fuehrungslinien": {
+  "id": "maus:fuehrungslinien",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "q": 48,
+   "einrastenVorher": false,
+   "einrastenNachher": true,
+   "gezogen": 20,
+   "erwartetPx": 22,
+   "linienWaehrendZiehen": 2
+  },
+  "schritte": 1,
+  "letzter": "Frei verschieben",
+  "unterschied": {
+   "alt": "",
+   "neu": "left:22px;top:0px;position:relative",
+   "start": 9400
+  },
+  "download1": {
+   "datei": "1def1cc2-3519-48c9-bf48-93309704cb9d",
+   "sha": "40ddb4db1d3b383c814c4aafda5dc76768f9cd4cffdafa20058498a22977ff4d",
+   "anders": true
+  },
+  "download2": {
+   "datei": "79c76370-4177-4a53-a334-1d992748ccb3",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 48,
+   "style": "font-size:7.2pt;line-height:1.2;margin-top:.6mm;color:#444;left:22px;top:0px;position:relative",
+   "erwartetLeftPx": 22
+  }
+ },
+ "objekt.einrasten": {
+  "id": "objekt.einrasten",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "q": 48,
+   "einrastenVorher": true,
+   "einrastenNachher": false,
+   "gezogen": 20,
+   "erwartetPx": 20,
+   "linienWaehrendZiehen": 0
+  },
+  "schritte": 1,
+  "letzter": "Frei verschieben",
+  "unterschied": {
+   "alt": "",
+   "neu": "left:20px;top:0px;position:relative",
+   "start": 9400
+  },
+  "download1": {
+   "datei": "f3c99690-5169-41c1-934f-fee784388025",
+   "sha": "a4bccc1b946d67e3c02ba53c4593d8b284307913937443236349ad75b0393d5b",
+   "anders": true
+  },
+  "download2": {
+   "datei": "906da338-a27a-4a3b-922a-a4efd64061a8",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 48,
+   "style": "font-size:7.2pt;line-height:1.2;margin-top:.6mm;color:#444;left:20px;top:0px;position:relative",
+   "erwartetLeftPx": 20
+  }
+ },
+ "bild.zuschneiden": {
+  "id": "bild.zuschneiden",
+  "datei": "ls208.html",
+  "shaOriginal": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "A"
+  },
+  "tun": {
+   "q": 417,
+   "vorher": {
+    "w": 703,
+    "h": 508,
+    "objectViewBox": "none",
+    "style": null
+   },
+   "zuschnittAn": 417,
+   "ebeneTeile": 13
+  },
+  "schritte": 1,
+  "letzter": "Bild zuschneiden",
+  "unterschied": {
+   "alt": "",
+   "neu": " style=\"object-view-box:inset(10% 10% 10% 10%)\"",
+   "start": 711914
+  },
+  "download1": {
+   "datei": "2843c230-88f0-4f6d-8ece-d593f4825ad9",
+   "sha": "b00989197ba9f50cd386e7ffea3882110bb937c29ddf2aa9e6ff21f8e0126cc1",
+   "anders": true
+  },
+  "download2": {
+   "datei": "b1506709-20be-4adb-8a4c-640c18e9dafe",
+   "sha": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "A"
+  },
+  "wirkung": {
+   "q": 417,
+   "style": "object-view-box:inset(10% 10% 10% 10%)",
+   "objectViewBox": "inset(10%)"
+  }
+ },
+ "sprache.autokorrektur-schalten": {
+  "id": "sprache.autokorrektur-schalten",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "schalterVorher": true,
+   "schalterNachher": false,
+   "q": 48,
+   "vorher": "Aufgaben und vier Nutzergruppen",
+   "nachTippen": "Aufgaben und vier koennen "
+  },
+  "schritte": 1,
+  "letzter": "Text ändern",
+  "unterschied": {
+   "alt": "Nutzergruppen",
+   "neu": "koennen ",
+   "start": 9420
+  },
+  "download1": {
+   "datei": "f7691a4b-267c-4a0f-b03a-40c997a14607",
+   "sha": "51228efd33c35bac9a445317db8530e53d92dde212e8f2b0bfc84ce849e80824",
+   "anders": true
+  },
+  "download2": {
+   "datei": "9bb6c027-494e-4d42-b933-66dc90caa74f",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 48,
+   "text": "Aufgaben und vier koennen "
+  }
+ },
+ "sprache.autokorrektur-schalten (aus zu an)": {
+  "id": "sprache.autokorrektur-schalten (aus zu an)",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "schalterVorher": false,
+   "schalterNachher": true,
+   "q": 48,
+   "vorher": "Aufgaben und vier Nutzergruppen",
+   "nachTippen": "Aufgaben und vier können "
+  },
+  "schritte": 1,
+  "letzter": "Text ändern",
+  "unterschied": {
+   "alt": "Nutzergruppen",
+   "neu": "können ",
+   "start": 9420
+  },
+  "download1": {
+   "datei": "04782def-19e7-49f1-8f9b-6abd78820094",
+   "sha": "89c012478ef8cf91f8e0f6dd636f475032398ee037a3021bd7d03b92d00e5abc",
+   "anders": true
+  },
+  "download2": {
+   "datei": "0d225129-26d1-4288-a111-8b41c42fdfa7",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 48,
+   "text": "Aufgaben und vier können "
+  }
+ },
+ "sprache.autokorrektur": {
+  "id": "sprache.autokorrektur",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "dialog": {
+    "x": 523,
+    "y": 106,
+    "zeilen": 52,
+    "an": false
+   },
+   "nachKlick": {
+    "gehakt": true,
+    "flag": true
+   },
+   "dialogNochOffen": false,
+   "q": 48,
+   "vorher": "Aufgaben und vier Nutzergruppen",
+   "nachTippen": "Aufgaben und vier können "
+  },
+  "schritte": 1,
+  "letzter": "Text ändern",
+  "unterschied": {
+   "alt": "Nutzergruppen",
+   "neu": "können ",
+   "start": 9420
+  },
+  "download1": {
+   "datei": "b6e85107-2b30-4fdd-8a55-8df5788407f4",
+   "sha": "89c012478ef8cf91f8e0f6dd636f475032398ee037a3021bd7d03b92d00e5abc",
+   "anders": true
+  },
+  "download2": {
+   "datei": "1709b6c7-5743-48eb-a893-4a606a204a86",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 48,
+   "text": "Aufgaben und vier können "
+  }
+ },
+ "fluss.einschalten": {
+  "id": "fluss.einschalten",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "vorher": {
+    "seiten": [
+     [
+      null,
+      22
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      12
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      10
+     ]
+    ]
+   },
+   "ergebnis": true,
+   "nachher": {
+    "seiten": [
+     [
+      "haupt:1",
+      22
+     ],
+     [
+      "haupt:2",
+      8
+     ],
+     [
+      "haupt:3",
+      12
+     ],
+     [
+      "haupt:4",
+      8
+     ],
+     [
+      "haupt:5",
+      8
+     ],
+     [
+      "haupt:6",
+      10
+     ]
+    ]
+   }
+  },
+  "schritte": 1,
+  "letzter": "Textfluss einschalten",
+  "unterschied": {
+   "alt": "><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagr",
+   "neu": " data-lw-kette=\"haupt:1\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagramme. Der grosse Marker (#ah) ist auf die\n       Seitenpfeile ausgelegt und wird in einer Diagramm-viewBox so gross, dass er den\n       Text ueberdeckt. In kette_grafik.py wird",
+   "start": 4981
+  },
+  "download1": {
+   "datei": "0380974f-64f7-4216-9301-db9b02e98cdd",
+   "sha": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+   "anders": true
+  },
+  "download2": {
+   "datei": "2656feee-0b42-4732-b44e-e3cbb236de43",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "seiten": [
+    [
+     "haupt:1",
+     22
+    ],
+    [
+     "haupt:2",
+     8
+    ],
+    [
+     "haupt:3",
+     12
+    ],
+    [
+     "haupt:4",
+     8
+    ],
+    [
+     "haupt:5",
+     8
+    ],
+    [
+     "haupt:6",
+     10
+    ]
+   ],
+   "mitKette": 6,
+   "marken": [
+    "haupt:1",
+    "haupt:2",
+    "haupt:3",
+    "haupt:4",
+    "haupt:5",
+    "haupt:6"
+   ]
+  }
+ },
+ "fluss.verbinden": {
+  "id": "fluss.verbinden",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "vorher": {
+    "seiten": [
+     [
+      null,
+      22
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      12
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      10
+     ]
+    ]
+   },
+   "dialogText": "Seiten zu einem Text trom verbindenSeiten: 6. Die Blöcke die er Seiten haben eine fe te Lage (ab olut, left/top). Dort flie t kein Text; die Verbindung wird ge chrieben, die Aufteilung bleibt wie  ie i t. Die Verbindung  teht danach in der Datei (data-lw-kette).AbbrechenVerbinden",
+   "nachher": {
+    "seiten": [
+     [
+      "haupt:1",
+      22
+     ],
+     [
+      "haupt:2",
+      8
+     ],
+     [
+      "haupt:3",
+      12
+     ],
+     [
+      "haupt:4",
+      8
+     ],
+     [
+      "haupt:5",
+      8
+     ],
+     [
+      "haupt:6",
+      10
+     ]
+    ]
+   }
+  },
+  "schritte": 1,
+  "letzter": "Textfluss einschalten",
+  "unterschied": {
+   "alt": "><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagr",
+   "neu": " data-lw-kette=\"haupt:1\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagramme. Der grosse Marker (#ah) ist auf die\n       Seitenpfeile ausgelegt und wird in einer Diagramm-viewBox so gross, dass er den\n       Text ueberdeckt. In kette_grafik.py wird",
+   "start": 4981
+  },
+  "download1": {
+   "datei": "3f746c76-8335-476a-a4e8-5084ae48ce34",
+   "sha": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+   "anders": true
+  },
+  "download2": {
+   "datei": "045bd942-a511-48b3-bec5-66c814911e5c",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "seiten": [
+    [
+     "haupt:1",
+     22
+    ],
+    [
+     "haupt:2",
+     8
+    ],
+    [
+     "haupt:3",
+     12
+    ],
+    [
+     "haupt:4",
+     8
+    ],
+    [
+     "haupt:5",
+     8
+    ],
+    [
+     "haupt:6",
+     10
+    ]
+   ],
+   "mitKette": 6,
+   "marken": [
+    "haupt:1",
+    "haupt:2",
+    "haupt:3",
+    "haupt:4",
+    "haupt:5",
+    "haupt:6"
+   ]
+  }
+ },
+ "fluss.umschalten (aus zu an)": {
+  "id": "fluss.umschalten (aus zu an)",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "vorher": {
+    "seiten": [
+     [
+      null,
+      22
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      12
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      10
+     ]
+    ]
+   },
+   "ergebnis": true,
+   "nachher": {
+    "seiten": [
+     [
+      "haupt:1",
+      22
+     ],
+     [
+      "haupt:2",
+      8
+     ],
+     [
+      "haupt:3",
+      12
+     ],
+     [
+      "haupt:4",
+      8
+     ],
+     [
+      "haupt:5",
+      8
+     ],
+     [
+      "haupt:6",
+      10
+     ]
+    ]
+   }
+  },
+  "schritte": 1,
+  "letzter": "Textfluss einschalten",
+  "unterschied": {
+   "alt": "><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagr",
+   "neu": " data-lw-kette=\"haupt:1\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagramme. Der grosse Marker (#ah) ist auf die\n       Seitenpfeile ausgelegt und wird in einer Diagramm-viewBox so gross, dass er den\n       Text ueberdeckt. In kette_grafik.py wird",
+   "start": 4981
+  },
+  "download1": {
+   "datei": "0c67e628-3a11-4200-9d24-d156ea4f7306",
+   "sha": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+   "anders": true
+  },
+  "download2": {
+   "datei": "c32870c6-2aa2-4ce0-bd84-15e5121273c0",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "seiten": [
+    [
+     "haupt:1",
+     22
+    ],
+    [
+     "haupt:2",
+     8
+    ],
+    [
+     "haupt:3",
+     12
+    ],
+    [
+     "haupt:4",
+     8
+    ],
+    [
+     "haupt:5",
+     8
+    ],
+    [
+     "haupt:6",
+     10
+    ]
+   ],
+   "mitKette": 6,
+   "marken": [
+    "haupt:1",
+    "haupt:2",
+    "haupt:3",
+    "haupt:4",
+    "haupt:5",
+    "haupt:6"
+   ]
+  }
+ },
+ "fluss.ausschalten": {
+  "id": "fluss.ausschalten",
+  "datei": "lzk210-lernende-fluss.html",
+  "shaOriginal": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "vorher": {
+    "seiten": [
+     [
+      "haupt:1",
+      22
+     ],
+     [
+      "haupt:2",
+      8
+     ],
+     [
+      "haupt:3",
+      12
+     ],
+     [
+      "haupt:4",
+      8
+     ],
+     [
+      "haupt:5",
+      8
+     ],
+     [
+      "haupt:6",
+      10
+     ]
+    ]
+   },
+   "ergebnis": true,
+   "nachher": {
+    "seiten": [
+     [
+      null,
+      22
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      12
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      10
+     ]
+    ]
+   }
+  },
+  "schritte": 1,
+  "letzter": "Textfluss ausschalten",
+  "unterschied": {
+   "alt": " data-lw-kette=\"haupt:1\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine S",
+   "neu": "><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagramme. Der grosse Marker (#ah) ist auf die\n       Seitenpfeile ausgelegt und wird in einer Diagramm-viewBox so gross, dass er den\n       Text ueberdeckt. In kette_grafik.py wird darum immer #ahs verwen",
+   "start": 4981
+  },
+  "download1": {
+   "datei": "277b3208-d420-4a4f-af88-dd7c62fe7daf",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "anders": true
+  },
+  "download2": {
+   "datei": "f248234d-aa4d-4324-b6f5-92da16f80286",
+   "sha": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "seiten": [
+    [
+     null,
+     22
+    ],
+    [
+     null,
+     8
+    ],
+    [
+     null,
+     12
+    ],
+    [
+     null,
+     8
+    ],
+    [
+     null,
+     8
+    ],
+    [
+     null,
+     10
+    ]
+   ],
+   "mitKette": 0,
+   "marken": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "fluss.umschalten (an zu aus)": {
+  "id": "fluss.umschalten (an zu aus)",
+  "datei": "lzk210-lernende-fluss.html",
+  "shaOriginal": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "vorher": {
+    "seiten": [
+     [
+      "haupt:1",
+      22
+     ],
+     [
+      "haupt:2",
+      8
+     ],
+     [
+      "haupt:3",
+      12
+     ],
+     [
+      "haupt:4",
+      8
+     ],
+     [
+      "haupt:5",
+      8
+     ],
+     [
+      "haupt:6",
+      10
+     ]
+    ]
+   },
+   "ergebnis": true,
+   "nachher": {
+    "seiten": [
+     [
+      null,
+      22
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      12
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      8
+     ],
+     [
+      null,
+      10
+     ]
+    ]
+   }
+  },
+  "schritte": 1,
+  "letzter": "Textfluss ausschalten",
+  "unterschied": {
+   "alt": " data-lw-kette=\"haupt:1\"><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine S",
+   "neu": "><svg class=\"wires\" viewBox=\"0 0 297 210\" preserveAspectRatio=\"none\">\n<defs>\n  <marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1c1c1c\"/></marker>\n  <marker id=\"ahg\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"4.2\" markerHeight=\"4.2\"\n          orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#8a8a8a\"/></marker>\n  <!-- ahs: kleine Spitze fuer die Minidiagramme. Der grosse Marker (#ah) ist auf die\n       Seitenpfeile ausgelegt und wird in einer Diagramm-viewBox so gross, dass er den\n       Text ueberdeckt. In kette_grafik.py wird darum immer #ahs verwen",
+   "start": 4981
+  },
+  "download1": {
+   "datei": "fec18bc5-ef3c-462c-9e0d-e1c40cf31461",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "anders": true
+  },
+  "download2": {
+   "datei": "dd0aa8ed-5033-4d27-9973-0a169a05679f",
+   "sha": "ed31010c68a70e4f03749a0313064bd80c9a3d5822891383be37bfa726e795ce",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "seiten": [
+    [
+     null,
+     22
+    ],
+    [
+     null,
+     8
+    ],
+    [
+     null,
+     12
+    ],
+    [
+     null,
+     8
+    ],
+    [
+     null,
+     8
+    ],
+    [
+     null,
+     10
+    ]
+   ],
+   "mitKette": 0,
+   "marken": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "kette.verknuepfen": {
+  "id": "kette.verknuepfen",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "vorher": [],
+   "wartetAufZiel": 94,
+   "nachher": [
+    [
+     94,
+     "k1:1",
+     3
+    ],
+    [
+     107,
+     "k1:2",
+     1
+    ]
+   ]
+  },
+  "schritte": 1,
+  "letzter": "Verknüpfung erstellen",
+  "unterschied": {
+   "alt": "><div style=\"background:#C0761E;color:#fff;font-size:6.9pt;font-weight:700;padding:.8mm 1.6mm;display:flex;justify-content:space-between;\"><span>ABZWEIG A1</span><span>Blatt 5</span></div><div style=\"padding:1.6mm 1.8mm;display:flex;gap:1.6mm;align-items:flex-start;\"><svg viewBox=\"0 0 24 24\" style=\"width:4.6mm;height:4.6mm;flex:0 0 auto;\" fill=\"none\" stroke=\"#C0761E\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9.6 3.4h9.8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2.4l-3.4 3v",
+   "neu": " data-lw-kette=\"k1:1\"><div style=\"background:#C0761E;color:#fff;font-size:6.9pt;font-weight:700;padding:.8mm 1.6mm;display:flex;justify-content:space-between;\"><span>ABZWEIG A1</span><span>Blatt 5</span></div><div style=\"padding:1.6mm 1.8mm;display:flex;gap:1.6mm;align-items:flex-start;\"><svg viewBox=\"0 0 24 24\" style=\"width:4.6mm;height:4.6mm;flex:0 0 auto;\" fill=\"none\" stroke=\"#C0761E\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9.6 3.4h9.8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2.4l-3.4 3v-3H9.6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2M7.6 9.4H4.6a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h1.6v3l3.4-3h3\"/></svg><div><div style=\"font-size:8.6pt;font-weight:700;line-height:1.12;color:#8A53",
+   "start": 13984
+  },
+  "download1": {
+   "datei": "31bfbc14-1196-4228-baf9-aeab263b4a2e",
+   "sha": "7bc5875ef2111ce9fcaaf0ac25abb3b22df88460a16bf028a9c4227b6a897815",
+   "anders": true
+  },
+  "download2": {
+   "datei": "623bcc1e-172d-42fc-bcfd-b8edcb699dcd",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": [
+   [
+    94,
+    "k1:1",
+    3
+   ],
+   [
+    107,
+    "k1:2",
+    1
+   ]
+  ]
+ },
+ "kette.trennen": {
+  "id": "kette.trennen",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "nachVerknuepfen": [
+    [
+     94,
+     "k1:1",
+     3
+    ],
+    [
+     107,
+     "k1:2",
+     1
+    ]
+   ],
+   "ergebnis": true,
+   "nachher": []
+  },
+  "schritte": 2,
+  "letzter": "Verknüpfung aufheben",
+  "unterschied": {
+   "alt": "/div><div class=\"el \" style=\"left:55mm;top:91mm;width:40mm;height:32mm;--ln:#6B4E9E;--bg:#EDE7F7;--dk:#48336C;border:0.45mm solid #6B4E9E;border-radius:1.8mm;overflow:hidden;background:#fff;\"><div style=\"background:#6B4E9E;color:#fff;font-size:6.9pt;font-weight:700;padding:.8mm 1.6mm;display:flex;justify-content:space-between;\"><span>KLAMMER · TEIL 1</span><span>Blatt 6</span></div><div style=\"padding:1.6mm 1.8mm;display:flex;gap:1.6mm;align-items:flex-start;\"><svg viewBox=\"0 0 24 24\" style=\"wid",
+   "neu": "div style=\"background:#6B4E9E;color:#fff;font-size:6.9pt;font-weight:700;padding:.8mm 1.6mm;display:flex;justify-content:space-between;\"><span>KLAMMER · TEIL 1</span><span>Blatt 6</span></div><div style=\"padding:1.6mm 1.8mm;display:flex;gap:1.6mm;align-items:flex-start;\"><svg viewBox=\"0 0 24 24\" style=\"width:4.6mm;height:4.6mm;flex:0 0 auto;\" fill=\"none\" stroke=\"#6B4E9E\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.8 3.6a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4M16 16l4.6 4.6M7.4 10.8h6.8\"/></svg><div><div style=\"font-size:8.6pt;font-weight:700;line-height:1.12;color:#48336C;\">Was ist neu, was geblieben?</div><div style=\"font-size:7.2pt;line-height:1.2;margi",
+   "start": 14807
+  },
+  "download1": {
+   "datei": "a7d56bec-9d2f-4463-9e2e-8dfabfda1886",
+   "sha": "9fd4de7f811920477d6b28a81ae62fb0e83c4f00178a29081480667ede7fe04e",
+   "anders": true
+  },
+  "download2": {
+   "datei": "1977ea29-b84e-4cfe-a33c-a522a0573780",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": []
+ },
+ "kette.zeigen": {
+  "id": "kette.zeigen",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "ergebnis": {
+   "ueberlagerungVorZeigen": 0,
+   "ueberlagerungAn": {
+    "rect": 2,
+    "linien": 1,
+    "texte": [
+     "k1 1/2",
+     "k1 2/2"
+    ]
+   },
+   "ueberlagerungNachZweitemZeigen": 0,
+   "schritte": 1,
+   "download1": {
+    "sha": "7bc5875ef2111ce9fcaaf0ac25abb3b22df88460a16bf028a9c4227b6a897815",
+    "anders": true
+   },
+   "downloadMitAnzeige": {
+    "sha": "7bc5875ef2111ce9fcaaf0ac25abb3b22df88460a16bf028a9c4227b6a897815",
+    "gleichWieDownload1": true
+   },
+   "download2": {
+    "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+    "gleichOriginal": true
+   }
+  }
+ }
+}

@@ -142,6 +142,7 @@
   /* ---------- Text ändern (K1, M1, M5) ---------- */
   Q.ersetzeText = function (a, q, i, vorher, nachher) {
     var t = textliste(knoten(a, q), [])[i];
+    if (!t && i === 0 && String(vorher) === '' && knoten(a, q) && !textliste(knoten(a, q), []).length) return ersterText(a, q, String(nachher));   // nacht-par-f: erster Text im leeren Absatz (Enter)
     if (!t) return { fehler: 'skript' };                                   // diesen Textknoten gibt es in der Quelle nicht
     if (t.parentNode && ROH[t.parentNode.tagName]) return { fehler: 'rohtext' };
     if (String(vorher) !== t.value) return { fehler: 'skript' };           // Text kam vom Skript, nicht aus der Datei (K1)
@@ -176,6 +177,17 @@
     }
     return { fehler: 'aufbau' };
   };
+  /* nacht-par-f: leeres Element (z. B. neuer Absatz <p><br></p> nach Enter) bekommt seinen ersten Text vorne; Aufbau bleibt (gleich viele Elemente) */
+  function ersterText(a, q, nachher) {
+    var n = knoten(a, q), L = ort(n);
+    if (!L || !L.startTag || ROH[n.tagName] || VOID[n.tagName]) return { fehler: 'ort' };
+    if (nachher === '') return a.src;
+    var stueck = escText(nachher, a.zeilenende);
+    if (textImKontext(n, stueck) !== nachher) return { fehler: 'aufbau' };
+    var neu = setze(a.src, L.startTag.endOffset, L.startTag.endOffset, stueck), b;
+    try { b = Q.analysiere(neu); } catch (e) { return { fehler: 'aufbau' }; }
+    return b.el.length === a.el.length ? neu : { fehler: 'aufbau' };
+  }
   function textImKontext(eltern, html) {   // dekodierter Text, wenn html im Elternelement nur Text ergibt, sonst null
     var f; try { f = p5().parseFragment(eltern, html); } catch (x) { return null; }
     var v = '', nurText = true;

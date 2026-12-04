@@ -1,0 +1,179 @@
+{
+ "datei": "ls208-loesungen",
+ "modus": "neu",
+ "chrome": "Chrome/158.0.8127.88",
+ "schritte": {
+  "kopie": {
+   "sha": "f0a65d694c10333c9aea6f06ba7a88af20ef9a6437ce921c0bc17422d5260feb",
+   "gleichOriginal": true,
+   "platte": true
+  },
+  "oeffnen": {
+   "verbunden": true,
+   "rahmenBereit": true,
+   "doc": {
+    "id": "d_mx8s1h3y2vj2b",
+    "zs": "utf-8",
+    "bom": false,
+    "bauart": "A-L",
+    "dateiname": "ls208-loesungen.html"
+   },
+   "pickerAufrufe": 1,
+   "dialogKnoepfe": [
+    "Abbrechen",
+    "In Bausteine umwandeln",
+    "Bearbeitbar übernehmen",
+    "Frei gestalten",
+    "Original bearbeiten"
+   ],
+   "meldungen": [
+    "HTML-Datei wird gelesen …",
+    "HTML-Original geöffnet: ls208-loesungen.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+   ],
+   "dateiShaGleichOriginal": true,
+   "plattenShaGleichOriginal": true,
+   "quelleGleichOriginal": true,
+   "quelleLaenge": 142040
+  },
+  "aendern": {
+   "gelungen": true,
+   "versuche": 1,
+   "altWort": "Anspruch",
+   "meldungenAbgelehnt": []
+  },
+  "speichern1": {
+   "meldung": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ],
+   "dauerMs": 1352,
+   "zeitueberschreitung": false,
+   "datei": {
+    "handleSha": "3f2d06a73a4e1c24d0cff0359bc162b43407df9fbc4d0121cb5a8f2c48d578af",
+    "handleBytes": 142239,
+    "plattenSha": "3f2d06a73a4e1c24d0cff0359bc162b43407df9fbc4d0121cb5a8f2c48d578af",
+    "plattenDatei": "<profil>/Default/File System/000/t/00/00000004",
+    "plattenTreffer": 1,
+    "gleich": true
+   },
+   "shaGleichOriginal": false,
+   "diff": {
+    "laengeAlt": 142240,
+    "laengeNeu": 142239,
+    "praefix": 133311,
+    "suffix": 8921,
+    "entfernt": "Anspruch",
+    "eingefuegt": "ZQprobe",
+    "exaktOriginalMitErsetztemWort": true,
+    "stelle": 133311,
+    "ersetzungenMoeglich": 1,
+    "nurEinKleinerBereich": true
+   },
+   "quelleGleichPlatte": true
+  },
+  "download1": {
+   "name": "ls208-loesungen.html",
+   "bytes": 142239,
+   "sha": "3f2d06a73a4e1c24d0cff0359bc162b43407df9fbc4d0121cb5a8f2c48d578af",
+   "gleichDatei": true,
+   "gleichHandle": true
+  },
+  "neuOeffnen": {
+   "verbunden": true,
+   "rahmenBereit": true,
+   "doc": {
+    "id": "d_mx8s1p5bptglr",
+    "zs": "utf-8",
+    "bom": false,
+    "bauart": "A-L",
+    "dateiname": "ls208-loesungen.html"
+   },
+   "dateiSha": "3f2d06a73a4e1c24d0cff0359bc162b43407df9fbc4d0121cb5a8f2c48d578af",
+   "plattenSha": "3f2d06a73a4e1c24d0cff0359bc162b43407df9fbc4d0121cb5a8f2c48d578af",
+   "gleichGespeichert": true,
+   "ZQprobeImRahmen": {
+    "vorkommen": 1
+   },
+   "ZQprobeSichtbar": {
+    "sichtbar": 1,
+    "unsichtbar": 0,
+    "beispiel": " Betroffen ist Pierres ZQprobe: Er entscheidet selbst über sein Taschengeld."
+   },
+   "quelleGleichPlatte": true,
+   "quelleEnthaeltWort": true,
+   "meldungen": [
+    "HTML-Datei wird gelesen …",
+    "HTML-Original geöffnet: ls208-loesungen.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+   ],
+   "dialogKnoepfe": [
+    "Abbrechen",
+    "In Bausteine umwandeln",
+    "Bearbeitbar übernehmen",
+    "Frei gestalten",
+    "Original bearbeiten"
+   ]
+  },
+  "undoNachNeuOeffnen": {
+   "knopfZustand": {
+    "da": true,
+    "aria": null,
+    "dis": true
+   },
+   "quelleVeraendert": false,
+   "quelleEnthaeltWortDanach": true,
+   "ungespeichertDanach": false,
+   "letzteMeldungen": "[\"«ls208-loesungen.html» wurde gespeichert.\",\"HTML-Datei wird gelesen …\",\"HTML-Original geöffnet: ls208-loesungen.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt).\"]",
+   "moeglich": false
+  }
+ },
+ "meldungen": [
+  {
+   "schritt": "Speichern 1",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ]
+  }
+ ],
+ "fehler": [],
+ "konsole": [],
+ "versuche": [
+  {
+   "nr": 1,
+   "wort": "Anspruch",
+   "tag": "TD",
+   "seite": [
+    693,
+    601
+   ],
+   "ergebnis": "Bearbeiten gestartet",
+   "meldung": null,
+   "auswahl": "Anspruch",
+   "imRahmen": "Autonomie. Betroffen ist Pierres ZQprobe: Er entscheidet selbst über sein Taschengeld.",
+   "quelleEnthaeltWort": true,
+   "ungespeichert": true,
+   "altWortAuswahl": "Anspruch"
+  }
+ ],
+ "bytes": 142240,
+ "shaOrig": "f0a65d694c10333c9aea6f06ba7a88af20ef9a6437ce921c0bc17422d5260feb",
+ "umgebung": "{\"sicher\":true,\"oben\":true,\"moeglich\":true,\"ua\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",\"url\":\"http://localhost:9311/neu/index.html\"}",
+ "konsolenfehler": 0,
+ "sitzungen": [
+  "iframe about:srcdoc"
+ ],
+ "nachpruefung": {
+  "wortInQuelle": "Anspruch",
+  "wortAngezeigt": "Anspruch",
+  "ersetztDurch": "ZQprobe",
+  "nurDiesesWortGeaendert": true,
+  "laengeDiff": -1,
+  "nachAenderungNeuGleichVorher": true,
+  "nachRueckgaengigGleichOriginal": true,
+  "geaendertesWortBytePosition": 133311
+ }
+}

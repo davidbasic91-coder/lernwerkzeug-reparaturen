@@ -109,7 +109,8 @@
           });
           return;
         }
-        if (tag === 'input' && typ === 'radio') art = 'radio';
+        if (tag === 'select') art = 'auswahl';   // nacht-par-e: <select> wird ein Auswahlfeld (Choice) mit denselben Optionen
+        else if (tag === 'input' && typ === 'radio') art = 'radio';
         else if (tag === 'input' && typ === 'checkbox') art = 'kaestchen';
         else art = 'text';
         feld = lage(f, k);
@@ -117,6 +118,12 @@
         feld.typ = art;
         var n = f.getAttribute('data-feld');
         if (n) feld.name = n;
+        if (art === 'auswahl') {   // nacht-par-e
+          feld.optionen = Array.prototype.map.call(f.options || [], function (o) { return String(o.text == null ? o.value : o.text).replace(/\s+/g, ' ').trim(); });
+          feld.liste = !!(f.multiple || (+f.getAttribute('size') > 1));
+          var gw = f.selectedIndex >= 0 && f.options[f.selectedIndex] && f.options[f.selectedIndex].hasAttribute('selected') ? feld.optionen[f.selectedIndex] : '';
+          if (gw) feld.wert = gw;
+        }
         if (art === 'radio') { feld.gruppe = f.getAttribute('name') || ''; feld.option = f.getAttribute('value') || ''; }
         var tu = beschriftung(f);
         if (tu) feld.tu = tu;
@@ -135,6 +142,79 @@
     }
     if (document.readyState === 'complete') los(); else window.addEventListener('load', los);
   }
+  /* ---------- nacht-par-j: Markierskript für Dossiers ohne feste Seiten (Bauart D/E/F, zum Beispiel Lernbegleiter) ----------
+     Dort gibt es keine <section class="page">, die Seitenumbrüche entstehen erst im Chrome-Druck. Darum wird die Lage der Felder im PDF selbst gemessen:
+     Lauf M (--dump-dom): Liste aller Eingabestellen in Dokumentreihenfolge (Art, Beschriftung, Auswahlwerte) als JSON in <pre id=Marke>.
+     Lauf F (--print-to-pdf): dasselbe Skript färbt jede Eingabestelle mit einer eigenen Volltonfarbe rgb(1, (n+1)>>8, (n+1)&255) ein (Hintergrund, eckig,
+     Aussehen none; die Grösse und der Umbruch bleiben gleich). Im PDF steht jede Fläche als Füllung mit genau dieser Farbe; markerLage() liest sie aus dem
+     Inhaltsstrom (mit Matrizen und Formularobjekten) und liefert Seite, x, y, Breite und Höhe. Ein dritter Lauf druckt das Dossier ohne Farben. */
+  function markieren(marke, farbig) {
+    var KEIN_FELD = /^(hidden|button|submit|reset|image|file|range|color|password)$/;
+    function text(e) { return String((e && (e.textContent || '')) || '').replace(/\s+/g, ' ').replace(/^ | $/g, ''); }
+    function beschriftung(f) {
+      var t = f.getAttribute('aria-label') || f.getAttribute('title');
+      if (!t && f.id) { var l = document.querySelector('label[for="' + String(f.id).replace(/["\\]/g, '\\$&') + '"]'); if (l) t = text(l); }
+      if (!t && f.closest) { var l2 = f.closest('label'); if (l2) t = text(l2); }
+      if (!t) t = f.getAttribute('placeholder');
+      return t ? String(t).replace(/\s+/g, ' ').replace(/^ | $/g, '').slice(0, 250) : '';
+    }
+    function istFeld(f) {
+      var tag0 = String(f.tagName || '').toLowerCase(), typ0 = String(f.type || '').toLowerCase();
+      if (f.getAttribute('data-feld') !== null || tag0 === 'textarea' || tag0 === 'select') return true;
+      if (tag0 === 'input') return !KEIN_FELD.test(typ0);
+      var ce = f.getAttribute('contenteditable');
+      if (ce === null || /^false$/i.test(ce)) return false;
+      var up = f.parentElement && f.parentElement.closest('[contenteditable]');
+      return !(up && !/^false$/i.test(up.getAttribute('contenteditable')));
+    }
+    function messe() {
+      var els = document.querySelectorAll('[data-feld], textarea, input, select, [contenteditable]');
+      var liste = [], n = 0;
+      Array.prototype.forEach.call(els, function (f) {
+        if (!istFeld(f)) return;
+        var tag = String(f.tagName || '').toLowerCase(), typ = String(f.type || '').toLowerCase(), m = { n: ++n }, art;
+        if (tag === 'input' && typ === 'radio') art = 'radio'; else if (tag === 'input' && typ === 'checkbox') art = 'kaestchen'; else if (tag === 'select') art = 'auswahl'; else art = 'text';
+        m.typ = art;
+        var d = f.getAttribute('data-feld'); if (d) m.name = d;
+        if (art === 'radio') { m.gruppe = f.getAttribute('name') || ''; m.option = f.getAttribute('value') || ''; }
+        if (art === 'auswahl') {
+          m.optionen = Array.prototype.map.call(f.options || [], function (o) { return String(o.text || o.value || '').replace(/\s+/g, ' ').replace(/^ | $/g, ''); }).filter(function (s) { return s; });
+          m.liste = !!(f.multiple || (+f.getAttribute('size') > 1));   // nacht-par-e: Liste statt Klappliste
+          var sel = f.selectedIndex >= 0 && f.options ? f.options[f.selectedIndex] : null;
+          if (sel && f.selectedIndex > 0) m.wert = String(sel.text || sel.value || '').replace(/\s+/g, ' ').replace(/^ | $/g, '');
+        }
+        var tu = beschriftung(f); if (tu) m.tu = tu;
+        liste.push(m);
+        if (farbig) {
+          var k = n, s = f.style;
+          s.setProperty('background', 'rgb(1,' + (k >> 8) + ',' + (k & 255) + ')', 'important');
+          s.setProperty('background-image', 'none', 'important');
+          s.setProperty('-webkit-appearance', 'none', 'important'); s.setProperty('appearance', 'none', 'important');
+          s.setProperty('border-radius', '0', 'important'); s.setProperty('opacity', '1', 'important');
+        }
+      });
+      return { marker: true, felder: liste };
+    }
+    function ausgabe(obj) {
+      var pre = document.createElement('pre');
+      pre.id = marke;
+      pre.textContent = JSON.stringify(obj).replace(/[<>&\u2028\u2029]/g, function (c) { return '\\u' + ('0000' + c.charCodeAt(0).toString(16)).slice(-4); });
+      (document.body || document.documentElement).appendChild(pre);
+    }
+    function los() {
+      var fertig = false;
+      function lauf() {
+        if (fertig) return; fertig = true;
+        try { var o = messe(); if (!farbig) ausgabe(o); } catch (e) { if (!farbig) ausgabe({ fehler: String((e && e.message) || e) }); }
+      }
+      var warte = function () { setTimeout(lauf, 300); };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(warte, warte); else warte();
+    }
+    if (document.readyState === 'complete') los(); else window.addEventListener('load', los);
+  }
+  function markierskriptMit(marke, farbig) { return '(' + markieren.toString() + ')(' + JSON.stringify(String(marke)) + ',' + (farbig ? 'true' : 'false') + ');'; }
+  P.markierskript = markierskriptMit;
+
   P.messskript = '(' + messen.toString() + ')();';
   /* Messskript mit Marke dieses Laufs (nur [A-Za-z0-9-]); ohne Marke gilt die feste Kennung BSLAGE */
   function messskriptMit(marke) { return marke ? '(' + messen.toString() + ')(' + JSON.stringify(String(marke)) + ');' : P.messskript; }
@@ -157,11 +237,45 @@
       return pos < 0 ? -1 : pos + bom;
     } catch (e) { return -1; }
   }
-  function einspritzen(text, marke) {
-    var tag = '<script>' + messskriptMit(marke) + '<\/script>', pos = bodyEnde(text);
+  function einspritzen(text, marke, skript) {   // nacht-par-j: optional ein anderes Skript (Markierskript)
+    var tag = '<script>' + (skript || messskriptMit(marke)) + '<\/script>', pos = bodyEnde(text);
     return pos < 0 ? text + '\n' + tag : text.slice(0, pos) + tag + text.slice(pos);
   }
   P.einspritzen = einspritzen;
+
+  /* nacht-par-j: Papiergrösse A4 als Vorgabe für den Druck. Ohne eigene «@page { size }» druckt Chrome headless US Letter (612 × 792 pt;
+     gemessen an zf-ls105, zf-ls204-lp, lernbegleiter-ls107, modell-folien). Die Regel steht VOR allen Regeln der Datei (gleich nach <head>,
+     sonst nach dem Doctype), darum gewinnt eine eigene @page-Grösse der Datei (spätere Regel gewinnt). Nur in der Arbeitsdatei, nie im Original. */
+  /* nacht-par-j: Reiter-Dossiers (Lernbegleiter, «<div id="ansicht-…" hidden>» in <main id="app">): im Druck werden alle Reiter sichtbar, jeder ab einer neuen Seite. */
+  var A4_VORGABE = '<style>@page{size:A4}@media print{#app>div[id^="ansicht-"][hidden]{display:block!important}#app>div[id^="ansicht-"]:not(:first-child){break-before:page}}<\/style>';
+  function a4Stelle(text) {
+    try {
+      var Q = window.LW && window.LW.hoQuelle;
+      if (!Q || !Q.analysiere) return -1;
+      var bom = text.charAt(0) === '\uFEFF' ? 1 : 0, doc = Q.analysiere(text.slice(bom)).doc, kopf = -1, typ = -1;
+      (doc.childNodes || []).forEach(function (k) {
+        if (k.nodeName === '#documentType' && k.sourceCodeLocation) typ = k.sourceCodeLocation.endOffset;
+        if (k.tagName === 'html') (k.childNodes || []).forEach(function (h) {
+          if (h.tagName === 'head' && h.sourceCodeLocation && h.sourceCodeLocation.startTag) kopf = h.sourceCodeLocation.startTag.endOffset;
+        });
+      });
+      var pos = kopf >= 0 ? kopf : typ;
+      return pos < 0 ? -1 : pos + bom;
+    } catch (e) { return -1; }
+  }
+  /* nacht-par-j: Foliensätze («<div id="stage">» mit «<section class="slide">», immer nur eine Folie sichtbar, Modelllektion): im Druck jede Folie eine Seite.
+     A4 quer; die Folie (1280 × 720 px) wird mit zoom .8773 auf 1123 px Breite gesetzt und 900 px hoch gemacht (= 790 px, passt in A4 quer 794 px). */
+  var FOLIEN_VORGABE = '<style>@page{size:A4 landscape;margin:0}@media print{html,body{height:auto!important;overflow:visible!important;margin:0!important;background:none!important}' +
+    '#stage{position:static!important;display:block!important}#stage .slide{display:flex!important;position:relative!important;left:0!important;top:0!important;transform:none!important;' +
+    'zoom:.8773;width:1280px;height:900px;break-after:page;break-inside:avoid;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    '#stage .slide:last-child{break-after:auto}#notes,#help,#black,#pres{display:none!important}}<\/style>';
+  function istFolienSatz(text) { return text.indexOf('id="stage"') >= 0 && /\.slide\s*\{/.test(text) && text.indexOf('"slides"') >= 0; }
+  function a4Vorgabe(text) {
+    var pos = a4Stelle(text), vor = A4_VORGABE + (istFolienSatz(text) ? FOLIEN_VORGABE : '');
+    if (pos < 0) return /^\uFEFF?\s*<!doctype/i.test(text) ? text : vor + text;   // ohne Parser: nur ohne Doctype vorn anfügen (Doctype muss zuerst stehen)
+    return text.slice(0, pos) + vor + text.slice(pos);
+  }
+  P.a4Vorgabe = a4Vorgabe;
 
   /* BSLAGE aus dem DOM-Auszug lesen; null, wenn nicht vorhanden oder nicht lesbar */
   var BENANNT = { quot: '"', lt: '<', gt: '>', amp: '&', apos: "'", nbsp: '\u00a0' };
@@ -186,6 +300,94 @@
     try { var o = JSON.parse(entitaeten(m[1])); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; } catch (e) { return null; }
   }
   P.leseLage = leseLage;
+
+  /* ---------- nacht-par-j: Lage der farbig markierten Eingabestellen im PDF lesen ----------
+     Liest alle Füllungen mit Farbe rgb(1, g, b) aus den Inhaltsströmen (Seite und Formularobjekte, mit q/Q/cm und /Matrix). Rückgabe:
+     { seiten: [{i, b, h}] in px (Punkt / 0,75), felder: { n: {seite, x, y, b, h, teile} } } mit n = (g << 8) | b (Nummer der Eingabestelle, ab 1),
+     Lage in px relativ zur Seite, Ursprung oben links. Kommt eine Nummer auf mehreren Seiten vor, gilt die erste (teile zählt die Stücke). */
+  function mul(m, c) {
+    return [m[0] * c[0] + m[1] * c[2], m[0] * c[1] + m[1] * c[3], m[2] * c[0] + m[3] * c[2], m[2] * c[1] + m[3] * c[3],
+      m[4] * c[0] + m[5] * c[2] + c[4], m[4] * c[1] + m[5] * c[3] + c[5]];
+  }
+  var TOKEN = /\s*(?:(<<)|(>>)|(\[)|(\])|(\((?:\\[\s\S]|[^\\)])*\))|(<[0-9A-Fa-f\s]*>)|(\/[^\s\/\[\]<>()%]*)|([+-]?(?:\d+\.?\d*|\.\d+))|([A-Za-z'"*]+)|(%[^\n\r]*))/y;
+  function strom(L, ct, st) {
+    var d = L.decodePDFRawStream ? L.decodePDFRawStream(st).decode() : st.getContents();
+    var s = '';
+    for (var i = 0; i < d.length; i += 8192) s += String.fromCharCode.apply(null, d.subarray(i, i + 8192));
+    return s;
+  }
+  function inhaltSeite(L, ct, pg) {
+    var c = pg.node.Contents(), teile = [];
+    if (!c) return '';
+    if (c instanceof L.PDFArray) { for (var i = 0; i < c.size(); i++) teile.push(strom(L, ct, ct.lookup(c.get(i)))); }
+    else teile.push(strom(L, ct, c));
+    return teile.join('\n');
+  }
+  function lesePfade(L, ct, text, res, ctm0, melde, tiefe) {
+    var stapel = [], ctm = ctm0.slice(), fuell = null, pfad = [], ops = [], re = new RegExp(TOKEN.source, 'y'), m;
+    function bbox() {
+      if (!pfad.length) return null;
+      var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      pfad.forEach(function (p) {
+        var X = ctm[0] * p[0] + ctm[2] * p[1] + ctm[4], Y = ctm[1] * p[0] + ctm[3] * p[1] + ctm[5];
+        if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
+      });
+      return [x0, y0, x1, y1];
+    }
+    function zahlen(n) { return ops.slice(-n).map(Number); }
+    var pos = 0;
+    while (pos < text.length) {
+      re.lastIndex = pos; m = re.exec(text);
+      if (!m) { pos++; continue; }   // kein Token an dieser Stelle (sticky setzt lastIndex zurück): ein Zeichen weiter
+      pos = re.lastIndex;
+      if (m[10] || m[1] || m[2] || m[3] || m[4] || m[5] || m[6]) { if (m[1] || m[3]) { /* Beginn eines Wörterbuchs oder Feldes: Operanden nur sammeln */ } ops.push(m[0]); continue; }
+      if (m[7] || m[8]) { ops.push(m[7] ? m[7].trim() : m[8]); continue; }
+      var op = m[9], a;
+      if (op === 'q') stapel.push({ ctm: ctm.slice(), fuell: fuell });
+      else if (op === 'Q') { var s = stapel.pop(); if (s) { ctm = s.ctm; fuell = s.fuell; } }
+      else if (op === 'cm') { a = zahlen(6); if (a.length === 6) ctm = mul(a, ctm); }
+      else if (op === 're') { a = zahlen(4); pfad.push([a[0], a[1]], [a[0] + a[2], a[1]], [a[0] + a[2], a[1] + a[3]], [a[0], a[1] + a[3]]); }
+      else if (op === 'm' || op === 'l') { a = zahlen(2); pfad.push(a); }
+      else if (op === 'c') { a = zahlen(6); pfad.push([a[0], a[1]], [a[2], a[3]], [a[4], a[5]]); }
+      else if (op === 'v' || op === 'y') { a = zahlen(4); pfad.push([a[0], a[1]], [a[2], a[3]]); }
+      else if (op === 'rg') { a = zahlen(3); fuell = a.length === 3 ? a : null; }
+      else if (op === 'g' || op === 'k' || op === 'sc' || op === 'scn' || op === 'cs') fuell = null;
+      else if (op === 'f' || op === 'F' || op === 'f*' || op === 'B' || op === 'B*' || op === 'b' || op === 'b*') {
+        if (fuell && Math.round(fuell[0] * 255) === 1) {
+          var n = (Math.round(fuell[1] * 255) << 8) | Math.round(fuell[2] * 255), bb = bbox();
+          if (n > 0 && bb) melde(n, bb);
+        }
+        pfad = [];
+      }
+      else if (op === 'S' || op === 's' || op === 'n') pfad = [];
+      else if (op === 'Do' && tiefe < 8) {
+        var nm = ops[ops.length - 1], xos = res && ct.lookup(res.get(L.PDFName.of('XObject'))), x = xos instanceof L.PDFDict ? ct.lookup(xos.get(L.PDFName.of(String(nm).replace(/^\//, '')))) : null;
+        if (x && x.dict && String(ct.lookup(x.dict.get(L.PDFName.of('Subtype')))) === '/Form') {
+          var mx = ct.lookup(x.dict.get(L.PDFName.of('Matrix'))), mat = mx instanceof L.PDFArray ? mx.asArray().map(function (v) { return ct.lookup(v).asNumber(); }) : [1, 0, 0, 1, 0, 0];
+          var r2 = ct.lookup(x.dict.get(L.PDFName.of('Resources')));
+          lesePfade(L, ct, strom(L, ct, x), r2 instanceof L.PDFDict ? r2 : res, mul(mat, ctm), melde, tiefe + 1);
+        }
+      }
+      ops = [];
+    }
+  }
+  async function markerLage(pdfBytes) {
+    var L = lib(), doc = await L.PDFDocument.load(pdfBytes), ct = doc.context, seiten = [], felder = {};
+    doc.getPages().forEach(function (pg, k) {
+      var mb = pg.getMediaBox();
+      seiten.push({ i: k + 1, b: Math.round(mb.width / 0.75 * 100) / 100, h: Math.round(mb.height / 0.75 * 100) / 100 });
+      var res = pg.node.Resources();
+      lesePfade(L, ct, inhaltSeite(L, ct, pg), res, [1, 0, 0, 1, 0, 0], function (n, bb) {
+        var r = { seite: k + 1, x: (bb[0] - mb.x) / 0.75, y: (mb.y + mb.height - bb[3]) / 0.75, b: (bb[2] - bb[0]) / 0.75, h: (bb[3] - bb[1]) / 0.75 };
+        if (felder[n]) { felder[n].teile++; return; }
+        r.teile = 1; felder[n] = r;
+      }, 0);
+    });
+    Object.keys(felder).forEach(function (n) { var f = felder[n]; ['x', 'y', 'b', 'h'].forEach(function (a) { f[a] = Math.round(f[a] * 100) / 100; }); });
+    return { seiten: seiten, felder: felder };
+  }
+  P.markerLage = markerLage;
+  function lib() { var L = window.PDFLib; if (!L || !L.PDFDocument) throw fehler('lib', 'pdf-lib ist nicht geladen.'); return L; }
 
   /* ---------- Shell ---------- */
   function sh(d, befehl, ms) {
@@ -253,7 +455,7 @@
 
   /* ---------- erzeuge ----------
      doc: { titel, dateitext (Quelltext), dateiPfad (Ort des Originals), bauart? }.  opt.fortschritt(text) meldet die Schritte.
-     Rückgabe: { pdf: Uint8Array, mitFelder, anzahl: {text, kaestchen}, seiten, meldungen: [Text], pruefung, dauerMs }. Fehler (code): keine-app, kein-chrome,
+     Rückgabe: { pdf: Uint8Array, mitFelder, anzahl: {text, kaestchen, auswahl (nacht-par-e)}, seiten, meldungen: [Text], pruefung, dauerMs }. Fehler (code): keine-app, kein-chrome,
      auszeit, chrome, kein-pdf, kein-quelltext. Eine Messung, die nicht passt, ist kein Fehler: das PDF kommt ohne Felder, mit Meldung. */
   var laeuft = null;
   P.erzeuge = function (doc, opt) {
@@ -278,9 +480,44 @@
       var pdfPfad = temp + '/lw-druck-' + id + '.pdf', domPfad = temp + '/lw-druck-' + id + '.txt';
       aufraeumen.push(arbeit, pdfPfad, domPfad);
 
+      /* nacht-par-j: Dossiers ohne feste Seiten (D/E/F, zum Beispiel Lernbegleiter mit Reitern): Eingabestellen über Farbmarken im PDF messen (siehe markieren()).
+         Ergebnis: Messung im Format der A-Dateien, oder null (dann PDF ohne Felder, mit Meldung). */
+      async function reiterMessung() {
+        melde('Eingabestellen suchen …');
+        var mk = neueMarke();
+        await d.fs.writeFile(arbeit, bytesMitBom(einspritzen(text, mk, markierskriptMit(mk, false))));
+        var rm = await chromeLauf(d, chrome, temp, { flags: FLAGS_MESSEN, url: url }, domPfad);
+        var dm = '';
+        try { dm = new TextDecoder('utf-8').decode(await d.fs.readFile(domPfad)); } catch (e) { dm = rm.stdout; }
+        var li = leseLage(dm, mk);
+        if (!li || li.fehler || !li.marker) { meldungen.push('Die Eingabestellen liessen sich nicht lesen. Das PDF entsteht ohne Felder.'); return null; }
+        if (!li.felder.length) { meldungen.push('Im Dossier wurden keine Felder gefunden. Das PDF entsteht ohne Felder.'); return null; }
+        melde('Felder im Druck messen …');
+        var pdfM = temp + '/lw-druck-' + id + 'm.pdf'; aufraeumen.push(pdfM);
+        await d.fs.writeFile(arbeit, bytesMitBom(a4Vorgabe(einspritzen(text, mk, markierskriptMit(mk, true)))));
+        await chromeLauf(d, chrome, temp, { flags: FLAGS_DRUCK.concat(['--print-to-pdf=' + pdfM]), url: url }, null);
+        var bm;
+        try { bm = new Uint8Array(await d.fs.readFile(pdfM)); } catch (e) { bm = null; }
+        if (!bm || bm.length < 5) { meldungen.push('Die Felder liessen sich im Druck nicht messen. Das PDF entsteht ohne Felder.'); return null; }
+        if (!(window.PDFLib && window.PDFLib.PDFDocument)) await LW.ladeSkript('lib/pdf-lib.min.js');
+        var lage = await markerLage(bm), felder = [], fehlt = 0;
+        li.felder.forEach(function (m) {
+          var l = lage.felder[m.n];
+          if (!l) { fehlt++; return; }
+          var f = { seite: l.seite, x: l.x, y: l.y, b: l.b, h: l.h, typ: m.typ };
+          ['name', 'gruppe', 'option', 'tu', 'optionen', 'wert', 'liste'].forEach(function (k) { if (m[k] !== undefined) f[k] = m[k]; });
+          if (!f.name && f.typ !== 'radio') f.name = 'f' + (m.n < 100 ? (m.n < 10 ? '00' : '0') : '') + m.n;
+          felder.push(f);
+        });
+        if (fehlt) meldungen.push(fehlt + ' von ' + li.felder.length + ' Eingabestellen sind im Druck nicht sichtbar und bekommen kein Feld.');
+        if (!felder.length) { meldungen.push('Im Dossier wurden keine sichtbaren Felder gefunden. Das PDF entsteht ohne Felder.'); return null; }
+        return { seiten: lage.seiten, felder: felder };
+      }
+
       var messung = null, ohneSeiten = !!opt.ohneFelder || /^[DEF]$/i.test(String((doc && doc.bauart) || ''));   // nacht-band: opt.ohneFelder (Band «PDF ohne Felder»)
       if (ohneSeiten) {
-        meldungen.push(opt.ohneFelder ? 'PDF ohne Felder, so gewählt.' : 'Dieses Dossier hat keine festen Seiten. Das PDF entsteht ohne Felder.');   // nacht-band
+        if (opt.ohneFelder) meldungen.push('PDF ohne Felder, so gewählt.');   // nacht-band
+        else { messung = await reiterMessung(); if (messung) ohneSeiten = false; }   // nacht-par-j (vorher: «keine festen Seiten», Entscheid D8)
       } else {
         melde('Messen …');
         var marke = neueMarke();
@@ -291,25 +528,25 @@
         messung = leseLage(dom, marke);
         if (!messung) { meldungen.push('Die Seiten liessen sich nicht messen. Das PDF entsteht ohne Felder.'); }
         else if (messung.fehler) { meldungen.push('Die Messung ist fehlgeschlagen (' + messung.fehler + '). Das PDF entsteht ohne Felder.'); messung = null; }
-        else if (!messung.seiten || !messung.seiten.length) { meldungen.push('Dieses Dossier hat keine festen Seiten. Das PDF entsteht ohne Felder.'); messung = null; ohneSeiten = true; }
+        else if (!messung.seiten || !messung.seiten.length) { messung = await reiterMessung(); ohneSeiten = !messung; }   // nacht-par-j: ohne Seitenelemente über Farbmarken
       }
 
       melde('Drucken …');
-      await d.fs.writeFile(arbeit, bytesMitBom(text));
+      await d.fs.writeFile(arbeit, bytesMitBom(a4Vorgabe(text)));   // nacht-par-j: A4 als Vorgabe (siehe a4Vorgabe)
       var r2 = await chromeLauf(d, chrome, temp, { flags: FLAGS_DRUCK.concat(['--print-to-pdf=' + pdfPfad]), url: url }, null);
       var pdf;
       try { pdf = new Uint8Array(await d.fs.readFile(pdfPfad)); } catch (e) { pdf = null; }
       if (!pdf || pdf.length < 5 || String.fromCharCode(pdf[0], pdf[1], pdf[2], pdf[3], pdf[4]) !== '%PDF-')
         throw fehler('kein-pdf', 'Google Chrome hat kein PDF geschrieben (Exit ' + r2.code + ')' + (r2.stderr ? ': ' + r2.stderr.trim().slice(-300) : '.'));
 
-      var erg = { pdf: pdf, mitFelder: false, anzahl: { text: 0, kaestchen: 0 }, seiten: messung ? messung.seiten.length : 0, meldungen: meldungen, pruefung: null, ohneSeiten: ohneSeiten };
+      var erg = { pdf: pdf, mitFelder: false, anzahl: { text: 0, kaestchen: 0, auswahl: 0 }, seiten: messung ? messung.seiten.length : 0, meldungen: meldungen, pruefung: null, ohneSeiten: ohneSeiten };
       if (messung && messung.felder && messung.felder.length) {
         melde('Felder einsetzen …');
         try {
           if (!(window.PDFLib && window.PDFLib.PDFDocument)) await LW.ladeSkript('lib/pdf-lib.min.js');   // 35h braucht pdf-lib; bisher kam es nur nach einem normalen PDF-Export (40-export-pdf.js)
           var mitFeldern = await LW.hoFelder.setze(pdf, messung);
           erg.pdf = mitFeldern; erg.mitFelder = true;
-          messung.felder.forEach(function (f) { if (f.typ === 'text') erg.anzahl.text++; else erg.anzahl.kaestchen++; });
+          messung.felder.forEach(function (f) { if (f.typ === 'text') erg.anzahl.text++; else if (f.typ === 'auswahl') erg.anzahl.auswahl = (erg.anzahl.auswahl || 0) + 1; else erg.anzahl.kaestchen++; });
           erg.pruefung = await LW.hoFelder.pruefe(mitFeldern, messung);
           if (!erg.pruefung.ok) erg.pruefung.befunde.forEach(function (b) {
             if (b.bestanden) return;

@@ -1,0 +1,179 @@
+{
+ "datei": "wissen-ls206",
+ "modus": "neu",
+ "chrome": "Chrome/158.0.8127.88",
+ "schritte": {
+  "kopie": {
+   "sha": "42009028049e090408b04b39a538927204b7e459499ae016021847f51de58f99",
+   "gleichOriginal": true,
+   "platte": true
+  },
+  "oeffnen": {
+   "verbunden": true,
+   "rahmenBereit": true,
+   "doc": {
+    "id": "d_mx8rza432gwp1",
+    "zs": "utf-8",
+    "bom": false,
+    "bauart": "A",
+    "dateiname": "wissen-ls206.html"
+   },
+   "pickerAufrufe": 1,
+   "dialogKnoepfe": [
+    "Abbrechen",
+    "In Bausteine umwandeln",
+    "Bearbeitbar übernehmen",
+    "Frei gestalten",
+    "Original bearbeiten"
+   ],
+   "meldungen": [
+    "HTML-Datei wird gelesen …",
+    "HTML-Original geöffnet: wissen-ls206.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+   ],
+   "dateiShaGleichOriginal": true,
+   "plattenShaGleichOriginal": true,
+   "quelleGleichOriginal": true,
+   "quelleLaenge": 167638
+  },
+  "aendern": {
+   "gelungen": true,
+   "versuche": 1,
+   "altWort": "Lektionen",
+   "meldungenAbgelehnt": []
+  },
+  "speichern1": {
+   "meldung": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ],
+   "dauerMs": 1367,
+   "zeitueberschreitung": false,
+   "datei": {
+    "handleSha": "779258abd16c442e5268aa1d2e90a4e1133f54c082167fc8da6fad776fde1b9f",
+    "handleBytes": 168175,
+    "plattenSha": "779258abd16c442e5268aa1d2e90a4e1133f54c082167fc8da6fad776fde1b9f",
+    "plattenDatei": "<profil>/Default/File System/000/t/00/00000004",
+    "plattenTreffer": 1,
+    "gleich": true
+   },
+   "shaGleichOriginal": false,
+   "diff": {
+    "laengeAlt": 168177,
+    "laengeNeu": 168175,
+    "praefix": 93143,
+    "suffix": 75025,
+    "entfernt": "Lektionen",
+    "eingefuegt": "ZQprobe",
+    "exaktOriginalMitErsetztemWort": true,
+    "stelle": 93143,
+    "ersetzungenMoeglich": 1,
+    "nurEinKleinerBereich": true
+   },
+   "quelleGleichPlatte": true
+  },
+  "download1": {
+   "name": "wissen-ls206.html",
+   "bytes": 168175,
+   "sha": "779258abd16c442e5268aa1d2e90a4e1133f54c082167fc8da6fad776fde1b9f",
+   "gleichDatei": true,
+   "gleichHandle": true
+  },
+  "neuOeffnen": {
+   "verbunden": true,
+   "rahmenBereit": true,
+   "doc": {
+    "id": "d_mx8rzi9apx05v",
+    "zs": "utf-8",
+    "bom": false,
+    "bauart": "A",
+    "dateiname": "wissen-ls206.html"
+   },
+   "dateiSha": "779258abd16c442e5268aa1d2e90a4e1133f54c082167fc8da6fad776fde1b9f",
+   "plattenSha": "779258abd16c442e5268aa1d2e90a4e1133f54c082167fc8da6fad776fde1b9f",
+   "gleichGespeichert": true,
+   "ZQprobeImRahmen": {
+    "vorkommen": 1
+   },
+   "ZQprobeSichtbar": {
+    "sichtbar": 1,
+    "unsichtbar": 0,
+    "beispiel": "BKU1 · 2. Lehrjahr · Handlungskompetenzbereich C · Handlungskompetenz c3: «Soziale Kontakte und Bezi"
+   },
+   "quelleGleichPlatte": true,
+   "quelleEnthaeltWort": true,
+   "meldungen": [
+    "HTML-Datei wird gelesen …",
+    "HTML-Original geöffnet: wissen-ls206.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt)."
+   ],
+   "dialogKnoepfe": [
+    "Abbrechen",
+    "In Bausteine umwandeln",
+    "Bearbeitbar übernehmen",
+    "Frei gestalten",
+    "Original bearbeiten"
+   ]
+  },
+  "undoNachNeuOeffnen": {
+   "knopfZustand": {
+    "da": true,
+    "aria": null,
+    "dis": true
+   },
+   "quelleVeraendert": false,
+   "quelleEnthaeltWortDanach": true,
+   "ungespeichertDanach": false,
+   "letzteMeldungen": "[\"«wissen-ls206.html» wurde gespeichert.\",\"HTML-Datei wird gelesen …\",\"HTML-Original geöffnet: wissen-ls206.html. «Speichern» schreibt in die Datei (du wirst einmal gefragt).\"]",
+   "moeglich": false
+  }
+ },
+ "meldungen": [
+  {
+   "schritt": "Speichern 1",
+   "toasts": [
+    "Gespeichert, auch in der Originaldatei."
+   ],
+   "fragen": [
+    "Originaldatei ersetzen?"
+   ]
+  }
+ ],
+ "fehler": [],
+ "konsole": [],
+ "versuche": [
+  {
+   "nr": 1,
+   "wort": "Lektionen",
+   "tag": "P",
+   "seite": [
+    402,
+    492
+   ],
+   "ergebnis": "Bearbeiten gestartet",
+   "meldung": null,
+   "auswahl": "Lektionen",
+   "imRahmen": "BKU1 · 2. Lehrjahr · Handlungskompetenzbereich C · Handlungskompetenz c3: «Soziale Kontakte und Beziehungen unterstützen» · 8 ZQprobe · Fachrichtungen Kind und Menschen mit Beeinträchtigung (MmB)",
+   "quelleEnthaeltWort": true,
+   "ungespeichert": true,
+   "altWortAuswahl": "Lektionen"
+  }
+ ],
+ "bytes": 168177,
+ "shaOrig": "42009028049e090408b04b39a538927204b7e459499ae016021847f51de58f99",
+ "umgebung": "{\"sicher\":true,\"oben\":true,\"moeglich\":true,\"ua\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",\"url\":\"http://localhost:9311/neu/index.html\"}",
+ "konsolenfehler": 0,
+ "sitzungen": [
+  "iframe about:srcdoc"
+ ],
+ "nachpruefung": {
+  "wortInQuelle": "Lektionen",
+  "wortAngezeigt": "Lektionen",
+  "ersetztDurch": "ZQprobe",
+  "nurDiesesWortGeaendert": true,
+  "laengeDiff": -2,
+  "nachAenderungNeuGleichVorher": true,
+  "nachRueckgaengigGleichOriginal": true,
+  "geaendertesWortBytePosition": 93143
+ }
+}

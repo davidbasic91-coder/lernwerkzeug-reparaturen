@@ -132,6 +132,7 @@
   };
 
   function einfuegen(art, wo, klasse, extra) {
+    extra = extra || {};   // nacht/gesamt (Leitung): Bandknopf «Tabelle» rief ohne extra auf -> TypeError 'zeilen'
     var a = O().analyse(), w = O().wahl(), q = w && w.q;
     if (!q) { ui.toast('Wähle zuerst ein Element, neben oder in dem eingefügt werden soll.', 'hinweis'); return; }
     var html = art === 'html' ? extra.html : K.html(art, { klasse: klasse, zeilen: extra.zeilen, spalten: extra.spalten, src: extra.src, alt: extra.alt });

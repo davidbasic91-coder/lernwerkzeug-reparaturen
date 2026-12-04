@@ -104,7 +104,7 @@ function waehleDatei(name, text, ohneOriginal) {
     '  if (!weg) return { fehler: "Dateidialog nicht aufgerufen" };' +
     '} else {' +
     '  var ein = null, alt = HTMLInputElement.prototype.click; HTMLInputElement.prototype.click = function () { if (this.type === "file") { ein = this; return; } return alt.apply(this, arguments); };' +
-    '  LW.fuehreAus("import.html"); HTMLInputElement.prototype.click = alt;' +
+    '  LW.fuehreAus("import.html"); await warte(function () { return ein; }, 3000); HTMLInputElement.prototype.click = alt;' +   // nacht-par-k: Eingabe kommt erst nach dem abgelehnten showOpenFilePicker
     '  if (!ein) return { fehler: "keine Dateieingabe" };' +
     '  weg = "eingabe"; var dt = new DataTransfer(); dt.items.add(new File([inhalt],' + JSON.stringify(name) + ', { type: "text/html" })); ein.files = dt.files; ein.dispatchEvent(new Event("change"));' +
     '}' +

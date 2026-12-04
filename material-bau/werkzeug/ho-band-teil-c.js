@@ -477,13 +477,13 @@ module.exports = function (T) {
       vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(T.P, 'src', 'js', '35o-ho-band.js'), 'utf8'), c, { filename: '35o-ho-band.js' }); return c.LW.hoBand;
     }
     var B1 = neu(), werte = B1.VORSCHLAG_WERTE;
-    gleich('C32 Werte', JSON.stringify(werte), JSON.stringify({ fettTag: ['mehrheit', 'b', 'strong'], kursivTag: ['mehrheit', 'i', 'em'], markierung: [false, true], kommentar: ['attribut', 'html-kommentar'] }));
+    gleich('C32 Werte', JSON.stringify(werte), JSON.stringify({ fettTag: ['mehrheit', 'b', 'strong'], kursivTag: ['mehrheit', 'i', 'em'], markierung: [false, true], kommentar: ['attribut', 'html-kommentar'], master: ['stilregel', 'attribut', 'duplizieren'] }));   // nacht-par-a: master
     B1.setzeVorschlag('fettTag', 'xyz'); gleich('C32 falscher Wert abgelehnt', B1.vorschlag.fettTag, 'mehrheit');
     Object.keys(werte).forEach(function (n) { werte[n].forEach(function (w) { B1.setzeVorschlag(n, w); gleich('C32 gesetzt ' + n + '=' + w, B1.vorschlag[n], w); }); });
     B1.setzeVorschlag('fettTag', 'strong'); B1.setzeVorschlag('kursivTag', 'em'); B1.setzeVorschlag('markierung', true); B1.setzeVorschlag('kommentar', 'html-kommentar');
     gleich('C32 Markierung wirkt', B1.mitMarke('<p>x</p>'), '<p data-lw-band="">x</p>');
     var B2 = neu(), geladen = null; B2.vorschlaegeLaden().then(function (v) { geladen = v; });
-    gleich('C32 nach Neuladen gleich', JSON.stringify(geladen), JSON.stringify({ fettTag: 'strong', kursivTag: 'em', markierung: true, kommentar: 'html-kommentar', master: 'stilregel' }));
+    gleich('C32 nach Neuladen gleich', JSON.stringify(geladen), JSON.stringify({ fettTag: 'strong', kursivTag: 'em', markierung: true, kommentar: 'html-kommentar', master: 'duplizieren' }));   // nacht-par-a: Schleife setzt zuletzt master=duplizieren
     B2.setzeVorschlag('markierung', false); gleich('C32 Markierung aus wirkt', B2.mitMarke('<p>x</p>'), '<p>x</p>');
   })();
   T.fehler = (T.fehler || 0) + fehler0; T.ok = (T.ok || 0) + ok0;

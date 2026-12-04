@@ -1,0 +1,3818 @@
+[
+ {
+  "nr": 1,
+  "id": "fluss.verbinden",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 2,
+  "id": "ablage.migration-pruefen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 3,
+  "id": "absatz.abschnitt",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 4,
+  "id": "bild.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 5,
+  "id": "seite.ueberlauf",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 6,
+  "id": "fluss.einschalten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 7,
+  "id": "fluss.ausschalten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Der Textfluss über die Seiten ist schon aus."
+ },
+ {
+  "nr": 8,
+  "id": "absatz.seitenumbruch",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 9,
+  "id": "absatz.zusammenhalten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 10,
+  "id": "seite.neu",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 11,
+  "id": "seite.duplizieren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat keine Seiten (section/div mit Klasse «page»)."
+ },
+ {
+  "nr": 12,
+  "id": "seite.loeschen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 13,
+  "id": "seite.hoch",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 14,
+  "id": "seite.runter",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 15,
+  "id": "seiten.sortieren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 16,
+  "id": "seite.doppelseiten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 17,
+  "id": "text.fett",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 18,
+  "id": "text.kursiv",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 19,
+  "id": "text.unterstrichen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 20,
+  "id": "text.marker",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 21,
+  "id": "text.marker-weg",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 22,
+  "id": "liste.punkt",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 23,
+  "id": "liste.nummer",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 24,
+  "id": "liste.einruecken",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 25,
+  "id": "liste.ausruecken",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 26,
+  "id": "text.aus-links",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 27,
+  "id": "text.aus-mitte",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 28,
+  "id": "text.aus-rechts",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 29,
+  "id": "zeichenvorlage.setzen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 30,
+  "id": "vorlage.setzen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 31,
+  "id": "vorlage.abweichungen-loeschen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 32,
+  "id": "vorlage.neu-definieren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 33,
+  "id": "vorlage.schrift",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 34,
+  "id": "vorlage.groesse",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 35,
+  "id": "vorlage.farbe",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 36,
+  "id": "vorlage.zeilenhoehe",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 37,
+  "id": "text.ausrichtung",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 38,
+  "id": "bearbeiten.ausschneiden",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 39,
+  "id": "bearbeiten.kopieren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 40,
+  "id": "bearbeiten.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element kopieren oder ausschneiden (Text fügt der Browser mit ⌘V selbst ein)."
+ },
+ {
+  "nr": 41,
+  "id": "vorlagen.verwalten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 42,
+  "id": "format.uebertragen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 43,
+  "id": "tabs.setzen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 44,
+  "id": "tabs.verschieben",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 45,
+  "id": "tabs.loeschen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 46,
+  "id": "tabs.alle-loeschen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Keine Tabstopps (data-lw-tabs) in der Datei."
+ },
+ {
+  "nr": 47,
+  "id": "tabs.dialog",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 48,
+  "id": "rahmen.autofit",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 49,
+  "id": "rahmen.autofit-text",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 50,
+  "id": "rahmen.autofit-form",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 51,
+  "id": "rahmen.autofit-aus",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 52,
+  "id": "nummerierung.neu",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Liste klicken."
+ },
+ {
+  "nr": 53,
+  "id": "nummerierung.anwenden",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Liste klicken."
+ },
+ {
+  "nr": 54,
+  "id": "nummerierung.neuBeginnen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine nummerierte Liste klicken."
+ },
+ {
+  "nr": 55,
+  "id": "nummerierung.bearbeiten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine nummerierte Liste klicken."
+ },
+ {
+  "nr": 56,
+  "id": "objekt.fassung-lehr",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 57,
+  "id": "objekt.fassung-lern",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 58,
+  "id": "objekt.fassung-alle",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 59,
+  "id": "objekt.waehlen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 60,
+  "id": "objekt.zeige",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 61,
+  "id": "objekt.einrasten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 62,
+  "id": "objekt.lage",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 63,
+  "id": "objekt.duplizieren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 64,
+  "id": "objekt.loeschen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 65,
+  "id": "objekt.vorn",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 66,
+  "id": "objekt.vor",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 67,
+  "id": "objekt.zurueck",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 68,
+  "id": "objekt.hinten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 69,
+  "id": "objekt.gruppieren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst mehrere Elemente mit Shift-Klick wählen."
+ },
+ {
+  "nr": 70,
+  "id": "objekt.gruppe-aufheben",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Das gewählte Element ist keine Gruppe."
+ },
+ {
+  "nr": 71,
+  "id": "objekt.sperren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 72,
+  "id": "objekt.entsperren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 73,
+  "id": "objekt.alle-entsperren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Nichts gesperrt (data-lw-gesperrt)."
+ },
+ {
+  "nr": 74,
+  "id": "objekt.kopieren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 75,
+  "id": "objekt.ausschneiden",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 76,
+  "id": "objekt.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element kopieren oder ausschneiden (Text fügt der Browser mit ⌘V selbst ein)."
+ },
+ {
+  "nr": 77,
+  "id": "objekt.einfuegen-original",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element kopieren oder ausschneiden (Text fügt der Browser mit ⌘V selbst ein)."
+ },
+ {
+  "nr": 78,
+  "id": "objekt.alles-waehlen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 79,
+  "id": "textrahmen.neu",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 80,
+  "id": "rahmen.gestalten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 81,
+  "id": "rahmen.stil-kopieren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 82,
+  "id": "rahmen.stil-einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 83,
+  "id": "rahmen.stil-entfernen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 84,
+  "id": "kette.verknuepfen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 85,
+  "id": "kette.trennen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 86,
+  "id": "kette.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 87,
+  "id": "umfluss.keiner",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 88,
+  "id": "umfluss.rechteck",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 89,
+  "id": "umfluss.kontur",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 90,
+  "id": "umfluss.oben-unten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 91,
+  "id": "umfluss.abstand",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 92,
+  "id": "umfluss.ignorieren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 93,
+  "id": "umfluss.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 94,
+  "id": "ebene.neu",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 95,
+  "id": "ebene.umbenennen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat noch keine Ebenen (data-lw-ebene). «Neue Ebene» legt eine an."
+ },
+ {
+  "nr": 96,
+  "id": "ebene.loeschen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat noch keine Ebenen (data-lw-ebene). «Neue Ebene» legt eine an."
+ },
+ {
+  "nr": 97,
+  "id": "ebene.hoch",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat noch keine Ebenen (data-lw-ebene). «Neue Ebene» legt eine an."
+ },
+ {
+  "nr": 98,
+  "id": "ebene.runter",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat noch keine Ebenen (data-lw-ebene). «Neue Ebene» legt eine an."
+ },
+ {
+  "nr": 99,
+  "id": "ebene.sichtbar",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat noch keine Ebenen (data-lw-ebene). «Neue Ebene» legt eine an."
+ },
+ {
+  "nr": 100,
+  "id": "ebene.sperren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat noch keine Ebenen (data-lw-ebene). «Neue Ebene» legt eine an."
+ },
+ {
+  "nr": 101,
+  "id": "ebene.druck",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat noch keine Ebenen (data-lw-ebene). «Neue Ebene» legt eine an."
+ },
+ {
+  "nr": 102,
+  "id": "ebene.auswahl-hierher",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat noch keine Ebenen (data-lw-ebene). «Neue Ebene» legt eine an."
+ },
+ {
+  "nr": 103,
+  "id": "hilfslinie.neu",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 104,
+  "id": "hilfslinie.setze",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 105,
+  "id": "hilfslinie.loeschen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 106,
+  "id": "hilfslinien.zeigen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 107,
+  "id": "hilfslinien.sperren",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 108,
+  "id": "hilfslinien.loeschen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 109,
+  "id": "raster.zeigen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 110,
+  "id": "raster.ausrichten",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 111,
+  "id": "grundlinie.zeigen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 112,
+  "id": "grundlinie.einstellen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 113,
+  "id": "raster.einstellen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 114,
+  "id": "objekt.anker-inline",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 115,
+  "id": "objekt.anker-ueber",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 116,
+  "id": "objekt.anker-eigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 117,
+  "id": "objekt.anker-loesen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 118,
+  "id": "objektformat.neu",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 119,
+  "id": "objektformat.anwenden",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 120,
+  "id": "objektformat.loesen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 121,
+  "id": "objektformat.abweichungenLoeschen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 122,
+  "id": "objektformat.bearbeiten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Es gibt noch kein Objektformat. «Neues Format aus Auswahl» legt eines an."
+ },
+ {
+  "nr": 123,
+  "id": "objektformat.schnell",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 124,
+  "id": "bearbeiten.rueckgaengig",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Nichts rückgängig zu machen."
+ },
+ {
+  "nr": 125,
+  "id": "bearbeiten.wiederholen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Nichts zu wiederholen."
+ },
+ {
+  "nr": 126,
+  "id": "fluss.umschalten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 127,
+  "id": "uebergang.art.keiner",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 128,
+  "id": "uebergang.art.ueberblenden",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 129,
+  "id": "uebergang.art.schieben",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 130,
+  "id": "uebergang.art.wischen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 131,
+  "id": "uebergang.art.aufdecken",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 132,
+  "id": "uebergang.art.teilen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 133,
+  "id": "uebergang.art.zoomen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 134,
+  "id": "uebergang.art.schwarzblende",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 135,
+  "id": "uebergang.richtung",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 136,
+  "id": "uebergang.dauer",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 137,
+  "id": "uebergang.auto-an",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 138,
+  "id": "uebergang.alle",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 139,
+  "id": "uebergang.vorschau",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 140,
+  "id": "animation.effekt.erscheinen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 141,
+  "id": "animation.effekt.einblenden",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 142,
+  "id": "animation.effekt.einfliegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 143,
+  "id": "animation.effekt.zoomen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 144,
+  "id": "animation.effekt.pulsieren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 145,
+  "id": "animation.effekt.vergroessern",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 146,
+  "id": "animation.effekt.ausblenden",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 147,
+  "id": "animation.effekt.hinausfliegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 148,
+  "id": "animation.start-wahl",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst eine Animation setzen."
+ },
+ {
+  "nr": 149,
+  "id": "animation.entfernen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Das gewählte Element hat keine Animation."
+ },
+ {
+  "nr": 150,
+  "id": "animation.vorschau",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 151,
+  "id": "band.tastenhinweise",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 152,
+  "id": "text.aus-block",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 153,
+  "id": "absatz.rahmen-oben",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 154,
+  "id": "absatz.rahmen-unten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 155,
+  "id": "absatz.rahmen-beide",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 156,
+  "id": "absatz.rahmen-kein",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 157,
+  "id": "text.durchgestrichen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 158,
+  "id": "text.tief",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 159,
+  "id": "text.hoch",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 160,
+  "id": "text.grossklein",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 161,
+  "id": "text.groesse-plus",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 162,
+  "id": "text.groesse-minus",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 163,
+  "id": "vorlage.abstand",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 164,
+  "id": "zoom.100",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 165,
+  "id": "zoom.einpassen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 166,
+  "id": "schau.start",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 167,
+  "id": "schau.start-aktuell",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 168,
+  "id": "schau.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 169,
+  "id": "schau.ende",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Es läuft keine Vorführung."
+ },
+ {
+  "nr": 170,
+  "id": "ansicht.lernende",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 171,
+  "id": "dokument.neu",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 172,
+  "id": "dokument.speichern",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 173,
+  "id": "zeichenvorlagen.verwalten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 174,
+  "id": "formatvorlagen.bereich",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 175,
+  "id": "auswahlbereich.zeigen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 176,
+  "id": "verlauf.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 177,
+  "id": "anzeige.ruhig",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 178,
+  "id": "anzeige.deckend",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 179,
+  "id": "sprache.autokorrektur-schalten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 180,
+  "id": "einstellungen.zeigen",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 181,
+  "id": "varianten.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 182,
+  "id": "varianten.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 183,
+  "id": "befehlsfeld",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 184,
+  "id": "app.drucken",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 185,
+  "id": "app.installieren",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 186,
+  "id": "app.sicherung-jetzt",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 187,
+  "id": "app.zeigen",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 188,
+  "id": "app.menueleiste",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 189,
+  "id": "seite.farbe",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 190,
+  "id": "seite.wasserzeichen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 191,
+  "id": "tabelle.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 192,
+  "id": "tabelle.zeile-oben",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 193,
+  "id": "tabelle.zeile-unten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 194,
+  "id": "tabelle.zeile-loeschen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 195,
+  "id": "tabelle.spalte-loeschen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 196,
+  "id": "tabelle.kopfzeile",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 197,
+  "id": "tabelle.breiten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 198,
+  "id": "tabelle.loeschen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 199,
+  "id": "tabelle.sortieren-auf",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 200,
+  "id": "tabelle.sortieren-ab",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 201,
+  "id": "tabelle.spalte-links",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 202,
+  "id": "tabelle.spalte-rechts",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 203,
+  "id": "tabelle.zellen-verbinden",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 204,
+  "id": "tabelle.zelle-teilen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 205,
+  "id": "tabelle.teilen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 206,
+  "id": "tabelle.stil",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 207,
+  "id": "tabelle.ampel",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 208,
+  "id": "tabelle.werkzeug",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 209,
+  "id": "vault.suche",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 210,
+  "id": "vault.neu-einlesen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Vault-Suche gibt es nur in der installierten App auf dem Mac. Im Browser darf das Werkzeug deine Ordner nicht lesen."
+ },
+ {
+  "nr": 211,
+  "id": "vault.ordner",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Vault-Suche gibt es nur in der installierten App auf dem Mac. Im Browser darf das Werkzeug deine Ordner nicht lesen."
+ },
+ {
+  "nr": 212,
+  "id": "vault.lesen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 213,
+  "id": "suchen.oeffnen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 214,
+  "id": "zaehlen.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 215,
+  "id": "projekt.speichern",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 216,
+  "id": "projekt.speichern-v2",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 217,
+  "id": "ablage.sicherung-datei",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 218,
+  "id": "projekt.speichern-geschuetzt",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 219,
+  "id": "projekt.laden",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 220,
+  "id": "fassungen.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 221,
+  "id": "ho.pdf-felder",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 222,
+  "id": "felder.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 223,
+  "id": "felder.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 224,
+  "id": "felder.einfuegen.text",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 225,
+  "id": "felder.einfuegen.mehrzeilig",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 226,
+  "id": "felder.einfuegen.ankreuz",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 227,
+  "id": "felder.einfuegen.kasten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 228,
+  "id": "felder.einfuegen.check",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 229,
+  "id": "felder.einfuegen.radio",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 230,
+  "id": "felder.einfuegen.auswahl",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in die Seite klicken (Schreibmarke an die Stelle, an der das Feld stehen soll)."
+ },
+ {
+  "nr": 231,
+  "id": "felder.einfuegen.liste",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in die Seite klicken (Schreibmarke an die Stelle, an der das Feld stehen soll)."
+ },
+ {
+  "nr": 232,
+  "id": "felder.einfuegen.zahl",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 233,
+  "id": "felder.einfuegen.datum",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 234,
+  "id": "felder.einfuegen.linie",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 235,
+  "id": "felder.einfuegen.luecke",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 236,
+  "id": "serie.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 237,
+  "id": "bild.alt",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Bild anklicken."
+ },
+ {
+  "nr": 238,
+  "id": "barrierefrei.pruefen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 239,
+  "id": "export.pdf",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 240,
+  "id": "export.broschuere",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 241,
+  "id": "export.pdf-doppelseiten",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 242,
+  "id": "export.pdf-formular",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 243,
+  "id": "export.pdf-dialog",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 244,
+  "id": "bibliothek.papierkorb",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 245,
+  "id": "bibliothek.filter-zuruecksetzen",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 246,
+  "id": "dokument.papierkorb",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 247,
+  "id": "dokument.klassenkopie",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 248,
+  "id": "dokument.lernsituation",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 249,
+  "id": "export.pptx",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 250,
+  "id": "pdfwerkstatt.zeigen",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 251,
+  "id": "import.docx",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 252,
+  "id": "export.docx",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 253,
+  "id": "import.pptx",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 254,
+  "id": "text.schrift",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 255,
+  "id": "text.groesse",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 256,
+  "id": "text.farbe",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 257,
+  "id": "text.zeilenabstand",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 258,
+  "id": "text.format-weg",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 259,
+  "id": "text.zeilenabstand-vorlage",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 260,
+  "id": "import.html",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 261,
+  "id": "beamer.einrichten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 262,
+  "id": "beamer.tauschen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst die Vorführung mit Beamer-Fenster starten."
+ },
+ {
+  "nr": 263,
+  "id": "kopffuss.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 264,
+  "id": "kopffuss.bearbeiten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 265,
+  "id": "fusszeile.bearbeiten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 266,
+  "id": "kopffuss.schliessen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Es ist keine Kopf- oder Fusszeile offen."
+ },
+ {
+  "nr": 267,
+  "id": "kopffuss.seitenzahl",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 268,
+  "id": "kopffuss.zahlformat",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Kopf- und Fusszeile einrichten (Einfügen › Kopf- und Fusszeile)."
+ },
+ {
+  "nr": 269,
+  "id": "kopffuss.feld",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Kopf- und Fusszeile einrichten (Einfügen › Kopf- und Fusszeile)."
+ },
+ {
+  "nr": 270,
+  "id": "kopffuss.erste-anders",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 271,
+  "id": "kopffuss.gerade-anders",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 272,
+  "id": "kopffuss.abstand",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 273,
+  "id": "randreiter.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 274,
+  "id": "randreiter.umschalten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 275,
+  "id": "fussnote.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 276,
+  "id": "fussnote.bearbeiten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst eine Fussnote (Nummer im Text oder Text unten) anklicken."
+ },
+ {
+  "nr": 277,
+  "id": "fussnoten.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 278,
+  "id": "fussnote.band",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 279,
+  "id": "verzeichnis.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 280,
+  "id": "verzeichnis.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 281,
+  "id": "verzeichnis.kuerzel",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst eine Überschrift (h1 bis h6) anklicken."
+ },
+ {
+  "nr": 282,
+  "id": "tabelle.beschriftung",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Tabellenzelle klicken."
+ },
+ {
+  "nr": 283,
+  "id": "nachschlagen.galerie",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 284,
+  "id": "nachschlagen.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 285,
+  "id": "glossar.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 286,
+  "id": "literatur.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 287,
+  "id": "sprungkarten.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 288,
+  "id": "navigation.zeigen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 289,
+  "id": "verweise.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 290,
+  "id": "link.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 291,
+  "id": "verweis.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 292,
+  "id": "stichwort.setzen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 293,
+  "id": "stichworte.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Keine Stichworte (data-lw-stichwort) in der Datei."
+ },
+ {
+  "nr": 294,
+  "id": "bild.beschriftung",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 295,
+  "id": "fassung.setzen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 296,
+  "id": "fassung.seite",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 297,
+  "id": "fassung.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 298,
+  "id": "fassung.vorschau-lehr",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 299,
+  "id": "bausteine.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Es gibt noch keine Bausteine. Element anklicken und «Auswahl als Baustein sichern»."
+ },
+ {
+  "nr": 300,
+  "id": "baustein.speichern",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 301,
+  "id": "einfuegen.panel",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 302,
+  "id": "meine-bilder.verwalten",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 303,
+  "id": "kasten.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 304,
+  "id": "kasten.kopieren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 305,
+  "id": "kasten.ausschneiden",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 306,
+  "id": "kasten.einfuegen-kopie",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 307,
+  "id": "kasten.bearbeiten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 308,
+  "id": "lp.baustein.hoch",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 309,
+  "id": "lp.baustein.runter",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 310,
+  "id": "lp.baustein.duplizieren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 311,
+  "id": "lp.baustein.loeschen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 312,
+  "id": "lp.baustein.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 313,
+  "id": "lp.seite.neu",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 314,
+  "id": "lp.seite.eigenschaften",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei ist kein Lernpfad (keine Seiten mit data-baustein oder Zonenleiste .thumbs)."
+ },
+ {
+  "nr": 315,
+  "id": "lp.zonen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei ist kein Lernpfad (keine Seiten mit data-baustein oder Zonenleiste .thumbs)."
+ },
+ {
+  "nr": 316,
+  "id": "ansicht.absatzmarken",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 317,
+  "id": "bild.werkzeug",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 318,
+  "id": "bild.frei",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 319,
+  "id": "bild.ersetzen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Bild anklicken."
+ },
+ {
+  "nr": 320,
+  "id": "bild.zuschneiden",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Bild anklicken."
+ },
+ {
+  "nr": 321,
+  "id": "bild.zuschneiden-prozent",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Bild anklicken."
+ },
+ {
+  "nr": 322,
+  "id": "bild.drehen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 323,
+  "id": "bild.verhaeltnis",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Bild anklicken."
+ },
+ {
+  "nr": 324,
+  "id": "bild.loesen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Bild anklicken."
+ },
+ {
+  "nr": 325,
+  "id": "bild.einsetzen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Bild anklicken."
+ },
+ {
+  "nr": 326,
+  "id": "bild.alttext",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Bild anklicken."
+ },
+ {
+  "nr": 327,
+  "id": "objekt.link",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 328,
+  "id": "sprungknopf.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 329,
+  "id": "spruenge.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 330,
+  "id": "form.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 331,
+  "id": "form.eigenschaften",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst eine Form (SVG aus «Form einfügen») anklicken."
+ },
+ {
+  "nr": 332,
+  "id": "ausrichten.links",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 333,
+  "id": "ausrichten.mitte",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 334,
+  "id": "ausrichten.rechts",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 335,
+  "id": "ausrichten.oben",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 336,
+  "id": "ausrichten.zentrum",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 337,
+  "id": "ausrichten.unten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 338,
+  "id": "ausrichten.verteilen-h",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zum Verteilen mindestens drei Elemente mit Shift-Klick wählen."
+ },
+ {
+  "nr": 339,
+  "id": "ausrichten.verteilen-v",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zum Verteilen mindestens drei Elemente mit Shift-Klick wählen."
+ },
+ {
+  "nr": 340,
+  "id": "ausrichten.gleich-breite",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst das Vorbild anklicken, dann die anderen mit Shift-Klick dazu wählen."
+ },
+ {
+  "nr": 341,
+  "id": "ausrichten.gleich-hoehe",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst das Vorbild anklicken, dann die anderen mit Shift-Klick dazu wählen."
+ },
+ {
+  "nr": 342,
+  "id": "ausrichten.gleich-groesse",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst das Vorbild anklicken, dann die anderen mit Shift-Klick dazu wählen."
+ },
+ {
+  "nr": 343,
+  "id": "ausrichten.drehen90",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 344,
+  "id": "ausrichten.spiegeln-h",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 345,
+  "id": "ausrichten.spiegeln-v",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 346,
+  "id": "ausrichten.drehung-null",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 347,
+  "id": "ausrichten.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 348,
+  "id": "fuellung.setzen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 349,
+  "id": "symbol.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 350,
+  "id": "symbol.aendern",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Symbol (SVG) in der Seite anklicken."
+ },
+ {
+  "nr": 351,
+  "id": "symbol.farbenNachfuehren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat keine Symbole (SVG mit Klasse «ic», viewBox 0 0 24 24 oder data-lw-symbol)."
+ },
+ {
+  "nr": 352,
+  "id": "symbole.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 353,
+  "id": "schaubild.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 354,
+  "id": "schaubild.bearbeiten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Diagramm oder Schaubild anklicken, das hier eingefügt wurde (data-lw-grafik)."
+ },
+ {
+  "nr": 355,
+  "id": "schaubild.farbenNachfuehren",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat keine Schaubilder (Einfügen › Schaubild)."
+ },
+ {
+  "nr": 356,
+  "id": "schaubild.dossier",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in die Seite klicken (Schreibmarke an die Stelle, an der das Feld stehen soll)."
+ },
+ {
+  "nr": 357,
+  "id": "folien.format",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 358,
+  "id": "seite.format",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 359,
+  "id": "folien.layout",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Seite klicken (section/div mit Klasse «page»)."
+ },
+ {
+  "nr": 360,
+  "id": "folien.layout-zuruecksetzen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Seite klicken (section/div mit Klasse «page»)."
+ },
+ {
+  "nr": 361,
+  "id": "folien.nummern",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 362,
+  "id": "master.dialog",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 363,
+  "id": "muster.ueberschreiben",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 364,
+  "id": "muster.loesen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 365,
+  "id": "muster.zuruecksetzen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 366,
+  "id": "muster.ansicht",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 367,
+  "id": "master.zeigen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 368,
+  "id": "muster.anwenden",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 369,
+  "id": "design.zeigen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 370,
+  "id": "design.anwenden",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 371,
+  "id": "design.entfernen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 372,
+  "id": "vorlagenpaket.zeigen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 373,
+  "id": "vorlagenpaket.anwenden",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 374,
+  "id": "blattdesign.zeigen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 375,
+  "id": "blattdesign.anwenden",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 376,
+  "id": "blattdesign.entfernen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 377,
+  "id": "seitenvorlage.zeigen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 378,
+  "id": "seite.quer",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst etwas auf der Seite anklicken."
+ },
+ {
+  "nr": 379,
+  "id": "notizen.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 380,
+  "id": "referent.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 381,
+  "id": "referent.folgen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 382,
+  "id": "uebergang.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 383,
+  "id": "animation.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 384,
+  "id": "medium.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 385,
+  "id": "medium.eigenschaften",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Video oder einen Ton (video, audio) anklicken."
+ },
+ {
+  "nr": 386,
+  "id": "zeichnen.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 387,
+  "id": "handzettel.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 388,
+  "id": "aufnahme.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 389,
+  "id": "aufnahme.video",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 390,
+  "id": "schwebe.fenster",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 391,
+  "id": "schwebe.laser",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Das geht nur in der installierten App."
+ },
+ {
+  "nr": 392,
+  "id": "vorlage.einzug",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 393,
+  "id": "lineal.zeigen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 394,
+  "id": "pruefregeln.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 395,
+  "id": "pruefregeln.zeit",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 396,
+  "id": "pruefregeln.lernziele",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 397,
+  "id": "stilsuche.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 398,
+  "id": "autotext.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Es gibt noch keine AutoText-Einträge. «AutoText verwalten» legt welche an."
+ },
+ {
+  "nr": 399,
+  "id": "autotext.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 400,
+  "id": "diagramm.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 401,
+  "id": "diagramm.bearbeiten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Diagramm oder Schaubild anklicken, das hier eingefügt wurde (data-lw-grafik)."
+ },
+ {
+  "nr": 402,
+  "id": "mermaid.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 403,
+  "id": "mermaid.bearbeiten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Diagramm oder Schaubild anklicken, das hier eingefügt wurde (data-lw-grafik)."
+ },
+ {
+  "nr": 404,
+  "id": "formel.einfuegen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 405,
+  "id": "formel.bearbeiten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst eine Formel anklicken, die mit «Formel einfügen» entstanden ist (data-lw-formel)."
+ },
+ {
+  "nr": 406,
+  "id": "sprache.lesbarkeit",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 407,
+  "id": "sprache.trennen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 408,
+  "id": "sprache.silbentrennung",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 409,
+  "id": "sprache.autokorrektur",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 410,
+  "id": "sprache.pruefen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 411,
+  "id": "sprache.eigene-woerter",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 412,
+  "id": "sprache.pruefsprache",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 413,
+  "id": "hilfe.schalter",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 414,
+  "id": "hilfe.grammatik",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Claude ist hier nicht verfügbar. Diese Hilfe braucht das Internet und deine Anmeldung bei Claude."
+ },
+ {
+  "nr": 415,
+  "id": "hilfe.synonyme",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Claude ist hier nicht verfügbar. Diese Hilfe braucht das Internet und deine Anmeldung bei Claude."
+ },
+ {
+  "nr": 416,
+  "id": "hilfe.uebersetzen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Claude ist hier nicht verfügbar. Diese Hilfe braucht das Internet und deine Anmeldung bei Claude."
+ },
+ {
+  "nr": 417,
+  "id": "hilfe.kontext",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 418,
+  "id": "hilfe.vorschlaege",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 419,
+  "id": "hilfe.fenster",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 420,
+  "id": "vergleich.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 421,
+  "id": "sonderzeichen.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 422,
+  "id": "vorlesen.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Dieses Gerät hat keine Stimme zum Vorlesen (speechSynthesis ohne Stimmen)."
+ },
+ {
+  "nr": 423,
+  "id": "vorlesen.stopp",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Es wird gerade nichts vorgelesen."
+ },
+ {
+  "nr": 424,
+  "id": "kommentar.neu",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 425,
+  "id": "kommentar.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat keine Kommentare (data-lw-kommentar)."
+ },
+ {
+  "nr": 426,
+  "id": "kommentar.naechster",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat keine Kommentare (data-lw-kommentar)."
+ },
+ {
+  "nr": 427,
+  "id": "kommentar.vorheriger",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat keine Kommentare (data-lw-kommentar)."
+ },
+ {
+  "nr": 428,
+  "id": "kommentar.band",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Die Datei hat keine Kommentare (data-lw-kommentar)."
+ },
+ {
+  "nr": 429,
+  "id": "schutz.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 430,
+  "id": "sprache.wellen",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 431,
+  "id": "material.zeigen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 432,
+  "id": "band:feld:schrift",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 433,
+  "id": "band:feld:groesse",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 434,
+  "id": "band:zahl:einzug-links",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 435,
+  "id": "band:zahl:einzug-rechts",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 436,
+  "id": "band:zahl:abstand-davor",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 437,
+  "id": "band:zahl:abstand-danach",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 438,
+  "id": "band:katalog:formatvorlagen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 439,
+  "id": "band:katalog:designs",
+  "status": "noch nicht gebaut",
+  "grund": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).",
+  "art": "GRUND-Eintrag vorhanden",
+  "aktiv_jetzt": "Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original)."
+ },
+ {
+  "nr": 440,
+  "id": "band:menu:grossklein-5",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 441,
+  "id": "band:menu:kopffuss",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 442,
+  "id": "panel:formatvorlage",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 443,
+  "id": "panel:liste-segment",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 444,
+  "id": "panel:ausrichtung-segment",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst Text in der Seite markieren oder ein Element anklicken."
+ },
+ {
+  "nr": 445,
+  "id": "panel:objekt-alt",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Bild anklicken."
+ },
+ {
+  "nr": 446,
+  "id": "panel:objekt-mass",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 447,
+  "id": "panel:rahmenstil",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 448,
+  "id": "panel:folien-layout",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst in eine Seite klicken (section/div mit Klasse «page»)."
+ },
+ {
+  "nr": 449,
+  "id": "panel:titel",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 450,
+  "id": "panel:seitenzahl",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 451,
+  "id": "panel:raender",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 452,
+  "id": "panel:seitenformat",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 453,
+  "id": "panel:export-karten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 454,
+  "id": "panel:hinweise",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 455,
+  "id": "panel:claude-hilfen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 456,
+  "id": "bereich:auswahl-liste",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 457,
+  "id": "bereich:formatvorlagen-liste",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 458,
+  "id": "bereich:verlauf-liste",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 459,
+  "id": "bereich:einstellungen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 460,
+  "id": "bereich:bausteine-galerie",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 461,
+  "id": "befehlsfeld:befehle",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 462,
+  "id": "befehlsfeld:dokumenttext",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 463,
+  "id": "befehlsfeld:seiten",
+  "status": "durch",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 464,
+  "id": "maus:verschieben",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 465,
+  "id": "maus:groesse",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 466,
+  "id": "maus:drehen",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 467,
+  "id": "maus:gummiband",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 468,
+  "id": "maus:fuehrungslinien",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 469,
+  "id": "taste:pfeile",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 470,
+  "id": "taste:f6",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 471,
+  "id": "taste:text-bearbeiten",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ },
+ {
+  "nr": 472,
+  "id": "ui:schnellzugriff",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 473,
+  "id": "ui:kopfleiste-dokumentmenue",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 474,
+  "id": "ui:statusleiste",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 475,
+  "id": "ui:seitenleiste",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 476,
+  "id": "ui:dokument-tabs",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": true
+ },
+ {
+  "nr": 477,
+  "id": "ui:rechtsklick",
+  "status": "aktiv",
+  "grund": null,
+  "art": "",
+  "aktiv_jetzt": "Zuerst ein Element in der Seite anklicken."
+ }
+]
