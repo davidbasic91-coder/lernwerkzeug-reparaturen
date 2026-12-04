@@ -539,5 +539,57 @@ v12.k.trenne();
   pruefe('A7 Rechtsklick vom Skript der Datei: nicht abgefangen', !e8.verhindert);
 })();
 
+/* ---------- PB (nacht-par-b): Zusatz-Skripte im Rahmen (Haken taste, klick, an<art>), Autokorrektur beim Tippen, Fehler im Zusatz ---------- */
+(function () {
+  vm.runInContext(fs.readFileSync(path.join(P, 'src', 'js', '35p-b-fluss-maus.js'), 'utf8'), ctx, { filename: '35p-b-fluss-maus.js' });
+  pruefe('PB0 35p-b hängt genau einen Zusatz an', B.zusatz.length === 1);
+  function bereich(D) {
+    var r = { startContainer: null, startOffset: 0, endContainer: null, endOffset: 0, wurzel: null };
+    r.setStart = function (k, o) { r.startContainer = k; r.startOffset = o; }; r.setEnd = function (k, o) { r.endContainer = k; r.endOffset = o; };
+    r.selectNodeContents = function (n) { r.wurzel = n; r.startContainer = n; r.startOffset = 0; }; r.collapse = function () {};
+    r.toString = function () { return r.endContainer && r.endContainer.nodeType === 3 ? r.endContainer.data.slice(0, r.endOffset) : ''; };
+    return r;
+  }
+  var L = [{ von: 'zb', nach: 'z. B.', ganzes_wort: true }];
+  function weltPB() {
+    var w = welt(); w.D.createRange = function () { return bereich(w.D); };
+    w.c.getComputedStyle = function () { return { display: 'block' }; };
+    return w;
+  }
+  var w = weltPB(), t = w.T('Das ist zb'), pp = stempel(w, w.E('p', {}, [t]), 1); w.body.appendChild(pp);
+  var st = w.an({ art: 'pb-stand', auto: true, liste: L, einrasten: false });
+  gleich('PB1 pb-stand: Antwort mit Zustand', st.map(function (m) { return [m.art, m.auto, m.einrasten, m.liste]; }), [['pb-stand', true, false, 1]]);
+  w.an({ art: 'bearbeite', q: 1, texte: ['Das ist zb'] });
+  var r0 = bereich(w.D); r0.setStart(t, 10); r0.setEnd(t, 10); w.auswahl.removeAllRanges(); w.auswahl.addRange(r0);
+  w.D.befehle.length = 0; w.port.gesendet.length = 0;
+  var e1 = w.ereignis('keydown', t, { key: ' ' });
+  pruefe('PB2 Leerzeichen nach «zb»: abgefangen', e1.verhindert);
+  gleich('PB2 Ersatz als Eingabe (insertText)', w.D.befehle, [['insertText', 'z. B. ']]);
+  var ra = w.auswahl.bereiche[0];
+  gleich('PB2 vorher das Wort markiert', [ra.startOffset, ra.endOffset], [8, 10]);
+  gleich('PB2 pb-auto gemeldet', w.port.gesendet.filter(function (m) { return m.art === 'pb-auto'; }).map(function (m) { return [m.q, m.von, m.nach]; }), [[1, 'zb', 'z. B.']]);
+  var t2 = w.T('Das ist gut'); pp.removeChild(t); pp.appendChild(t2);
+  r0 = bereich(w.D); r0.setStart(t2, 11); r0.setEnd(t2, 11); w.auswahl.removeAllRanges(); w.auswahl.addRange(r0); w.D.befehle.length = 0;
+  pruefe('PB3 Wort ohne Eintrag: Leerzeichen geht durch', !w.ereignis('keydown', t2, { key: ' ' }).verhindert && !w.D.befehle.length);
+  w.an({ art: 'pb-stand', auto: false });
+  pp.removeChild(t2); var t3 = w.T('x zb'); pp.appendChild(t3);
+  r0 = bereich(w.D); r0.setStart(t3, 4); r0.setEnd(t3, 4); w.auswahl.removeAllRanges(); w.auswahl.addRange(r0); w.D.befehle.length = 0;
+  pruefe('PB3 Autokorrektur aus: nichts ersetzt', !w.ereignis('keydown', t3, { key: ' ' }).verhindert && !w.D.befehle.length);
+  w.an({ art: 'pb-stand', auto: true });
+  pruefe('PB3 mit ⌘: nicht ersetzt', !w.ereignis('keydown', t3, { key: ' ', metaKey: true }).verhindert || !w.D.befehle.some(function (b) { return b[0] === 'insertText'; }));
+  var w2 = weltPB(); stempel(w2, w2.E('p', {}, [w2.T('a')]), 1);
+  gleich('PB4 unbekannte Art: still', w2.an({ art: 'pb-gibtsnicht' }), []);
+  gleich('PB4 constructor als Art: still', w2.an({ art: 'constructor' }), []);
+  var bi = stempel(w2, w2.E('p', {}, [w2.T('kein Bild')]), 2); w2.body.appendChild(bi);
+  gleich('PB5 Zuschneiden an einem Nicht-Bild: leer zurück', w2.an({ art: 'pb-zuschneiden', q: 2, an: true }).map(function (m) { return [m.art, m.leer]; }), [['pb-zugeschnitten', true]]);
+  var g = w2.E('div', { 'data-lw-pb': 'g-se' }); w2.html.appendChild(g); w2.port.gesendet.length = 0;
+  var ek = w2.ereignis('click', g, { clientX: 1, clientY: 1 });
+  pruefe('PB6 Klick auf einen Griff: keine Wahl, abgefangen', ek.verhindert && !w2.port.gesendet.some(function (m) { return m.art === 'wahl'; }));
+  B.zusatz.push({ toString: function () { return 'function (api) { throw new Error("kaputt"); }'; } });
+  var w3 = weltPB(), p3 = stempel(w3, w3.E('p', {}, [w3.T('Hallo')]), 1); w3.body.appendChild(p3);
+  gleich('PB7 fehlerhafter Zusatz: Brücke läuft weiter (bearbeite)', w3.an({ art: 'bearbeite', q: 1, texte: ['Hallo'] }).map(function (m) { return m.art; }), ['bearbeitet']);
+  B.zusatz.pop();
+})();
+
 console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
 process.exit(fehler ? 1 : 0);

@@ -32,7 +32,7 @@
   'use strict';
   var LW = window.LW = window.LW || {};
   var B = LW.hoBruecke = {};
-  B.zusatz = [];        // nacht-par-b: Funktionen, die im Rahmen mitlaufen (Quelltext ohne äussere Bezüge, kein «</script», kein «<!--»)
+  B.zusatz = [];        // nacht-par-b: Funktionen, die im Rahmen mitlaufen (Quelltext ohne äussere Bezüge, kein Skript-Ende-Tag, kein Kommentar-Anfang)
   B.pruefeZusatz = {};  // nacht-par-b: Prüfung weiterer Botschaften (Art -> fn(m, anzahl, hilfen) -> Kopie | null)
 
   /* ---------- Unterschied je Textknoten (läuft im Werkzeug für Tests und im Rahmen) ----------
