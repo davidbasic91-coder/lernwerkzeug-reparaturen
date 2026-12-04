@@ -379,8 +379,8 @@
       return window.mammoth.convertToHtml({ arrayBuffer: ab }, { convertImage: window.mammoth.images.imgElement(function (bild) { return bild.read('base64').then(function (b64) { return { src: 'data:' + (bild.contentType || 'image/png') + ';base64,' + b64 }; }); }) });
     }).then(function (res) {
       var d = new DOMParser().parseFromString('<!DOCTYPE html><html><body>' + res.value + '</body></html>', 'text/html');
-      var kinder = Array.prototype.slice.call(d.body.childNodes);
-      return { html: serialisiere(kinder), meldungen: (res.messages || []).length, elemente: d.body.querySelectorAll('*').length, bilder: d.body.querySelectorAll('img').length };
+      var kinder = Array.prototype.slice.call(d.body.childNodes), bilder = d.body.querySelectorAll('img').length, elemente = d.body.querySelectorAll('*').length;
+      return { html: serialisiere(kinder), meldungen: (res.messages || []).length, elemente: elemente, bilder: bilder };
     });
   };
   function docxImport() {
@@ -413,7 +413,7 @@
             var x = document.createElement('div');
             x.setAttribute('style', 'position:absolute;left:' + pt(e.left) + ';top:' + pt(e.top) + ';width:' + pt(e.width) + ';height:' + pt(e.height) + (e.rotate ? ';transform:rotate(' + e.rotate + 'deg)' : '') + (e.fill && e.fill.type === 'color' && e.fill.value ? ';background:' + e.fill.value : ''));
             if (e.type === 'text' || e.type === 'shape') { x.innerHTML = e.content || ''; }
-            else if (e.type === 'image' && e.src) { var im = document.createElement('img'); im.setAttribute('src', e.src); im.setAttribute('alt', ''); im.setAttribute('style', 'width:100%;height:100%;object-fit:contain'); x.appendChild(im); }
+            else if (e.type === 'image' && /^data:image\//.test(e.base64 || e.src || '')) { var im = document.createElement('img'); im.setAttribute('src', e.base64 || e.src); im.setAttribute('alt', ''); im.setAttribute('style', 'width:100%;height:100%;object-fit:contain'); x.appendChild(im); }
             else if (e.type === 'table' && Array.isArray(e.data)) { var t = document.createElement('table'); t.setAttribute('style', 'width:100%;border-collapse:collapse'); e.data.forEach(function (z) { var tr = document.createElement('tr'); (z || []).forEach(function (c) { var td = document.createElement('td'); td.setAttribute('style', 'border:1px solid #999;padding:2pt'); td.innerHTML = (c && c.text) || ''; tr.appendChild(td); }); t.appendChild(tr); }); x.appendChild(t); }
             else if (e.type === 'group') { lege(e.elements, x); }
             else { nicht[e.type || '?'] = (nicht[e.type || '?'] || 0) + 1; return; }
