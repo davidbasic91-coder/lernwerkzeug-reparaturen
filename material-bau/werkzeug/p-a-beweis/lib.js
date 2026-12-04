@@ -3,7 +3,7 @@ const {start}=require('./cdp.js');const fs=require('fs');const path=require('pat
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const B='/tmp/claude-0/s/114070685768/scratchpad/arbeit/par-a/pa-lauf';
 module.exports=async function setup(FILE,name){
- const T={};fs.rmSync(B+'/profil/'+name,{recursive:true,force:true});fs.mkdirSync(B+'/dl/'+name,{recursive:true});
+ const T={};fs.rmSync(B+'/profil/'+name,{recursive:true,force:true,maxRetries:8,retryDelay:700});fs.mkdirSync(B+'/dl/'+name,{recursive:true});
  const c=await start(B+'/profil/'+name,9621,B+'/dl/'+name);const {send,evalJs,ev}=c;
  await send('Emulation.setDeviceMetricsOverride',{width:1900,height:1000,deviceScaleFactor:1,mobile:false});
  await send('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:true,flatten:true});

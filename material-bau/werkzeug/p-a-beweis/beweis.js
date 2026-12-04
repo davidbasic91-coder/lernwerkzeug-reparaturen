@@ -84,7 +84,7 @@ process.on('exit',c=>{if(!E.fertig){E.fehler=(E.fehler||'')+' vorzeitig beendet 
   case 'design.entfernen': { await fuehre('design.entfernen');await warte();break;}
   case 'vorlagenpaket.zeigen': { await fuehre('vorlagenpaket.zeigen');await klick(`document.querySelector('[data-mu=raender]')`,'Ränder');log('Klick Ränder übernehmen');await karte('basix-pro');await warte();break;}
   case 'vorlagenpaket.anwenden': { await fuehre('vorlagenpaket.anwenden','ls101-praesentation');await warte();break;}
-  case 'vorlagenpaket.kaesten': { await fuehre('vorlagenpaket.anwenden','fabe-arbeitsdossier');await warte();break;}
+  case 'vorlagenpaket.kaesten': { await fuehre('vorlagenpaket.anwenden','basix-tanne');await warte();break;}
   case 'blattdesign.zeigen': { await fuehre('blattdesign.zeigen');await karte('blatt-vektor');await warte();break;}
   case 'blattdesign.anwenden': { await fuehre('blattdesign.anwenden','blatt-bauhaus');await warte();break;}
   case 'blattdesign.entfernen': { await fuehre('blattdesign.entfernen');await warte();break;}

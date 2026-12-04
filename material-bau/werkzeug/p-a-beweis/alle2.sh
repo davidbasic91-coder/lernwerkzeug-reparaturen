@@ -40,6 +40,6 @@ run master.attribut $O;          cp "$(d1 master-attribut)" $D/MA1.html
 run master.attribut $D/MA1.html B
 run master.duplizieren $O;          cp "$(d1 master-duplizieren)" $D/MD1.html
 run master.duplizieren $D/MD1.html B
-run vorlagenpaket.kaesten $D/ls105.html; cp "$(d1 vorlagenpaket-kaesten)" $D/LK1.html
+run vorlagenpaket.kaesten $D/w206.html; cp "$(d1 vorlagenpaket-kaesten)" $D/LK1.html
 run vorlagenpaket.kaesten $D/LK1.html B
 echo FERTIG >> $L/alle2.log
