@@ -26,6 +26,14 @@ Der Mac (18 Kerne) übernimmt rechenintensive Arbeit auf eigenen Zweigen `nacht/
 - `nacht/mac-pdf105`: ls105 «kein PDF entstanden» (Auftrag 1 von pdf107 entfällt).
 - `nacht/mac-modell-skript`: modell/modell-original 304 stille Ablehnungen in Schritt 8.
 
+### Nachtrag 13:05 UTC (Leitung)
+- **PDF:** Messfehler im Messwerkzeug Schritt 9 (Abbruch beim Fortschritts-Toast, Zwischen-PDF gezählt), behoben nacht/endmessung f627e80. ls107: 66 Seiten, 239 Felder [Leitung gemessen]; ls105: 115 Seiten, 456 Felder [Mac, nacht/mac-pdf105 5cdab27; Prüfer B ebenso]. **D8 erledigt**: alle Reiter werden gedruckt, alle 239 Felder im PDF; kein offener Entscheid mehr. Kein Code-Bau nötig.
+- **Messwerkzeug Schritt 7 (Prüfer B, pruef-b2 ca15253):** nimmt Änderungen zwischen Gruppen nicht zurück → C/Ablehnungen teils nicht wiederholbar; gleicher Toast-Text zählt nicht (zoom.einpassen); Fokus ins Suchfeld zählt nicht (W11). Fix baut nacht/ohneversuch; danach Schritt 7 für alle 14 Dateien neu (Mac).
+- **timer fertig** (3ab0885, Leitung: Bau 0, pruefen 0, test-ho-erzeugt 112 grün): enthält die 42 SVG-Titel ls107 → nacht/mac-titel entfällt, Mac belegt nur.
+- **Mac baut mit** (David «B»): nacht/mac-cknoepfe (parallel zu Cloud nacht/cknoepfe), nacht/mac-modell-skript. Gemischt wird, was zuerst den Beleg nach Regel 5 hat.
+- **Opus A:** modell-folien Folie 16 + Skript-Text (Schritt 8) der 11 Dateien ausser ls107, modell, modell-original.
+- **Opus B:** prüft auch nacht/mac-*.
+
 ### Laufend
 | Zweig | Aufgabe | Wer | letzter Commit auf GitHub | in nacht/gesamt? |
 |---|---|---|---|---|
@@ -83,7 +91,7 @@ Ergänzung David 13:33: Jede B-Meldung, die eine Funktion ablehnt, wird gebaut o
 3. Fett ohne Markierung wie Word → nacht/fettwort (belegt, noch nicht gemischt).
 
 ### Entscheide für David (offen)
-- ls107 PDF: 239 Felder liegen in versteckten Reitern, PDF hat 0 Felder (D8).
+- (D8 ls107 PDF: erledigt 13:05, Messfehler; 239 Felder im PDF.)
 - Import desselben Inhalts zweimal: fragen «vorhandenen öffnen / neu anlegen»?
 - SVG-Grösse in pt oder relativen Stufen (Band rechnet pt; Faktor 1.15).
 - weitere: Liste in `vergleich/cloud-leitung/LEITUNG-PLAN.md`.
