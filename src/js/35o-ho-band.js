@@ -3586,6 +3586,7 @@
     'felder.einfuegen.auswahl felder.einfuegen.liste'.split(' ').forEach(function (k) { GRUND[k] = 'Im Original-Modus noch nicht gebaut (wird gebaut).'; });
     'bibliothek.papierkorb bibliothek.filter-zuruecksetzen meine-bilder.verwalten dokument.papierkorb dokument.lernsituation pdfwerkstatt.zeigen'.split(' ').forEach(function (k) { delete GRUND[k]; });   // laufen durch (DURCH)
     GRUND['bild.zuschneiden'] = 'Zuschneiden mit der Maus: noch nicht gebaut (Brücke im Rahmen folgt). Zuschneiden in Prozent geht schon.';
+    'fluss.verbinden fluss.einschalten fluss.ausschalten fluss.umschalten kette.verknuepfen kette.trennen kette.zeigen maus:groesse maus:drehen maus:gummiband maus:fuehrungslinien bild.zuschneiden sprache.autokorrektur sprache.autokorrektur-schalten objekt.einrasten'.split(' ').forEach(function (k) { delete GRUND[k]; });   // nacht-par-b: gebaut in 35p-b-fluss-maus.js
   })();
   /* nacht-band Leitung 04.12.: Werkzeug-Befehle, die ohne offenes Dokument gehen, laufen auch im Original-Modus unverändert */
   var DURCH = /^(ho\.|befehlsfeld|einstellungen|hilfe\.(zeigen|tasten|ueber)(?![\w-])|app\.|band\.|anzeige\.|export\.pdf|export\.broschuere|(bibliothek\.papierkorb|bibliothek\.filter-zuruecksetzen|meine-bilder\.verwalten|dokument\.papierkorb|dokument\.lernsituation|pdfwerkstatt\.zeigen)$)/;
