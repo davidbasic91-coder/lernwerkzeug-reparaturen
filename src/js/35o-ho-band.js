@@ -2709,7 +2709,8 @@
     var s = t.join(' ').replace(/\s+/g, ' ').trim();
     toast('Wörter: ' + (s ? s.split(' ').length : 0) + ' · Zeichen: ' + s.length + ' (aus der HTML, ohne Skripttext)', 'hinweis'); return true;
   });
-  def('verlauf.zeigen', function () { return true; }, function () { var v = O().verlaufStand(); toast('Verlauf: ' + v.rueck + ' Schritt(e) rückgängig, ' + v.vor + ' wiederholbar' + (v.letzter ? ' · zuletzt «' + v.letzter + '»' : ''), 'hinweis'); return true; });
+  /* F8 (Welle 1): «Verlauf» (Tipp «Schritte-Verlauf öffnen», 14c) öffnet das Verlaufs-Panel (bereich:verlauf-liste, weiter unten) statt eines Toasts */
+  def('verlauf.zeigen', function () { return BEF['bereich:verlauf-liste'].aktiv(); }, function () { return BEF['bereich:verlauf-liste'].tun(); });
   def('bearbeiten.rueckgaengig', function () { var v = O().verlaufStand(); return v && v.rueck ? true : 'Nichts rückgängig zu machen.'; }, function () { O().rueckgaengig(); return true; });
   def('bearbeiten.wiederholen', function () { var v = O().verlaufStand(); return v && v.vor ? true : 'Nichts zu wiederholen.'; }, function () { O().wiederholen(); return true; });
   def('muster.ansicht', seitenGrund, function () {
