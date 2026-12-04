@@ -2543,7 +2543,8 @@
   });
   def('objekt.gruppieren', function () { return B.mehr.length > 1 ? true : 'Zuerst mehrere Elemente mit Shift-Klick wählen.'; }, function () { return mitObjekten('Gruppieren', function (a, qs) { B.mehr = []; return R.gruppieren(a, qs); }); });
   def('objekt.gruppe-aufheben', function () { var a = O().analyse(), w = O().wahl(); return w && w.q && R.gruppeVon(a, w.q) ? true : TEXTE['keine-gruppe']; }, function () { return objekte().then(function (z) { return z.fehler ? schreibe('Gruppierung aufheben', z) : schreibe('Gruppierung aufheben', R.gruppeAuf(z.a, R.gruppeVon(z.a, z.qs[0]))); }); });
-  def('ausrichten.drehen90', wahlGrund, function (arg) { var art = arg === 'links' ? -90 : arg === 'h' || arg === 'v' || arg === 'null' ? arg : 90; return mitObjekten('Drehen', function (a, qs) { return R.drehen(a, qs, art); }); },
+  def('ausrichten.drehen90', wahlGrund, function (arg) { if (arg && typeof arg === 'object') arg = arg.richtung;   // F10 (Welle 1): das Band schickt { richtung: 'links' | 'rechts' } (14e-band-kontext.js:182)
+    var art = arg === 'links' ? -90 : arg === 'h' || arg === 'v' || arg === 'null' ? arg : 90; return mitObjekten('Drehen', function (a, qs) { return R.drehen(a, qs, art); }); },
     { menu: function () { return [[90, 'Rechts drehen 90°'], ['links', 'Links drehen 90°'], ['h', 'Horizontal spiegeln'], ['v', 'Vertikal spiegeln'], ['null', 'Drehung zurücksetzen']].map(function (x) { return { text: x[1], aktion: function () { B.fuehre('ausrichten.drehen90', x[0]); } }; }); } });
   def('ausrichten.zeigen', wahlGrund, function (arg) { return mitObjekten('Ausrichten', function (a, qs) { return R.ausrichten(a, qs, arg || 'mitte'); }); },
     { menu: function () { return [['links', 'Links ausrichten'], ['mitte', 'Zentrieren'], ['rechts', 'Rechts ausrichten']].map(function (x) { return { text: x[1], aktion: function () { B.fuehre('ausrichten.zeigen', x[0]); } }; }); } });
@@ -2724,7 +2725,7 @@
   alias('absatz.rahmen-oben', 'absatz.rahmen-unten', 'oben'); alias('absatz.rahmen-beide', 'absatz.rahmen-unten', 'beide'); alias('absatz.rahmen-kein', 'absatz.rahmen-unten', 'kein');
   def('text.ausrichtung', zielGrund, function (arg) { var x = { links: 'left', mitte: 'center', rechts: 'right', block: 'justify', left: 'left', center: 'center', right: 'right', justify: 'justify' }[arg] || 'left'; return mitBloecken('Ausrichten', function (a, qs) { return R.stilUm(a, qs, 'text-align', x); }); });
   ['links', 'mitte', 'rechts'].forEach(function (k) { alias('ausrichten.' + k, 'ausrichten.zeigen', k); });
-  alias('ausrichten.spiegeln-h', 'ausrichten.drehen90', 'h'); alias('ausrichten.spiegeln-v', 'ausrichten.drehen90', 'v'); alias('ausrichten.drehung-null', 'ausrichten.drehen90', 'null'); alias('bild.drehen', 'ausrichten.drehen90', 90);
+  alias('ausrichten.spiegeln-h', 'ausrichten.drehen90', 'h'); alias('ausrichten.spiegeln-v', 'ausrichten.drehen90', 'v'); alias('ausrichten.drehung-null', 'ausrichten.drehen90', 'null'); alias('bild.drehen', 'ausrichten.drehen90');   // Argument { richtung } wird durchgereicht (F10); ohne Angabe 90° rechts
   alias('objekt.kopieren', 'bearbeiten.kopieren'); alias('objekt.ausschneiden', 'bearbeiten.ausschneiden'); alias('objekt.einfuegen', 'bearbeiten.einfuegen'); alias('objekt.einfuegen-original', 'bearbeiten.einfuegen');
   alias('kasten.kopieren', 'bearbeiten.kopieren'); alias('kasten.ausschneiden', 'bearbeiten.ausschneiden'); alias('kasten.einfuegen-kopie', 'objekt.duplizieren'); alias('kasten.einfuegen', 'textrahmen.neu');
   alias('lp.baustein.hoch', 'objekt.hoch'); alias('lp.baustein.runter', 'objekt.runter'); alias('lp.baustein.duplizieren', 'objekt.duplizieren'); alias('lp.baustein.loeschen', 'objekt.loeschen');
