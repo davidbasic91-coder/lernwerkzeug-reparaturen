@@ -163,7 +163,7 @@
       if (!typ || !/json/i.test(typ.value)) return;
       var r = Q().rohtext(a, k + 1); if (r.fehler) return;
       var re = /"(?:[^"\\\n]|\\.)*"/g, m;
-      while ((m = re.exec(r.text))) { var w; try { w = JSON.parse(m[0]); } catch (e) { continue; } aus.push({ s: r.s + m.index, e: r.s + m.index + m[0].length, wert: w, q: k + 1 }); }
+      while ((m = re.exec(r.text))) { var w; try { w = JSON.parse(m[0]); } catch (e) { continue; } if (aus.some(function (x) { return x.s === r.s + m.index; })) continue; aus.push({ s: r.s + m.index, e: r.s + m.index + m[0].length, wert: w, q: k + 1 }); }
     });
     aus.sort(function (x, y) { return x.s - y.s; });
     return aus.filter(function (l) { return /\p{L}{2,}/u.test(l.wert); });

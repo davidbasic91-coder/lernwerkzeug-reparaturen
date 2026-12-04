@@ -157,7 +157,7 @@
   }
   /* nacht-cknoepfe: «Bilder» (Band, Panel) öffnet einen sichtbaren Dialog statt nur den Dateidialog des Geräts: Bilddatei wählen (sichtbares Dateifeld),
      per Ziehen oder aus der Zwischenablage, Vorschau, Alternativtext, Ort. Ohne gewähltes Element kommt das Bild ans Ende der letzten Seite. */
-  var BILD_MAX = 8 * 1024 * 1024, BILD_ART = /^image\/(png|jpeg|gif|webp|svg\+xml)$/;
+  var BILD_ART = /^image\/(png|jpeg|gif|webp|svg\+xml)$/;
   K.bildOrt = function (a, q, wo) {   // -> { q, wo } oder null; ohne Wahl: Ende der letzten Seite, sonst Ende des body
     if (q) return { q: q, wo: wo };
     var R = LW.hoBand && LW.hoBand.rein, s = R && R.seiten ? R.seiten(a) : [];

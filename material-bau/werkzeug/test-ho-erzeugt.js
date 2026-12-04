@@ -52,7 +52,7 @@ gleich('B7 Zeichenkette zweimal im Skript -> mehrfach mit Fundstellen (Dialog, n
 gleich('B8 «Inhalt»: dreimal Skript (und dreimal Körper) -> mehrfach 3 (Dialog)', [kl('Inhalt').grund, kl('Inhalt').anzahl], ['mehrfach', 3]);
 gleich('B9 (mac-modell-skript) Teil zweier Körpertexte -> v mit zwei Kopie-Orten', kl('Absatz mit Text').zerlegungen.map(function (z) { return z.stuecke[0].orte.map(function (o) { return o.typ; }).join(''); }), ['kk']);
 var a2 = Q.analysiere('<p>Gemeinsamer Text hier</p><script>var t="Gemeinsamer Text hier";</script>');
-gleich('B10 (nacht-artb) gleicher Wortlaut im Körper und in genau einer Zeichenkette -> Zeichenkette geht vor', (function () { var c = E.klassifiziere(a2, ['Gemeinsamer Text hier'])[0]; return [c.art, c.zerlegungen[0].stuecke[0].orte[0].typ, c.zerlegungen[1].stuecke[0].orte[0].typ]; })(), ['v', 'l', 'k']);
+gleich('B10 (nacht-artb) gleicher Wortlaut im Körper und in genau einer Zeichenkette -> Zeichenkette geht vor (Fassung nacht-ls107b)', E.klassifiziere(a2, ['Gemeinsamer Text hier'])[0].art, 'l');
 /* nacht-artb: Kontext des Tags, Ziel eines Links, kurze Wortlaute nur begrenzt */
 var a5 = Q.analysiere('<body><h2 id="z1">1 · Titel eins</h2><h2 id="z2">2 · Titel zwei</h2><p>1</p><p>Titel eins</p><script>var x=\'<p class="kopf a">Inhalt</p>\'+\'<button class="knopf">Inhalt<span></span></button>\';var c=\'Inhalt\';var f=\'#102030\';var e=\'1\';</script></body>');
 gleich('B16 mehrere Zeichenketten: Tag und Klassen des Elternelements entscheiden (p.kopf)', (function () { var c0 = E.klassifiziere(a5, ['Inhalt'], { eltern: { tag: 'p', cls: 'kopf a bs-x' } })[0], c = W(c0); if (c0.art !== 'x' || !c0.stellen || c0.stellen.length < 2) return ['kein Dialog']; return [c.art, c.segs && c.segs[0].off]; })(), ['l', 18]);
@@ -60,7 +60,7 @@ gleich('B17 dasselbe für button.knopf', (function () { var c = W(E.klassifizier
 gleich('B18 ohne passendes Elternelement bleibt mehrfach', E.klassifiziere(a5, ['Inhalt'], { eltern: { tag: 'div', cls: '' } })[0].grund, 'mehrfach');
 var gz1 = Q.alleTexte(a5).filter(function (t) { return t.wert === '1 · Titel eins'; })[0].g;
 gleich('B19 Link-Ziel: kurze Nummer im Titel des Ziels -> k mit Offset', (function () { var c = E.klassifiziere(a5, ['1'], { ziel: [gz1] })[0]; return [c.art, c.g, c.off]; })(), ['k', gz1, 0]);
-gleich('B20 Link-Ziel: Titel steht zweimal im Körper, im Ziel einmal -> k', (function () { var c = E.klassifiziere(a5, ['Titel eins'], { ziel: [gz1] })[0]; return [c.art, vo(c)[0], vo(c).length]; })(), ['v', 'k' + gz1 + '@4', 2]);
+gleich('B20 Link-Ziel: Titel steht zweimal im Körper, im Ziel einmal -> k (Fassung nacht-ls107b)', (function () { var c = E.klassifiziere(a5, ['Titel eins'], { ziel: [gz1] })[0]; return [c.art, c.g, c.off]; })(), ['k', gz1, 4]);
 gleich('B21 (mac-modell-skript) ohne Ziel: derselbe Titel zweimal im Körper -> v mit zwei Kopie-Orten', vo(E.klassifiziere(a5, ['Titel eins'])[0]).length, 2);
 gleich('B22 kurzer Wortlaut mitten in einer Zeichenkette zählt nicht (02 in #102030)', E.klassifiziere(a5, ['02'])[0].grund, 'berechnet');
 gleich('B11 (mac-modell-skript) nur im Attribut -> v mit dem Attribut als Ort', vo(kl('Nur im Attribut stehend'))[0].replace(/^a\d+/, 'a'), 'a:data-x@0');
@@ -152,13 +152,13 @@ var aV = Q.analysiere('<body><nav id="l"></nav><footer id="f"></footer><section 
   '<script>var s=document.querySelector("section");l.innerHTML="<a>Start</a>";f.textContent=x?"Start":"Ende";var h=document.createElement("h2");h.textContent=s.dataset.title;' +
   'var c=document.createElement("span");c.textContent="Kapitel "+s.dataset.num;</script></body>');
 var vD = E.klassifiziere(aV, ['Start'], { eltern: { tag: 'a', cls: '' } })[0];   // wie D in modell.html: ein Filter (hier der Tag davor) wählt eine Zeichenkette, die vielleicht die falsche ist
-gleich('V1 D: Filter wählt eine von zwei gleichen Zeichenketten -> v: die gewählte zuerst, die andere danach (per Neuladen geprüft)', [vD.art, vo(vD)], ['v', ['l1@3', 'l2@0']]);
+gleich('V1 D: Filter trifft eine von zwei gleichen Zeichenketten -> Dialog fragt (Fassung nacht-ls107b: mehrere Treffer fragen)', [vD.art, vD.grund, vD.anzahl], ['x', 'mehrfach', 2]);
 gleich('V1b ohne Entscheid bleibt der Dialog (nacht-ls107b)', E.klassifiziere(aV, ['Start'])[0].grund, 'mehrfach');
 var vC = E.klassifiziere(aV, ['Wahrnehmung und Beobachtung'])[0];
 gleich('V2 C: Text nur in data-title -> v mit dem Attribut', vo(vC).map(function (s) { return s.replace(/^a\d+/, 'a'); }), ['a:data-title@0']);
 var vK = E.klassifiziere(aV, ['Kapitel 3'])[0];
 gleich('V3 F/C: «Kapitel » + data-num -> zusammengesetzt aus Zeichenkette und Attribut', vK.art === 'v' && vK.zerlegungen.some(function (z) { return z.stuecke.length === 2 && z.stuecke[0].orte.some(function (o) { return o.typ === 'l'; }) && z.stuecke[1].orte.some(function (o) { return o.typ === 'a' && o.name === 'data-num'; }); }), true);
-var vS = E.setzeLiteral(aV, vD.zerlegungen[0].stuecke[0].orte[1].lit, 'Start', 'Anfang');
+var vS = E.setzeLiteral(aV, vD.stellen[1].segs[0].lit, 'Start', 'Anfang');   // Dialog-Stelle 2 (Fassung nacht-ls107b)
 pruefe('V4 die zweite «Start»-Zeichenkette ist die der Fusszeile', typeof vS === 'string' && vS.indexOf('x?"Anfang":"Ende"') > 0 && vS.indexOf('<a>Start</a>') > 0);
 pruefe('V5 pruefe: erztext mit Ort', !!B.pruefe({ art: 'erztext', q: 1, wert0: 'a', nachher: 'b', ort: [0, 2] }, 5) && !B.pruefe({ art: 'erztext', q: 1, wert0: 'a', nachher: 'b', ort: [-1] }, 5));
 

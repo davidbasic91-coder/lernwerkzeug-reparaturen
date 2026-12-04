@@ -79,7 +79,7 @@ pruefe('E4 Warn-Dialog statt Ablehnung (35p-j)', fs.existsSync(path.join(S, '35p
 
 /* ---------- D Texte und Rahmen ---------- */
 var band = fs.readFileSync(path.join(S, '35o-ho-band.js'), 'utf8'), anz = fs.readFileSync(path.join(S, '35p-g-anzeige.js'), 'utf8');
-pruefe('D1 falsche Meldung «keinen head- und keinen body-Teil» ist weg', band.indexOf('keinen head- und keinen body-Teil.\'') < 0);
+pruefe('D1 falsche Meldung «keinen head- und keinen body-Teil» nicht mehr bei «aufbau» (nur noch TEXTE.kopf, wenn head fehlt: mac-cknoepfe)', !/TEXTE\.aufbau = 'Die Datei hat keinen head-/.test(band));
 pruefe('D2 Anzeige-Botschaft «suche» im Rahmen', /m\.was === 'suche'/.test(anz) && /lw-suche-aktiv-ho/.test(anz));
 pruefe('D3 Vergleichen: sichtbarer Dialog mit Dateifeld', /vergleich-datei/.test(band) && /B.vergleichDialog = function/.test(band));
 pruefe('D4 Einpassen meldet «Auf die Breite eingepasst»', /Auf die Breite eingepasst/.test(band));

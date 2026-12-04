@@ -2625,7 +2625,7 @@
   def('zoom.einpassen', function () { return O().inhaltBreite && O().inhaltBreite() > 0 ? true : 'Die Breite der Seite ist noch nicht bekannt (die Ansicht lädt noch).'; }, function () {
     var h = O().huelle(), b = h && h.querySelector('.lw-ho-buehne'), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!b || !f) return false;
     var z = R.einpassZoom(b.clientWidth, O().inhaltBreite()); if (!z) { toast('Die Breite der Seite ist nicht bekannt.'); return false; }
-    return zoom(z, 'Einpassen (Seitenbreite): Zoom ');
+    return zoom(z, 'Auf die Breite eingepasst: Zoom ');
   });
   function zoom(z, text) { var h = O().huelle(), f = h && h.querySelector('.lw-ho-buehne iframe'); if (!f) return false; B.zoom = z; f.style.zoom = z === 1 ? '' : String(Math.round(z * 100) / 100); toast((text || 'Zoom ') + Math.round(z * 100) + ' %'); return true; }   // text: mac-cknoepfe
   def('zaehlen.zeigen', function () { return true; }, function () {
