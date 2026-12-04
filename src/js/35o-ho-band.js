@@ -934,6 +934,143 @@
   R.leeresOriginal = function (titel) {
     return '<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n<title>' + esc(titel || 'Neues Dokument') + '</title>\n<style>\n@page{size:A4;margin:0}\nbody{margin:0;background:#eee;font:11pt/1.45 "Century Gothic",Arial,sans-serif;color:#2C100E}\n.page{width:210mm;height:297mm;box-sizing:border-box;padding:20mm;margin:0 auto 8mm;background:#fff;overflow:hidden;position:relative}\n@media print{body{background:none}.page{margin:0;break-after:page}}\n</style>\n</head>\n<body>\n<section class="page">\n<h1>' + esc(titel || 'Neues Dokument') + '</h1>\n<p>Text</p>\n</section>\n</body>\n</html>\n';
   };
+  /* ---------- Block 3 (nacht-band): Stilblock mit eigenem Inhalt, Seite (quer, Format, Ränder, Titel), Fussnoten, Nummerierung ---------- */
+  R.stilBlockMit = function (a, art, css) {   // <style data-lw-stil="art"> mit diesem Inhalt; css null = Block weg
+    var da = 0; a.el.forEach(function (n, i) { if (!da && n.tagName === 'style' && attr(n, 'data-lw-stil') === art) da = i + 1; });
+    if (da) {
+      if (css === null) return Q().entferne(a, da);
+      var L = ort(knoten(a, da)); if (a.src.slice(L.startTag.endOffset, L.endTag.startOffset) === css) return a.src;
+      return a.src.slice(0, L.startTag.endOffset) + css + a.src.slice(L.endTag.startOffset);
+    }
+    if (css === null) return a.src;
+    var html = '<style data-lw-stil="' + escA(art) + '">' + css + '</style>';
+    for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, html, 'ende');
+    for (var j = 0; j < a.el.length; j++) if (a.el[j].tagName === 'body') return Q().fuegeEin(a, j + 1, html, 'anfang');
+    return fehl('aufbau');
+  };
+  R.stilBlockLies = function (a, art) { for (var i = 0; i < a.el.length; i++) { var n = a.el[i]; if (n.tagName === 'style' && attr(n, 'data-lw-stil') === art) { var L = ort(n); return a.src.slice(L.startTag.endOffset, L.endTag.startOffset); } } return null; };
+  /* Seite quer: Kennzeichen an der Seite, Masse getauscht; Druck über eine benannte Seite (@page lw-quer) */
+  R.STIL.quer = ':is(section,div,article).page[data-lw-seite="quer"]{width:297mm!important;height:210mm!important;min-height:210mm!important;page:lw-quer}@page lw-quer{size:A4 landscape}';
+  R.seiteQuer = function (a, p) { var quer = attr(knoten(a, p), 'data-lw-seite') === 'quer'; return quer ? R.attrs(a, [p], 'data-lw-seite', null) : R.attrsMitStil(a, [p], 'data-lw-seite', 'quer', 'quer'); };
+  R.PAPIER = { A4: [210, 297], A5: [148, 210], A3: [297, 420], Letter: [216, 279] };
+  R.papier = function (a, name) {   // alle Seiten: Breite/Höhe und @page; A4 hoch = Block weg (die Datei bestimmt wieder)
+    if (!R.PAPIER[name]) return fehl('art');
+    if (name === 'A4') return R.stilBlockMit(a, 'papier', null);
+    var m = R.PAPIER[name];
+    return R.stilBlockMit(a, 'papier', ':is(section,div,article).page:not([data-lw-seite="quer"]){width:' + m[0] + 'mm!important;height:' + m[1] + 'mm!important;min-height:' + m[1] + 'mm!important}@page{size:' + (name === 'Letter' ? 'letter' : name) + '}');
+  };
+  R.papierLies = function (a) { var c = R.stilBlockLies(a, 'papier'); var m = c && /@page\{size:([^}]+)\}/.exec(c); return m ? (m[1] === 'letter' ? 'Letter' : m[1]) : 'A4'; };
+  R.raender = function (a, w) {   // w = {oben, rechts, unten, links} in mm; alles leer = Block weg
+    var v = ['oben', 'rechts', 'unten', 'links'].map(function (k) { var x = String(w[k] == null ? '' : w[k]).trim().replace(',', '.'); return x === '' ? '' : (/^\d+(\.\d+)?$/.test(x) && +x <= 100 ? x : NaN); });
+    if (v.some(function (x) { return x !== x; })) return fehl('zahl');
+    if (v.every(function (x) { return x === ''; })) return R.stilBlockMit(a, 'raender', null);
+    var css = ['top', 'right', 'bottom', 'left'].map(function (s, i) { return v[i] === '' ? '' : 'padding-' + s + ':' + v[i] + 'mm!important'; }).filter(Boolean).join(';');
+    return R.stilBlockMit(a, 'raender', ':is(section,div,article).page{' + css + '}');
+  };
+  R.raenderSeite = function (a, p, w) {   // nur diese Seite: padding im style-Attribut der Seite (leer = Wert der Datei)
+    var o = {}, falsch = false;
+    [['oben', 'padding-top'], ['rechts', 'padding-right'], ['unten', 'padding-bottom'], ['links', 'padding-left']].forEach(function (x) { var v = String(w[x[0]] == null ? '' : w[x[0]]).trim().replace(',', '.'); if (v === '') o[x[1]] = null; else if (/^\d+(\.\d+)?$/.test(v) && +v <= 100) o[x[1]] = v + 'mm'; else falsch = true; });
+    return falsch ? fehl('zahl') : R.stile(a, [p], o);
+  };
+  R.raenderLies = function (a) { var c = R.stilBlockLies(a, 'raender') || '', o = {}; [['oben', 'top'], ['rechts', 'right'], ['unten', 'bottom'], ['links', 'left']].forEach(function (x) { var m = new RegExp('padding-' + x[1] + ':([\\d.]+)mm').exec(c); o[x[0]] = m ? m[1] : ''; }); return o; };
+  R.titel = function (a, text) {   // <title> setzen (oder im head anlegen)
+    var t = 0; a.el.forEach(function (n, i) { if (!t && n.tagName === 'title') t = i + 1; });
+    var neu = escT(String(text).replace(/\s+/g, ' ').trim());
+    if (t) { var L = ort(knoten(a, t)); return a.src.slice(0, L.startTag.endOffset) + neu + a.src.slice(L.endTag.startOffset); }
+    for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'head') return Q().fuegeEin(a, i + 1, '<title>' + neu + '</title>', 'anfang');
+    return fehl('aufbau');
+  };
+  R.titelLies = function (a) { for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === 'title') return textliste(a.el[i], []).map(function (t) { return t.value; }).join(''); return ''; };
+  /* Fussnoten: Verweis <sup data-lw-fnref="id"><a href="#lw-fn-id">N</a></sup>, Text am Ende der Seite in <aside data-lw-fussnoten>.
+     Nummern stehen als Text in der Datei (auch für Word/PDF) und werden bei jedem Einfügen/Löschen in einem Schritt neu gezählt. */
+  R.STIL.fussnoten = '[data-lw-fnref]>a{text-decoration:none}aside[data-lw-fussnoten]{margin-top:6mm;border-top:.5pt solid currentColor;padding-top:2mm;font-size:8.5pt}aside[data-lw-fussnoten]>p{margin:0 0 1mm}[data-lw-fnnr]{vertical-align:super;font-size:75%}[data-lw-fn]>a:last-child{text-decoration:none}';
+  function fnTeile(a, q) {   // Notiz: Nummer-span und Rücksprung-Link
+    var n = knoten(a, q), k = kinder(n).filter(function (x) { return x.tagName; });
+    return { nr: k.filter(function (x) { return attr(x, 'data-lw-fnnr') != null; })[0], zurueck: k.filter(function (x) { return x.tagName === 'a'; }).pop() };
+  }
+  R.fussnoten = function (a) {   // [{id, ref (q), note (q), text, seite}] in der Reihenfolge der Notizen
+    var refs = {}, l = [];
+    a.el.forEach(function (n, i) { var id = attr(n, 'data-lw-fnref'); if (id != null) refs[id] = i + 1; });
+    a.el.forEach(function (n, i) {
+      var id = attr(n, 'data-lw-fn'); if (id == null) return;
+      var t = fnTeile(a, i + 1), L = ort(n), von = t.nr ? ort(t.nr).endOffset : L.startTag.endOffset, bis = t.zurueck ? ort(t.zurueck).startOffset : L.endTag.startOffset;
+      var text = a.src.slice(von, bis).replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+      l.push({ id: id, ref: refs[id] || 0, note: i + 1, seite: R.seiteVon(a, i + 1), text: text });
+    });
+    return l;
+  };
+  R.fussnotenNummern = function (a) {   // Nummern 1, 2, 3 … in der Reihenfolge der Verweise; Verweis und Notiz bekommen dieselbe
+    var nr = {}, z = 0, aend = [];
+    a.el.forEach(function (n) { var id = attr(n, 'data-lw-fnref'); if (id != null && !nr[id]) nr[id] = String(++z); });
+    function setze(n, wert) { if (!n) return; var L = ort(n); if (!L.endTag) return; if (a.src.slice(L.startTag.endOffset, L.endTag.startOffset) !== wert) aend.push([L.startTag.endOffset, L.endTag.startOffset, wert]); }
+    a.el.forEach(function (n, i) {
+      var id = attr(n, 'data-lw-fnref'); if (id != null) setze(kinder(n).filter(function (x) { return x.tagName === 'a'; })[0], nr[id]);
+      id = attr(n, 'data-lw-fn'); if (id != null && nr[id]) setze(fnTeile(a, i + 1).nr, nr[id]);
+    });
+    var src = a.src; aend.sort(function (x, y) { return y[0] - x[0]; }).forEach(function (e) { src = src.slice(0, e[0]) + e[2] + src.slice(e[1]); });
+    return src;
+  };
+  R.fussnoteEin = function (a, m, text) {   // m = Textstelle (wie htmlAnStelle); Notiz auf derselben Seite in der Reihenfolge der Verweise
+    text = String(text || '').trim(); if (!text) return fehl('leer');
+    var ids = R.fussnoten(a).map(function (f) { return +f.id || 0; }), id = String((ids.length ? Math.max.apply(null, ids) : 0) + 1);
+    var src = R.htmlAnStelle(a, m, '<sup data-lw-fnref="' + id + '"><a href="#lw-fn-' + id + '" id="lw-fnref-' + id + '">0</a></sup>');
+    if (istFehler(src)) return src;
+    var b = Q().analysiere(src), ref = 0; b.el.forEach(function (n, i) { if (attr(n, 'data-lw-fnref') === id) ref = i + 1; });
+    var p = R.seiteVon(b, ref), note = '<p data-lw-fn="' + id + '" id="lw-fn-' + id + '"><span data-lw-fnnr="">0</span> ' + escT(text) + ' <a href="#lw-fnref-' + id + '" aria-label="zurück zum Text">↩</a></p>';
+    var aside = 0, vorher = 0;
+    b.el.forEach(function (n, i) { if (!aside && attr(n, 'data-lw-fussnoten') != null && (p ? R.seiteVon(b, i + 1) === p : true)) aside = i + 1; });
+    if (aside) {   // nach der letzten Notiz dieses Kastens, deren Verweis vor dem neuen steht
+      R.fussnoten(b).forEach(function (f) { if (f.id !== id && f.ref && f.ref < ref && knoten(b, f.note).parentNode === knoten(b, aside)) vorher = f.note; });
+      src = vorher ? Q().fuegeEin(b, vorher, note, 'nach') : Q().fuegeEin(b, aside, note, 'anfang');
+    } else {
+      var ziel = p; if (!ziel) b.el.forEach(function (n, i) { if (n.tagName === 'body') ziel = i + 1; });
+      if (!ziel) return fehl('aufbau');
+      src = Q().fuegeEin(b, ziel, '<aside data-lw-fussnoten="">' + note + '</aside>', 'ende');
+    }
+    if (istFehler(src)) return src;
+    src = R.fussnotenNummern(Q().analysiere(src));
+    return R.stilBlock(Q().analysiere(src), 'fussnoten');
+  };
+  R.fussnoteText = function (a, id, text) {   // Text der Notiz ersetzen (Nummer und Rücksprung bleiben)
+    text = String(text || '').trim(); if (!text) return fehl('leer');
+    var f = R.fussnoten(a).filter(function (x) { return x.id === String(id); })[0]; if (!f) return fehl('fn');
+    var n = knoten(a, f.note), L = ort(n), t = fnTeile(a, f.note);
+    var von = t.nr ? ort(t.nr).endOffset : L.startTag.endOffset, bis = t.zurueck ? ort(t.zurueck).startOffset : L.endTag.startOffset;
+    return a.src.slice(0, von) + ' ' + escT(text) + (t.zurueck ? ' ' : '') + a.src.slice(bis);
+  };
+  R.fussnoteWeg = function (a, id) {   // Verweis und Notiz weg (leerer Kasten mit), dann neu nummerieren
+    var f = R.fussnoten(a).filter(function (x) { return x.id === String(id); })[0]; if (!f) return fehl('fn');
+    var aside = knoten(a, f.note).parentNode, rest = kinder(aside).filter(function (x) { return x.tagName && x !== knoten(a, f.note); }).length;
+    var qs = [!rest && attr(aside, 'data-lw-fussnoten') != null && aside.lwQ ? aside.lwQ : f.note]; if (f.ref) qs.push(f.ref);
+    var src = a.src; absteigend(a, qs).forEach(function (q) { src = Q().entferne(mitSrc(a, src), q); });
+    return R.fussnotenNummern(Q().analysiere(src));
+  };
+  /* Nummerierung: Liste bearbeiten (Format, Start), neu beginnen, benannte Listen (data-lw-liste + Stilblock je Name) */
+  R.LISTENFORMAT = { '1': 'decimal', a: 'lower-alpha', A: 'upper-alpha', i: 'lower-roman', I: 'upper-roman' };
+  R.listeVon = function (a, q) { for (var n = knoten(a, q); n && n.tagName; n = n.parentNode) if ((n.tagName === 'ol' || n.tagName === 'ul') && n.lwQ) return n.lwQ; return 0; };
+  R.listeBearbeiten = function (a, lq, typ, start) {
+    var n = knoten(a, lq); if (!n || n.tagName !== 'ol') return fehl('ol');
+    if (typ != null && !R.LISTENFORMAT[typ]) return fehl('art');
+    var s = String(start == null ? '' : start).trim(); if (s !== '' && !/^-?\d{1,6}$/.test(s)) return fehl('zahl');
+    var src = R.attrs(a, [lq], 'start', s === '' || s === '1' ? null : s);
+    return istFehler(src) ? src : R.attrs(Q().analysiere(src), [lq], 'type', typ == null || typ === '1' ? null : typ);
+  };
+  R.neuBeginnen = function (a, lq) { var n = knoten(a, lq); if (!n || n.tagName !== 'ol') return fehl('ol'); return attr(n, 'start') == null ? fehl('eins') : R.attrs(a, [lq], 'start', null); };
+  R.listenNamen = function (a) { var g = {}, l = []; a.el.forEach(function (n) { var v = attr(n, 'data-lw-liste'); if (v != null && !g[v]) { g[v] = 1; l.push(v); } }); return l; };
+  R.listeDefinieren = function (a, lq, name) {   // die Liste wird zum Vorbild: Name als data-lw-liste
+    var n = knoten(a, lq); if (!n || !/^(ol|ul)$/.test(n.tagName)) return fehl('ol'); name = String(name || '').trim(); if (!name || /["<>&]/.test(name)) return fehl('name');
+    if (R.listenNamen(a).indexOf(name) >= 0) return fehl('schon');
+    return R.attrs(a, [lq], 'data-lw-liste', name);
+  };
+  R.listeAnwenden = function (a, lq, name) {   // Liste bekommt Element (ol/ul), class, type und Namen des Vorbilds (gleiches Aussehen über die Klassen der Datei)
+    var vorbild = null; a.el.forEach(function (n) { if (!vorbild && attr(n, 'data-lw-liste') === name) vorbild = n; });
+    if (!vorbild) return fehl('leer');
+    var n = knoten(a, lq); if (!n || !/^(ol|ul)$/.test(n.tagName)) return fehl('ol'); if (n === vorbild) return fehl('schon');
+    var src = a.src;
+    [['data-lw-liste', name], ['class', attr(vorbild, 'class')], ['type', attr(vorbild, 'type')]].forEach(function (x) { var b = Q().analysiere(src), r = R.attrs(b, [lq], x[0], x[1] == null ? null : x[1]); if (!istFehler(r)) src = r; });
+    if (n.tagName !== vorbild.tagName) { var r = Q().benenneUm(Q().analysiere(src), lq, vorbild.tagName); if (istFehler(r)) return r; src = r; }
+    return src;
+  };
 })();
 
 /* =====================================================================================
@@ -1898,6 +2035,115 @@
     }, function (e) { if (fp) fp.weg(); toast('Die Rechtschreibung liess sich nicht laden: ' + (e && e.message || e)); return false; });
   });
 
+  /* ---------- Block 3 (nacht-band): Seite (quer, Papier, Ränder, Titel, Seitenzahl), Fussnoten, Nummerierung ---------- */
+  TEXTE.ol = 'Zuerst in eine nummerierte Liste klicken.';
+  TEXTE.liste = 'Zuerst in eine Liste klicken.';
+  TEXTE.eins = 'Die Liste beginnt schon bei 1.';
+  TEXTE.name = 'Bitte einen Namen ohne " < > & angeben.';
+  TEXTE.fn = 'Diese Fussnote gibt es nicht mehr.';
+  if (!TEXTE.aufbau) TEXTE.aufbau = 'Die Datei hat keinen head- und keinen body-Teil.';
+  /* Änderung nur im head (Stilblock, title): alles im body rückt um gleich viele Elemente; die Wahl wandert mit */
+  function wahlVerschoben(a, neu) {
+    var w = O().wahl(); if (!w || !w.q || typeof neu !== 'string') return undefined;
+    try { var b = Q().analysiere(neu), d = b.el.length - a.el.length; if (!d) return undefined; return { waehle: b.el[w.q + d - 1].sourceCodeLocation.startOffset }; } catch (e) { return undefined; }
+  }
+  B.wahlVerschoben = wahlVerschoben;
+  function kn(a, q) { return q >= 1 && q <= a.el.length ? a.el[q - 1] : null; }
+  function at(n, name) { var l = (n && n.attrs) || []; for (var i = 0; i < l.length; i++) if (l[i].name === name) return l[i].value; return null; }
+  function seitenGrund() { return R.seiten(O().analyse()).length ? true : TEXTE.seite; }
+  function aktSeite() { var a = O().analyse(), w = O().wahl(); return w && w.q ? R.seiteVon(a, w.q) : 0; }
+  def('seite.quer', seiteGrund, function (arg) {
+    var a = O().analyse(), p = aktSeite(), quer = R.attr(a, p, 'data-lw-seite') === 'quer';
+    if ((arg === 'hoch' && !quer) || (arg === 'quer' && quer)) { toast('Die Seite steht schon so.'); return false; }
+    var neu = R.seiteQuer(a, p); return schreibe(quer ? 'Seite hoch' : 'Seite quer', neu, wahlVerschoben(a, neu));
+  }, { gedrueckt: function () { var p = aktSeite(); return !!(p && R.attr(O().analyse(), p, 'data-lw-seite') === 'quer'); } });
+  var PAPIER_NAMEN = { A4: 'A4 (210 × 297 mm, wie die Datei)', A5: 'A5 (148 × 210 mm)', A3: 'A3 (297 × 420 mm)', Letter: 'Letter (216 × 279 mm)' };
+  def('seite.format', seitenGrund, function (arg) {
+    var name = arg && (arg.papier || arg);
+    if (typeof name === 'string') { var a = O().analyse(), neu = R.papier(a, name); return schreibe('Papierformat ' + name, neu, wahlVerschoben(a, neu)); }
+    var jetzt = R.papierLies(O().analyse());
+    menuBei(document.activeElement, Object.keys(PAPIER_NAMEN).map(function (k) { return { text: (k === jetzt ? '✓ ' : '') + PAPIER_NAMEN[k], aktion: function () { B.fuehre('seite.format', k); } }; }), 'Papierformat (alle Seiten)');
+    return true;
+  });
+  def('panel:seitenformat', seitenGrund, function (arg) {
+    if (arg === 'hoch' || arg === 'quer') return B.fuehre('seite.quer', arg);
+    var p = aktSeite(), quer = p && R.attr(O().analyse(), p, 'data-lw-seite') === 'quer';
+    var e = p ? [{ text: (quer ? '' : '✓ ') + 'Hochformat (diese Seite)', aktion: function () { B.fuehre('seite.quer', 'hoch'); } }, { text: (quer ? '✓ ' : '') + 'Querformat (diese Seite)', aktion: function () { B.fuehre('seite.quer', 'quer'); } }, 'trenner'] : [];
+    e.push({ text: 'Papierformat …', aktion: function () { B.fuehre('seite.format'); } });
+    menuBei(document.activeElement, e, 'Seitenformat'); return true;
+  });
+  def('panel:raender', seitenGrund, function () {
+    var a = O().analyse(), p = aktSeite(), alle = R.raenderLies(a), f = function (k) { return R.stilWert(a, p, { oben: 'padding-top', rechts: 'padding-right', unten: 'padding-bottom', links: 'padding-left' }[k]) || ''; };
+    var felder = [{ name: 'bereich', label: 'Gilt für', art: 'wahl', optionen: p ? [['alle', 'Alle Seiten'], ['seite', 'Nur die gewählte Seite']] : [['alle', 'Alle Seiten']], wert: 'alle' }];
+    ['oben', 'rechts', 'unten', 'links'].forEach(function (k) { felder.push({ name: k, label: k.charAt(0).toUpperCase() + k.slice(1) + ' (mm; leer = wie in der Datei)', wert: alle[k] || (p ? f(k).replace(/mm$/, '') : '') }); });
+    return B.formular('Seitenränder', felder, 'Übernehmen').then(function (r) {
+      if (!r) return false; var b = O().analyse();
+      if (r.bereich === 'seite' && p) return schreibe('Seitenränder dieser Seite', R.raenderSeite(b, p, r));
+      var neu = R.raender(b, r); return schreibe('Seitenränder', neu, wahlVerschoben(b, neu));
+    });
+  });
+  def('panel:titel', function () { return true; }, function () {
+    return ui.eingabe('Titel des Dokuments', 'Titel (steht im Browser-Reiter und in der PDF)', R.titelLies(O().analyse()), 'Übernehmen').then(function (v) {
+      if (v === null || v === undefined) return false; var a = O().analyse(), neu = R.titel(a, v); return schreibe('Titel', neu, wahlVerschoben(a, neu));
+    });
+  });
+  def('panel:seitenzahl', function () { return true; }, function () { var n = R.seiten(O().analyse()).length; toast(n ? n + (n === 1 ? ' Seite' : ' Seiten') + ' (section/div mit Klasse «page»).' : TEXTE.seite); return true; });
+  /* Fussnoten */
+  function fnBei() { var a = O().analyse(), w = O().wahl(); if (!w || !w.q) return null; for (var n = kn(a, w.q); n && n.tagName; n = n.parentNode) { var id = at(n, 'data-lw-fnref'); if (id == null) id = at(n, 'data-lw-fn'); if (id != null) return id; } return null; }
+  def('fussnote.einfuegen', function () { return true; }, function () {
+    return stelle().then(function (z) {
+      if (z.fehler) return schreibe('Fussnote', z);
+      return ui.eingabe('Fussnote einfügen', 'Text der Fussnote', '', 'Einfügen').then(function (v) { return v && v.trim() ? schreibe('Fussnote einfügen', R.fussnoteEin(O().analyse(), z.m, v), { umbruch: true }) : false; });
+    });
+  });
+  def('fussnote.bearbeiten', function () { return fnBei() != null ? true : 'Zuerst eine Fussnote (Nummer im Text oder Text unten) anklicken.'; }, function (arg) {
+    var id = (arg && arg.id) || fnBei(), f = R.fussnoten(O().analyse()).filter(function (x) { return x.id === String(id); })[0];
+    if (!f) { toast(TEXTE.fn); return false; }
+    return ui.eingabe('Fussnote ' + id + ' bearbeiten', 'Text der Fussnote (leer = Fussnote samt Nummer im Text löschen)', f.text, 'Übernehmen').then(function (v) {
+      if (v === null || v === undefined) return false; var a = O().analyse();
+      return v.trim() ? schreibe('Fussnote bearbeiten', R.fussnoteText(a, id, v)) : schreibe('Fussnote löschen', R.fussnoteWeg(a, id), { umbruch: true });
+    });
+  });
+  def('fussnoten.zeigen', function () { return true; }, function () {
+    var a = O().analyse(), l = R.fussnoten(a); if (!l.length) { toast('Die Datei hat keine Fussnoten (data-lw-fn).'); return false; }
+    var nr = {}, z = 0; a.el.forEach(function (n) { var id = at(n, 'data-lw-fnref'); if (id != null && !nr[id]) nr[id] = ++z; });
+    menuBei(document.activeElement, l.map(function (f) { return { text: (nr[f.id] || '–') + ' ' + f.text.slice(0, 60), aktion: function () { O().waehle(f.ref || f.note); } }; }), 'Fussnoten (' + l.length + ')');
+    return true;
+  });
+  def('fussnote.band', function () { return true; }, function () {
+    menuBei(document.activeElement, [{ text: 'Fussnote an der Schreibmarke einfügen …', aktion: function () { B.fuehre('fussnote.einfuegen'); } }, { text: 'Alle Fussnoten zeigen', aktion: function () { B.fuehre('fussnoten.zeigen'); } }], 'Fussnote');
+    return true;
+  });
+  /* Nummerierung */
+  function listeQ(tag) { var a = O().analyse(), w = O().wahl(); if (!w || !w.q) return 0; var q = R.listeVon(a, w.q); return q && (!tag || kn(a, q).tagName === tag) ? q : 0; }
+  function olGrund() { return listeQ('ol') ? true : TEXTE.ol; }
+  function listeGrund() { return listeQ() ? true : TEXTE.liste; }
+  var LISTENFORMATE = [['1', '1, 2, 3'], ['a', 'a, b, c'], ['A', 'A, B, C'], ['i', 'i, ii, iii'], ['I', 'I, II, III']];
+  def('nummerierung.bearbeiten', olGrund, function () {
+    var a = O().analyse(), q = listeQ('ol');
+    return B.formular('Liste bearbeiten', [{ name: 'typ', label: 'Zahlenformat', art: 'wahl', optionen: LISTENFORMATE, wert: R.attr(a, q, 'type') || '1' }, { name: 'start', label: 'Beginnt bei', wert: R.attr(a, q, 'start') || '1' }], 'Übernehmen').then(function (r) {
+      return r ? schreibe('Liste bearbeiten', R.listeBearbeiten(O().analyse(), q, r.typ, r.start)) : false;
+    });
+  });
+  def('nummerierung.neuBeginnen', olGrund, function () { return schreibe('Nummerierung neu beginnen', R.neuBeginnen(O().analyse(), listeQ('ol'))); });
+  def('nummerierung.neu', listeGrund, function () {
+    var q = listeQ();
+    return ui.eingabe('Neue Liste aus dieser Liste', 'Name (andere Listen können dann so aussehen wie diese)', 'Liste ' + (R.listenNamen(O().analyse()).length + 1), 'Anlegen').then(function (v) { return v ? schreibe('Liste benennen', R.listeDefinieren(O().analyse(), q, v)) : false; });
+  });
+  def('nummerierung.anwenden', function () { var g = listeGrund(); if (g !== true) return g; return R.listenNamen(O().analyse()).length ? true : 'Es gibt noch keine benannte Liste. «Neue Liste aus dieser Liste» legt eine an.'; }, function (arg) {
+    var q = listeQ(), name = arg && (arg.name || arg);
+    if (typeof name === 'string') return schreibe('Liste anwenden', R.listeAnwenden(O().analyse(), q, name));
+    menuBei(document.activeElement, R.listenNamen(O().analyse()).map(function (n) { return { text: n, aktion: function () { B.fuehre('nummerierung.anwenden', n); } }; }), 'Liste anwenden');
+    return true;
+  });
+  def('panel:liste-segment', zielGrund, function (arg) {
+    if (arg === 'punkte') return B.fuehre('liste.punkt'); if (arg === 'nummern') return B.fuehre('liste.nummer');
+    if (arg === 'keine') { var q = listeQ(); if (!q) { toast('Hier ist keine Liste.'); return false; } return schreibe('Liste aufheben', R.listeAuf(O().analyse(), q), { umbruch: true }); }
+    var q2 = listeQ(), t = q2 && kn(O().analyse(), q2).tagName;
+    menuBei(document.activeElement, [['keine', 'Keine Liste', !t], ['punkte', 'Punkte', t === 'ul'], ['nummern', 'Nummern', t === 'ol']].map(function (x) { return { text: (x[2] ? '✓ ' : '') + x[1], aktion: function () { B.fuehre('panel:liste-segment', x[0]); } }; }), 'Liste');
+    return true;
+  });
+
   /* ---------- Gründe für alles, was (noch) nicht gebaut ist ---------- */
   var NUR_WERKZEUG = 'Gilt nur für Dokumente im Werkzeug. Im Original-Modus gibt es dafür kein Gegenstück in der HTML.';
   var NUR_ANSICHT = 'Nur Ansicht im Werkzeug-Modell; die Vorschau des Originals zeigt die Datei, wie der Browser sie druckt.';
@@ -1916,8 +2162,8 @@
     'autotext.einfuegen': 'Autotext: noch nicht gebaut (Aufwand klein).', 'autotext.zeigen': 'Autotext: noch nicht gebaut.', 'felder.zeigen': 'Felder: oben «Felder» im Kopf des Original-Modus (35h).',
     'serie.zeigen': 'Seriendruck gibt es für HTML nicht (nicht übertragbar).',     'medium.einfuegen': 'Audio/Video: noch nicht gebaut (Aufwand klein).', 'glossar.einfuegen': 'Glossar: noch nicht gebaut.', 'literatur.einfuegen': 'Literatur: noch nicht gebaut.', 'sprungkarten.einfuegen': 'Sprungkarten: noch nicht gebaut.',
     'nachschlagen.galerie': 'Nachschlagen: noch nicht gebaut.', 'vorlagenpaket.zeigen': NUR_WERKZEUG, 'blattdesign.zeigen': NUR_WERKZEUG, 'design.zeigen': 'Designs: gelten für Werkzeug-Dokumente; im Original die Stilregeln rechts (35j).', 'design.anwenden': 'Designs: gelten für Werkzeug-Dokumente.',
-    'seite.wasserzeichen': 'Wasserzeichen: noch nicht gebaut (Aufwand klein: Hintergrundbild der Seiten).', 'seite.quer': 'Querformat: noch nicht gebaut (Aufwand mittel: @page und Seitenmasse in 35j).', 'seite.doppelseiten': 'Doppelseiten: noch nicht gebaut.',
-    'tabs.dialog': 'Tabstopps: noch nicht gebaut (Davids Ja: Annäherung mit Füllpunkten folgt).', 'fussnote.band': 'Fussnoten: noch nicht gebaut (Aufwand mittel).', 'fussnoten.zeigen': 'Fussnoten: noch nicht gebaut.',
+    'seite.doppelseiten': 'Doppelseiten: noch nicht gebaut.',
+    'tabs.dialog': 'Tabstopps: noch nicht gebaut (Davids Ja: Annäherung mit Füllpunkten folgt).',
     'verweise.zeigen': 'Verweise: «Verweis» setzt Links auf Sprungziele; eine Liste ist noch nicht gebaut.', 'spruenge.zeigen': 'Sprünge: noch nicht gebaut.', 'verzeichnis.kuerzel': 'Verzeichnis-Kürzel: noch nicht gebaut.', 'hilfe.grammatik': 'Grammatik: noch nicht gebaut.', 'hilfe.synonyme': 'Synonyme: noch nicht gebaut.',     'vorlesen.zeigen': 'Vorlesen: noch nicht gebaut.', 'hilfe.uebersetzen': 'Übersetzen: noch nicht gebaut.', 'sprache.pruefsprache': 'Prüfsprache: noch nicht gebaut (lang-Attribut).',
     'vergleich.zeigen': 'Vergleichen: noch nicht gebaut.', 'schutz.zeigen': 'Schutz: «Sperren» im Reiter Element setzt data-lw-gesperrt; ein Dialog ist noch nicht gebaut.', 'fassung.zeigen': 'Fassung: «Fassung» im Reiter Element setzt data-lw-fassung; die Umschaltung ist noch nicht gebaut.',
     'notizen.zeigen': 'Notizen: «Notiz» im Reiter Element setzt data-lw-notiz; die Ansicht ist noch nicht gebaut.', 'zeichnen.zeigen': 'Zeichnen: noch nicht gebaut.', 'aufnahme.zeigen': 'Aufnahme: nur Ansicht; noch nicht gebaut.',

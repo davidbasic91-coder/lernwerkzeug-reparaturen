@@ -236,5 +236,40 @@ module.exports = function (T) {
   gleich('C18 Barrierefreiheit HTML', R.barrierefreiHtml(pb).map(function (f) { return f.art + ':' + f.text.slice(0, 20); }),
     ['muss:Der Titel der Seite ', 'muss:Die Sprache der Seit', 'sollte:Überschrift springt ', 'muss:Bild ohne Alternativ', 'sollte:Alternativtext ist e', 'muss:Link ohne lesbaren N', 'sollte:Tabelle ohne Kopfzel']);
   gleich('C18 saubere Datei: nichts', R.barrierefreiHtml(Q.analysiere('<!DOCTYPE html><html lang="de"><head><title>T</title></head><body><h1>A</h1><h2>B</h2><img src="a.png" alt="Ein Kind"><table><tr><th>K</th></tr></table></body></html>')), []);
+
+  /* C19 Block 3: Seite quer, Papierformat, Ränder, Titel, Fussnoten, Nummerierung */
+  var PG = '<!DOCTYPE html><html><head><title>Alt</title></head><body>\n<section class="page"><h1>Kopf</h1><p>Ein Satz hier.</p><ol><li>a</li></ol><ul class="pk"><li>b</li></ul></section>\n<section class="page"><p>Zweite Seite.</p><ol start="3" type="a"><li>c</li></ol></section>\n</body></html>';
+  var pg = Q.analysiere(PG), sq = function (nr) { return qVon(pg, 'section', nr); }, ohneStil = function (x) { return x.replace(/<style data-lw-stil="[^"]*">[^<]*<\/style>/g, ''); };
+  s = R.seiteQuer(pg, sq(0)); diff('C19 Seite quer', PG, s); enthaelt('C19 Seite quer: Kennzeichen', s, '<section class="page" data-lw-seite="quer">'); enthaelt('C19 Seite quer: Druck', s, '@page lw-quer{size:A4 landscape}');
+  gleich('C19 Seite wieder hoch = Original (ohne Stilblock)', ohneStil(R.seiteQuer(Q.analysiere(s), qVon(Q.analysiere(s), 'section', 0))), PG);
+  s = R.papier(pg, 'A5'); diff('C19 Papierformat A5', PG, s); enthaelt('C19 A5 Masse', s, 'width:148mm!important;height:210mm!important'); gleich('C19 Papierformat lesen', R.papierLies(Q.analysiere(s)), 'A5');
+  gleich('C19 Papierformat A4 = Original', R.papier(Q.analysiere(s), 'A4'), PG); gleich('C19 Papierformat unbekannt', R.papier(pg, 'B9'), { fehler: 'art' });
+  s = R.raender(pg, { oben: '20', rechts: '', unten: '', links: '15,5' }); diff('C19 Ränder alle Seiten', PG, s); enthaelt('C19 Ränder Werte', s, '{padding-top:20mm!important;padding-left:15.5mm!important}');
+  gleich('C19 Ränder lesen', R.raenderLies(Q.analysiere(s)), { oben: '20', rechts: '', unten: '', links: '15.5' });
+  gleich('C19 Ränder leer = Original', R.raender(Q.analysiere(s), {}), PG); gleich('C19 Ränder ungültig', R.raender(pg, { oben: 'x' }), { fehler: 'zahl' });
+  s = R.raenderSeite(pg, sq(1), { oben: '10' }); diff('C19 Ränder nur diese Seite', PG, s, { alt: '', neu: ' style="padding-top:10mm"' });
+  s = R.titel(pg, 'Neu & <gut>'); diff('C19 Titel', PG, s, { alt: 'Alt', neu: 'Neu &amp; &lt;gut>' }); gleich('C19 Titel lesen', R.titelLies(Q.analysiere(s)), 'Neu & <gut>');
+  var pp = qVon(pg, 'p', 0), hh = qVon(pg, 'h1', 0);
+  s = R.fussnoteEin(pg, { q: pp, i0: 0, o0: 3 }, 'Quelle A'); diff('C19 Fussnote einfügen', PG, s);
+  enthaelt('C19 Fussnote: Verweis', s, '<p>Ein<sup data-lw-fnref="1"><a href="#lw-fn-1" id="lw-fnref-1">1</a></sup> Satz hier.</p>');
+  enthaelt('C19 Fussnote: Notiz am Ende der Seite', s, '<aside data-lw-fussnoten=""><p data-lw-fn="1" id="lw-fn-1"><span data-lw-fnnr="">1</span> Quelle A <a href="#lw-fnref-1" aria-label="zurück zum Text">↩</a></p></aside></section>');
+  var f1 = Q.analysiere(s), s2 = R.fussnoteEin(f1, { q: qVon(f1, 'h1', 0), i0: 0, o0: 4 }, 'Vorne'); diff('C19 zweite Fussnote davor', s, s2);
+  enthaelt('C19 zweite Fussnote: neu nummeriert', s2, '<h1>Kopf<sup data-lw-fnref="2"><a href="#lw-fn-2" id="lw-fnref-2">1</a></sup></h1><p>Ein<sup data-lw-fnref="1"><a href="#lw-fn-1" id="lw-fnref-1">2</a></sup>');
+  enthaelt('C19 zweite Fussnote: Notizen in Verweisreihenfolge', s2, '<span data-lw-fnnr="">1</span> Vorne <a href="#lw-fnref-2" aria-label="zurück zum Text">↩</a></p><p data-lw-fn="1" id="lw-fn-1"><span data-lw-fnnr="">2</span> Quelle A');
+  gleich('C19 Fussnoten lesen', R.fussnoten(Q.analysiere(s2)).map(function (f) { return f.id + ':' + f.text; }), ['2:Vorne', '1:Quelle A']);
+  var s3 = R.fussnoteText(Q.analysiere(s2), '1', 'Quelle B'); diff('C19 Fussnote bearbeiten', s2, s3, { alt: 'A', neu: 'B' });
+  var s4 = R.fussnoteWeg(Q.analysiere(s2), '2'); diff('C19 Fussnote löschen', s2, s4); gleich('C19 Fussnote löschen: Rest neu nummeriert = eine Fussnote', s4, s.replace('<title>Alt</title>', '<title>Alt</title>'));
+  gleich('C19 letzte Fussnote löschen = Original (ohne Stilblock)', ohneStil(R.fussnoteWeg(Q.analysiere(s4), '1')), PG);
+  gleich('C19 Fussnote ohne Text', R.fussnoteEin(pg, { q: pp, i0: 0, o0: 3 }, ' '), { fehler: 'leer' });
+  var ol1 = qVon(pg, 'ol', 0), ol2 = qVon(pg, 'ol', 1), ul1 = qVon(pg, 'ul', 0);
+  gleich('C19 Liste von li', R.listeVon(pg, qVon(pg, 'li', 0)), ol1);
+  s = R.listeBearbeiten(pg, ol1, 'A', '5'); diff('C19 Liste bearbeiten', PG, s); enthaelt('C19 Liste bearbeiten: Werte', s, '<ol start="5" type="A"><li>a</li></ol>');
+  gleich('C19 Liste bearbeiten 1 und Start 1 = Original', R.listeBearbeiten(Q.analysiere(s), ol1, '1', '1'), PG);
+  gleich('C19 Liste bearbeiten: Aufzählung', R.listeBearbeiten(pg, ul1, 'A', '1'), { fehler: 'ol' }); gleich('C19 Liste bearbeiten: Start ungültig', R.listeBearbeiten(pg, ol1, '1', 'x'), { fehler: 'zahl' });
+  s = R.neuBeginnen(pg, ol2); diff('C19 Nummerierung neu beginnen', PG, s, { alt: 'start="3" ', neu: '' }); gleich('C19 neu beginnen: schon bei 1', R.neuBeginnen(pg, ol1), { fehler: 'eins' });
+  s = R.listeDefinieren(pg, ul1, 'Punkte'); diff('C19 Neue Liste aus dieser Liste', PG, s, { alt: '', neu: ' data-lw-liste="Punkte"' }); gleich('C19 Listennamen', R.listenNamen(Q.analysiere(s)), ['Punkte']);
+  gleich('C19 Name doppelt', R.listeDefinieren(Q.analysiere(s), ol1, 'Punkte'), { fehler: 'schon' });
+  var s5 = R.listeAnwenden(Q.analysiere(s), ol1, 'Punkte'); diff('C19 Liste anwenden', s, s5); enthaelt('C19 Liste anwenden: wie das Vorbild', s5, '<ul data-lw-liste="Punkte" class="pk"><li>a</li></ul>');
+  gleich('C19 Liste anwenden: unbekannter Name', R.listeAnwenden(pg, ol1, 'Nichts'), { fehler: 'leer' });
   T.fehler = (T.fehler || 0) + fehler0; T.ok = (T.ok || 0) + ok0;
 };
