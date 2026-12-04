@@ -63,7 +63,8 @@ const MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json
       return {offen:!!LW.hoOriginal.offen(),gleich:LW.hoOriginal.quelle()===${JSON.stringify(text)}};})()`);};
   const pruefDl=async(k,soll)=>{const d=await dl();log(k,{datei:d&&d.datei,sha:d&&d.sha.slice(0,16),gleich:!!d&&d.sha===soll});return d;};
   try{
-    await send('Page.enable');await send('Runtime.enable');await send('DOM.enable');await send('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:false,flatten:true});
+    await send('Page.enable');await send('Runtime.enable');await send('DOM.enable');
+    { const o0=ws.onmessage; ws.onmessage=m=>{ try{ const d=JSON.parse(m.data); if(d.method==='Page.javascriptDialogOpening'){ log('beforeunload-Dialog (Browser fragt vor dem Neuladen, nach echter Mausgeste), bestätigt',String(d.params.type)); send('Page.handleJavaScriptDialog',{accept:true}).catch(()=>{}); } }catch(e){} o0(m); }; }await send('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:false,flatten:true});
     await send('Browser.setDownloadBehavior',{behavior:'allowAndName',downloadPath:dlOrdner,eventsEnabled:true});
     await send('Emulation.setDeviceMetricsOverride',{width:1600,height:1000,deviceScaleFactor:1,mobile:false});
     const rd=n=>{const b=fs.readFileSync(path.join(G,'dateien',n));return {n,b,t:b.toString('utf8'),s:sha(b)};};
