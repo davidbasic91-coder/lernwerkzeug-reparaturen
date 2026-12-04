@@ -40,10 +40,32 @@
   /* ---------- Dateien ---------- */
   function hinzufuegen(name, bytes, nachbar) {
     if (Z.dateien.length >= MAX_DATEIEN) { ui.toast('Die Liste ist voll (höchstens ' + MAX_DATEIEN + ' Dateien). Nimm zuerst eine heraus.', 'hinweis'); return Promise.resolve(null); }
-    return K.info(bytes).then(function (info) {
+    return infoMitPasswort(name, bytes).then(function (info) {
+      if (!info) return null;   // nacht/ablehnungen: Passwort-Frage abgebrochen
       var d = { id: 'pw' + (++zaehler), name: freierName(name), bytes: bytes, info: info };
       Z.dateien.unshift(d);
       return aktiviere(d.id).then(function () { return d; });
+    });
+  }
+  /* nacht/ablehnungen: geschützte PDF wie in Acrobat/Word mit Passwort öffnen (vorher: «Das geht hier nicht.»). Falsches Passwort: noch einmal fragen. */
+  function passwortFrage(name, falsch) {
+    return new Promise(function (ok) {
+      var entschieden = false, feld = el('input', { class: 'lw-eingabe', type: 'password', autocomplete: 'off', 'aria-label': 'Passwort' });
+      ui.dialog({
+        titel: 'PDF mit Passwort', breite: 440,
+        inhalt: el('div', null, [el('p', { text: (falsch ? 'Das Passwort passt nicht. ' : '') + '«' + name + '» ist mit einem Passwort geschützt. Gib das Passwort zum Öffnen (oder das Besitzerpasswort) ein. Beim Speichern bleibt der Schutz.' }),
+          el('label', { class: 'lw-feld' }, [el('span', { text: 'Passwort' }), feld])]),
+        knoepfe: [{ text: 'Abbrechen', art: 'ghost' }, { text: 'Öffnen', art: 'haupt', aktion: function () { if (!feld.value) { feld.focus(); return false; } entschieden = true; ok(feld.value); } }],
+        beimSchliessen: function () { if (!entschieden) ok(null); }
+      });
+      setTimeout(function () { try { feld.focus(); } catch (e) { /* egal */ } }, 50);
+    });
+  }
+  W.passwortFrage = passwortFrage;
+  function infoMitPasswort(name, bytes, falsch) {
+    return K.info(bytes).then(null, function (e) {
+      if (!e || e.code !== 'passwort') throw e;
+      return passwortFrage(name, falsch).then(function (pw) { if (pw == null) return null; K.passwortMerken(pw); return infoMitPasswort(name, bytes, true); });
     });
   }
   function dateiLesen(f) {

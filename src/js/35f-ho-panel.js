@@ -104,7 +104,7 @@
   var zwingendOffen = false;
   /* A5-4: im Code-Feld getippter, nicht übernommener Text geht bei keinem gewöhnlichen Neuzeichnen verloren (auch nicht beim Verlassen des Felds) */
   var codeFeld = null;   // { f, code }
-  function codeOffen() { return !!(codeFeld && spalte && spalte.contains(codeFeld.f) && codeFeld.f.value !== codeFeld.code); }
+  function codeOffen() { return !!(codeFeld && spalte && spalte.contains(codeFeld.f) && !codeFeld.f.readOnly && codeFeld.f.value !== codeFeld.code); }   // readOnly: nacht/ablehnungen (Feld wird noch gefüllt)
   function zeichneBald(zwingend) {
     if (!spalte) return;
     if (zwingend) zwingendOffen = true;
@@ -243,15 +243,15 @@
 
   function teilCode(a, q) {
     var tag = knoten(a, q).tagName, code = Q().ausschnitt(a, q);
-    var gross = code.length > 200000;
+    var gross = code.length > 200000;   // nacht/ablehnungen: auch ein sehr grosses Element steht ganz im Feld und lässt sich ändern; nur das Füllen kommt nach dem Zeichnen
     var f = el('textarea', { class: 'lw-ho-code', rows: '10', spellcheck: 'false', 'aria-label': 'Code des gewählten Elements' });
-    f.value = gross ? code.slice(0, 200000) : code;
-    if (gross) f.readOnly = true;
-    codeFeld = { f: f, code: f.value };
+    if (gross) { f.placeholder = 'Der Code wird geladen …'; f.readOnly = true; setTimeout(function () { f.value = code; f.readOnly = false; f.placeholder = ''; }, 0); }
+    else f.value = code;
+    codeFeld = { f: f, code: code };
     f.addEventListener('blur', function () { if (offenWartet) { offenWartet = false; zeichneBald(); } });
     var kn = el('div', { class: 'lw-ho-knoepfe' }, [
       knopf('Code übernehmen', function () {
-        if (gross) { ui.toast('Das Element ist zu gross für das Code-Feld.', 'hinweis'); return; }
+        if (f.readOnly) { ui.toast('Der Code wird noch geladen.', 'hinweis'); return; }   // nacht/ablehnungen (vorher: «zu gross für das Code-Feld»)
         if (f.value === code) { ui.toast('Der Code ist unverändert.', 'hinweis'); return; }
         var a = frisch(q, tag, { code: code }, true); if (!a) return;   // A3-3: nur, wenn das Element noch genau den angezeigten Code hat; A5-4: Text bleibt im Feld
         var s = knoten(a, q).sourceCodeLocation.startOffset;
@@ -260,7 +260,7 @@
       }),
       knopf('Zurücksetzen', function () { f.value = code; if (offenWartet) { offenWartet = false; zeichneBald(); } })
     ]);
-    return abschnitt('Code des Elements', [f, kn].concat(gross ? [el('p', { class: 'lw-ho-leer', text: 'Gekürzt angezeigt (sehr grosses Element); ändern geht hier nicht.' })] : []));
+    return abschnitt('Code des Elements', [f, kn].concat(gross ? [el('p', { class: 'lw-ho-leer', text: 'Sehr grosses Element (' + Math.round(code.length / 1024) + ' KB): ganzer Code im Feld.' })] : []));   // nacht/ablehnungen
   }
 
   /* ---------- Stil-Regeln (Oberfläche Task 4.2; Logik LW.hoCss aus 35j) ---------- */
