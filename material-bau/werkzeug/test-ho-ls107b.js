@@ -110,7 +110,6 @@ gleich('F4 Vorlagenstück «${k} Übungen» steht zweimal: Umfeld entscheidet', 
 gleich('F5 «LS 1.07» im span einer Vorlage: das Stück «LS » ist änderbar', (function () { var c = kl('LS 1.07', { eltern: { tag: 'span', cls: '' } }); return [c.art, c.segs && c.segs[0].e]; })(), ['l', 3]);
 pruefe('F6 Elternelement je Knoten (elternN) ersetzt das des angeklickten', (function () { var c = E.klassifiziere(aF, ['Lern ', 'LS 1.07'], { eltern: { tag: 'a', cls: '' }, elternN: [{ tag: 'a', cls: '' }, { tag: 'span', cls: '' }] }); return c[1].art === 'l'; })());
 var fT = kl('Ich kann Ziele nennen und erläutern.'), fE = LW.hoErzeugt.setzeLiteral(aF, fT.segs[0].lit, fT.segs[0].wert, 'ZQ kann Ziele nennen und erläutern.');
-if (process.env.DBG) console.log(typeof fE === "string" ? fE.slice(fE.indexOf("daten"), fE.indexOf("daten")+260) : fE, fT.segs[0]);
 pruefe('F7 Eingabe in den Daten: nur diese Zeichenkette ändert sich, Rückgängig = Original', typeof fE === 'string' && fE.indexOf('"text":"ZQ kann Ziele nennen und erläutern."') > 0 && sha(rueck(SF, fE)) === sha(SF) && fE.length - SF.length === -1);
 
 /* ===== Teil G: Sonderzeichen, Zeichenvorlage, Sprache, Link entfernen, Fussnote auf Text vom Skript ===== */
@@ -233,6 +232,15 @@ pruefe('K2 zweite Fussnote im Skript: Nummer 2, Notiz hinter der ersten im selbe
 var mitFest = k1.replace('<p id="s">Statisch hier</p>', '<p id="s">Statisch hier<sup data-lw-fnref="9"><a href="#lw-fn-9" id="lw-fnref-9">7</a></sup></p>').replace('</aside>', '<p data-lw-fn="9" id="lw-fn-9"><span data-lw-fnnr="">7</span> Fest <a href="#lw-fnref-9" aria-label="zurück zum Text">↩</a></p></aside>');
 var nk = R.fussnotenNummern(Q.analysiere(mitFest));
 pruefe('K3 gemeinsame Nummerierung: feste Fussnote 1, Skript-Verweis wird 2 (im Skript-Text nachgeführt), Notizen gleich', nk.indexOf('id="lw-fnref-9">1<') > 0 && nk.indexOf('lw-fnref-1\\">2<') > 0 && /data-lw-fn="1"[^>]*><span data-lw-fnnr="">2</.test(nk) && /data-lw-fn="9"[^>]*><span data-lw-fnnr="">1</.test(nk));
+/* Position im Dokument wie in Word: die Ansicht meldet die Reihenfolge ihrer Verweise (ids, vor); die Nummern folgen ihr über feste und Skript-Fussnoten hinweg */
+var nk2 = R.fussnotenNummern(Q.analysiere(mitFest), ['1', '9']);
+pruefe('K5 Reihenfolge der Ansicht (Skript-Verweis 1 vor fester 9): Skript 1, fest 2, Notizen gleich; im Skript-Text nachgeführt', nk2.indexOf('id="lw-fnref-9">2<') > 0 && nk2.indexOf('lw-fnref-1\\">1<') > 0 && /data-lw-fn="9"[^>]*><span data-lw-fnnr="">2</.test(nk2));
+var aK5 = Q.analysiere(nk2), zK5 = R.erzAuswahl(aK5, mErz('Welt', 0, 4, true)), k5 = zK5 && zK5.erz ? R.fussnoteErz(aK5, zK5.erz, 'Mitte', { ids: ['1', '9'], vor: 1 }) : zK5;
+pruefe('K6 neue Skript-Fussnote zwischen den Verweisen 1 und 9 (Ansicht: vor = 1): Nummer 2, die feste 9 rückt auf 3, Rückgängig = Original', typeof k5 === 'string' && /id="lw-fnref-9">3</.test(k5) && /data-lw-fnref=\\"10\\"[^>]*><a[^>]*>2<\\\//.test(k5) && sha(rueck(nk2, k5)) === sha(nk2));
+var lk5 = typeof k5 === 'string' ? R.fussnoteWeg(Q.analysiere(k5), '1') : null;
+pruefe('K7 Fussnote löschen: die übrigen behalten ihre Reihenfolge (Skript vor fest), Nummern rücken nach', typeof lk5 === 'string' && /id="lw-fnref-9">2</.test(lk5) && /data-lw-fnref=\\"10\\"[^>]*><a[^>]*>1<\\\//.test(lk5));
+var BR2 = lesen('35c-ho-bruecke'), D2 = lesen('35d-ho-ansicht');
+pruefe('K8 Brücke meldet die Verweise in Ansichtsreihenfolge (fnordnung → fnOrdnungListe, vor = Zahl der Verweise vor der Schreibmarke); Ansicht fragt vor dem Dialog', /m\.art === 'fnordnung'/.test(BR2) && /case 'fnOrdnungListe'/.test(BR2) && /O\.fnOrdnung = function/.test(D2) && /fnOrdnung\(\)/.test(lesen('35o-ho-band')));
 var wk = R.fussnoteErz(Q.analysiere('<!DOCTYPE html><html><body><main id="app"></main><script>\nrm.append(h("p", {}, "Nur Text"));\n</script></body></html>'), { eintraege: [] }, 'x');
 pruefe('K4 ohne Eintrag: kein stilles Gelingen', typeof wk !== 'string');
 
@@ -293,5 +301,4 @@ var LWa = umgebung(DATEIEN, true), Ra = LWa.hoBand.rein, Q2 = LWa.hoQuelle;
 var Ea = LWa.hoErzeugt, ca = Ea.klassifiziere(Q2.analysiere(SF), ['Sitzt'], { umfeld: ['Neu für mich', 'Unsicher'] })[0];
 pruefe('E2 Stand vor der Änderung: «Sitzt» mit Umfeld ist dort nicht zuzuordnen (rot)', ca.art === 'x');
 pruefe('E1 Stand vor der Änderung (' + ALT + '): kein listeErz / stilErzVirtuell / formatWegErz (rot)', typeof Ra.listeErz === 'undefined' && typeof Ra.stilErzVirtuell === 'undefined' && typeof Ra.formatWegErz === 'undefined');
-if (process.env.DBG) { console.log(bw.split("\n")[4]); console.log(c2.split("\n")[4]); console.log(c1.split("\n")[2]); }
 console.log((fehler ? 'ROT: ' + fehler + ' Fehler, ' : 'GRÜN: ') + ok + ' bestanden'); process.exit(fehler ? 1 : 0);

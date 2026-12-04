@@ -1395,11 +1395,12 @@
   R.fnSkriptVerweise = function (a) {
     var aus = [], re = /<sup[^>]*data-lw-fnref="(\d+)"[^>]*><a[^>]*>(\d*)<\/a><\/sup>/g;
     if (!LW.hoErzeugt) return aus;
-    LW.hoErzeugt.literale(a).forEach(function (l) { var m; re.lastIndex = 0; if (typeof l.wert !== 'string' || l.wert.indexOf('data-lw-fnref') < 0) return; while ((m = re.exec(l.wert))) { var von = m.index + m[0].length - '</a></sup>'.length - m[2].length; aus.push({ id: m[1], lit: l.i, von: von, bis: von + m[2].length }); } });
+    LW.hoErzeugt.literale(a).forEach(function (l) { var m; re.lastIndex = 0; if (typeof l.wert !== 'string' || l.wert.indexOf('data-lw-fnref') < 0) return; while ((m = re.exec(l.wert))) { var von = m.index + m[0].length - '</a></sup>'.length - m[2].length; aus.push({ id: m[1], lit: l.i, von: von, bis: von + m[2].length, s0: m.index, s1: m.index + m[0].length }); } });
     return aus;
   };
-  R.fussnotenNummern = function (a) {   // Nummern 1, 2, 3 … in der Reihenfolge der Verweise; Verweis und Notiz bekommen dieselbe
+  R.fussnotenNummern = function (a, ordnung) {   // Nummern 1, 2, 3 … in der Reihenfolge der Verweise; Verweis und Notiz bekommen dieselbe. ordnung (nacht-ls107b): Ids in der Reihenfolge der Ansicht (Position im Dokument wie in Word), gilt zuerst
     var nr = {}, z = 0, aend = [], sv = R.fnSkriptVerweise(a);
+    if (Array.isArray(ordnung)) ordnung.forEach(function (id) { id = String(id); if (!nr[id]) nr[id] = String(++z); });
     a.el.forEach(function (n) { var id = attr(n, 'data-lw-fnref'); if (id != null && !nr[id]) nr[id] = String(++z); });
     sv.forEach(function (v) { if (!nr[v.id]) nr[v.id] = String(++z); });   // nacht-ls107b: Verweise im Skript zählen nach den festen weiter
     function setze(n, wert) { if (!n) return; var L = ort(n); if (!L.endTag) return; if (a.src.slice(L.startTag.endOffset, L.endTag.startOffset) !== wert) aend.push([L.startTag.endOffset, L.endTag.startOffset, wert]); }
@@ -1415,7 +1416,7 @@
   };
   /* nacht-ls107b: Fussnote an Text vom Skript: der Verweis kommt in die Zeichenkette des Skripts (hinter das Wort oder die Markierung, reiner Text wird dort auf HTML umgestellt), die Notiz in den Fussnotenkasten der Datei.
      Nummer = Zahl der Verweise + 1 (fest, im Skript-Text gespeichert, bleibt beim Neuaufbau); fussnotenNummern führt sie bei späteren Änderungen nach. */
-  R.fussnoteErz = function (a, plan, text) {
+  R.fussnoteErz = function (a, plan, text, ordnung) {   // ordnung = { ids[], vor } aus der Ansicht: Verweise in der Reihenfolge der Ansicht und wie viele vor der Schreibmarke stehen
     text = String(text || '').trim(); if (!text) return fehl('leer');
     var ids = R.fussnoten(a).map(function (f) { return +f.id || 0; }).concat(R.fnSkriptVerweise(a).map(function (v) { return +v.id || 0; })), id = String((ids.length ? Math.max.apply(null, ids) : 0) + 1);
     var gleiche = {}; a.el.forEach(function (n) { var x = attr(n, 'data-lw-fnref'); if (x != null) gleiche[x] = 1; }); R.fnSkriptVerweise(a).forEach(function (v) { gleiche[v.id] = 1; });
@@ -1429,6 +1430,10 @@
     if (aside) { R.fussnoten(b).forEach(function (f) { if (knoten(b, f.note).parentNode === knoten(b, aside)) letzte = f.note; }); src = letzte ? Q().fuegeEin(b, letzte, note, 'nach') : Q().fuegeEin(b, aside, note, 'anfang'); }
     else { var ziel = 0; b.el.forEach(function (n, i) { if (n.tagName === 'body') ziel = i + 1; }); if (!ziel) return fehl('aufbau'); src = Q().fuegeEin(b, ziel, '<aside data-lw-fussnoten="">' + note + '</aside>', 'ende'); }
     if (istFehler(src)) return src;
+    if (ordnung && Array.isArray(ordnung.ids) && ordnung.vor >= 0 && ordnung.vor <= ordnung.ids.length) {   // nacht-ls107b: Nummern nach Position im Dokument über feste und Skript-Fussnoten hinweg
+      var ids0 = ordnung.ids.filter(function (x) { return x !== id; }), vo = Math.min(ordnung.vor, ids0.length);
+      src = R.fussnotenNummern(Q().analysiere(src), ids0.slice(0, vo).concat([id], ids0.slice(vo)));
+    }
     return R.stilBlock(Q().analysiere(src), 'fussnoten');
   };
   R.fussnoteEin = function (a, m, text) {   // m = Textstelle (wie htmlAnStelle); Notiz auf derselben Seite in der Reihenfolge der Verweise
@@ -1464,7 +1469,19 @@
     var aside = knoten(a, f.note).parentNode, rest = kinder(aside).filter(function (x) { return x.tagName && x !== knoten(a, f.note); }).length;
     var qs = [!rest && attr(aside, 'data-lw-fussnoten') != null && aside.lwQ ? aside.lwQ : f.note]; if (f.ref) qs.push(f.ref);
     var src = a.src; absteigend(a, qs).forEach(function (q) { src = Q().entferne(mitSrc(a, src), q); });
-    return R.fussnotenNummern(Q().analysiere(src));
+    var b2 = Q().analysiere(src), sv2 = R.fnSkriptVerweise(b2), ord = null;
+    var weg = sv2.filter(function (v) { return v.id === String(id); });
+    if (weg.length) {   // nacht-ls107b: der Verweis steht im Skript-Text: dort herausnehmen (der Rest der Zeichenkette bleibt)
+      var EZ2 = LW.hoErzeugt, ls2 = EZ2.literale(b2), ed2 = weg.map(function (v) { var l = ls2[v.lit]; return { pos: EZ2.jsStelleVon(l, v.s0), del: EZ2.jsStelleVon(l, v.s1) - EZ2.jsStelleVon(l, v.s0), ins: '', art: 0, lit: v.lit, rohPos: v.s0, rohDel: v.s1 - v.s0, rohIns: '' }; });
+      var r3 = EZ2.wendeEdits(b2, ls2, ed2); if (typeof r3 !== 'string') return fehl('aufbau');
+      src = r3; b2 = Q().analysiere(src); sv2 = R.fnSkriptVerweise(b2);
+    }
+    if (sv2.length) {   // nacht-ls107b: bleiben Skript-Verweise, gilt die bisherige Reihenfolge der angezeigten Nummern (nicht «feste zuerst»)
+      var anz = {}; b2.el.forEach(function (n) { var id = attr(n, 'data-lw-fnref'); if (id == null) return; var ak = kinder(n).filter(function (x) { return x.tagName === 'a'; })[0]; anz[id] = ak ? +Q().textknoten(b2, b2.el.indexOf(ak) + 1).map(function (t) { return t.wert; }).join('') || 0 : 0; });
+      sv2.forEach(function (v) { var l = LW.hoErzeugt.literale(b2)[v.lit]; if (l) anz[v.id] = +l.wert.slice(v.von, v.bis) || 0; });
+      ord = Object.keys(anz).sort(function (x, y) { return anz[x] - anz[y]; });
+    }
+    return R.fussnotenNummern(b2, ord);
   };
   /* Nummerierung: Liste bearbeiten (Format, Start), neu beginnen, benannte Listen (data-lw-liste + Stilblock je Name) */
   R.LISTENFORMAT = { '1': 'decimal', a: 'lower-alpha', A: 'upper-alpha', i: 'lower-roman', I: 'upper-roman' };
@@ -2970,7 +2987,9 @@
   function fnBei() { var a = O().analyse(), w = O().wahl(); if (!w || !w.q) return null; for (var n = kn(a, w.q); n && n.tagName; n = n.parentNode) { var id = at(n, 'data-lw-fnref'); if (id == null) id = at(n, 'data-lw-fn'); if (id != null) return id; } return null; }
   def('fussnote.einfuegen', function () { return true; }, function () {
     return stelle(true).then(function (z) {
-      if (z.erz) return ui.eingabe('Fussnote einfügen', 'Text der Fussnote (der Verweis kommt in den Text des Skripts, die Notiz in den Fussnotenkasten der Datei)', '', 'Einfügen').then(function (v) { return v && v.trim() ? schreibe('Fussnote einfügen', R.fussnoteErz(z.a, z.erz, v), { umbruch: true }) : false; });   // nacht-ls107b
+      if (z.erz) return (O().fnOrdnung ? O().fnOrdnung() : Promise.resolve(null)).then(function (ord) {   // nacht-ls107b: Position der Schreibmarke unter den Verweisen der Ansicht (vor dem Dialog gemessen)
+        return ui.eingabe('Fussnote einfügen', 'Text der Fussnote (der Verweis kommt in den Text des Skripts, die Notiz in den Fussnotenkasten der Datei)', '', 'Einfügen').then(function (v) { return v && v.trim() ? schreibe('Fussnote einfügen', R.fussnoteErz(z.a, z.erz, v, ord), { umbruch: true }) : false; });
+      });   // nacht-ls107b
       if (z.fehler) return schreibe('Fussnote', z);
       return ui.eingabe('Fussnote einfügen', 'Text der Fussnote', '', 'Einfügen').then(function (v) { return v && v.trim() ? schreibe('Fussnote einfügen', R.fussnoteEin(O().analyse(), z.m, v), { umbruch: true }) : false; });
     });

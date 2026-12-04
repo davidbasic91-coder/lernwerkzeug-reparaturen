@@ -1315,6 +1315,11 @@
       else if (m.art === 'regeln') regeln(m);
       else if (m.art === 'dumpe') sende({ art: 'dump', da: (Array.isArray(m.texte) ? m.texte : []).map(function (t) { return texte(D, []).some(function (x) { return x.data.indexOf(t) >= 0 && !herkunft.get(x); }) || [].slice.call(qsa('[title]')).some(function (e) { return String(e.getAttribute('title')).indexOf(t) >= 0; }); }) });   // nacht-ls107b: auch title-Attribut   // Art b: steht der Text nach dem Neuladen wirklich in der Ansicht?
       else if (m.art === 'inventar') inventar();   // nacht-artb
+      else if (m.art === 'fnordnung') {   // nacht-ls107b: Fussnoten-Verweise in der Reihenfolge der Ansicht (feste und vom Skript erzeugte) und wie viele davor stehen, wo die Schreibmarke ist (-1: unbekannt)
+        var fr = [].slice.call(qsa('[data-lw-fnref]')), fs0 = D.getSelection ? D.getSelection() : null, fa = fs0 && fs0.rangeCount ? fs0.getRangeAt(0).startContainer : null, fv = -1;
+        if (fa) { fv = 0; fr.forEach(function (r) { var cp = r.compareDocumentPosition(fa); if ((cp & 4) && !(cp & 16)) fv++; }); }
+        sende({ art: 'fnOrdnungListe', ids: fr.map(function (r) { return String(r.getAttribute('data-lw-fnref')); }).slice(0, 2000), vor: fv });
+      }
       else if (m.art === 'frageauswahl') { if (bearb) flush(); meldeAuswahl(true); }   // nacht-band
       else if (m.art === 'textwahl') textwahl(m);   // nacht-par-f
       else if (m.art === 'ziehmodus') ziehAn = !!m.an;   // nacht-band: freies Verschieben ein/aus
@@ -1461,6 +1466,7 @@
       }
       case 'abgelehnt': { var ab = eigen(GRUENDE, m.grund) ? mitQ({ art: 'abgelehnt', grund: m.grund }) : null; if (ab && m.grund === 'erz') ab.satz = kurz(m.satz, 400); return ab; }
       case 'fertig': { var fe = mitQ({ art: 'fertig', grund: kurz(m.grund, 20) }); if (fe && wahr(m.neuladen)) fe.neuladen = true; return fe; }   // nacht-artb: neuladen
+      case 'fnOrdnungListe': return Array.isArray(m.ids) && m.ids.length <= 2000 && ganz(m.vor, -1, 1e5) ? { art: 'fnOrdnungListe', ids: m.ids.map(function (x) { return kurz(x, 20); }), vor: m.vor } : null;   // nacht-ls107b
       case 'inventarListe': {   // nacht-artb: Bestand der Stellen mit Text vom Skript
         if (!Array.isArray(m.waisen) || !Array.isArray(m.erz) || m.waisen.length > 5000 || m.erz.length > 5000) return null;
         var el0 = function (x) { x = x || {}; return { tag: TAG.test(String(x.tag || '')) ? String(x.tag) : 'x', cls: kurz(x.cls, 300) }; };

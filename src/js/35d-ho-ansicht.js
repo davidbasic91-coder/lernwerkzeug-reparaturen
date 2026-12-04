@@ -612,7 +612,7 @@
         LW.melde('ho-wahl', S.wahl);
         break;
       case 'wunsch': if (m.svg && Array.isArray(m.erz)) O.svgBearbeite(m); else O.bearbeite(m.q, m.gs, m.erz, m.ek, { eltern: m.eltern, elternN: m.elternN, ziel: m.ziel, nachbarn: m.nachbarn, umfeld: m.umfeld }); break;   // nacht-artb: umfeld, SVG-Text
-      case 'inventarListe': break;   // nacht-artb: Antwort auf O.artbInventar (erfuelle unten)
+      case 'inventarListe': case 'fnOrdnungListe': break;   // nacht-artb: Antwort auf O.artbInventar (erfuelle unten)
       case 'bearbeitet': S.bearbeitet = true; S.anhang = null; S.bearbQ = m.q; break;
       case 'abgelehnt': S.bearbeitet = false; ui.toast(m.grund === 'erz' && m.satz ? m.satz : GRUND_TEXT[m.grund] || 'Das lässt sich hier nicht ändern.', 'hinweis'); break;
       case 'text': {
@@ -723,6 +723,13 @@
   };
   /* nacht-artb: Bestand der Stellen mit Text vom Skript der Datei in der offenen Ansicht. Waisen: Stücke eines entfernten Quellknotens (S1);
      erz: Text ohne Quelle, hier mit LW.hoErzeugt zugeordnet (k Kopie, l Zeichenkette im Skript, x nicht änderbar mit Grund). */
+  /* nacht-ls107b: Reihenfolge der Fussnoten-Verweise, wie die Ansicht sie zeigt (Position im Dokument wie in Word): { ids[], vor } oder null */
+  O.fnOrdnung = function () {
+    if (!S || !S.kanal) return Promise.resolve(null);
+    var w = erwarte('fnOrdnungListe', 4000);
+    S.kanal.sende({ art: 'fnordnung' });
+    return w;
+  };
   O.artbInventar = function () {
     if (!S || !S.kanal) return Promise.resolve(null);
     var w = erwarte('inventarListe', 15000);
