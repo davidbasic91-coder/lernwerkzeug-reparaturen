@@ -68,6 +68,7 @@ var a = Q.analysiere(H); Bd.a0 = a;
 function qVon(tag, nr) { var k = 0; for (var i = 0; i < a.el.length; i++) if (a.el[i].tagName === tag && k++ === (nr || 0)) return i + 1; return 0; }
 gleich('C1 p = text', PI.art(a, qVon('p', 0)), 'text'); gleich('C1 td = tabelle', PI.art(a, qVon('td', 0)), 'tabelle'); gleich('C1 img = bild', PI.art(a, qVon('img')), 'bild');
 gleich('C1 div = rahmen', PI.art(a, qVon('div')), 'rahmen'); gleich('C1 svg = form', PI.art(a, qVon('svg')), 'form'); gleich('C1 li = text', PI.art(a, qVon('li')), 'text');
+gleich('C1 rect in svg = form', PI.art(a, qVon('rect')), 'form');   // nacht-par-i: gemessen in ls208 (path)
 function ids(art) { return PI.kontextListe(art).l.filter(function (x) { return x !== 'trenner'; }).map(function (x) { return x[1]; }); }
 pruefe('C2 Text: Text bearbeiten, Fett, Formatvorlage', ['taste:text-bearbeiten', 'text.fett', 'panel:formatvorlage'].every(function (i) { return ids('text').indexOf(i) >= 0; }));
 pruefe('C2 Tabelle: Zeile, Spalte, Zellen verbinden, Tabelle löschen', ['tabelle.zeile-oben', 'tabelle.spalte-rechts', 'tabelle.zellen-verbinden', 'tabelle.loeschen'].every(function (i) { return ids('tabelle').indexOf(i) >= 0; }));
