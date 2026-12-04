@@ -97,6 +97,34 @@ function svgWohlgeformt(src, q) {
   var ra = E.attrsSetzen(aa, [[qa, 'viewBox', '0 0 24 24'], [qa, 'fill', 'none'], [qa, 'data-x', '1']]);
   pruefe('F1 attrsSetzen: ersetzen + neu am selben Element ohne Versatz (ist: ' + ra + ')', ra === '<div><svg viewBox="0 0 24 24" preserveAspectRatio="none" data-x="1" fill="none"><g></g></svg></div>');
 
+  /* ===== F2 Formatvorlage «.page» bei gewählter Seite ===== */
+  S.laden(DATEI); alt = S.src;
+  var qP = qVon(S.a, function (n, q) { return n.tagName === 'div' && hatKl(S.a, q, 'page'); });
+  S.wq = qP;
+  var kach = B.vorlagen().filter(function (v) { return v.id === 'klasse:page'; })[0];
+  pruefe('F2 Kachel «.page» in «Alle Formatvorlagen»', !!kach);
+  var t4 = await tu(S, 'vorlage.setzen', 'klasse:page');
+  pruefe('F2 .page auf .page: Quelle byte-gleich, kein Schritt (Antwort ' + JSON.stringify(t4) + ', class jetzt ' + JSON.stringify(R.attr(S.a, qP, 'class')) + ')', sha(S.src) === sha(alt) && S.verlauf.length === 0);
+  pruefe('F2 Meldung «… gilt schon» (Toasts: ' + JSON.stringify(S.toasts) + ')', S.toasts.some(function (t) { return /\.page/.test(t) && /gilt (hier )?schon/.test(t); }));
+  /* alle anderen Klassen-Kacheln: an einem Element, das die Klasse schon hat, ändert keine etwas */
+  var umsch = [];
+  B.vorlagen().filter(function (v) { return /^klasse:/.test(v.id); }).forEach(function (v) {
+    var kl = v.id.slice(7), q = qVon(S.a, function (n, qq) { return hatKl(S.a, qq, kl); }); if (!q) return;
+    umsch.push({ kl: kl, q: q });
+  });
+  var kaputt = [];
+  for (var i = 0; i < umsch.length; i++) {
+    S.laden(DATEI); S.wq = umsch[i].q; await tu(S, 'vorlage.setzen', 'klasse:' + umsch[i].kl);
+    if (sha(S.src) !== sha(DATEI) || S.verlauf.length) kaputt.push(umsch[i].kl);
+  }
+  pruefe('F2 alle Klassen-Kacheln (' + umsch.length + ' mit Element in der Datei) schalten nicht um (umgeschaltet: ' + kaputt.join(', ') + ')', umsch.length > 1 && kaputt.length === 0);
+  /* positiv: Klasse an Element ohne sie wird gesetzt; Rückgängig = Original-Bytes */
+  S.laden(DATEI);
+  var qO = qVon(S.a, function (n, q) { return n.tagName === 'div' && !hatKl(S.a, q, 'page') && q > qP; });
+  S.wq = qO; var t5 = await tu(S, 'vorlage.setzen', 'klasse:page');
+  pruefe('F2+ .page an Element ohne die Klasse: gesetzt (Antwort ' + JSON.stringify(t5) + ')', t5 === true && hatKl(S.a, qO, 'page') && S.verlauf.length === 1);
+  S.rueck(); pruefe('F2+ Rückgängig = Original-Bytes', sha(S.src) === sha(DATEI));
+
   console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
   process.exit(fehler ? 1 : 0);
 })().catch(function (e) { console.log('AUSNAHME im Test: ' + (e && e.stack || e)); process.exit(1); });

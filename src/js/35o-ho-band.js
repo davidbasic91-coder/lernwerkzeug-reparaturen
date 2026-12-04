@@ -604,6 +604,13 @@
     });
     return src;
   };
+  /* Welle 4 F2: Klassen-Formatvorlage zuweisen wie in Word: gilt sie an allen Zielen schon, ändert sich nichts (kein Umschalten).
+     Entfernen geht nur ausdrücklich (Feld «Klassen» im Element-Panel, Formatvorlage löschen). */
+  R.klasseSetzen = function (a, qs, kl, name) {
+    var alle = qs.length && qs.every(function (q) { return (' ' + (attr(knoten(a, q), 'class') || '') + ' ').replace(/[\t\n\f\r]/g, ' ').indexOf(' ' + kl + ' ') >= 0; });
+    if (alle) return { fehler: 'gilt', satz: 'Die Formatvorlage «' + (name || '.' + kl) + '» gilt hier schon; nichts geändert. Entfernen: im Element-Panel das Feld «Klassen» leeren.' };
+    return R.klasseUm(a, qs, kl);
+  };
   /* Einzug in Schritten (cm) auf margin-left; ganze Werte in cm */
   R.einzug = function (a, qs, schritt) {
     var src = a.src;
@@ -2313,7 +2320,7 @@
     tabelle: 'Zuerst in eine Tabellenzelle klicken.', absatz: 'Ein neuer Absatz geht hier nicht: Der Text steht nicht in einem Absatz (p, h1–h6, li, dt, dd).',   // absatz: nacht-par-f (nacht/ablehnungen: tritt nicht mehr auf, teileLauf)
     seite: 'Die Datei hat keine Seiten (section/div mit Klasse «page»).', leer: 'Nichts gefunden.' };
   function hatKopf() { var a = O() && O().analyse(); return !!a && a.el.some(function (n) { return n.tagName === 'head'; }) && a.el.some(function (n) { return n.tagName === 'body'; }); }   // mac-cknoepfe
-  function meldung(f) { if (f.fehler === 'aufbau' && !TEXTE.aufbau) return hatKopf() ? O().fehlerText(f) : TEXTE.kopf; return ((f.fehler === 'erz' || f.fehler === 'senkrecht') && f.satz) || TEXTE[f.fehler] || O().fehlerText(f); }   // aufbau: mac-cknoepfe   // nacht-artb: erz = eigener Satz (Text vom Skript)
+  function meldung(f) { if (f.fehler === 'aufbau' && !TEXTE.aufbau) return hatKopf() ? O().fehlerText(f) : TEXTE.kopf; return ((f.fehler === 'erz' || f.fehler === 'senkrecht' || f.fehler === 'gilt') && f.satz) || TEXTE[f.fehler] || O().fehlerText(f); }   // aufbau: mac-cknoepfe   // nacht-artb: erz = eigener Satz (Text vom Skript)
   function toast(t, art) { ui.toast(t, art || 'hinweis'); }
   /* Schreibt eine neue Quelle als einen Schritt; Fehler als Hinweis */
   function schreibe(titel, neu, opt) {
@@ -2568,7 +2575,7 @@
   def('vorlage.setzen', zielGrund, function (id) {
     id = String(id || '');
     if (/^tag:/.test(id)) return mitBloecken('Formatvorlage', function (a, qs) { return R.umbenennen(a, qs, id.slice(4)); }, ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
-    if (/^klasse:/.test(id)) return mitBloecken('Formatvorlage', function (a, qs) { return R.klasseUm(a, qs, id.slice(7)); });
+    if (/^klasse:/.test(id)) return mitBloecken('Formatvorlage', function (a, qs) { return R.klasseSetzen(a, qs, id.slice(7), '.' + cssUnescape(id.slice(7))); });   // Welle 4 F2: kein Umschalten
     toast('Diese Formatvorlage gibt es in der Datei nicht.'); return false;
   });
   def('zeichenvorlage.setzen', zielGrund, function (id) {
