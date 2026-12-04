@@ -464,9 +464,9 @@
   }
   /* ---------- Art b: Text, den das Skript der Datei erzeugt (Zuordnung in 35n, Meldungen aus 35c) ---------- */
   /* Ergänzt die Botschaft «bearbeite» um die Zuordnung der erzeugten Knoten. Nicht zuordenbare Knoten (art x) tragen ihre Meldung; die Brücke lehnt nur ab, wenn sie sie braucht. */
-  function erzeugtVorbereiten(m, erz, ek) {
+  function erzeugtVorbereiten(m, erz, ek, hinweis) {
     if (!Array.isArray(erz) || !erz.length || !LW.hoErzeugt) return true;
-    var kl = LW.hoErzeugt.klassifiziere(S.a, erz), alle = null;
+    var kl = LW.hoErzeugt.klassifiziere(S.a, erz, hinweis), alle = null;
     m.ek = ek;
     m.erzeugt = kl.map(function (c, k) {
       var o = { art: c.art, wert: erz[k] };
@@ -527,7 +527,8 @@
         if (m.q && !m.von && S.bearbeitet) S.bearbeitet = false;
         LW.melde('ho-wahl', S.wahl);
         break;
-      case 'wunsch': O.bearbeite(m.q, m.gs, m.erz, m.ek); break;
+      case 'wunsch': O.bearbeite(m.q, m.gs, m.erz, m.ek, { eltern: m.eltern, ziel: m.ziel }); break;
+      case 'inventarListe': break;   // nacht-artb: Antwort auf O.artbInventar (erfuelle unten)
       case 'bearbeitet': S.bearbeitet = true; S.anhang = null; S.bearbQ = m.q; break;
       case 'abgelehnt': S.bearbeitet = false; ui.toast(m.grund === 'erz' && m.satz ? m.satz : GRUND_TEXT[m.grund] || 'Das lässt sich hier nicht ändern.', 'hinweis'); break;
       case 'text': {
@@ -577,7 +578,9 @@
       case 'erwartet': if (S.bearbeitet && m.q === S.bearbQ) S.erwartet = (S.erwartet || []).concat(m.texte); break;   // Art b: neue Wortlaute, nach «fertig» geprüft
       case 'aufbau': S.bearbeitet = false; ui.toast(m.satz || FEHLER_TEXT.aufbau, 'hinweis'); ladeAnsicht(m.q); break;
       case 'ruhe': if (S.bauart === 'A') O.umbrechen(true); break;
-      case 'fertig': S.bearbeitet = false; if (S.erwartet && S.erwartet.length) { var pr = { texte: S.erwartet, q: S.bearbQ, eintrag: S.anhang }; S.erwartet = null; setTimeout(function () { erzeugtPruefen(pr); }, 0); } if ((S.bauart === 'A' && S.anhang) || S.bauart === 'A-L' || S.bauart === 'C') O.umbrechen(true); break;
+      case 'fertig': S.bearbeitet = false; if (S.erwartet && S.erwartet.length) { var pr = { texte: S.erwartet, q: S.bearbQ, eintrag: S.anhang }; S.erwartet = null; setTimeout(function () { erzeugtPruefen(pr); }, 0); }
+        else if (m.neuladen) { var qn = S.bearbQ, sn = S; setTimeout(function () { if (S === sn) ladeAnsicht(qn); }, 0); }   // nacht-artb: Kopien des geänderten Textes neu bilden lassen
+        if ((S.bauart === 'A' && S.anhang) || S.bauart === 'A-L' || S.bauart === 'C') O.umbrechen(true); break;
       case 'taste': taste(m); break;
       case 'drucke': hinweis('drucke', 'Die Datei möchte drucken. In der Ansicht geht das nicht: Lade das HTML herunter und drucke es im Browser.'); break;
       case 'link': hinweis('link', 'Links öffnen sich in der Ansicht nicht: ' + m.href); break;
@@ -613,7 +616,20 @@
     if (q) meldeWahlNeu(q); else meldeWahlNeu(0);
     O.sende({ art: 'markiere', q: q, rollen: !!rollen });
   };
-  O.bearbeite = function (q, gs, erz, ek) {
+  /* nacht-artb: Bestand der Stellen mit Text vom Skript der Datei in der offenen Ansicht. Waisen: Stücke eines entfernten Quellknotens (S1);
+     erz: Text ohne Quelle, hier mit LW.hoErzeugt zugeordnet (k Kopie, l Zeichenkette im Skript, x nicht änderbar mit Grund). */
+  O.artbInventar = function () {
+    if (!S || !S.kanal) return Promise.resolve(null);
+    var w = erwarte('inventarListe', 15000);
+    S.kanal.sende({ art: 'inventar' });
+    return w.then(function (m) {
+      if (!m || !S) return null;
+      var E = LW.hoErzeugt;
+      m.erz.forEach(function (x) { var c = E ? E.klassifiziere(S.a, [x.wert], { eltern: x.eltern, ziel: x.ziel })[0] : { art: 'x', grund: 'fehlt' }; x.art = c.art; x.grund = c.grund || null; });
+      return m;
+    });
+  };
+  O.bearbeite = function (q, gs, erz, ek, hinweis) {   // hinweis (nacht-artb): { eltern, ziel } für die Zuordnung in 35n
     if (!S || !(q >= 1 && q <= S.a.el.length)) return;
     var n = S.a.el[q - 1];
     if (/^(script|style|template|xmp|noscript|iframe|noembed|noframes|plaintext|textarea|title)$/.test(n.tagName)) { ui.toast(GRUND_TEXT.rohtext, 'hinweis'); return; }
@@ -622,7 +638,7 @@
       var alle = Q().alleTexte(S.a);
       m.quellen = gs.filter(function (g) { return alle[g] && alle[g].q && alle[g].s != null; }).map(function (g) { return { g: g, wert: alle[g].wert }; });   // nur Knoten, die sich in der Quelle ändern lassen
     }
-    if (!erzeugtVorbereiten(m, erz, ek, gs)) return;
+    if (!erzeugtVorbereiten(m, erz, ek, hinweis)) return;
     O.sende(m);
   };
 

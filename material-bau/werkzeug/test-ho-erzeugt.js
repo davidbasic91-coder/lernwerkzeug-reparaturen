@@ -49,7 +49,17 @@ gleich('B7 Zeichenkette zweimal im Skript -> mehrfach, Anzahl', [kl('Wert').art,
 gleich('B8 «Inhalt»: dreimal Skript (und dreimal Körper) -> mehrfach 3', [kl('Inhalt').grund, kl('Inhalt').anzahl], ['mehrfach', 3]);
 gleich('B9 Körper UND Skript -> mehrdeutig', kl('Absatz mit Text').art === 'x' ? 'x' : kl('Absatz mit Text').art, 'x');
 var a2 = Q.analysiere('<p>Gemeinsamer Text hier</p><script>var t="Gemeinsamer Text hier";</script>');
-gleich('B10 gleicher Wortlaut im Körper und im Skript -> mehrdeutig', E.klassifiziere(a2, ['Gemeinsamer Text hier'])[0].grund, 'mehrdeutig');
+gleich('B10 (nacht-artb) gleicher Wortlaut im Körper und in genau einer Zeichenkette -> Zeichenkette geht vor', E.klassifiziere(a2, ['Gemeinsamer Text hier'])[0].art, 'l');
+/* nacht-artb: Kontext des Tags, Ziel eines Links, kurze Wortlaute nur begrenzt */
+var a5 = Q.analysiere('<body><h2 id="z1">1 · Titel eins</h2><h2 id="z2">2 · Titel zwei</h2><p>1</p><p>Titel eins</p><script>var x=\'<p class="kopf a">Inhalt</p>\'+\'<button class="knopf">Inhalt<span></span></button>\';var c=\'Inhalt\';var f=\'#102030\';var e=\'1\';</script></body>');
+gleich('B16 mehrere Zeichenketten: Tag und Klassen des Elternelements entscheiden (p.kopf)', (function () { var c = E.klassifiziere(a5, ['Inhalt'], { eltern: { tag: 'p', cls: 'kopf a bs-x' } })[0]; return [c.art, c.segs && c.segs[0].off]; })(), ['l', 18]);
+gleich('B17 dasselbe für button.knopf', (function () { var c = E.klassifiziere(a5, ['Inhalt'], { eltern: { tag: 'button', cls: 'knopf' } })[0]; return [c.art, c.segs && E.literale(a5)[c.segs[0].lit].wert.slice(0, 7)]; })(), ['l', '<button']);
+gleich('B18 ohne passendes Elternelement bleibt mehrfach', E.klassifiziere(a5, ['Inhalt'], { eltern: { tag: 'div', cls: '' } })[0].grund, 'mehrfach');
+var gz1 = Q.alleTexte(a5).filter(function (t) { return t.wert === '1 · Titel eins'; })[0].g;
+gleich('B19 Link-Ziel: kurze Nummer im Titel des Ziels -> k mit Offset', (function () { var c = E.klassifiziere(a5, ['1'], { ziel: [gz1] })[0]; return [c.art, c.g, c.off]; })(), ['k', gz1, 0]);
+gleich('B20 Link-Ziel: Titel steht zweimal im Körper, im Ziel einmal -> k', (function () { var c = E.klassifiziere(a5, ['Titel eins'], { ziel: [gz1] })[0]; return [c.art, c.g, c.off]; })(), ['k', gz1, 4]);
+gleich('B21 ohne Ziel: derselbe Titel zweimal im Körper -> mehrfach', E.klassifiziere(a5, ['Titel eins'])[0].grund, 'mehrfach');
+gleich('B22 kurzer Wortlaut mitten in einer Zeichenkette zählt nicht (02 in #102030)', E.klassifiziere(a5, ['02'])[0].grund, 'berechnet');
 gleich('B11 nur im Attribut -> Attribut', kl('Nur im Attribut stehend').grund, 'attribut');
 gleich('B12 nirgends -> berechnet', [kl('Zahl 4711 Quelle').art, kl('Zahl 4711 Quelle').grund], ['x', 'berechnet']);
 gleich('B13 Leerraum -> w', kl('  \n').art, 'w');
@@ -87,6 +97,12 @@ var aus = Q.ausserhalb(S1, r1);
 pruefe('C11 nur die Stelle ändert sich (Byte)', aus.vorne === Buffer.byteLength("<p>x</p><script>var a='Hallo ") && aus.hinten === Buffer.byteLength("Welt';var b=\"zwei\";</script>"));
 
 /* ---------- Teil D ---------- */
+gleich('D20 (nacht-artb) wunsch mit eltern und ziel', B.pruefe({ art: 'wunsch', q: 1, gs: [3], erz: ['x'], ek: 0, eltern: { tag: 'span', cls: 'a b' }, ziel: [4, 5] }, 5), { art: 'wunsch', q: 1, gs: [3], erz: ['x'], ek: 0, eltern: { tag: 'span', cls: 'a b' }, ziel: [4, 5] });
+gleich('D21 wunsch: ziel mit Unsinn fällt weg, eltern mit falschem Tag fällt weg', B.pruefe({ art: 'wunsch', q: 1, erz: ['x'], ek: 0, eltern: { tag: '<x', cls: '' }, ziel: ['a'] }, 5), { art: 'wunsch', q: 1, erz: ['x'], ek: 0 });
+gleich('D22 fertig mit neuladen', B.pruefe({ art: 'fertig', q: 1, grund: 'enter', neuladen: true }, 5), { art: 'fertig', q: 1, grund: 'enter', neuladen: true });
+gleich('D23 fertig neuladen nur bei true', B.pruefe({ art: 'fertig', q: 1, grund: 'enter', neuladen: 1 }, 5), { art: 'fertig', q: 1, grund: 'enter' });
+gleich('D24 inventarListe', B.pruefe({ art: 'inventarListe', quelle: 7, waisen: [{ wert: 'a', woerter: 1, sichtbar: true, host: true, einzeln: false }], erz: [{ wert: 'b', woerter: 1, sichtbar: false, gestempelt: true, eltern: { tag: 'p', cls: 'k' }, ziel: [1, 'x'] }] }, 5),
+  { art: 'inventarListe', quelle: 7, waisen: [{ nr: -1, wert: 'a', woerter: 1, sichtbar: true, host: true, einzeln: false }], erz: [{ nr: -1, wert: 'b', woerter: 1, sichtbar: false, gestempelt: true, eltern: { tag: 'p', cls: 'k' }, ziel: [1] }] });
 gleich('D1 erwartet', B.pruefe({ art: 'erwartet', q: 2, texte: ['a', 'b'] }, 5), { art: 'erwartet', q: 2, texte: ['a', 'b'] });
 gleich('D2 erwartet mit Zahl -> null', B.pruefe({ art: 'erwartet', q: 2, texte: [1] }, 5), null);
 gleich('D3 dump', B.pruefe({ art: 'dump', da: [true, false, 1] }, 5), { art: 'dump', da: [true, false, false] });

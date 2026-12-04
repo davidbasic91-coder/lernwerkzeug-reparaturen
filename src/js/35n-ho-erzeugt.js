@@ -112,14 +112,39 @@
   function mal(n) { return n === 2 ? 'zweimal' : n + '-mal'; }
   var MIN_KOPIE = 10, MIN_TEIL = 4;   // ein Literal, das im Wortlaut steckt, zählt erst ab 4 Zeichen (ohne Leerraum an den Rändern)
 
-  function eins(a, T) {
+  /* nacht-artb: Ein kurzer Wortlaut (unter MIN_TEIL Zeichen) zählt in einer Zeichenkette nur, wenn er sie ganz füllt oder zwischen Tags steht
+     (sonst Zufallstreffer wie «02» in einer Farbe). */
+  function begrenzt(w, off, T) {
+    if (T.trim().length >= MIN_TEIL) return true;
+    var vor = off === 0 ? '' : w.charAt(off - 1), nach = w.charAt(off + T.length);
+    return (off === 0 || vor === '>') && (off + T.length === w.length || nach === '<');
+  }
+  /* nacht-artb: Steht der Wortlaut in mehreren Zeichenketten mit HTML, entscheidet das Tag direkt davor: Name und Klassen müssen zum Elternelement
+     des Knotens in der Ansicht passen (eltern = { tag, cls }). */
+  function kontextPasst(w, off, el) {
+    if (!el || off === 0 || w.charAt(off - 1) !== '>') return false;
+    var lt = w.lastIndexOf('<', off - 1); if (lt < 0) return false;
+    var m = /^<([a-zA-Z][a-zA-Z0-9-]*)\b([^<>]*)>$/.exec(w.slice(lt, off)); if (!m || m[1].toLowerCase() !== String(el.tag)) return false;
+    var c = /(?:^|\s)class\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/.exec(m[2]), soll = c ? (c[1] || c[2] || c[3] || '').split(/\s+/).filter(Boolean) : [], ist = String(el.cls || '').split(/\s+/);
+    return soll.every(function (x) { return ist.indexOf(x) >= 0; });
+  }
+  function eins(a, T, hinweis) {
+    hinweis = hinweis || {};
     if (!/\S/.test(T)) return { art: 'w' };
     var pool = poolText(a), lits = E.literale(a), k = [], k2 = 0;
     var lang = T.trim().length >= MIN_KOPIE;   // kurzer Wortlaut zählt nur, wenn er einen ganzen Textknoten der Datei ergibt (sonst Zufallstreffer in Wörtern)
     pool.forEach(function (t) { if (lang) vorkommen(t.wert, T).forEach(function (off) { k.push({ g: t.g, off: off }); }); else if (t.wert === T) k.push({ g: t.g, off: 0 }); });
     /* a) das Literal enthält den ganzen Wortlaut (z. B. «<i></i>Text» oder die ganze Zeichenkette) */
     var la = [];
-    lits.forEach(function (l) { vorkommen(l.wert, T).forEach(function (off) { la.push({ lit: l, off: off }); }); });
+    lits.forEach(function (l) { vorkommen(l.wert, T).forEach(function (off) { if (begrenzt(l.wert, off, T)) la.push({ lit: l, off: off }); }); });
+    if (la.length > 1 && hinweis.eltern) { var lk = la.filter(function (x) { return kontextPasst(x.lit.wert, x.off, hinweis.eltern); }); if (lk.length === 1) la = lk; }   // nacht-artb
+    /* nacht-artb: Text in einem Sprung-Link: der Ursprung ist im Ziel des Links, wenn der Wortlaut dort genau einmal steht (z. B. Inhaltsspur -> Titel) */
+    var kZiel = null;
+    if (Array.isArray(hinweis.ziel) && hinweis.ziel.length) {
+      var zl = [], inZiel = Object.create(null); hinweis.ziel.forEach(function (g) { inZiel[g] = 1; });
+      pool.forEach(function (t) { if (inZiel[t.g]) vorkommen(t.wert, T).forEach(function (off) { zl.push({ g: t.g, off: off }); }); });
+      if (zl.length === 1) kZiel = zl[0];
+    }
     /* b) der Wortlaut ist aus Literalen zusammengesetzt: Literale, die im Wortlaut genau einmal stehen */
     var teile = [], mehrfachTeil = 0;
     if (!la.length) {
@@ -133,8 +158,11 @@
       for (k2 = teile.length - 1; k2 > 0; k2--) if (teile[k2].s < teile[k2 - 1].e) { teile.splice(k2, 1); teile.splice(k2 - 1, 1); k2--; }   // überlappend: nicht eindeutig, beide weg
     }
     var kEin = k.length === 1 ? k[0] : null;
-    if (la.length === 1 && !kEin) return { art: 'l', segs: [{ s: 0, e: T.length, lit: la[0].lit.i, off: la[0].off, wert: la[0].lit.wert }], html: /<[a-zA-Z\/!][^>]*>/.test(la[0].lit.wert) };
-    if (la.length === 1 && kEin) return { art: 'x', grund: 'mehrdeutig', satz: 'Dieser Text steht einmal im Körper der Datei und einmal im Skript. Das Werkzeug kann nicht sicher sagen, woher er kommt, und ändert nichts.' };
+    /* nacht-artb: eine einzige Zeichenkette im Skript geht vor (vorher «mehrdeutig», wenn der Wortlaut auch einmal im Körper stand). Ist die Wahl falsch,
+       zeigt die Ansicht nach dem Neuladen den neuen Text nicht, und 35d nimmt die Änderung zurück. */
+    if (kZiel && T.trim().length < MIN_TEIL) return { art: 'k', g: kZiel.g, off: kZiel.off, ziel: true };   // kurze Wortlaute (Nummern): das Ziel des Links ist sicherer als eine Zeichenkette
+    if (la.length === 1) return { art: 'l', segs: [{ s: 0, e: T.length, lit: la[0].lit.i, off: la[0].off, wert: la[0].lit.wert }], html: /<[a-zA-Z\/!][^>]*>/.test(la[0].lit.wert) };
+    if (kZiel) return { art: 'k', g: kZiel.g, off: kZiel.off, ziel: true };
     if (la.length > 1) return { art: 'x', grund: 'mehrfach', anzahl: la.length, satz: 'Dieser Text steht ' + mal(la.length) + ' im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts.' };
     if (kEin) return { art: 'k', g: kEin.g, off: kEin.off };
     if (teile.length) return { art: 'l', segs: teile, html: false, zusammengesetzt: true };
@@ -145,7 +173,7 @@
     if (at) return { art: 'x', grund: 'attribut', satz: 'Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld.' };
     return { art: 'x', grund: 'berechnet', satz: 'Dieser Text wird berechnet. Er steht so weder im Körper noch im Skript der Datei und lässt sich hier nicht ändern.' };
   }
-  E.klassifiziere = function (a, werte) { return (Array.isArray(werte) ? werte : []).map(function (T) { return eins(a, String(T)); }); };
+  E.klassifiziere = function (a, werte, hinweis) { return (Array.isArray(werte) ? werte : []).map(function (T) { return eins(a, String(T), hinweis); }); };
 
   /* ---------- Literal im Skript ändern ---------- */
   function htmlText(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
