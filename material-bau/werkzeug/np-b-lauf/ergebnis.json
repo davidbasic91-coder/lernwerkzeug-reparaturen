@@ -28,12 +28,12 @@
    "start": 7282
   },
   "download1": {
-   "datei": "6f849187-c844-4033-9f68-930373d3a9d6",
+   "datei": "ce5f7d39-5688-4788-8fb8-5cef1b0f9124",
    "sha": "e0b96bf1bfda66f3541580f5352c38c8e0653a0a6fc93e968d036a1e72911e1e",
    "anders": true
   },
   "download2": {
-   "datei": "a1286a9f-5445-4d0d-8069-dc699aedb4e2",
+   "datei": "e908a0fa-7bd0-4a2f-80cf-2cdce5baec3d",
    "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
    "gleichOriginal": true
   },
@@ -155,6 +155,92 @@
   "wirkung": {
    "gruppe": "<div data-lw-q-qfzrgwjd=\"28\" data-lw-gruppe=\"1\"><div data-lw-q-qfzrgwjd=\"29\" class=\"el rowlab\" style=\"left:9mm;top:26mm;",
    "kinder": 7
+  }
+ },
+ "maus:fuehrungslinien": {
+  "id": "maus:fuehrungslinien",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "q": 48,
+   "einrastenVorher": false,
+   "einrastenNachher": true,
+   "gezogen": 20,
+   "erwartetPx": 22,
+   "linienWaehrendZiehen": 2
+  },
+  "schritte": 1,
+  "letzter": "Frei verschieben",
+  "unterschied": {
+   "alt": "",
+   "neu": "left:22px;top:0px;position:relative",
+   "start": 9400
+  },
+  "download1": {
+   "datei": "34aa0ef6-2eb8-4b4d-a577-ff53d61a41a6",
+   "sha": "40ddb4db1d3b383c814c4aafda5dc76768f9cd4cffdafa20058498a22977ff4d",
+   "anders": true
+  },
+  "download2": {
+   "datei": "5fd7b228-bf91-4029-84c9-4dab1c816d2e",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 48,
+   "style": "font-size:7.2pt;line-height:1.2;margin-top:.6mm;color:#444;left:22px;top:0px;position:relative",
+   "erwartetLeftPx": 22
+  }
+ },
+ "objekt.einrasten": {
+  "id": "objekt.einrasten",
+  "datei": "lzk210-lernende.html",
+  "shaOriginal": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "tun": {
+   "q": 48,
+   "einrastenVorher": true,
+   "einrastenNachher": false,
+   "gezogen": 20,
+   "erwartetPx": 20,
+   "linienWaehrendZiehen": 0
+  },
+  "schritte": 1,
+  "letzter": "Frei verschieben",
+  "unterschied": {
+   "alt": "",
+   "neu": "left:20px;top:0px;position:relative",
+   "start": 9400
+  },
+  "download1": {
+   "datei": "465eb800-b171-47cb-a653-5a2b7d371942",
+   "sha": "a4bccc1b946d67e3c02ba53c4593d8b284307913937443236349ad75b0393d5b",
+   "anders": true
+  },
+  "download2": {
+   "datei": "da676124-78be-4f8f-afc5-db2661f5cef4",
+   "sha": "ca06257713545ab57ca862ccdf0dfe6f4240ffc804dc99111ab4e035b76d201c",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "C"
+  },
+  "wirkung": {
+   "q": 48,
+   "style": "font-size:7.2pt;line-height:1.2;margin-top:.6mm;color:#444;left:20px;top:0px;position:relative",
+   "erwartetLeftPx": 20
   }
  }
 }

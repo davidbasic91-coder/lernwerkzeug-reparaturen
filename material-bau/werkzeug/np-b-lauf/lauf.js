@@ -12,7 +12,9 @@ const nur=process.argv.slice(2);
   const stand=()=>ev('JSON.stringify(LW.hoOriginal.verlaufStand())').then(JSON.parse);
   const quelle=()=>ev('LW.hoOriginal.quelle()');
   const patch=async(a,b)=>ev(`(function(){var p=LW.hoQuelle.patch(${JSON.stringify(a)},${JSON.stringify(b)});return {alt:p.alt.slice(0,500),neu:p.neu.slice(0,700),start:p.start};})()`);
-  const wahl=async q=>{const m=await mitte(q);await klick(m.l+Math.min(8,m.w/2),m.t+Math.min(8,m.h/2));await warte(600);const w=await ev('LW.hoOriginal.wahl()&&LW.hoOriginal.wahl().q');if(w!==q)throw new Error('Klick wählte q'+w+' statt q'+q);return w;};
+  /* Punkt im Element, an dem wirklich dieses Element getroffen wird (nicht ein Kind): Gitter, elementFromPoint */
+  const punkt=async q=>fev(`(function(){var A=${JSON.stringify(await ATTR())};var e=document.querySelector('['+A+'="${q}"]');if(!e)return null;e.scrollIntoView({block:'center'});var r=e.getBoundingClientRect();for(var j=1;j<12;j++)for(var i=1;i<12;i++){var x=r.left+r.width*i/12,y=r.top+r.height*j/12;if(document.elementFromPoint(x,y)===e)return {x:x,y:y,l:r.left,t:r.top,w:r.width,h:r.height};}return null;})()`);
+  const wahl=async q=>{const m=await punkt(q)||await mitte(q);await klick(m.x!=null&&m.l!=null&&await punkt(q)?m.x:m.l+Math.min(8,m.w/2),m.x!=null&&await punkt(q)?m.y:m.t+Math.min(8,m.h/2));await warte(600);const w=await ev('LW.hoOriginal.wahl()&&LW.hoOriginal.wahl().q');if(w!==q)throw new Error('Klick wählte q'+w+' statt q'+q);return w;};
   const rueck=async n=>{for(let i=0;i<n;i++){await ev('LW.hoOriginal.rueckgaengig();1');await warte(900);}await ruhe();};
   /* Regel 6: tun() ändert; wirkung(text) misst in der neu geöffneten Datei */
   async function regel6(id,datei,tun,wirkung,mehr){
@@ -31,7 +33,7 @@ const nur=process.argv.slice(2);
   }
   const lauf=n=>!nur.length||nur.indexOf(n)>=0;
   try{
-    log('Downloads-Ordner vorher',require('child_process').execSync('ls ~/Downloads | wc -l').toString().trim());
+    log('Downloads-Ordner vorher','(Cloud: keine Zählung; Downloads nur in dl/)');
     /* ---------- maus:groesse: Griff unten rechts ziehen ---------- */
     if(lauf('groesse'))await regel6('maus:groesse','lzk210-lernende.html',async()=>{
       const q=await fev(`(function(){var A=${JSON.stringify(await ATTR())};var l=[].slice.call(document.querySelectorAll('['+A+']')).filter(function(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return /^(DIV|P|H2|H3|SPAN|TD)$/.test(e.tagName)&&!e.querySelector('['+A+']')&&!e.classList.contains('page')&&cs.display!=='inline'&&cs.display!=='table-cell'&&r.width>60&&r.height>15&&r.height<300&&r.top>80&&r.top<700;});return l.length?+l[0].getAttribute(A):0;})()`);
@@ -60,25 +62,24 @@ const nur=process.argv.slice(2);
       const grund=await ev('JSON.stringify(LW.hoBand.rein.gruppieren(LW.hoOriginal.analyse(),LW.hoBand.mehr.slice()).fehler||null)');const g=await ev('Promise.resolve(LW.hoBand.fuehre("objekt.gruppieren")).then(function(x){return !!x;})');await warte(900);
       return {band:z,gewaehlt:JSON.parse(mehr),meldung:gb,gruppiert:g,grund};
     },async()=>fev(`(function(){var g=[].slice.call(document.querySelectorAll('.page > div')).filter(function(e){return e.children.length>=3&&!e.className;});return g.length?{gruppe:g[0].outerHTML.slice(0,120),kinder:g[0].children.length}:null;})()`));
-    /* ---------- maus:fuehrungslinien + objekt.einrasten: Frei verschieben, Linien während des Ziehens, eingerasteter Wert ---------- */
+    /* ---------- maus:fuehrungslinien + objekt.einrasten: Frei verschieben um 20 px nach rechts; mit Einrasten rastet die Kante auf 22 px (Linien sichtbar), ohne bleibt es 20 px ---------- */
     if(lauf('einrasten')){
-      for(const [id,an] of [['maus:fuehrungslinien',true],['objekt.einrasten',false]])await regel6(id,'lzk210-lernende.html',async()=>{
-        const A=await ATTR();
-        if(id==='maus:fuehrungslinien'){await ev('LW.hoBand.fuehre("maus:fuehrungslinien")');}
-        else{await ev('LW.hoBand.fuehre("objekt.einrasten")');}
-        await warte(400);const zust=await ev('JSON.stringify(LW.hoPB.letzterStand)');
-        const z=await fev(`(function(){var A=${JSON.stringify(A)};var l=[].slice.call(document.querySelectorAll('.page ['+A+']')).filter(function(e){var r=e.getBoundingClientRect();return /^(DIV|P|H2|H3)$/.test(e.tagName)&&e.parentNode.classList.contains('page')&&r.width>100&&r.width<620&&r.height>15&&r.height<200&&r.top>150&&r.top<700;});var e=l[0];var r=e.getBoundingClientRect();return {q:+e.getAttribute(A),l:r.left,t:r.top,w:r.width,h:r.height};})()`);
-        await wahl(z.q);await ev('LW.hoBand.fuehre("objekt.frei")');await warte(400);
-        /* 3 px nach rechts, 2 px nach unten: mit Einrasten springt die Kante zurück auf die Spalte (dx 0), ohne bleibt dx 3 */
-        const x0=z.l+10,y0=z.t+Math.min(8,z.h/2);let linien=null;
-        await ziehe(x0,y0,x0+3,y0+2,{schritte:6,mitte:async()=>{linien=await fev(`(function(){var l=document.querySelector('[data-lw-pb="linien"]');return l?l.children.length:0;})()`);}});
-        await warte(900);await ev('LW.hoBand.fuehre("objekt.frei")');
-        return {stand:JSON.parse(zust),q:z.q,linienWaehrendZiehen:linien};
-      },null,{vorRueck:async()=>ev('(function(){var a=LW.hoOriginal.quelle();var m=/translate:\\s*([^;"]+)/.exec(a);return m?m[1]:null;})()')});
-      /* Gegenprobe objekt.einrasten wieder an */
-      await ev('LW.hoBand.fuehre("objekt.einrasten")');
+      for(const [id,erwartet] of [['maus:fuehrungslinien',22],['objekt.einrasten',20]])await regel6(id,'lzk210-lernende.html',async()=>{
+        /* Ausgangszustand erzwingen: fuehrungslinien schaltet ein (vorher aus); einrasten schaltet um (vorher an) */
+        await ev(`LW.objekte.einrasten(${id==='objekt.einrasten'});1`);await warte(300);
+        const vor=await ev('LW.objekte.einrasten()');
+        await ev(`LW.hoBand.fuehre(${JSON.stringify(id)});1`);await warte(500);
+        const nach=await ev('LW.objekte.einrasten()');const zust=await ev('JSON.stringify(LW.hoBand.pbStand?LW.hoBand.pbStand():null)');
+        const q=48;await wahl(q);
+        const zieh0=await ev('LW.hoBand.zieh');if(!zieh0)await ev('LW.hoBand.fuehre("objekt.frei");1');await warte(400);
+        const pz=await punkt(q);let linien=null;
+        await ziehe(pz.x,pz.y,pz.x+20,pz.y,{schritte:8,mitte:async()=>{linien=await fev(`(function(){var l=document.querySelector('[data-lw-pb="linien"]');return l?l.children.length:0;})()`);}});
+        await warte(1200);await ev('LW.hoBand.fuehre("objekt.frei");1');
+        return {q,einrastenVorher:vor,einrastenNachher:nach,gezogen:20,erwartetPx:erwartet,linienWaehrendZiehen:linien};
+      },async(t,u)=>{const A=await ATTR();return fev(`(function(){var e=document.querySelector('[${A}="${u.q}"]');return e?{q:${u.q},style:e.getAttribute('style'),erwartetLeftPx:${u.erwartetPx}}:null;})()`);});
+      await ev('LW.objekte.einrasten(true);1');
     }
   }catch(e){log('FEHLER',e.stack.slice(0,800));}
   log('Rahmen erreicht über',h.weg.art);log('Konsole',h.konsole.slice(0,12));
-  log('Downloads-Ordner nachher',require('child_process').execSync('ls ~/Downloads | wc -l').toString().trim());
+  log('Downloads-Ordner nachher','(Cloud: keine Zählung; Downloads nur in dl/)');
   await h.ende();})();

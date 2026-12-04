@@ -1,16 +1,16 @@
-// Browserlauf nacht-par-b: Chrome Port 9491 (eigenes Profil, ohne Site-Isolation-Flags), Server 9111, Downloads pb-lauf/dl. Nur Kopien aus m1b/dateien.
+// Browserlauf nacht-par-b: Chrome Port 9631 (eigenes Profil, ohne Site-Isolation-Flags), Server 9731, Downloads pb-lauf/dl. Nur Kopien aus m1b/dateien.
 const {spawn}=require('child_process'),fs=require('fs'),path=require('path'),http=require('http'),crypto=require('crypto');
-const L=__dirname, LWD=path.join(L,'..','pb'), KOPIEN=path.join(L,'..','m1b','dateien'), DL=path.join(L,'dl'), BILDER=path.join(L,'bilder');
-const CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const L=__dirname, ARB=process.env.PB_ARBEIT||'/tmp/claude-0/s/114070685768/scratchpad/arbeit/par-b', LWD=path.join(L,'..','..','..'), KOPIEN=path.join(ARB,'dateien'), DL=path.join(ARB,'dl'), BILDER=path.join(ARB,'bilder'); // Cloud: Worktree-Wurzel wird bedient, Kopien/Downloads im Arbeitsordner
+const CHROME=process.env.PB_CHROME||'/usr/bin/google-chrome';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const warte=ms=>new Promise(r=>setTimeout(r,ms));
 const MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.svg':'image/svg+xml','.ttf':'font/ttf','.otf':'font/otf','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'};
 [DL,BILDER].forEach(d=>fs.mkdirSync(d,{recursive:true}));
 exports.start=async function(){
   const srv=http.createServer((q,r)=>{const p=path.join(LWD,decodeURIComponent(q.url.split('?')[0]));if(!p.startsWith(LWD)||!fs.existsSync(p)||fs.statSync(p).isDirectory()){r.writeHead(404);r.end();return;}r.writeHead(200,{'Content-Type':MIME[path.extname(p)]||'application/octet-stream'});fs.createReadStream(p).pipe(r);});
-  await new Promise((ok,nein)=>{srv.once('error',nein);srv.listen(9111,'127.0.0.1',ok);});
-  const ch=spawn(CHROME,['--headless=new','--user-data-dir='+path.join(L,'profil'),'--remote-debugging-port=9491','--no-first-run','--use-mock-keychain','--password-store=basic','about:blank'],{stdio:'ignore'});
-  let list,tries=0;while(tries++<80){try{list=await (await fetch('http://127.0.0.1:9491/json')).json();if(list.find(x=>x.type==='page'))break;}catch(e){}await warte(250);}
+  await new Promise((ok,nein)=>{srv.once('error',nein);srv.listen(9731,'127.0.0.1',ok);});
+  const ch=spawn(CHROME,['--headless=new','--no-sandbox','--user-data-dir='+path.join(ARB,'profil'),'--remote-debugging-port=9631','--no-first-run','--use-mock-keychain','--password-store=basic','about:blank'],{stdio:'ignore'});
+  let list,tries=0;while(tries++<80){try{list=await (await fetch('http://127.0.0.1:9631/json')).json();if(list.find(x=>x.type==='page'))break;}catch(e){}await warte(250);}
   const pg=list.find(x=>x.type==='page'); const ws=new WebSocket(pg.webSocketDebuggerUrl); await new Promise(r=>ws.onopen=r);
   let id=0;const pend={};const konsole=[];const kind=[];
   ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.id&&pend[d.id]){pend[d.id](d);delete pend[d.id];}
@@ -25,7 +25,7 @@ exports.start=async function(){
   await send('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:false,flatten:true});
   await send('Browser.setDownloadBehavior',{behavior:'allowAndName',downloadPath:DL,eventsEnabled:true});
   await send('Emulation.setDeviceMetricsOverride',{width:1600,height:1000,deviceScaleFactor:1,mobile:false});
-  await send('Page.navigate',{url:'http://127.0.0.1:9111/neu/index.html'});
+  await send('Page.navigate',{url:'http://127.0.0.1:9731/neu/index.html'});
   await ev(`new Promise(function(r){var t0=Date.now();(function x(){if((window.LW&&LW.befehle&&LW.befehle["import.html"]&&LW.hoOriginal&&LW.hoBand&&LW.hoPB)||Date.now()-t0>30000)r(1);else setTimeout(x,50);})();})`);
   /* Rahmen: zuerst als eigenes Ziel (Target.setAutoAttach, flatten), sonst über den Rahmenbaum der Seite (gleicher Prozess) */
   const weg={art:null};
