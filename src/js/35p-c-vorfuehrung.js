@@ -272,8 +272,8 @@
   X.html = function (artId, sTeil) {
     var Vv = V(); if (!Vv || !Vv.art || !Vv.art(artId)) return Promise.reject(new Error('Baustein «' + artId + '» gibt es nicht.'));
     var defA = Vv.art(artId), d = LW.neuesDokument(defA.name || 'Baustein', 'dokument'), gid = Vv.inDokument(artId, sTeil || {}, d);
-    var css = document.createElement('style'); css.setAttribute('data-lw-export', ''); css.textContent = Vv.css(d); document.head.appendChild(css);
-    var huelle = document.createElement('div'); huelle.setAttribute('aria-hidden', 'true');
+    var css = document.createElement('style'); css.setAttribute('data-lw-export', ''); css.textContent = Vv.css(d) + '\n' + LW.vorlagenCss(d, '.lw-np-export .lw-seite') + (d.lernpfad && LW.lernpfad && LW.lernpfad.css ? LW.lernpfad.css(d) : ''); document.head.appendChild(css);   // dieselben Regeln wie der Editor (10-editor setzeVorlagenCss), eingegrenzt
+    var huelle = document.createElement('div'); huelle.setAttribute('aria-hidden', 'true'); huelle.className = 'lw-np-export';
     huelle.style.cssText = 'position:fixed;left:-30000px;top:0;width:220mm;height:310mm;overflow:hidden;pointer-events:none;contain:layout';
     document.body.appendChild(huelle);
     var seiten = d.seiten.map(function (s) { var el = LW.editor.rendereSeite(s, { doc: d, bearbeitbar: false }); el.style.position = 'relative'; el.style.left = '0'; el.style.top = '0'; huelle.appendChild(el); return { s: s, el: el }; });
