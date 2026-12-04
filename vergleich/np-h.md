@@ -39,3 +39,19 @@ Verfahren: Chrome headless (9691), Server 9791, echte Klicks/Tasten über CDP; B
 
 ## Entscheide für David
 Keine nötig. Hinweis: echter Druckdialog und Alt-Taste nur in sichtbarem Chrome abschliessend prüfbar.
+
+
+## Nachtrag: Download/Speichern nach Umbruch, Browser-Speicher (par-h, nach Auftrag der Leitung)
+
+### (1) Download direkt nach Einfügen
+- Gemessen (ls208, Verzeichnis einfügen, Quelle alle 250 ms): 250 ms = 1.558.577 Zeichen (Verzeichnis + 46 id drin, 37 Seiten), 500 ms = 1.560.033 (38 Seiten, der Umbruch hat eine Seite geteilt). Es fehlt im frühen Stand also nichts, was der Nutzer eingegeben hat, sondern die Seitenverteilung des Umbruchs (unter Last bis ca. 3 s, mit zwei Runden).
+- Der Fehler galt für «HTML herunterladen», «Speichern» (35d) und damit ⌘S und Direkt speichern (35n über amOrt): alle lasen S.src sofort.
+- Behoben in 35d: O.ruhig() wartet (max. 25 s, dann Hinweis) auf Ansicht-Neuladen und Umbruch; O.herunterladen und O.speichern rufen es auf (nach beendeBearbeiten). Zweiter Fund: das Flag «umbruchNachBereit» wurde beim Eintreffen von «bereit» gelöscht, der Umbruchlauf startete erst im nächsten Timer: in dieser Lücke rutschte das Warten durch (gemessen: Download = Stand vor Runde 1, 1.559.473 Byte, sha 6f7b0edd…). Jetzt wird das Flag erst im Lauf gelöscht; am Ende des Laufs wird ein Rest-Flag entfernt.
+- Test rot→grün in material-bau/werkzeug/test-ho-ansicht.js (3 neue Prüfungen: Download, Speichern, Lücke nach «bereit»; vorher 2 bzw. 1 FEHLER, jetzt 156 bestanden).
+- Browserbeleg (Chrome 9691, echte Klicks): Einfügen, nach 120 ms «HTML herunterladen» und «Speichern». Quelle am Ende 1.560.033 Zeichen, sha 3f28b24c…; Download sha 3f28b24c… (gleich, 1.560.936 Byte); gespeicherter Stand (LW.ablage.laden) gleich Quelle. Vor der Lücken-Behebung: Download sha 6f7b0edd… (Zwischenstand).
+
+### (2) «Speicher im Browser ist voll»
+- Gemessen: Das Chrome-Kontingent war nicht erschöpft (quota 10.737.491.968 Byte, Nutzung 0,07 MB). Das Profil, das die Meldung brachte, hatte localStorage 4,72 MB (83 Schlüssel «lw1:d-…-tN», 3 Importe von ls208 je ca. 1,5 MB) → localStorage-Grenze (5 MB, Schreibprobe 1 MB: QuotaExceededError), IndexedDB fast leer (0,07 MB). Das war mein Aufbau vor dem Merge: der Ausweichweg in IndexedDB (Commit ed94496 «nacht-ablage») war noch nicht in meinem Zweig.
+- Mit dem heutigen Aufbau (nach Merge): 29 Importe (ls208, ls105, lzk210-planung, wissen-ls206, zf-ls204-lp im Wechsel) ohne Meldung; Gesamtnutzung 36,7 MB, localStorage bleibt bei 1,43 MB. Je Import wächst IndexedDB: ls208 +1,43 MB, ls105 +4,7 MB, die kleinen +0,05 MB. Mit dem alten, vollen Profil (localStorage 4,72 MB) importierten ls208 und ls105 problemlos (IndexedDB 1,5 → 6,2 MB).
+- Aufräumen: Das Werkzeug löscht Importe nie von selbst (nur Papierkorb auf Wunsch, automatische Fassungen werden nach Anzahl/Grösse gekürzt). Derselbe Inhalt zweimal importiert belegt den Platz zweimal (ls208 Import 1 und 6 je 1,43 MB, keine gemeinsame Ablage der Stücke). Bei 10 GB Kontingent ist das für Wochen unkritisch (ca. 1500 Importe von ls105); auf dem Mac gilt das Kontingent des Browsers/der App.
+- Nicht geändert (Vorschlag, braucht Entscheid David): beim Import eines Inhalts, der schon in der Bibliothek liegt (gleiche sha), fragen «Schon vorhanden: öffnen oder trotzdem neu anlegen?». Die Fehlermeldung «voll» erscheint auch bei anderen IndexedDB-Fehlern (04-ablage: «voll oder gesperrt»); der Satz ist dann ungenau.
