@@ -40,7 +40,10 @@
   E.wende = wende;
   function attrsSetzen(a, liste) {   // [[q, name, wert|null]], beliebig viele Attribute an verschiedenen Elementen, ein Ergebnis
     var src = a.src;
-    liste.slice().sort(function (x, y) { return ort(knoten(a, y[0])).startOffset - ort(knoten(a, x[0])).startOffset || (x[1] < y[1] ? 1 : -1); })
+    /* Welle 4 F1: von hinten nach vorn auch innerhalb eines Start-Tags (neue Attribute stehen am Ende, vorhandene an ihrer Stelle), sonst verschiebt
+       ein ersetztes Attribut anderer Länge die Stelle der folgenden (aus «0 0 297 210» wurde «< data-lw-symbol… path») */
+    function stelleIm(x) { var at = ort(knoten(a, x[0])).startTag.attrs || {}, k = String(x[1]).toLowerCase(); return Object.prototype.hasOwnProperty.call(at, k) ? at[k].startOffset : Infinity; }
+    liste.slice().sort(function (x, y) { return ort(knoten(a, y[0])).startOffset - ort(knoten(a, x[0])).startOffset || (stelleIm(y) === stelleIm(x) ? (x[1] < y[1] ? 1 : -1) : stelleIm(y) > stelleIm(x) ? 1 : -1); })
       .forEach(function (x) { if (attr(knoten(a, x[0]), x[1]) === (x[2] == null ? null : String(x[2]))) return; src = Q().setzeAttribut(mitSrc(a, src), x[0], x[1], x[2]); });
     return src;
   }
@@ -207,16 +210,26 @@
 
   /* ---------- Symbole (inline SVG der Datei) ---------- */
   function istSymbol(n) { return n.tagName === 'svg' && (attr(n, 'data-lw-symbol') != null || hatKlasse(n, 'ic') || /^\s*0[\s,]+0[\s,]+24[\s,]+24\s*$/.test(attr(n, 'viewBox') || '')); }
+  E.istSymbol = istSymbol;
+  /* Welle 4 F1: nur Symbole (istSymbol) zählen; eine andere SVG (z. B. Hintergrundgrafik mit Pfeilen) ist kein Symbol */
   E.symbolVon = function (a, q) {
+    var n = knoten(a, q); if (!n) return 0;
+    for (var x = n; x && x.tagName; x = x.parentNode) if (x.lwQ && istSymbol(x)) return x.lwQ;
+    var d = finde(n, function (k) { return k.lwQ && istSymbol(k); }); return d ? d.lwQ : 0;
+  };
+  /* die gewählte SVG, ob Symbol oder nicht (für den Grund beim Sperren) */
+  E.svgVon = function (a, q) {
     var n = knoten(a, q); if (!n) return 0;
     for (var x = n; x && x.tagName; x = x.parentNode) if (x.tagName === 'svg' && x.lwQ) return x.lwQ;
     var d = finde(n, function (k) { return k.tagName === 'svg'; }); return d ? d.lwQ : 0;
   };
+  E.KEIN_SYMBOL = 'Das gewählte Bild ist kein Symbol; «Symbol ändern» geht nur bei Symbolen aus Einfügen › Symbol (SVG mit data-lw-symbol, Klasse «ic» oder viewBox 0 0 24 24).';
   E.symbole = function (a, bereich) { return (bereich ? findeAlle(knoten(a, bereich), istSymbol) : a.el.filter(istSymbol)).filter(function (n) { return n.lwQ && !n.lwImTemplate; }).map(function (n) { return n.lwQ; }); };
   /* svg: vollständiges <svg> aus dem Vorrat (Farbe #000000 wird currentColor); Start-Tag bleibt, dazu data-lw-symbol */
   E.symbolSetzen = function (a, q, name, svg) {
     var m = /^<svg\b[^>]*>([\s\S]*)<\/svg>\s*$/.exec(String(svg || '')); if (!m) return fehl('symbol', 'Dieses Symbol gibt es nicht.');
     var n = knoten(a, q); if (!n || n.tagName !== 'svg') return fehl('symbol', 'Zuerst ein Symbol (SVG) in der Seite anklicken.');
+    if (!istSymbol(n)) return fehl('kein-symbol', E.KEIN_SYMBOL);
     var inner = m[1].split('#000000').join('currentColor'), src = Q().ersetzeInnen(a, q, inner); if (R.istFehler(src)) return src;
     var a2 = Q().analysiere(src), l = [[q, 'data-lw-symbol', name]];
     if (!/^\s*0[\s,]+0[\s,]+24[\s,]+24\s*$/.test(attr(n, 'viewBox') || '')) l.push([q, 'viewBox', '0 0 24 24']);
@@ -410,7 +423,7 @@
 
   /* ---------- Symbole ---------- */
   function symbolWahl() { var a = O() && O().analyse(), w = O() && O().wahl(); return a && w && w.q ? E.symbolVon(a, w.q) : 0; }
-  B.def('symbol.aendern', function () { if (!LW.vorrat || !LW.vorrat.symbolSvg) return 'Der Symbol-Vorrat fehlt in dieser Fassung.'; return symbolWahl() ? true : 'Zuerst ein Symbol (SVG) in der Seite anklicken.'; }, function (arg) {
+  B.def('symbol.aendern', function () { if (!LW.vorrat || !LW.vorrat.symbolSvg) return 'Der Symbol-Vorrat fehlt in dieser Fassung.'; if (symbolWahl()) return true; var a = O().analyse(), w = O().wahl(); return w && w.q && E.svgVon(a, w.q) ? E.KEIN_SYMBOL : 'Zuerst ein Symbol (SVG) in der Seite anklicken.'; }, function (arg) {
     var q = symbolWahl();
     function setze(name) { var svg = LW.vorrat.symbolSvg(name, '#000000', 2); return schreibe('Symbol ändern', E.symbolSetzen(O().analyse(), q, name, svg)); }
     if (typeof arg === 'string' && arg) return setze(arg);
