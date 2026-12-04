@@ -217,6 +217,48 @@ pruefe('J4 Fundstellen des Werts: die Meldung nennt die Zeilen, an denen das Skr
 var jT = E.setzeLiteral(aJ, kJ2.segs[0].lit, kJ2.segs[0].wert, 'Lernbegleiter <span>LV ');
 pruefe('J5 «LS » im Span ändern: nur diese Vorlage, Rückgängig = Original', typeof jT === 'string' && jT.indexOf('`Lernbegleiter <span>LV ${D.meta.ls}</span>`') > 0 && jT.indexOf('`LS ${D.meta.ls} | ') > 0 && sha(rueck(SJ, jT)) === sha(SJ));
 
+/* ===== Teil K: Fussnote an Text vom Skript (Verweis im Skript-Text, Notiz im Kasten der Datei, gemeinsame Nummerierung) ===== */
+var SKK = [
+  'rm.append(h("p", {}, "Zweiter Absatz mit Begriff drin"));',
+  'rm.innerHTML = "Hallo <b>Welt</b> dort";'
+].join('\n');
+var SK0 = '<!DOCTYPE html><html><head><title>t</title></head><body><main id="app"><p id="s">Statisch hier</p></main><script>\n' + SKK + '\n</script></body></html>';
+var aK0 = Q.analysiere(SK0), zK = R.erzAuswahl(aK0, mErz('Zweiter Absatz mit Begriff drin', 19, 26, false)), k1 = zK && zK.erz ? R.fussnoteErz(aK0, zK.erz, 'Erklärung zum Begriff') : zK;
+pruefe('K1 Verweis hinter «Begriff» in der Zeichenkette (reiner Text auf HTML umgestellt), Nummer 1', typeof k1 === 'string' && k1.indexOf('Begriff<sup data-lw-fnref=\\"1\\"><a href=\\"#lw-fn-1\\" id=\\"lw-fnref-1\\">1<\\/a><\\/sup> drin') > 0);
+pruefe('K1 Notiz im Fussnotenkasten der Datei (Text, Rücksprung)', typeof k1 === 'string' && /<aside data-lw-fussnoten[^>]*><p data-lw-fn="1" id="lw-fn-1"><span data-lw-fnnr="">1<\/span> Erklärung zum Begriff <a href="#lw-fnref-1"/.test(k1));
+pruefe('K1 Rückgängig = Original (sha256)', typeof k1 === 'string' && sha(rueck(SK0, k1)) === sha(SK0));
+var aK1 = typeof k1 === 'string' ? Q.analysiere(k1) : null, zK2 = aK1 && R.erzAuswahl(aK1, mErz('Welt', 0, 4, true)), k2 = zK2 && zK2.erz ? R.fussnoteErz(aK1, zK2.erz, 'Zweite') : zK2;
+pruefe('K2 zweite Fussnote im Skript: Nummer 2, Notiz hinter der ersten im selben Kasten', typeof k2 === 'string' && k2.indexOf('<b>Welt<sup data-lw-fnref=\\"2\\">') > 0 && k2.indexOf('lw-fnref-2\\">2<') > 0 && k2.indexOf('data-lw-fn="2"') > k2.indexOf('data-lw-fn="1"') && (k2.match(/<aside data-lw-fussnoten/g) || []).length === 1);
+/* feste Fussnote vor dem Skript-Text: Nummern 1 fest, Skript-Verweis rückt auf 2 (Nachführung im Skript-Text) */
+var mitFest = k1.replace('<p id="s">Statisch hier</p>', '<p id="s">Statisch hier<sup data-lw-fnref="9"><a href="#lw-fn-9" id="lw-fnref-9">7</a></sup></p>').replace('</aside>', '<p data-lw-fn="9" id="lw-fn-9"><span data-lw-fnnr="">7</span> Fest <a href="#lw-fnref-9" aria-label="zurück zum Text">↩</a></p></aside>');
+var nk = R.fussnotenNummern(Q.analysiere(mitFest));
+pruefe('K3 gemeinsame Nummerierung: feste Fussnote 1, Skript-Verweis wird 2 (im Skript-Text nachgeführt), Notizen gleich', nk.indexOf('id="lw-fnref-9">1<') > 0 && nk.indexOf('lw-fnref-1\\">2<') > 0 && /data-lw-fn="1"[^>]*><span data-lw-fnnr="">2</.test(nk) && /data-lw-fn="9"[^>]*><span data-lw-fnnr="">1</.test(nk));
+var wk = R.fussnoteErz(Q.analysiere('<!DOCTYPE html><html><body><main id="app"></main><script>\nrm.append(h("p", {}, "Nur Text"));\n</script></body></html>'), { eintraege: [] }, 'x');
+pruefe('K4 ohne Eintrag: kein stilles Gelingen', typeof wk !== 'string');
+
+/* ===== Teil L: Tabstopp in Text vom Skript (Raster per Stilregel, Text in der Zeichenkette in Zellen geteilt) ===== */
+var SKL = ['rm.append(h("p", {}, "Name Muster Wert 12"));', 'rm.innerHTML = "Hallo <b>fette</b> Welt";'].join('\n');
+var SL = '<!DOCTYPE html><html><head><title>t</title></head><body><main id="app"></main><script>\n' + SKL + '\n</script></body></html>';
+var aL = Q.analysiere(SL), zL = R.erzAuswahl(aL, mErz('Name Muster Wert 12', 4, 4, false, true), { punkt: true }), BL = { sel: '#app > p:nth-of-type(1)', tag: 'p' };
+var l1 = zL && zL.erz ? R.tabErz(aL, zL.erz, BL, { pos: 8, art: 'l', fuell: '' }) : zL;
+pruefe('L1 Tabstopp bei 8 cm: Text an der Schreibmarke in Zellen geteilt (Zeichenkette des Skripts)', typeof l1 === 'string' && l1.indexOf('data-lw-tabzelle') > 0 && /Name<\\\/span>|>Name</.test(l1) && l1.indexOf(' Muster Wert 12') > 0);
+pruefe('L1 Raster als Stilregel am Absatz: grid, Spalte 8cm', typeof l1 === 'string' && /#app > p:nth-of-type\(1\)\{[^}]*display:grid[^}]*grid-template-columns:8cm minmax\(0,1fr\)/.test(regelText(l1) || ''));
+pruefe('L1 Rückgängig = Original (sha256)', typeof l1 === 'string' && sha(rueck(SL, l1)) === sha(SL));
+var l2 = zL && zL.erz ? R.tabErz(aL, zL.erz, BL, { pos: 0, art: 'l', fuell: '' }) : null;
+pruefe('L2 ungültige Stelle: sichtbarer Fehler, nichts geändert', l2 && l2.fehler);
+var aL3 = Q.analysiere(SL), zL3 = R.erzAuswahl(aL3, mErz('fette', 2, 2, true, true), { punkt: true }), l3 = zL3 && zL3.erz ? R.tabErz(aL3, zL3.erz, { sel: '#app', tag: 'main' }, { pos: 5, art: 'r', fuell: '.' }) : zL3;
+pruefe('L3 Tab in HTML-Zeichenkette, rechts mit Füllpunkten: Rückgängig = Original', typeof l3 === 'string' && l3.indexOf('data-lw-tabfuell=\\"." ') < 0 && sha(rueck(SL, l3)) === sha(SL));
+
+/* ===== Teil M: zf-ls105: «LS 1.05» aus der Überschrift geschnitten, Brücke (Überschrift in summary, Knopf, Text unter dem Zeiger) ===== */
+var SKM = ['var m = /^\\s*LS\\s*(\\d+\\.\\d+)/.exec(text(h1)); var cl = document.createElement("span"); cl.textContent = "LS " + m[1]; chips.appendChild(cl);'].join('\n');
+var SM = '<!DOCTYPE html><html><head><title>LS 1.05: Fachliche Zusammenfassung</title></head><body><main><h1>LS 1.05: Selbstbestimmung ermöglichen</h1><p>Unterrichtsmaterial LS 1.05 (Word)</p><div id="chips"></div></main><script>\n' + SKM + '\n</script></body></html>';
+var aM = Q.analysiere(SM), kM = E.klassifiziere(aM, ['LS 1.05'], { eltern: { tag: 'span', cls: 'bs-chip' } })[0];
+pruefe('M1 «LS 1.05» im Chip: Kopie des Anfangs der Überschrift h1 (das Skript schneidet sie mit /^\\s*LS…/), off 0', kM.art === 'k' && kM.off === 0 && /^h1$/.test(aM.el[(LW.hoQuelle.alleTexte(aM).filter(function (t) { return t.g === kM.g; })[0] || {}).q - 1].tagName));
+var aM2 = Q.analysiere(SM.replace('/^\\s*LS', '/\\s*LS')), kM2 = E.klassifiziere(aM2, ['LS 1.05'], { eltern: { tag: 'span', cls: 'bs-chip' } })[0];
+pruefe('M2 ohne Anfangsausdruck im Skript: keine Zuordnung (sichtbarer Satz «berechnet»)', kM2.art === 'x');
+var BR = lesen('35c-ho-bruecke');
+pruefe('M3 Brücke: Klick auf summary klappt nicht auf (preventDefault), Knopf wie Link verzögert, Text unter dem Zeiger vor dem falschen Wort', /closest\('summary'\)\) e\.preventDefault/.test(BR) && /bt = !a && t && t\.closest \? t\.closest\('button'\)/.test(BR) && /ep\.contains\(t\)/.test(BR) && /textAmPunkt\(\)\) && t2 !== t/.test(BR));
+
 /* ===== Teil E: Gegenprobe ===== */
 var LWa = umgebung(DATEIEN, true), Ra = LWa.hoBand.rein, Q2 = LWa.hoQuelle;
 var Ea = LWa.hoErzeugt, ca = Ea.klassifiziere(Q2.analysiere(SF), ['Sitzt'], { umfeld: ['Neu für mich', 'Unsicher'] })[0];

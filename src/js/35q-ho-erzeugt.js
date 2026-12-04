@@ -644,6 +644,16 @@
     }
     if (k.length > 1) return { art: 'x', grund: 'mehrfach', anzahl: k.length, satz: 'Dieser Text ist eine Kopie und steht ' + mal(k.length) + ' im Körper der Datei. Das Werkzeug kann nicht sagen, welche Stelle der Ursprung ist, und ändert nichts.' };
     if (mehrfachTeil) return { art: 'x', grund: 'mehrfach', anzahl: mehrfachTeil, satz: 'Ein Teil dieses Textes steht ' + mal(mehrfachTeil) + ' im Skript der Datei. Das Werkzeug kann nicht sagen, welche Stelle gemeint ist, und ändert nichts.' };
+    /* nacht-ls107b: kurzer Wortlaut, den das Skript mit einem Ausdruck am Textanfang aus einem Text der Datei schneidet (lsNr aus <h1>: /^\s*LS\s*(\d+\.\d+)/, angezeigt «LS » + Nummer): Anfang genau eines Textes der Datei,
+       dessen Element das Skript liest (Tag-Name steht im Skript) und das den Anfangsausdruck mit dem ersten Wort des Wortlauts hat. Gilt als Kopie davon; die Änderung dort erscheint im berechneten Text. */
+    if (!lang && !k.length && T.trim().length >= 3) {
+      var w1 = T.trim().split(/\s+/)[0], sks = skripte(a).filter(function (sc) { return sc.art === 'js'; });
+      var beleg = sks.some(function (sc) { return new RegExp('/\\^[^/\\n]*' + esc(w1)).test(sc.text); });
+      if (beleg) {
+        var kc = pool.filter(function (t) { var el = a.el[t.q - 1]; return t.wert.indexOf(T) === 0 && !/[0-9A-Za-zÀ-ÿ]/.test(t.wert.charAt(T.length) || ' ') && el && /^h[1-6]$/.test(el.tagName) && sks.some(function (sc) { return new RegExp('\\b' + el.tagName + '\\b').test(sc.text); }); });
+        if (kc.length === 1) return { art: 'k', g: kc[0].g, off: 0 };
+      }
+    }
     var at = 0;
     a.el.forEach(function (n) { (n.attrs || []).forEach(function (x) { if (x.value.indexOf(T) >= 0) at++; }); });
     if (at) return { art: 'x', grund: 'attribut', satz: 'Dieser Text stammt vermutlich aus einem Attribut der Datei. Das Werkzeug ändert ihn dort nicht; nimm das Code-Feld.' };
@@ -989,6 +999,7 @@
     return neu;
   };
   /* nacht-ls107b: Änderungen am JS-Text (pos/del/ins) und am entschlüsselten Wert (rohPos/rohDel/rohIns) von hinten nach vorn anwenden, danach Gegenprobe: jede Zeichenkette liest sich wieder wie geplant */
+  E.jsStelleVon = jsStelle;
   E.wendeEdits = function (a, ls, edits) {
     var i;
     edits.sort(function (p, q2) { return q2.pos - p.pos || p.art - q2.art; });   // von hinten nach vorn; an gleicher Stelle zuerst das Öffnen (steht danach hinter dem Schliessen)

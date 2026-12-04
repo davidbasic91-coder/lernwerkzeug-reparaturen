@@ -321,6 +321,9 @@
       else if (punkt && D.caretRangeFromPoint && (r = D.caretRangeFromPoint(punkt.x, punkt.y)) && r.startContainer.nodeType === 3) t = r.startContainer;
       else if (punkt) t = textAmPunkt();   // nacht-ls107b
       if (!t && !w && !punkt) { var tl = texte(n, []); for (var ki = 0; ki < tl.length; ki++) if (herkunft.get(tl[ki]) && geprueft(tl[ki], qu)) { t = tl[ki]; break; } }   // nacht-par-i: «Text bearbeiten» vom Werkzeug aus (kein Doppelklick): erster geprüfter Textknoten
+      /* nacht-ls107b: Bei user-select:none (Überschriften in <summary>, Knöpfe) springt die Wortauswahl des Doppelklicks in einen anderen Text der Seite. Liegt das Wort nicht am Punkt,
+         gilt der Textknoten unter dem Punkt, und die falsche Wortauswahl wird verworfen (gemessen zf-ls105: h2#t2 bis h2#t5 nahmen den Text einer anderen Stelle). */
+      if (punkt && t && D.elementFromPoint) { var ep = D.elementFromPoint(punkt.x, punkt.y), t2; if (ep && ep.nodeType === 1 && !ep.contains(t) && !(t.parentNode && t.parentNode.contains && t.parentNode.contains(ep)) && (t2 = textAmPunkt()) && t2 !== t) { t = t2; if (w) w.wort = null; } }   // der Text unter dem Zeiger, nicht ein anderer Text der Seite
       if (!t || !n.contains(t) || !geprueft(t, qu)) return null;
       if (!getroffen(w && w.wort && w.wort.startContainer === t ? w.wort : null, t)) return null;   // nacht-artb (m11 C): das Wort unter dem Mauszeiger muss in diesem Knoten liegen
       return hostFuer(t, n, qu);
@@ -752,15 +755,16 @@
       if (!e.isTrusted) { if (e === nachgereicht) e.preventDefault(); return; }   // nachgereichter Klick: das Skript der Datei sieht ihn, der Browser folgt dem Link nicht
       if (hk.klick && hk.klick(e)) return;   // nacht-par-b: Klick nach einer Geste (Griff, Gummiband) gehört der Geste
       var t = e.target; if (t && t.nodeType !== 1) t = t.parentNode;
-      var a = t && t.closest ? t.closest('a[href]') : null, drin = bearb && t && bearb.n.contains(t);
-      if (a) {
+      try { if (t && t.closest && t.closest('summary')) e.preventDefault(); } catch (es) { /* ohne */ }   // nacht-ls107b: ein Klick auf eine Überschrift in <summary> klappt das Kapitel nicht auf/zu (der Doppelklick verschob sonst den Text unter dem Zeiger: zf-ls105 h2#t2 bis t5)
+      var a = t && t.closest ? t.closest('a[href]') : null, bt = !a && t && t.closest ? t.closest('button') : null, drin = bearb && t && bearb.n.contains(t);   // nacht-ls107b: bt = Knopf: gleiche Verzögerung wie beim Link, sonst verschiebt seine Aktion den Text unter dem Zeiger vor dem Bearbeiten (zf-ls105 «Alle aufklappen»)
+      if (a || bt) {
         e.preventDefault();
         if (!drin) {
           e.stopImmediatePropagation(); linkStopp();
           if (e.detail <= 1) {
             var ziel = e.target, x0 = e.clientX, y0 = e.clientY;
             linkZeit = setTimeout(function () {
-              linkZeit = 0; linkAus(a);
+              linkZeit = 0; if (a) linkAus(a);
               var ev; try { ev = new MouseEvent('click', { bubbles: true, cancelable: true, composed: true, view: W, detail: 1, clientX: x0, clientY: y0, button: 0 }); } catch (e5) { ev = null; }
               if (ev && ziel && ziel.isConnected) { nachgereicht = ev; try { ziel.dispatchEvent(ev); } catch (e6) { /* Fehler der Datei */ } nachgereicht = null; }
             }, LINK_WARTEN);

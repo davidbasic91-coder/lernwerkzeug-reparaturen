@@ -1123,6 +1123,30 @@
     for (var i = 0; i < l.stellen.length; i++) { var x = l.stellen[i]; if (s >= x[0] && s <= x[1]) return { q: p, k: x[2], rel: x[3] + s - x[0], l: l }; }
     return fehl('art');
   };
+  /* nacht-ls107b: Tabstopp im Text, den das Skript erzeugt: der Absatz bekommt per Stilregel das Raster (display:grid, Spalten, align-items), der Text an der Schreibmarke wird in der Zeichenkette des Skripts
+     in die Zellen geteilt (Zelle vor dem Tab, Füllung, Zelle danach). Reiner Text wird dazu an dieser einen Stelle auf HTML umgestellt. Die Angabe data-lw-tabs kann das Skript-Element nicht tragen:
+     weitere Tabs im selben Absatz setzt das Werkzeug dort nicht (sichtbarer Satz). */
+  R.tabErz = function (a, plan, blk, tab) {
+    var ein = plan.eintraege, x = ein[0], T = x && x.text, EZ = LW.hoErzeugt;
+    if (ein.length !== 1 || typeof T !== 'string') return { fehler: 'erz', satz: 'Tabstopp geht nur an einer Stelle in einem Text des Skripts, nicht über mehrere Texte.' };
+    if (x.e && x.e.svg) return { fehler: 'erz', satz: 'Tabstopp geht in Text einer SVG-Grafik nicht.' };
+    var f = tabsPruefe([tab]); if (f) return f;
+    if (/<[a-z]/i.test(T) || /\t|data-lw-tab/.test(T)) return { fehler: 'erz', satz: 'In diesem Absatz stehen schon Tabs oder Markup im Text. Weitere Tabs setzt das Werkzeug im Text des Skripts nicht.' };
+    var o = x.o0, seg0 = T.slice(0, o), seg1 = T.slice(o);
+    var inner = R.tabsInnen([tab], [escT(seg0), escT(seg1)]), kopf = { k: x.k, o0: 0, o1: T.length, text: T }, r;
+    var html = x.k.html || (x.e && x.e.html);
+    if (!html) {   // 1. reiner Text: dieselbe Stelle auf HTML umstellen (Text bleibt gleich)
+      r = EZ.umstellenErz(a, [kopf], '', '');
+      if (typeof r !== 'string') return r && r.fehler === 'erz' && r.satz ? { fehler: 'erz', satz: 'Tabstopp geht hier nicht: ' + r.satz } : (r || fehl('skript'));
+      var a1 = Q().analysiere(r), kl = EZ.klassifiziere(a1, [T], { eltern: x.e && x.e.eltern, nachbarn: x.e && x.e.nachbar ? [x.e.nachbar] : undefined })[0];
+      if (!kl || kl.art !== 'l') return { fehler: 'erz', satz: 'Tabstopp: Nach der Umstellung auf HTML fand das Werkzeug den Text im Skript nicht wieder. Es ändert nichts.' };
+      a = a1; kopf = { k: kl, o0: 0, o1: T.length, text: T };
+    }
+    r = EZ.huelleErz(a, [kopf], '', '', { ersatz: inner });
+    if (typeof r !== 'string') return r && r.fehler === 'aufbau' ? { fehler: 'erz', satz: 'Tabstopp: Der Text steht im Skript anders, als er erscheint. Das Werkzeug ändert nichts.' } : (r || fehl('skript'));
+    var spalten = cm(tab.pos) + ' minmax(0,1fr)';
+    return R.stilErzVirtuell(Q().analysiere(r), blk, function (b, qs) { return R.stile(b, qs, { display: 'grid', 'grid-template-columns': spalten, 'align-items': 'baseline' }); }, 'Tabstopp');
+  };
   R.tabEinfuegen = function (a, m, tab) {   // Tab an der Schreibmarke: Teil k wird geteilt, der neue Tab steht zwischen Tab k-1 und Tab k
     var z = R.tabStelleIm(a, m); if (istFehler(z)) return z;
     var tabs = z.l.tabs.slice(), segs = z.l.segs.slice(), h = segs[z.k];
@@ -1367,16 +1391,45 @@
     });
     return l;
   };
+  /* nacht-ls107b: Fussnoten-Verweise, die das Skript in einer HTML-Zeichenkette trägt (<sup data-lw-fnref="N"><a …>N</a></sup>): [{id, lit, von, bis}] mit der Stelle der angezeigten Nummer im Wert der Zeichenkette */
+  R.fnSkriptVerweise = function (a) {
+    var aus = [], re = /<sup[^>]*data-lw-fnref="(\d+)"[^>]*><a[^>]*>(\d*)<\/a><\/sup>/g;
+    if (!LW.hoErzeugt) return aus;
+    LW.hoErzeugt.literale(a).forEach(function (l) { var m; re.lastIndex = 0; if (typeof l.wert !== 'string' || l.wert.indexOf('data-lw-fnref') < 0) return; while ((m = re.exec(l.wert))) { var von = m.index + m[0].length - '</a></sup>'.length - m[2].length; aus.push({ id: m[1], lit: l.i, von: von, bis: von + m[2].length }); } });
+    return aus;
+  };
   R.fussnotenNummern = function (a) {   // Nummern 1, 2, 3 … in der Reihenfolge der Verweise; Verweis und Notiz bekommen dieselbe
-    var nr = {}, z = 0, aend = [];
+    var nr = {}, z = 0, aend = [], sv = R.fnSkriptVerweise(a);
     a.el.forEach(function (n) { var id = attr(n, 'data-lw-fnref'); if (id != null && !nr[id]) nr[id] = String(++z); });
+    sv.forEach(function (v) { if (!nr[v.id]) nr[v.id] = String(++z); });   // nacht-ls107b: Verweise im Skript zählen nach den festen weiter
     function setze(n, wert) { if (!n) return; var L = ort(n); if (!L.endTag) return; if (a.src.slice(L.startTag.endOffset, L.endTag.startOffset) !== wert) aend.push([L.startTag.endOffset, L.endTag.startOffset, wert]); }
     a.el.forEach(function (n, i) {
       var id = attr(n, 'data-lw-fnref'); if (id != null) setze(kinder(n).filter(function (x) { return x.tagName === 'a'; })[0], nr[id]);
       id = attr(n, 'data-lw-fn'); if (id != null && nr[id]) setze(fnTeile(a, i + 1).nr, nr[id]);
     });
     var src = a.src; aend.sort(function (x, y) { return y[0] - x[0]; }).forEach(function (e) { src = src.slice(0, e[0]) + e[2] + src.slice(e[1]); });
+    var ed = [], b = sv.length ? Q().analysiere(src) : null, ls = b ? LW.hoErzeugt.literale(b) : [], EZ = LW.hoErzeugt;   // nacht-ls107b: die Nummern im Skript-Text nachführen (am neuen Stand gelesen)
+    if (b) R.fnSkriptVerweise(b).forEach(function (v) { var l = ls[v.lit], neu = nr[v.id]; if (l && neu && l.wert.slice(v.von, v.bis) !== neu) ed.push({ pos: EZ.jsStelleVon(l, v.von), del: EZ.jsStelleVon(l, v.bis) - EZ.jsStelleVon(l, v.von), ins: neu, art: 0, lit: v.lit, rohPos: v.von, rohDel: v.bis - v.von, rohIns: neu }); });
+    if (ed.length) { var r2 = EZ.wendeEdits(b, ls, ed); if (typeof r2 === 'string') src = r2; }
     return src;
+  };
+  /* nacht-ls107b: Fussnote an Text vom Skript: der Verweis kommt in die Zeichenkette des Skripts (hinter das Wort oder die Markierung, reiner Text wird dort auf HTML umgestellt), die Notiz in den Fussnotenkasten der Datei.
+     Nummer = Zahl der Verweise + 1 (fest, im Skript-Text gespeichert, bleibt beim Neuaufbau); fussnotenNummern führt sie bei späteren Änderungen nach. */
+  R.fussnoteErz = function (a, plan, text) {
+    text = String(text || '').trim(); if (!text) return fehl('leer');
+    var ids = R.fussnoten(a).map(function (f) { return +f.id || 0; }).concat(R.fnSkriptVerweise(a).map(function (v) { return +v.id || 0; })), id = String((ids.length ? Math.max.apply(null, ids) : 0) + 1);
+    var gleiche = {}; a.el.forEach(function (n) { var x = attr(n, 'data-lw-fnref'); if (x != null) gleiche[x] = 1; }); R.fnSkriptVerweise(a).forEach(function (v) { gleiche[v.id] = 1; });
+    var nr = Object.keys(gleiche).length + 1;
+    var marker = '<sup data-lw-fnref="' + id + '"><a href="#lw-fn-' + id + '" id="lw-fnref-' + id + '">' + nr + '</a></sup>';
+    var src = R.huelleErz(a, plan, 'Die Fussnote', '', marker, { varianten: [['<\u0000>', '</\u0000>']] });
+    if (!src || src.fehler || typeof src !== 'string') return src || fehl('keine');
+    if (src === a.src) return fehl('keine');
+    var b = Q().analysiere(src), note = '<p data-lw-fn="' + id + '" id="lw-fn-' + id + '"><span data-lw-fnnr="">' + nr + '</span> ' + escT(text) + ' <a href="#lw-fnref-' + id + '" aria-label="zurück zum Text">↩</a></p>';
+    var aside = 0, letzte = 0; b.el.forEach(function (n, i) { if (attr(n, 'data-lw-fussnoten') != null) aside = i + 1; });
+    if (aside) { R.fussnoten(b).forEach(function (f) { if (knoten(b, f.note).parentNode === knoten(b, aside)) letzte = f.note; }); src = letzte ? Q().fuegeEin(b, letzte, note, 'nach') : Q().fuegeEin(b, aside, note, 'anfang'); }
+    else { var ziel = 0; b.el.forEach(function (n, i) { if (n.tagName === 'body') ziel = i + 1; }); if (!ziel) return fehl('aufbau'); src = Q().fuegeEin(b, ziel, '<aside data-lw-fussnoten="">' + note + '</aside>', 'ende'); }
+    if (istFehler(src)) return src;
+    return R.stilBlock(Q().analysiere(src), 'fussnoten');
   };
   R.fussnoteEin = function (a, m, text) {   // m = Textstelle (wie htmlAnStelle); Notiz auf derselben Seite in der Reihenfolge der Verweise
     text = String(text || '').trim(); if (!text) return fehl('leer');
@@ -2917,7 +2970,7 @@
   function fnBei() { var a = O().analyse(), w = O().wahl(); if (!w || !w.q) return null; for (var n = kn(a, w.q); n && n.tagName; n = n.parentNode) { var id = at(n, 'data-lw-fnref'); if (id == null) id = at(n, 'data-lw-fn'); if (id != null) return id; } return null; }
   def('fussnote.einfuegen', function () { return true; }, function () {
     return stelle(true).then(function (z) {
-      if (z.erz) return schreibe('Fussnote', { fehler: 'erz', satz: 'Fussnote geht an Text vom Skript nicht: Das Skript baut den Text bei jedem Öffnen neu auf, die Fussnoten-Nummern zählen aber nur die Verweise in der Datei selbst. Der Verweis würde falsch oder gar nicht nummeriert. Die Fussnote an Text aus der Datei setzen (Text neben dem Skript-Text markieren).' });
+      if (z.erz) return ui.eingabe('Fussnote einfügen', 'Text der Fussnote (der Verweis kommt in den Text des Skripts, die Notiz in den Fussnotenkasten der Datei)', '', 'Einfügen').then(function (v) { return v && v.trim() ? schreibe('Fussnote einfügen', R.fussnoteErz(z.a, z.erz, v), { umbruch: true }) : false; });   // nacht-ls107b
       if (z.fehler) return schreibe('Fussnote', z);
       return ui.eingabe('Fussnote einfügen', 'Text der Fussnote', '', 'Einfügen').then(function (v) { return v && v.trim() ? schreibe('Fussnote einfügen', R.fussnoteEin(O().analyse(), z.m, v), { umbruch: true }) : false; });
     });
@@ -3713,6 +3766,18 @@
   TEXTE.fuellung = 'Füllzeichen gibt es hier nur bei linken und rechten Tabs (bei zentriert und dezimal liefen sie unter den Text).';
   function tabZahl(v) { return Number(String(v == null ? '' : v).trim().replace(',', '.')); }
   def('tabs.setzen', zielGrund, function (arg) {
+    return tabQ(true).then(function (zt) { return zt.erzTab ? stelle(true).then(function (zs) { return tabErzDialog(zt, zs, arg); }) : tabsSetzenNormal(arg); });
+  });
+  function tabErzDialog(zt, zs, arg) {   // nacht-ls107b: Tabstopp im Text vom Skript
+    if (zs.fehler || !zs.erz) return schreibe('Tabstopp', zs.fehler ? zs : { fehler: 'erz', satz: 'Tabstopp: Die Schreibmarke in den Text setzen, an dem der Tab stehen soll.' });
+    var go = function (t) { return schreibe('Tabstopp setzen', R.tabErz(zs.a, zs.erz, zt.stilBlk, t), { ansicht: 'struktur' }); };
+    if (arg && typeof arg === 'object' && arg.pos) return go(arg);
+    return B.formular('Tabstopp an der Schreibmarke', [{ name: 'pos', label: 'Stelle in cm vom linken Rand des Absatzes', wert: '8' }, { name: 'art', label: 'Ausrichtung', art: 'wahl', optionen: TAB_ART_W, wert: 'l' }, { name: 'fuell', label: 'Füllzeichen', art: 'wahl', optionen: TAB_FUELL_W, wert: '' }], 'Setzen').then(function (r) {
+      if (!r) return false; var p = tabZahl(r.pos); if (!(p > 0 && p < 100)) { toast('Bitte eine Stelle in cm angeben (z. B. 8 oder 12,5).'); return false; }
+      return go({ pos: Math.round(p * 100) / 100, art: r.art, fuell: r.fuell });
+    });
+  }
+  function tabsSetzenNormal(arg) {
     return stelle().then(function (z) {
       if (z.fehler) return schreibe('Tabstopp', z);
       var o = R.tabStelleIm(z.a, z.m); if (R.istFehler(o)) return schreibe('Tabstopp', o);
@@ -3726,9 +3791,9 @@
         return go({ pos: Math.round(p * 100) / 100, art: r.art, fuell: r.fuell });
       });
     });
-  });
-  function tabQ() { return bloecke(['p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'td', 'th', 'div', 'dt', 'dd']).then(function (z) {
-    if (z.fehler) return z; if (z.stilBlk) return { fehler: 'erz', satz: 'Tabstopps gehen hier nicht: Dieser Text wird vom Skript der Datei erzeugt, und ein Tabstopp wirkt nur mit Tabulatorzeichen im Text, die das Skript hier nicht setzt.' };   // nacht-ls107b
+  }
+  function tabQ(erzOk) { return bloecke(['p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'td', 'th', 'div', 'dt', 'dd']).then(function (z) {
+    if (z.fehler) return z; if (z.stilBlk && erzOk) return { erzTab: true, a: z.a, stilBlk: z.stilBlk }; if (z.stilBlk) return { fehler: 'erz', satz: 'Tabstopps gehen hier nicht: Dieser Text wird vom Skript der Datei erzeugt, und ein Tabstopp wirkt nur mit Tabulatorzeichen im Text, die das Skript hier nicht setzt.' };   // nacht-ls107b
     var mit = R.mitTab(z.a), qs = z.qs.map(function (q) { return R.tabAbsatz(z.a, q) || q; }).filter(function (q) { return mit.indexOf(q) >= 0; });
     if (!qs.length && z.m) { var o = R.tabStelleIm(z.a, z.m); if (!R.istFehler(o) && mit.indexOf(o.q) >= 0) qs = [o.q]; }
     return { a: z.a, qs: qs, m: z.m }; }); }
@@ -3745,7 +3810,7 @@
       return schreibe('Tabstopps bearbeiten', R.tabsAendern(O().analyse(), q, tabs, weg), { ansicht: 'struktur' });
     });
   };
-  def('tabs.dialog', zielGrund, function () { return tabQ().then(function (z) { if (z.fehler) return schreibe('Tabstopps', z); if (z.qs.length) return B.tabsBearbeiten(z.qs[0]); return B.fuehre('tabs.setzen'); }); });
+  def('tabs.dialog', zielGrund, function () { return tabQ(true).then(function (z) { if (z.erzTab) return stelle(true).then(function (zs) { return tabErzDialog(z, zs); }); if (z.fehler) return schreibe('Tabstopps', z); if (z.qs.length) return B.tabsBearbeiten(z.qs[0]); return B.fuehre('tabs.setzen'); }); });
   def('tabs.verschieben', zielGrund, function (arg) {
     return tabQ().then(function (z) {
       if (z.fehler) return schreibe('Tabstopp verschieben', z);
