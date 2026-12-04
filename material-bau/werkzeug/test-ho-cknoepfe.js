@@ -1,5 +1,5 @@
 /* test-ho-cknoepfe.js (mac-cknoepfe): Bandknöpfe, die in der Endmessung «C» waren. Reine Logik mit parse5, ohne Browser.
-   A Formatierung löschen (R.formatWeg): <span> ohne Attribut bleibt (keine Änderung statt Fehler «aufbau»); ist der <span style> das Ziel selbst,
+   A Formatierung löschen (R.formatWeg): ganz gewählte Hülle <b>/<i> … wird im umgebenden Element gerechnet (vorher «aufbau»); <span> ohne Attribut bleibt (keine Änderung statt Fehler «aufbau»); ist der <span style> das Ziel selbst,
      verliert er nur das style; ein <span style> in der Auswahl fällt weg wie bisher. Rückgängig (Q.patch/Q.wendePatch wie 35d) = Original (sha256).
    B Fehlercode bleibt «aufbau» (test-ho-band C13); der head/body-Satz steht jetzt in TEXTE.kopf und wird nur gezeigt, wenn die Datei
      wirklich kein head/body hat (meldung/hatKopf in 35o), sonst die allgemeine Aufbau-Meldung.
@@ -47,6 +47,16 @@ function m(a, q, i0, o0, i1, o1) { var tk = Q.textknoten(a, q); return { q: q, i
   var H5 = '<!DOCTYPE html><html><head></head><body><p>Ein <b>fettes</b> Wort</p></body></html>';
   var a5 = Q.analysiere(H5), s5 = R.formatWeg(a5, ganz(a5, qVon(a5, 'p')));
   gleich('A5 b weg', s5, '<!DOCTYPE html><html><head></head><body><p>Ein fettes Wort</p></body></html>');
+  /* A6 ganz fettes Wort, gewählt ist das <b> selbst (wie ls105 «Abgrenzen»): vorher «aufbau», jetzt b weg */
+  var qb5 = qVon(a5, 'b'), s6 = R.formatWeg(a5, ganz(a5, qb5));
+  gleich('A6 gewähltes <b>: Hülle weg', s6, '<!DOCTYPE html><html><head></head><body><p>Ein fettes Wort</p></body></html>');
+  pruefe('A6 Rückgängig = Original (sha256)', sha(rueck(H5, s6)) === sha(H5));
+  /* A7 verschachtelt <i><b>…</b></i>, gewählt das <b> */
+  var H7 = '<!DOCTYPE html><html><head></head><body><p>Ein <i><b>schräg</b></i> Wort</p></body></html>', a7 = Q.analysiere(H7), s7 = R.formatWeg(a7, ganz(a7, qVon(a7, 'b')));
+  gleich('A7 <i><b> beide weg', s7, '<!DOCTYPE html><html><head></head><body><p>Ein schräg Wort</p></body></html>');
+  /* A8 nur ein Teil des <b>: Rest bleibt fett */
+  var s8 = R.formatWeg(a5, m(a5, qb5, 0, 0, 0, 3));
+  pruefe('A8 Teil des <b>: kein Fehler, «tes» bleibt fett', typeof s8 === 'string' && s8.indexOf('<b>tes</b>') >= 0 && s8.indexOf('fet') >= 0);
 })();
 
 /* B kein head/body: Code bleibt «aufbau», Satz nur bei fehlendem head/body */

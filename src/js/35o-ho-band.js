@@ -236,6 +236,11 @@
     return src;
   };
   R.formatWeg = function (a, m) {
+    /* mac-cknoepfe: Ist das gewählte Element selbst eine Format-Hülle (<b>, <i> …, auch verschachtelt), fiele es beim Entfernen weg und die Kette meldete «aufbau»
+       (gemessen: ls105 «Abgrenzen», ls208 «Denkleistung»). Darum im nächsten Element ausserhalb dieser Hüllen rechnen. */
+    var qb = m.q, n = knoten(a, m.q);
+    while (n && FORMAT_WEG.indexOf(n.tagName) >= 0 && elternQ(a, qb)) { qb = elternQ(a, qb); n = knoten(a, qb); }
+    if (qb !== m.q) { var c0 = zeichenIn(a, qb, m.q, m.i0, m.o0), c1 = zeichenIn(a, qb, m.q, m.i1, m.o1), mb = c0 >= 0 && c1 >= 0 ? bereichNeu(a, qb, c0, c1) : null; if (mb) m = mb; }
     var st = FORMAT_WEG.map(function (t) { return function (ak, mm) { return Q().hatHuelle(ak, mm.q, mm.i0, mm.o0, mm.i1, mm.o1, [t]) === false && !teilweise(ak, mm, t) ? ak.src : Q().entferneHuelle(ak, mm.q, mm.i0, mm.o0, mm.i1, mm.o1, [t]); }; });
     st.push(function (ak, mm) { return stilSpanWeg(ak, mm); });
     return R.kette(a, m, st);
