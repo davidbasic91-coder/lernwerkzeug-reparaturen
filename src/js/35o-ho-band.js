@@ -3436,7 +3436,8 @@
     ZURUECK.forEach(function (k) { GRUND[k] = 'Im Original-Modus noch nicht gebaut (wird gebaut; Weg über CSS, Attribute, Einfügen oder eine Anzeige über dem Original).'; });
     /* nacht-band Leitung 04.12.: 8 weitere werden gebaut; 2 warten auf Davids Entscheid D7 */
     'fassungen.zeigen dokument.klassenkopie import.docx import.pptx umfluss.ignorieren folien.layout folien.layout-zuruecksetzen ansicht.lernende'.split(' ').forEach(function (k) { GRUND[k] = 'Im Original-Modus noch nicht gebaut (wird gebaut).'; });
-    GRUND['felder.einfuegen.auswahl'] = GRUND['felder.einfuegen.liste'] = 'Wartet auf Davids Entscheid (D7).';
+    /* nacht-band David 04.12.: «Trotzdem versuchen» (12 werkzeuginterne) und «Auswahlfelder bauen» (D7): alle werden gebaut oder mit Beleg gemeldet */
+    'ablage.migration-pruefen seite.doppelseiten rahmen.autofit-text projekt.speichern projekt.speichern-v2 ablage.sicherung-datei projekt.speichern-geschuetzt projekt.laden serie.zeigen import.html verzeichnis.kuerzel panel:folien-layout felder.einfuegen.auswahl felder.einfuegen.liste'.split(' ').forEach(function (k) { GRUND[k] = 'Im Original-Modus noch nicht gebaut (wird gebaut).'; });
     'bibliothek.papierkorb bibliothek.filter-zuruecksetzen meine-bilder.verwalten dokument.papierkorb dokument.lernsituation pdfwerkstatt.zeigen'.split(' ').forEach(function (k) { delete GRUND[k]; });   // laufen durch (DURCH)
     GRUND['bild.zuschneiden'] = 'Zuschneiden mit der Maus: noch nicht gebaut (Brücke im Rahmen folgt). Zuschneiden in Prozent geht schon.';
   })();
