@@ -1139,7 +1139,7 @@
       if (svg) res.svg = true;   // nacht-svg: 35p-s-svgtext schreibt dann <tspan style> statt <b>/<span>
       if (hh.erz) {   // nacht-skriptfett: füllt die Markierung den ganzen Text eines Elements, das das Skript erzeugt hat, kennt das Werkzeug dessen Selektor (ganzes Element über eine Stilregel)
         try {
-          var ce = r.commonAncestorContainer; if (ce.nodeType !== 1) ce = ce.parentNode;
+          var ce = tk[i0].parentNode; while (ce && ce.nodeType === 1 && !ce.contains(tk[i1])) ce = ce.parentNode;   // kleinstes Element um den ersten und letzten markierten Text (ein Dreifachklick reicht in den nächsten Absatz, commonAncestor wäre zu gross)
           if (ce && ce.nodeType === 1 && !qVon(ce) && n.contains(ce)) {
             var tE = texte(ce, []).filter(function (x) { return /\S/.test(x.data); });
             if (tE.length && tE.every(function (x) { return r.comparePoint(x, 0) !== -1 && r.comparePoint(x, x.data.length) !== 1; })) { var sg0 = selektorVon(ce); if (sg0) res.ganz = { sel: sg0, tag: name(ce) }; }
