@@ -1700,7 +1700,13 @@
       var a = O().analyse();
       if (B.mehr.length > 1) return { a: a, qs: B.mehr.slice() };
       if (m && m.q && m.i0 != null && !m.grund && !R.pruefeAuswahl(a, m)) { merkeWahl(a, m); return { a: a, qs: R.blockStellen(a, m, tags), m: m }; }   // merkeWahl: nacht-par-f
-      var w = O().wahl(); if (w && w.q) return { a: a, qs: [(tags && R.vonTag(a, w.q, tags)) || w.q] };
+      var w = O().wahl();
+      /* nacht-par-f (Punkt 5): Ist Text markiert, der nicht zu den Textknoten des gestempelten Elements gehört (Skript-Text, grund «leer»),
+         wäre die Wahl nur der nächste gestempelte Vorfahre (z. B. main). Den nicht umbauen, sondern ehrlich ablehnen.
+         Gilt nur, wenn die Wahl genau dieser Vorfahre ist, nicht ein anderes, selbst gewähltes Element. */
+      var pf = m && m.q && m.i0 != null && !m.grund ? R.pruefeAuswahl(a, m) : null;   // «skript»: Textknoten der Seite passen nicht zur Quelle
+      if (m && m.q && ((pf && pf.fehler === 'skript') || m.grund === 'leer') && (!w || w.q === m.q)) return { fehler: 'skript' };
+      if (w && w.q) return { a: a, qs: [(tags && R.vonTag(a, w.q, tags)) || w.q] };
       return { fehler: 'keine' };
     });
   }
