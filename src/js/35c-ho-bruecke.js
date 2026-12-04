@@ -375,6 +375,7 @@
       var n = liste[0];
       if (OHNE[name(n)]) { sende({ art: 'abgelehnt', q: m.q, grund: 'rohtext' }); return; }
       var ist = werte(n), soll = m.texte || [];
+      if (!ist.length && m.leer === true && !soll.length) { n.insertBefore(D.createTextNode(''), n.firstChild); ist = ['']; soll = ['']; }   // nacht-par-f: neuer leerer Absatz (Enter); 35b setzt den ersten Text
       if (!ist.length) { sende({ art: 'abgelehnt', q: m.q, grund: 'leer' }); return; }
       var karte = null;
       if (ist.length !== soll.length || ist.some(function (v, i) { return v !== soll[i]; })) {   // Reihenfolge anders: Probe m9, Weg über die Herkunft
@@ -400,6 +401,7 @@
         n.focus();
         var sel = W.getSelection(), wort = w && w.wort && n.contains(w.wort.startContainer) && n.contains(w.wort.endContainer) ? w.wort : null;
         var r = wort || (punkt && D.caretRangeFromPoint ? D.caretRangeFromPoint(punkt.x, punkt.y) : null);
+        if (m.anfang === true) { var t0 = texte(n, [])[0]; r = D.createRange(); if (t0) r.setStart(t0, 0); else r.selectNodeContents(n); r.collapse(true); }   // nacht-par-f: nach Enter am Anfang des neuen Absatzes
         if (!r || !n.contains(r.startContainer)) { r = D.createRange(); r.selectNodeContents(n); r.collapse(false); }
         sel.removeAllRanges(); sel.addRange(r);
         /* Doppelklick ohne Wortauswahl des Browsers (z. B. user-select: none in der Datei): das Wort an der Stelle selbst markieren */
@@ -515,9 +517,44 @@
         }
       }
       if (!bearb) return;
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !bearb.karte) { e.preventDefault(); e.stopPropagation(); absatzTeilen(); return; }   // nacht-par-f: Enter teilt den Absatz wie in Word
       if (e.key === 'Escape' || (e.key === 'Enter' && !e.shiftKey)) { e.preventDefault(); e.stopPropagation(); beende(e.key === 'Escape' ? 'esc' : 'enter'); }
       else if (e.key === 'Enter') e.preventDefault();   // Zeilenumbruch gibt es im Text des Originals nicht
     }, true);
+    /* nacht-par-f (P1): Enter beim Bearbeiten. Markierter Text wird zuerst gelöscht; dann Stelle (Textknoten i im bearbeiteten Element, Offset o)
+       bestimmen, letzten Unterschied senden, Bearbeiten beenden und «absatz» melden. Das Werkzeug teilt den Absatz in der Quelle und beginnt
+       danach das Bearbeiten im neuen Absatz. Ohne Textknoten an der Stelle: wie bisher nur beenden. */
+    function absatzTeilen() {
+      var sel = W.getSelection();
+      if (sel && sel.rangeCount && !sel.isCollapsed) eingabe('deleteContentBackward', '');
+      var l = texte(bearb.n, []), i = -1, o = 0;
+      if (sel && sel.rangeCount) {
+        var r = sel.getRangeAt(0), c = r.startContainer;
+        if (c.nodeType === 3) { i = l.indexOf(c); o = r.startOffset; }
+        else for (var k = 0; k < l.length; k++) { try { if (r.comparePoint(l[k], 0) >= 0) { i = k; o = 0; break; } } catch (x) { break; } }
+        if (i < 0 && c.nodeType !== 3 && l.length) { i = l.length - 1; o = l[i].data.length; }
+      }
+      var q = bearb.q;
+      flush();
+      var basis = bearb ? bearb.basis.slice() : [];
+      beende('enter');
+      if (i < 0 || i >= l.length) return;
+      /* nach flush gilt der Stand der Quelle (bearb.basis); ein geleerter Knoten fiel dort weg: Index in der Liste ohne leere Knoten */
+      var j = 0, ok = false;
+      for (var k2 = 0; k2 < l.length; k2++) { if (k2 === i) { ok = true; break; } if (l[k2].data !== '') j++; }
+      if (!ok || basis[j] !== l[i].data) return;
+      sende({ art: 'absatz', q: q, i: j, o: o, wert: l[i].data });
+    }
+    /* nacht-par-f (P1): Textauswahl vom Werkzeug setzen (nach einem Schritt, der die Ansicht neu lud). a/e = {q, i (Textliste von q), o} */
+    function textwahl(m) {
+      if (bearb || !m.a || !m.e) return;
+      try {
+        var na = alle(m.a.q)[0], ne = alle(m.e.q)[0]; if (!na || !ne) return;
+        var ta = texte(na, [])[m.a.i], te = texte(ne, [])[m.e.i]; if (!ta || !te) return;
+        var r = D.createRange(); r.setStart(ta, Math.min(m.a.o, ta.data.length)); r.setEnd(te, Math.min(m.e.o, te.data.length));
+        var sl = W.getSelection(); sl.removeAllRanges(); sl.addRange(r);
+      } catch (x) { /* Auswahl bleibt, wie sie ist */ }
+    }
     /* A5-1 (im Browser gemessen): kommt eine Taste ohne «key» (z. B. CDP keyDown nur mit text) oder nur als keypress, fängt keydown nichts ab.
        keypress kommt nur für Zeichen und nicht nach einem verhinderten keydown, darum hier ohne Doppelung puffern. */
     D.addEventListener('keypress', function (e) {
@@ -760,6 +797,7 @@
       else if (m.art === 'wende') wende(m);
       else if (m.art === 'regeln') regeln(m);
       else if (m.art === 'frageauswahl') { if (bearb) flush(); meldeAuswahl(true); }   // nacht-band
+      else if (m.art === 'textwahl') textwahl(m);   // nacht-par-f
       else if (m.art === 'ziehmodus') ziehAn = !!m.an;   // nacht-band: freies Verschieben ein/aus
       else if (m.art === 'puls') sende({ art: 'puls' });   // Herzschlag: das Werkzeug merkt so, ob dieses Dokument noch lebt (Nr. 12)
     };
@@ -845,6 +883,7 @@
         return w0;
       }
       case 'bearbeitet': case 'ruhe': case 'aufbau': return mitQ({ art: m.art });
+      case 'absatz': return ganz(m.i, 0, 1e6) && ganz(m.o, 0, 1e7) && typeof m.wert === 'string' && m.wert.length <= MAX_TEXT && m.o <= m.wert.length ? mitQ({ art: 'absatz', i: m.i, o: m.o, wert: m.wert }) : null;   // nacht-par-f: Enter
       case 'quelltexte': {   // Probe m9: Änderung je Quellknoten g (Ordnungszahl im ganzen Dokument), g streng aufsteigend
         if (!Array.isArray(m.liste) || !m.liste.length || m.liste.length > MAX_KNOTEN) return null;
         var ql = [], qs = 0, qv = -1;

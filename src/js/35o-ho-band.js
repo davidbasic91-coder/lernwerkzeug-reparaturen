@@ -99,6 +99,11 @@
     }
     return tk.length ? { i: tk.length - 1, o: tk[tk.length - 1].wert.length } : null;
   };
+  function zeichenIn(a, qb, q, i, o) {   // nacht-par-f: (q, i, o) als Zeichen-Offset im Text des umgebenden Elements qb; -1 = nicht gefunden
+    var t = Q().textknoten(a, q)[i], tb = Q().textknoten(a, qb), c = 0; if (!t) return -1;
+    for (var k = 0; k < tb.length; k++) { if (tb[k].s === t.s && tb[k].e === t.e && t.s != null) return c + o; c += tb[k].wert.length; }
+    return -1;
+  }
   function bereichNeu(a, q, c0, c1) { var s = R.ausZeichen(a, q, c0, false), e = R.ausZeichen(a, q, c1, true); return s && e ? { q: q, i0: s.i, o0: s.o, i1: e.i, o1: e.o } : null; }
 
   /* ---------- Zeichenformate (Hülle) ---------- */
@@ -118,10 +123,13 @@
     if (h === true) return Q().entferneHuelle(a, m.q, m.i0, m.o0, m.i1, m.o1, tags);
     var gegen = art === 'tief' ? ['sup'] : art === 'hoch' ? ['sub'] : null;   // hoch und tief schliessen sich aus
     if (gegen && Q().hatHuelle(a, m.q, m.i0, m.o0, m.i1, m.o1, gegen) === true) {
-      var c0 = R.zuZeichen(a, m.q, m.i0, m.o0), c1 = R.zuZeichen(a, m.q, m.i1, m.o1);
+      /* nacht-par-f (P1): Offsets im Block um die Auswahl rechnen. Ist q selbst die Gegen-Hülle (Auswahl im <sup>, so meldet es die Brücke),
+         fällt q beim Entfernen weg und die Nummer zeigte danach auf ein anderes Element (gemessen: «tief» traf den nächsten Absatz). */
+      var qb = vonTag(a, m.q, BLOCK) || elternQ(a, m.q) || m.q;
+      var c0 = zeichenIn(a, qb, m.q, m.i0, m.o0), c1 = zeichenIn(a, qb, m.q, m.i1, m.o1); if (c0 < 0 || c1 < 0) return fehl('bereich');
       var s1 = Q().entferneHuelle(a, m.q, m.i0, m.o0, m.i1, m.o1, gegen); if (istFehler(s1)) return s1;
-      var a1 = Q().analysiere(s1), m1 = bereichNeu(a1, m.q, c0, c1);
-      return Q().umschliesse(a1, m.q, m1.i0, m1.o0, m1.i1, m1.o1, tags[0], { gleich: tags });
+      var a1 = Q().analysiere(s1), m1 = bereichNeu(a1, qb, c0, c1); if (!m1) return fehl('bereich');
+      return Q().umschliesse(a1, qb, m1.i0, m1.o0, m1.i1, m1.o1, tags[0], { gleich: tags });
     }
     return Q().umschliesse(a, m.q, m.i0, m.o0, m.i1, m.o1, R.tagFuer(a, art, wahl), { gleich: tags });
   };
@@ -335,6 +343,79 @@
     var neu = src.slice(0, s0) + '<' + art + '>' + teile.join('') + '</' + art + '>' + src.slice(e1);
     var erw = 1 + f.filter(function (q) { var n = knoten(a, q); return !(n.tagName === 'p' && !(n.attrs || []).length && ort(n).endTag); }).length;
     return Q().pruefeAufbau(a, neu, erw);
+  };
+  /* ---------- nacht-par-f (P1): Auswahl über einen Schritt hinweg; Enter teilt den Absatz ---------- */
+  /* Auswahl m (Regel der Brücke) -> Zeichen-Offsets im Text des ganzen Dokuments (Q.alleTexte) und der markierte Text; null = nicht abbildbar */
+  R.globalAuswahl = function (a, m) {
+    if (!m || !m.q || m.i0 == null || m.grund) return null;
+    var tk = Q().textknoten(a, m.q), t0 = tk[m.i0], t1 = tk[m.i1];
+    if (!t0 || !t1 || t0.s == null || t1.s == null) return null;
+    var alle = Q().alleTexte(a), c = 0, g0 = -1, g1 = -1, voll = [];
+    for (var k = 0; k < alle.length; k++) {
+      var t = alle[k];
+      if (g0 < 0 && t.s === t0.s && t.e === t0.e) g0 = c + m.o0;
+      if (g1 < 0 && t.s === t1.s && t.e === t1.e) g1 = c + m.o1;
+      c += t.wert.length; voll.push(t.wert);
+    }
+    if (g0 < 0 || g1 < g0) return null;
+    return { g0: g0, g1: g1, text: voll.join('').slice(g0, g1) };
+  };
+  /* Gegenstück nach dem Schritt: { a: {q, i, o}, e: {q, i, o} } (q/i wie Q.alleTexte: Elternelement und Index in dessen Textliste); null, wenn
+     der Text an der Stelle nicht mehr derselbe ist oder ein Ende in einem Element ohne Stelle in der Quelle liegt */
+  R.auswahlAusGlobal = function (a, w) {
+    if (!w) return null;
+    var alle = Q().alleTexte(a), c = 0, s = null, e = null, voll = [];
+    for (var k = 0; k < alle.length; k++) {
+      var t = alle[k], l = t.wert.length;
+      if (!e && w.g1 > c && w.g1 <= c + l) e = { t: t, o: w.g1 - c };
+      if (!s && (w.g0 < c + l || (w.g0 === w.g1 && w.g0 === c + l && w.g0 > c))) s = { t: t, o: w.g0 - c };
+      c += l; voll.push(t.wert);
+    }
+    if (w.g0 === w.g1 && e) s = e;   // Schreibmarke: am Ende des vorderen Knotens (wie die Brücke)
+    if (!s || !e || voll.join('').slice(w.g0, w.g1) !== w.text || !s.t.q || !e.t.q || s.t.i < 0 || e.t.i < 0) return null;
+    return { a: { q: s.t.q, i: s.t.i, o: s.o }, e: { q: e.t.q, i: e.t.i, o: e.o } };
+  };
+  var TEIL_ABSATZ = { p: 1, h1: 1, h2: 1, h3: 1, h4: 1, h5: 1, h6: 1, li: 1, dt: 1, dd: 1 };
+  function mitStelle(r, stelle) { return typeof r === 'string' ? { src: r, stelle: stelle } : r; }
+  function ohneId(tagText) { return tagText.replace(/\s+id\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/i, ''); }
+  /* Enter im Absatz (Schreibmarke i/o im Textknoten i von q): der Absatz wird an der Stelle geteilt, wie in Word. Inline-Hüllen um die Stelle
+     werden geschlossen und im neuen Absatz wieder geöffnet (ohne id). Überschrift am Ende -> neuer Absatz <p>. Am Ende bzw. am Anfang entsteht ein
+     leerer Absatz mit <br> als Platzhalter (sonst hätte die Zeile keine Höhe). -> { src, stelle (Start des Absatzes, in dem es weitergeht) } | { fehler } */
+  R.teileAbsatz = function (a, q, i, o) {
+    var n0 = knoten(a, q); if (!n0) return fehl('ort');
+    var tl = textliste(n0, []), t = tl[i];
+    if (!tl.length && i === 0 && o === 0 && TEIL_ABSATZ[n0.tagName] && ort(n0) && ort(n0).startTag) {   // Enter im leeren Absatz: noch ein leerer danach
+      var Le = ort(n0), ee = Le.startOffset + Q().ausschnitt(a, q).length, tg = /^h[1-6]$/.test(n0.tagName) ? 'p' : n0.tagName;
+      var st = (tg === n0.tagName ? ohneId(a.src.slice(Le.startOffset, Le.startTag.endOffset)) : '<p>') + '<br></' + tg + '>';
+      return mitStelle(Q().pruefeAufbau(a, a.src.slice(0, ee) + st + a.src.slice(ee), 2), ee);
+    }
+    if (!t || !ort(t)) return fehl('skript');
+    var b = null, kette = [];
+    for (var n = t.parentNode; n && n.tagName; n = n.parentNode) { if (TEIL_ABSATZ[n.tagName]) { b = n; break; } if (BLOCK.indexOf(n.tagName) >= 0 || n.tagName === 'body') break; kette.unshift(n); }
+    if (!b) return fehl('absatz');
+    var Lb = ort(b); if (!Lb || !Lb.startTag) return fehl('ort');
+    for (var k = 0; k < kette.length; k++) if (!ort(kette[k]) || !ort(kette[k]).startTag || !ort(kette[k]).endTag) return fehl('ort');
+    var s = Q().quellStelle(a, q, i, o); if (typeof s !== 'number') return s;
+    var bt = textliste(b, []), bi = bt.indexOf(t); if (bi < 0) return fehl('ort');
+    var vor = bt.slice(0, bi).map(function (x) { return x.value; }).join('') + t.value.slice(0, o), nach = t.value.slice(o) + bt.slice(bi + 1).map(function (x) { return x.value; }).join('');
+    var LEER = /^[\t\n\f\r ]*$/, src = a.src, ende = Lb.startOffset + Q().ausschnitt(a, b.lwQ).length, neu, stelle;
+    if (LEER.test(nach)) {   // am Ende: leerer Absatz danach (Überschrift -> p)
+      var tag = /^h[1-6]$/.test(b.tagName) ? 'p' : b.tagName, start = tag === b.tagName ? ohneId(src.slice(Lb.startOffset, Lb.startTag.endOffset)) : '<p>';
+      var stueck = start + '<br>' + (Lb.endTag || tag !== b.tagName ? '</' + tag + '>' : '');
+      if (!Lb.endTag && !/^(p|li|dt|dd)$/.test(b.tagName)) return fehl('ort');
+      neu = src.slice(0, ende) + stueck + src.slice(ende); stelle = ende;
+      return mitStelle(Q().pruefeAufbau(a, neu, 2), stelle);
+    }
+    if (LEER.test(vor)) {   // am Anfang: leerer Absatz davor, es geht im bisherigen Absatz weiter
+      var st0 = ohneId(src.slice(Lb.startOffset, Lb.startTag.endOffset)), stv = st0 + '<br>' + '</' + b.tagName + '>';
+      neu = src.slice(0, Lb.startOffset) + stv + src.slice(Lb.startOffset); stelle = Lb.startOffset + stv.length;
+      return mitStelle(Q().pruefeAufbau(a, neu, 2), stelle);
+    }
+    var zu = kette.slice().reverse().map(function (x) { return '</' + x.tagName + '>'; }).join(''), auf = kette.map(function (x) { var L = ort(x); return ohneId(src.slice(L.startOffset, L.startTag.endOffset)); }).join('');
+    var bStart = ohneId(src.slice(Lb.startOffset, Lb.startTag.endOffset)), mitte = zu + (Lb.endTag ? '</' + b.tagName + '>' : '') + bStart + auf;
+    if (!Lb.endTag && !/^(p|li|dt|dd)$/.test(b.tagName)) return fehl('ort');
+    neu = src.slice(0, s) + mitte + src.slice(s); stelle = s + zu.length + (Lb.endTag ? b.tagName.length + 3 : 0);
+    return mitStelle(Q().pruefeAufbau(a, neu, 1 + kette.length), stelle);
   };
   R.listeAuf = function (a, L) {   // <ul><li>x</li></ul> -> <p>x</p> (li mit Block-Kindern: nur der Inhalt)
     var n = knoten(a, L), Ln = ort(n), src = a.src; if (!Ln.endTag) return fehl('ort');
@@ -1556,16 +1637,33 @@
     folge: 'Die gewählten Elemente müssen direkt aufeinander folgen (gleiche Ebene).', gemischt: 'Die Auswahl ist teils Liste, teils nicht.', verbunden: 'Die Tabelle hat verbundene Zellen; Spalten gehen hier nicht.',
     letzte: 'Die letzte Zeile bzw. Spalte bleibt stehen.', rand: 'Weiter geht es nicht.', 'keine-gruppe': 'Das gewählte Element ist keine Gruppe.', einheit: 'Die Lage ist nicht in px angegeben.',
     schon: 'Gibt es schon.', art: 'Das geht bei diesem Element nicht.', bereich: 'Die Markierung lässt sich hier nicht umhüllen.', wahl: 'Zuerst ein Element in der Seite anklicken.',
-    tabelle: 'Zuerst in eine Tabellenzelle klicken.', seite: 'Die Datei hat keine Seiten (section/div mit Klasse «page»).', leer: 'Nichts gefunden.' };
+    tabelle: 'Zuerst in eine Tabellenzelle klicken.', absatz: 'Ein neuer Absatz geht hier nicht: Der Text steht nicht in einem Absatz (p, h1–h6, li, dt, dd).',   // absatz: nacht-par-f
+    seite: 'Die Datei hat keine Seiten (section/div mit Klasse «page»).', leer: 'Nichts gefunden.' };
   function meldung(f) { return TEXTE[f.fehler] || O().fehlerText(f); }
   function toast(t, art) { ui.toast(t, art || 'hinweis'); }
   /* Schreibt eine neue Quelle als einen Schritt; Fehler als Hinweis */
   function schreibe(titel, neu, opt) {
+    var mw = wahlVor; wahlVor = null;   // nacht-par-f (P1): Auswahl, mit der dieser Schritt rechnete
     if (neu && neu.fehler) { toast(meldung(neu)); return false; }
     if (typeof neu !== 'string') return false;
     if (neu === O().quelle()) { toast('Keine Änderung nötig.'); return false; }
-    return O().aendere(titel, neu, opt);
+    var gw = mw && Date.now() - mw.zeit < 5000 && mw.a === O().analyse() ? R.globalAuswahl(mw.a, mw.m) : null;
+    var ok = O().aendere(titel, neu, opt);
+    if (ok && gw) wahlNachLaden(gw);
+    return ok;
   }
+  /* nacht-par-f (P1): Nach einem Schritt lädt die Ansicht neu und die Textauswahl wäre weg (dann wirkte «tief» nach «hoch» aufs ganze Element).
+     Die Auswahl wird über die Zeichen-Offsets im ganzen Dokument nachgeführt und, sobald die Ansicht bereit ist, im Rahmen wieder gesetzt. */
+  var wahlVor = null, wahlNach = null, bearbNach = null;
+  function merkeWahl(a, m) { wahlVor = m && m.q && m.i0 != null && !m.grund ? { a: a, m: m, zeit: Date.now() } : null; }
+  function wahlNachLaden(gw) { var w = wahlNach = { gw: gw, zeit: Date.now() }; setTimeout(function () { if (wahlNach === w) sendeWahlNach(); }, 2500); }
+  function sendeWahlNach() {
+    var w = wahlNach; wahlNach = null;
+    if (!w || !B.an()) return;
+    var z = R.auswahlAusGlobal(O().analyse(), w.gw);
+    if (z) O().sende({ art: 'textwahl', a: z.a, e: z.e });
+  }
+  B.wahlNachLaden = wahlNachLaden;   // für den Test
   B.schreibe = schreibe;
   function mitMarke(html) { return B.vorschlag.markierung ? String(html).replace(/^(\s*<[a-zA-Z][\w-]*)/, '$1 data-lw-band=""') : html; }
   B.mitMarke = mitMarke;   // nacht-band A4: für den Test
@@ -1583,8 +1681,8 @@
       if (m && m.q && m.grund === 'kopie') return { fehler: 'kopie' };
       if (m && m.q && m.i0 != null && !m.grund) {
         var f = R.pruefeAuswahl(a, m); if (f) return f;
-        if (m.stelle) { var w = R.wort(a, m); if (!w.fehler) return { a: a, m: w }; }
-        else return { a: a, m: m };
+        if (m.stelle) { var w = R.wort(a, m); if (!w.fehler) { merkeWahl(a, w); return { a: a, m: w }; } }   // merkeWahl: nacht-par-f
+        else { merkeWahl(a, m); return { a: a, m: m }; }
       }
       var wq = O().wahl() && O().wahl().q, g = wq && ganzesElement(a, wq);
       return g ? { a: a, m: g } : { fehler: wq ? 'skript' : 'keine' };
@@ -1594,15 +1692,21 @@
     return O().holeAuswahl().then(function (m) {
       var a = O().analyse();
       if (!m || !m.q || m.i0 == null || m.grund) return { fehler: 'keine' };
-      var f = R.pruefeAuswahl(a, m); return f || { a: a, m: m };
+      var f = R.pruefeAuswahl(a, m); if (!f) merkeWahl(a, m); return f || { a: a, m: m };   // merkeWahl: nacht-par-f
     });
   }
   function bloecke(tags) {
     return O().holeAuswahl().then(function (m) {
       var a = O().analyse();
       if (B.mehr.length > 1) return { a: a, qs: B.mehr.slice() };
-      if (m && m.q && m.i0 != null && !m.grund && !R.pruefeAuswahl(a, m)) return { a: a, qs: R.blockStellen(a, m, tags), m: m };
-      var w = O().wahl(); if (w && w.q) return { a: a, qs: [(tags && R.vonTag(a, w.q, tags)) || w.q] };
+      if (m && m.q && m.i0 != null && !m.grund && !R.pruefeAuswahl(a, m)) { merkeWahl(a, m); return { a: a, qs: R.blockStellen(a, m, tags), m: m }; }   // merkeWahl: nacht-par-f
+      var w = O().wahl();
+      /* nacht-par-f (Punkt 5): Ist Text markiert, der nicht zu den Textknoten des gestempelten Elements gehört (Skript-Text, grund «leer»),
+         wäre die Wahl nur der nächste gestempelte Vorfahre (z. B. main). Den nicht umbauen, sondern ehrlich ablehnen.
+         Gilt nur, wenn die Wahl genau dieser Vorfahre ist, nicht ein anderes, selbst gewähltes Element. */
+      var pf = m && m.q && m.i0 != null && !m.grund ? R.pruefeAuswahl(a, m) : null;   // «skript»: Textknoten der Seite passen nicht zur Quelle
+      if (m && m.q && ((pf && pf.fehler === 'skript') || m.grund === 'leer') && (!w || w.q === m.q)) return { fehler: 'skript' };
+      if (w && w.q) return { a: a, qs: [(tags && R.vonTag(a, w.q, tags)) || w.q] };
       return { fehler: 'keine' };
     });
   }
@@ -3646,5 +3750,25 @@
   function zeichneKontext() { var s = hatWahl() ? 'w' : ''; if (s !== kSig) { kSig = s; zeichne(false); } else auf(); }
   LW.an('ho-quelle', function () { B.mehr = []; auf(); });
   LW.an('ho-bereit', function () { if (B.zieh) O().sende({ art: 'ziehmodus', an: true }); auf(); });
+  /* nacht-par-f (P1): Enter beim Bearbeiten teilt den Absatz (35c meldet «absatz»); danach geht es im neuen Absatz weiter (Schreibmarke am Anfang) */
+  LW.an('ho-absatz', function (m) {
+    var a = O().analyse(); if (!a || !m || !m.q) return;
+    var tk = Q().textknoten(a, m.q);
+    if (!(tk.length === 0 && m.i === 0 && m.wert === '') && (!tk[m.i] || tk[m.i].wert !== m.wert)) { toast('Die Stelle passt nicht mehr zur Datei. Es wurde kein neuer Absatz gemacht.'); return; }
+    var r = R.teileAbsatz(a, m.q, m.i, m.o);
+    if (r.fehler) { toast(meldung(r)); return; }
+    if (O().aendere('Neuer Absatz', r.src, { waehle: r.stelle, umbruch: true })) bearbNach = { stelle: r.stelle, zeit: Date.now() };
+  });
+  B.absatzNachLaden = function () { return bearbNach; };
+  LW.an('ho-bereit', function () {
+    if (wahlNach) setTimeout(sendeWahlNach, 0);
+    if (bearbNach) {
+      var w = bearbNach; bearbNach = null;
+      setTimeout(function () {
+        var a = O().analyse(), q = a && O().qAnStelle(a, w.stelle);
+        if (q) O().sende({ art: 'bearbeite', q: q, texte: Q().textknoten(a, q).map(function (t) { return t.wert; }), anfang: true, leer: true });
+      }, 0);
+    }
+  });
   LW.an('ho-gezogen', function (g) { var a = O().analyse(); if (!a || !g || !g.q) return; schreibe('Frei verschieben', R.verschiebeFrei(a, g.q, g.dx, g.dy), { umbruch: true }); });
 })();
