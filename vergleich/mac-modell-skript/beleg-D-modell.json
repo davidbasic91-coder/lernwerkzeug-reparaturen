@@ -1,0 +1,287 @@
+{
+ "datei": "../testdateien/modell.html",
+ "shaOriginal": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+ "start": "2026-12-04T14:05:45.505Z",
+ "tests": {
+  "B1 Download A: sha ≠ Original, Unterschied genau «Start» -> «Anfang» an der erwarteten Stelle": {
+   "ok": true,
+   "info": {
+    "u": {
+     "ab": 91276,
+     "alt": "Start",
+     "neu": "Anfang",
+     "umfeld": "'.f-kap b').textContent = kn === '0' ? 'Anfang' : 'Kapitel ' + kn;\n    f.querySe"
+    },
+    "zeile": 495,
+    "zt": "    f.querySelector('.f-kap b').textContent = kn === '0' ? 'Start' : 'Kapitel ' + kn;"
+   }
+  },
+  "B1b nichts anderes geändert: nav.rail a span «Start» bleibt": {
+   "ok": true,
+   "info": {
+    "vorher": 26,
+    "nachher": 26
+   }
+  },
+  "B2 Rückgängig (Knopf): Download B sha = Original": {
+   "ok": true,
+   "info": {
+    "rueckgaengig": {
+     "klicks": 1,
+     "knopfGesperrt": false,
+     "quelleGleichZiel": true
+    },
+    "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18"
+   }
+  },
+  "B3 Wiederholen (Knopf): Download C sha = Download A": {
+   "ok": true,
+   "info": {
+    "wiederholen": {
+     "klicks": 1,
+     "knopfGesperrt": false,
+     "quelleGleichZiel": true
+    },
+    "sha": "804834469c5a5757a834d7d89b024a71423bd5721e46f49c2bd9da8f505252c7"
+   }
+  },
+  "B4 neu geöffnet: «Anfang» sichtbar, Quelle = Download A": {
+   "ok": true,
+   "info": {
+    "sichtbar": 1
+   }
+  }
+ },
+ "beleg": {
+  "doppelklick": {
+   "ok": true,
+   "ce": "Start",
+   "toasts": []
+  },
+  "markiert": "Start",
+  "toastsNachEsc": [
+   "Geändert: Das Skript der Datei erzeugt den neuen Text."
+  ],
+  "quelleGeaendert": true,
+  "ansichtNachEsc": [
+   "Anfang"
+  ],
+  "bleibtNachEsc": {
+   "vorher": 26,
+   "nachher": 26
+  },
+  "downloadA": {
+   "datei": "../r2/D-modell/dl/A-geaendert/modell.html",
+   "sha": "804834469c5a5757a834d7d89b024a71423bd5721e46f49c2bd9da8f505252c7",
+   "ungleichOriginal": true,
+   "unterschied": {
+    "ab": 91276,
+    "alt": "Start",
+    "neu": "Anfang",
+    "umfeld": "'.f-kap b').textContent = kn === '0' ? 'Anfang' : 'Kapitel ' + kn;\n    f.querySe"
+   },
+   "zeile": 495,
+   "zeileText": "    f.querySelector('.f-kap b').textContent = kn === '0' ? 'Start' : 'Kapitel ' + kn;"
+  },
+  "rueckgaengig": {
+   "klicks": 1,
+   "knopfGesperrt": false,
+   "quelleGleichZiel": true
+  },
+  "downloadB": {
+   "datei": "../r2/D-modell/dl/B-rueckgaengig/modell.html",
+   "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+   "gleichOriginal": true
+  },
+  "wiederholen": {
+   "klicks": 1,
+   "knopfGesperrt": false,
+   "quelleGleichZiel": true
+  },
+  "downloadC": {
+   "datei": "../r2/D-modell/dl/C-wiederholt/modell.html",
+   "sha": "804834469c5a5757a834d7d89b024a71423bd5721e46f49c2bd9da8f505252c7",
+   "gleichA": true
+  },
+  "bibliothek": [
+   "Modelllektion Transparente Leistungserwartungen"
+  ],
+  "wiederGeoeffnet": true,
+  "sichtbar": 1,
+  "quelleNachOeffnenGleichA": true
+ },
+ "fall": {
+  "name": "D",
+  "sel": "#inhalt .foot .f-kap b",
+  "text": "Start",
+  "tippe": "Anfang",
+  "alt": "Start",
+  "neu": "Anfang",
+  "umfeld": "kn === .0. \\? .Start.",
+  "danach": {
+   "sel": "#inhalt .foot .f-kap b",
+   "text": "Anfang"
+  },
+  "bleibt": {
+   "sel": "nav.rail a span",
+   "text": "Start"
+  }
+ },
+ "downloadWeg": {
+  "A-geaendert": "LW.letzterDownload (Chrome-Download abgebrochen)",
+  "B-rueckgaengig": "LW.letzterDownload (Chrome-Download abgebrochen)",
+  "C-wiederholt": "LW.letzterDownload (Chrome-Download abgebrochen)"
+ },
+ "ende": "2026-12-04T14:06:51.155Z",
+ "downloadEreignisse": [
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9841/f6cf3e4d-be36-41c6-807e-491cdc4156f8",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9841/0a9dee94-7593-400f-af21-af6b05fc1453",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9841/5b80fceb-596a-4bfd-90df-403d3e71864d",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92038
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ]
+ ],
+ "konsolenFehler": 0,
+ "fehlerZahl": 0
+}

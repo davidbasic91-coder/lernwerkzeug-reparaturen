@@ -1,0 +1,312 @@
+{
+ "datei": "../testdateien/modell.html",
+ "shaOriginal": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+ "start": "2026-12-04T14:08:29.135Z",
+ "tests": {
+  "B1 Download A: sha ≠ Original, Unterschied genau «Kapitel» -> «Abschnitt» an der erwarteten Stelle": {
+   "ok": true,
+   "info": {
+    "u": {
+     "ab": 86609,
+     "alt": "Kapitel",
+     "neu": "Abschnitt",
+     "umfeld": "iv class=\"band\"><span class=\"band-chip\">Abschnitt ' + kap.dataset.num + '</span>"
+    },
+    "zeile": 389,
+    "zt": "      '<div class=\"band\"><span class=\"band-chip\">Kapitel ' + kap.dataset.num + '</span>' +"
+   }
+  },
+  "B1b nichts anderes geändert: #inhalt .foot .f-kap b «Kapitel 1» bleibt": {
+   "ok": true,
+   "info": {
+    "vorher": 0,
+    "nachher": 0
+   }
+  },
+  "B2 Rückgängig (Knopf): Download B sha = Original": {
+   "ok": true,
+   "info": {
+    "rueckgaengig": {
+     "klicks": 1,
+     "knopfGesperrt": false,
+     "quelleGleichZiel": true
+    },
+    "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18"
+   }
+  },
+  "B3 Wiederholen (Knopf): Download C sha = Download A": {
+   "ok": true,
+   "info": {
+    "wiederholen": {
+     "klicks": 1,
+     "knopfGesperrt": false,
+     "quelleGleichZiel": true
+    },
+    "sha": "70300787943319c70a752705bfcfaab48f8af8de64471ed198f20309d86b097e"
+   }
+  },
+  "B4 neu geöffnet: «Abschnitt 1» sichtbar, Quelle = Download A": {
+   "ok": true,
+   "info": {
+    "sichtbar": 2
+   }
+  }
+ },
+ "beleg": {
+  "doppelklick": {
+   "ok": true,
+   "ce": "Kapitel 1",
+   "toasts": []
+  },
+  "markiert": "KAPITEL",
+  "toastsNachEsc": [
+   "Geändert: Das Skript der Datei erzeugt den neuen Text."
+  ],
+  "quelleGeaendert": true,
+  "ansichtNachEsc": [
+   "Start",
+   "Abschnitt 1",
+   "Abschnitt 1",
+   "Abschnitt 2",
+   "Abschnitt 2",
+   "Abschnitt 3",
+   "Abschnitt 3",
+   "Abschnitt 3",
+   "Abschnitt 3",
+   "Abschnitt 4",
+   "Abschnitt 4",
+   "Abschnitt 4",
+   "Abschnitt 4",
+   "Abschnitt 4",
+   "Abschnitt 5",
+   "Abschnitt 5",
+   "Abschnitt 5",
+   "Abschnitt 5",
+   "Abschnitt 5",
+   "Abschnitt 5",
+   "Abschnitt 6",
+   "Abschnitt 6",
+   "Abschnitt 7",
+   "Abschnitt 8",
+   "Abschnitt 9",
+   "Abschnitt 10"
+  ],
+  "bleibtNachEsc": {
+   "vorher": 0,
+   "nachher": 0
+  },
+  "downloadA": {
+   "datei": "../r2/C1-modell/dl/A-geaendert/modell.html",
+   "sha": "70300787943319c70a752705bfcfaab48f8af8de64471ed198f20309d86b097e",
+   "ungleichOriginal": true,
+   "unterschied": {
+    "ab": 86609,
+    "alt": "Kapitel",
+    "neu": "Abschnitt",
+    "umfeld": "iv class=\"band\"><span class=\"band-chip\">Abschnitt ' + kap.dataset.num + '</span>"
+   },
+   "zeile": 389,
+   "zeileText": "      '<div class=\"band\"><span class=\"band-chip\">Kapitel ' + kap.dataset.num + '</span>' +"
+  },
+  "rueckgaengig": {
+   "klicks": 1,
+   "knopfGesperrt": false,
+   "quelleGleichZiel": true
+  },
+  "downloadB": {
+   "datei": "../r2/C1-modell/dl/B-rueckgaengig/modell.html",
+   "sha": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+   "gleichOriginal": true
+  },
+  "wiederholen": {
+   "klicks": 1,
+   "knopfGesperrt": false,
+   "quelleGleichZiel": true
+  },
+  "downloadC": {
+   "datei": "../r2/C1-modell/dl/C-wiederholt/modell.html",
+   "sha": "70300787943319c70a752705bfcfaab48f8af8de64471ed198f20309d86b097e",
+   "gleichA": true
+  },
+  "bibliothek": [
+   "Modelllektion Transparente Leistungserwartungen"
+  ],
+  "wiederGeoeffnet": true,
+  "sichtbar": 2,
+  "quelleNachOeffnenGleichA": true
+ },
+ "fall": {
+  "name": "C1",
+  "sel": ".band-chip",
+  "text": "Kapitel 1",
+  "tippe": "Abschnitt",
+  "alt": "Kapitel",
+  "neu": "Abschnitt",
+  "umfeld": "band-chip\">Kapitel ' \\+ kap\\.dataset\\.num",
+  "danach": {
+   "sel": ".band-chip",
+   "text": "Abschnitt 1"
+  },
+  "bleibt": {
+   "sel": "#inhalt .foot .f-kap b",
+   "text": "Kapitel 1"
+  }
+ },
+ "downloadWeg": {
+  "A-geaendert": "LW.letzterDownload (Chrome-Download abgebrochen)",
+  "B-rueckgaengig": "LW.letzterDownload (Chrome-Download abgebrochen)",
+  "C-wiederholt": "LW.letzterDownload (Chrome-Download abgebrochen)"
+ },
+ "ende": "2026-12-04T14:09:36.974Z",
+ "downloadEreignisse": [
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9843/9117b19c-f5c7-4af7-9f12-f6a9ded374d4",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92039
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92039
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92039
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92039
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9843/f86a1d3e-9926-4c49-ae39-75cc3743bf03",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92037
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadWillBegin",
+   "modell.html",
+   null,
+   "blob:http://127.0.0.1:9843/9ac6d905-66ce-4079-89cf-f80c8c3d30e0",
+   null
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   0
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92039
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92039
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92039
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "inProgress",
+   null,
+   92039
+  ],
+  [
+   "Browser.downloadProgress",
+   null,
+   "canceled",
+   null,
+   0
+  ]
+ ],
+ "konsolenFehler": 0,
+ "fehlerZahl": 0
+}

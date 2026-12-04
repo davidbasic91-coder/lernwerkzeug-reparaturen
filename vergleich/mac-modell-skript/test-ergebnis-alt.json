@@ -1,0 +1,50 @@
+{
+ "datei": "/private/tmp/claude-501/s/383309756187/scratchpad/mac/testdateien/modell.html",
+ "shaOriginal": "9c951431dd10c2c3d5bb8402df3d8e0a2bf58543e1d698b0ec61d2d916e17b18",
+ "start": "2026-12-04T13:07:18.073Z",
+ "tests": {
+  "T1a Seitenleiste: «Kap. 1» bearbeitbar (setzt die Auswahl für T1b)": {
+   "ok": true,
+   "info": {
+    "ok": true,
+    "ce": "Kap. 1",
+    "toasts": []
+   }
+  },
+  "T1b Seitenleiste: danach ist «Kap. 2» bearbeitbar (nicht die alte Auswahl)": {
+   "ok": false,
+   "info": {
+    "ok": true,
+    "ce": null,
+    "toasts": [
+     "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+    ]
+   }
+  },
+  "T2 Fusszeile: «Inhalt» wird bearbeitet, nicht «Start»": {
+   "ok": false,
+   "info": {
+    "ok": true,
+    "ce": "Start",
+    "toasts": []
+   }
+  },
+  "T1/T2 ohne Änderung der Quelle": {
+   "ok": true,
+   "info": {}
+  }
+ },
+ "beleg": {
+  "doppelklick": {
+   "ok": true,
+   "ce": null,
+   "toasts": [
+    "Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern."
+   ]
+  }
+ },
+ "fehler": "Beleg: «Kap. 2» nicht bearbeitbar {\"ok\":true,\"ce\":null,\"toasts\":[\"Dieser Text kommt vom Skript der Datei. Er lässt sich hier nicht ändern.\"]}",
+ "ende": "2026-12-04T13:07:35.482Z",
+ "konsolenFehler": 0,
+ "fehlerZahl": 3
+}
