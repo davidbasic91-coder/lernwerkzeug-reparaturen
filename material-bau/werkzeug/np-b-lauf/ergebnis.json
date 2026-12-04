@@ -242,5 +242,51 @@
    "style": "font-size:7.2pt;line-height:1.2;margin-top:.6mm;color:#444;left:20px;top:0px;position:relative",
    "erwartetLeftPx": 20
   }
+ },
+ "bild.zuschneiden": {
+  "id": "bild.zuschneiden",
+  "datei": "ls208.html",
+  "shaOriginal": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+  "oeffnen": {
+   "gleich": true,
+   "bauart": "A"
+  },
+  "tun": {
+   "q": 417,
+   "vorher": {
+    "w": 703,
+    "h": 508,
+    "objectViewBox": "none",
+    "style": null
+   },
+   "zuschnittAn": 417,
+   "ebeneTeile": 13
+  },
+  "schritte": 1,
+  "letzter": "Bild zuschneiden",
+  "unterschied": {
+   "alt": "",
+   "neu": " style=\"object-view-box:inset(10% 10% 10% 10%)\"",
+   "start": 711914
+  },
+  "download1": {
+   "datei": "c9b95145-2c0b-425a-8346-f4df07ba784b",
+   "sha": "b00989197ba9f50cd386e7ffea3882110bb937c29ddf2aa9e6ff21f8e0126cc1",
+   "anders": true
+  },
+  "download2": {
+   "datei": "f59d80ab-4991-40ce-a40a-5a766fe7638f",
+   "sha": "b80539fe51a1d9b7fc2e095f3ae15a057c4c476c5620d9839191edcbe61fdd66",
+   "gleichOriginal": true
+  },
+  "neuGeoeffnet": {
+   "gleich": true,
+   "bauart": "A"
+  },
+  "wirkung": {
+   "q": 417,
+   "style": "object-view-box:inset(10% 10% 10% 10%)",
+   "objectViewBox": "inset(10%)"
+  }
  }
 }

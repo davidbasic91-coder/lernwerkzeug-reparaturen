@@ -9,6 +9,7 @@ const nur=process.argv.slice(2);
   const ATTR=async()=>fev(`(function(){var e=document.querySelector('body *');for(var n=document.body;n;n=n.firstElementChild){for(var i=0;i<n.attributes.length;i++)if(/^data-lw-q/.test(n.attributes[i].name))return n.attributes[i].name;}return null;})()`);
   const mitte=async q=>fev(`(function(){var A=${JSON.stringify(await ATTR())};var e=document.querySelector('['+A+'="${q}"]');if(!e)return null;e.scrollIntoView({block:'center'});var r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height};})()`);
   const griff=async n=>fev(`(function(){var g=document.querySelector('[data-lw-pb="${n}"]');if(!g||g.parentNode.style.display==='none')return null;var r=g.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})()`);
+  const griff2=async n=>fev(`(function(){var g=document.querySelector('[data-lw-pb="${n}"]');if(!g)return null;var r=g.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})()`);
   const stand=()=>ev('JSON.stringify(LW.hoOriginal.verlaufStand())').then(JSON.parse);
   const quelle=()=>ev('LW.hoOriginal.quelle()');
   const patch=async(a,b)=>ev(`(function(){var p=LW.hoQuelle.patch(${JSON.stringify(a)},${JSON.stringify(b)});return {alt:p.alt.slice(0,500),neu:p.neu.slice(0,700),start:p.start};})()`);
@@ -79,6 +80,20 @@ const nur=process.argv.slice(2);
       },async(t,u)=>{const A=await ATTR();return fev(`(function(){var e=document.querySelector('[${A}="${u.q}"]');return e?{q:${u.q},style:e.getAttribute('style'),erwartetLeftPx:${u.erwartetPx}}:null;})()`);});
       await ev('LW.objekte.einrasten(true);1');
     }
+    /* ---------- bild.zuschneiden: Bild in ls208 wählen, Befehl, Griffe oben links und unten rechts ziehen, Enter ---------- */
+    if(lauf('zuschneiden'))await regel6('bild.zuschneiden','ls208.html',async()=>{
+      const A=await ATTR();
+      const q=await fev(`(function(){var A=${JSON.stringify(A)};var l=[].slice.call(document.querySelectorAll('img['+A+']')).filter(function(e){var r=e.getBoundingClientRect();return /^data:image[/](jpeg|png)/.test(e.src)&&r.width>150&&r.width<900&&r.height>100&&r.height<700;});return l.length?+l[0].getAttribute(A):0;})()`);
+      const pz=await punkt(q);await wahl(q);
+      const vor=await fev(`(function(){var e=document.querySelector('img[${A}="${q}"]');var r=e.getBoundingClientRect();return {w:Math.round(r.width),h:Math.round(r.height),objectViewBox:getComputedStyle(e).objectViewBox,style:e.getAttribute('style')};})()`);
+      await ev('LW.hoBand.fuehre("bild.zuschneiden");1');await warte(600);
+      const an=await ev('LW.hoPB.zuschnittAn');
+      const g1=await griff2('z-nw');await ziehe(g1.x,g1.y,g1.x+Math.round(vor.w*0.1),g1.y+Math.round(vor.h*0.1),{schritte:8});await warte(300);
+      const g2=await griff2('z-se');await ziehe(g2.x,g2.y,g2.x-Math.round(vor.w*0.1),g2.y-Math.round(vor.h*0.1),{schritte:8});await warte(300);
+      const zeigt=await fev(`(function(){var z=document.querySelector('[data-lw-pb="zuschnitt"]');return z?z.children.length:0;})()`);
+      await taste('Enter','Enter');await warte(1200);
+      return {q,vorher:vor,zuschnittAn:an,ebeneTeile:zeigt};
+    },async(t,u)=>{const A=await ATTR();return fev(`(function(){var e=document.querySelector('img[${A}="${u.q}"]');if(!e)return null;return {q:${u.q},style:e.getAttribute('style'),objectViewBox:getComputedStyle(e).objectViewBox};})()`);});
   }catch(e){log('FEHLER',e.stack.slice(0,800));}
   log('Rahmen erreicht über',h.weg.art);log('Konsole',h.konsole.slice(0,12));
   log('Downloads-Ordner nachher','(Cloud: keine Zählung; Downloads nur in dl/)');
