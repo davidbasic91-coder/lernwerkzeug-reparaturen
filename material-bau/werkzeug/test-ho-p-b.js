@@ -131,5 +131,67 @@ gleich('C7 pb-auto kürzt', pr({ art: 'pb-auto', q: 1, von: 'zb', nach: 'z. B.' 
 pruefe('C7 unbekannte pb-Art verworfen', pr({ art: 'pb-unbekannt' }) === null);
 pruefe('C7 constructor als Art verworfen', pr({ art: 'constructor' }) === null);
 
-console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
-process.exit(fehler ? 1 : 0);
+
+/* ---------- Teil D: Messung im Rahmen (Fehler «absolut») und veraltete Messung (PB.veraltet) ---------- */
+(function () {
+  var rahmenSrc = ctx.LW.hoPB.rahmenQuelle;
+  /* D1: pbRahmen mit gespielter Umgebung; Blöcke mit position:absolute dürfen nicht verschoben werden */
+  function messe(position) {
+    var gesendet = [], hk = {}, frame = { id: 'f' }, u1 = { id: 'u1', parentNode: frame }, u2 = { id: 'u2', parentNode: frame };
+    var knoten = { 1: frame, 2: u1, 3: u2 };
+    var egal = function () { return egal; };
+    var W = { addEventListener: egal, getComputedStyle: function (n) { return { position: n === frame ? 'relative' : position, display: 'block' }; }, pageXOffset: 0, pageYOffset: 0, innerHeight: 800 };
+    var D = { addEventListener: egal, documentElement: { contains: function () { return false; }, appendChild: egal, clientWidth: 800, scrollHeight: 800 }, createElement: function () { return { style: {}, setAttribute: egal, appendChild: egal }; } };
+    var api = { W: W, D: D, hk: hk, K: { attr: 'data-lw-q-t' }, sende: function (m) { gesendet.push(m); }, alle: function (q) { return knoten[q] ? [knoten[q]] : []; }, qsa: function () { return []; },
+      name: function () { return 'div'; }, bearb: function () { return null; }, wahl: function () { return null; }, qVon: function () { return 0; }, eingabe: egal };
+    var f = new vm.Script('(' + rahmenSrc + ')').runInContext(vm.createContext({ Math: Math, JSON: JSON, Date: Date }));
+    f(api);
+    hk['anpb-flussmiss']({ nr: 7, ketten: [{ name: 'k1', rahmen: [{ q: 1, units: [2, 3], anker: 0 }] }] });
+    return gesendet.filter(function (m) { return m.art === 'pb-flussmass'; })[0];
+  }
+  var m1 = messe('absolute');
+  pruefe('D1 absolut: Antwort kommt mit nr', !!m1 && m1.nr === 7);
+  gleich('D1 absolut: Fehler «absolut», nichts gemessen', m1 && m1.ketten, [{ fehler: 'absolut' }]);
+  var m2 = messe('fixed');
+  gleich('D1 fixed: ebenfalls «absolut»', m2 && m2.ketten, [{ fehler: 'absolut' }]);
+  var m3 = messe('static');
+  pruefe('D1 statisch: kein Fehler «absolut»', !!m3 && !(m3.ketten[0] && m3.ketten[0].fehler === 'absolut'));
+  pruefe('D1 Text «absolut» steht im Werkzeug (35p-b)', /absolut: 'Die Blöcke dieser Seiten/.test(fs.readFileSync(path.join(P, 'src/js/35p-b-fluss-maus.js'), 'utf8')));
+  pruefe('D1 Prüfung der Botschaft lässt «absolut» durch', (function () { var pz = ctx.LW.hoBruecke.pruefeZusatz['pb-flussmass'], h = { ganz: function (x, a, b) { return x === Math.floor(x) && x >= a && x <= b; }, kurz: function (x, n) { return String(x).slice(0, n); } }; var r = pz({ nr: 7, ketten: [{ fehler: 'absolut' }] }, 10, h); return !!r && r.ketten[0].fehler === 'absolut'; })());
+
+  /* D2: PB.fliesse mit still: ändert sich die Quelle während der Messung, wird nichts geschrieben und PB.veraltet gesetzt */
+  function lauf(aendere) {
+    var C = { console: console, TextEncoder: TextEncoder, Math: Math, JSON: JSON, Date: Date, setTimeout: setTimeout, clearTimeout: clearTimeout }, an = {}, geschrieben = [], gesendet = [], toasts = [];
+    C.window = C; C.addEventListener = function () {}; C.removeEventListener = function () {}; C.document = {};
+    C.LW = { an: function (n, f) { (an[n] = an[n] || []).push(f); }, melde: function (n, m) { (an[n] || []).forEach(function (f) { f(m); }); } };
+    var quelle = '<!DOCTYPE html><html><head><title>t</title></head><body>\n<div id="r1" data-lw-kette="k1:1">\n<p>Eins</p>\n<p>Zwei</p>\n<p>Drei</p>\n</div>\n<div id="r2" data-lw-kette="k1:2">\n</div>\n</body></html>';
+    vm.createContext(C);
+    ['lib-neu/parse5.js', 'src/js/35b-ho-quelle.js', 'src/js/35c-ho-bruecke.js', 'src/js/35p-b-fluss-maus.js'].forEach(function (f) {
+      var pp = path.join(P, f); if (!fs.existsSync(pp)) { var d = path.dirname(pp), b = path.basename(f).slice(0, 4); pp = path.join(d, fs.readdirSync(d).filter(function (x) { return x.indexOf(b) === 0; })[0]); }
+      if (f.indexOf('35p-b') >= 0) {   // Teil 3 braucht Band und Original: gespielte Umgebung vor dem Laden
+        var egal = function () { return egal; };
+        C.LW.hoBand = { def: egal, fuehre: egal, aktiv: egal, rein: {}, mehr: [] };
+        C.LW.ui = { toast: function (t) { toasts.push(t); }, frage: function () { return Promise.resolve(false); } };
+        C.LW.hoOriginal = { offen: function () { return true; }, quelle: function () { return quelle; }, analyse: function () { return C.LW.hoQuelle.analysiere(quelle); }, bauart: function () { return 'C'; },
+          sende: function (m) { gesendet.push(m); }, aendere: function (t, n) { geschrieben.push(n); quelle = n; return true; }, wahl: function () { return null; }, verlaufStand: function () { return { rueck: 1, vor: 0 }; }, fehlerText: String };
+      }
+      vm.runInContext(fs.readFileSync(pp, 'utf8'), C, { filename: path.basename(pp) });
+    });
+    var PBc = C.LW.hoPB, src0 = quelle, fertig = null;
+    var vers = PBc.fliesse('Textfluss', quelle, { anhaengen: true, still: true, ansicht: 'struktur' }).then(function (r) { fertig = r; return r; });
+    var mess = gesendet.filter(function (m) { return m.art === 'pb-flussmiss'; })[0];
+    if (aendere) quelle = src0.replace('<p>Drei</p>', '<p>Drei!</p>');   // Schritt des Nutzers während der Messung
+    if (mess) C.LW.melde('ho-pb-flussmass', { nr: mess.nr, ketten: [{ anzahl: [2, 1], uebersatz: 0 }] });
+    return vers.then(function () { return { gemessen: !!mess, ergebnis: fertig, veraltet: !!PBc.veraltet, geschrieben: geschrieben.length, quelleDanach: quelle, src0: src0 }; });
+  }
+  var warten = [lauf(false), lauf(true)];
+  Promise.all(warten).then(function (r) {
+    pruefe('D2 Messung wurde angefordert (ohne und mit Änderung)', r[0].gemessen && r[1].gemessen);
+    pruefe('D2 ohne Änderung: Aufteilung wird geschrieben (2 Blöcke / 1 Block)', r[0].geschrieben === 1 && !r[0].veraltet && /<div id="r2"[^>]*>\s*<p>Drei<\/p>/.test(r[0].quelleDanach));
+    pruefe('D2 Quelle während der Messung geändert: nichts geschrieben', r[1].geschrieben === 0);
+    pruefe('D2 …Ergebnis false und PB.veraltet gesetzt', r[1].ergebnis === false && r[1].veraltet === true);
+    pruefe('D2 …Quelle des Nutzers bleibt (Drei! noch da)', r[1].quelleDanach.indexOf('<p>Drei!</p>') > 0);
+    console.log(fehler ? 'ROT: ' + fehler + ' Fehler, ' + ok + ' bestanden' : 'GRÜN: ' + ok + ' bestanden');
+    process.exit(fehler ? 1 : 0);
+  }, function (e) { console.log('FEHLER D2: ' + (e && e.stack)); process.exit(1); });
+})();
